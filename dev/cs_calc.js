@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.328').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.329').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2467,6 +2467,8 @@ function _recalcAllBody() {
 
 // ── 보너스 확인 모달 (굴림 없는 stat용 — AC, 이속의 추가 정보 등) ──
 function showBonusInfoModal(category, label) {
+  // AC는 계산 코어의 내역 팝업으로 (옛 보너스 목록은 코어가 꺼졌을 때만)
+  if (category === 'ac' && _core() && typeof openProfInfo === 'function') { openProfInfo('ac'); return; }
   const pool = state._fb?.bonuses || [];
   const matched = pool.filter(b => b.category === category);
   const TYPE_LABEL = {circumstance:'상황 보너스 (Circumstance)', status:'상태 보너스 (Status)', item:'아이템 보너스 (Item)', '':'기타 (untyped)'};

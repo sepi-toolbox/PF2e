@@ -6553,26 +6553,41 @@ function _syncActionExtraFilter() {
 function _coreToggleList() {
   if (typeof PFBridge === 'undefined') return [];
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
-  return ((S && S.toggles) || []).filter(t => t.available);
+  return ((S && S.toggles) || []).filter(t => t.available && !t.situation);   // 상황 칸으로 옮겨 보여 주는 것은 뺀다
 }
 function _syncToggleDot() {
   const b = document.getElementById('af-toggles-btn'); if (!b) return;
-  const list = _coreToggleList();
-  b.style.display = list.length ? '' : 'none';
-  b.classList.toggle('has-on', list.some(t => t.on && !t.always));
+  const list = _coreToggleList(), sits = _coreSituations();
+  b.style.display = (list.length || sits.length) ? '' : 'none';
+  b.classList.toggle('has-on', list.some(t => t.on && !t.always) || sits.some(x => x.on));
 }
 function _coreTogglesHtml() {
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const list = _coreToggleList().filter(t => !_tgActiveOnly || t.on);
-  if (!list.length) return `<div style="padding:16px;color:var(--text2);font-size:12px;text-align:center;">${_tgActiveOnly ? '켜진 효과가 없습니다.' : '켜고 끌 효과가 없습니다.'}</div>`;
-  let html = '<div class="actions-grid">';
+  const sits = _coreSituations().filter(x => !_tgActiveOnly || x.on);
+  if (!list.length && !sits.length) return `<div style="padding:16px;color:var(--text2);font-size:12px;text-align:center;">${_tgActiveOnly ? '켜진 효과가 없습니다.' : '켜고 끌 효과가 없습니다.'}</div>`;
+  let html = '';
+  if (sits.length) {
+    // 상황: 대상의 상태처럼 시트 밖에서 정해지는 조건. 켜면 그 조건이 걸린 효과(암습 등)가 수치에 들어간다.
+    html += '<div class="tg-sec-h">상황</div><div class="actions-grid">';
+    for (const x of sits) {
+      const c = (typeof CONDITIONS_DATA !== 'undefined') ? CONDITIONS_DATA.find(y => y && y.id === x.condition) : null;
+      const ico = (c && typeof iconImg === 'function' && iconImg('condition', c)) || '<span class="item-icon" style="display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--bg4);">◎</span>';
+      html += `<div class="action-card cond-card tg-card${x.on ? ' on' : ''}" style="cursor:pointer;${x.on ? '' : 'opacity:0.75;'}" onclick="_onCoreSituation('${esc(x.key)}')">
+        <div class="action-card-head">${ico}<div style="flex:1;min-width:0;"><div class="action-name-ko">${esc(x.label)}</div></div>${x.on ? '<span style="font-size:10px;color:var(--accent);font-weight:700;flex-shrink:0;">켜짐</span>' : ''}</div>
+      </div>`;
+    }
+    html += '</div>';
+    if (list.length) html += '<div class="tg-sec-h">효과</div>';
+  }
+  html += '<div class="actions-grid">';
   for (const t of list) {
     const fd = (typeof PF2eFeat !== 'undefined' && PF2eFeat.getFeatLegacy) ? PF2eFeat.getFeatLegacy(t.item) : null;
     const ico = (fd && typeof iconImg === 'function' && iconImg('feat', fd)) || '<span class="item-icon" style="display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--bg4);">✦</span>';
     const opt = esc(t.option);
     const picks = t.suboptions || [];
     let status = '';
-    if (t.always) status = `<span style="font-size:10px;color:var(--text2);flex-shrink:0;">${picks.length ? '매일 선택' : '항상 적용'}</span>`;
+    if (t.always) status = `<span style="font-size:10px;color:var(--text2);flex-shrink:0;">${picks.length ? '하나 선택' : '항상 적용'}</span>`;
     else if (t.on) status = `<span style="font-size:10px;color:var(--accent);font-weight:700;flex-shrink:0;">켜짐</span>`;
     let sub = '';
     if (picks.length && (t.always || t.on)) {
@@ -6591,6 +6606,16 @@ function _coreTogglesHtml() {
     </div>`;
   }
   return html + '</div>';
+}
+function _coreSituations() {
+  if (typeof PFBridge === 'undefined') return [];
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  return (S && S.situations) || [];
+}
+function _onCoreSituation(key) {
+  if (!state.coreToggles) state.coreToggles = {};
+  if (state.coreToggles[key]) delete state.coreToggles[key]; else state.coreToggles[key] = true;
+  _afterCondChange();
 }
 function _onCoreToggle(option) {
   const t = _coreToggleList().find(x => x.option === option); if (!t || t.always) return;

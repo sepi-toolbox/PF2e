@@ -291,6 +291,8 @@
     for (const inst of A.items.slice()) { const sup = inst.type === 'feat' && inst.doc.system.subfeatures && inst.doc.system.subfeatures.suppressedFeatures; for (const u of (sup || [])) { const d = PF.getByUuid(u); for (const t of A.items) if (d && t.doc === d) t.suppressed = inst.slug; } }
     for (const k in ((A.doc.play && A.doc.play.conditions) || {})) { const v = A.doc.play.conditions[k]; if (v) addCondition(A, k, v === true ? null : v, 'play'); }
     for (const k of (A.autoConditions || [])) addCondition(A, k, null, 'auto');
+    // 지금의 상황(대상이 무방비 등): 플레이어가 켠 것을 조건 판정에 넣는다. 열쇠는 '@' + 옵션.
+    { const tg = (A.doc.play && A.doc.play.toggles) || {}; for (const k in tg) if (k.charAt(0) === '@' && tg[k]) A.opts.add(k.slice(1)); }
     // 소지품
     for (const it of ((A.doc.inventory && A.doc.inventory.items) || [])) {
       if (!it.slug) continue; const d = PF.ref('equipment', it.slug); if (!d) { A.ledger.unresolved.push({ key: 'equipment', ref: it.slug }); continue; }
@@ -579,7 +581,7 @@
       if (isNaN(v)) { if (ok) A.ledger.unresolved.push({ item: e.inst.slug, key: 'FlatModifier', ref: String(r.value) }); continue; }
       if (num(r.min)) v = Math.max(v, r.min); if (num(r.max)) v = Math.min(v, r.max);
       const m = { slug: modSlug(e.inst, r), label: e.inst.doc.name_ko || e.inst.doc.name, type: r.type || 'untyped', value: v, enabled: ok, source: e.inst.slug, damageType: r.damageType ? inject(r.damageType, C) : null, damageCategory: r.damageCategory || null, critical: r.critical == null ? null : r.critical };
-      if (!ok) { m.why = 'predicate'; if (!o.quiet) conditional(A, e.inst, r, d, { type: m.type, value: v }); }
+      if (!ok) { m.why = 'predicate'; m.pred = r.predicate || null; if (!o.quiet) conditional(A, e.inst, r, d, { type: m.type, value: v }); }
       else if (!o.quiet) A.ledger.applied++;
       mods.push(m);
     }
@@ -824,16 +826,22 @@
       // 양손 특성: 두 손으로 들면 주사위가 커진다
       const th = tr.map(t => /^two-hand-(d\d+)$/.exec(t)).find(Boolean); if (th && w.inv && w.inv.hands === 2) die = th[1];
       // DamageDice: 조건 없이 늘 붙는 주사위만 식에 넣는다. override 는 기본 주사위를 바꾼다.
-      const extraDice = [], dopts = domainOpts(A, ddom, wo), seenD = new Set(), FACES = [4, 6, 8, 10, 12];
+      const extraDice = [], condDice = [], dopts = domainOpts(A, ddom, wo), seenD = new Set(), FACES = [4, 6, 8, 10, 12];
       for (const dsel of ddom) for (const e of (A.synth.dice[dsel] || [])) {
         if (seenD.has(e)) continue; seenD.add(e); const r = e.rule, C = { A, inst: e.inst, weapon: w };
-        if (r.predicate && !PF.testPredicate(injectDeep(r.predicate, C), dopts)) { if (!w.builtin) conditional(A, e.inst, r, dsel); continue; }
+        if (r.predicate && !PF.testPredicate(injectDeep(r.predicate, C), dopts)) {
+          if (!w.builtin) conditional(A, e.inst, r, dsel);
+          // 조건이 맞을 때만 붙는 주사위(암습 등): 식에는 넣지 않고 따로 알려 준다
+          const cn = r.diceNumber != null ? evalNum(r.diceNumber, C) : 0;
+          if (cn && !isNaN(cn)) condDice.push({ n: cn, die: r.dieSize ? inject(r.dieSize, C) : die, type: r.damageType ? inject(r.damageType, C) : null, category: r.category || null, critical: r.critical == null ? null : r.critical, source: e.inst.slug, sourceName: e.inst.doc.name_ko || e.inst.doc.name, pred: r.predicate });
+          continue;
+        }
         if (r.override) { const f = parseInt(String(die).slice(1), 10); if (r.override.upgrade) die = 'd' + FACES[Math.min(4, FACES.indexOf(f) + 1)]; else if (r.override.downgrade) die = 'd' + FACES[Math.max(0, FACES.indexOf(f) - 1)]; if (r.override.dieSize) die = inject(r.override.dieSize, C); if (num(r.override.diceNumber)) dice = r.override.diceNumber; if (r.override.damageType && s.damage) s.damage.damageType = inject(r.override.damageType, C); }
         const n = r.diceNumber != null ? evalNum(r.diceNumber, C) : 0; if (!n || isNaN(n)) continue;
         extraDice.push({ n, die: r.dieSize ? inject(r.dieSize, C) : die, type: r.damageType ? inject(r.damageType, C) : null, category: r.category || null, critical: r.critical == null ? null : r.critical, source: e.inst.slug });
       }
       R.strikes.push({ slug: w.slug, id: w.id, name: w.doc.name_ko || w.doc.name, item: w.type === 'weapon' ? w.slug : (w.builtin ? w.slug : w.slug), ability: ab, rank, mod: at.total, mods: at.mods,
-        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: (w.carry === 'held' || w.type === 'strike') && !w.broken, ranged, inv: w.invIndex != null ? w.invIndex : null, broken: !!w.broken, builtin: !!w.builtin, fromRule: w.fromRule || null, category: s.category || null, group: s.group || null });
+        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice, condDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: (w.carry === 'held' || w.type === 'strike') && !w.broken, ranged, inv: w.invIndex != null ? w.invIndex : null, broken: !!w.broken, builtin: !!w.builtin, fromRule: w.fromRule || null, category: s.category || null, group: s.group || null });
     }
   }
   // Foundry 가 내는 식 모양: "1d8 + 4 slashing". 같은 피해 종류·분류끼리 상수를 합치고, 분류가 다른 것(튐 등)은 따로 쓴다.
@@ -872,6 +880,7 @@
     // 부피가 한계를 넘으면 과적 상태가 저절로 붙는다 (속도 −10, 둔함 1)
     if (A.out.bulk.value > A.out.bulk.enc && !A.items.some(i => i.type === 'condition' && i.slug === 'encumbered')) A = run(doc, ['encumbered']);
     const S = A.system, R = A.out;
+    const SIT = situationViews(A, R);
     const sheet = {
       level: A.level,
       abilities: Object.fromEntries(ABILS.map(a => [a, { mod: S.abilities[a].mod, partial: !!A.partial[a] }])),
@@ -884,7 +893,7 @@
       conditions: A.items.filter(i => i.type === 'condition').map(i => ({ slug: i.slug, value: i.badge, source: i.grantedBy })),
       items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, choices: i.sel })),
       toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && L(t.label) !== t.label ? L(t.label) : null) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
-      choices: choiceViews(A), ledger: A.ledger, options: A.opts,
+      choices: choiceViews(A), situations: SIT, ledger: A.ledger, options: A.opts,
     };
     Object.defineProperty(sheet, '_A', { value: A, enumerable: false });   // 선택지 목록을 물을 때 쓴다 (optionsFor)
     return sheet;
@@ -969,6 +978,20 @@
     const cfg = typeof ch === 'string' ? ch : (ch && ch.config); if (cfg && CONFIG_LIST[cfg]) { const o = CONFIG_LIST[cfg]().find(x => x.value === v); if (o) return o.label; }
     if (typeof ch === 'string' && /deities\.domains$/.test(ch)) return L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label');
     return typeof v === 'object' ? (v.label ? L(v.label) : JSON.stringify(v)) : String(v);
+  }
+  // 이 캐릭터의 효과 가운데 "대상의 상태"를 조건으로 삼는 것이 있으면, 그 상황을 켜고 끌 수 있게 내놓는다.
+  //   (암습의 "대상이 무방비" 등. 목록은 데이터에서 나온다 — 조건에 그 말이 없는 캐릭터에게는 나오지 않는다)
+  function situationViews(A, R) {
+    const found = new Set(), tg = (A.doc.play && A.doc.play.toggles) || {};
+    const walk = p => { if (typeof p === 'string') { if (/^target:condition:[a-z-]+$/.test(p)) found.add(p); } else if (Array.isArray(p)) p.forEach(walk); else if (p && typeof p === 'object') Object.values(p).forEach(walk); };
+    for (const inst of A.items) { if (inst.suppressed) continue; for (const r of ((inst.doc.system && inst.doc.system.rules) || [])) if (r.predicate) walk(r.predicate); }
+    for (const k in tg) if (k.charAt(0) === '@' && tg[k]) found.add(k.slice(1));
+    return Array.from(found).sort().map(o => {
+      const slug = o.split(':')[2], d = PF.ref('conditions', slug);
+      // 같은 옵션을 켜는 스위치가 재주에 이미 있으면(암습의 "무방비 대상") 그것과 한 몸으로 다룬다
+      const t = A.toggles.find(x => x.option === o && !x.always); if (t) t.situation = true;
+      return { option: o, key: t ? o : '@' + o, condition: slug, label: '대상이 ' + ((d && (d.name_ko || d.name)) || slug) + ' 상태', on: t ? !!t.on : !!tg['@' + o] };
+    });
   }
   function choiceViews(A) {
     return A.choices.map((c, i) => ({ index: i, key: choiceKey(c.inst), item: c.inst.slug, itemName: c.inst.doc.name_ko || c.inst.doc.name, itemType: c.inst.type, level: c.inst.level || 0, slot: c.inst.slot || null, grantedBy: c.inst.grantedBy || null,

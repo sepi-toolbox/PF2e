@@ -126,6 +126,28 @@
         actions: null, roll: null,
       };
     }
+    if (kind === 'strike') {
+      const w = (state.weapons || [])[id]; if (!w) return null;
+      const st = (typeof PFBridge !== 'undefined' && PFBridge.strikeFor) ? PFBridge.strikeFor(w) : null; if (!st) return null;
+      const hit = (typeof calcWeaponHit === 'function') ? calcWeaponHit(w) : st.mod;
+      let dmg = ''; try { dmg = calcWeaponDamage(w).str || ''; } catch (e) {}
+      const ab = st.ability || 'str';
+      return {
+        title: w.name || st.name, label: '명중', mod: hit, rank: (st.rank || 0) * 2, _strike: st,
+        cols: [{ h: ATTR_KO[ab] || ab, v: 0 }, { h: '숙련', v: 0 }, { h: '장비', v: 0 }],
+        desc: '피해 ' + dmg, actions: null,
+        roll: { category: 'attack', label: (w.name || st.name) + ' 명중', mod: hit },
+      };
+    }
+    if (kind === 'ac') {
+      const st = _coreStat('ac'); if (!st) return null;
+      return {
+        title: '방어도', label: '방어도 (AC)', mod: st.value, plain: true, rank: (st.rank || 0) * 2,
+        cols: [{ h: ATTR_KO.dex, v: 0 }, { h: '숙련', v: 0 }, { h: '장비', v: 0 }],
+        desc: '공격이 나를 맞히려면 넘어야 하는 값입니다. 10 + 민첩(갑옷의 민첩 상한까지) + 입은 갑옷 범주의 숙련 + 갑옷의 보너스에, 켜져 있는 효과와 상태 이상이 더해집니다.' + (st.dexCap != null ? `\n\n지금 입은 갑옷의 민첩 상한: +${st.dexCap}` : ''),
+        actions: null, roll: null,
+      };
+    }
     if (kind === 'classdc') {
       const attr = (typeof getClassKeyAttr === 'function') ? getClassKeyAttr() : 'wis';
       const rank = _rankOf('prof-classdc');
@@ -194,9 +216,90 @@
   // Roll 버튼 onclick에서 참조할 임시 저장
   let _pendingRoll = null;
 
+  // ── 계산 내역 (계산 코어의 수정치 목록) ──
+  //   적용 중인 것과, 조건이 맞을 때만 붙는 것(상황 보너스)을 나눠 보여 준다.
+  const TYPE_KO = { ability: '능력치', proficiency: '숙련', item: '아이템', circumstance: '상황', status: '상태', untyped: '' };
+  const RANK_KO = ['미숙련', '숙련', '전문가', '달인', '전설'];
+  function _esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch])); }
+  function _modLabel(m) {
+    if (m.type === 'ability') return ATTR_KO[m.slug] || m.label;
+    if (m.type === 'proficiency' && m.slug === 'proficiency') return '숙련 (' + (RANK_KO[m.rank] || '') + ')';
+    return m.label || m.slug;
+  }
+  // 조건을 사람이 읽을 말로. 풀 수 있는 것만 풀고, 나머지는 "특정 상황".
+  function _predText(pred) {
+    if (!Array.isArray(pred) || !pred.length) return '';
+    const out = [];
+    const cond = slug => { const c = (typeof CONDITIONS_DATA !== 'undefined') ? CONDITIONS_DATA.find(x => x && x.id === slug) : null; return c ? c.name : slug; };
+    const trait = t => { try { const g = (typeof PF2eData !== 'undefined' && PF2eData.glossary) ? PF2eData.glossary() : null; return (g && g.traits && g.traits[t]) || t; } catch (e) { return t; } };
+    for (const p of pred) {
+      if (typeof p !== 'string') continue;
+      let m;
+      if ((m = /^action:([a-z0-9-]+)$/.exec(p))) { const a = (typeof PF2eAction !== 'undefined' && PF2eAction.getActionLegacy) ? PF2eAction.getActionLegacy(m[1]) : null; out.push('「' + ((a && (a.name_ko || a.name)) || m[1]) + '」 때'); }
+      else if ((m = /^target:condition:([a-z-]+)$/.exec(p))) out.push('대상이 ' + cond(m[1]) + ' 상태일 때');
+      else if ((m = /^self:condition:([a-z-]+)$/.exec(p))) out.push(cond(m[1]) + ' 상태일 때');
+      else if ((m = /^(?:item|origin):trait:([a-z0-9-]+)$/.exec(p))) out.push(trait(m[1]) + ' 특성에 대해');
+      else if ((m = /^target:trait:([a-z0-9-]+)$/.exec(p))) out.push(trait(m[1]) + ' 대상에게');
+    }
+    return out.slice(0, 2).join(', ');
+  }
+  function _modsCard(st) {
+    if (!st || !Array.isArray(st.mods) || !st.mods.length) return '';
+    const row = (m, dim, note) => `<div class="pi-mod${dim ? ' off' : ''}"><span class="pi-mod-n">${_esc(_modLabel(m))}${TYPE_KO[m.type] && m.type !== 'ability' && !(m.type === 'proficiency' && m.slug === 'proficiency') ? ` <span class="pi-mod-t">${TYPE_KO[m.type]}</span>` : ''}${note ? ` <span class="pi-mod-w">${_esc(note)}</span>` : ''}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;
+    const on = st.mods.filter(m => m.enabled && m.value !== 0 || (m.enabled && (m.type === 'ability' || m.slug === 'proficiency')));
+    const seen = new Set(), off = [];
+    for (const m of st.mods) {
+      if (m.enabled || !m.value) continue;
+      const k = m.slug + '|' + m.value + '|' + m.why; if (seen.has(k)) continue; seen.add(k);
+      let note = '';
+      if (m.why === 'predicate') note = _predText(m.pred) || '특정 상황에서';
+      else if (m.why === 'stacking') note = '같은 종류의 더 큰 값이 적용됨';
+      else if (m.why === 'strength') note = '근력이 충분해 무시';
+      else if (String(m.why || '').startsWith('suppressed')) note = '다른 효과가 막음';
+      off.push(row(m, true, note));
+    }
+    let html = '<div class="pi-card"><div class="pi-sec-h">계산 내역</div>' + on.map(m => row(m, false)).join('');
+    if (off.length) html += '<div class="pi-sec-h" style="margin-top:10px;">지금은 빠진 것 · 상황에 따라 적용</div>' + off.join('');
+    return html + '</div>';
+  }
+  // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
+  function _damageCard(st, line) {
+    const d = st.damage || {}; const dt = t => { try { return (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; } catch (e) { return t; } };
+    const CAT = { precision: '정밀', splash: '튐', persistent: '지속' };
+    let html = `<div class="pi-card"><div class="pi-sec-h">피해</div><div class="pi-mod"><span class="pi-mod-n">${_esc(line.replace(/^피해\s*/, ''))}</span></div>`;
+    html += `<div class="pi-mod"><span class="pi-mod-n">무기 주사위</span><span class="pi-mod-v">${d.dice || 0}${_esc(d.die || '')}</span></div>`;
+    for (const m of (d.mods || [])) if (m.enabled && m.value) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(_modLabel(m))}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;
+    for (const x of (d.extraDice || [])) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(x.source || '추가 주사위')}${x.critical === true ? ' <span class="pi-mod-w">치명타 때</span>' : ''}</span><span class="pi-mod-v">+${x.n}${_esc(x.die || '')}${x.category && CAT[x.category] ? ' ' + CAT[x.category] : ''}${x.type ? ' ' + _esc(dt(x.type)) : ''}</span></div>`;
+    const seen = new Set(), cond = [];
+    for (const x of (d.condDice || [])) { const k = x.source + '|' + x.n + x.die; if (seen.has(k)) continue; seen.add(k);
+      cond.push(`<div class="pi-mod off"><span class="pi-mod-n">${_esc(x.sourceName || x.source)} <span class="pi-mod-w">${_esc(_predText(x.pred) || '조건이 맞을 때')}</span></span><span class="pi-mod-v">+${x.n}${_esc(x.die || '')}${x.category && CAT[x.category] ? ' ' + CAT[x.category] : ''}${x.type ? ' ' + _esc(dt(x.type)) : ''}</span></div>`); }
+    for (const m of (d.mods || [])) { if (m.enabled || !m.value || m.why !== 'predicate') continue; const k = 'm' + m.slug + m.value; if (seen.has(k)) continue; seen.add(k);
+      cond.push(`<div class="pi-mod off"><span class="pi-mod-n">${_esc(_modLabel(m))} <span class="pi-mod-w">${_esc(_predText(m.pred) || '특정 상황에서')}</span></span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`); }
+    if (cond.length) html += '<div class="pi-sec-h" style="margin-top:10px;">상황에 따라 더 붙는 피해</div>' + cond.join('');
+    return html + '</div>';
+  }
+  function _coreStat(kind, id) {
+    try { return (typeof PFBridge !== 'undefined' && PFBridge.stat) ? PFBridge.stat(kind, id) : null; } catch (e) { return null; }
+  }
+  // 머리줄의 능력치/숙련/장비/갑옷 칸도 코어 값으로
+  function _colsFromCore(cfg, st) {
+    if (!st || !Array.isArray(st.mods)) return;
+    const sum = f => st.mods.filter(m => m.enabled && f(m)).reduce((a, m) => a + (m.value || 0), 0);
+    for (const c of cfg.cols) {
+      if (c.h === '숙련') c.v = sum(m => m.type === 'proficiency');
+      else if (c.h === '장비') c.v = sum(m => m.type === 'item');
+      else if (c.h === '갑옷') c.v = sum(m => m.slug === 'armor-check-penalty');
+      else c.v = sum(m => m.type === 'ability');
+    }
+  }
+
   function openProfInfo(kind, id) {
     const cfg = buildProfInfoConfig(kind, id);
     if (!cfg) return;
+    const _st = cfg._strike || ((kind === 'skill' || kind === 'save' || kind === 'perc' || kind === 'classdc' || kind === 'ac') ? _coreStat(kind, id) : null);
+    _colsFromCore(cfg, _st);
+    cfg.modsHtml = _modsCard(_st) + (cfg._strike ? _damageCard(cfg._strike, cfg.desc) : '');
+    if (cfg._strike) cfg.desc = '';
     closeProfInfo();
     _pendingRoll = cfg.roll;
     const overlay = document.createElement('div');
@@ -209,11 +312,12 @@
         <div class="pi-title">${cfg.title}</div>
         <div class="pi-card pi-head">
           ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()">🎲 <span>굴림</span></button>' : ''}
-          <span class="pi-label">${cfg.label} ${_fmt(cfg.mod)}</span>
+          <span class="pi-label">${cfg.label} ${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span>
           <span class="pi-teml">${_temlHtml(cfg.rank)}</span>
           <span class="pi-cols">${_colsHtml(cfg.cols)}</span>
         </div>
-        <div class="pi-card pi-desc">${descHtml}</div>
+        ${cfg.modsHtml || ''}
+        ${descHtml ? `<div class="pi-card pi-desc">${descHtml}</div>` : ''}
         ${_actionsHtml(cfg.actions)}
         <button class="pi-finish" onclick="ProfInfo.close()">완료 Finished</button>
       </div>`;
@@ -226,6 +330,7 @@
     roll: function () { if (_pendingRoll) _doRoll(_pendingRoll); },
     toggleAction: toggleAction,
     _build: buildProfInfoConfig, // 검증/하니스용
+    modsCard: _modsCard,         // 다른 팝업(무기 등)에서도 같은 내역 표를 쓴다
   };
   // 전역 별칭(위임 핸들러에서 호출)
   window.openProfInfo = openProfInfo;
