@@ -1501,7 +1501,7 @@ function _coreChoiceAnswered(c) {
   const m = state.coreChoices && state.coreChoices[c.key];
   return !!(m && m[c.flag] != null);
 }
-function _growthCoreChoicesHtml(lv) {
+function _growthCoreChoicesHtml(lv, gm) {
   if (typeof PFBridge === 'undefined' || typeof PFCore === 'undefined') return '';
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
   if (!S || !Array.isArray(S.choices)) return '';
@@ -1527,6 +1527,10 @@ function _growthCoreChoicesHtml(lv) {
       body = `<select class="gcf-choice-sel" onchange="_onCoreChoice(${c.index}, this.value)"><option value="">— 선택 —</option>${o}</select>`;
     }
     out += `<div class="gcf-choice core-choice">${head}${body}</div>`;
+    // 고른 것이 재주·특성이면 그 내용을 바로 아래에서 펼쳐 볼 수 있게 한다
+    if (c.valueSlug && c.valueType === 'feat' && gm && typeof getFeat === 'function' && getFeat(c.valueSlug)) {
+      try { out += _growthFeatureBoxHtml({ slug: c.valueSlug, id: c.valueSlug, name_ko: c.valueLabel }, lv, gm, { granted: true }); } catch (e) {}
+    }
   }
   return out ? `<div class="growth-core-choices">${out}</div>` : '';
 }
@@ -1761,7 +1765,7 @@ function renderGrowthPlan() {
     // 클래스/서브클래스 특성 = 레벨 하단에 아코디언으로(예시 레이아웃)
     // 특성 그룹 순서: 클래스 특성 → 혈통/종족 기반 특성(시야) → 배경 기반 특성.
     if (_featBoxes || _ancestryFeatBoxes || _bgFeatBoxes) html += `<div class="growth-feats-section">${_featBoxes}${_ancestryFeatBoxes}${_bgFeatBoxes}</div>`;
-    html += _growthCoreChoicesHtml(lv);   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
+    html += _growthCoreChoicesHtml(lv, gm);   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
   }
 
   container.innerHTML = html;

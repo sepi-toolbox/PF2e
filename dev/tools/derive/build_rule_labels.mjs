@@ -26,7 +26,7 @@ for (const cat of ['feats', 'heritages', 'ancestries', 'backgrounds', 'classes']
 for (const k in EN) if (/^PF2E\.(WeaponGroup[A-Z]|Skill\.[A-Za-z]+$|Saves[A-Z][a-z]+$|Ability[A-Z][a-z]+$|Terrain\.|Item\.Deity\.Domain\.[A-Za-z]+\.Label$|Weapon\.Base\.)/.test(k)) keys.add(k);
 
 // PF2e-KR 의 용어를 앱 용어로 (짧은 문구에만 쓰는 최소한의 치환)
-const CANON = [[/피트/g, '재주'], [/비전학/g, '주문학'], [/체크/g, '판정'], [/(\d+)단계 /g, '$1레벨 '], [/세이빙 스로우|내성 굴림/g, '내성'], [/힘(?= |$)/g, '근력'], [/손재주|손기술/g, '도둑질'], [/오프[- ]?가드/g, '무방비'], [/스킬/g, '기술'], [/트랩 파인더/g, '함정 탐지'], [/트랩/g, '함정'], [/생명체/g, '크리처'], [/로어/g, '지식'], [/조상(?= 재주| 주문|의 )/g, '혈통'], [/포커스/g, '집중'], [/무기 그룹/g, '무기 군']];
+const CANON = [[/피트/g, '재주'], [/비전학/g, '주문학'], [/체크/g, '판정'], [/(\d+)단계 /g, '$1레벨 '], [/세이빙 스로우|내성 굴림/g, '내성'], [/힘(?= |$)/g, '근력'], [/손재주|손기술/g, '도둑질'], [/오프[- ]?가드/g, '무방비'], [/스킬/g, '기술'], [/트랩 파인더/g, '함정 탐지'], [/트랩/g, '함정'], [/마법사 주문형(?!상)/g, '위자드 주문형상'], [/주문형 재주/g, '주문형상 재주'], [/생명체/g, '크리처'], [/로어/g, '지식'], [/조상(?= 재주| 주문|의 )/g, '혈통'], [/포커스/g, '집중'], [/무기 그룹/g, '무기 군']];
 const canon = t => { let r = String(t); for (const [a, b] of CANON) r = r.replace(a, b); return r; };
 const out = path.join(DEV, 'data/derived/rule_labels.json');
 let prev = {}; try { prev = JSON.parse(fs.readFileSync(out, 'utf8')).labels || {}; } catch (e) {}

@@ -995,7 +995,7 @@
   }
   function choiceViews(A) {
     return A.choices.map((c, i) => ({ index: i, key: choiceKey(c.inst), item: c.inst.slug, itemName: c.inst.doc.name_ko || c.inst.doc.name, itemType: c.inst.type, level: c.inst.level || 0, slot: c.inst.slot || null, grantedBy: c.inst.grantedBy || null,
-      flag: c.flag, prompt: c.prompt || L(c.rule.prompt) || null, value: c.value, valueLabel: valueLabel(A, c), how: c.how, text: !!c.text }));
+      flag: c.flag, prompt: c.prompt || L(c.rule.prompt) || null, value: c.value, valueLabel: valueLabel(A, c), valueSlug: (c.inst.selDoc && c.inst.selDoc[c.flag] && c.inst.selDoc[c.flag].system.slug) || null, valueType: (c.inst.selDoc && c.inst.selDoc[c.flag] && c.inst.selDoc[c.flag].type) || null, how: c.how, text: !!c.text }));
   }
 
   // 정답지 대조용 평평한 값 (tools/oracle/compare.mjs 의 values 형식)
