@@ -245,7 +245,7 @@
   }
   function _modsCard(st) {
     if (!st || !Array.isArray(st.mods) || !st.mods.length) return '';
-    const row = (m, dim, note) => `<div class="pi-mod${dim ? ' off' : ''}"><span class="pi-mod-n">${_esc(_modLabel(m))}${TYPE_KO[m.type] && m.type !== 'ability' && !(m.type === 'proficiency' && m.slug === 'proficiency') ? ` <span class="pi-mod-t">${TYPE_KO[m.type]}</span>` : ''}${note ? ` <span class="pi-mod-w">${_esc(note)}</span>` : ''}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;
+    const row = (m, dim, note, pick) => `<div class="pi-mod${dim ? ' off' : ''}${pick != null ? ' pick' : ''}"${pick != null ? ` data-pick="${pick}" onclick="ProfInfo.pick(${pick})"` : ''}><span class="pi-mod-n">${pick != null ? '<span class="pi-mod-c"></span>' : ''}${_esc(_modLabel(m))}${TYPE_KO[m.type] && m.type !== 'ability' && !(m.type === 'proficiency' && m.slug === 'proficiency') ? ` <span class="pi-mod-t">${TYPE_KO[m.type]}</span>` : ''}${note ? ` <span class="pi-mod-w">${_esc(note)}</span>` : ''}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;
     const on = st.mods.filter(m => m.enabled && m.value !== 0 || (m.enabled && (m.type === 'ability' || m.slug === 'proficiency')));
     const seen = new Set(), off = [];
     for (const m of st.mods) {
@@ -256,10 +256,10 @@
       else if (m.why === 'stacking') note = '같은 종류의 더 큰 값이 적용됨';
       else if (m.why === 'strength') note = '근력이 충분해 무시';
       else if (String(m.why || '').startsWith('suppressed')) note = '다른 효과가 막음';
-      off.push(row(m, true, note));
+      off.push(row(m, true, note, m.why === 'predicate' ? st.mods.indexOf(m) : null));
     }
     let html = '<div class="pi-card"><div class="pi-sec-h">계산 내역</div>' + on.map(m => row(m, false)).join('');
-    if (off.length) html += '<div class="pi-sec-h" style="margin-top:10px;">지금은 빠진 것 · 상황에 따라 적용</div>' + off.join('');
+    if (off.length) html += '<div class="pi-sec-h" style="margin-top:10px;">지금은 빠진 것 · 해당하는 상황이면 눌러서 더하세요</div>' + off.join('');
     return html + '</div>';
   }
   // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
@@ -277,6 +277,29 @@
       cond.push(`<div class="pi-mod off"><span class="pi-mod-n">${_esc(_modLabel(m))} <span class="pi-mod-w">${_esc(_predText(m.pred) || '특정 상황에서')}</span></span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`); }
     if (cond.length) html += '<div class="pi-sec-h" style="margin-top:10px;">상황에 따라 더 붙는 피해</div>' + cond.join('');
     return html + '</div>';
+  }
+  // ── 이번 굴림에만 더하는 것: 상황이 맞을 때만 붙는 수정치(눌러서 켬) + 임시 보너스 ──
+  //   겹침 규칙(같은 종류는 큰 것 하나)은 계산 코어의 것을 그대로 쓴다.
+  let _pick = null;   // { st, on:Set<index>, extra, base, plain }
+  function _pickTotal(on) {
+    const copy = _pick.st.mods.map((m, i) => Object.assign({}, m, { enabled: !!(m.enabled || m.why === 'stacking' || on.has(i)) }));
+    return PFCore.stack(copy);
+  }
+  function _pickRefresh() {
+    if (!_pick) return;
+    const delta = (_pick.st && _pick.on.size ? _pickTotal(_pick.on) - _pickTotal(new Set()) : 0) + (_pick.extra || 0);
+    const val = _pick.base + delta;
+    if (_pendingRoll) _pendingRoll.mod = val;
+    const ov = document.getElementById('profinfo-overlay'); if (!ov) return;
+    const lab = ov.querySelector('.pi-label-v'); if (lab) { lab.textContent = _pick.plain ? val : _fmt(val); lab.classList.toggle('chg', delta !== 0); }
+    ov.querySelectorAll('.pi-mod.pick').forEach(el => el.classList.toggle('on', _pick.on.has(parseInt(el.dataset.pick))));
+    const ex = ov.querySelector('.pi-extra-v'); if (ex) ex.textContent = _fmt(_pick.extra || 0);
+  }
+  function _pickToggle(i) { if (!_pick || !_pick.st) return; if (_pick.on.has(i)) _pick.on.delete(i); else _pick.on.add(i); _pickRefresh(); }
+  function _pickExtra(d) { if (!_pick) return; _pick.extra = Math.max(-20, Math.min(20, (_pick.extra || 0) + d)); _pickRefresh(); }
+  function _extraHtml() {
+    return '<div class="pi-card pi-extra"><span class="pi-extra-h">임시 보너스·페널티 <span class="pi-mod-w">이번 굴림에만</span></span>'
+      + '<span class="pi-extra-ctl"><button onclick="ProfInfo.extra(-1)">−</button><span class="pi-extra-v">+0</span><button onclick="ProfInfo.extra(1)">+</button></span></div>';
   }
   function _coreStat(kind, id) {
     try { return (typeof PFBridge !== 'undefined' && PFBridge.stat) ? PFBridge.stat(kind, id) : null; } catch (e) { return null; }
@@ -301,7 +324,8 @@
     cfg.modsHtml = _modsCard(_st) + (cfg._strike ? _damageCard(cfg._strike, cfg.desc) : '');
     if (cfg._strike) cfg.desc = '';
     closeProfInfo();
-    _pendingRoll = cfg.roll;
+    _pendingRoll = cfg.roll ? Object.assign({}, cfg.roll) : null;
+    _pick = { st: (_st && Array.isArray(_st.mods) && typeof PFCore !== 'undefined' && PFCore.stack) ? _st : null, on: new Set(), extra: 0, base: cfg.mod, plain: !!cfg.plain };
     const overlay = document.createElement('div');
     overlay.id = 'profinfo-overlay';
     overlay.className = 'pi-overlay';
@@ -312,11 +336,12 @@
         <div class="pi-title">${cfg.title}</div>
         <div class="pi-card pi-head">
           ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()">🎲 <span>굴림</span></button>' : ''}
-          <span class="pi-label">${cfg.label} ${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span>
+          <span class="pi-label">${cfg.label} <span class="pi-label-v">${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span></span>
           <span class="pi-teml">${_temlHtml(cfg.rank)}</span>
           <span class="pi-cols">${_colsHtml(cfg.cols)}</span>
         </div>
         ${cfg.modsHtml || ''}
+        ${cfg.roll ? _extraHtml() : ''}
         ${descHtml ? `<div class="pi-card pi-desc">${descHtml}</div>` : ''}
         ${_actionsHtml(cfg.actions)}
         <button class="pi-finish" onclick="ProfInfo.close()">완료 Finished</button>
@@ -329,6 +354,7 @@
     close: closeProfInfo,
     roll: function () { if (_pendingRoll) _doRoll(_pendingRoll); },
     toggleAction: toggleAction,
+    pick: _pickToggle, extra: _pickExtra,
     _build: buildProfInfoConfig, // 검증/하니스용
     modsCard: _modsCard,         // 다른 팝업(무기 등)에서도 같은 내역 표를 쓴다
   };

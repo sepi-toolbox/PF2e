@@ -893,7 +893,7 @@
  "아이템 보너스 (Item)": "Item Bonus",
  "아이템 이름": "Item Name",
  "아이템 이름:": "Item Name:",
- "아이템 HP가 파손 기준값 이하. 무기 -2 공격, 갑옷은 AC 보너스 절반.": "Item HP at or below its Broken Threshold. Weapons take -2 to attacks, armor grants half its AC bonus.",
+ "아이템 HP가 파손 한계치 이하. 본래 용도로 쓸 수 없고 보너스를 주지 않습니다. 갑옷은 아이템 보너스를 그대로 주지만 AC에 상태 페널티를 받습니다(경갑 -1, 평갑 -2, 중갑 -3).": "Item HP at or below its Broken Threshold. It can't be used for its normal function and grants no bonuses. Broken armor still grants its item bonus but takes a status penalty to AC (light -1, medium -2, heavy -3).",
  "아이템의 특수 효과나 설명": "Item's special effect or description",
  "악기": "Instrument",
  "악마": "Demon",

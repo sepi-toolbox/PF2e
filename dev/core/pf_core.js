@@ -600,11 +600,16 @@
       }
     }
     // 겹침: 종류가 있는 보너스는 가장 큰 것, 페널티는 가장 작은 것만. 종류 없는 것은 모두.
+    return { total: stackMods(mods), mods };
+  }
+  // 겹침 규칙만 따로: 켜진 수정치들에 적용하고 합을 돌려준다(mods 의 enabled/why 를 고친다).
+  //   화면에서 "이 상황 보너스를 켜면 얼마가 되나"를 같은 규칙으로 다시 셈할 때도 이것을 쓴다.
+  function stackMods(mods) {
     const best = {};
     for (const m of mods) { if (!m.enabled || m.type === 'untyped') continue; const k = m.type + (m.value < 0 ? '-' : '+') + (m.damageType || ''); const b = best[k]; if (!b || (m.value < 0 ? m.value < b.value : m.value > b.value)) best[k] = m; }
     for (const m of mods) { if (!m.enabled || m.type === 'untyped') continue; const k = m.type + (m.value < 0 ? '-' : '+') + (m.damageType || ''); if (best[k] !== m) { m.enabled = false; m.why = 'stacking'; } }
     let total = 0; for (const m of mods) if (m.enabled) total += m.value;
-    return { total, mods };
+    return total;
   }
   const abilMod = (A, a, label) => ({ slug: a, label: label || a, type: 'ability', value: A.system.abilities[a].mod });
   const profMod = (A, rank) => ({ slug: 'proficiency', label: RANK_NAME[rank] || 'untrained', type: 'proficiency', value: profBonus(rank, A.level), rank });
@@ -1018,7 +1023,7 @@
     };
   }
 
-  const API = { derive, flat, optionsFor, setLabels, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
+  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
   root.PFCore = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
