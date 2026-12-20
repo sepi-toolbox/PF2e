@@ -1,0 +1,314 @@
+// ═══════════════════════════════════════════════
+//  Foundry VTT로 내보내기 — Pathbuilder 2e 형식 JSON
+//  Foundry PF2e 시스템에서 Pathmuncher 모듈의 「JSON 파일」 또는 「JSON 붙여넣기」로 가져온다.
+//
+//  구조: snapshot()      지금 앱 상태를 중립 자료로 읽는다 (화면·state 접근은 여기에만 둔다)
+//        toPathbuilder() 중립 자료 → Pathbuilder 형식 (순수 변환, 화면을 모른다)
+//  재설계(PLAYER_SHEET_REDESIGN.md)에서 계산 코어가 생기면 snapshot()만 코어 출력으로 바꾼다.
+// ═══════════════════════════════════════════════
+(function (root) {
+  'use strict';
+  const ATTRS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+  const SKILL_IDS = ['acrobatics', 'arcana', 'athletics', 'crafting', 'deception', 'diplomacy', 'intimidation', 'medicine', 'nature', 'occultism', 'performance', 'religion', 'society', 'stealth', 'survival', 'thievery'];
+  const TRADS = ['arcane', 'divine', 'occult', 'primal'];
+  const cap = (s) => s ? String(s).charAt(0).toUpperCase() + String(s).slice(1) : s;
+
+  // "한글명 (English Name)" → "English Name". 괄호가 겹친 이름("신성(클레릭) (Deity (Cleric))")도 처리.
+  function enOf(name) {
+    const s = String(name || '').trim();
+    if (!s.endsWith(')')) return '';
+    let depth = 0;
+    for (let i = s.length - 1; i >= 0; i--) {
+      if (s[i] === ')') depth++;
+      else if (s[i] === '(') { depth--; if (depth === 0) return (i > 0 && s[i - 1] === ' ') ? s.slice(i + 1, -1).trim() : ''; }
+    }
+    return '';
+  }
+  const en = (o) => (o && (o.en || o.name_en || (o._doc && (o._doc.name_en || o._doc.name)))) || '';
+  const el = (id) => document.getElementById(id);
+  const val = (id) => { const e = el(id); return e ? e.value : undefined; };
+  const int = (v) => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
+
+  // ── 카탈로그 조회(영문명 해소) ──
+  let _featByEn = null;
+  function featByEn(name) {
+    const all = (typeof _allFeats === 'function') ? _allFeats() : [];
+    if (!_featByEn || _featByEn._n !== all.length) {
+      _featByEn = new Map(); _featByEn._n = all.length;
+      all.forEach(f => { if (f && f.name_en) { const k = f.name_en.toLowerCase(); if (!_featByEn.has(k)) _featByEn.set(k, f); } });
+    }
+    return _featByEn.get(String(name || '').toLowerCase()) || null;
+  }
+  function featById(id) { try { return (id && typeof PF2eFeat !== 'undefined') ? PF2eFeat.getFeatLegacy(id) : null; } catch (e) { return null; } }
+  function spellEn(entry) {
+    if (!entry) return '';
+    const id = typeof entry === 'object' ? entry.id : null;
+    const name = typeof entry === 'object' ? entry.name : entry;
+    let sp = null;
+    try { if (id && typeof PF2eSpell !== 'undefined') sp = PF2eSpell.getSpellLegacy(id); } catch (e) {}
+    if (!sp) { const e2 = enOf(name); if (e2) return e2; }
+    try { if (!sp && typeof PF2eSpell !== 'undefined') sp = PF2eSpell.getSpellLegacy(name) || (typeof spellSlug === 'function' ? PF2eSpell.getSpellLegacy(spellSlug(name)) : null); } catch (e) {}
+    return (sp && sp.name_en) || '';
+  }
+  // 서브클래스의 Foundry 쪽 이름. 큐레이션 이름이 줄여 적힌 경우(드루이드 "Animal" → "Animal Order")를 저장소 이름으로 맞춘다.
+  function subclassEn(sub, cls) {
+    const base = en(sub);
+    const bySlug = featById(sub.slug) || featById(sub.id);
+    if (bySlug && bySlug.name_en) return bySlug.name_en;
+    if (!base) return '';
+    if (featByEn(base)) return base;
+    const tries = [base + ' Order', base + ' Muse', base + ' Racket', base + ' Instinct', base + ' Mystery', base + ' Patron', (cls ? en(cls) + ' ' : '') + base];
+    for (const t of tries) { if (featByEn(t)) return featByEn(t).name_en; }
+    return base;
+  }
+  function itemEn(e) {
+    const d = e && (e._data || e._dbData);
+    if (d && d.name_en) return d.name_en;
+    try { const it = (typeof PF2eEquip !== 'undefined') ? PF2eEquip.getEquipLegacy((d && d.id) || e.name) : null; if (it && it.name_en) return it.name_en; } catch (e2) {}
+    return enOf(e && e.name) || '';
+  }
+
+  // ═══ 1. 지금 앱 상태 → 중립 자료 ═══
+  function snapshot() {
+    const st = (typeof state !== 'undefined' && state) ? state : {};   // cs_data.js의 전역 state
+    const warn = [];
+    const data = (typeof collectData === 'function') ? collectData() : {};
+    const level = (typeof getLevel === 'function') ? getLevel() : int(val('f-level')) || 1;
+    const cls = st.selectedClass, anc = st.selectedAncestry, her = st.selectedHeritage, bg = st.selectedBackground;
+    const sub = (st.selectedSubclass && cls && st.selectedSubclass.class_id === cls.id) ? st.selectedSubclass : null;
+    if (!cls) warn.push('클래스가 선택되지 않았습니다.');
+    if (!anc) warn.push('혈통이 선택되지 않았습니다.');
+    if (!bg) warn.push('배경이 선택되지 않았습니다.');
+
+    let deity = null;
+    try { if (st.deity && typeof _getDeity === 'function') deity = _getDeity(st.deity); } catch (e) {}
+
+    const abilities = {};
+    ATTRS.forEach(a => { const m = (typeof calcMod === 'function') ? calcMod(a) : { mod: 0, partial: false }; abilities[a] = { mod: m.mod, partial: !!m.partial }; });
+    const b = st.boosts || {};
+    const keyAbility = b.cls || ((typeof getClassKeyAttr === 'function') ? getClassKeyAttr() : '') || '';
+
+    const p = data.profs || {};
+    const profs = {
+      classDC: int(p.classdc), perception: int(p.perc), fortitude: int(p.fort), reflex: int(p.ref), will: int(p.will),
+      heavy: int(p.armorHeavy), medium: int(p.armorMedium), light: int(p.armorLight), unarmored: int(p.armorUnarmored),
+      advanced: int(p.weaponAdvanced), martial: int(p.weaponMartial), simple: int(p.weaponSimple), unarmed: int(p.weaponUnarmed),
+      spell: int(p.spatk),
+    };
+    const skills = {};
+    SKILL_IDS.forEach(id => { skills[id] = int((data.skillProfs || {})[id]); });
+
+    // 지식: 부여된 것(출처 추적) + 직접 추가한 것
+    const lores = [];
+    const loreName = (n) => { const t = String(n || '').trim(); return /(지식|Lore)$/i.test(t) ? t : t + ' 지식'; };
+    (st._loreSources || []).forEach(s => { if (s && s.name && s.kind === 'background') lores.push({ name: loreName(s.name), rank: s.rank || 2 }); });
+    (st.customLores || []).forEach(s => { if (s && s.name) lores.push({ name: loreName(s.name), rank: s.rank || 2 }); });
+
+    // 재주: 고른 것과 부여된 것을 나눈다. 부여된 것은 Foundry가 스스로 부여하므로 참고용으로만 남긴다.
+    const feats = [], granted = [];
+    const SLOT = { ancestry: 'Ancestry Feat', class: 'Class Feat', general: 'General Feat', skill: 'Skill Feat', archetype: 'Archetype Feat' };
+    Object.keys(st.feats || {}).forEach(cat => {
+      (st.feats[cat] || []).forEach(e => {
+        if (!e || !e.name) return;
+        const id = e.id || e._featId || e.slug || null;
+        const enName = enOf(e.name);
+        let f = (enName && featByEn(enName)) || featById(id);
+        if (f && id && f.id !== id && enName) warn.push('재주 식별값이 이름과 다릅니다: ' + e.name + ' (저장된 id: ' + id + ')');
+        const name = (f && f.name_en) || enName;
+        if (!name) { warn.push('영문명을 찾지 못한 재주: ' + e.name); return; }
+        const isGranted = !!(e._auto || e._grantedBy || e._subclass || e._choiceGrant || e._fromHeritage || e._fromFeat || e._sourceFeat);
+        const rec = { name, slug: (f && f.id) || id, level: int(e.level) || 1, choice: e.choice || null, cat };
+        if (isGranted && !e._fromBackground) { granted.push(rec); return; }
+        if (e._fromBackground) rec.type = 'Awarded Feat';
+        else if (f && f.category === 'archetype') rec.type = 'Archetype Feat';
+        else rec.type = SLOT[cat] || 'Awarded Feat';
+        feats.push(rec);
+      });
+    });
+
+    // 장비
+    const weapons = [], armor = [], gear = [];
+    const STR = ['', 'striking', 'greaterStriking', 'majorStriking'], RES = ['', 'resilient', 'greaterResilient', 'majorResilient'];
+    (st.weapons || []).forEach(w => {
+      if (!w || w._isShield) return;
+      const d = w._dbData || {};
+      const name = d.name_en || itemEn(w);
+      if (!name) { warn.push('영문명을 찾지 못한 무기: ' + w.name); return; }
+      const dmg = String(d.damage || w.dmg || '').match(/(\d*)d(\d+)\s*([A-Za-z])?/);
+      weapons.push({ name, qty: 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '',
+        pot: int(w._potency), str: STR[int(w._striking)] || '', runes: (w._propertyRunes || []).map(r => (r && (r.name_en || enOf(r.name) || r.name)) || '').filter(Boolean) });
+    });
+    (st.equip || []).forEach((e, idx) => {
+      if (!e || !e.name) return;
+      if (e._type === 'weapon') return;                       // 무기 탭 카드에서 처리
+      if (e._isRune) { if (e._attachedTo == null) { const n = itemEn(e); if (n) gear.push({ name: n, qty: int(e.qty) || 1 }); } return; }
+      const name = itemEn(e);
+      if (!name) { warn.push('영문명을 찾지 못한 장비(직접 만든 장비는 내보내지 않습니다): ' + e.name); return; }
+      const d = e._data || {};
+      if (e._type === 'armor') {
+        armor.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'light', worn: !!e._equipped && !st.armorStowed,
+          pot: e._equipped ? int(st.armorPotency) : 0, res: e._equipped ? (RES[int(st.armorResilient)] || '') : '', runes: [] });
+      } else if (e._type === 'shield') {
+        armor.push({ name, qty: int(e.qty) || 1, prof: 'shield', worn: !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: [] });
+      } else {
+        gear.push({ name, qty: int(e.qty) || 1, invested: !!e._invested });
+      }
+    });
+    if ((st.containers || []).length) warn.push('가방 안에 넣은 구성은 내보내지 않습니다. 아이템은 모두 꺼낸 상태로 들어갑니다.');
+    if ((st.pets || []).length) warn.push('동료·사역마는 내보내지 않습니다.');
+    if ((st.formulas || []).length) warn.push('제조식은 내보내지 않습니다.');
+
+    // 주문
+    const casting = { tradition: '', type: '', perDay: [], spells: {}, prepared: {}, focus: { cantrips: [], spells: [] }, innate: [], focusPoints: int(val('fp-max')) };
+    const trad = String((data.spell || {}).tradition || '').toLowerCase();
+    if (TRADS.includes(trad)) casting.tradition = trad;
+    casting.type = (String((data.spell || {}).type || '').toLowerCase() === 'spontaneous') ? 'spontaneous' : 'prepared';
+    const add = (map, lvl, name) => { if (!name) return; (map[lvl] = map[lvl] || []).push(name); };
+    const sp = st.spells || {};
+    (sp.cantrip || []).forEach(s => add(casting.spells, 0, spellEn(s)));
+    (sp.known || []).forEach(s => add(casting.spells, int(s.rank) || 1, spellEn(s)));
+    Object.keys(st.preparedSpells || {}).forEach(k => {
+      const lvl = /^\d+$/.test(k) ? int(k) : (k === 'cantrip' ? 0 : null);
+      if (lvl == null) return;
+      (st.preparedSpells[k] || []).forEach(n => { const e2 = spellEn(n); if (e2) { add(casting.prepared, lvl, e2); if (!(casting.spells[lvl] || []).includes(e2)) add(casting.spells, lvl, e2); } });
+    });
+    (sp.focus || []).forEach(s => {
+      const name = spellEn(s); if (!name) return;
+      let isCantrip = false; try { const d = PF2eSpell.getSpellLegacy(s.id || name); isCantrip = !!(d && d.is_cantrip); } catch (e) {}
+      (isCantrip ? casting.focus.cantrips : casting.focus.spells).push(name);
+    });
+    (sp.innate || []).forEach(s => { const name = spellEn(s); if (name) casting.innate.push({ name, tradition: s.tradition || '', uses: s.uses || '' }); });
+    for (let r = 0; r <= 10; r++) {
+      if (r === 0) { casting.perDay.push(casting.tradition ? int(st.cantripSlots) || 5 : 0); continue; }
+      const v = (st.spellSlots || {})[r];
+      casting.perDay.push(typeof v === 'object' && v ? int(v.max) : int(v));
+    }
+    if (casting.innate.length) warn.push('선천 주문은 내보내지 않습니다. Foundry가 재주·혈통에서 부여하는 것만 들어갑니다.');
+
+    const cur = data.currency || {};
+    return {
+      name: (val('f-name') || '').trim() || '이름 없는 캐릭터', level,
+      cls: cls ? { id: cls.id, en: en(cls), hp: int(cls.hp) } : null,
+      ancestry: anc ? { id: anc.id, en: en(anc), hp: int(anc.hp) } : null,
+      heritage: her ? { id: her.id, en: en(her) } : null,
+      background: bg ? { id: bg.id, en: en(bg) } : null,
+      subclass: sub ? { id: sub.id, en: subclassEn(sub, cls) } : null,
+      deity: deity ? { id: deity.id, en: en(deity) } : null,
+      divineFont: st.divineFont || null, sanctification: st.sanctification || null,
+      featureChoices: Object.keys(st.classFeatureChoices || {}).map(k => st.classFeatureChoices[k]).filter(Boolean)
+        .concat(st.championBlessing ? [st.championBlessing] : []).concat(st.bloodlineExemplar ? [st.bloodlineExemplar] : []),
+      size: st.size || '', keyAbility, abilities,
+      boosts: { ancFixed: b.ancFixed || [], ancFree: b.ancFree || [], ancFlaw: b.ancFlaw || [], bg: b.bg || [], cls: b.cls || null,
+        levels: { 1: b.lv1 || [], 5: b.lv5 || [], 10: b.lv10 || [], 15: b.lv15 || [], 20: b.lv20 || [] } },
+      hpMax: int(val('hp-max')), speed: int(val('speed')),
+      profs, skills, lores, feats, granted,
+      languages: (st.languages || []).slice(),
+      weapons, armor, gear,
+      money: { pp: int(cur.pp), gp: int(cur.gp), sp: int(cur.sp), cp: int(cur.cp) },
+      casting, warnings: warn,
+    };
+  }
+
+  // ═══ 2. 중립 자료 → Pathbuilder 형식 (순수) ═══
+  const SIZE = { tiny: 0, small: 1, medium: 2, large: 3, '초소형': 0, '소형': 1, '중형': 2, '대형': 3 };
+  const SIZE_NAME = ['Tiny', 'Small', 'Medium', 'Large'];
+  function choiceLabel(c) {
+    if (c == null || c === '') return null;
+    const s = String(c);
+    if (SKILL_IDS.includes(s) || ATTRS.includes(s) || TRADS.includes(s)) return cap(s);
+    const f = featById(s); if (f && f.name_en) return f.name_en;
+    return enOf(s) || s;
+  }
+  function toPathbuilder(s) {
+    const lv = s.level;
+    const size = SIZE[String(s.size || '').toLowerCase()] != null ? SIZE[String(s.size || '').toLowerCase()] : 2;
+    const ab = {};
+    ATTRS.forEach(a => { const m = s.abilities[a] || { mod: 0 }; ab[a] = 10 + m.mod * 2 + (m.partial ? 1 : 0); });
+    const up = (arr) => (arr || []).filter(Boolean).map(cap);
+    const levelled = {};
+    Object.keys(s.boosts.levels).forEach(L => { if (int(L) <= lv && (s.boosts.levels[L] || []).length) levelled[L] = up(s.boosts.levels[L]); });
+    ab.breakdown = { ancestryFree: up(s.boosts.ancFree), ancestryBoosts: up(s.boosts.ancFixed), ancestryFlaws: up(s.boosts.ancFlaw),
+      backgroundBoosts: up(s.boosts.bg), classBoosts: s.boosts.cls ? [cap(s.boosts.cls)] : [], mapLevelledBoosts: levelled };
+
+    const conMod = (s.abilities.con || { mod: 0 }).mod;
+    const baseHp = (s.ancestry ? s.ancestry.hp : 0) + ((s.cls ? s.cls.hp : 0) + conMod) * lv;
+    const prof = Object.assign({}, s.profs); delete prof.spell;
+    TRADS.forEach(t => { prof['casting' + cap(t)] = (s.casting.tradition === t) ? s.profs.spell : 0; });
+    Object.assign(prof, s.skills);
+
+    const feats = s.feats.map(f => {
+      const row = [f.name, choiceLabel(f.choice), f.type, f.level];
+      if (f.type !== 'Awarded Feat') {
+        const who = f.type === 'Ancestry Feat' ? (s.ancestry ? s.ancestry.en : 'Ancestry') : f.type === 'Class Feat' || f.type === 'Archetype Feat' ? (s.cls ? s.cls.en : 'Class') : f.type.replace(' Feat', '');
+        row.push(who + ' Feat ' + f.level, 'standardChoice', null);
+      }
+      return row;
+    });
+
+    const specials = [];
+    if (s.subclass && s.subclass.en) specials.push(s.subclass.en);
+    if (s.divineFont) specials.push(s.divineFont === 'heal' ? 'Healing Font' : 'Harmful Font');
+    if (s.sanctification) specials.push(s.sanctification === 'holy' ? 'Holy' : 'Unholy');
+    (s.featureChoices || []).forEach(c => { const l = choiceLabel(c); if (l && !specials.includes(l)) specials.push(l); });
+
+    const casters = [];
+    const lists = (map) => Object.keys(map).map(k => ({ spellLevel: int(k), list: map[k].slice() })).sort((a, b) => a.spellLevel - b.spellLevel);
+    if (s.casting.tradition && s.cls) {
+      casters.push({ name: s.cls.en, magicTradition: s.casting.tradition, spellcastingType: s.casting.type, ability: s.keyAbility, proficiency: s.profs.spell,
+        focusPoints: 0, innate: false, perDay: s.casting.perDay.slice(), spells: lists(s.casting.spells), prepared: lists(s.casting.prepared), blendedSpells: [] });
+    }
+    const focus = {};
+    if (s.casting.focus.cantrips.length || s.casting.focus.spells.length) {
+      const t = s.casting.tradition || 'divine';
+      focus[t] = {}; focus[t][s.keyAbility || 'cha'] = { abilityBonus: (s.abilities[s.keyAbility] || { mod: 0 }).mod, proficiency: s.profs.spell || 2, itemBonus: 0,
+        focusCantrips: s.casting.focus.cantrips.slice(), focusSpells: s.casting.focus.spells.slice() };
+    }
+
+    return {
+      name: s.name, class: s.cls ? s.cls.en : '', dualClass: null, level: lv,
+      ancestry: s.ancestry ? s.ancestry.en : '', heritage: s.heritage ? s.heritage.en : '', background: s.background ? s.background.en : '',
+      alignment: 'N', gender: 'Not set', age: 'Not set', deity: s.deity ? s.deity.en : 'Not set',
+      size, sizeName: SIZE_NAME[size], keyability: s.keyAbility,
+      languages: s.languages.map(cap), rituals: [], resistances: [], inventorMods: [],
+      abilities: ab,
+      attributes: { ancestryhp: s.ancestry ? s.ancestry.hp : 0, classhp: s.cls ? s.cls.hp : 0, bonushp: Math.max(0, s.hpMax - baseHp), bonushpPerLevel: 0, speed: s.speed, speedBonus: 0 },
+      proficiencies: prof, mods: {},
+      feats, specials,
+      lores: s.lores.map(l => [l.name, l.rank]),
+      equipmentContainers: {},
+      equipment: s.gear.map(e => e.invested ? [e.name, e.qty, 'Invested'] : [e.name, e.qty]),
+      specificProficiencies: { trained: [], expert: [], master: [], legendary: [] },
+      weapons: s.weapons.map(w => ({ name: w.name, qty: w.qty, prof: w.prof, die: w.die, pot: w.pot, str: w.str, mat: null, display: w.name, runes: w.runes, damageType: w.damageType, extraDamage: [], increasedDice: false, isInventor: false })),
+      money: s.money,
+      armor: s.armor.map(a => ({ name: a.name, qty: a.qty, prof: a.prof, pot: a.pot, res: a.res, mat: null, display: a.name, worn: a.worn, runes: a.runes })),
+      spellCasters: casters, focusPoints: s.casting.focusPoints, focus,
+      formula: [], pets: [], familiars: [],
+    };
+  }
+
+  // ═══ 3. 내보내기 ═══
+  function build() {
+    const snap = snapshot();
+    const ver = (document.querySelector('script[src*="cs_export.js"]') || { src: '' }).src.split('?v=')[1] || '';
+    return { json: { success: true, build: toPathbuilder(snap), pathforge: { version: ver, exportedAt: new Date().toISOString(), granted: snap.granted.map(x => x.slug || x.name), warnings: snap.warnings } }, warnings: snap.warnings, snapshot: snap };
+  }
+  function download() {
+    try {
+      if (typeof catalogsReady === 'function' && !catalogsReady()) { alert('자료를 불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요.'); return; }
+      const out = build();
+      if (!out.json.build.class || !out.json.build.ancestry) { alert('혈통과 클래스를 먼저 골라 주세요.'); return; }
+      const blob = new Blob([JSON.stringify(out.json, null, 1)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'pathforge_' + String(out.json.build.name).replace(/[^\w가-힣]+/g, '_') + '_foundry.json';
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+      if (typeof closeGearMenu === 'function') closeGearMenu();
+      const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 Pathmuncher 버튼 → 「JSON 파일」에서 이 파일을 고르면 됩니다.';
+      alert(out.warnings.length ? head + '\n\n확인할 점\n· ' + out.warnings.join('\n· ') : head);
+    } catch (e) { alert('내보내기 실패: ' + e.message); }
+  }
+
+  root.PFExport = { snapshot, toPathbuilder, build, download, _enOf: enOf };
+})(typeof window !== 'undefined' ? window : globalThis);
