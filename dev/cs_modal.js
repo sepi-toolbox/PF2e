@@ -1494,6 +1494,54 @@ function _onGrowthBloodlineExemplar(val) {
   if (typeof recalcAll === 'function') recalcAll();   // 전통/2번째 기술 재파생 + renderGrowthPlan/save
 }
 
+// ── 재주·특성이 요구하는 선택 (계산 코어 sheet.choices) ──
+//   전용 칸(서브클래스·신격·기술 훈련 등)이나 재주 선택 창에서 이미 답한 것은 여기 나오지 않는다.
+//   아직 답이 없는 것과, 여기서 답한 것만 보인다. 답은 state.coreChoices[항목 열쇠][선택 이름]에 둔다(출처 기준).
+function _coreChoiceAnswered(c) {
+  const m = state.coreChoices && state.coreChoices[c.key];
+  return !!(m && m[c.flag] != null);
+}
+function _growthCoreChoicesHtml(lv) {
+  if (typeof PFBridge === 'undefined' || typeof PFCore === 'undefined') return '';
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  if (!S || !Array.isArray(S.choices)) return '';
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  let out = '';
+  for (const c of S.choices) {
+    const cl = Math.max(1, c.level || 0);
+    if (cl !== lv) continue;
+    const mine = _coreChoiceAnswered(c);
+    if (c.how != null && !mine) continue;
+    const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
+    const need = c.value == null ? ' <span class="gcf-need">선택 필요</span>' : '';
+    const head = `<div class="gcf-choice-label">${esc(c.itemName)} · ${esc(prompt)}${need}</div>`;
+    let opts = null; try { opts = PFCore.optionsFor(S, c.index); } catch (e) { opts = null; }
+    let body;
+    if (!opts) {
+      body = `<input type="text" class="gcf-choice-sel" style="cursor:text;" value="${esc(c.value)}" placeholder="직접 입력" onchange="_onCoreChoice(${c.index}, this.value, true)">`;
+    } else if (!opts.length) {
+      body = `<select class="gcf-choice-sel" disabled><option>고를 수 있는 것이 없습니다 (앞선 선택을 먼저 하세요)</option></select>`;
+    } else {
+      const cur = JSON.stringify(c.value);
+      const o = opts.map((x, i) => `<option value="${i}"${JSON.stringify(x.value) === cur ? ' selected' : ''}>${esc(x.label)}</option>`).join('');
+      body = `<select class="gcf-choice-sel" onchange="_onCoreChoice(${c.index}, this.value)"><option value="">— 선택 —</option>${o}</select>`;
+    }
+    out += `<div class="gcf-choice core-choice">${head}${body}</div>`;
+  }
+  return out ? `<div class="growth-core-choices">${out}</div>` : '';
+}
+function _onCoreChoice(index, val, isText) {
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  const c = S && S.choices[index]; if (!c) return;
+  if (!state.coreChoices) state.coreChoices = {};
+  const m = state.coreChoices[c.key] || (state.coreChoices[c.key] = {});
+  if (val === '' || val == null) delete m[c.flag];
+  else if (isText) m[c.flag] = String(val).trim();
+  else { const opts = PFCore.optionsFor(S, index) || []; const o = opts[+val]; if (!o) return; m[c.flag] = o.value; }
+  if (!Object.keys(m).length) delete state.coreChoices[c.key];
+  if (typeof recalcAll === 'function') recalcAll();   // 다시 계산 + 성장 계획 다시 그림 + 저장
+}
+
 // 성장플랜 클래스특성 박스 아코디언 토글
 function _toggleGcfInline(headEl) {
   const box = headEl.closest('.gcf-box'); if (!box) return;
@@ -1713,6 +1761,7 @@ function renderGrowthPlan() {
     // 클래스/서브클래스 특성 = 레벨 하단에 아코디언으로(예시 레이아웃)
     // 특성 그룹 순서: 클래스 특성 → 혈통/종족 기반 특성(시야) → 배경 기반 특성.
     if (_featBoxes || _ancestryFeatBoxes || _bgFeatBoxes) html += `<div class="growth-feats-section">${_featBoxes}${_ancestryFeatBoxes}${_bgFeatBoxes}</div>`;
+    html += _growthCoreChoicesHtml(lv);   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
   }
 
   container.innerHTML = html;
@@ -6461,6 +6510,7 @@ function updateSpellSlotsForClass() {
 let _actionFilter = 'all';
 let _actionShowLocked = false;  // 행동: 기본=사용 가능한 것만, 체크 시 사용 못하는 것도 표시
 let _condActiveOnly = false;    // 상태이상: 적용 중인 것만
+let _tgActiveOnly = false;      // 효과: 켜진 것만
 
 function setActionFilter(f, btn) {
   _actionFilter = f;
@@ -6472,6 +6522,7 @@ function setActionFilter(f, btn) {
 // 우측 끝 체크박스: 행동 탭이면 "사용 가능한 것만", 상태이상 탭이면 "적용 중인 것만"
 function toggleActionExtraFilter(cb) {
   if (_actionFilter === 'conditions') _condActiveOnly = cb.checked;
+  else if (_actionFilter === 'toggles') _tgActiveOnly = cb.checked;
   else _actionShowLocked = cb.checked;
   renderActions();
 }
@@ -6486,11 +6537,72 @@ function _syncActionExtraFilter() {
     lbl.textContent = '적용 중인 것만';
     cb.checked = _condActiveOnly;
     if (wrap) wrap.title = '적용 중인 상태이상만 표시';
+  } else if (_actionFilter === 'toggles') {
+    lbl.textContent = '켜진 것만';
+    cb.checked = _tgActiveOnly;
+    if (wrap) wrap.title = '지금 켜져 있는 효과만 표시';
   } else {
     lbl.textContent = '사용 못하는 것도 보기';
     cb.checked = _actionShowLocked;
     if (wrap) wrap.title = '재주·유산·숙련이 없어 아직 못 쓰는 행동도 표시';
   }
+}
+
+// ── 효과 탭: 재주·특성이 주는 켜고 끄는 효과 (계산 코어 sheet.toggles) ──
+//   켜면 그 효과가 수치(명중·피해·AC 등)에 바로 들어간다. 매일 고르는 것(임시 숙련 등)은 고르기만 한다.
+function _coreToggleList() {
+  if (typeof PFBridge === 'undefined') return [];
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  return ((S && S.toggles) || []).filter(t => t.available);
+}
+function _syncToggleDot() {
+  const b = document.getElementById('af-toggles-btn'); if (!b) return;
+  const list = _coreToggleList();
+  b.style.display = list.length ? '' : 'none';
+  b.classList.toggle('has-on', list.some(t => t.on && !t.always));
+}
+function _coreTogglesHtml() {
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const list = _coreToggleList().filter(t => !_tgActiveOnly || t.on);
+  if (!list.length) return `<div style="padding:16px;color:var(--text2);font-size:12px;text-align:center;">${_tgActiveOnly ? '켜진 효과가 없습니다.' : '켜고 끌 효과가 없습니다.'}</div>`;
+  let html = '<div class="actions-grid">';
+  for (const t of list) {
+    const fd = (typeof PF2eFeat !== 'undefined' && PF2eFeat.getFeatLegacy) ? PF2eFeat.getFeatLegacy(t.item) : null;
+    const ico = (fd && typeof iconImg === 'function' && iconImg('feat', fd)) || '<span class="item-icon" style="display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--bg4);">✦</span>';
+    const opt = esc(t.option);
+    const picks = t.suboptions || [];
+    let status = '';
+    if (t.always) status = `<span style="font-size:10px;color:var(--text2);flex-shrink:0;">${picks.length ? '매일 선택' : '항상 적용'}</span>`;
+    else if (t.on) status = `<span style="font-size:10px;color:var(--accent);font-weight:700;flex-shrink:0;">켜짐</span>`;
+    let sub = '';
+    if (picks.length && (t.always || t.on)) {
+      if (picks.length === 1 && !t.always) sub = `<div class="action-summary">${esc(picks[0].label)}</div>`;
+      else sub = `<select class="tg-sub" onclick="event.stopPropagation()" onchange="event.stopPropagation();_onCoreToggleSub('${opt}', this.value)">`
+        + (t.always ? '<option value="">— 선택 —</option>' : '')
+        + picks.map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('') + `</select>`;
+    }
+    const second = t.label !== t.itemName ? `<div class="action-name-en">${esc(t.itemName)}</div>` : '';
+    const click = t.always ? '' : ` onclick="_onCoreToggle('${opt}')"`;
+    html += `<div class="action-card cond-card tg-card${t.on && !t.always ? ' on' : ''}" style="${t.always ? 'cursor:default;' : 'cursor:pointer;'}${t.on || t.always ? '' : 'opacity:0.75;'}"${click}>
+      <div class="action-card-head">${ico}
+        <div style="flex:1;min-width:0;"><div class="action-name-ko">${esc(t.label)}</div>${second}</div>
+        ${status}
+      </div>${sub}
+    </div>`;
+  }
+  return html + '</div>';
+}
+function _onCoreToggle(option) {
+  const t = _coreToggleList().find(x => x.option === option); if (!t || t.always) return;
+  if (!state.coreToggles) state.coreToggles = {};
+  state.coreToggles[option] = !t.on;
+  _afterCondChange();
+}
+function _onCoreToggleSub(option, val) {
+  const lf = (typeof PFBridge !== 'undefined' && PFBridge.legacyDaily) ? PFBridge.legacyDaily(option) : null;
+  if (lf) state[lf] = val || null;
+  else { if (!state.coreToggles) state.coreToggles = {}; if (val) state.coreToggles[option + ':sub'] = val; else delete state.coreToggles[option + ':sub']; }
+  _afterCondChange();
 }
 
 // ── 상태이상 탭: 카드 클릭으로 on/off, 수치형은 스테퍼로 횟수 증감 ──
@@ -6561,6 +6673,9 @@ function renderActions() {
   if (!container) return;
 
   _syncActionExtraFilter();
+
+  _syncToggleDot();
+  if (_actionFilter === 'toggles') { container.innerHTML = _coreTogglesHtml(); return; }
 
   // Conditions reference tab — 행동 카드 형식 + FVTT 상태이상 아이콘
   if (_actionFilter === 'conditions') {

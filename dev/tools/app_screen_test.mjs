@@ -4,23 +4,48 @@
 //   node tools/app_screen_test.mjs [--id fighter-05] [--legacy] [--rows] [--answers]
 //   --legacy   계산 코어를 끄고(?core=0) 옛 계산으로 표시한 화면을 잰다 (비교용)
 //   --answers  앱이 묻지 않는 선택에 Foundry 쪽 답을 넣는다 (state.coreChoices)
+//   --ui       같은 답을 빌더의 선택 칸(_onCoreChoice)으로 하나씩 고른다 — 화면에서 고를 수 있는지까지 확인
 import fs from 'fs'; import path from 'path';
 import { launch, openPage, HERE } from './oracle/lib.mjs';
 import { compare, summarize, printSummary, applyExceptions } from './oracle/compare.mjs';
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : (process.argv[i + 1] || true); };
-const only = arg('--id'), legacy = process.argv.includes('--legacy'), withAnswers = process.argv.includes('--answers');
+const only = arg('--id'), legacy = process.argv.includes('--legacy'), viaUi = process.argv.includes('--ui'), withAnswers = viaUi || process.argv.includes('--answers');
 const G = path.join(HERE, 'golden');
 const EXC = JSON.parse(fs.readFileSync(path.join(HERE, 'exceptions.json'), 'utf8')).exceptions;
 const files = fs.readdirSync(G).filter(x => x.endsWith('.json') && (!only || only === true || x.startsWith(only))).sort();
 
 const b = await launch(); const { p, log } = await openPage(b, legacy ? '?core=0' : '');
-const read = async (save, answers) => p.evaluate(async (save, answers) => {
+const read = async (save, answers) => p.evaluate(async (save, answers, viaUi) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   if (typeof _resetSheetForSwitch === 'function') _resetSheetForSwitch();   // 앞 캐릭터의 잔상 제거(앱이 시트를 바꿀 때 하는 것과 같다)
   loadData(JSON.parse(JSON.stringify(save)));
   await sleep(120);
   state.conditions = {};                       // 표본 저장본에 남은 빈사·무의식(옛 버그)을 걷는다
-  if (answers) state.coreChoices = answers;
+  const uiMiss = [];
+  if (answers && !viaUi) state.coreChoices = answers;
+  if (answers && viaUi) {
+    recalcAll();
+    for (let n = 0; n < 40; n++) {
+      const S = PFBridge.current(); if (!S) break; let moved = false;
+      for (const c of S.choices) {
+        if (c.how != null) continue;
+        const a = answers[c.item] && answers[c.item][c.flag]; if (a == null) continue;
+        const opts = PFCore.optionsFor(S, c.index);
+        if (!opts) { _onCoreChoice(c.index, String(a), true); moved = true; break; }
+        const i = opts.findIndex(o => JSON.stringify(o.value) === JSON.stringify(a) || o.slug === a);
+        if (i < 0) { if (!uiMiss.includes(c.item + '.' + c.flag)) uiMiss.push(c.item + '.' + c.flag); continue; }
+        _onCoreChoice(c.index, String(i)); moved = true; break;   // 답하면 목록이 바뀌므로 처음부터 다시
+      }
+      if (!moved) break;
+    }
+    // 매일 고르는 것(임시 숙련 등)은 효과 칸에서 고른다
+    const camel = t => String(t).replace(/-([a-z0-9])/g, (m, c) => c.toUpperCase());
+    for (const t of ((PFBridge.current() || {}).toggles || [])) {
+      if (!t.always || !t.suboptions.length || t.sub != null) continue;
+      const a = answers[t.item] && answers[t.item][camel(t.option)]; if (a == null) continue;
+      if (t.suboptions.some(o => o.value === a)) _onCoreToggleSub(t.option, a); else uiMiss.push(t.item + '.' + t.option);
+    }
+  }
   try { buildConditions(); } catch (e) {}
   recalcAll(); await sleep(60); recalcAll();
   const el = id => document.getElementById(id);
@@ -37,9 +62,9 @@ const read = async (save, answers) => p.evaluate(async (save, answers) => {
   s.strikes = {}; (state.weapons || []).forEach(w => { const slug = w._dbData && w._dbData.id; if (!slug) return; let hit = null, dmg = null; try { hit = calcWeaponHit(w); } catch (e) {} try { dmg = calcWeaponDamage(w).str; } catch (e) {} s.strikes[slug] = { mod: hit, dmg }; });
   s.lores = Array.from(document.querySelectorAll('#lore-list .skill-row')).map(r => ({ rank: 'UTEML'.indexOf(r.querySelector('.prof-rank-badge').textContent.trim()), mod: parseInt(r.querySelector('.skill-total').textContent.replace('+', ''), 10), name: r.querySelector('.skill-name').textContent.trim() }));
   s.sensesText = (el('char-senses') || {}).textContent || ''; s.bulk = (el('bulk-total') || {}).textContent; s.size = (el('char-size') || {}).textContent;
-  s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [] } : null;
+  s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [], uiMiss } : null;
   return s;
-}, save, answers);
+}, save, answers, viaUi);
 
 const all = [], keyCount = {}; let coreOff = 0; const t0 = Date.now();
 for (const f of files) {
@@ -47,6 +72,7 @@ for (const f of files) {
   let answers = null;
   if (withAnswers) { answers = {}; for (const c of (g.foundry.choices || [])) { const i = c.indexOf('='); try { answers[c.slice(0, i)] = JSON.parse(c.slice(i + 1)); } catch (e) {} } }
   let s; try { s = await read(g.save, answers); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
+  if (s.core && s.core.uiMiss && s.core.uiMiss.length) console.log('  ⚠', g.id, '화면에서 고를 수 없던 선택:', s.core.uiMiss.join(', '));
   if (!legacy && !(s.core && s.core.has)) { coreOff++; console.log('  ⚠', g.id, '계산 코어가 돌지 않음', s.core && s.core.err ? String(s.core.err).slice(0, 300) : ''); }
   // 주문 슬롯·감각·언어 등은 코어 대조가 본다. 여기서는 화면 칸으로 읽을 수 있는 항목만.
   s.casting.forEach(c => { c.slots = g.app.casting[0] ? g.app.casting[0].slots : {}; });

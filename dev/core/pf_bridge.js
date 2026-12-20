@@ -19,6 +19,16 @@
   let enabled = !/[?&]core=0(&|$)/.test((root.location && root.location.search) || '');
   let sheet = null, doc = null, key = null, lastErr = null, inPass = false, busy = false;
   const painted = {}, legacyVal = {};
+  const VER = (function () { try { const m = /[?&]v=([^&]+)/.exec(document.currentScript.src); return m ? m[1] : ''; } catch (e) { return ''; } })();
+  let labelsAsked = false;
+  // 선택 문구·선택지 이름의 한글 표. 한 번만 받아 코어에 넘기고, 받은 뒤 다시 그린다.
+  function loadLabels() {
+    if (labelsAsked || typeof fetch !== 'function') return; labelsAsked = true;
+    fetch('data/derived/rule_labels.json' + (VER ? '?v=' + VER : '')).then(r => r.ok ? r.json() : null).then(j => {
+      if (!j || !j.labels) return; PFCore.setLabels(j.labels); key = null;
+      try { if (sheet && typeof recalcAll === 'function') recalcAll(); } catch (e) {}
+    }).catch(() => {});
+  }
   const $ = id => document.getElementById(id);
 
   function ready() {
@@ -31,6 +41,7 @@
   // 화면 상태로 문서를 만들고, 달라졌으면 다시 계산한다.
   function refresh() {
     if (!ready()) { if (!enabled) sheet = null; return sheet; }
+    loadLabels();
     busy = true;
     try {
       const d = PFDoc.fromLegacy(collectData());
@@ -115,7 +126,12 @@
     return out;
   }
 
+  // 매일 고르는 임시 숙련 가운데 옛 휴식 창이 이미 다루는 것: 같은 칸(state.tempSkill…)에 적어 두 곳이 어긋나지 않게 한다.
+  const LEGACY_DAILY = { 'ancestral-longevity': 'tempSkillTrained', 'expert-longevity': 'tempSkillExpert' };
+  const legacyDaily = option => LEGACY_DAILY[option] || null;
+
   root.PFBridge = {
+    legacyDaily,
     refresh, current, begin, paintRanks, end, savedRank, stat, strikeFor, diff, coreRank,
     get enabled() { return enabled; }, set enabled(v) { enabled = !!v; if (!enabled) { begin(); sheet = null; key = null; } },
     get sheet() { return sheet; }, get doc() { return doc; }, get error() { return lastErr; },

@@ -53,7 +53,9 @@
     const e = _labels[key]; return e ? (e.ko || e.en || key) : key;
   }
   const cap = s => String(s).replace(/(^|-)([a-z])/g, (m, a, c) => c.toUpperCase());
-  const uuidOf = d => (d && d._pack && d._id) ? 'Compendium.pf2e.' + d._pack + '.Item.' + d._id : null;
+  // 저장소의 묶음 이름(원본 폴더명) → Foundry 컴펜디엄 이름. Foundry로 내보낼 때도 그대로 쓰이는 주소가 된다.
+  const FVTT_PACK = { feats: 'feats-srd', 'class-features': 'classfeatures', 'ancestry-features': 'ancestryfeatures', equipment: 'equipment-srd', spells: 'spells-srd', actions: 'actionspf2e', conditions: 'conditionitems' };
+  const uuidOf = d => (d && d._pack && d._id) ? 'Compendium.pf2e.' + (FVTT_PACK[d._pack] || d._pack) + '.Item.' + d._id : null;
 
   // ─────────────────────────────── 참조 풀기
   function refItem(ref) {
@@ -203,7 +205,7 @@
     return addItem(A, d, { badge: v, grantedBy: source || null });
   }
   // 선택을 저장하는 키: 슬롯에 넣은 재주는 "슬롯:slug"(같은 재주를 두 번 골라도 따로), 나머지는 slug
-  const choiceKey = inst => (inst.slot ? inst.slot + ':' + inst.slug : inst.slug);
+  const choiceKey = inst => (inst.slot ? inst.slot + ':' + inst.slug : (inst.viaRule ? inst.grantedBy + '>' + inst.slug : inst.slug));
   function choiceOptions(A, inst, rule, C) {
     const ch = rule.choices;
     if (Array.isArray(ch)) return ch.filter(c => !c.predicate || test(A, c.predicate, C)).map(c => ({ value: c.value, label: c.label }));
@@ -224,7 +226,7 @@
     const skillList = opts && opts.length && opts.every(o => SKILLS[o.value]);
     if (v == null && inst.type === 'class' && skillList && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; take(B.answers.classSkills[A._clsSkillIdx++], 'app'); }
     if (v == null && inst.type === 'background' && skillList && B.answers && opts.some(o => o.value === B.answers.backgroundSkill)) take(B.answers.backgroundSkill, 'app');
-    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { inst._legacyUsed = true; take(inst.legacyChoice, 'app'); }
+    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { const lv = legacyValue(A, inst, rule, inst.legacyChoice); if (lv != null) { inst._legacyUsed = true; take(lv, 'app'); } }
     if (v == null && opts && opts.length === 1) take(opts[0].value, 'single');
     A.choices.push({ inst, rule, flag, value: v == null ? null : v, how });
     if (v == null) { A.ledger.unanswered.push({ item: inst.slug, key: choiceKey(inst), flag, prompt: L(rule.prompt) || null, options: opts ? opts.map(o => o.value) : (typeof ch === 'string' ? ch : (tags.length ? 'tag:' + tags.join(',') : 'filter')) }); return; }
@@ -248,7 +250,8 @@
     if (d.type === 'condition') { addCondition(A, d.system.slug, null, inst.slug); return 'done'; }
     if (rule.allowDuplicate === false && A.items.some(i => i.doc === d)) return 'done';
     if (d.system.slug === 'additional-lore' && inst.type === 'feat') inst.grantsAdditionalLore = true;
-    const g = addItem(A, d, { grantedBy: inst.slug, level: inst.level, given: (A.B.choices && A.B.choices[d.system.slug]) || {} });
+    const bc = A.B.choices || {}, gs = d.system.slug;
+    const g = addItem(A, d, { grantedBy: inst.slug, viaRule: true, level: inst.level, given: Object.assign({}, bc[gs], bc[inst.slug + '>' + gs]), legacyChoice: bc[gs] ? bc[gs]._legacy : undefined });
     if (rule.flag) inst.grants[rule.flag] = g;
     return 'done';
   }
@@ -450,10 +453,21 @@
     if (rule.toggleable) {
       let subs = Array.isArray(rule.suboptions) ? rule.suboptions.filter(s => !s.predicate || test(A, s.predicate, C)) : [];
       const so = rule.suboptions; const flag = camel(option);
-      if (so && !Array.isArray(so) && so.config === 'skills') subs = Object.keys(SKILLS).map(k => ({ value: k, label: k })).filter(x => !so.predicate || PF.testPredicate(JSON.parse(JSON.stringify(so.predicate).replace(/\{choice\|value\}/g, x.value)), A.opts) || inst.given[flag] === x.value);
+      const want = typeof tg[option] === 'string' ? tg[option] : (tg[option + ':sub'] || inst.given[flag] || null);
+      const iname = inst.doc.name_ko || inst.doc.name;
+      subs = subs.map(x => ({ value: x.value, label: typeof x.label === 'string' && x.label.indexOf('{item|name}') !== -1 ? iname : x.label }));
+      if (so && !Array.isArray(so) && so.config === 'skills') {
+        // 기술 목록(매일 고르는 임시 숙련 등): 조건은 기술 등급을 보는데, 이 시점엔 등급 옵션이 아직 없다 → 지금까지의 훈련과 예정된 증가로 미리 셈한다
+        const tmp = new Set(A.opts), I = (A.B.skills && A.B.skills.increases) || {}, inc = {};
+        for (const lv in I) if (+lv <= A.level && I[lv]) inc[I[lv]] = (inc[I[lv]] || 0) + 1;
+        for (const k in SKILLS) { const r0 = (A.system.skills[k] && A.system.skills[k].rank) || 0; tmp.add('skill:' + k + ':rank:' + (inc[k] ? Math.max(r0, Math.min(4, (r0 >= 1 ? 1 : 0) + inc[k])) : r0)); }
+        subs = Object.keys(SKILLS).map(k => ({ value: k, label: 'PF2E.Skill.' + cap(k) })).filter(x => x.value === want || !so.predicate || PF.testPredicate(JSON.parse(JSON.stringify(so.predicate).replace(/\{choice\|value\}/g, x.value)), tmp));
+      }
       const on = rule.alwaysActive ? true : (tg[option] != null ? !!tg[option] : rule.value === true);
-      let sub = null; if (subs.length) { const want = typeof tg[option] === 'string' ? tg[option] : (tg[option + ':sub'] || inst.given[flag] || null); const hit = subs.find(s => s.value === want); sub = hit ? hit.value : (so && !Array.isArray(so) ? null : subs[0].value); if (sub != null) inst.sel[flag] = sub; }
-      A.toggles.push({ option, label: rule.label || null, item: inst.slug, itemName: inst.doc.name_ko || inst.doc.name, on: on && predOk, available: predOk, suboptions: subs.map(s => ({ value: s.value, label: s.label })), sub, always: !!rule.alwaysActive, domain: dom || 'all' });
+      const prev = rule.mergeable ? A.toggles.find(t => t.option === option && t.domain === (dom || 'all')) : null;   // 같은 스위치를 여러 재주가 나눠 쓰는 경우(주문형상 등)
+      let sub = null; if (subs.length) { const hit = subs.find(s => s.value === want); sub = hit ? hit.value : ((so && !Array.isArray(so)) || (rule.mergeable && (want != null || (prev && prev.sub != null))) ? null : subs[0].value); if (sub != null) inst.sel[flag] = sub; }
+      if (prev) { for (const x of subs) if (!prev.suboptions.some(y => y.value === x.value)) prev.suboptions.push({ value: x.value, label: x.label }); if (sub != null) prev.sub = sub; prev.available = prev.available || predOk; prev.on = prev.on || (on && predOk); }
+      else A.toggles.push({ option, label: rule.label || null, item: inst.slug, itemName: iname, on: on && predOk, available: predOk, suboptions: subs.map(s => ({ value: s.value, label: s.label })), sub, always: !!rule.alwaysActive, domain: dom || 'all', placement: rule.placement || null });
       if (on && predOk) { set(option); if (sub != null) set(option + ':' + sub); }
       return;
     }
@@ -903,8 +917,16 @@
   const sameVal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const itemOpt = d => ({ value: uuidOf(d) || d.system.slug, label: d.name_ko || d.name, slug: d.system.slug, level: (d.system.level && d.system.level.value) || 0, img: d.img || null });
   // 한 선택의 선택지 전부. null = 목록을 낼 수 없음(직접 입력). 화면이 물을 때만 계산한다(목록이 수천 개일 수 있다).
-  function optionsFor(sheet, index) {
-    const A = sheet && sheet._A, c = A && A.choices[index]; if (!c) return null;
+  function optionsFor(sheet, index) { const A = sheet && sheet._A, c = A && A.choices[index]; return c ? listOptions(A, c) : null; }
+  // 옛 앱이 재주 하나에 값 하나로 적어 둔 선택: 선택지 목록에서 같은 것을 찾아 그 값으로 바꾼다. 목록을 알 수 없으면 그대로, 목록에 없으면 버린다(다시 묻는다).
+  function legacyValue(A, inst, rule, raw) {
+    let list = null; try { list = listOptions(A, { inst, rule, value: null }); } catch (e) { list = null; }
+    if (!list) return raw;
+    const n = x => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s_-]+/g, ''), r = n(raw);
+    const hit = list.find(o => sameVal(o.value, raw)) || list.find(o => typeof o.value !== 'object' && n(o.value) === r) || list.find(o => o.slug && n(o.slug) === r) || list.find(o => n(o.label) === r);
+    return hit ? hit.value : null;
+  }
+  function listOptions(A, c) {
     if (c.text) return null;
     const { inst, rule } = c, C = { A, inst }; let ch = rule.choices;
     if (typeof ch === 'string') {
