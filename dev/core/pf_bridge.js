@@ -71,7 +71,7 @@
     if (id.startsWith('prof-armor-')) { const p = P.defenses[id.slice(11)]; return p ? p.rank || 0 : null; }
     if (id === 'prof-perc') return S.perception.rank;
     if (id === 'prof-classdc') return S.classDC ? S.classDC.rank : null;
-    if (id === 'prof-spatk') return P.spellcasting ? P.spellcasting.rank || 0 : null;
+    if (id === 'prof-spatk') return Math.max(P.spellcasting ? P.spellcasting.rank || 0 : 0, ...(S.casting || []).map(c => c.rank || 0));   // 헌신·집중 주문으로 얻은 숙련 포함
     const sv = SAVE_KEY[id.slice(5)]; return sv ? S.saves[sv].rank : null;
   }
   // 등급 칸에 값이 쓰이는 것을 지켜본다. 옛 코드가 쓴 값은 "옛 코드의 값"으로 적고, 코어가 덮은 표시는 지운다.
@@ -118,7 +118,7 @@
     if (kind === 'classdc') return S.classDC;
     if (kind === 'hp') return S.hp;
     if (kind === 'speed') return S.speeds[id || 'land'] || null;
-    if (kind === 'spell') return S.casting[0] || null;
+    if (kind === 'spell') return (id === 'focus' ? S.casting.find(c => c.source === 'focus') : S.casting.find(c => c.source !== 'focus')) || S.casting[0] || null;
     return null;
   }
   // 무기 카드 → 코어의 타격. 장비 탭 항목과 이어진 카드만 찾는다(손으로 만든 무기는 옛 계산).

@@ -47,7 +47,16 @@
   // ─────────────────────────────── 표시 문구 (data/derived/rule_labels.json: "PF2E.…" 키 → 한글)
   let _labels = null;
   function setLabels(m) { _labels = m || {}; }
-  // 하루 주문 슬롯 표(data/derived/spell_slots.json). 브라우저에서는 다리(pf_bridge)가 넣어 준다.
+  // 본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙(data/derived/rule_supplements.json — 지금은 집중 주문 부여).
+  //   항목의 원래 규칙 뒤에 이어 붙여 읽는다.
+  let _supp = null; const _suppCache = new Map();
+  function setSupplements(j) { _supp = (j && j.rules) || {}; _suppCache.clear(); }
+  function suppData() { if (_supp == null) { _supp = {}; if (isNode) { try { _supp = require('../data/derived/rule_supplements.json').rules || {}; } catch (e) {} } } return _supp; }
+  function rulesOf(d) {
+    const own = (d && d.system && d.system.rules) || []; const sl = d && d.system && d.system.slug; const ex = sl && suppData()[sl];
+    if (!ex) return own; let r = _suppCache.get(d); if (!r) { r = own.concat(ex); _suppCache.set(d, r); } return r;
+  }
+  // 하루 주문 슬롯 표와 주문 시전 항목 자료(data/derived/spell_slots.json). 브라우저에서는 클래스 어댑터가 넣어 준다.
   let _slots = null;
   function setSlots(j) { _slots = j || {}; }
   function slotData() { if (_slots == null) { _slots = {}; if (isNode) { try { _slots = require('../data/derived/spell_slots.json'); } catch (e) {} } } return _slots; }
@@ -205,7 +214,7 @@
     A.items.push(inst);
     itemOptions(A, inst);
     const C = { A, inst };
-    for (const rule of (d.system.rules || [])) {
+    for (const rule of rulesOf(d)) {
       if (rule.key === 'ChoiceSet') resolveChoice(A, inst, rule, C);
       else if (rule.key === 'GrantItem') { if (tryGrant(A, inst, rule, C) === 'pending') A.pending.push({ inst, rule }); }
     }
@@ -324,7 +333,7 @@
   }
   function rulesByPriority(A, pick) {
     const out = [];
-    A.items.forEach((inst, i) => { if (!ruleItemActive(inst)) return; (inst.doc.system.rules || []).forEach((rule, j) => { if (pick(rule)) out.push([inst, rule, rule.priority != null ? rule.priority : (rule.key === 'ActiveEffectLike' ? (AEL_PRIORITY[rule.mode] || 50) : 100), i * 1000 + j]); }); });
+    A.items.forEach((inst, i) => { if (!ruleItemActive(inst)) return; rulesOf(inst.doc).forEach((rule, j) => { if (pick(rule)) out.push([inst, rule, rule.priority != null ? rule.priority : (rule.key === 'ActiveEffectLike' ? (AEL_PRIORITY[rule.mode] || 50) : 100), i * 1000 + j]); }); });
     return out.sort((a, b) => a[2] - b[2] || a[3] - b[3]);
   }
   // 소지품의 규칙은 착용·장비 중일 때만. (투자 필요 여부는 6단계에서 다룬다)
@@ -747,16 +756,60 @@
     const ms = (A.doc.manual && A.doc.manual.speeds) || {};
     for (const k in ms) { const v = parseInt(ms[k], 10) || 0; if (k !== 'land' && v > 0 && (!R.speeds[k] || R.speeds[k].base < v)) R.speeds[k] = { base: v, source: 'manual' }; }
     for (const k in R.speeds) { if (k === 'land') continue; if (R.speeds[k].fromLand) { R.speeds[k].value = R.speeds[k].base; R.speeds[k].mods = []; continue; } const r = stat([k + '-speed', 'all-speeds', 'speed'], [{ slug: 'base', label: '기본', value: R.speeds[k].base }], { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
-    // 주문
+    // 집중 주문: 재주·특성이 주는 것(보탠 규칙 FocusSpell) — 고르는 것은 답한 뒤에 들어온다
+    R.grantedFocus = [];
+    for (const inst of A.items) {
+      if (inst.suppressed) continue;
+      for (const rule of rulesOf(inst.doc)) {
+        if (rule.key !== 'FocusSpell') continue; const C = { A, inst };
+        if (rule.predicate && !test(A, rule.predicate, C)) continue;
+        const u = inject(rule.uuid, C); if (typeof u !== 'string' || u.indexOf('{') !== -1) continue;
+        const d = refItem(u); if (!d) { A.ledger.unresolved.push({ item: inst.slug, key: 'FocusSpell', ref: u }); continue; }
+        if (!R.grantedFocus.some(x => x.slug === d.system.slug)) R.grantedFocus.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, cantrip: ((d.system.traits && d.system.traits.value) || []).includes('cantrip') });
+        A.ledger.applied++;
+      }
+    }
+    const focusSlugs = new Set(R.grantedFocus.map(x => x.slug));
+    for (const sp of ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus : [])) { const k = sp && (sp.id || sp.slug || (typeof sp === 'string' ? sp : null)); if (k) focusSlugs.add(k); else focusSlugs.add('?' + focusSlugs.size); }
+    // 주문 시전 항목: 클래스(슬롯) → 주문 시전 헌신 → 집중 주문만 쓰는 쪽. source 로 구분한다.
     R.casting = [];
-    if (S.proficiencies.spellcasting.rank > 0 && A.class && A.class.doc.casting) {
-      const key = S.details.keyability.value, rank = S.proficiencies.spellcasting.rank; const base = [abilMod(A, key), profMod(A, rank)];
+    const CD = slotData(), own = sl => !!sl && A.items.some(i => i.slug === sl && !i.suppressed);
+    const castEntry = (key, rank, extra) => {
+      const base = [abilMod(A, key), profMod(A, rank)];
       const atk = stat(['spell-attack-roll', 'spell-attack', 'attack-roll', 'attack', key + '-based', 'check', 'all'], base, { quiet: true });
-      const dc = stat(['spell-dc', key + '-based', 'dc', 'all'], [{ slug: 'base', label: '기본', value: 10 }].concat(base));
+      const dc = stat(['spell-dc', key + '-based', 'dc', 'all'], [{ slug: 'base', label: '기본', value: 10 }].concat(base), extra.quiet ? { quiet: true } : undefined);
+      delete extra.quiet;
+      return Object.assign({ ability: key, rank, dc: dc.total, atk: atk.total, mods: dc.mods, slots: null, slotBonus: null, cantrips: null }, extra);
+    };
+    const clsTrad = A.class && A.class.doc.tradition && A.class.doc.tradition !== 'any' ? A.class.doc.tradition : null;
+    if (S.proficiencies.spellcasting.rank > 0 && A.class && A.class.doc.casting) {
       const cst = A.B.casting || {};
       const sl = slotsFor(A.class.slug, A.level, A.B.subclass);
-      R.casting.push({ name: A.class.slug, tradition: cst.tradition || A.class.doc.tradition || null, type: cst.type || A.class.doc.casting || null, ability: key, rank, dc: dc.total, atk: atk.total, mods: dc.mods,
-        slots: sl ? sl.slots : null, slotBonus: sl ? sl.bonus : null, cantrips: sl ? sl.cantrips : null });
+      R.casting.push(castEntry(S.details.keyability.value, S.proficiencies.spellcasting.rank, { name: A.class.slug, source: 'class',
+        tradition: ((CD.traditions || {})[A.B.subclass]) || cst.tradition || clsTrad || null, type: cst.type || A.class.doc.casting || null,
+        slots: sl ? sl.slots : null, slotBonus: sl ? sl.bonus : null, cantrips: sl ? sl.cantrips : null }));
+    }
+    // 주문 시전 헌신: 헌신 재주가 캔트립 2개와 숙련, 기본·전문가·달인 주문 시전 재주가 레벨에 따라 슬롯을 준다
+    for (const ar of (CD.archetypes || [])) {
+      if (!own(ar.dedication) || (A.class && A.class.slug === ar.class)) continue;
+      const AT = CD.archetype || { steps: [], cantrips: 2, prof: {} };
+      const tiers = { basic: own(ar.basic), expert: own(ar.expert), master: own(ar.master) };
+      const slots = {}; for (const st of AT.steps) if (tiers[st.tier] && A.level >= st.level) slots[st.rank] = 1;
+      const bonus = {};
+      if (own(ar.breadth)) { const rk = Object.keys(slots).map(Number).sort((a, b) => b - a).slice(2); for (const r of rk) { slots[r] += 1; bonus[r] = 1; } }
+      const rank = Math.max(S.proficiencies.spellcasting.rank || 0, tiers.master ? (AT.prof.master || 3) : tiers.expert ? (AT.prof.expert || 2) : (AT.prof.dedication || 1));
+      const given = A.items.find(i => i.grantedBy === ar.dedication && (CD.traditions || {})[i.slug]);
+      R.casting.push(castEntry(ar.ability, rank, { name: ar.class, source: 'archetype', dedication: ar.dedication, tradition: ar.tradition || (given ? CD.traditions[given.slug] : null), type: ar.type,
+        slots, slotBonus: bonus, cantrips: AT.cantrips || 2, quiet: R.casting.length > 0 }));
+    }
+    // 집중 주문만 쓰는 쪽(챔피언·레인저·몽크와 그 헌신 등): 집중 주문이 있으면 숙련 이상으로 친다
+    if (focusSlugs.size || S.proficiencies.spellcasting.rank > 0) {
+      for (const f of (CD.focus || [])) {
+        if (!(f.class ? (A.class && A.class.slug === f.class) : own(f.item))) continue;
+        if (!focusSlugs.size && f.item) continue;
+        if (R.casting.some(c => c.ability === f.ability && (c.source === 'focus' || !f.tradition || c.tradition === f.tradition))) continue;
+        R.casting.push(castEntry(f.ability, Math.max(S.proficiencies.spellcasting.rank || 0, 1), { name: f.class || f.item, source: 'focus', tradition: f.tradition || null, type: 'focus', quiet: R.casting.length > 0 }));
+      }
     }
     strikes(A, R);
     // 부피
@@ -776,7 +829,9 @@
     const sn = {}; for (const s of A.synth.senses) { const t = s.type === 'lowLightVision' ? 'low-light-vision' : s.type; const c = sn[t]; if (!c || (s.range || 0) > (c.range || 0) || (c.acuity !== 'precise' && s.acuity === 'precise')) sn[t] = { type: t, acuity: s.acuity || (PRECISE.has(t) ? 'precise' : 'imprecise'), range: s.range || null, source: s.source }; }
     R.senses = Object.values(sn);
     // 집중 점수: 캔트립이 아닌 집중 주문 수만큼, 최대 3
-    let fs = 0; for (const sp of ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus : [])) { const d = PF.ref('spells', sp.id || sp.slug || sp); if (!d || !((d.system.traits && d.system.traits.value) || []).includes('cantrip')) fs++; }
+    let fs = 0; const seenF = new Set();
+    for (const sp of ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus : [])) { const k = sp.id || sp.slug || sp; const d = PF.ref('spells', k); if (d) seenF.add(d.system.slug); if (!d || !((d.system.traits && d.system.traits.value) || []).includes('cantrip')) fs++; }
+    for (const g of (R.grantedFocus || [])) if (!seenF.has(g.slug) && !g.cantrip) fs++;
     R.focus = { max: Math.min(S.resources.focus.cap || 3, (S.resources.focus.max || 0) + fs) };
   }
 
@@ -911,7 +966,7 @@
       abilities: Object.fromEntries(ABILS.map(a => [a, { mod: S.abilities[a].mod, partial: !!A.partial[a] }])),
       keyAbility: S.details.keyability.value,
       hp: R.stats.hp, ac: R.stats.ac, perception: R.stats.perception, initiative: R.stats.initiative, saves: R.saves, classDC: R.stats.classDC || null,
-      skills: R.skills, lores: R.lores, speeds: R.speeds, casting: R.casting, strikes: R.strikes, bulk: R.bulk, focus: R.focus,
+      skills: R.skills, lores: R.lores, speeds: R.speeds, casting: R.casting, strikes: R.strikes, bulk: R.bulk, focus: R.focus, grantedFocus: R.grantedFocus || [],
       senses: R.senses, languages: S.details.languages.value.slice(), size: S.traits.size.value, traits: S.traits.value.slice(),
       resist: R.resist, weak: R.weak, immune: R.immune,
       proficiencies: clone(S.proficiencies), attributes: clone(S.attributes), resources: clone(S.resources),
@@ -1010,7 +1065,7 @@
   function situationViews(A, R) {
     const found = new Set(), tg = (A.doc.play && A.doc.play.toggles) || {};
     const walk = p => { if (typeof p === 'string') { if (/^target:condition:[a-z-]+$/.test(p)) found.add(p); } else if (Array.isArray(p)) p.forEach(walk); else if (p && typeof p === 'object') Object.values(p).forEach(walk); };
-    for (const inst of A.items) { if (inst.suppressed) continue; for (const r of ((inst.doc.system && inst.doc.system.rules) || [])) if (r.predicate) walk(r.predicate); }
+    for (const inst of A.items) { if (inst.suppressed) continue; for (const r of rulesOf(inst.doc)) if (r.predicate) walk(r.predicate); }
     for (const k in tg) if (k.charAt(0) === '@' && tg[k]) found.add(k.slice(1));
     return Array.from(found).sort().map(o => {
       const slug = o.split(':')[2], d = PF.ref('conditions', slug);
@@ -1036,7 +1091,7 @@
       lores: Object.fromEntries(sheet.lores.map(l => [l.name, { mod: l.value, rank: l.rank }])),
       ranks: { fort: sheet.saves.fortitude.rank, ref: sheet.saves.reflex.rank, will: sheet.saves.will.rank, perception: sheet.perception.rank, classDC: sheet.classDC ? sheet.classDC.rank : 0,
         attacks: pick(P.attacks), defenses: pick(P.defenses, ['unarmored', 'light', 'medium', 'heavy']), spellcasting: P.spellcasting.rank },
-      casting: sheet.casting.map(c => ({ dc: c.dc, atk: c.atk, slots: c.slots || {} })),
+      casting: sheet.casting.filter(c => c.source !== 'focus').map(c => ({ dc: c.dc, atk: c.atk, slots: c.slots || {} })),   // 집중 주문만 쓰는 항목은 정답지에 없다
       strikes: Object.fromEntries(sheet.strikes.map(s => [s.slug, { mod: s.mod, dmg: s.dmg }])),
       senses: sheet.senses.map(sense), languages: sheet.languages, size: sheet.size, focus: sheet.focus.max,
       resist: sheet.resist.map(x => x.type + ':' + x.value), weak: sheet.weak.map(x => x.type + ':' + x.value), immune: sheet.immune.map(x => x.type),
@@ -1044,7 +1099,7 @@
     };
   }
 
-  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, setSlots, slotsFor, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
+  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, setSlots, slotsFor, setSupplements, slotData, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
   root.PFCore = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

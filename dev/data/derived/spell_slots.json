@@ -1,4 +1,211 @@
 {
+ "traditions": {
+  "ancestors": "divine",
+  "battle": "divine",
+  "bones": "divine",
+  "cosmos": "divine",
+  "flames": "divine",
+  "life": "divine",
+  "lore": "divine",
+  "tempest": "divine",
+  "bloodline-aberrant": "occult",
+  "bloodline-angelic": "divine",
+  "bloodline-demonic": "divine",
+  "bloodline-diabolic": "divine",
+  "bloodline-elemental": "primal",
+  "bloodline-fey": "primal",
+  "bloodline-hag": "occult",
+  "bloodline-imperial": "arcane",
+  "bloodline-undead": "divine",
+  "faiths-flamekeeper": "divine",
+  "silence-in-snow": "primal",
+  "spinner-of-threads": "occult",
+  "starless-shadow": "occult",
+  "the-inscribed-one": "arcane",
+  "the-resentment": "occult",
+  "wilding-steward": "primal"
+ },
+ "archetype": {
+  "cantrips": 2,
+  "source": "Player Core, Spellcasting Archetypes",
+  "steps": [
+   {
+    "tier": "basic",
+    "level": 4,
+    "rank": 1
+   },
+   {
+    "tier": "basic",
+    "level": 6,
+    "rank": 2
+   },
+   {
+    "tier": "basic",
+    "level": 8,
+    "rank": 3
+   },
+   {
+    "tier": "expert",
+    "level": 12,
+    "rank": 4
+   },
+   {
+    "tier": "expert",
+    "level": 14,
+    "rank": 5
+   },
+   {
+    "tier": "expert",
+    "level": 16,
+    "rank": 6
+   },
+   {
+    "tier": "master",
+    "level": 18,
+    "rank": 7
+   },
+   {
+    "tier": "master",
+    "level": 20,
+    "rank": 8
+   }
+  ],
+  "prof": {
+   "dedication": 1,
+   "expert": 2,
+   "master": 3
+  },
+  "breadth": "가장 높은 두 랭크를 뺀 각 랭크에 +1"
+ },
+ "archetypes": [
+  {
+   "class": "bard",
+   "dedication": "bard-dedication",
+   "basic": "basic-bard-spellcasting",
+   "expert": "expert-bard-spellcasting",
+   "master": "master-bard-spellcasting",
+   "breadth": "occult-breadth",
+   "ability": "cha",
+   "tradition": "occult",
+   "type": "spontaneous"
+  },
+  {
+   "class": "cleric",
+   "dedication": "cleric-dedication",
+   "basic": "basic-cleric-spellcasting",
+   "expert": "expert-cleric-spellcasting",
+   "master": "master-cleric-spellcasting",
+   "breadth": "divine-breadth",
+   "ability": "wis",
+   "tradition": "divine",
+   "type": "prepared"
+  },
+  {
+   "class": "druid",
+   "dedication": "druid-dedication",
+   "basic": "basic-druid-spellcasting",
+   "expert": "expert-druid-spellcasting",
+   "master": "master-druid-spellcasting",
+   "breadth": "primal-breadth",
+   "ability": "wis",
+   "tradition": "primal",
+   "type": "prepared"
+  },
+  {
+   "class": "oracle",
+   "dedication": "oracle-dedication",
+   "basic": "basic-oracle-spellcasting",
+   "expert": "expert-oracle-spellcasting",
+   "master": "master-oracle-spellcasting",
+   "breadth": "mysterious-breadth",
+   "ability": "cha",
+   "tradition": "divine",
+   "type": "spontaneous"
+  },
+  {
+   "class": "sorcerer",
+   "dedication": "sorcerer-dedication",
+   "basic": "basic-sorcerer-spellcasting",
+   "expert": "expert-sorcerer-spellcasting",
+   "master": "master-sorcerer-spellcasting",
+   "breadth": "bloodline-breadth",
+   "ability": "cha",
+   "tradition": null,
+   "type": "spontaneous"
+  },
+  {
+   "class": "witch",
+   "dedication": "witch-dedication",
+   "basic": "basic-witch-spellcasting",
+   "expert": "expert-witch-spellcasting",
+   "master": "master-witch-spellcasting",
+   "breadth": "patrons-breadth",
+   "ability": "int",
+   "tradition": null,
+   "type": "prepared"
+  },
+  {
+   "class": "wizard",
+   "dedication": "wizard-dedication",
+   "basic": "basic-wizard-spellcasting",
+   "expert": "expert-wizard-spellcasting",
+   "master": "master-wizard-spellcasting",
+   "breadth": "arcane-breadth",
+   "ability": "int",
+   "tradition": "arcane",
+   "type": "prepared"
+  }
+ ],
+ "focus": [
+  {
+   "item": "beastmaster-dedication",
+   "ability": "cha",
+   "tradition": "primal"
+  },
+  {
+   "item": "blessed-one-dedication",
+   "ability": "cha",
+   "tradition": "divine"
+  },
+  {
+   "class": "champion",
+   "ability": "cha",
+   "tradition": "divine",
+   "source": "devotion-spells"
+  },
+  {
+   "item": "champion-dedication",
+   "ability": "cha",
+   "tradition": "divine"
+  },
+  {
+   "item": "eldritch-archer-dedication",
+   "ability": "cha",
+   "tradition": null
+  },
+  {
+   "class": "monk",
+   "ability": "wis",
+   "tradition": null,
+   "source": "ki-spells"
+  },
+  {
+   "item": "monk-dedication",
+   "ability": "wis",
+   "tradition": null
+  },
+  {
+   "class": "ranger",
+   "ability": "wis",
+   "tradition": "primal",
+   "source": "warden-spells"
+  },
+  {
+   "item": "ranger-dedication",
+   "ability": "wis",
+   "tradition": "primal"
+  }
+ ],
  "note": "클래스별 하루 주문 슬롯. tools/derive/build_spell_slots.mjs 가 클래스 주문 시전 특성의 본문(1레벨 슬롯 수)에서 만든다. 손으로 고치지 말 것.",
  "rules": [
   {

@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.335').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.336').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2419,18 +2419,50 @@ function recalcAll() {
 //   저장(spell.tradition)·계산 코어·Foundry 내보내기가 모두 이 칸 하나를 읽는다.
 function syncSpellTraditionFromSubclass() {
   const cls = state.selectedClass, sub = state.selectedSubclass;
-  if (!cls || !cls.casting || !sub || !sub.tradition || sub.class_id !== cls.id) return false;
-  const el = document.getElementById('spell-tradition'); if (!el || el.value === sub.tradition) return false;
-  el.value = sub.tradition; return el.value === sub.tradition;
+  if (!cls || !cls.casting || !sub || sub.class_id !== cls.id) return false;
+  const t = _subclassTradition(); if (!t) return false;
+  const el = document.getElementById('spell-tradition'); if (!el || el.value === t) return false;
+  el.value = t; return el.value === t;
 }
 // 하루 주문 슬롯을 표(클래스·레벨·서브클래스)와 맞춘다. 학파를 고른 직후나 옛 저장을 연 뒤에도 틀어지지 않게 계산 때마다 확인.
 function _syncSpellSlots(force) {
   if (typeof _coreSpellSlots !== 'function' || typeof updateSpellSlotsForClass !== 'function') return;
+  const cls = state.selectedClass, pr = castProfile();
+  // 주문 시전 헌신: 전통·준비 방식 칸을 헌신에 맞춘다. 헌신이 사라지면 비운다.
+  if (cls && !cls.casting) {
+    const tEl = document.getElementById('spell-tradition'), yEl = document.getElementById('spell-type');
+    const wantT = pr ? (pr.tradition || '') : '', wantY = pr ? (pr.type || '') : '';
+    if (pr || state._archCast) {
+      if (tEl && tEl.value !== wantT) { tEl.value = wantT; force = true; }
+      if (yEl && yEl.value !== wantY) { yEl.value = wantY; force = true; }
+    }
+    if (!pr && state._archCast) { state._archCast = false; state.spellSlots = {}; state._curriculumSlotRanks = null; if (typeof renderSpells === 'function') renderSpells(); return; }
+    if (pr && !state._archCast) { state._archCast = true; force = true; }
+  }
   const c = _coreSpellSlots(); if (!c) return;
   const cur = state.spellSlots || {}; let diff = !!force;
   for (let r = 1; r <= 10 && !diff; r++) if ((cur[r] || 0) !== (c.slots[r] || 0)) diff = true;
   if (!diff) { const a = Object.keys(c.bonus).join(','), b = Object.keys(state._curriculumSlotRanks || {}).join(','); if (a !== b) diff = true; }
+  if (!diff && pr && pr.source === 'archetype' && (state.cantripSlots || 0) !== (c.cantrips || 2)) diff = true;
   if (diff) updateSpellSlotsForClass();
+}
+
+// 재주·특성이 주는 집중 주문(계산 코어의 grantedFocus)을 집중 주문 목록에 맞춘다. 출처가 사라지면 함께 빠진다.
+//   손으로 넣었거나 다른 경로로 이미 있는 주문은 건드리지 않는다.
+function _syncCoreFocusSpells() {
+  const S = _core(); if (!S || !Array.isArray(S.grantedFocus)) return false;
+  if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
+  const cur = state.spells.focus || (state.spells.focus = []);
+  const want = new Map(S.grantedFocus.map(g => [g.slug, g]));
+  const slugOf = x => (x && (x.id || (typeof spellSlug === 'function' ? spellSlug(x) : null))) || null;
+  let changed = false;
+  for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(slugOf(x))) { cur.splice(i, 1); changed = true; } }
+  const have = new Set(cur.map(slugOf));
+  for (const [slug, g] of want) {
+    if (have.has(slug)) { const x = cur.find(y => slugOf(y) === slug); if (x && x._core && x._source !== g.sourceName) x._source = g.sourceName; continue; }
+    cur.push({ id: slug, name: g.name, _auto: true, _core: g.source, _source: g.sourceName }); changed = true;
+  }
+  return changed;
 }
 
 function _recalcAllBody() {
@@ -2472,7 +2504,9 @@ function _recalcAllBody() {
   renderWeapons();
   renderGrowthPlan();
   if (typeof renderGiftNotice === 'function') renderGiftNotice();   // 재주·클래스가 주는 물건 안내
+  const _focusChanged = _syncCoreFocusSpells();   // 재주·특성이 주는 집중 주문
   _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
+  if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
   // 주문 탭 렌더링 (선천적 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();
@@ -2772,12 +2806,37 @@ function recalcClassDC() {
   document.getElementById('val-classdc').textContent = total;
 }
 
+// 주문 탭의 두 시전 항목(계산 코어가 낸 것): 슬롯으로 시전하는 쪽(클래스·주문 시전 헌신)과 집중 주문 쪽.
+//   집중 주문만 쓰는 클래스(챔피언=매력, 레인저·몽크=지혜)는 클래스 핵심 능력치가 아니라 그 항목의 능력치로 계산한다.
+function castMain() { const S = _core(); return S ? (S.casting.find(c => c.source !== 'focus') || null) : null; }
+function castFocus() { const S = _core(); return S ? (S.casting.find(c => c.source === 'focus') || S.casting[0] || null) : null; }
+// 주문 탭이 슬롯으로 다루는 시전: 클래스가 시전자면 클래스, 아니면 주문 시전 헌신(다중 클래스).
+//   { source:'class'|'archetype', id, name, type, tradition, entry }  — 없으면 null
+function castProfile() {
+  const cls = state.selectedClass;
+  if (cls && cls.casting) {
+    let trad = cls.tradition || '';
+    if ((!trad || trad === 'any') && state.selectedSubclass) trad = _subclassTradition() || '';
+    return { source: 'class', id: cls.id, name: cls.name, type: cls.casting, tradition: trad === 'any' ? '' : trad, entry: castMain() };
+  }
+  const c = castMain(); if (!c || c.source !== 'archetype') return null;
+  let nm = c.name; try { const d = PF2eClass.getClassLegacy(c.name); if (d && d.name) nm = d.name; } catch (e) {}
+  return { source: 'archetype', id: c.name, name: nm + ' 헌신', type: c.type, tradition: c.tradition || '', entry: c };
+}
+function _castParts(c) {
+  if (!c) { const k = getClassKeyAttr(); return { key: k, keyMod: getMod(k), prof: getProfBonus('prof-spatk') }; }
+  const pm = (c.mods || []).find(m => m.type === 'proficiency'), am = (c.mods || []).find(m => m.type === 'ability');
+  return { key: c.ability, keyMod: am ? am.value : getMod(c.ability), prof: pm ? pm.value : 0 };
+}
 function recalcSpellStats() {
   const keyAttr = getClassKeyAttr();
   const prof = getProfBonus('prof-spatk');
-  const _S = _core(), _cst = _S && _S.casting[0];
+  const _main = castMain(), _foc = castFocus(), _cst = _main || _foc;
   const atk = _cst ? _cst.atk : getMod(keyAttr) + prof;
   const dc = _cst ? _cst.dc : 10 + getMod(keyAttr) + prof;
+  const fAtk = _foc ? _foc.atk : atk, fDc = _foc ? _foc.dc : dc;
+  const mp = _castParts(_cst), fp = _castParts(_foc || _cst);
+  const lab = k => k ? k.substring(0, 3).toUpperCase() : '—';
   const atkEl = document.getElementById('val-spatk');
   if (atkEl) atkEl.textContent = fmtBonus(atk);
   const dcEl = document.getElementById('val-spdc');
@@ -2787,28 +2846,27 @@ function recalcSpellStats() {
   if (spDcVal) spDcVal.textContent = dc;
   const spAtkVal = document.getElementById('spell-atk-val');
   if (spAtkVal) spAtkVal.textContent = fmtBonus(atk);
-  // Focus tab mirrors
+  // 집중 주문 탭
   const focusDcEl = document.getElementById('spell-dc-val-focus');
-  if (focusDcEl) focusDcEl.textContent = dc;
+  if (focusDcEl) focusDcEl.textContent = fDc;
   const focusAtkEl = document.getElementById('spell-atk-val-focus');
-  if (focusAtkEl) focusAtkEl.textContent = fmtBonus(atk);
-  // Focus tab breakdown mirrors
+  if (focusAtkEl) focusAtkEl.textContent = fmtBonus(fAtk);
   const fKeyLabel = document.getElementById('spell-key-label-f');
-  if (fKeyLabel) fKeyLabel.textContent = keyAttr ? keyAttr.substring(0,3).toUpperCase() : '—';
+  if (fKeyLabel) fKeyLabel.textContent = lab(fp.key);
   const fKeyVal = document.getElementById('spell-key-val-f');
-  if (fKeyVal) fKeyVal.textContent = getMod(keyAttr);
+  if (fKeyVal) fKeyVal.textContent = fp.keyMod;
   const fProfVal = document.getElementById('spell-prof-val-f');
-  if (fProfVal) fProfVal.textContent = prof;
+  if (fProfVal) fProfVal.textContent = fp.prof;
   const fItemVal = document.getElementById('spell-item-val-f');
   if (fItemVal) fItemVal.textContent = 0;
   renderFpChecks();
   // Breakdown update
   const keyLabel = document.getElementById('spell-key-label');
-  if (keyLabel) keyLabel.textContent = keyAttr ? keyAttr.substring(0,3).toUpperCase() : '—';
+  if (keyLabel) keyLabel.textContent = lab(mp.key);
   const keyVal = document.getElementById('spell-key-val');
-  if (keyVal) keyVal.textContent = getMod(keyAttr);
+  if (keyVal) keyVal.textContent = mp.keyMod;
   const profVal = document.getElementById('spell-prof-val');
-  if (profVal) profVal.textContent = prof;
+  if (profVal) profVal.textContent = mp.prof;
   // TEML badges update
   if (typeof updateSpellTemlBadges === 'function') updateSpellTemlBadges();
   // 방어 탭 미러 업데이트

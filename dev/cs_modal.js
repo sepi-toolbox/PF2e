@@ -2970,7 +2970,7 @@ let _memorizeActiveSlot = null; // {rank, idx}
 
 function openMemorizeModal() {
   // v0.299: 전 시전자가 준비형(클레릭식) → 즉흥(바드/소서러)도 이 모달로 전통 전체 준비.
-  if (!state.selectedClass || !state.selectedClass.casting) return;
+  if (!state.selectedClass || !castProfile()) return;
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'memorize';
@@ -3082,10 +3082,7 @@ function _renderMemorizeDetail() {
     }
   } else if (typeof _allSpells === 'function' && _allSpells().length) {
     // 클레릭/드루이드: 전통 목록 전체에서 선택
-    let trad = state.selectedClass?.tradition || '';
-    if (trad === 'any' && state.selectedSubclass) {
-      trad = (typeof _subclassTradition === 'function' ? _subclassTradition() : state.selectedSubclass.tradition) || trad;
-    }
+    const trad = (castProfile() || {}).tradition || '';   // 클래스·서브클래스 또는 주문 시전 헌신의 전통
     const _deitySet = (typeof deitySpellSlugSet === 'function') ? deitySpellSlugSet() : new Set();  // 신격 주문=전통 무관 편입
     _allSpells().forEach(sp => {
       if (sp.is_focus) return;
@@ -3822,10 +3819,7 @@ function filterSpells() {
   if (!_spells.length) return [];
   const q = document.getElementById('modal-search')?.value.toLowerCase()||'';
   // 위치: 후원자 전통 사용, 그 외: 클래스 전통
-  let classTrad = state.selectedClass?.tradition || '';
-  if (classTrad === 'any' && state.selectedSubclass) {
-    classTrad = (typeof _subclassTradition === 'function' ? _subclassTradition() : state.selectedSubclass.tradition) || classTrad;
-  }
+  const classTrad = (castProfile() || {}).tradition || '';   // 클래스·서브클래스 또는 주문 시전 헌신의 전통
   const pending = typeof _spellSlotPending !== 'undefined' ? _spellSlotPending : null;
   const gPending = typeof _growthSpellPending !== 'undefined' ? _growthSpellPending : null;
   const fPending = typeof _growthFamiliarPending !== 'undefined' ? _growthFamiliarPending : null;
@@ -6484,7 +6478,11 @@ function getClassSpellData() {
 // 지금 클래스·레벨·서브클래스의 하루 주문 슬롯. 계산 코어와 같은 함수(PFCore.slotsFor)를 쓴다 — 표는 data/derived/spell_slots.json.
 //   반환 { slots:{랭크:개수}, bonus:{랭크:덤}, cantrips } — 표가 없는 클래스(6권 밖)는 null.
 function _coreSpellSlots() {
-  const cls = state.selectedClass; if (!cls || !cls.casting) return null;
+  const cls = state.selectedClass; if (!cls) return null;
+  if (!cls.casting) {   // 주문 시전 헌신: 계산 코어가 낸 항목(캔트립 2개 + 기본·전문가·달인 주문 시전 재주의 슬롯)
+    const c = (typeof castMain === 'function') ? castMain() : null;
+    return (c && c.source === 'archetype') ? { slots: c.slots || {}, bonus: {}, cantrips: c.cantrips || 2, archetype: true } : null;
+  }
   if (typeof PFCore === 'undefined' || !PFCore.slotsFor) return null;
   const sub = (state.selectedSubclass && state.selectedSubclass.class_id === cls.id) ? state.selectedSubclass.id : null;
   return PFCore.slotsFor(cls.id, Math.max(1, Math.min(20, getLevel())), sub);
@@ -6493,14 +6491,15 @@ function _coreSpellSlots() {
 function _cantripBonusTotal() { let n = 0; const lv = getLevel(); for (let l = 1; l <= lv; l++) n += _getCantripBonusAtLevel(l); return n; }
 
 function updateSpellSlotsForClass() {
-  if (!state.selectedClass || !state.selectedClass.casting) return;
+  if (!state.selectedClass) return;
   const core = _coreSpellSlots();
+  if (!state.selectedClass.casting && !core) return;
   const data = core ? null : getClassSpellData();
   const lv = getLevel();
   state.spellSlots = state.spellSlots || {};
   if (core) {
     for (let r = 1; r <= 10; r++) state.spellSlots[r] = core.slots[r] || 0;
-    state.cantripSlots = (core.cantrips || 5) + _cantripBonusTotal();
+    state.cantripSlots = core.archetype ? (core.cantrips || 2) : (core.cantrips || 5) + _cantripBonusTotal();
     // 덤 슬롯(위저드 교육과정: 시전할 수 있는 각 랭크에 +1, 그 학파 주문 전용). 통합 이론 학파에는 없다.
     const set = {}; for (const r in core.bonus) set[r] = true;
     state._curriculumSlotRanks = Object.keys(set).length ? set : null;

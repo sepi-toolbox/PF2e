@@ -253,14 +253,19 @@
 
     const casters = [];
     const lists = (map) => Object.keys(map).map(k => ({ spellLevel: int(k), list: map[k].slice() })).sort((a, b) => a.spellLevel - b.spellLevel);
-    if (s.casting.tradition && s.cls) {
-      casters.push({ name: s.cls.en, magicTradition: s.casting.tradition, spellcastingType: s.casting.type, ability: s.keyAbility, proficiency: s.profs.spell,
+    // 계산 코어의 시전 항목이 있으면 능력치·전통·숙련을 거기서 가져온다(주문 시전 헌신, 집중 주문만 쓰는 클래스 포함)
+    const cm = (typeof castMain === 'function') ? castMain() : null, cf = (typeof castFocus === 'function') ? castFocus() : null;
+    const mTrad = (cm && cm.tradition) || s.casting.tradition;
+    if (mTrad && s.cls && (cm || s.casting.tradition)) {
+      let cname = s.cls.en;
+      if (cm && cm.source === 'archetype') { let en = cm.name; try { const d = PF2eData.get('classes', cm.name); if (d) en = d.name_en || d.name; } catch (e) {} cname = 'Archetype ' + en; }
+      casters.push({ name: cname, magicTradition: mTrad, spellcastingType: (cm && cm.type) || s.casting.type, ability: (cm && cm.ability) || s.keyAbility, proficiency: cm ? cm.rank * 2 : s.profs.spell,
         focusPoints: 0, innate: false, perDay: s.casting.perDay.slice(), spells: lists(s.casting.spells), prepared: lists(s.casting.prepared), blendedSpells: [] });
     }
     const focus = {};
     if (s.casting.focus.cantrips.length || s.casting.focus.spells.length) {
-      const t = s.casting.tradition || 'divine';
-      focus[t] = {}; focus[t][s.keyAbility || 'cha'] = { abilityBonus: (s.abilities[s.keyAbility] || { mod: 0 }).mod, proficiency: s.profs.spell || 2, itemBonus: 0,
+      const t = (cf && cf.tradition) || mTrad || 'divine', fk = (cf && cf.ability) || s.keyAbility || 'cha';
+      focus[t] = {}; focus[t][fk] = { abilityBonus: (s.abilities[fk] || { mod: 0 }).mod, proficiency: cf ? cf.rank * 2 : (s.profs.spell || 2), itemBonus: 0,
         focusCantrips: s.casting.focus.cantrips.slice(), focusSpells: s.casting.focus.spells.slice() };
     }
 

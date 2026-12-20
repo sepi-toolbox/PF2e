@@ -1,0 +1,881 @@
+{
+ "note": "본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.",
+ "rows": [
+  {
+   "item": "advanced-qi-spells",
+   "category": "class",
+   "level": 6,
+   "pick": 1,
+   "spells": [
+    "qi-blast",
+    "shrink-the-span"
+   ],
+   "sentence": "You gain [Qi Blast], [Shrink the Span], or another 3rd-rank qi spell you have access to.."
+  },
+  {
+   "item": "advanced-warden",
+   "category": "class",
+   "level": 4,
+   "pick": 1,
+   "spells": [
+    "animal-feature",
+    "enlarge-companion",
+    "hunters-luck",
+    "soothing-mist"
+   ],
+   "sentence": "You gain your choice of one warden spell from the advanced warden spells.."
+  },
+  {
+   "item": "beastmasters-trance",
+   "category": "class",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "beastmaster-trance"
+   ],
+   "sentence": "You gain the focus spell [Beastmaster Trance]."
+  },
+  {
+   "item": "blessed-one-dedication",
+   "category": "class",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "lay-on-hands"
+   ],
+   "sentence": "You gain the [Lay on Hands] devotion spell."
+  },
+  {
+   "item": "blessed-sacrifice",
+   "category": "class",
+   "level": 4,
+   "pick": 0,
+   "spells": [
+    "protectors-sacrifice"
+   ],
+   "sentence": "You gain the [Protector's Sacrifice] domain spell as a devotion spell."
+  },
+  {
+   "item": "cackle",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "cackle"
+   ],
+   "sentence": "You learn the [Cackle] hex.."
+  },
+  {
+   "item": "champions-sacrifice",
+   "category": "class",
+   "level": 12,
+   "pick": 0,
+   "spells": [
+    "champions-sacrifice"
+   ],
+   "sentence": "You can cast the [Champion's Sacrifice] devotion spell.."
+  },
+  {
+   "item": "clinging-shadows-initiate",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "clinging-shadows-stance"
+   ],
+   "sentence": "You gain the [Clinging Shadows Stance] qi spell."
+  },
+  {
+   "item": "composition-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "counter-performance"
+   ],
+   "sentence": "You learn the [Counter Performance] composition spell, protecting against auditory and visual effects..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "counter-perform",
+   "category": "class",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "counter-performance"
+   ],
+   "sentence": "You gain the [Counter Performance] composition spell."
+  },
+  {
+   "item": "devotion-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "shields-of-the-spirit",
+    "lay-on-hands",
+    "touch-of-the-void"
+   ],
+   "sentence": "Choose either [Shields of the Spirit] or a spell based on your deity's divine font ([Lay on Hands] if your deity allows heal , [Touch of the Void] if your deity allows harm ).."
+  },
+  {
+   "item": "fatal-aria",
+   "category": "class",
+   "level": 20,
+   "pick": 0,
+   "spells": [
+    "fatal-aria"
+   ],
+   "sentence": "You learn the [Fatal Aria] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "fortissimo-composition",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "fortissimo-composition"
+   ],
+   "sentence": "You learn the [Fortissimo Composition] spellshape focus spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "grandmaster-qi-spells",
+   "category": "class",
+   "level": 18,
+   "pick": 1,
+   "spells": [
+    "embrace-nothingness",
+    "qi-form"
+   ],
+   "sentence": "You gain [Embrace Nothingness], [Qi Form], or another 9th-rank qi spell you have access to.."
+  },
+  {
+   "item": "harmonize-self",
+   "category": "class",
+   "level": 4,
+   "pick": 0,
+   "spells": [
+    "harmonize-self"
+   ],
+   "sentence": "You gain the [Harmonize Self] qi spell.."
+  },
+  {
+   "item": "heros-defiance",
+   "category": "classfeature",
+   "level": 19,
+   "pick": 0,
+   "spells": [
+    "heros-defiance"
+   ],
+   "sentence": "You gain the [Hero's Defiance] devotion spell.."
+  },
+  {
+   "item": "hex-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "patrons-puppet",
+    "phase-familiar"
+   ],
+   "sentence": "You learn your choice of the [Patron's Puppet] hex or [Phase Familiar] hex, which let you command your familiar or defend it from harm, respectively."
+  },
+  {
+   "item": "hymn-of-healing",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "hymn-of-healing"
+   ],
+   "sentence": "You learn the [Hymn of Healing] composition spell, which imbues your music with rich melodies that help your allies recover from harm..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "impaling-briars",
+   "category": "class",
+   "level": 16,
+   "pick": 0,
+   "spells": [
+    "impaling-briars"
+   ],
+   "sentence": "You gain the [Impaling Briars] order spell.."
+  },
+  {
+   "item": "initiate-warden",
+   "category": "class",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "gravity-weapon",
+    "heal-companion",
+    "magic-hide"
+   ],
+   "sentence": "You gain your choice of one warden spell from these initial warden spells (or another you have access to).."
+  },
+  {
+   "item": "invoke-disaster",
+   "category": "class",
+   "level": 18,
+   "pick": 0,
+   "spells": [
+    "storm-lord"
+   ],
+   "sentence": "You gain the [Storm Lord] order spell.."
+  },
+  {
+   "item": "lesson-of-death",
+   "category": "classfeature",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "curse-of-death"
+   ],
+   "sentence": "You gain the [Curse of Death] hex, and your familiar learns [Raise Dead].."
+  },
+  {
+   "item": "lesson-of-dreams",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "veil-of-dreams"
+   ],
+   "sentence": "You gain the [Veil of Dreams] hex, and your familiar learns [Sleep].."
+  },
+  {
+   "item": "lesson-of-elements",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "elemental-betrayal"
+   ],
+   "sentence": "You gain the [Elemental Betrayal] hex."
+  },
+  {
+   "item": "lesson-of-life",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "life-boost"
+   ],
+   "sentence": "You gain the [Life Boost] hex, and your familiar learns [Spirit Link].."
+  },
+  {
+   "item": "lesson-of-mischief",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "deceivers-cloak"
+   ],
+   "sentence": "You gain the [Deceiver's Cloak] hex, and your familiar learns [Mad Monkeys].."
+  },
+  {
+   "item": "lesson-of-protection",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "blood-ward"
+   ],
+   "sentence": "You gain the [Blood Ward] hex; your familiar learns [Mystic Armor].."
+  },
+  {
+   "item": "lesson-of-renewal",
+   "category": "classfeature",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "restorative-moment"
+   ],
+   "sentence": "You gain the [Restorative Moment] hex, and your familiar learns [Field of Life].."
+  },
+  {
+   "item": "lesson-of-shadow",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "malicious-shadow"
+   ],
+   "sentence": "You gain the [Malicious Shadow] hex, and your familiar learns [Chilling Darkness].."
+  },
+  {
+   "item": "lesson-of-snow",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "personal-blizzard"
+   ],
+   "sentence": "You gain the [Personal Blizzard] hex, and your familiar learns [Wall of Wind].."
+  },
+  {
+   "item": "lesson-of-vengeance",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "needle-of-vengeance"
+   ],
+   "sentence": "You gain the [Needle of Vengeance] hex, and your familiar learns [Phantom Pain].."
+  },
+  {
+   "item": "lingering-composition",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "lingering-composition"
+   ],
+   "sentence": "You learn the [Lingering Composition] focus spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "loremasters-etude",
+   "category": "class",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "loremasters-etude"
+   ],
+   "sentence": "You learn the [Loremaster's Etude] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "master-qi-spells",
+   "category": "class",
+   "level": 16,
+   "pick": 1,
+   "spells": [
+    "medusas-wrath",
+    "touch-of-death"
+   ],
+   "sentence": "You gain [Medusa's Wrath], [Touch of Death], or another 8th-rank qi spell you have access to.."
+  },
+  {
+   "item": "masterful-warden",
+   "category": "class",
+   "level": 6,
+   "pick": 1,
+   "spells": [
+    "ephemeral-tracking",
+    "rangers-bramble"
+   ],
+   "sentence": "You gain your choice of one warden spell from the master warden spells.."
+  },
+  {
+   "item": "ode-to-ouroboros",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "ode-to-ouroboros"
+   ],
+   "sentence": "You learn the [Ode to Ouroboros] composition spell, which enables you to temporarily spare your allies from death..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "peerless-warden",
+   "category": "class",
+   "level": 10,
+   "pick": 1,
+   "spells": [
+    "hunters-vision",
+    "terrain-transposition"
+   ],
+   "sentence": "You gain your choice of one warden spell from the peerless warden spells.."
+  },
+  {
+   "item": "pied-piping",
+   "category": "class",
+   "level": 20,
+   "pick": 0,
+   "spells": [
+    "pied-piping"
+   ],
+   "sentence": "You learn the [Pied Piping] composition spell, which enables you to control the actions of weak-minded individuals..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "primal-summons",
+   "category": "class",
+   "level": 12,
+   "pick": 0,
+   "spells": [
+    "primal-summons"
+   ],
+   "sentence": "You gain the [Primal Summons] order spell.."
+  },
+  {
+   "item": "qi-spells",
+   "category": "class",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "inner-upheaval",
+    "qi-rush"
+   ],
+   "sentence": "You gain [Inner Upheaval], [Qi Rush], or another 1st-rank monk qi spell you have access to.."
+  },
+  {
+   "item": "shadows-web",
+   "category": "class",
+   "level": 14,
+   "pick": 0,
+   "spells": [
+    "shadows-web"
+   ],
+   "sentence": "You gain the [Shadow's Web] qi spell.."
+  },
+  {
+   "item": "soothing-ballad",
+   "category": "class",
+   "level": 14,
+   "pick": 0,
+   "spells": [
+    "soothing-ballad"
+   ],
+   "sentence": "You learn the [Soothing Ballad] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "spectral-advance",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "spectral-advance"
+   ],
+   "sentence": "You gain the [Spectral Advance] devotion spell, which lets you move to an enemy, bypassing hindrances.."
+  },
+  {
+   "item": "symphony-of-the-unfettered-heart",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "symphony-of-the-unfettered-heart"
+   ],
+   "sentence": "You learn the [Symphony of the Unfettered Heart] composition spell, which enables you to protect an ally against incapacitating conditions..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "untamed-form",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "untamed-form"
+   ],
+   "sentence": "You gain the [Untamed Form] order spell, which lets you transform into a variety of shapes that you can expand with druid feats.."
+  },
+  {
+   "item": "wild-winds-initiate",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "wild-winds-stance"
+   ],
+   "sentence": "You gain the [Wild Winds Stance] qi spell.."
+  },
+  {
+   "item": "wind-caller",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "stormwind-flight"
+   ],
+   "sentence": "You gain the [Stormwind Flight] order spell.."
+  },
+  {
+   "item": "wind-jump",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "wind-jump"
+   ],
+   "sentence": "You gain the [Wind Jump] qi spell.."
+  }
+ ],
+ "rules": {
+  "advanced-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.oo7YcRC2gcez81PV"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.Az3PmWnlWSb5ELX9"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "advanced-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.vGEgI8e7AW6FQ3tP"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.8rj45fKzCFcB0fxs"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.GfrKNJ9pNeATiKCc"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.RGBZrVRIEDb2G48h"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "beastmasters-trance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5WM3WjshXgrkVCg6"
+   }
+  ],
+  "blessed-one-dedication": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS"
+   }
+  ],
+  "blessed-sacrifice": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.rQYob0QMJ0I1U2sU"
+   }
+  ],
+  "cackle": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.YVK3JUkPVzHIeGXQ"
+   }
+  ],
+  "champions-sacrifice": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.USM530HlzZ1RMd99"
+   }
+  ],
+  "clinging-shadows-initiate": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.uJXs4M6IeixfPBLc"
+   }
+  ],
+  "counter-perform": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.WILXkjU5Yq3yw10r"
+   }
+  ],
+  "devotion-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ZL97DcoJ8us6EwAF"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.jFmWSIpJGGebim6y"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "grandmaster-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.mau1Olq58ECF0ZPi"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.YDMOqndvYFu3OjA6"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "harmonize-self": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.qJZZdYBdNaWRJFER"
+   }
+  ],
+  "heros-defiance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.uGXWkR2h8q9MRzEM"
+   }
+  ],
+  "hex-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.aq1yonHeYpbaj3XI"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.rMOI8JFJ0nT2mrCF"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "impaling-briars": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.oGV6YdpZLIG4G4gH"
+   }
+  ],
+  "initiate-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.IWUe32Y5k2QFd7YQ"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.KIV2LqzS5KtqOItV"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.u2uSeH6YSbK1ajTy"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "invoke-disaster": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.XYhU3Wi94n1RKxTa"
+   }
+  ],
+  "lesson-of-death": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.nQS4vPm5zprqkzFZ"
+   }
+  ],
+  "lesson-of-dreams": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.NNoKWiWKqJkdD2ln"
+   }
+  ],
+  "lesson-of-elements": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.f9uqHnNBMU0774SF"
+   }
+  ],
+  "lesson-of-life": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.fAlzXtQAASaJx0mY"
+   }
+  ],
+  "lesson-of-mischief": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.FrKPwgFxWIGMGgs4"
+   }
+  ],
+  "lesson-of-protection": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.dFejDNEmVj3CwYLL"
+   }
+  ],
+  "lesson-of-renewal": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.pCvJ4yoZJxDtgUMI"
+   }
+  ],
+  "lesson-of-shadow": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.vhMCd15ZwNJn0zen"
+   }
+  ],
+  "lesson-of-snow": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.g4MAIQodRDVfNp1B"
+   }
+  ],
+  "lesson-of-vengeance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.aEitTTb9PnOyidRf"
+   }
+  ],
+  "master-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.wTYxxYJWN348oV15"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.Ovvflf5aFbmBxqq8"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "masterful-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.QpjHqxwTGdILLvjD"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.KktHf7zIAWOr499h"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "peerless-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.tj86Rnq3QuQnDtG3"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.rtA3HRGoy7PQTOhq"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "primal-summons": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kwlKUxEuT8T15YW6"
+   }
+  ],
+  "qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ZL8NTvB22NeEWhVG"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ps0nmhclT6aIXgd8"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "shadows-web": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.n8eEXXAtguoErW0y"
+   }
+  ],
+  "spectral-advance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.VNAOHrWhNYX3jKdy"
+   }
+  ],
+  "untamed-form": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.8RWfKConLYFZpQ9X"
+   }
+  ],
+  "wild-winds-initiate": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.SkarN4VlNxSJSJNw"
+   }
+  ],
+  "wind-caller": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gSFg9zKwgcNZLMEs"
+   }
+  ],
+  "wind-jump": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kRxlkPPe6Gr7Du59"
+   }
+  ]
+ }
+}

@@ -29,4 +29,39 @@ for (const [cls, lv, sub, slots, can] of want) {
   if (got === exp) ok++; else bad.push(`${cls} ${lv} ${sub || ''}: 기대 ${exp} · 실제 ${got}`);
 }
 console.log(`주문 슬롯 표 ⇔ 규칙서: ${ok}/${want.length}`); bad.forEach(x => console.log('  ✘', x));
-process.exit(bad.length ? 1 : 0);
+
+// ── 주문 시전 헌신·집중 주문 항목 (Player Core 「Spellcasting Archetypes」, 각 헌신·특성 본문)
+//   표본 저장본의 클래스 재주 자리에 헌신 재주를 끼워 넣고 계산 코어가 낸 시전 항목을 본다.
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+require('../cs_pf2e.js'); const PFDoc = require('../core/pf_doc.js');
+const G = path.join(path.dirname(fileURLToPath(import.meta.url)), 'oracle/golden');
+const sheetOf = (id, swap, choices) => {
+  const g = JSON.parse(fs.readFileSync(path.join(G, id + '.json'), 'utf8')); const save = JSON.parse(JSON.stringify(g.save));
+  for (const lv in (swap || {})) (save.growth[lv] = save.growth[lv] || {}).classFeat = 'x (' + swap[lv] + ')';
+  const doc = PFDoc.fromLegacy(save); doc.play.conditions = {};
+  for (const k in (choices || {})) doc.build.choices[k] = Object.assign(doc.build.choices[k] || {}, choices[k]);
+  return C.derive(doc);
+};
+const ent = c => c ? [c.source, c.name, c.ability, c.tradition || '-', 'r' + c.rank, JSON.stringify(c.slots || {}), 'c' + (c.cantrips == null ? '-' : c.cantrips)].join(' ') : 'none';
+const cases = [
+  // 파이터 10 + 위저드 헌신(2)·기본 주문 시전(4): 지능·비전·숙련, 캔트립 2, 1~3랭크 1개씩(4·6·8레벨)
+  ['fighter-10', { 2: 'Wizard Dedication', 4: 'Basic Wizard Spellcasting' }, null, S => ent(S.casting[0]), 'archetype wizard int arcane r1 {"1":1,"2":1,"3":1} c2'],
+  // 폭 넓히기(8): 가장 높은 두 랭크를 뺀 1랭크에 +1
+  ['fighter-10', { 2: 'Wizard Dedication', 4: 'Basic Wizard Spellcasting', 8: 'Arcane Breadth' }, null, S => ent(S.casting[0]), 'archetype wizard int arcane r1 {"1":2,"2":1,"3":1} c2'],
+  // 헌신만: 캔트립 2, 슬롯 없음
+  ['fighter-10', { 2: 'Cleric Dedication' }, null, S => ent(S.casting[0]), 'archetype cleric wis divine r1 {} c2'],
+  // 20레벨: 전문가(12)·달인(18) 주문 시전 → 달인, 8랭크까지
+  ['fighter-20', { 2: 'Druid Dedication', 4: 'Basic Druid Spellcasting', 12: 'Expert Druid Spellcasting', 18: 'Master Druid Spellcasting' }, null, S => ent(S.casting[0]), 'archetype druid wis primal r3 {"1":1,"2":1,"3":1,"4":1,"5":1,"6":1,"7":1,"8":1} c2'],
+  // 시전자 클래스 + 다른 헌신: 항목 둘, 숙련은 높은 쪽을 따른다
+  ['wizard-10', { 2: 'Cleric Dedication', 4: 'Basic Cleric Spellcasting' }, null, S => S.casting.map(ent).join(' | '), 'class wizard int arcane r2 {"1":4,"2":4,"3":4,"4":4,"5":4} c6 | archetype cleric wis divine r2 {"1":1,"2":1,"3":1} c2'],
+  // 챔피언: 집중 주문은 매력·신성 (클래스 핵심 능력치가 아니다)
+  ['champion-10', null, null, S => ent(S.casting[0]), 'focus champion cha divine r2 {} c-'],
+  // 19레벨 특성이 주는 헌신 주문
+  ['champion-20', null, null, S => S.grantedFocus.map(x => x.slug).join(','), 'heros-defiance'],
+  // 시전자가 아닌 클래스에 헌신이 없으면 항목 없음
+  ['fighter-10', null, null, S => String(S.casting.length), '0'],
+];
+let ok2 = 0; const bad2 = [];
+for (const [id, swap, ch, f, exp] of cases) { let got; try { got = f(sheetOf(id, swap, ch)); } catch (e) { got = 'ERR ' + e.message; } if (got === exp) ok2++; else bad2.push(`${id} ${JSON.stringify(swap || {})}: 기대 ${exp} · 실제 ${got}`); }
+console.log(`주문 시전 헌신·집중 주문 항목: ${ok2}/${cases.length}`); bad2.forEach(x => console.log('  ✘', x));
+process.exit(bad.length || bad2.length ? 1 : 0);
