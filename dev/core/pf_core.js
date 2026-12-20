@@ -769,6 +769,19 @@
         A.ledger.applied++;
       }
     }
+    // 선천 주문: 혈통 재주·유산이 주는 것(보탠 규칙 InnateSpell)
+    R.grantedInnate = [];
+    for (const inst of A.items) {
+      if (inst.suppressed) continue;
+      for (const rule of rulesOf(inst.doc)) {
+        if (rule.key !== 'InnateSpell') continue; const C = { A, inst };
+        if (rule.predicate && !test(A, rule.predicate, C)) continue;
+        const d = refItem(inject(rule.uuid, C)); if (!d) { A.ledger.unresolved.push({ item: inst.slug, key: 'InnateSpell', ref: rule.uuid }); continue; }
+        R.grantedInnate.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, tradition: rule.tradition || null, rank: rule.rank || null, uses: rule.uses || '1/day',
+          cantrip: ((d.system.traits && d.system.traits.value) || []).includes('cantrip'), either: !!rule.either });
+        A.ledger.applied++;
+      }
+    }
     const focusSlugs = new Set(R.grantedFocus.map(x => x.slug));
     for (const sp of ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus : [])) { const k = sp && (sp.id || sp.slug || (typeof sp === 'string' ? sp : null)); if (k) focusSlugs.add(k); else focusSlugs.add('?' + focusSlugs.size); }
     // 주문 시전 항목: 클래스(슬롯) → 주문 시전 헌신 → 집중 주문만 쓰는 쪽. source 로 구분한다.
@@ -802,12 +815,15 @@
       R.casting.push(castEntry(ar.ability, rank, { name: ar.class, source: 'archetype', dedication: ar.dedication, tradition: ar.tradition || (given ? CD.traditions[given.slug] : null), type: ar.type,
         slots, slotBonus: bonus, cantrips: AT.cantrips || 2, quiet: R.casting.length > 0 }));
     }
+    // 선천 주문: 따로 적히지 않으면 매력, 숙련 이상
+    const innateN = R.grantedInnate.length + ((A.B.spells && Array.isArray(A.B.spells.innate)) ? A.B.spells.innate.length : 0);
+    if (innateN) R.casting.push(castEntry('cha', Math.max(S.proficiencies.spellcasting.rank || 0, 1), { name: 'innate', source: 'innate', tradition: null, type: 'innate', quiet: R.casting.length > 0 }));
     // 집중 주문만 쓰는 쪽(챔피언·레인저·몽크와 그 헌신 등): 집중 주문이 있으면 숙련 이상으로 친다
     if (focusSlugs.size || S.proficiencies.spellcasting.rank > 0) {
       for (const f of (CD.focus || [])) {
         if (!(f.class ? (A.class && A.class.slug === f.class) : own(f.item))) continue;
         if (!focusSlugs.size && f.item) continue;
-        if (R.casting.some(c => c.ability === f.ability && (c.source === 'focus' || !f.tradition || c.tradition === f.tradition))) continue;
+        if (R.casting.some(c => c.source !== 'innate' && c.ability === f.ability && (c.source === 'focus' || !f.tradition || c.tradition === f.tradition))) continue;
         R.casting.push(castEntry(f.ability, Math.max(S.proficiencies.spellcasting.rank || 0, 1), { name: f.class || f.item, source: 'focus', tradition: f.tradition || null, type: 'focus', quiet: R.casting.length > 0 }));
       }
     }
@@ -966,7 +982,7 @@
       abilities: Object.fromEntries(ABILS.map(a => [a, { mod: S.abilities[a].mod, partial: !!A.partial[a] }])),
       keyAbility: S.details.keyability.value,
       hp: R.stats.hp, ac: R.stats.ac, perception: R.stats.perception, initiative: R.stats.initiative, saves: R.saves, classDC: R.stats.classDC || null,
-      skills: R.skills, lores: R.lores, speeds: R.speeds, casting: R.casting, strikes: R.strikes, bulk: R.bulk, focus: R.focus, grantedFocus: R.grantedFocus || [],
+      skills: R.skills, lores: R.lores, speeds: R.speeds, casting: R.casting, strikes: R.strikes, bulk: R.bulk, focus: R.focus, grantedFocus: R.grantedFocus || [], grantedInnate: R.grantedInnate || [],
       senses: R.senses, languages: S.details.languages.value.slice(), size: S.traits.size.value, traits: S.traits.value.slice(),
       resist: R.resist, weak: R.weak, immune: R.immune,
       proficiencies: clone(S.proficiencies), attributes: clone(S.attributes), resources: clone(S.resources),
@@ -1092,7 +1108,7 @@
       ranks: { fort: sheet.saves.fortitude.rank, ref: sheet.saves.reflex.rank, will: sheet.saves.will.rank, perception: sheet.perception.rank, classDC: sheet.classDC ? sheet.classDC.rank : 0,
         attacks: pick(P.attacks), defenses: pick(P.defenses, ['unarmored', 'light', 'medium', 'heavy']), spellcasting: P.spellcasting.rank },
       focusCast: (c => c ? { dc: c.dc, atk: c.atk } : null)(sheet.casting.find(c => c.source === 'focus') || sheet.casting.find(c => c.source === 'class' || c.source === 'archetype')),
-      casting: sheet.casting.filter(c => c.source !== 'focus').map(c => ({ dc: c.dc, atk: c.atk, slots: c.slots || {} })),   // 집중 주문만 쓰는 항목은 정답지에 없다
+      casting: sheet.casting.filter(c => c.source !== 'focus' && c.source !== 'innate').map(c => ({ dc: c.dc, atk: c.atk, slots: c.slots || {} })),   // 집중 주문만 쓰는 항목은 정답지에 없다
       strikes: Object.fromEntries(sheet.strikes.map(s => [s.slug, { mod: s.mod, dmg: s.dmg }])),
       senses: sheet.senses.map(sense), languages: sheet.languages, size: sheet.size, focus: sheet.focus.max,
       resist: sheet.resist.map(x => x.type + ':' + x.value), weak: sheet.weak.map(x => x.type + ':' + x.value), immune: sheet.immune.map(x => x.type),

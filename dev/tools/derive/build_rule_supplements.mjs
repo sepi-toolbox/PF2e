@@ -83,7 +83,7 @@ for (const x of feats.concat(heritages)) {
     let uses = '1/day'; const um = s.match(/\b(once|twice|three times) per (day|week)\b/i);
     if (/\bat will\b/i.test(s)) uses = 'at-will'; else if (um) uses = NUMW[um[1].toLowerCase()] + '/' + um[2].toLowerCase();
     const either = /\beither\b/i.test(s);
-    for (const id of ids) { const sp = sById[id], cantrip = (sp.system.traits.value || []).includes('cantrip'); out.push({ id, slug: sp.system.slug, tradition, rank: cantrip ? null : rank, uses: cantrip && !um ? 'at-will' : uses, either }); }
+    for (const id of ids) { const sp = sById[id], cantrip = (sp.system.traits.value || []).includes('cantrip'); out.push({ id, slug: sp.system.slug, tradition, rank, uses: cantrip && !um ? 'at-will' : uses, either }); }
     irows.push({ item: slug, kind: 'innate', type: x.type, level: (x.system.level || {}).value || 0, spells: ids.map(id => sById[id].system.slug), tradition, rank, uses, either, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + sById[id].name + ']').trim().slice(0, 200) });
   }
   if (!out.length) continue;

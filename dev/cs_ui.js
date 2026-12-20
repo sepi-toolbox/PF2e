@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.336').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.337').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.336')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.337')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2416,6 +2416,13 @@ function renderSpells() {
     const innateTab = document.getElementById('spell-subtab-innate');
     const innateArr = state.spells?.innate || [];
     if (innateTab) innateTab.style.display = innateArr.length > 0 ? '' : 'none';
+    // 선천 주문의 DC·명중(따로 적히지 않으면 매력, 숙련 이상) — 계산 코어의 항목
+    try {
+      const host = document.getElementById('spell-content-innate'); let hd = document.getElementById('spell-innate-stat');
+      const ci = (typeof castInnate === 'function') ? castInnate() : null;
+      if (host && ci) { if (!hd) { hd = document.createElement('div'); hd.id = 'spell-innate-stat'; hd.className = 'xcast'; hd.style.margin = '8px 12px'; host.insertBefore(hd, document.getElementById('spells-innate')); } hd.innerHTML = `<div class="xcast-b"><b>DC ${ci.dc}</b> · 주문 명중 ${fmtBonus(ci.atk)} <span class="xcast-sub">매력 기준. 재주에 다른 능력치가 적혀 있으면 그쪽을 따릅니다.</span></div>`; }
+      else if (hd) hd.remove();
+    } catch (e) {}
     if (innateList) {
       innateList.innerHTML = '';
       if (!state.innateSpellsUsed) state.innateSpellsUsed = {};
@@ -2423,7 +2430,7 @@ function renderSpells() {
         const spellData = getSpell(s.name);
         const actions = getActionIcons(spellData?.actions);
         const isCantrip = s.type === 'cantrip';
-        const rankLabel = isCantrip ? `[캔트립 ${heightenedLevel}랭크]` : (s.rank ? `[${s.rank}랭크]` : '');
+        const rankLabel = isCantrip ? `[캔트립 ${s.rank || heightenedLevel}랭크]` : (s.rank ? `[${s.rank}랭크]` : '');
         const usesLabel = s.uses === '자유' ? '자유 시전' : s.uses || '';
         // 사용 횟수 체크 (자유 시전이 아닌 경우)
         const maxUses = s.uses === '자유' ? 0 : parseInt((s.uses||'').match(/\d+/)?.[0]) || 1;
@@ -4625,14 +4632,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.336').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.337').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.336').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.337').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5380,13 +5387,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.336'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.336'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.337'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.337'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.336'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.337'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

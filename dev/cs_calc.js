@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.336').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.337').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2465,6 +2465,26 @@ function _syncCoreFocusSpells() {
   return changed;
 }
 
+// 혈통 재주·유산이 주는 선천 주문(계산 코어의 grantedInnate)을 선천 주문 목록에 맞춘다. 출처가 사라지면 함께 빠진다.
+function _syncCoreInnateSpells() {
+  const S = _core(); if (!S || !Array.isArray(S.grantedInnate)) return false;
+  if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
+  const cur = state.spells.innate || (state.spells.innate = []);
+  const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
+  const usesKo = u => { if (u === 'at-will') return '자유'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
+  const keyOf = g => g.source + '>' + g.slug;
+  const want = new Map(S.grantedInnate.map(g => [keyOf(g), g]));
+  let changed = false;
+  for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(x._core + '>' + x.id)) { cur.splice(i, 1); changed = true; if (state.innateSpellsUsed) state.innateSpellsUsed = {}; } }
+  const have = new Set(cur.filter(x => x._core).map(x => x._core + '>' + x.id));
+  for (const [k, g] of want) {
+    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
+    if (have.has(k)) { const x = cur.find(y => y._core === g.source && y.id === g.slug); if (x && (x.uses !== rec.uses || x.tradition !== rec.tradition || x.rank !== rec.rank || x._source !== rec._source)) { Object.assign(x, rec); changed = true; } continue; }
+    cur.push(rec); changed = true;
+  }
+  return changed;
+}
+
 function _recalcAllBody() {
   const _tradChanged = syncSpellTraditionFromSubclass();
   // 성장(빌더) 기술 훈련/향상 기여를 먼저 걷어냄 — heritage/bg/feat가 깨끗한 base에서 prevRank 스냅샷하도록.
@@ -2504,7 +2524,7 @@ function _recalcAllBody() {
   renderWeapons();
   renderGrowthPlan();
   if (typeof renderGiftNotice === 'function') renderGiftNotice();   // 재주·클래스가 주는 물건 안내
-  const _focusChanged = _syncCoreFocusSpells();   // 재주·특성이 주는 집중 주문
+  const _focusChanged = _syncCoreFocusSpells() | _syncCoreInnateSpells();   // 재주·특성·유산이 주는 집중 주문과 선천 주문
   _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
   if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
@@ -2808,8 +2828,9 @@ function recalcClassDC() {
 
 // 주문 탭의 두 시전 항목(계산 코어가 낸 것): 슬롯으로 시전하는 쪽(클래스·주문 시전 헌신)과 집중 주문 쪽.
 //   집중 주문만 쓰는 클래스(챔피언=매력, 레인저·몽크=지혜)는 클래스 핵심 능력치가 아니라 그 항목의 능력치로 계산한다.
-function castMain() { const S = _core(); return S ? (S.casting.find(c => c.source !== 'focus') || null) : null; }
-function castFocus() { const S = _core(); return S ? (S.casting.find(c => c.source === 'focus') || S.casting[0] || null) : null; }
+function castMain() { const S = _core(); return S ? (S.casting.find(c => c.source === 'class' || c.source === 'archetype') || null) : null; }
+function castFocus() { const S = _core(); return S ? (S.casting.find(c => c.source === 'focus') || castMain()) : null; }
+function castInnate() { const S = _core(); return S ? (S.casting.find(c => c.source === 'innate') || null) : null; }
 // 주문 탭이 슬롯으로 다루는 시전: 클래스가 시전자면 클래스, 아니면 주문 시전 헌신(다중 클래스).
 //   { source:'class'|'archetype', id, name, type, tradition, entry }  — 없으면 null
 function castProfile() {

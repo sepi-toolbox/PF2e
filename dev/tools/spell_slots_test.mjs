@@ -37,7 +37,7 @@ require('../cs_pf2e.js'); const PFDoc = require('../core/pf_doc.js');
 const G = path.join(path.dirname(fileURLToPath(import.meta.url)), 'oracle/golden');
 const sheetOf = (id, swap, choices) => {
   const g = JSON.parse(fs.readFileSync(path.join(G, id + '.json'), 'utf8')); const save = JSON.parse(JSON.stringify(g.save));
-  for (const lv in (swap || {})) (save.growth[lv] = save.growth[lv] || {}).classFeat = 'x (' + swap[lv] + ')';
+  for (const k in (swap || {})) { const anc = k[0] === 'a', lv = anc ? k.slice(1) : k; (save.growth[lv] = save.growth[lv] || {})[anc ? 'ancestryFeat' : 'classFeat'] = 'x (' + swap[k] + ')'; }   // 'a9' = 9레벨 혈통 재주 자리
   const doc = PFDoc.fromLegacy(save); doc.play.conditions = {};
   for (const k in (choices || {})) doc.build.choices[k] = Object.assign(doc.build.choices[k] || {}, choices[k]);
   return C.derive(doc);
@@ -58,6 +58,12 @@ const cases = [
   ['champion-10', null, null, S => ent(S.casting[0]), 'focus champion cha divine r2 {} c-'],
   // 19레벨 특성이 주는 헌신 주문
   ['champion-20', null, null, S => S.grantedFocus.map(x => x.slug).join(','), 'heros-defiance'],
+  // 선천 주문: 재주 본문이 주는 주문·횟수·랭크 (Arcane Sense: 탐지 마법 자유 시전 / Bark and Tendril: 2랭크 둘, 하루 1회씩)
+  ['fighter-10', { a1: 'Arcane Sense', a9: 'Bark and Tendril' }, null, S => S.grantedInnate.map(x => [x.slug, x.uses, x.rank || '-', x.tradition || '-'].join(':')).join(' '), 'detect-magic:at-will:1:arcane entangling-flora:1/day:2:primal oaken-resilience:1/day:2:primal'],
+  // 선천 주문 DC는 매력·최소 숙련: 10 + 레벨 10 + 숙련 2 + 매력 0
+  ['fighter-10', { a9: 'Bark and Tendril' }, null, S => { const c = S.casting.find(x => x.source === 'innate'); return c ? [c.ability, 'r' + c.rank, c.dc].join(' ') : 'none'; }, 'cha r1 22'],
+  // 선천 주문이 없으면 선천 항목도 없다
+  ['fighter-10', null, null, S => String(S.grantedInnate.length) + '/' + S.casting.filter(x => x.source === 'innate').length, '0/0'],
   // 시전자가 아닌 클래스에 헌신이 없으면 항목 없음
   ['fighter-10', null, null, S => String(S.casting.length), '0'],
 ];
