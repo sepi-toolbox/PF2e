@@ -67,6 +67,8 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
     defenses: { light: rk('prof-armor-light'), medium: rk('prof-armor-medium'), heavy: rk('prof-armor-heavy'), unarmored: rk('prof-armor-unarmored') } };
   s.casting = (typeof getClassSpellData === 'function' && getClassSpellData()) ? [{ dc: num('spell-dc-val'), atk: num('spell-atk-val'), slots: {} }] : [];
   s.strikes = {}; (state.weapons || []).forEach(w => { const slug = w._dbData && w._dbData.id; if (!slug) return; let hit = null, dmg = null; try { hit = calcWeaponHit(w); } catch (e) {} try { dmg = calcWeaponDamage(w).str; } catch (e) {} s.strikes[slug] = { mod: hit, dmg }; });
+  // 주먹·발톱 등 소지품이 아닌 공격은 무기 탭 카드에 적힌 값을 읽는다
+  document.querySelectorAll('#weapons-list .weapon-nat').forEach(c => { const v = c.querySelector('.weapon-stat .stat-val'); if (c.dataset.strike && v) s.strikes[c.dataset.strike] = { mod: parseInt(v.textContent.replace('+', ''), 10), dmg: (c.querySelector('.weapon-stat-dmg') || { dataset: {} }).dataset.dmg || null }; });
   s.lores = Array.from(document.querySelectorAll('#lore-list .skill-row')).map(r => ({ rank: 'UTEML'.indexOf(r.querySelector('.prof-rank-badge').textContent.trim()), mod: parseInt(r.querySelector('.skill-total').textContent.replace('+', ''), 10), name: r.querySelector('.skill-name').textContent.trim() }));
   s.sensesText = (el('char-senses') || {}).textContent || ''; s.bulk = (el('bulk-total') || {}).textContent; s.size = (el('char-size') || {}).textContent;
   // 화면에 글자로 나오는 것: 부피, 크기, 감각, 그 밖의 이동 속도, 저항·약점·면역

@@ -127,7 +127,8 @@
       };
     }
     if (kind === 'strike') {
-      const w = (state.weapons || [])[id]; if (!w) return null;
+      const _nat = typeof id === 'string' && id.indexOf('core:') === 0;   // 주먹·발톱 등 소지품이 아닌 공격
+      const w = _nat ? { _coreStrike: id.slice(5) } : (state.weapons || [])[id]; if (!w) return null;
       const st = (typeof PFBridge !== 'undefined' && PFBridge.strikeFor) ? PFBridge.strikeFor(w) : null; if (!st) return null;
       const hit = (typeof calcWeaponHit === 'function') ? calcWeaponHit(w) : st.mod;
       let dmg = ''; try { dmg = calcWeaponDamage(w).str || ''; } catch (e) {}

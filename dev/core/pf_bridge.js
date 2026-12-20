@@ -124,9 +124,13 @@
   // 무기 카드 → 코어의 타격. 장비 탭 항목과 이어진 카드만 찾는다(손으로 만든 무기는 옛 계산).
   function strikeFor(w) {
     const S = current(); if (!S || !w) return null;
+    if (w._coreStrike) return S.strikes.find(s => s.inv == null && s.slug === w._coreStrike) || null;   // 주먹·발톱처럼 소지품이 아닌 공격
     if (w._fromEquip != null) return S.strikes.find(s => s.inv === w._fromEquip) || null;
     return null;
   }
+
+  // 소지품이 아닌 공격(주먹, 규칙이 준 발톱·턱 등) — 무기 탭이 카드로 그린다
+  function naturalStrikes() { const S = current(); return S ? S.strikes.filter(s => s.inv == null) : []; }
 
   // ── 옛 계산과 나란히 비교 (개발용). 화면 값을 건드리지 않는다.
   function diff() {
@@ -149,7 +153,7 @@
 
   root.PFBridge = {
     legacyDaily,
-    refresh, current, begin, paintRanks, end, savedRank, stat, strikeFor, diff, coreRank,
+    refresh, current, begin, paintRanks, end, savedRank, stat, strikeFor, naturalStrikes, diff, coreRank,
     get enabled() { return enabled; }, set enabled(v) { enabled = !!v; if (!enabled) { begin(); sheet = null; key = null; } },
     get sheet() { return sheet; }, get doc() { return doc; }, get error() { return lastErr; },
   };

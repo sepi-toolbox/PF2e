@@ -796,7 +796,9 @@
       if (rule.predicate && !test(A, rule.predicate, C)) { conditional(A, inst, rule, 'strike'); continue; }
       const slug = rule.slug ? inject(rule.slug, C) : sluggify(String(rule.label || inst.slug).replace(/^PF2E\.(Weapon\.Base\.|BattleForm\.Attack\.|Strike\.)?/, '').replace(/\.Label$/, ''));
       const dm = (rule.damage && rule.damage.base) || {};
-      list.push({ id: inst.id + '-' + slug, slug, type: 'strike', doc: { name: slug, name_ko: slug }, carry: 'held', fromRule: inst.slug,
+      const lab = typeof rule.label === 'string' ? inject(rule.label, C) : null, labKo = lab ? L(lab) : null;   // 「발톱」「턱」 같은 공격 이름
+      const nmKo = (labKo && !/^PF2E\./.test(labKo)) ? labKo : (inst.doc.name_ko || inst.doc.name), le = lab && _labels && _labels[lab];
+      list.push({ id: inst.id + '-' + slug, slug, type: 'strike', doc: { name: (le && le.en) || (lab && !/^PF2E\./.test(lab) ? lab : inst.doc.name_en || inst.doc.name), name_ko: nmKo }, carry: 'held', fromRule: inst.slug,
         sys: { category: rule.category || 'unarmed', group: rule.group || 'brawling', baseItem: rule.baseType || null, damage: { dice: dm.dice || 1, die: dm.die || 'd4', damageType: dm.damageType || 'bludgeoning', modifier: dm.modifier || 0 }, traits: { value: (rule.traits || []).slice(), otherTags: (rule.otherTags || []).slice() }, range: rule.range && rule.range.increment ? rule.range.increment : (num(rule.range) ? rule.range : null), runes: { potency: 0, striking: 0 }, bonus: { value: 0 }, level: { value: 0 } } });
       A.ledger.applied++;
     }
