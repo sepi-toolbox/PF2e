@@ -16,13 +16,13 @@
 
 ## 정답지를 다시 만들 때 (Foundry 필요)
 
-표본을 바꾸거나 PF2e 시스템을 올렸을 때만 한다. 마지막으로 뽑은 때: 2026-12-21, 앱 v0.335, PF2e 8.7.1 (80개, 표본 516초 + Foundry 348초). 작업 폴더는 `ORACLE_WORK`(기본 `$TMPDIR/pf-oracle`), puppeteer-core가 든 폴더는 `NODE_LIBS`.
+표본을 바꾸거나 PF2e 시스템을 올렸을 때만 한다. 마지막으로 뽑은 때: 2026-12-21, 앱 v0.336, PF2e 8.7.1 (80개, 표본 532초 + Foundry 329초). 작업 폴더는 `ORACLE_WORK`(기본 `$TMPDIR/pf-oracle`), puppeteer-core가 든 폴더는 `NODE_LIBS`.
 
 1. `zsh serve.zsh` — dev를 8899로 서빙.
 2. `node corpus.mjs [레벨목록] [클래스]` — 지금 앱에서 표본 캐릭터를 자동으로 만들어 `corpus/`에 저장 (`ab.js`가 화면 안에서 만든다).
 3. Foundry 복사본 띄우기 — `foundry/`의 `up.zsh`·`serve.sh`·`pre.cjs`를 복사본 데이터 폴더(`srv/`) 옆에 두고 `zsh up.zsh`.
    복사본에는 PF2e 시스템과 Pathmuncher만 켠 월드가 있어야 하고, 월드 이름을 `world` 파일에 적는다. **쓰는 중인 Foundry와 월드는 건드리지 않는다.**
-4. `node oracle_batch.mjs 420` — 표본을 Pathmuncher로 넣고 Foundry 수치를 `oracle/`에 저장. 빌드가 답하지 못한 선택 창은 첫 항목으로 답하고 기록한다.
+4. `node oracle_batch.mjs 560` — 표본을 Pathmuncher로 넣고 Foundry 수치를 `oracle/`에 저장. 빌드가 답하지 못한 선택 창은 첫 항목으로 답하고 기록한다.
 5. `zsh down.zsh` — 바로 끈다 (켜 두면 발열).
 6. `node make_golden.mjs` — `corpus/` + `oracle/` → `golden/`.
 
@@ -35,4 +35,5 @@
 
 하루 주문 슬롯 수는 Foundry가 계산하지 않고 내보낸 값을 그대로 받는다. 그래서 위 대조로는 슬롯 표가 틀려도 드러나지 않는다(소서러·오라클이 2→3개로 잘못 잡혀 있던 것이 v0.335까지 남은 이유).
 슬롯 표는 `tools/derive/build_spell_slots.mjs`가 클래스 주문 시전 특성 본문에서 만들고, `node tools/spell_slots_test.mjs`가 규칙서 표에서 손으로 옮긴 칸과 맞춰 본다.
+주문 시전 헌신의 슬롯과 능력치, 재주가 주는 집중 주문·선천 주문도 표본에 없으므로(표본은 자동화 효과가 걸린 재주를 우선 고른다) 같은 시험이 표본의 재주 자리를 바꿔 끼워 가며 본다.
 

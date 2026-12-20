@@ -89,11 +89,77 @@ for (const x of feats.concat(heritages)) {
   if (!out.length) continue;
   rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (o.either) r.either = true; return r; }));
 }
+// ── 고르는 선천 주문
+//   본문이 주문을 정해 주지 않고 고르게 하는 것: "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will."
+//     · 원본에 주문 선택 칸이 이미 있으면(천상의 마법·마녀의 마법) 그 답을 선천 주문으로 잇는다. 둘을 고르는데 칸이 하나면 둘째 칸을 보탠다
+//     · 본문이 후보를 링크로 늘어놓으면 그 목록에서                          (Choose either [Bless] or [Bane])
+//     · 주문 목록에서 고르면 조건으로                                         (캔트립 / N랭크 · 전통 · 흔함)
+//     · 전통부터 고르는 것은 전통 칸을 먼저 둔다                              (샘솟는 노움, 뼈 마법)
+//   옛 선택 칸(효과 자료의 spell_* 선택)이 있는 재주는 그쪽이 맡으므로 뺀다.
+const TR = 'arcane|divine|occult|primal';
+const SEL = f => '{item|flags.system.rulesSelections.' + f + '}';
+for (const x of feats.concat(heritages)) {
+  if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
+  const slug = x.system.slug; if (!slug || (rules[slug] || []).some(r => r.key === 'InnateSpell')) continue;
+  const html = String(x._desc_en || (x.system.description && x.system.description.value) || '');
+  if (!/innate/i.test(html)) continue;
+  const text = html.replace(/@UUID\[Compendium\.pf2e\.spells-srd\.Item\.([A-Za-z0-9]+)\](?:\{[^}]*\})?/g, '§$1§').replace(/@UUID\[[^\]]+\]\{([^}]*)\}/g, '$1').replace(/<\/(p|li|h\d)>|<br\s*\/?>/g, '. ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const sents = text.split(/(?<=[.!?])\s+/);
+  const k = sents.findIndex(s => /innate/i.test(s) && /\b(can cast|can use)\b/i.test(s) && !/§/.test(s) && /\b(th(?:is|e)(?: chosen)? (?:spell|cantrip)|chosen spells|each of these spells)\b/i.test(s));
+  if (k < 0) continue;
+  let c = -1; for (let i = k - 1; i >= 0; i--) if (/\bChoose\b/.test(sents[i])) c = i;   // 고르는 문장(여럿이면 맨 앞)부터 선천 문장 앞까지
+  if (c < 0) continue;
+  const inn = sents[k], pick = sents.slice(c, k).join(' ');
+  const old = EDB[slug] && EDB[slug].choice && /^spell_/.test(EDB[slug].choice.kind || '');
+  const row = { item: slug, kind: 'innate', type: x.type, level: (x.system.level || {}).value || 0, spells: [], pick: 1, sentence: (pick + ' ' + inn).replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + (sById[id] ? sById[id].name : id) + ']').trim().slice(0, 220) };
+  if (old) { row.skipped = '옛 선택 칸이 있음'; row.uses = '-'; irows.push(row); continue; }
+  const two = /\bChoose two\b/.test(pick), common = /\bcommon\b/.test(pick);
+  const um = inn.match(/\b(once|twice|three times) per (day|week)\b/i) || pick.match(/\b(once|twice|three times) per (day|week)\b/i);
+  const uses = /\bat will\b/i.test(inn) ? 'at-will' : (um ? NUMW[um[1].toLowerCase()] + '/' + um[2].toLowerCase() : '1/day');
+  const rm = inn.match(/(\d+)(?:st|nd|rd|th)-rank/); const rank = rm ? +rm[1] : null;
+  // 전통: 선천 문장에 하나만 적혀 있으면 그것, 전통을 고르게 하면 전통 칸
+  const it = [...new Set([...inn.matchAll(new RegExp('\\b(' + TR + ')\\b', 'gi'))].map(m => m[1].toLowerCase()))];
+  const tm = text.match(new RegExp('Choose (' + TR + '), (' + TR + '),? or (' + TR + ')\\.')) || text.match(new RegExp('whether your innate spells are (' + TR + ') or (' + TR + ')'));
+  const tlist = tm ? tm.slice(1).filter(Boolean) : null;
+  const out = []; let tradition = it.length === 1 ? it[0] : null;
+  if (tlist) { out.push({ key: 'ChoiceSet', flag: 'innateTradition', prompt: '선천 주문 전통', choices: tlist.map(t => ({ value: t, label: 'PF2E.Trait' + t[0].toUpperCase() + t.slice(1) })) }); tradition = SEL('innateTradition'); }
+  const grant = (ref, rk) => { const r = { key: 'InnateSpell', uuid: ref, uses }; if (tradition) r.tradition = tradition; if (rk) r.rank = rk; out.push(r); };
+  const own = (x.system.rules || []).filter(r => r.key === 'ChoiceSet' && r.choices && !Array.isArray(r.choices) && r.choices.itemType === 'spell');
+  const ids = [...new Set([...pick.matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => sById[id]))];
+  const ranked = [...pick.matchAll(new RegExp('one (?:common )?(\\d+)(?:st|nd|rd|th)-rank (' + TR + ') spell', 'g'))].map(m => ({ rank: +m[1], tradition: m[2] }));
+  const lm = pick.match(new RegExp('from (?:either )?the (' + TR + ') spell list(?: or the (' + TR + ') spell list)?'));
+  const noRitual = { not: 'item:ritual' };
+  if (own.length) {
+    for (const r of own) grant('spells:' + SEL(r.flag), rank);
+    if (two && own.length === 1) { const r2 = JSON.parse(JSON.stringify(own[0])); r2.flag = own[0].flag + '2'; r2.prompt = '선천 주문 (둘째)'; delete r2.adjustName; out.push(r2); grant('spells:' + SEL(r2.flag), rank); }
+    row.how = '원본 선택 칸';
+  } else if (ids.length > 1) {
+    const U = id => 'Compendium.pf2e.spells-srd.Item.' + id;
+    for (let i = 0; i < (two ? 2 : 1); i++) { const f = 'innateSpell' + (i ? i + 1 : ''); out.push({ key: 'ChoiceSet', flag: f, prompt: i ? '선천 주문 (둘째)' : '선천 주문', choices: ids.map(id => ({ value: U(id) })) }); grant(SEL(f), rank); }
+    row.spells = ids.map(id => sById[id].system.slug); row.how = '본문 목록';
+  } else if (ranked.length) {
+    ranked.forEach((q, i) => { const f = 'innateSpell' + (i ? i + 1 : ''); const filter = ['item:rank:' + q.rank, { not: 'item:trait:cantrip' }, noRitual, 'item:tradition:' + q.tradition]; if (common) filter.push('item:rarity:common');
+      out.push({ key: 'ChoiceSet', flag: f, prompt: '선천 주문 (' + q.rank + '랭크)', choices: { itemType: 'spell', filter } }); if (!tradition) tradition = q.tradition; grant(SEL(f), q.rank); });
+    row.how = ranked.map(q => q.rank + '랭크 ' + q.tradition).join(' + ');
+  } else if (/\bone (?:common )?cantrip\b/.test(pick)) {
+    const filter = ['item:trait:cantrip'];
+    if (lm) { const ts = lm.slice(1).filter(Boolean); filter.push(ts.length > 1 ? { or: ts.map(t => 'item:tradition:' + t) } : 'item:tradition:' + ts[0]); }
+    else if (tlist) filter.push('item:tradition:' + SEL('innateTradition'));
+    else if (tradition) filter.push('item:tradition:' + tradition);
+    if (common) filter.push('item:rarity:common');
+    out.push({ key: 'ChoiceSet', flag: 'innateSpell', prompt: '선천 캔트립', choices: { itemType: 'spell', filter } }); grant(SEL('innateSpell'), null);
+    row.how = '캔트립 ' + JSON.stringify(filter.slice(1));
+  } else { row.skipped = '고르는 방식을 읽지 못함'; row.uses = '-'; irows.push(row); continue; }
+  row.tradition = tlist ? tlist.join('/') : tradition; row.rank = rank; row.uses = uses; irows.push(row);
+  rules[slug] = (rules[slug] || []).concat(out);
+}
 irows.sort((a, b) => a.item.localeCompare(b.item));
 rows.sort((a, b) => a.item.localeCompare(b.item));
 for (const r of irows) rows.push(r);
 const out = { note: '본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.', rows, rules: Object.fromEntries(Object.keys(rules).sort().map(k => [k, rules[k]])) };
 const oi = process.argv.indexOf('--out'); const OUTF = oi > 0 ? process.argv[oi + 1] : path.join(DEV, 'data/derived/rule_supplements.json');
 fs.writeFileSync(OUTF, JSON.stringify(out, null, 1) + '\n');
-console.log('집중 주문 부여', rows.filter(r => r.kind !== 'innate' && !r.skipped).length, '(그중 고르는 것', rows.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', rows.filter(r => r.skipped).length, '· 선천 주문 부여', new Set(irows.map(r => r.item)).size, '항목', irows.reduce((n, r) => n + r.spells.length, 0), '주문');
-if (process.argv.includes('--list')) for (const r of rows) if (r.kind === 'innate') console.log('  i ' + r.item.padEnd(30), String(r.tradition || '?').padEnd(7), String(r.rank || '-').padEnd(2), r.uses.padEnd(8), r.spells.join(',').slice(0, 44).padEnd(44), '|', r.sentence.slice(0, 100)); else console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));
+{ const F = rows.filter(r => r.kind !== 'innate'), I = irows.filter(r => !r.skipped);
+  console.log('집중 주문 부여', F.filter(r => !r.skipped).length, '(그중 고르는 것', F.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', F.filter(r => r.skipped).length,
+    '· 선천 주문 부여', new Set(I.filter(r => !r.pick).map(r => r.item)).size, '항목', I.filter(r => !r.pick).reduce((n, r) => n + r.spells.length, 0), '주문 · 고르는 선천 주문', I.filter(r => r.pick).length, '항목 (옛 선택 칸이 맡아 뺀 것', irows.filter(r => r.skipped).length + ')'); }
+if (process.argv.includes('--list')) for (const r of rows) if (r.kind === 'innate') console.log((r.skipped ? '  - ' : (r.pick ? '  i?' : '  i ')) + r.item.padEnd(30), String(r.tradition || '?').padEnd(7), String(r.rank || '-').padEnd(2), String(r.uses).padEnd(8), (r.how || r.skipped || r.spells.join(',')).slice(0, 44).padEnd(44), '|', r.sentence.slice(0, 100)); else console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));
