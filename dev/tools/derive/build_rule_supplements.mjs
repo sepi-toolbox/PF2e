@@ -8,7 +8,11 @@
 //     · 여럿 중 하나를 고르면           → { key:'ChoiceSet', flag:'focusSpell', choices:[…] } + { key:'FocusSpell', uuid:'{item|flags.system.rulesSelections.focusSpell}' }
 //   서브클래스(혈통·신비·결단·학파…)가 주는 집중 주문은 서브클래스 성장표가 맡으므로 여기서 빼고,
 //   효과 자료(effects_db)에 이미 부여가 있는 항목도 뺀다.
-// 사용: node tools/derive/build_rule_supplements.mjs [--list]
+//   선천 주문 부여
+//   혈통 재주·유산 본문의 "You can cast [X] … as a (N랭크) (전통) innate spell (횟수)" / "You gain [X] and [Y] as … innate spells" 문장에서
+//     → { key:'InnateSpell', uuid, tradition, rank, uses }   uses: 'at-will' | '<n>/day' | '<n>/week'
+//   주문을 고르는 재주(본문에 주문 링크가 없는 것)는 여기서 다루지 않는다(선택 칸이 따로 있다).
+// 사용: node tools/derive/build_rule_supplements.mjs [--list] [--out <파일>]
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const DEV = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -59,8 +63,37 @@ for (const x of feats) {
     ? [{ key: 'ChoiceSet', flag: 'focusSpell', prompt: '집중 주문', choices: got.ids.map(id => ({ value: U(id) })) }, { key: 'FocusSpell', uuid: '{item|flags.system.rulesSelections.focusSpell}' }]
     : [{ key: 'FocusSpell', uuid: U(got.ids[0]) }];
 }
+// ── 선천 주문
+const heritages = J('data/store/heritages.json');
+const NUMW = { once: 1, twice: 2, 'three times': 3 };
+const irows = [];
+for (const x of feats.concat(heritages)) {
+  if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
+  const slug = x.system.slug; if (!slug) continue;
+  const html = String(x._desc_en || (x.system.description && x.system.description.value) || '');
+  if (!/innate/i.test(html) || html.indexOf('spells-srd') === -1) continue;
+  const text = html.replace(/@UUID\[Compendium\.pf2e\.spells-srd\.Item\.([A-Za-z0-9]+)\](?:\{[^}]*\})?/g, '§$1§').replace(/@UUID\[[^\]]+\]\{([^}]*)\}/g, '$1').replace(/<\/(p|li|h\d)>|<br\s*\/?>/g, '. ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const out = [];
+  for (const s of text.split(/(?<=[.!?])\s+/)) {
+    if (!/innate/i.test(s)) continue;
+    const ids = [...new Set([...s.matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => sById[id]))]; if (!ids.length) continue;
+    if (!/\b(can cast|gain)\b/i.test(s)) continue;
+    const tm = [...s.matchAll(/\b(arcane|divine|occult|primal)\b/gi)].map(m => m[1].toLowerCase()); const tradition = new Set(tm).size === 1 ? tm[0] : null;
+    const rm = s.match(/(\d+)(?:st|nd|rd|th)-rank/); const rank = rm ? +rm[1] : null;
+    let uses = '1/day'; const um = s.match(/\b(once|twice|three times) per (day|week)\b/i);
+    if (/\bat will\b/i.test(s)) uses = 'at-will'; else if (um) uses = NUMW[um[1].toLowerCase()] + '/' + um[2].toLowerCase();
+    const either = /\beither\b/i.test(s);
+    for (const id of ids) { const sp = sById[id], cantrip = (sp.system.traits.value || []).includes('cantrip'); out.push({ id, slug: sp.system.slug, tradition, rank: cantrip ? null : rank, uses: cantrip && !um ? 'at-will' : uses, either }); }
+    irows.push({ item: slug, kind: 'innate', type: x.type, level: (x.system.level || {}).value || 0, spells: ids.map(id => sById[id].system.slug), tradition, rank, uses, either, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + sById[id].name + ']').trim().slice(0, 200) });
+  }
+  if (!out.length) continue;
+  rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (o.either) r.either = true; return r; }));
+}
+irows.sort((a, b) => a.item.localeCompare(b.item));
 rows.sort((a, b) => a.item.localeCompare(b.item));
+for (const r of irows) rows.push(r);
 const out = { note: '본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.', rows, rules: Object.fromEntries(Object.keys(rules).sort().map(k => [k, rules[k]])) };
-fs.writeFileSync(path.join(DEV, 'data/derived/rule_supplements.json'), JSON.stringify(out, null, 1) + '\n');
-console.log('집중 주문 부여', Object.keys(rules).length, '(그중 고르는 것', rows.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', rows.filter(r => r.skipped).length);
-if (process.argv.includes('--list')) for (const r of rows) console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));
+const oi = process.argv.indexOf('--out'); const OUTF = oi > 0 ? process.argv[oi + 1] : path.join(DEV, 'data/derived/rule_supplements.json');
+fs.writeFileSync(OUTF, JSON.stringify(out, null, 1) + '\n');
+console.log('집중 주문 부여', rows.filter(r => r.kind !== 'innate' && !r.skipped).length, '(그중 고르는 것', rows.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', rows.filter(r => r.skipped).length, '· 선천 주문 부여', new Set(irows.map(r => r.item)).size, '항목', irows.reduce((n, r) => n + r.spells.length, 0), '주문');
+if (process.argv.includes('--list')) for (const r of rows) if (r.kind === 'innate') console.log('  i ' + r.item.padEnd(30), String(r.tradition || '?').padEnd(7), String(r.rank || '-').padEnd(2), r.uses.padEnd(8), r.spells.join(',').slice(0, 44).padEnd(44), '|', r.sentence.slice(0, 100)); else console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));

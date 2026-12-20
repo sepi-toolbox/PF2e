@@ -27,6 +27,9 @@ export function compare(values, expect, { extended = false } = {}) {
       for (let rk = 1; rk <= 10; rk++) { const a = vcast[0].slots?.[rk] || 0, b = ecast[0].slots?.[rk] || 0; if (a || b) add('주문 슬롯', 'slots.' + rk, a, b); }
     }
   }
+  // 집중 주문 항목(Foundry 가 따로 세우는 "○○ Focus Tradition"): 능력치가 클래스 핵심 능력치와 다를 수 있다(챔피언=매력)
+  const efoc = (e.casting || []).find(x => x.type === 'focus');
+  if (efoc && v.focusCast) { add('주문', 'focus.dc', v.focusCast.dc, efoc.dc); add('주문', 'focus.atk', v.focusCast.atk, efoc.atk); }
   const est = Object.fromEntries((e.strikes || []).filter(x => x.item).map(x => [x.item, x]));
   for (const slug in (v.strikes || {})) { if (!est[slug]) continue; add('타격 명중', 'strike.' + slug, v.strikes[slug].mod, est[slug].mod); if (extended) add('타격 피해', 'dmg.' + slug, v.strikes[slug].dmg, est[slug].dmg); }
   if (extended) {

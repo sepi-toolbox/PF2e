@@ -66,6 +66,7 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
     attacks: { simple: rk('prof-weapon-simple'), martial: rk('prof-weapon-martial'), advanced: rk('prof-weapon-advanced'), unarmed: rk('prof-weapon-unarmed') },
     defenses: { light: rk('prof-armor-light'), medium: rk('prof-armor-medium'), heavy: rk('prof-armor-heavy'), unarmored: rk('prof-armor-unarmored') } };
   s.casting = (typeof getClassSpellData === 'function' && getClassSpellData()) ? [{ dc: num('spell-dc-val'), atk: num('spell-atk-val'), slots: Object.fromEntries(Object.entries(state.spellSlots || {}).map(([k, v]) => [k, parseInt(v, 10) || 0]).filter(([k, v]) => +k > 0 && v)) }] : [];
+  s.focusCast = ((state.spells && state.spells.focus) || []).length ? { dc: num('spell-dc-val-focus'), atk: num('spell-atk-val-focus') } : null;   // 집중 주문 탭의 DC·명중
   s.strikes = {}; (state.weapons || []).forEach(w => { const slug = w._dbData && w._dbData.id; if (!slug) return; let hit = null, dmg = null; try { hit = calcWeaponHit(w); } catch (e) {} try { dmg = calcWeaponDamage(w).str; } catch (e) {} s.strikes[slug] = { mod: hit, dmg }; });
   // 주먹·발톱 등 소지품이 아닌 공격은 무기 탭 카드에 적힌 값을 읽는다
   document.querySelectorAll('#weapons-list .weapon-nat').forEach(c => { const v = c.querySelector('.weapon-stat .stat-val'); if (c.dataset.strike && v) s.strikes[c.dataset.strike] = { mod: parseInt(v.textContent.replace('+', ''), 10), dmg: (c.querySelector('.weapon-stat-dmg') || { dataset: {} }).dataset.dmg || null }; });

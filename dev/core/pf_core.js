@@ -1091,6 +1091,7 @@
       lores: Object.fromEntries(sheet.lores.map(l => [l.name, { mod: l.value, rank: l.rank }])),
       ranks: { fort: sheet.saves.fortitude.rank, ref: sheet.saves.reflex.rank, will: sheet.saves.will.rank, perception: sheet.perception.rank, classDC: sheet.classDC ? sheet.classDC.rank : 0,
         attacks: pick(P.attacks), defenses: pick(P.defenses, ['unarmored', 'light', 'medium', 'heavy']), spellcasting: P.spellcasting.rank },
+      focusCast: (c => c ? { dc: c.dc, atk: c.atk } : null)(sheet.casting.find(c => c.source === 'focus') || sheet.casting.find(c => c.source === 'class' || c.source === 'archetype')),
       casting: sheet.casting.filter(c => c.source !== 'focus').map(c => ({ dc: c.dc, atk: c.atk, slots: c.slots || {} })),   // 집중 주문만 쓰는 항목은 정답지에 없다
       strikes: Object.fromEntries(sheet.strikes.map(s => [s.slug, { mod: s.mod, dmg: s.dmg }])),
       senses: sheet.senses.map(sense), languages: sheet.languages, size: sheet.size, focus: sheet.focus.max,
