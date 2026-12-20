@@ -65,7 +65,7 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
   s.ranks = { fort: rk('prof-fort'), ref: rk('prof-ref'), will: rk('prof-will'), perception: rk('prof-perc'), classDC: rk('prof-classdc'), spellcasting: rk('prof-spatk'),
     attacks: { simple: rk('prof-weapon-simple'), martial: rk('prof-weapon-martial'), advanced: rk('prof-weapon-advanced'), unarmed: rk('prof-weapon-unarmed') },
     defenses: { light: rk('prof-armor-light'), medium: rk('prof-armor-medium'), heavy: rk('prof-armor-heavy'), unarmored: rk('prof-armor-unarmored') } };
-  s.casting = (typeof getClassSpellData === 'function' && getClassSpellData()) ? [{ dc: num('spell-dc-val'), atk: num('spell-atk-val'), slots: {} }] : [];
+  s.casting = (typeof getClassSpellData === 'function' && getClassSpellData()) ? [{ dc: num('spell-dc-val'), atk: num('spell-atk-val'), slots: Object.fromEntries(Object.entries(state.spellSlots || {}).map(([k, v]) => [k, parseInt(v, 10) || 0]).filter(([k, v]) => +k > 0 && v)) }] : [];
   s.strikes = {}; (state.weapons || []).forEach(w => { const slug = w._dbData && w._dbData.id; if (!slug) return; let hit = null, dmg = null; try { hit = calcWeaponHit(w); } catch (e) {} try { dmg = calcWeaponDamage(w).str; } catch (e) {} s.strikes[slug] = { mod: hit, dmg }; });
   // 주먹·발톱 등 소지품이 아닌 공격은 무기 탭 카드에 적힌 값을 읽는다
   document.querySelectorAll('#weapons-list .weapon-nat').forEach(c => { const v = c.querySelector('.weapon-stat .stat-val'); if (c.dataset.strike && v) s.strikes[c.dataset.strike] = { mod: parseInt(v.textContent.replace('+', ''), 10), dmg: (c.querySelector('.weapon-stat-dmg') || { dataset: {} }).dataset.dmg || null }; });
@@ -109,8 +109,7 @@ for (const f of files) {
     }
   }
   if (!legacy && !(s.core && s.core.has)) { coreOff++; console.log('  ⚠', g.id, '계산 코어가 돌지 않음', s.core && s.core.err ? String(s.core.err).slice(0, 300) : ''); }
-  // 주문 슬롯·감각·언어 등은 코어 대조가 본다. 여기서는 화면 칸으로 읽을 수 있는 항목만.
-  s.casting.forEach(c => { c.slots = g.app.casting[0] ? g.app.casting[0].slots : {}; });
+  // 감각·언어 등은 코어 대조가 본다. 여기서는 화면 칸으로 읽을 수 있는 항목만(주문 슬롯은 주문 탭 값).
   let rows = compare(s, g.foundry.stats);
   // 지식: 등급:수정치 묶음
   const want = Object.values(g.foundry.stats.lores || {}).map(x => x.rank + ':' + x.mod).sort().join(','), got = s.lores.map(x => x.rank + ':' + x.mod).sort().join(',');

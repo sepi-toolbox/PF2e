@@ -115,13 +115,9 @@ var MONK_GUIDE = [];
 
 // 레거시 풀캐스터 5종은 표준 풀캐스터 진행표 공유(값 동일 — bard 명시 중복 제거).
 // 신규(sorcerer/oracle/animist)는 cs_pf2e_class.js spellTable()가 FULL_CASTERS로 동일 표 생성.
-var CLASS_SPELL_TABLE = {
-  bard:    _FULL_CASTER_TABLE(),
-  witch:   _FULL_CASTER_TABLE(),
-  cleric:  _FULL_CASTER_TABLE(),
-  druid:   _FULL_CASTER_TABLE(),
-  wizard:  _FULL_CASTER_TABLE(),
-};
+// 원본 = data/derived/spell_slots.json (tools/derive/build_spell_slots.mjs 가 클래스 주문 시전 특성 본문에서 만든다).
+//   cs_pf2e_class.js 의 loadSpellSlots 가 시작할 때 이 표를 채운다. 소서러·오라클은 랭크당 한 개 더 많다(1레벨 3개).
+var CLASS_SPELL_TABLE = {};
 
 // 표준 풀캐스터 일일 주문 테이블 (모든 풀캐스터 공유)
 function _FULL_CASTER_TABLE() {

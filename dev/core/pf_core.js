@@ -47,6 +47,22 @@
   // ─────────────────────────────── 표시 문구 (data/derived/rule_labels.json: "PF2E.…" 키 → 한글)
   let _labels = null;
   function setLabels(m) { _labels = m || {}; }
+  // 하루 주문 슬롯 표(data/derived/spell_slots.json). 브라우저에서는 다리(pf_bridge)가 넣어 준다.
+  let _slots = null;
+  function setSlots(j) { _slots = j || {}; }
+  function slotData() { if (_slots == null) { _slots = {}; if (isNode) { try { _slots = require('../data/derived/spell_slots.json'); } catch (e) {} } } return _slots; }
+  // 반환: { slots:{랭크:개수}, bonus:{랭크:덤 개수(0=캔트립)}, cantrips } — 덤은 slots·cantrips 에 이미 들어 있다. 표가 없는 클래스는 null
+  function slotsFor(cls, level, sub) {
+    const D = slotData(); const row = (D.rows || []).find(r => r.class === cls && r.level === level); if (!row) return null;
+    const slots = {}, bonus = {}; for (let r = 1; r <= 10; r++) if (row['r' + r]) slots[r] = row['r' + r];
+    let cantrips = row.cantrips;
+    for (const b of (D.bonus || [])) {
+      if (b.class !== cls || !sub || (b.slug !== sub && b.subclass !== sub)) continue;
+      for (let r = 1; r <= b.max_rank; r++) if (slots[r]) { slots[r] += b.per_rank; bonus[r] = (bonus[r] || 0) + b.per_rank; }
+      if (b.cantrips) { cantrips += b.cantrips; bonus[0] = (bonus[0] || 0) + b.cantrips; }   // 0 = 캔트립
+    }
+    return { slots, bonus, cantrips };
+  }
   function L(key) {
     if (typeof key !== 'string' || !key.startsWith('PF2E.')) return key;
     if (_labels == null) { _labels = {}; if (isNode) { try { _labels = require('../data/derived/rule_labels.json').labels || {}; } catch (e) {} } }
@@ -738,7 +754,9 @@
       const atk = stat(['spell-attack-roll', 'spell-attack', 'attack-roll', 'attack', key + '-based', 'check', 'all'], base, { quiet: true });
       const dc = stat(['spell-dc', key + '-based', 'dc', 'all'], [{ slug: 'base', label: '기본', value: 10 }].concat(base));
       const cst = A.B.casting || {};
-      R.casting.push({ name: A.class.slug, tradition: cst.tradition || A.class.doc.tradition || null, type: cst.type || A.class.doc.casting || null, ability: key, rank, dc: dc.total, atk: atk.total, mods: dc.mods });
+      const sl = slotsFor(A.class.slug, A.level, A.B.subclass);
+      R.casting.push({ name: A.class.slug, tradition: cst.tradition || A.class.doc.tradition || null, type: cst.type || A.class.doc.casting || null, ability: key, rank, dc: dc.total, atk: atk.total, mods: dc.mods,
+        slots: sl ? sl.slots : null, slotBonus: sl ? sl.bonus : null, cantrips: sl ? sl.cantrips : null });
     }
     strikes(A, R);
     // 부피
@@ -1026,7 +1044,7 @@
     };
   }
 
-  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
+  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, setSlots, slotsFor, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
   root.PFCore = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

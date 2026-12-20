@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.334').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.335').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2415,7 +2415,26 @@ function recalcAll() {
   if (typeof PFBridge !== 'undefined') PFBridge.begin();
   try { _recalcAllBody(); } finally { if (typeof PFBridge !== 'undefined') PFBridge.end(); }
 }
+// 주문 전통이 서브클래스 자료에 적혀 있으면(위치 후원자·소서러 혈통·오라클 신비) 전통 칸을 거기에 맞춘다.
+//   저장(spell.tradition)·계산 코어·Foundry 내보내기가 모두 이 칸 하나를 읽는다.
+function syncSpellTraditionFromSubclass() {
+  const cls = state.selectedClass, sub = state.selectedSubclass;
+  if (!cls || !cls.casting || !sub || !sub.tradition || sub.class_id !== cls.id) return false;
+  const el = document.getElementById('spell-tradition'); if (!el || el.value === sub.tradition) return false;
+  el.value = sub.tradition; return el.value === sub.tradition;
+}
+// 하루 주문 슬롯을 표(클래스·레벨·서브클래스)와 맞춘다. 학파를 고른 직후나 옛 저장을 연 뒤에도 틀어지지 않게 계산 때마다 확인.
+function _syncSpellSlots(force) {
+  if (typeof _coreSpellSlots !== 'function' || typeof updateSpellSlotsForClass !== 'function') return;
+  const c = _coreSpellSlots(); if (!c) return;
+  const cur = state.spellSlots || {}; let diff = !!force;
+  for (let r = 1; r <= 10 && !diff; r++) if ((cur[r] || 0) !== (c.slots[r] || 0)) diff = true;
+  if (!diff) { const a = Object.keys(c.bonus).join(','), b = Object.keys(state._curriculumSlotRanks || {}).join(','); if (a !== b) diff = true; }
+  if (diff) updateSpellSlotsForClass();
+}
+
 function _recalcAllBody() {
+  const _tradChanged = syncSpellTraditionFromSubclass();
   // 성장(빌더) 기술 훈련/향상 기여를 먼저 걷어냄 — heritage/bg/feat가 깨끗한 base에서 prevRank 스냅샷하도록.
   clearGrowthSkills();
   // 선택 유효성 판정(효과 보류·불일치 표시의 단일 소스) — 부여 적용 전에 계산.
@@ -2453,6 +2472,7 @@ function _recalcAllBody() {
   renderWeapons();
   renderGrowthPlan();
   if (typeof renderGiftNotice === 'function') renderGiftNotice();   // 재주·클래스가 주는 물건 안내
+  _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
   syncAllProfRanks();
   // 주문 탭 렌더링 (선천적 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();

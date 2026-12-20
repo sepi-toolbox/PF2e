@@ -23,7 +23,7 @@ const t0 = Date.now();
 for (const f of files) {
   const g = JSON.parse(fs.readFileSync(path.join(G, f), 'utf8'));
   let sheet, vals;
-  try { sheet = PFCore.derive(docOf(g)); vals = PFCore.flat(sheet); vals.casting.forEach(c => { c.slots = g.app.casting[0] ? g.app.casting[0].slots : {}; }); }
+  try { sheet = PFCore.derive(docOf(g)); vals = PFCore.flat(sheet); }   // 주문 슬롯도 코어가 낸 값 그대로 대조한다(data/derived/spell_slots.json)
   catch (e) { errors++; console.log('오류', g.id, e.stack.split('\n').slice(0, 4).join(' | ')); all.push({ id: g.id, rows: compare({}, g.foundry.stats, { extended: ext }) }); continue; }
   const rows = applyExceptions(g.id, compare(vals, g.foundry.stats, { extended: ext }), EXC); all.push({ id: g.id, rows });
   for (const r of rows) if (!r.ok) { const k = r.key.replace(/^(skill|skillRank)\..*/, '$1.*').replace(/^(strike|dmg)\..*/, '$1.*'); (keyCount[k] = keyCount[k] || []).push(g.id); }

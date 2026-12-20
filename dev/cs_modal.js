@@ -676,14 +676,8 @@ function applyClassFeatures() {
     if (el) el.value = rank;
   }
 
-  // ── Witch: auto-set spell tradition from patron (전통 = 서브클래스 데이터 필드) ──
-  if (cls.id === 'witch' && state.selectedSubclass) {
-    const trad = state.selectedSubclass.tradition;
-    if (trad) {
-      const tradEl = document.getElementById('spell-tradition');
-      if (tradEl) tradEl.value = trad;
-    }
-  }
+  // ── 주문 전통이 서브클래스에서 정해지는 클래스(위치 후원자·소서러 혈통·오라클 신비) ──
+  if (typeof syncSpellTraditionFromSubclass === 'function') syncSpellTraditionFromSubclass();
 
   // ── Auto-granted feats (class + subclass) ──
   // Save choices from auto feats before removing
@@ -2963,17 +2957,6 @@ function _wizardCurriculumSet() {
   });
   return set;
 }
-// 교육과정이 주문을 가진 최대 주문 랭크(정본상 9). 교육과정 보너스 슬롯 상한.
-function _wizardCurriculumMaxRank() {
-  const sub = _curriculumSubclass();
-  if (!sub) return 0;
-  let mx = 0;
-  Object.keys(sub.curriculum).forEach(rk => {
-    const r = rk === 'cantrip' ? 0 : parseInt(rk);
-    if ((sub.curriculum[rk] || []).length && r > mx) mx = r;
-  });
-  return mx;
-}
 // 특정 (rank, idx) 슬롯이 교육과정 전용 보너스 슬롯인지 — 각 랭크의 마지막 슬롯.
 function _isCurriculumSlot(rank, idx, slotMax) {
   return !!(state._curriculumSlotRanks && state._curriculumSlotRanks[rank] && idx === slotMax - 1);
@@ -3026,16 +3009,17 @@ function _renderMemorizeSlots() {
 
   // 캔트립
   html += `<div style="padding:6px 8px;border-bottom:1px solid var(--border);">
-    <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px;">캔트립 (${cantripSlots}개)</div>`;
+    <div style="font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px;">캔트립 (${cantripSlots}개)${(state._curriculumSlotRanks && state._curriculumSlotRanks[0]) ? ' <span style="font-size:10px;font-weight:400;color:var(--gold);">+ 교육과정 슬롯 1</span>' : ''}</div>`;
   for (let i = 0; i < cantripSlots; i++) {
     const name = (state.preparedSpells.cantrip || [])[i] || null;
     const isActive = active && active.rank === 0 && active.idx === i;
+    const isCurr = _isCurriculumSlot(0, i, cantripSlots);
     html += `<div onclick="_memorizeSelectSlot(0,${i})" style="display:flex;align-items:center;gap:6px;padding:5px 8px;margin:2px 0;border-radius:4px;cursor:pointer;font-size:12px;
       background:${isActive ? 'var(--accent)' : name ? 'var(--bg3)' : 'var(--bg2)'};
       color:${isActive ? '#000' : 'var(--text1)'};
-      border:1px solid ${isActive ? 'var(--accent)' : 'var(--border)'};">
+      border:1px solid ${isActive ? 'var(--accent)' : (isCurr ? 'var(--gold)' : 'var(--border)')};${isCurr && !isActive ? 'border-left-width:3px;' : ''}">
       <span style="font-size:10px;min-width:18px;color:${isActive?'#000':'var(--text2)'};">${i+1}.</span>
-      <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+spellDisplay(name)) : '<span style="opacity:0.4;">빈 슬롯</span>'}</span>
+      <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+spellDisplay(name)) : `<span style="opacity:0.4;">${isCurr ? '교육과정 전용' : '빈 슬롯'}</span>`}</span>
       ${name ? `<span onclick="event.stopPropagation();_memorizeClearSlot(0,${i})" style="color:${isActive?'#000':'var(--red)'};font-size:12px;padding:0 2px;cursor:pointer;">✕</span>` : ''}
     </div>`;
   }
@@ -3114,8 +3098,8 @@ function _renderMemorizeDetail() {
   }
 
   // 위저드 교육과정 전용 보너스 슬롯 = 교육과정 주문만 준비 가능(정본 제한)
-  const _slotMax = parseInt(state.spellSlots?.[rank] || 0);
-  const isCurrSlot = !isCantrip && _isCurriculumSlot(rank, active.idx, _slotMax);
+  const _slotMax = isCantrip ? (state.cantripSlots || 5) : parseInt(state.spellSlots?.[rank] || 0);
+  const isCurrSlot = _isCurriculumSlot(isCantrip ? 0 : rank, active.idx, _slotMax);
   if (isCurrSlot) {
     const currSet = _wizardCurriculumSet();
     available = available.filter(a => currSet.has(a.name));
@@ -6497,34 +6481,34 @@ function getClassSpellData() {
   return null;
 }
 
+// 지금 클래스·레벨·서브클래스의 하루 주문 슬롯. 계산 코어와 같은 함수(PFCore.slotsFor)를 쓴다 — 표는 data/derived/spell_slots.json.
+//   반환 { slots:{랭크:개수}, bonus:{랭크:덤}, cantrips } — 표가 없는 클래스(6권 밖)는 null.
+function _coreSpellSlots() {
+  const cls = state.selectedClass; if (!cls || !cls.casting) return null;
+  if (typeof PFCore === 'undefined' || !PFCore.slotsFor) return null;
+  const sub = (state.selectedSubclass && state.selectedSubclass.class_id === cls.id) ? state.selectedSubclass.id : null;
+  return PFCore.slotsFor(cls.id, Math.max(1, Math.min(20, getLevel())), sub);
+}
+// 재주로 늘어난 캔트립 수(모든 레벨 합)
+function _cantripBonusTotal() { let n = 0; const lv = getLevel(); for (let l = 1; l <= lv; l++) n += _getCantripBonusAtLevel(l); return n; }
+
 function updateSpellSlotsForClass() {
   if (!state.selectedClass || !state.selectedClass.casting) return;
-  const data = getClassSpellData();
+  const core = _coreSpellSlots();
+  const data = core ? null : getClassSpellData();
   const lv = getLevel();
   state.spellSlots = state.spellSlots || {};
-  if (data) {
-    // CLASS_SPELL_TABLE 기반 자동 설정
-    for (let r = 1; r <= 10; r++) {
-      state.spellSlots[r] = data.slots[r-1] || 0;
-    }
-    // cantrip_slots 보너스 합산 (모든 레벨)
-    let cantripBonus = 0;
-    const curLv = getLevel();
-    for (let l = 1; l <= curLv; l++) cantripBonus += _getCantripBonusAtLevel(l);
-    state.cantripSlots = (data.cantrips || 5) + cantripBonus;
-    // 위저드 교육과정 보너스 슬롯 = 시전 가능한 각 랭크에 +1(교육과정 전용). 정본: 학파는 "추가 주문·주문 슬롯" 부여.
-    //   ⚠ 통합 이론 학파(unified)는 정본상 교육과정이 없어 이 보너스 슬롯을 받지 않음 → 교육과정 실재 시에만 적용.
-    // 교육과정 보너스 슬롯 = 서브클래스 데이터(curriculum) 유무로 판정(클래스 하드코딩 없음, 대원칙 0).
+  if (core) {
+    for (let r = 1; r <= 10; r++) state.spellSlots[r] = core.slots[r] || 0;
+    state.cantripSlots = (core.cantrips || 5) + _cantripBonusTotal();
+    // 덤 슬롯(위저드 교육과정: 시전할 수 있는 각 랭크에 +1, 그 학파 주문 전용). 통합 이론 학파에는 없다.
+    const set = {}; for (const r in core.bonus) set[r] = true;
+    state._curriculumSlotRanks = Object.keys(set).length ? set : null;
+  } else if (data) {
+    // 표가 코어에 없는 클래스(6권 밖) — CLASS_SPELL_TABLE
+    for (let r = 1; r <= 10; r++) state.spellSlots[r] = data.slots[r-1] || 0;
+    state.cantripSlots = (data.cantrips || 5) + _cantripBonusTotal();
     state._curriculumSlotRanks = null;
-    const _currMaxRank = (typeof _wizardCurriculumMaxRank === 'function') ? _wizardCurriculumMaxRank() : 0;
-    if (_currMaxRank > 0) {
-      // 교육과정 최대 랭크(정본 9)까지, 시전 가능한 각 랭크에 +1(10랭크 유령 슬롯 방지)
-      const set = {};
-      for (let r = 1; r <= _currMaxRank; r++) {
-        if ((state.spellSlots[r] || 0) > 0) { state.spellSlots[r] += 1; set[r] = true; }
-      }
-      state._curriculumSlotRanks = set;
-    }
   } else {
     // CLASS_SPELL_TABLE에 없는 클래스 — 범용 폴백
     const slots = [
