@@ -1,5 +1,5 @@
 // <작업 폴더>/corpus + oracle → golden/<id>.json (저장소에 두는 정답지).
-// 한 파일 = 표본 설정, 옛 저장 형식(앱이 만든 캐릭터), Pathbuilder 내보내기, 옛 앱 수치, Foundry 수치·아이템·선택.
+// 한 파일 = 표본 설정, 옛 저장 형식(앱이 만든 캐릭터), Pathbuilder 내보내기, 만들 때의 앱 수치, Foundry 수치·아이템·선택.
 import fs from 'fs'; import path from 'path'; import { WORK, HERE } from './lib.mjs';
 const C = path.join(WORK, 'corpus'), O = path.join(WORK, 'oracle'), G = path.join(HERE, 'golden'); fs.mkdirSync(G, { recursive: true });
 const RANK = { 0: 0, 2: 1, 4: 2, 6: 3, 8: 4 }; const rk = x => RANK[parseInt(x || 0)] ?? 0;

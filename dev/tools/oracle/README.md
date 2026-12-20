@@ -8,14 +8,15 @@
 | 명령 | 하는 일 |
 |---|---|
 | `node tools/core_test.mjs` | 새 계산 코어를 정답지 80개와 대조 (dev 폴더에서) |
-| `node tools/oracle/baseline.mjs` | 정답지에 든 옛 앱 수치를 Foundry 수치와 대조 (재설계 전 기준선) |
+| `node tools/oracle/baseline.mjs` | 정답지에 든, 표본을 만들 때의 앱 수치를 Foundry 수치와 대조. 재설계 전 기준선(70%)은 처음 정답지(커밋 `4074d9c`)에서 잰 값 |
+| `node tools/app_screen_test.mjs [--ui] [--build]` | 실제 화면에 찍힌 수치 ⇔ Foundry. `--ui`는 빌더의 선택 칸으로 답한 뒤, `--build`는 빈 화면에서 새로 만든 뒤 |
 
 `golden/<id>.json` 한 파일에 든 것: 표본 설정(`cfg`), 고른 재주(`picked`), 옛 저장 형식(`save`), Pathbuilder 내보내기(`build`),
-옛 앱 수치(`app`), Foundry 결과(`foundry.stats/items/choices/prompts`).
+만들 때의 앱 수치(`app`), Foundry 결과(`foundry.stats/items/choices/prompts`).
 
 ## 정답지를 다시 만들 때 (Foundry 필요)
 
-표본을 바꾸거나 PF2e 시스템을 올렸을 때만 한다. 작업 폴더는 `ORACLE_WORK`(기본 `$TMPDIR/pf-oracle`), puppeteer-core가 든 폴더는 `NODE_LIBS`.
+표본을 바꾸거나 PF2e 시스템을 올렸을 때만 한다. 마지막으로 뽑은 때: 2026-12-21, 앱 v0.331, PF2e 8.7.1 (80개, 218초). 작업 폴더는 `ORACLE_WORK`(기본 `$TMPDIR/pf-oracle`), puppeteer-core가 든 폴더는 `NODE_LIBS`.
 
 1. `zsh serve.zsh` — dev를 8899로 서빙.
 2. `node corpus.mjs [레벨목록] [클래스]` — 지금 앱에서 표본 캐릭터를 자동으로 만들어 `corpus/`에 저장 (`ab.js`가 화면 안에서 만든다).

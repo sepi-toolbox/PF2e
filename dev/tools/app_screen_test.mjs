@@ -79,6 +79,7 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
     sizeKo: Object.fromEntries(['tiny', 'sm', 'med', 'lg', 'huge', 'grg'].map(k => [k, (G && G.sizeKo && G.sizeKo(k)) || k])),
     senses: (s.sensesText && s.sensesText !== '—') ? s.sensesText.split(', ').length : 0,
     speeds: Object.fromEntries(Array.from((el('extra-speeds') || { children: [] }).children).map(d => [SPK[d.children[0].textContent.trim()] || d.children[0].textContent.trim(), parseInt(d.children[1].textContent, 10)])),
+    focus: num('fp-max') || 0,
     riw: (el('resistances-display') && el('resistances-display').style.display !== 'none') ? el('resistances-list').querySelectorAll('.tag').length : 0,
   };
   s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [], uiMiss } : null;
@@ -120,6 +121,7 @@ for (const f of files) {
     add('screen.size', sc.size, sc.sizeKo[e.size] || e.size);
     add('screen.senses', sc.senses, (e.senses || []).length);
     add('screen.speeds', Object.entries(sc.speeds).sort(), Object.entries(e.speeds || {}).filter(([k]) => k !== 'land' && k !== 'travel').sort());
+    add('screen.focus', sc.focus, e.focus || 0);
     add('screen.riw', sc.riw, (e.resist || []).length + (e.weak || []).length + (e.immune || []).length);
   }
   rows = applyExceptions(g.id, rows, EXC); all.push({ id: g.id, rows });
