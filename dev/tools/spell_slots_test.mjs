@@ -62,6 +62,11 @@ const cases = [
   ['fighter-10', { a1: 'Arcane Sense', a9: 'Bark and Tendril' }, null, S => S.grantedInnate.map(x => [x.slug, x.uses, x.rank || '-', x.tradition || '-'].join(':')).join(' '), 'detect-magic:at-will:1:arcane entangling-flora:1/day:2:primal oaken-resilience:1/day:2:primal'],
   // 선천 주문 DC는 매력·최소 숙련: 10 + 레벨 10 + 숙련 2 + 매력 0
   ['fighter-10', { a9: 'Bark and Tendril' }, null, S => { const c = S.casting.find(x => x.source === 'innate'); return c ? [c.ability, 'r' + c.rank, c.dc].join(' ') : 'none'; }, 'cha r1 22'],
+  // 고르는 선천 주문: 본문 목록에서(초월적 간구 = 축복/베인, 1랭크 신성, 하루 1회) — 고르기 전에는 없다
+  ['fighter-10', { a5: 'Extraplanar Supplication' }, null, S => S.grantedInnate.length + ' ' + S.choices.filter(c => c.item === 'extraplanar-supplication').map(c => (C.optionsFor(S, c.index) || []).map(o => o.slug || o.label).join('/')).join(), '0 bless/bane'],
+  ['fighter-10', { a5: 'Extraplanar Supplication' }, { 'extraplanar-supplication': { innateSpell: 'Compendium.pf2e.spells-srd.Item.7ZinJNzxq0XF0oMx' } }, S => S.grantedInnate.map(x => [x.slug, x.uses, x.rank, x.tradition].join(':')).join(' '), 'bane:1/day:1:divine'],
+  // 주문 목록에서 조건으로(진화한 주문뿔 = 흔한 1랭크·2랭크 비전 주문 하나씩): 후보는 전부 그 랭크의 흔한 비전 주문이고 캔트립·집중 주문이 섞이지 않는다
+  ['fighter-10', { a9: 'Evolved Spellhorn' }, null, S => S.choices.filter(c => c.item === 'evolved-spellhorn').map((c, i) => { const o = C.optionsFor(S, c.index) || []; return o.length > 10 && o.every(x => x.level === i + 1) ? 'ok' : 'bad' + o.length; }).join(' '), 'ok ok'],
   // 선천 주문이 없으면 선천 항목도 없다
   ['fighter-10', null, null, S => String(S.grantedInnate.length) + '/' + S.casting.filter(x => x.source === 'innate').length, '0/0'],
   // 시전자가 아닌 클래스에 헌신이 없으면 항목 없음

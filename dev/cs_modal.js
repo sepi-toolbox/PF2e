@@ -43,8 +43,7 @@ function openRestModal() {
         주문 슬롯 회복
       </label>
     </div>
-    </div>
-    ${_hasAncestralLongevity() ? `
+    ${_restDailyOn() ? _restDailyHtml() : (_hasAncestralLongevity() ? `
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
       <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">📜 조상의 장수 — 임시 기술 숙련</div>
       <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">준비 시 선택한 기술 1개에 임시 숙련됨을 부여합니다. 다음 휴식까지 지속됩니다.</div>
@@ -70,7 +69,7 @@ function openRestModal() {
           }).map(s => `<option value="${s.id}" ${state.tempSkillExpert===s.id?'selected':''}>${s.name}</option>`).join('')}
         </select>
       </div>` : ''}
-    </div>` : ''}
+    </div>` : '')}
     ${_hasGnomeObsession() ? `
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
       <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">🔍 집착적 연구 — 주제 변경</div>
@@ -100,6 +99,23 @@ function openRestModal() {
 function _ownedFeatsFlat() { return Object.values(state.feats).flat().filter(Boolean); }
 function _hasFeatSlug(slug) { return _ownedFeatsFlat().some(f => featSlug(f) === slug); }
 function _findOwnedFeatBySlug(slug) { return _ownedFeatsFlat().find(f => featSlug(f) === slug); }
+
+// 매일 준비 때 다시 고르는 효과: 조상의 장수·전문가의 장수·고대의 기억처럼 기술 하나를 골라 다음 준비 때까지 숙련되는 것.
+//   재주 이름을 여기 적지 않는다. 계산 코어가 재주의 규칙에서 찾아 준 목록(daily)을 그대로 그린다.
+function _restDailyOn() { return typeof PFBridge !== 'undefined' && PFBridge.enabled && !!PFBridge.current(); }
+function _restDailyHtml() {
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const seen = new Set();
+  return _coreToggleList().filter(t => t.daily && !seen.has(t.option) && seen.add(t.option)).map(t => `
+    <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
+      <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">${esc(t.label)} — 오늘의 기술</div>
+      <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">매일 준비 때 기술 하나를 고릅니다. 다음 준비 때까지 이어집니다.</div>
+      <select class="rest-daily" data-opt="${esc(t.option)}" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
+        <option value="">기술 선택...</option>
+        ${(t.suboptions || []).map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}
+      </select>
+    </div>`).join('');
+}
 
 function _hasOtherworldlyAcumen() {
   return _hasFeatSlug('otherworldly-acumen');
@@ -163,7 +179,9 @@ function applyRest() {
     // 선천 주문 사용 초기화
     state.innateSpellsUsed = {};
   }
-  // 조상의 장수 임시 숙련
+  // 매일 준비 때 고르는 효과(계산 코어의 목록)
+  document.querySelectorAll('#modal-options select.rest-daily').forEach(sel => _setCoreToggleSub(sel.dataset.opt, sel.value));
+  // 조상의 장수 임시 숙련 (계산 코어를 끈 경우의 옛 칸)
   const ancestralSel = document.getElementById('rest-ancestral-skill');
   if (ancestralSel) {
     state.tempSkillTrained = ancestralSel.value || null;
@@ -6653,12 +6671,12 @@ function _onCoreToggle(option) {
   state.coreToggles[option] = !t.on;
   _afterCondChange();
 }
-function _onCoreToggleSub(option, val) {
+function _setCoreToggleSub(option, val) {
   const lf = (typeof PFBridge !== 'undefined' && PFBridge.legacyDaily) ? PFBridge.legacyDaily(option) : null;
   if (lf) state[lf] = val || null;
   else { if (!state.coreToggles) state.coreToggles = {}; if (val) state.coreToggles[option + ':sub'] = val; else delete state.coreToggles[option + ':sub']; }
-  _afterCondChange();
 }
+function _onCoreToggleSub(option, val) { _setCoreToggleSub(option, val); _afterCondChange(); }
 
 // ── 상태이상 탭: 카드 클릭으로 on/off, 수치형은 스테퍼로 횟수 증감 ──
 function _afterCondChange() {

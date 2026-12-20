@@ -577,6 +577,19 @@
    "sentence": "You can cast [Dinosaur Form] on yourself as a 5th-rank innate spell once per day.."
   },
   {
+   "item": "bone-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from either the occult spell list or the primal spell list. You can cast this cantrip as an innate spell at will, and it's heightened to a spell rank equal to half your level rounded up..",
+   "how": "캔트립 [{\"or\":[\"item:tradition:occult\",\"item:tradition:primal\"]}]",
+   "tradition": "primal/occult",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
    "item": "boneyards-call",
    "kind": "innate",
    "type": "feat",
@@ -632,6 +645,19 @@
    "uses": "1/day",
    "either": false,
    "sentence": "You gain [Disguise Magic] and [Silence] as 2nd-rank arcane or occult innate spells."
+  },
+  {
+   "item": "celestial-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose two of the following spells: [Clear Mind], [Everlight], [Humanoid Form], [Revealing Light], [Share Life], or [Sure Footing]. You can use each of the chosen spells once per day as 2nd-rank divine innate spells..",
+   "how": "원본 선택 칸",
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day"
   },
   {
    "item": "celestial-mercy",
@@ -719,6 +745,61 @@
    "sentence": "You can cast [Charm] as a divine innate spell once per day."
   },
   {
+   "item": "evolved-spellhorn",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 1st-rank arcane spell and one common 2nd-rank arcane spell. You can cast each of these spells once per day as arcane innate spells..",
+   "how": "1랭크 arcane + 2랭크 arcane",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "1/day"
+  },
+  {
+   "item": "extraplanar-supplication",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "bless",
+    "bane"
+   ],
+   "pick": 1,
+   "sentence": "Choose either [Bless] or [Bane]. You can cast the chosen spell once per day as a 1st-rank divine innate spell..",
+   "how": "본문 목록",
+   "tradition": "divine",
+   "rank": 1,
+   "uses": "1/day"
+  },
+  {
+   "item": "fey-touched-gnome",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will.",
+   "how": "캔트립 [\"item:tradition:primal\"]",
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "fiendish-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose two of the following spells: [Disguise Magic], [False Vitality], [Invisibility], [See the Unseen], [Shatter], or [Paranoia]. You can use each of the chosen spells once per day as 2nd-rank divine innate spells..",
+   "how": "원본 선택 칸",
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day"
+  },
+  {
    "item": "first-world-adept",
    "kind": "innate",
    "type": "feat",
@@ -732,6 +813,17 @@
    "uses": "1/day",
    "either": false,
    "sentence": "You gain [Invisibility] and [Revealing Light] as 2nd-rank primal innate spells."
+  },
+  {
+   "item": "first-world-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will.",
+   "skipped": "옛 선택 칸이 있음",
+   "uses": "-"
   },
   {
    "item": "flourish-and-ruin",
@@ -835,6 +927,19 @@
    "sentence": "You can cast [Oaken Resilience] at will as an innate primal spell with a spell rank one lower than the highest rank of spells you can cast."
   },
   {
+   "item": "hag-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common spell of 4th rank or lower from those available to a coven, including the spells contributed to a coven by a hag of your mother's type. You can cast this spell once per day as a 4th-rank occult innate s",
+   "how": "원본 선택 칸",
+   "tradition": "occult",
+   "rank": 4,
+   "uses": "1/day"
+  },
+  {
    "item": "homeward-bound",
    "kind": "innate",
    "type": "feat",
@@ -936,6 +1041,28 @@
    "sentence": "You gain [Animal Form] (wolf only, using the statistics for a canine) and [Mist] as 2nd-rank divine innate spells."
   },
   {
+   "item": "otherworldly-acumen",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 2nd-rank spell from the same tradition as an innate spell you previously gained from another elf ancestry feat (from the arcane list if you have Otherworldly Magic, for example). You can cast that spell",
+   "skipped": "옛 선택 칸이 있음",
+   "uses": "-"
+  },
+  {
+   "item": "otherworldly-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the arcane spell list. You can cast this cantrip as an arcane innate spell at will.",
+   "skipped": "옛 선택 칸이 있음",
+   "uses": "-"
+  },
+  {
    "item": "primal-rampage",
    "kind": "innate",
    "type": "feat",
@@ -993,6 +1120,19 @@
    "sentence": "You gain resistance 5 to void, and once per day, you can cast [False Vitality] as a 5th-rank divine innate spell.."
   },
   {
+   "item": "resplendent-spellhorn",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 3rd-rank arcane spell and one common 4th-rank arcane spell. You can cast each of these spells once per day as arcane innate spells..",
+   "how": "3랭크 arcane + 4랭크 arcane",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "1/day"
+  },
+  {
    "item": "seer-elf",
    "kind": "innate",
    "type": "heritage",
@@ -1019,6 +1159,19 @@
    "uses": "1/day",
    "either": false,
    "sentence": "Once per day, you can cast [Translocate] as a 5th-rank divine innate spell.."
+  },
+  {
+   "item": "spellhorn-kobold",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common cantrip from the arcane spell list. You can Cast this Spell as an arcane innate spell at will.",
+   "how": "캔트립 [\"item:tradition:arcane\",\"item:rarity:common\"]",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "at-will"
   },
   {
    "item": "stonegate",
@@ -1061,6 +1214,22 @@
    "uses": "at-will",
    "either": false,
    "sentence": "You can cast the [Electric Arc] cantrip as a primal innate spell at will."
+  },
+  {
+   "item": "summon-nephilim-kin",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "summon-celestial",
+    "summon-fiend"
+   ],
+   "pick": 1,
+   "sentence": "Choose either [Summon Celestial], [Summon Fiend], or another 5th-rank spell capable of summoning an extraplanar creature appropriate to your lineage. Once per day, you can cast the chosen spell as a 5th-rank divine innat",
+   "how": "본문 목록",
+   "tradition": "divine",
+   "rank": 5,
+   "uses": "1/day"
   },
   {
    "item": "supernatural-charm",
@@ -1118,6 +1287,19 @@
    "uses": "1/day",
    "either": false,
    "sentence": "You can cast [Unfettered Movement] on yourself as a primal innate spell once per day.."
+  },
+  {
+   "item": "wellspring-gnome",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose arcane, divine, or occult. You gain one cantrip from that magical tradition's spell list. You can cast this spell as an innate spell at will, as a spell of your chosen tradition.",
+   "how": "캔트립 [\"item:tradition:{item|flags.system.rulesSelections.innateTradition}\"]",
+   "tradition": "arcane/divine/occult",
+   "rank": null,
+   "uses": "at-will"
   },
   {
    "item": "witch-kholo",
@@ -1247,6 +1429,46 @@
     "rank": 5
    }
   ],
+  "bone-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateTradition",
+    "prompt": "선천 주문 전통",
+    "choices": [
+     {
+      "value": "primal",
+      "label": "원시"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      {
+       "or": [
+        "item:tradition:occult",
+        "item:tradition:primal"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "{item|flags.system.rulesSelections.innateTradition}"
+   }
+  ],
   "boneyards-call": [
    {
     "key": "InnateSpell",
@@ -1290,6 +1512,43 @@
     "key": "InnateSpell",
     "uuid": "Compendium.pf2e.spells-srd.Item.gIdDLrbswTV3OBJy",
     "uses": "1/day",
+    "rank": 2
+   }
+  ],
+  "celestial-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "choices": {
+     "filter": [
+      {
+       "or": [
+        "item:slug:clear-mind",
+        "item:slug:sure-footing",
+        "item:slug:share-life",
+        "item:slug:revealing-light",
+        "item:slug:humanoid-form",
+        "item:slug:everlight"
+       ]
+      }
+     ],
+     "itemType": "spell",
+     "slugsAsValues": true
+    },
+    "flag": "spell2",
+    "key": "ChoiceSet",
+    "prompt": "선천 주문 (둘째)"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell2}",
+    "uses": "1/day",
+    "tradition": "divine",
     "rank": 2
    }
   ],
@@ -1390,6 +1649,139 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.vLA0q0WOK2YPuJs6",
     "uses": "1/day",
     "tradition": "divine"
+   }
+  ],
+  "evolved-spellhorn": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (1랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:1",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 1
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell2",
+    "prompt": "선천 주문 (2랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:2",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell2}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 2
+   }
+  ],
+  "extraplanar-supplication": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.XSujb7EsSwKl19Uu"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.7ZinJNzxq0XF0oMx"
+     }
+    ]
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 1
+   }
+  ],
+  "fey-touched-gnome": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:primal"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "fiendish-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "choices": {
+     "filter": [
+      {
+       "or": [
+        "item:slug:paranoia",
+        "item:slug:shatter",
+        "item:slug:disguise-magic",
+        "item:slug:see-the-unseen",
+        "item:slug:false-vitality",
+        "item:slug:invisibility"
+       ]
+      }
+     ],
+     "itemType": "spell",
+     "slugsAsValues": true
+    },
+    "flag": "spell2",
+    "key": "ChoiceSet",
+    "prompt": "선천 주문 (둘째)"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell2}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
    }
   ],
   "first-world-adept": [
@@ -1502,6 +1894,15 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.YWrfKetOqDwVFut7",
     "uses": "at-will",
     "tradition": "primal"
+   }
+  ],
+  "hag-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.hagMagic}",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 4
    }
   ],
   "harmonize-self": [
@@ -1830,6 +2231,60 @@
     "rank": 5
    }
   ],
+  "resplendent-spellhorn": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (3랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:3",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 3
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell2",
+    "prompt": "선천 주문 (4랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:4",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell2}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 4
+   }
+  ],
   "seer-elf": [
    {
     "key": "InnateSpell",
@@ -1859,6 +2314,27 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.VNAOHrWhNYX3jKdy"
    }
   ],
+  "spellhorn-kobold": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "arcane"
+   }
+  ],
   "stonegate": [
    {
     "key": "InnateSpell",
@@ -1883,6 +2359,28 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.kBhaPuzLUSwS6vVf",
     "uses": "at-will",
     "tradition": "primal"
+   }
+  ],
+  "summon-nephilim-kin": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.lTDixrrNKaCvLKwX"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.29ytKctjg7qSW2ff"
+     }
+    ]
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 5
    }
   ],
   "supernatural-charm": [
@@ -1933,6 +2431,45 @@
    {
     "key": "FocusSpell",
     "uuid": "Compendium.pf2e.spells-srd.Item.8RWfKConLYFZpQ9X"
+   }
+  ],
+  "wellspring-gnome": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateTradition",
+    "prompt": "선천 주문 전통",
+    "choices": [
+     {
+      "value": "arcane",
+      "label": "비전"
+     },
+     {
+      "value": "divine",
+      "label": "신성"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:{item|flags.system.rulesSelections.innateTradition}"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "{item|flags.system.rulesSelections.innateTradition}"
    }
   ],
   "wild-winds-initiate": [

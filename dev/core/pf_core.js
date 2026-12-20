@@ -494,7 +494,7 @@
       const prev = rule.mergeable ? A.toggles.find(t => t.option === option && t.domain === (dom || 'all')) : null;   // 같은 스위치를 여러 재주가 나눠 쓰는 경우(주문형상 등)
       let sub = null; if (subs.length) { const hit = subs.find(s => s.value === want); sub = hit ? hit.value : ((so && !Array.isArray(so)) || (rule.mergeable && (want != null || (prev && prev.sub != null))) ? null : subs[0].value); if (sub != null) inst.sel[flag] = sub; }
       if (prev) { for (const x of subs) if (!prev.suboptions.some(y => y.value === x.value)) prev.suboptions.push({ value: x.value, label: x.label }); if (sub != null) prev.sub = sub; prev.available = prev.available || predOk; prev.on = prev.on || (on && predOk); }
-      else A.toggles.push({ option, label: rule.label || null, item: inst.slug, itemName: iname, on: on && predOk, available: predOk, suboptions: subs.map(s => ({ value: s.value, label: s.label })), sub, always: !!rule.alwaysActive, domain: dom || 'all', placement: rule.placement || null });
+      else A.toggles.push({ option, label: rule.label || null, item: inst.slug, itemName: iname, on: on && predOk, available: predOk, suboptions: subs.map(s => ({ value: s.value, label: s.label })), sub, always: !!rule.alwaysActive, daily: !!(so && !Array.isArray(so) && so.config), domain: dom || 'all', placement: rule.placement || null });   // daily: 목록을 설정에서 받는 것(기술 하나) = 매일 준비 때 다시 고르는 것
       if (on && predOk) { set(option); if (sub != null) set(option + ':' + sub); }
       return;
     }
@@ -776,8 +776,11 @@
       for (const rule of rulesOf(inst.doc)) {
         if (rule.key !== 'InnateSpell') continue; const C = { A, inst };
         if (rule.predicate && !test(A, rule.predicate, C)) continue;
-        const d = refItem(inject(rule.uuid, C)); if (!d) { A.ledger.unresolved.push({ item: inst.slug, key: 'InnateSpell', ref: rule.uuid }); continue; }
-        R.grantedInnate.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, tradition: rule.tradition || null, rank: rule.rank || null, uses: rule.uses || '1/day',
+        const u = inject(rule.uuid, C); if (typeof u !== 'string' || u.indexOf('{') !== -1) continue;   // 고르는 주문은 답한 뒤에 들어온다
+        const d = refItem(u); if (!d || d.type !== 'spell') { A.ledger.unresolved.push({ item: inst.slug, key: 'InnateSpell', ref: u }); continue; }
+        if (R.grantedInnate.some(x => x.source === inst.slug && x.slug === d.system.slug)) continue;   // 둘을 고르는 칸에서 같은 주문을 두 번 고른 경우
+        let tr = rule.tradition ? inject(rule.tradition, C) : null; if (typeof tr === 'string' && tr.indexOf('{') !== -1) tr = null;
+        R.grantedInnate.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, tradition: tr || null, rank: rule.rank || null, uses: rule.uses || '1/day',
           cantrip: ((d.system.traits && d.system.traits.value) || []).includes('cantrip'), either: !!rule.either });
         A.ledger.applied++;
       }
@@ -1008,6 +1011,7 @@
     for (const t of ((sy.traits && sy.traits.otherTags) || [])) o.add('item:tag:' + t);
     if (sy.traits && sy.traits.rarity) o.add('item:rarity:' + sy.traits.rarity);
     for (const t of ((sy.traits && sy.traits.traditions) || [])) o.add('item:tradition:' + t);
+    if (d.type === 'spell' && sy.ritual) o.add('item:ritual');
     if (sy.group) o.add('item:group:' + sy.group); if (sy.baseItem) o.add('item:base:' + sy.baseItem);
     if (sy.ancestry && sy.ancestry.slug) o.add('item:ancestry:' + sy.ancestry.slug);
     return o;

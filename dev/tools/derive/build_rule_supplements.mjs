@@ -11,7 +11,7 @@
 //   선천 주문 부여
 //   혈통 재주·유산 본문의 "You can cast [X] … as a (N랭크) (전통) innate spell (횟수)" / "You gain [X] and [Y] as … innate spells" 문장에서
 //     → { key:'InnateSpell', uuid, tradition, rank, uses }   uses: 'at-will' | '<n>/day' | '<n>/week'
-//   주문을 고르는 재주(본문에 주문 링크가 없는 것)는 여기서 다루지 않는다(선택 칸이 따로 있다).
+//   주문을 고르는 재주·유산은 아래 「고르는 선천 주문」에서 선택 칸(ChoiceSet)과 함께 만든다. 옛 선택 칸이 있는 셋(요정 세계 마법 등)은 그쪽이 맡는다.
 // 사용: node tools/derive/build_rule_supplements.mjs [--list] [--out <파일>]
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -97,6 +97,7 @@ for (const x of feats.concat(heritages)) {
 //     · 전통부터 고르는 것은 전통 칸을 먼저 둔다                              (샘솟는 노움, 뼈 마법)
 //   옛 선택 칸(효과 자료의 spell_* 선택)이 있는 재주는 그쪽이 맡으므로 뺀다.
 const TR = 'arcane|divine|occult|primal';
+const TRKO = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };   // 주문 탭이 쓰는 이름
 const SEL = f => '{item|flags.system.rulesSelections.' + f + '}';
 for (const x of feats.concat(heritages)) {
   if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
@@ -122,7 +123,7 @@ for (const x of feats.concat(heritages)) {
   const tm = text.match(new RegExp('Choose (' + TR + '), (' + TR + '),? or (' + TR + ')\\.')) || text.match(new RegExp('whether your innate spells are (' + TR + ') or (' + TR + ')'));
   const tlist = tm ? tm.slice(1).filter(Boolean) : null;
   const out = []; let tradition = it.length === 1 ? it[0] : null;
-  if (tlist) { out.push({ key: 'ChoiceSet', flag: 'innateTradition', prompt: '선천 주문 전통', choices: tlist.map(t => ({ value: t, label: 'PF2E.Trait' + t[0].toUpperCase() + t.slice(1) })) }); tradition = SEL('innateTradition'); }
+  if (tlist) { out.push({ key: 'ChoiceSet', flag: 'innateTradition', prompt: '선천 주문 전통', choices: tlist.map(t => ({ value: t, label: TRKO[t] })) }); tradition = SEL('innateTradition'); }
   const grant = (ref, rk) => { const r = { key: 'InnateSpell', uuid: ref, uses }; if (tradition) r.tradition = tradition; if (rk) r.rank = rk; out.push(r); };
   const own = (x.system.rules || []).filter(r => r.key === 'ChoiceSet' && r.choices && !Array.isArray(r.choices) && r.choices.itemType === 'spell');
   const ids = [...new Set([...pick.matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => sById[id]))];
