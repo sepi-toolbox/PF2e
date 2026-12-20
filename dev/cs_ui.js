@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.329').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.330').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.329')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.330')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -4034,6 +4034,39 @@ function updateEquipBrowseCurrency() {
   });
 }
 
+// ── 재주·클래스가 주는 물건 (계산 코어 ledger.gifts) ──
+//   소지품은 플레이어가 정한다. 그래서 자동으로 넣지 않고, 장비 탭 위에 "받을 물건"으로 알려 주고 누르면 넣는다.
+//   이미 가진 것과 숨긴 것(state.coreToggles['#gift:<slug>'])은 나오지 않는다.
+function renderGiftNotice() {
+  const box = document.getElementById('equip-gifts'); if (!box) return;
+  let S = null; try { S = (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; } catch (e) { S = null; }
+  const gifts = (S && S.ledger && S.ledger.gifts) || [];
+  const have = new Set(); (state.equip || []).forEach(e => { const id = e && e._data && e._data.id; if (id) have.add(id); });
+  (state.weapons || []).forEach(w => { const id = w && w._dbData && w._dbData.id; if (id) have.add(id); });
+  const hid = state.coreToggles || {}, seen = new Set(), rows = [];
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  for (const g of gifts) {
+    if (seen.has(g.gift)) continue; seen.add(g.gift);
+    if (have.has(g.gift) || hid['#gift:' + g.gift]) continue;
+    const it = (typeof PF2eEquip !== 'undefined' && PF2eEquip.getEquipLegacy) ? PF2eEquip.getEquipLegacy(g.gift) : null; if (!it) continue;
+    const src = (typeof getFeat === 'function' && getFeat(g.item)) || null;
+    const srcName = src ? String(src.name_ko || src.name || g.item).split(' (')[0] : '';
+    rows.push(`<div class="gift-row"><span class="gift-n">${esc(it.name_ko || it.name || g.gift)}${srcName ? `<span class="gift-s">${esc(srcName)}</span>` : ''}</span>`
+      + `<button onclick="takeGift('${esc(g.gift)}')">소지품에 넣기</button><button onclick="hideGift('${esc(g.gift)}')">숨기기</button></div>`);
+  }
+  box.innerHTML = rows.length ? `<div class="gift-box"><div class="gift-h">받을 물건 · 재주나 클래스가 주는 물건입니다</div>${rows.join('')}</div>` : '';
+}
+function takeGift(slug) {
+  const item = (typeof PF2eEquip !== 'undefined' && PF2eEquip.getEquipLegacy) ? PF2eEquip.getEquipLegacy(slug) : null; if (!item) return;
+  modalSelected = item; _equipGiveMode = null;
+  equipBrowseGive();   // 값 치르지 않고 받기(다시 계산·저장 포함)
+}
+function hideGift(slug) {
+  if (!state.coreToggles) state.coreToggles = {};
+  state.coreToggles['#gift:' + slug] = true;
+  renderGiftNotice(); if (typeof save === 'function') save();
+}
+
 function equipBrowseGive() {
   if (!modalSelected) return;
   const item = modalSelected;
@@ -4536,14 +4569,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.329').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.330').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.329').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.330').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5291,13 +5324,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.329'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.329'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.330'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.330'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.329'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.330'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
