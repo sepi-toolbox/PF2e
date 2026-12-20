@@ -19,9 +19,9 @@ export function compare(values, expect, { extended = false } = {}) {
   for (const k of ['light','medium','heavy','unarmored']) add('숙련', 'rank.def.' + k, r.defenses?.[k] ?? 0, er.defenses[k] ?? 0);
   const ecast = (e.casting || []).filter(x => x.type && x.type !== 'focus' && x.type !== 'innate' && x.type !== 'ritual');
   const vcast = v.casting || [];
-  if (vcast.length || (extended && ecast.length)) {
-    if (!ecast.length) add('주문', 'spell.entry', '있음', '없음');
-    else if (!vcast.length) add('주문', 'spell.entry', '없음', '있음');
+  // Foundry 쪽에 시전 항목이 없으면(가져오기 파일에 시전 정보가 없던 표본) 견줄 것이 없다.
+  if (ecast.length) {
+    if (!vcast.length) add('주문', 'spell.entry', '없음', '있음');
     else {
       add('주문', 'spell.dc', vcast[0].dc, ecast[0].dc); add('주문', 'spell.atk', vcast[0].atk, ecast[0].atk);
       for (let rk = 1; rk <= 10; rk++) { const a = vcast[0].slots?.[rk] || 0, b = ecast[0].slots?.[rk] || 0; if (a || b) add('주문 슬롯', 'slots.' + rk, a, b); }

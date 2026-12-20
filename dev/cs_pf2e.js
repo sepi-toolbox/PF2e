@@ -96,7 +96,9 @@
     if (_index[cat]) return _index[cat];
     _ensureAllowedSync();
     // 단일 소스: data/store/{cat}.json (materialized — name_ko/_desc_ko 및 기계데이터 baked).
-    const store = _filterAllowed(cat, _readJSON(`${STORE_DIR}/${cat}.json`) || []);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
+    const rawAll = _readJSON(`${STORE_DIR}/${cat}.json`) || [];
+    const store = _filterAllowed(cat, rawAll);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
+    _buildRef(cat, rawAll, store);
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = {};
     return _buildIndex(cat, store, {});
   }
@@ -110,7 +112,9 @@
   }
   async function _loadCategoryFetch(cat) {
     await loadAllowed();   // 정본 필터 목록(보유 룰북) 준비 후 로드
-    const store = _filterAllowed(cat, (await _fetchJSON(`${STORE_DIR}/${cat}.json`)) || []);
+    const rawAll = (await _fetchJSON(`${STORE_DIR}/${cat}.json`)) || [];
+    const store = _filterAllowed(cat, rawAll);
+    _buildRef(cat, rawAll, store);
     let merged = {};
     // L4 클라우드 override: DataManager에서 라이브 저장한 편집(Firestore) — store 위에 slug 단위로 덮음.
     // 공개 read라 로그인 불필요. 실패/미제공/느림이면 store만으로 조용히 진행(비침입).
@@ -128,6 +132,24 @@
   }
 
   function _slugOf(d) { return (d.system && d.system.slug) || d._id; }
+
+  // 참조 전용 색인: 정본 필터가 걸러 낸 문서. 고를 수 있는 목록(all/get)에는 안 나오지만,
+  // 클래스·재주가 가리키는 항목(예: 여러 클래스가 함께 쓰는 「지각 전문가」, 출처 표기는 다른 책)은 따라와야 한다.
+  const _ref = {};         // cat → Map(slug|_id → doc)
+  function _buildRef(cat, rawAll, kept) {
+    const m = new Map();
+    if (rawAll.length !== kept.length) {
+      const keep = new Set(kept);
+      for (const d of rawAll) { if (keep.has(d)) continue; if (d.name_en == null) d.name_en = d.name; if (d.name_ko == null) d.name_ko = d.name; const slug = _slugOf(d); if (!m.has(slug)) m.set(slug, d); m.set(d._id, d); }
+    }
+    _ref[cat] = m;
+  }
+  // 고를 수 있는 목록에서 먼저 찾고, 없으면 참조 전용 색인에서 찾는다. (다른 항목이 가리키는 대상을 풀 때만 쓴다)
+  function ref(cat, key) {
+    const m = isNode ? loadCategorySync(cat) : _index[cat];
+    if (m && m.has(key)) return m.get(key);
+    const r = _ref[cat]; return (r && r.get(key)) || null;
+  }
 
   function _buildIndex(cat, storeDocs, ovr) {
     ovr = ovr || {};
@@ -384,6 +406,8 @@
     const cat = PACK2CAT[pack];
     if (cat) { const m = isNode ? loadCategorySync(cat) : _index[cat]; if (m && m.has(id)) return m.get(id); }
     for (const c of CATEGORIES) { const m = isNode ? loadCategorySync(c) : _index[c]; if (m && m.has(id)) return m.get(id); }
+    if (cat && _ref[cat] && _ref[cat].has(id)) return _ref[cat].get(id);   // 정본 필터 밖이지만 가리켜진 항목
+    for (const c of CATEGORIES) { if (_ref[c] && _ref[c].has(id)) return _ref[c].get(id); }
     return null;
   }
 
@@ -432,7 +456,7 @@
   }
 
   const API = {
-    CATEGORIES, loadCategory, loadCategorySync, get, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize,
+    CATEGORIES, loadCategory, loadCategorySync, get, ref, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize,
     loadGlossary, glossary, traitKo,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
