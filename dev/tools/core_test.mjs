@@ -3,11 +3,12 @@
 //   --keys     틀린 값을 항목별로 세어 보여 줌
 //   --base     기준선과 같은 항목만(확장 항목 제외)
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
-import { compare, summarize, printSummary } from './oracle/compare.mjs';
+import { compare, summarize, printSummary, applyExceptions } from './oracle/compare.mjs';
 const require = createRequire(import.meta.url); const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PF = require('../cs_pf2e.js'), PFDoc = require('../core/pf_doc.js'), PFCore = require('../core/pf_core.js');
 const G = path.join(HERE, 'oracle/golden'); const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : (process.argv[i + 1] || true); };
 const only = arg('--id'), ext = !process.argv.includes('--base');
+const EXC = process.argv.includes('--strict') ? [] : JSON.parse(fs.readFileSync(path.join(HERE, 'oracle/exceptions.json'), 'utf8')).exceptions;
 
 // 정답지 → 코어 입력 문서. 옛 저장본을 변환하고, 앱이 묻지 않던 선택은 Foundry 쪽에서 쓰인 답을 넣는다.
 export function docOf(g) {
@@ -23,7 +24,7 @@ for (const f of files) {
   let sheet, vals;
   try { sheet = PFCore.derive(docOf(g)); vals = PFCore.flat(sheet); vals.casting.forEach(c => { c.slots = g.app.casting[0] ? g.app.casting[0].slots : {}; }); }
   catch (e) { errors++; console.log('오류', g.id, e.stack.split('\n').slice(0, 4).join(' | ')); all.push({ id: g.id, rows: compare({}, g.foundry.stats, { extended: ext }) }); continue; }
-  const rows = compare(vals, g.foundry.stats, { extended: ext }); all.push({ id: g.id, rows });
+  const rows = applyExceptions(g.id, compare(vals, g.foundry.stats, { extended: ext }), EXC); all.push({ id: g.id, rows });
   for (const r of rows) if (!r.ok) { const k = r.key.replace(/^(skill|skillRank)\..*/, '$1.*').replace(/^(strike|dmg)\..*/, '$1.*'); (keyCount[k] = keyCount[k] || []).push(g.id); }
   for (const kind in ledger) for (const x of sheet.ledger[kind]) { const k = (x.key || '') + ' ' + (x.item || '') + ' ' + (x.why || x.ref || x.flag || ''); ledger[kind][k] = (ledger[kind][k] || 0) + 1; }
   if (only && only !== true) {

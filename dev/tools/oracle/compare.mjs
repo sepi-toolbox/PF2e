@@ -34,7 +34,8 @@ export function compare(values, expect, { extended = false } = {}) {
     add('숙련', 'rank.spellcasting', r.spellcasting ?? 0, er.spellcasting ?? 0);
     for (const k in er.attacks) if (!['simple','martial','advanced','unarmed'].includes(k)) add('숙련(세부)', 'rank.atk.' + k, r.attacks?.[k] ?? 0, er.attacks[k]);
     for (const k in (r.attacks || {})) if (!(k in er.attacks) && r.attacks[k] > 0) add('숙련(세부)', 'rank.atk.' + k, r.attacks[k], 0);
-    add('지식', 'lores', Object.fromEntries(Object.entries(v.lores || {}).map(([k, x]) => [k, x.rank + ':' + x.mod])), Object.fromEntries(Object.entries(e.lores || {}).map(([k, x]) => [k, x.rank + ':' + x.mod])));
+    // 지식은 이름 표기(한글/영문)가 달라 등급:수정치 묶음으로 견준다
+    add('지식', 'lores', Object.values(v.lores || {}).map(x => x.rank + ':' + x.mod), Object.values(e.lores || {}).map(x => x.rank + ':' + x.mod));
     add('감각', 'senses', v.senses || [], e.senses || []);
     add('언어', 'languages', v.languages || [], e.languages || []);
     add('저항·약점·면역', 'resist', v.resist || [], e.resist || []); add('저항·약점·면역', 'weak', v.weak || [], e.weak || []); add('저항·약점·면역', 'immune', v.immune || [], e.immune || []);
@@ -45,14 +46,19 @@ export function compare(values, expect, { extended = false } = {}) {
   return rows;
 }
 
+// 예외 목록(exceptions.json): Foundry 값이 규칙서와 다르거나, 가져오기 과정에서 생긴 차이. 틀림으로 세지 않고 따로 센다.
+export function applyExceptions(id, rows, exceptions) {
+  for (const r of rows) { if (r.ok) continue; const ex = (exceptions || []).find(x => new RegExp('^(' + x.ids + ')$').test(id) && new RegExp('^(' + x.key + ')$').test(r.key)); if (ex) { r.ok = true; r.exception = ex.reason; } }
+  return rows;
+}
 export function summarize(all) { // all = [{id, rows}]
-  const tot = {}, ok = {}; let full = [];
-  for (const { id, rows } of all) { let allok = true; for (const r of rows) { tot[r.group] = (tot[r.group] || 0) + 1; ok[r.group] = (ok[r.group] || 0) + (r.ok ? 1 : 0); if (!r.ok) allok = false; } if (allok) full.push(id); }
+  const tot = {}, ok = {}; let full = [], exc = 0;
+  for (const { id, rows } of all) { let allok = true; for (const r of rows) { if (r.exception) exc++; tot[r.group] = (tot[r.group] || 0) + 1; ok[r.group] = (ok[r.group] || 0) + (r.ok ? 1 : 0); if (!r.ok) allok = false; } if (allok) full.push(id); }
   const T = Object.values(tot).reduce((a, b) => a + b, 0), O = Object.values(ok).reduce((a, b) => a + b, 0);
-  return { groups: Object.keys(tot).map(g => ({ group: g, ok: ok[g], total: tot[g] })), ok: O, total: T, full, chars: all.length };
+  return { groups: Object.keys(tot).map(g => ({ group: g, ok: ok[g], total: tot[g] })), ok: O, total: T, full, chars: all.length, exceptions: exc };
 }
 export function printSummary(s, title) {
   console.log('== ' + title + ' ==');
   for (const g of s.groups) console.log(`  ${g.group}: ${g.ok}/${g.total} (${Math.floor(100 * g.ok / g.total)}%)`);
-  console.log(`  전체 ${s.ok}/${s.total} (${Math.floor(100 * s.ok / s.total)}%) · 모든 수치가 일치한 캐릭터 ${s.full.length}/${s.chars}`);
+  console.log(`  전체 ${s.ok}/${s.total} (${Math.floor(100 * s.ok / s.total)}%) · 모든 수치가 일치한 캐릭터 ${s.full.length}/${s.chars}` + (s.exceptions ? ` · 그중 예외로 인정한 값 ${s.exceptions}` : ''));
 }

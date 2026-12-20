@@ -27,6 +27,7 @@
   const SIZES = ['tiny', 'sm', 'med', 'lg', 'huge', 'grg'];
   const SIZE_ALIAS = { tiny: 'tiny', small: 'sm', sm: 'sm', medium: 'med', med: 'med', large: 'lg', lg: 'lg', huge: 'huge', gargantuan: 'grg', grg: 'grg' };
   const PHYSICAL = new Set(['weapon', 'armor', 'shield', 'equipment', 'consumable', 'treasure', 'backpack', 'ammo', 'book', 'kit']);
+  const PRECISE = new Set(['darkvision', 'low-light-vision', 'greater-darkvision', 'see-invisibility', 'truesight', 'echolocation', 'infrared-vision']);
   const AEL_PRIORITY = { multiply: 10, add: 20, subtract: 20, remove: 20, downgrade: 30, upgrade: 40, override: 50 };
   // 굴릴 때만 뜻이 있는 규칙(4등급): 계산값을 바꾸지 않으므로 시트 수치에는 넣지 않고 안내로만 쓴다.
   const ROLL_TIME = new Set(['Note', 'AdjustDegreeOfSuccess', 'RollTwice', 'SubstituteRoll', 'EphemeralEffect', 'CriticalSpecialization', 'MultipleAttackPenalty', 'DamageAlteration', 'RollNote']);
@@ -67,7 +68,7 @@
     if (path === 'slug') return inst.slug;
     if (path === 'name') return inst.doc.name_ko || inst.doc.name;
     if (path === 'level') return getPath(inst.sys, 'level.value') || 0;
-    let m = /^flags\.(?:system|pf2e)\.rulesSelections\.(.+)$/.exec(path); if (m) return inst.sel[m[1]];
+    let m = /^flags\.(?:system|pf2e)\.rulesSelections\.(.+)$/.exec(path); if (m) return getPath(inst.sel, m[1]);
     m = /^flags\.(?:system|pf2e)\.itemGrants\.(\w+)\.id$/.exec(path); if (m) return inst.grants && inst.grants[m[1]] ? inst.grants[m[1]].id : undefined;
     if (path.startsWith('system.')) return getPath(inst.sys, path.slice(7));
     if (path === 'badge.value') return inst.badge;
@@ -107,12 +108,13 @@
       if (typeof v === 'string' && v !== '' && !isNaN(+v)) return '(' + (+v) + ')';
       return 'NaN';
     });
-    const residue = s.replace(/\b(max|min|floor|ceil|abs|round|sign|clamp|ternary|gte|gt|lte|lt|eq|ne|NaN)\b/g, '').replace(/[0-9+\-*/%(),.\s?:<>=!&|]/g, '');
+    const residue = s.replace(/\b(max|min|floor|ceil|abs|round|sign|clamp|ternary|gte|gt|lte|lt|eq|ne|match|when|NaN)\b/g, '').replace(/[0-9+\-*/%(),.\s?:<>=!&|]/g, '');
     if (residue.length) return NaN;
     try {
-      const r = new Function('max', 'min', 'floor', 'ceil', 'abs', 'round', 'sign', 'clamp', 'ternary', 'gte', 'gt', 'lte', 'lt', 'eq', 'ne', 'return (' + s + ');')(
+      const r = new Function('max', 'min', 'floor', 'ceil', 'abs', 'round', 'sign', 'clamp', 'ternary', 'gte', 'gt', 'lte', 'lt', 'eq', 'ne', 'match', 'when', 'return (' + s + ');')(
         Math.max, Math.min, Math.floor, Math.ceil, Math.abs, Math.round, Math.sign, median3, (c, a, b) => (c ? a : b),
-        (a, b) => +(a >= b), (a, b) => +(a > b), (a, b) => +(a <= b), (a, b) => +(a < b), (a, b) => +(a === b), (a, b) => +(a !== b));
+        (a, b) => +(a >= b), (a, b) => +(a > b), (a, b) => +(a <= b), (a, b) => +(a < b), (a, b) => +(a === b), (a, b) => +(a !== b),
+        (...xs) => { for (const x of xs) { if (x && typeof x === 'object') { if (x.c) return x.v; } else return x; } return NaN; }, (c, v) => ({ c: !!c, v }));
       return (typeof r === 'number' && isFinite(r)) ? r : (typeof r === 'boolean' ? +r : NaN);
     } catch (e) { return NaN; }
   }
@@ -227,7 +229,7 @@
     if (PHYSICAL.has(d.type)) { A.ledger.gifts.push({ item: inst.slug, gift: d.system.slug }); return 'done'; }   // 물건 선물: 소지품은 문서가 주인
     if (d.type === 'condition') { addCondition(A, d.system.slug, null, inst.slug); return 'done'; }
     if (rule.allowDuplicate === false && A.items.some(i => i.doc === d)) return 'done';
-    if (d.system.slug === 'additional-lore' && inst.type === 'feat') A.lores.push({ slug: inst.slug, name: inst.doc.name_ko || inst.doc.name, nameEn: inst.doc.name_en || inst.doc.name, scaling: true, source: inst.slug });
+    if (d.system.slug === 'additional-lore' && inst.type === 'feat') inst.grantsAdditionalLore = true;
     const g = addItem(A, d, { grantedBy: inst.slug, level: inst.level, given: (A.B.choices && A.B.choices[d.system.slug]) || {} });
     if (rule.flag) inst.grants[rule.flag] = g;
     return 'done';
@@ -264,6 +266,8 @@
       if (!moved) break;
     }
     for (const p of A.pending) A.ledger.unresolved.push({ item: p.inst.slug, key: 'GrantItem', ref: p.rule.uuid });
+    // 상위 특성이 대체하는 하위 특성(무기 전설 ← 파이터 무기 숙달)은 규칙을 끈다
+    for (const inst of A.items.slice()) { const sup = inst.type === 'feat' && inst.doc.system.subfeatures && inst.doc.system.subfeatures.suppressedFeatures; for (const u of (sup || [])) { const d = PF.getByUuid(u); for (const t of A.items) if (d && t.doc === d) t.suppressed = inst.slug; } }
     for (const k in ((A.doc.play && A.doc.play.conditions) || {})) { const v = A.doc.play.conditions[k]; if (v) addCondition(A, k, v === true ? null : v, 'play'); }
     // 소지품
     for (const it of ((A.doc.inventory && A.doc.inventory.items) || [])) {
@@ -285,6 +289,7 @@
   }
   // 소지품의 규칙은 착용·장비 중일 때만. (투자 필요 여부는 6단계에서 다룬다)
   function ruleItemActive(inst) {
+    if (inst.suppressed) return false;
     if (!PHYSICAL.has(inst.type)) return true;
     return inst.carry === 'worn' || inst.carry === 'held';
   }
@@ -340,7 +345,7 @@
 
     // 재주·클래스 특성의 subfeatures: 숙련 등급 올리기, 감각, 언어
     for (const inst of A.items) {
-      if (inst.type !== 'feat') continue; const sf = inst.doc.system.subfeatures; if (!sf) continue;
+      if (inst.type !== 'feat' || inst.suppressed) continue; const sf = inst.doc.system.subfeatures; if (!sf) continue;
       for (const k in (sf.proficiencies || {})) { const r = (sf.proficiencies[k] || {}).rank || 0; upgradeProf(A, k, r, inst); }
       for (const k in (sf.senses || {})) {
         const sp = sf.senses[k] || {}; let type = k;
@@ -361,9 +366,19 @@
     else if (S.skills[key]) up(S.skills[key]);
     else { if (!P.classDCs[key]) P.classDCs[key] = { rank: 0 }; up(P.classDCs[key]); }
   }
+  // 지식 이름: 주제(영문) → 한글. 사전은 data/creatures/_glossary.ko.json 의 lore (브라우저에서는 PF2eAnc 가 읽어 둔 것)
+  let _loreMap = null;
   function loreKo(en) {
-    try { const g = PF.glossary(); const m = g && (g.lore || g.lores || g.loreKo); if (m && m[en]) return m[en]; } catch (e) {}
-    return en;
+    const subj = String(en).replace(/\s+Lore$/i, '');
+    try { if (root.PF2eAnc && root.PF2eAnc._glossary && root.PF2eAnc._glossary.loreKo) { const k = root.PF2eAnc._glossary.loreKo(en); if (k && k !== en) return k; } } catch (e) {}
+    if (_loreMap == null) { _loreMap = {}; if (isNode) { try { _loreMap = require('../data/creatures/_glossary.ko.json').lore || {}; } catch (e) {} } }
+    return _loreMap[subj] ? _loreMap[subj] + ' 지식' : en;
+  }
+  function loreLabel(A, slug, label) {
+    if (typeof label === 'string' && label && !label.startsWith('PF2E.')) return label;
+    const subj = typeof label === 'string' && label.startsWith('PF2E.SpecificLore.') ? label.slice(18) : slug.replace(/-lore$/, '').replace(/(^|-)([a-z])/g, (m, a, c) => (a ? ' ' : '') + c.toUpperCase());
+    const anc = PF.ref('ancestries', sluggify(subj)); if (anc && anc.name_ko && anc.name_ko !== anc.name_en) return anc.name_ko + ' 지식';
+    return loreKo(subj + ' Lore');
   }
 
   // ─────────────────────────────── 3) 규칙 적용
@@ -374,6 +389,13 @@
     if (path.startsWith('inventory.')) return [A.inv, path.slice(10)];
     return null;
   }
+  // 객체 값 안의 수식 문자열("match(when(…))" 등)을 숫자로
+  function evalDeep(v, C) {
+    if (typeof v === 'string') { if (/[@(]/.test(v)) { const n = evalNum(v, C); return isNaN(n) ? v : n; } return v; }
+    if (Array.isArray(v)) return v.map(x => evalDeep(x, C));
+    if (v && typeof v === 'object') { const o = {}; for (const k in v) o[k] = evalDeep(v[k], C); return o; }
+    return v;
+  }
   function applyAEL(A, inst, rule, quiet) {
     const C = { A, inst };
     if (rule.predicate && !test(A, rule.predicate, C)) return false;
@@ -383,7 +405,7 @@
     let v = rule.value;
     if (typeof v === 'string') { const n = evalNum(v, C); v = isNaN(n) ? inject(v, C) : n; }
     else if (v && typeof v === 'object' && Array.isArray(v.brackets)) v = evalNum(v, C);
-    else if (v && typeof v === 'object') v = injectDeep(v, C);
+    else if (v && typeof v === 'object') v = evalDeep(injectDeep(v, C), C);
     if (typeof v === 'number' && isNaN(v)) return false;
     const cur = getPath(t[0], t[1]); let out;
     switch (rule.mode) {
@@ -407,9 +429,11 @@
     const predOk = !rule.predicate || test(A, rule.predicate, C);
     const tg = (A.doc.play && A.doc.play.toggles) || {};
     if (rule.toggleable) {
-      const subs = (Array.isArray(rule.suboptions) ? rule.suboptions : []).filter(s => !s.predicate || test(A, s.predicate, C));
+      let subs = Array.isArray(rule.suboptions) ? rule.suboptions.filter(s => !s.predicate || test(A, s.predicate, C)) : [];
+      const so = rule.suboptions; const flag = camel(option);
+      if (so && !Array.isArray(so) && so.config === 'skills') subs = Object.keys(SKILLS).map(k => ({ value: k, label: k })).filter(x => !so.predicate || PF.testPredicate(JSON.parse(JSON.stringify(so.predicate).replace(/\{choice\|value\}/g, x.value)), A.opts) || inst.given[flag] === x.value);
       const on = rule.alwaysActive ? true : (tg[option] != null ? !!tg[option] : rule.value === true);
-      let sub = null; if (subs.length) { const want = typeof tg[option] === 'string' ? tg[option] : (tg[option + ':sub'] || null); sub = (subs.find(s => s.value === want) || subs[0]).value; }
+      let sub = null; if (subs.length) { const want = typeof tg[option] === 'string' ? tg[option] : (tg[option + ':sub'] || inst.given[flag] || null); const hit = subs.find(s => s.value === want); sub = hit ? hit.value : (so && !Array.isArray(so) ? null : subs[0].value); if (sub != null) inst.sel[flag] = sub; }
       A.toggles.push({ option, label: rule.label || null, item: inst.slug, itemName: inst.doc.name_ko || inst.doc.name, on: on && predOk, available: predOk, suboptions: subs.map(s => ({ value: s.value, label: s.label })), sub, always: !!rule.alwaysActive, domain: dom || 'all' });
       if (on && predOk) { set(option); if (sub != null) set(option + ':' + sub); }
       return;
@@ -432,7 +456,8 @@
         if (rule.predicate && !test(A, rule.predicate, C)) continue;
         const kind = rule.kind === 'defense' ? 'defenses' : 'attacks'; const slug = inject(rule.slug, C);
         const val = rule.value != null ? evalNum(rule.value, C) : 1;
-        A.system.proficiencies[kind][slug] = { rank: Math.max(1, Math.min(4, isNaN(val) ? 1 : val)), definition: injectDeep(rule.definition || [], C), sameAs: rule.sameAs || null, maxRank: rule.maxRank ? RANK_NAME.indexOf(rule.maxRank) : 4, label: rule.label || slug, custom: true };
+        const had = A.system.proficiencies[kind][slug];
+        A.system.proficiencies[kind][slug] = { rank: Math.max((had && had.rank) || 0, 1, Math.min(4, isNaN(val) ? 1 : val)), definition: injectDeep(rule.definition || [], C), sameAs: rule.sameAs || null, maxRank: rule.maxRank ? RANK_NAME.indexOf(rule.maxRank) : 4, label: rule.label || slug, custom: true };
         A.ledger.applied++;
       }
     }
@@ -446,6 +471,7 @@
     // "같은 등급" 숙련과 신격 선호 무기
     const P = S.proficiencies;
     for (const kind of ['attacks', 'defenses']) for (const k in P[kind]) { const p = P[kind][k]; if (p && p.sameAs && P[kind][p.sameAs]) p.rank = Math.min(P[kind][p.sameAs].rank, p.maxRank == null ? 4 : p.maxRank); }
+    for (const kind of ['attacks', 'defenses']) { const seen = {}; for (const k of Object.keys(P[kind])) { const p = P[kind][k]; if (!p || !p.custom || !p.definition) continue; const d = JSON.stringify(p.definition); const o = seen[d]; if (o == null) { seen[d] = k; continue; } if ((P[kind][o].rank || 0) >= (p.rank || 0)) delete P[kind][k]; else { delete P[kind][o]; seen[d] = k; } } }
     const fav = A.flags.pf2e.favoredWeaponRank; if (num(fav) && fav > 0 && S.details.deities.primary) for (const w of S.details.deities.primary.weapons) { const k = 'weapon-base-' + w; P.attacks[k] = { rank: Math.max((P.attacks[k] && P.attacks[k].rank) || 0, fav) }; }
   }
   function numericOptions(A) {
@@ -554,7 +580,7 @@
       const C = { A, inst };
       const targets = A.items.filter(t => {
         if (rule.itemId) { const id = inject(rule.itemId, C); return id === t.id || (id === 'xxxxxxFISTxxxxxx' && t.slug === 'fist'); }
-        return rule.itemType ? t.type === rule.itemType : false;
+        return rule.itemType ? (t.type === rule.itemType || (rule.itemType === 'weapon' && t.type === 'strike')) : false;
       });
       for (const t of targets) {
         if (!PHYSICAL.has(t.type) && t.type !== 'strike') { A.ledger.notSheet++; continue; }
@@ -627,10 +653,24 @@
       return { value: r.total, rank, ability: a, mods: r.mods };
     };
     for (const k in SKILLS) R.skills[k] = skillStat(k, SKILLS[k], S.skills[k].rank, false);
+    for (const k in S.skills) {   // 규칙이 만든 지식 기술 (system.skills.<slug> = { attribute, label, rank })
+      if (SKILLS[k]) continue; const v = S.skills[k]; if (!v || typeof v !== 'object') continue;
+      A.lores.push({ slug: k, name: loreLabel(A, k, v.label), nameEn: k, rank: v.rank || 1, ability: v.attribute || 'int', source: 'rule', fixedRank: true });
+    }
+    // 「추가 지식」 재주: 주제는 고른 값. 「○○ 지식」 혈통 재주가 부여했는데 원본에 지식 규칙이 빠진 경우(홉고블린 지식)는 그 재주 이름으로 만든다.
+    for (const inst of A.items) {
+      if (inst.slug !== 'additional-lore' || inst.suppressed) continue;
+      const giver = inst.grantedBy && A.items.find(i => i.slug === inst.grantedBy && i.grantsAdditionalLore);
+      if (giver && (giver.doc.system.rules || []).some(r => r.key === 'ActiveEffectLike' && /^system\.skills\.[^.]+$/.test(inject(String(r.path), { A, inst: giver }).replace(/\{[^}]*\}/g, 'x')))) continue;   // 그 재주가 직접 지식을 만든다
+      const subject = inst.given.lore || inst.given.additionalLore || inst.legacyChoice || null;
+      if (subject) A.lores.push({ slug: sluggify(subject), name: subject, scaling: true, source: inst.slug });
+      else if (giver && /-lore$/.test(giver.slug)) A.lores.push({ slug: giver.slug, name: giver.doc.name_ko || giver.doc.name, nameEn: giver.doc.name_en || giver.doc.name, scaling: true, source: giver.slug, dataGap: true });
+      else A.ledger.unanswered.push({ item: inst.slug, flag: 'lore', prompt: '지식 주제', options: 'text', from: inst.grantedBy || inst.slot || null });
+    }
     for (const l of A.lores) {
       let rank = l.rank || 1; if (l.scaling) rank = L >= 15 ? 4 : (L >= 7 ? 3 : (L >= 3 ? 2 : 1));
       const aeRank = S.skills[l.slug] && S.skills[l.slug].rank; if (num(aeRank)) rank = Math.max(rank, aeRank);
-      const st = skillStat(l.slug, 'int', rank, true); R.lores.push(Object.assign({ slug: l.slug, name: l.name, nameEn: l.nameEn || null, source: l.source }, st));
+      const st = skillStat(l.slug, l.ability || 'int', rank, true); R.lores.push(Object.assign({ slug: l.slug, name: l.name, nameEn: l.nameEn || null, source: l.source }, st));
     }
     // 클래스 DC
     if (A.class) { const key = S.details.keyability.value, cd = S.proficiencies.classDCs[A.class.slug] || { rank: 0 }; const r = stat([A.class.slug, 'class', 'class-dc', key + '-based', 'dc', 'all'], [{ slug: 'base', label: '기본', value: 10 }, abilMod(A, key), profMod(A, cd.rank)]); R.stats.classDC = { value: r.total, rank: cd.rank, ability: key, mods: r.mods }; }
@@ -642,9 +682,9 @@
     for (const { inst, rule } of A.synth.speeds) {
       const C = { A, inst }; if (rule.predicate && !test(A, rule.predicate, C)) { conditional(A, inst, rule, rule.selector + '-speed'); continue; }
       const v = evalNum(rule.value, C); if (isNaN(v)) continue; const sel = String(rule.selector).replace(/-speed$/, '');
-      if (!R.speeds[sel] || R.speeds[sel].base < v) R.speeds[sel] = { base: v, source: inst.slug }; A.ledger.applied++;
+      if (!R.speeds[sel] || R.speeds[sel].base < v) R.speeds[sel] = { base: v, source: inst.slug, fromLand: /speeds\.land/.test(String(rule.value)) }; A.ledger.applied++;
     }
-    for (const k in R.speeds) { if (k === 'land') continue; const r = stat([k + '-speed', 'all-speeds', 'speed'], [{ slug: 'base', label: '기본', value: R.speeds[k].base }], { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
+    for (const k in R.speeds) { if (k === 'land') continue; if (R.speeds[k].fromLand) { R.speeds[k].value = R.speeds[k].base; R.speeds[k].mods = []; continue; } const r = stat([k + '-speed', 'all-speeds', 'speed'], [{ slug: 'base', label: '기본', value: R.speeds[k].base }], { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
     // 주문
     R.casting = [];
     if (S.proficiencies.spellcasting.rank > 0 && A.class && A.class.doc.casting) {
@@ -662,10 +702,11 @@
     bulkT += Math.floor(light / 10); light = light % 10;
     const str = S.abilities.str.mod; R.bulk = { value: bulkT, light, enc: 5 + str + (A.inv.bulk.encumberedAfterAddend || 0), max: 10 + str + (A.inv.bulk.maxAddend || 0) };
     // 감각: 암시야가 있으면 저광 시야는 뺀다. 같은 감각은 더 좋은 쪽.
-    const sn = {}; for (const s of A.synth.senses) { const t = s.type === 'lowLightVision' ? 'low-light-vision' : s.type; const c = sn[t]; if (!c || (s.range || 0) > (c.range || 0) || (c.acuity && c.acuity !== 'precise' && (!s.acuity || s.acuity === 'precise'))) sn[t] = { type: t, acuity: s.acuity || 'precise', range: s.range || null, source: s.source }; }
-    if (sn['darkvision'] || sn['greater-darkvision']) delete sn['low-light-vision']; if (sn['greater-darkvision']) delete sn['darkvision'];
+    const sn = {}; for (const s of A.synth.senses) { const t = s.type === 'lowLightVision' ? 'low-light-vision' : s.type; const c = sn[t]; if (!c || (s.range || 0) > (c.range || 0) || (c.acuity !== 'precise' && s.acuity === 'precise')) sn[t] = { type: t, acuity: s.acuity || (PRECISE.has(t) ? 'precise' : 'imprecise'), range: s.range || null, source: s.source }; }
     R.senses = Object.values(sn);
-    R.focus = { max: Math.min(S.resources.focus.cap || 3, (S.resources.focus.max || 0) + ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus.length : 0)) };
+    // 집중 점수: 캔트립이 아닌 집중 주문 수만큼, 최대 3
+    let fs = 0; for (const sp of ((A.B.spells && Array.isArray(A.B.spells.focus)) ? A.B.spells.focus : [])) { const d = PF.ref('spells', sp.id || sp.slug || sp); if (!d || !((d.system.traits && d.system.traits.value) || []).includes('cantrip')) fs++; }
+    R.focus = { max: Math.min(S.resources.focus.cap || 3, (S.resources.focus.max || 0) + fs) };
   }
 
   // ─────────────────────────────── 타격
@@ -733,17 +774,27 @@
       if (s.bonusDamage && s.bonusDamage.value) dbase.push({ slug: 'bonus', label: '추가 피해', value: s.bonusDamage.value });
       if (s.splashDamage && s.splashDamage.value) dbase.push({ slug: 'splash', label: '튐', value: s.splashDamage.value, damageCategory: 'splash' });
       const dm = calc(A, ddom, dbase, { opts: wo, weapon: w, quiet: true });
-      let dice = (s.damage && s.damage.dice) || 0; const die = (s.damage && s.damage.die) || ''; if (s.runes && s.runes.striking) dice += s.runes.striking;
+      let dice = (s.damage && s.damage.dice) || 0; let die = (s.damage && s.damage.die) || ''; if (s.runes && s.runes.striking) dice += s.runes.striking;
+      // DamageDice: 조건 없이 늘 붙는 주사위만 식에 넣는다. override 는 기본 주사위를 바꾼다.
+      const extraDice = [], dopts = domainOpts(A, ddom, wo), seenD = new Set(), FACES = [4, 6, 8, 10, 12];
+      for (const dsel of ddom) for (const e of (A.synth.dice[dsel] || [])) {
+        if (seenD.has(e)) continue; seenD.add(e); const r = e.rule, C = { A, inst: e.inst, weapon: w };
+        if (r.predicate && !PF.testPredicate(injectDeep(r.predicate, C), dopts)) { if (!w.builtin) conditional(A, e.inst, r, dsel); continue; }
+        if (r.override) { const f = parseInt(String(die).slice(1), 10); if (r.override.upgrade) die = 'd' + FACES[Math.min(4, FACES.indexOf(f) + 1)]; else if (r.override.downgrade) die = 'd' + FACES[Math.max(0, FACES.indexOf(f) - 1)]; if (r.override.dieSize) die = inject(r.override.dieSize, C); if (num(r.override.diceNumber)) dice = r.override.diceNumber; if (r.override.damageType && s.damage) s.damage.damageType = inject(r.override.damageType, C); }
+        const n = r.diceNumber != null ? evalNum(r.diceNumber, C) : 0; if (!n || isNaN(n)) continue;
+        extraDice.push({ n, die: r.dieSize ? inject(r.dieSize, C) : die, type: r.damageType ? inject(r.damageType, C) : null, category: r.category || null, critical: r.critical == null ? null : r.critical, source: e.inst.slug });
+      }
       R.strikes.push({ slug: w.slug, id: w.id, name: w.doc.name_ko || w.doc.name, item: w.type === 'weapon' ? w.slug : (w.builtin ? w.slug : w.slug), ability: ab, rank, mod: at.total, mods: at.mods,
-        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods), traits: tr.slice(), ready: w.carry === 'held' || w.type === 'strike', ranged });
+        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: w.carry === 'held' || w.type === 'strike', ranged });
     }
   }
   // Foundry 가 내는 식 모양: "1d8 + 4 slashing". 같은 피해 종류·분류끼리 상수를 합치고, 분류가 다른 것(튐 등)은 따로 쓴다.
-  function damageFormula(dice, die, type, mods) {
-    let c = 0; const others = [];
+  function damageFormula(dice, die, type, mods, extraDice) {
+    let c = 0; const others = [], xd = [];
+    for (const d of (extraDice || [])) { if (d.critical === true || (d.type && d.type !== type)) continue; if (!d.category && d.die === die) dice += d.n; else xd.push(d); }
     for (const m of mods) { if (!m.enabled || !m.value) continue; if ((m.damageType && m.damageType !== type) || m.critical === true) continue; if (m.damageCategory) others.push(m); else c += m.value; }
     let f = dice ? dice + die : ''; const add = v => { if (!v) return; f = f ? f + (v < 0 ? ' - ' : ' + ') + Math.abs(v) : String(v); };
-    add(c); for (const m of others) add(m.value);
+    add(c); for (const d of xd) f = (f ? f + ' + ' : '') + d.n + d.die; for (const m of others) add(m.value);
     return (f || '0') + (type ? ' ' + type : '');
   }
 
@@ -757,7 +808,7 @@
       const types = (Array.isArray(rule.type) ? rule.type : [rule.type]).map(t => inject(t, C));
       const v = rule.key === 'Immunity' ? null : evalNum(rule.value, C); if (rule.key !== 'Immunity' && isNaN(v)) { A.ledger.unresolved.push({ item: inst.slug, key: rule.key, ref: String(rule.value) }); continue; }
       const tgt = rule.key === 'Resistance' ? R.resist : (rule.key === 'Weakness' ? R.weak : R.immune);
-      for (const t of types) { const cur = tgt.find(x => x.type === t); if (cur) { if (v != null && v > cur.value) { cur.value = v; cur.source = inst.slug; } } else tgt.push({ type: t, value: v, source: inst.slug, label: rule.label || null, exceptions: rule.exceptions || [] }); }
+      for (const t of types) { const cur = t === 'custom' ? null : tgt.find(x => x.type === t); if (cur) { if (v != null && v > cur.value) { cur.value = v; cur.source = inst.slug; } } else tgt.push({ type: t, value: v, source: inst.slug, label: rule.label || null, exceptions: rule.exceptions || [] }); }
       A.ledger.applied++;
     }
   }
