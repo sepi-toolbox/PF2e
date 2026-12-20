@@ -44,6 +44,17 @@
   const median3 = (a, b, c) => [a, b, c].sort((x, y) => x - y)[1];
   const profBonus = (rank, level) => (rank > 0 ? level + 2 * rank : 0);
 
+  // ─────────────────────────────── 표시 문구 (data/derived/rule_labels.json: "PF2E.…" 키 → 한글)
+  let _labels = null;
+  function setLabels(m) { _labels = m || {}; }
+  function L(key) {
+    if (typeof key !== 'string' || !key.startsWith('PF2E.')) return key;
+    if (_labels == null) { _labels = {}; if (isNode) { try { _labels = require('../data/derived/rule_labels.json').labels || {}; } catch (e) {} } }
+    const e = _labels[key]; return e ? (e.ko || e.en || key) : key;
+  }
+  const cap = s => String(s).replace(/(^|-)([a-z])/g, (m, a, c) => c.toUpperCase());
+  const uuidOf = d => (d && d._pack && d._id) ? 'Compendium.pf2e.' + d._pack + '.Item.' + d._id : null;
+
   // ─────────────────────────────── 참조 풀기
   function refItem(ref) {
     if (!ref || typeof ref !== 'string') return null;
@@ -148,7 +159,7 @@
         crafting: { entries: {} }, initiative: {},
       },
       synth: { mods: {}, adjust: {}, senses: [], strikes: [], dice: {}, strikeAdj: [], dexCaps: [], speeds: [], iwr: [], alters: [] },
-      lores: [], toggles: [], actions: [], pending: [],
+      lores: [], toggles: [], actions: [], pending: [], choices: [],
       ledger: { applied: 0, rollTime: [], conditional: [], unsupported: [], unresolved: [], unanswered: [], gifts: [], notSheet: 0 } };
   }
 
@@ -191,25 +202,32 @@
     if (cur) { if (valued && v > cur.badge) { A.opts.delete('self:condition:' + slug + ':' + cur.badge); cur.badge = v; A.opts.add('self:condition:' + slug + ':' + v); } return cur; }
     return addItem(A, d, { badge: v, grantedBy: source || null });
   }
+  // 선택을 저장하는 키: 슬롯에 넣은 재주는 "슬롯:slug"(같은 재주를 두 번 골라도 따로), 나머지는 slug
+  const choiceKey = inst => (inst.slot ? inst.slot + ':' + inst.slug : inst.slug);
   function choiceOptions(A, inst, rule, C) {
     const ch = rule.choices;
     if (Array.isArray(ch)) return ch.filter(c => !c.predicate || test(A, c.predicate, C)).map(c => ({ value: c.value, label: c.label }));
-    return null;   // 목록이 데이터 조건(filter)·설정 이름("weaponGroups")인 경우: 여기서는 펼치지 않는다
+    return null;   // 목록이 데이터 조건(filter)·설정 이름("weaponGroups")인 경우: 여기서는 펼치지 않는다 (optionsFor 가 펼친다)
   }
+  // 답을 찾는 순서: 그 항목에 직접 준 답 → 앱의 전용 칸(서브클래스·신격·클래스 기술·배경 기술·옛 단일 선택) → 선택지가 하나뿐
   function resolveChoice(A, inst, rule, C) {
     if (rule.predicate && !test(A, rule.predicate, C)) return;
     const flag = rule.flag || camel(rule.slug || inst.slug);
-    const B = A.B; let v = inst.given[flag];
-    if (v == null && B.answers && B.answers[flag] != null) v = B.answers[flag];
+    const B = A.B; let v = inst.given[flag], how = v != null ? 'given' : null;
+    const take = (val, h) => { if (v == null && val != null) { v = val; how = h; } };
+    if (B.answers) take(B.answers[flag], 'app');
     const ch = rule.choices; const tags = [];
     if (ch && !Array.isArray(ch) && typeof ch === 'object') for (const f of (ch.filter || [])) { const m = typeof f === 'string' && /^item:tag:(.+)$/.exec(f); if (m) tags.push(m[1]); }
-    if (v == null && tags.length && B.subclass) { const sd = PF.ref('feats', B.subclass); const ot = (sd && sd.system.traits && sd.system.traits.otherTags) || []; if (tags.some(t => ot.includes(t))) v = B.subclass; }
-    if (v == null && ch && ch.itemType === 'deity' && B.deity) v = B.deity;
+    if (v == null && tags.length && B.subclass) { const sd = PF.ref('feats', B.subclass); const ot = (sd && sd.system.traits && sd.system.traits.otherTags) || []; if (tags.some(t => ot.includes(t))) take(B.subclass, 'app'); }
+    if (v == null && ch && ch.itemType === 'deity' && B.deity) take(B.deity, 'app');
     const opts = choiceOptions(A, inst, rule, C);
-    if (v == null && inst.type === 'class' && opts && opts.length && opts.every(o => SKILLS[o.value]) && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; v = B.answers.classSkills[A._clsSkillIdx++]; }
-    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { v = inst.legacyChoice; inst._legacyUsed = true; }
-    if (v == null && opts && opts.length === 1) v = opts[0].value;
-    if (v == null) { A.ledger.unanswered.push({ item: inst.slug, flag, prompt: rule.prompt || null, options: opts ? opts.map(o => o.value) : (typeof ch === 'string' ? ch : (tags.length ? 'tag:' + tags.join(',') : 'filter')) }); return; }
+    const skillList = opts && opts.length && opts.every(o => SKILLS[o.value]);
+    if (v == null && inst.type === 'class' && skillList && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; take(B.answers.classSkills[A._clsSkillIdx++], 'app'); }
+    if (v == null && inst.type === 'background' && skillList && B.answers && opts.some(o => o.value === B.answers.backgroundSkill)) take(B.answers.backgroundSkill, 'app');
+    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { inst._legacyUsed = true; take(inst.legacyChoice, 'app'); }
+    if (v == null && opts && opts.length === 1) take(opts[0].value, 'single');
+    A.choices.push({ inst, rule, flag, value: v == null ? null : v, how });
+    if (v == null) { A.ledger.unanswered.push({ item: inst.slug, key: choiceKey(inst), flag, prompt: L(rule.prompt) || null, options: opts ? opts.map(o => o.value) : (typeof ch === 'string' ? ch : (tags.length ? 'tag:' + tags.join(',') : 'filter')) }); return; }
     inst.sel[flag] = v;
     let optVal = v;
     if (typeof v === 'string') {
@@ -247,7 +265,7 @@
         if ((it.level || 0) > A.level) continue;
         const d = PF.getByUuid(it.uuid); if (!d) { A.ledger.unresolved.push({ item: owner.slug, key: 'items', ref: it.name }); continue; }
         if (A.items.some(i => i.doc === d)) continue;
-        addItem(A, d, { level: it.level || 0, grantedBy: owner.slug, given: ch[d.system.slug] || {} });
+        addItem(A, d, { level: it.level || 0, grantedBy: owner.slug, given: ch[d.system.slug] || {}, legacyChoice: ch[d.system.slug] ? ch[d.system.slug]._legacy : undefined });
       }
     };
     sub(A.ancestry); sub(A.class);
@@ -255,7 +273,7 @@
     for (const f of (B.feats || []).slice().sort((a, b) => (a.level || 0) - (b.level || 0))) {
       if ((f.level || 0) > A.level) continue;
       const d = PF.ref('feats', f.slug); if (!d) { A.ledger.unresolved.push({ key: 'feat', ref: f.slug }); continue; }
-      addItem(A, d, { level: f.level || 0, slot: f.slot, given: Object.assign({}, ch[f.slug], f.choices), legacyChoice: f.choice });
+      addItem(A, d, { level: f.level || 0, slot: f.slot, given: Object.assign({}, ch[f.slug], ch[f.slot + ':' + f.slug], f.choices), legacyChoice: f.choice });
     }
     // 다른 규칙이 채우는 값({actor|flags…})을 기다리던 부여
     for (let i = 0; i < 6 && A.pending.length; i++) {
@@ -669,7 +687,8 @@
       const subject = inst.given.lore || inst.given.additionalLore || inst.legacyChoice || null;
       if (subject) A.lores.push({ slug: sluggify(subject), name: subject, scaling: true, source: inst.slug });
       else if (giver && /-lore$/.test(giver.slug)) A.lores.push({ slug: giver.slug, name: giver.doc.name_ko || giver.doc.name, nameEn: giver.doc.name_en || giver.doc.name, scaling: true, source: giver.slug, dataGap: true });
-      else A.ledger.unanswered.push({ item: inst.slug, flag: 'lore', prompt: '지식 주제', options: 'text', from: inst.grantedBy || inst.slot || null });
+      else A.ledger.unanswered.push({ item: inst.slug, key: choiceKey(inst), flag: 'lore', prompt: '지식 주제', options: 'text', from: inst.grantedBy || inst.slot || null });
+      if (!(giver && /-lore$/.test(giver.slug) && !subject)) A.choices.push({ inst, rule: { choices: null }, flag: 'lore', value: subject, how: subject ? (inst.given.lore != null || inst.given.additionalLore != null ? 'given' : 'app') : null, text: true, prompt: '지식 주제' });
     }
     for (const l of A.lores) {
       let rank = l.rank || 1; if (l.scaling) rank = L >= 15 ? 4 : (L >= 7 ? 3 : (L >= 3 ? 2 : 1));
@@ -839,7 +858,7 @@
     // 부피가 한계를 넘으면 과적 상태가 저절로 붙는다 (속도 −10, 둔함 1)
     if (A.out.bulk.value > A.out.bulk.enc && !A.items.some(i => i.type === 'condition' && i.slug === 'encumbered')) A = run(doc, ['encumbered']);
     const S = A.system, R = A.out;
-    return {
+    const sheet = {
       level: A.level,
       abilities: Object.fromEntries(ABILS.map(a => [a, { mod: S.abilities[a].mod, partial: !!A.partial[a] }])),
       keyAbility: S.details.keyability.value,
@@ -850,8 +869,88 @@
       proficiencies: clone(S.proficiencies), attributes: clone(S.attributes), resources: clone(S.resources),
       conditions: A.items.filter(i => i.type === 'condition').map(i => ({ slug: i.slug, value: i.badge, source: i.grantedBy })),
       items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, choices: i.sel })),
-      toggles: A.toggles, ledger: A.ledger, options: A.opts,
+      toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && L(t.label) !== t.label ? L(t.label) : null) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
+      choices: choiceViews(A), ledger: A.ledger, options: A.opts,
     };
+    Object.defineProperty(sheet, '_A', { value: A, enumerable: false });   // 선택지 목록을 물을 때 쓴다 (optionsFor)
+    return sheet;
+  }
+
+  // ─────────────────────────────── 선택지 목록 (화면의 「선택」 칸이 쓴다)
+  // 원본 항목 하나의 조건 판정용 표지. filter 로 주어지는 선택 목록을 펼칠 때 쓴다.
+  function docOptions(d) {
+    const sy = d.system || {}, o = new Set(); const slug = sy.slug || sluggify(d.name);
+    const feature = d.type === 'feat' && (sy.category === 'classfeature' || sy.category === 'ancestryfeature');
+    o.add('item:type:' + (feature ? 'feature' : d.type)); o.add('item:slug:' + slug); o.add('item:' + slug);
+    if (sy.category) o.add('item:category:' + sy.category);
+    const lv = sy.level && sy.level.value; if (num(lv)) { o.add('item:level:' + lv); if (d.type === 'spell') o.add('item:rank:' + lv); }
+    for (const t of ((sy.traits && sy.traits.value) || [])) o.add('item:trait:' + t);
+    for (const t of ((sy.traits && sy.traits.otherTags) || [])) o.add('item:tag:' + t);
+    if (sy.traits && sy.traits.rarity) o.add('item:rarity:' + sy.traits.rarity);
+    for (const t of ((sy.traits && sy.traits.traditions) || [])) o.add('item:tradition:' + t);
+    if (sy.group) o.add('item:group:' + sy.group); if (sy.baseItem) o.add('item:base:' + sy.baseItem);
+    if (sy.ancestry && sy.ancestry.slug) o.add('item:ancestry:' + sy.ancestry.slug);
+    return o;
+  }
+  let _wgroups = null;
+  function weaponGroups() { if (!_wgroups) { const g = new Set(); for (const d of PF.all('equipment')) if (d.type === 'weapon' && d.system.group) g.add(d.system.group); _wgroups = [...g].sort(); } return _wgroups; }
+  const CONFIG_LIST = {
+    skills: () => Object.keys(SKILLS).map(k => ({ value: k, label: L('PF2E.Skill.' + cap(k)) })),
+    saves: () => Object.keys(SAVES).map(k => ({ value: k, label: L('PF2E.Saves' + cap(k)) })),
+    abilities: () => ABILS.map(k => ({ value: k, label: L('PF2E.Ability' + cap(k)) })),
+    weaponGroups: () => weaponGroups().map(g => ({ value: g, label: L('PF2E.WeaponGroup' + cap(g)) })),
+  };
+  const sameVal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const itemOpt = d => ({ value: uuidOf(d) || d.system.slug, label: d.name_ko || d.name, slug: d.system.slug, level: (d.system.level && d.system.level.value) || 0, img: d.img || null });
+  // 한 선택의 선택지 전부. null = 목록을 낼 수 없음(직접 입력). 화면이 물을 때만 계산한다(목록이 수천 개일 수 있다).
+  function optionsFor(sheet, index) {
+    const A = sheet && sheet._A, c = A && A.choices[index]; if (!c) return null;
+    if (c.text) return null;
+    const { inst, rule } = c, C = { A, inst }; let ch = rule.choices;
+    if (typeof ch === 'string') {
+      if (/deities\.domains$/.test(ch)) { const dd = (A.deity && A.deity.doc.system.domains) || {}; return [].concat(dd.primary || [], dd.alternate || []).map(v => ({ value: v, label: L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label') })); }
+      ch = { config: ch };
+    }
+    if (Array.isArray(ch)) {
+      const out = [];
+      for (const o of ch) {
+        if (o.predicate && !test(A, o.predicate, C) && !sameVal(o.value, c.value)) continue;
+        let label = o.label ? L(o.label) : null, extra = null;
+        if (typeof o.value === 'string' && (o.value.startsWith('Compendium.') || !label)) { const d = refItem(o.value); if (d) { extra = itemOpt(d); if (!label || label === o.label) label = extra.label; } }
+        out.push(Object.assign({}, extra, { value: o.value, label: label || String(o.value) }));
+      }
+      return out;
+    }
+    if (!ch || typeof ch !== 'object') return null;
+    if (ch.config) {
+      const mk = CONFIG_LIST[ch.config]; if (!mk) return null; let list = mk();
+      if (ch.predicate) list = list.filter(o => sameVal(o.value, c.value) || PF.testPredicate(JSON.parse(JSON.stringify(ch.predicate).replace(/\{choice\|value\}/g, o.value)), A.opts));
+      return list;
+    }
+    if (ch.filter) {
+      const type = ch.itemType || 'feat'; const cat = { feat: 'feats', deity: 'deities', heritage: 'heritages', ancestry: 'ancestries', spell: 'spells', weapon: 'equipment', armor: 'equipment', shield: 'equipment', equipment: 'equipment', action: 'actions' }[type] || 'feats';
+      const filter = injectDeep(ch.filter, C), out = [];
+      for (const d of PF.all(cat)) {
+        const o = docOptions(d); let ok;
+        try { ok = PF.testPredicate(filter, o); if (!ok) { const m = new Set(A.opts); for (const x of o) m.add(x); ok = PF.testPredicate(filter, m); } } catch (e) { ok = false; }
+        if (!ok) continue; const io = itemOpt(d); if (ch.slugsAsValues) io.value = io.slug; out.push(io);
+      }
+      return out.sort((a, b) => a.level - b.level || String(a.label).localeCompare(String(b.label), 'ko'));
+    }
+    return null;
+  }
+  function valueLabel(A, c) {
+    const v = c.value; if (v == null) return null; if (c.text) return String(v);
+    const ch = c.rule.choices;
+    if (Array.isArray(ch)) { const o = ch.find(x => sameVal(x.value, v)); if (o && o.label) { const l = L(o.label); if (l !== o.label || !String(l).startsWith('PF2E.')) return l; } }
+    if (typeof v === 'string') { const d = refItem(v); if (d && (v.startsWith('Compendium.') || !Array.isArray(ch))) return d.name_ko || d.name; }
+    const cfg = typeof ch === 'string' ? ch : (ch && ch.config); if (cfg && CONFIG_LIST[cfg]) { const o = CONFIG_LIST[cfg]().find(x => x.value === v); if (o) return o.label; }
+    if (typeof ch === 'string' && /deities\.domains$/.test(ch)) return L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label');
+    return typeof v === 'object' ? (v.label ? L(v.label) : JSON.stringify(v)) : String(v);
+  }
+  function choiceViews(A) {
+    return A.choices.map((c, i) => ({ index: i, key: choiceKey(c.inst), item: c.inst.slug, itemName: c.inst.doc.name_ko || c.inst.doc.name, itemType: c.inst.type, level: c.inst.level || 0, slot: c.inst.slot || null, grantedBy: c.inst.grantedBy || null,
+      flag: c.flag, prompt: c.prompt || L(c.rule.prompt) || null, value: c.value, valueLabel: valueLabel(A, c), how: c.how, text: !!c.text }));
   }
 
   // 정답지 대조용 평평한 값 (tools/oracle/compare.mjs 의 values 형식)
@@ -874,7 +973,7 @@
     };
   }
 
-  const API = { derive, flat, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
+  const API = { derive, flat, optionsFor, setLabels, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
   root.PFCore = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
