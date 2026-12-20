@@ -320,6 +320,7 @@ function _resetSheetForSwitch() {
   state.conditions = {}; state.growth = {}; state.extraSpeeds = {};
   state.deity = null; state.divineFont = null; state.sanctification = null; state.divineFontUsed = 0;
   state.bloodlineExemplar = null; state.classFeatureChoices = {};
+  state.coreChoices = {}; state.coreToggles = {}; state.customLores = []; state.tempSkillTrained = null; state.tempSkillExpert = null; state.classSkillChoices = []; state.initialChoices = null;
   state.shieldRaised = false; state.trainableSkillSlots = 0;
   delete state.armorPotency; delete state.armorResilient; delete state.armorStowed; delete state.shieldStowed;
 

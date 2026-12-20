@@ -103,6 +103,11 @@ function autoSaveNow() {
   });
 }
 
+// 등급 칸의 저장 값. 계산 코어가 화면용으로 덮어 둔 칸이면 옛 빌더 코드가 남긴 값을 저장한다(저장본의 뜻 유지).
+function _pv(id) {
+  if (typeof PFBridge !== 'undefined') return PFBridge.savedRank(id);
+  return document.getElementById(id)?.value;
+}
 function collectData() {
   const data = {
     fields: {
@@ -122,21 +127,21 @@ function collectData() {
     heroPoints: document.getElementById('hero-points')?.value,
     shieldHpCur: document.getElementById('shield-hp-cur')?.value,
     profs: {
-      ac: document.getElementById('prof-ac')?.value,
-      fort: document.getElementById('prof-fort')?.value,
-      ref: document.getElementById('prof-ref')?.value,
-      will: document.getElementById('prof-will')?.value,
-      perc: document.getElementById('prof-perc')?.value,
-      classdc: document.getElementById('prof-classdc')?.value,
-      spatk: document.getElementById('prof-spatk')?.value,
-      weaponSimple: document.getElementById('prof-weapon-simple')?.value,
-      weaponMartial: document.getElementById('prof-weapon-martial')?.value,
-      weaponAdvanced: document.getElementById('prof-weapon-advanced')?.value,
-      weaponUnarmed: document.getElementById('prof-weapon-unarmed')?.value,
-      armorLight: document.getElementById('prof-armor-light')?.value,
-      armorMedium: document.getElementById('prof-armor-medium')?.value,
-      armorHeavy: document.getElementById('prof-armor-heavy')?.value,
-      armorUnarmored: document.getElementById('prof-armor-unarmored')?.value,
+      ac: _pv('prof-ac'),
+      fort: _pv('prof-fort'),
+      ref: _pv('prof-ref'),
+      will: _pv('prof-will'),
+      perc: _pv('prof-perc'),
+      classdc: _pv('prof-classdc'),
+      spatk: _pv('prof-spatk'),
+      weaponSimple: _pv('prof-weapon-simple'),
+      weaponMartial: _pv('prof-weapon-martial'),
+      weaponAdvanced: _pv('prof-weapon-advanced'),
+      weaponUnarmed: _pv('prof-weapon-unarmed'),
+      armorLight: _pv('prof-armor-light'),
+      armorMedium: _pv('prof-armor-medium'),
+      armorHeavy: _pv('prof-armor-heavy'),
+      armorUnarmored: _pv('prof-armor-unarmored'),
     },
     skillProfs: {}, loreNames: {},
     armor:  {name:document.getElementById('armor-name')?.value,  ac:document.getElementById('armor-ac')?.value,   dex:document.getElementById('armor-dex')?.value},
@@ -181,10 +186,12 @@ function collectData() {
     familiarSpells: state.familiarSpells || null,
     preparedSpells: state.preparedSpells || null,
     initialChoices: state.initialChoices || null,
+    coreChoices: state.coreChoices || {},   // 앱이 따로 묻지 않던 선택(선택 필요 칸) — 계산 코어가 읽는다
+    coreToggles: state.coreToggles || {},   // 켜고 끄는 효과
     portrait: state.portrait || null,
   };
   SKILLS.forEach(sk => {
-    data.skillProfs[sk.id] = document.getElementById('sk-prof-'+sk.id)?.value;
+    data.skillProfs[sk.id] = _pv('sk-prof-'+sk.id);
     // 지식 이름: 부여(출처 소유) 슬롯은 출처의 choice에서 재파생되므로 저장 안 함(로드 시 수동 오인 방지).
     //   수동 입력 슬롯만 저장.
     if (sk.isLore && !(state._loreSlotSource && state._loreSlotSource[sk.id])) data.loreNames[sk.id] = document.getElementById('lore-name-'+sk.id)?.value;
@@ -288,6 +295,8 @@ function loadData(d) {
       Object.assign(state.boosts, d.boosts);
     }
     state.portrait = d.portrait || null;
+    state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? d.coreChoices : {};
+    state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
     if (d.fields) {
       ['name','level','xp','notes','languages','speed'].forEach(f => {

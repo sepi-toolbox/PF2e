@@ -269,10 +269,11 @@
     // 상위 특성이 대체하는 하위 특성(무기 전설 ← 파이터 무기 숙달)은 규칙을 끈다
     for (const inst of A.items.slice()) { const sup = inst.type === 'feat' && inst.doc.system.subfeatures && inst.doc.system.subfeatures.suppressedFeatures; for (const u of (sup || [])) { const d = PF.getByUuid(u); for (const t of A.items) if (d && t.doc === d) t.suppressed = inst.slug; } }
     for (const k in ((A.doc.play && A.doc.play.conditions) || {})) { const v = A.doc.play.conditions[k]; if (v) addCondition(A, k, v === true ? null : v, 'play'); }
+    for (const k of (A.autoConditions || [])) addCondition(A, k, null, 'auto');
     // 소지품
     for (const it of ((A.doc.inventory && A.doc.inventory.items) || [])) {
       if (!it.slug) continue; const d = PF.ref('equipment', it.slug); if (!d) { A.ledger.unresolved.push({ key: 'equipment', ref: it.slug }); continue; }
-      const inst = addItem(A, d, { inv: it, qty: it.qty || 1, carry: it.carry || 'stowed' });
+      const inst = addItem(A, d, { inv: it, invIndex: A.doc.inventory.items.indexOf(it), qty: it.qty || 1, carry: it.carry || 'stowed', broken: !!it.broken });
       if (it.runes && inst.sys.runes) for (const k in it.runes) { if (it.runes[k] != null) inst.sys.runes[k] = it.runes[k]; }
     }
   }
@@ -622,6 +623,8 @@
     // 지각·내성
     const pr = stat(['perception', 'wis-based', 'perception-check', 'check', 'all'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)]);
     R.stats.perception = { value: pr.total, rank: S.perception.rank, mods: pr.mods };
+    const ini = stat(['perception', 'wis-based', 'perception-check', 'check', 'all', 'initiative', 'perception-initiative'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)], { quiet: true });
+    R.stats.initiative = { value: ini.total, rank: S.perception.rank, mods: ini.mods };
     for (const k in SAVES) { const a = SAVES[k]; const r = stat([k, a + '-based', 'saving-throw', 'check', 'all'], [abilMod(A, a), profMod(A, S.saves[k].rank)]); R.saves[k] = { value: r.total, rank: S.saves[k].rank, mods: r.mods }; }
     // AC
     const ar = A.armor, as = ar && ar.sys; const cat = as ? as.category : 'unarmored';
@@ -634,7 +637,8 @@
     for (const k in P) { const p = P[k]; if (p && p.definition && p.definition.length && PF.testPredicate(p.definition, new Set(armorOpts))) acRank = Math.max(acRank, p.rank || 0); }
     const acBase = [{ slug: 'base', label: '기본', value: 10, type: 'untyped' }, { slug: 'dex', label: 'dex', type: 'ability', value: dexUse, capped: dexCap != null && dex > dexCap }, profMod(A, acRank)];
     if (as && ((as.acBonus || 0) + ((as.runes && as.runes.potency) || 0))) acBase.push({ slug: 'armor', label: ar.doc.name_ko || ar.doc.name, type: 'item', value: (as.acBonus || 0) + ((as.runes && as.runes.potency) || 0), source: ar.slug });
-    if (A.shield && A.doc.play && A.doc.play.shieldRaised) acBase.push({ slug: 'raised-shield', label: A.shield.doc.name_ko || A.shield.doc.name, type: 'circumstance', value: A.shield.sys.acBonus || 0, source: A.shield.slug });
+    if (ar && ar.broken) { const pen = { light: -1, medium: -2, heavy: -3 }[cat] || 0; if (pen) acBase.push({ slug: 'broken-armor', label: '파손된 갑옷', type: 'status', value: pen, source: ar.slug }); }
+    if (A.shield && !A.shield.broken && A.doc.play && A.doc.play.shieldRaised) acBase.push({ slug: 'raised-shield', label: A.shield.doc.name_ko || A.shield.doc.name, type: 'circumstance', value: A.shield.sys.acBonus || 0, source: A.shield.slug });
     const ac = stat(['ac', 'dex-based', 'all'], acBase);
     R.stats.ac = { value: ac.total, rank: acRank, mods: ac.mods, dexCap, armor: ar ? ar.slug : null };
     // 기술 (갑옷 판정 페널티: 근력 요구치를 채우면 없음. 소음 특성은 은신에 남음)
@@ -684,6 +688,8 @@
       const v = evalNum(rule.value, C); if (isNaN(v)) continue; const sel = String(rule.selector).replace(/-speed$/, '');
       if (!R.speeds[sel] || R.speeds[sel].base < v) R.speeds[sel] = { base: v, source: inst.slug, fromLand: /speeds\.land/.test(String(rule.value)) }; A.ledger.applied++;
     }
+    const ms = (A.doc.manual && A.doc.manual.speeds) || {};
+    for (const k in ms) { const v = parseInt(ms[k], 10) || 0; if (k !== 'land' && v > 0 && (!R.speeds[k] || R.speeds[k].base < v)) R.speeds[k] = { base: v, source: 'manual' }; }
     for (const k in R.speeds) { if (k === 'land') continue; if (R.speeds[k].fromLand) { R.speeds[k].value = R.speeds[k].base; R.speeds[k].mods = []; continue; } const r = stat([k + '-speed', 'all-speeds', 'speed'], [{ slug: 'base', label: '기본', value: R.speeds[k].base }], { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
     // 주문
     R.casting = [];
@@ -697,7 +703,14 @@
     strikes(A, R);
     // 부피
     let bulkT = 0, light = 0;
-    for (const i of A.items) { if (!PHYSICAL.has(i.type)) continue; let b = i.sys.bulk && i.sys.bulk.value; if (!num(b)) b = 0; if (i.type === 'armor' && i.carry !== 'worn' && b >= 1) b += 1; const q = i.qty || 1; if (b >= 1) bulkT += b * q; else if (b > 0) light += q; }
+    for (const i of A.items) {
+      if (!PHYSICAL.has(i.type)) continue; const iv = i.inv || {}; if (iv.noBulk) continue;   // 부피를 없애 주는 가방 안
+      let b = i.sys.bulk && i.sys.bulk.value; if (!num(b)) b = 0; if (i.type === 'armor' && i.carry !== 'worn' && b >= 1) b += 1;
+      if (num(iv.bulkOverride)) b = iv.bulkOverride;   // 손으로 고친 부피
+      const q = i.qty || 1; if (b >= 1) bulkT += b * q; else if (b > 0) light += q;
+    }
+    // 원본에 없는(손으로 만든) 물건: 문서에 적힌 부피를 쓴다. 0.1 = 가벼움(L)
+    for (const it of ((A.doc.inventory && A.doc.inventory.items) || [])) { if (it.slug || it.noBulk) continue; const b = parseFloat(it.bulk) || 0, q = it.qty || 1; if (b >= 1) bulkT += Math.floor(b) * q; else if (b > 0) light += q; }
     const m = (A.doc.inventory && A.doc.inventory.money) || {}; bulkT += Math.floor(((m.pp || 0) + (m.gp || 0) + (m.sp || 0) + (m.cp || 0)) / 1000);
     bulkT += Math.floor(light / 10); light = light % 10;
     const str = S.abilities.str.mod; R.bulk = { value: bulkT, light, enc: 5 + str + (A.inv.bulk.encumberedAfterAddend || 0), max: 10 + str + (A.inv.bulk.maxAddend || 0) };
@@ -775,6 +788,8 @@
       if (s.splashDamage && s.splashDamage.value) dbase.push({ slug: 'splash', label: '튐', value: s.splashDamage.value, damageCategory: 'splash' });
       const dm = calc(A, ddom, dbase, { opts: wo, weapon: w, quiet: true });
       let dice = (s.damage && s.damage.dice) || 0; let die = (s.damage && s.damage.die) || ''; if (s.runes && s.runes.striking) dice += s.runes.striking;
+      // 양손 특성: 두 손으로 들면 주사위가 커진다
+      const th = tr.map(t => /^two-hand-(d\d+)$/.exec(t)).find(Boolean); if (th && w.inv && w.inv.hands === 2) die = th[1];
       // DamageDice: 조건 없이 늘 붙는 주사위만 식에 넣는다. override 는 기본 주사위를 바꾼다.
       const extraDice = [], dopts = domainOpts(A, ddom, wo), seenD = new Set(), FACES = [4, 6, 8, 10, 12];
       for (const dsel of ddom) for (const e of (A.synth.dice[dsel] || [])) {
@@ -785,7 +800,7 @@
         extraDice.push({ n, die: r.dieSize ? inject(r.dieSize, C) : die, type: r.damageType ? inject(r.damageType, C) : null, category: r.category || null, critical: r.critical == null ? null : r.critical, source: e.inst.slug });
       }
       R.strikes.push({ slug: w.slug, id: w.id, name: w.doc.name_ko || w.doc.name, item: w.type === 'weapon' ? w.slug : (w.builtin ? w.slug : w.slug), ability: ab, rank, mod: at.total, mods: at.mods,
-        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: w.carry === 'held' || w.type === 'strike', ranged });
+        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: (w.carry === 'held' || w.type === 'strike') && !w.broken, ranged, inv: w.invIndex != null ? w.invIndex : null, broken: !!w.broken, builtin: !!w.builtin, fromRule: w.fromRule || null, category: s.category || null, group: s.group || null });
     }
   }
   // Foundry 가 내는 식 모양: "1d8 + 4 slashing". 같은 피해 종류·분류끼리 상수를 합치고, 분류가 다른 것(튐 등)은 따로 쓴다.
@@ -814,15 +829,21 @@
   }
 
   // ─────────────────────────────── 결과
-  function derive(doc) {
-    const A = newActor(doc);
+  function run(doc, auto) {
+    const A = newActor(doc); A.autoConditions = auto || [];
     collect(A); prepBase(A); phaseApply(A); settleSkills(A); numericOptions(A); phaseBefore(A); derived(A); phaseAfter(A);
+    return A;
+  }
+  function derive(doc) {
+    let A = run(doc);
+    // 부피가 한계를 넘으면 과적 상태가 저절로 붙는다 (속도 −10, 둔함 1)
+    if (A.out.bulk.value > A.out.bulk.enc && !A.items.some(i => i.type === 'condition' && i.slug === 'encumbered')) A = run(doc, ['encumbered']);
     const S = A.system, R = A.out;
     return {
       level: A.level,
       abilities: Object.fromEntries(ABILS.map(a => [a, { mod: S.abilities[a].mod, partial: !!A.partial[a] }])),
       keyAbility: S.details.keyability.value,
-      hp: R.stats.hp, ac: R.stats.ac, perception: R.stats.perception, saves: R.saves, classDC: R.stats.classDC || null,
+      hp: R.stats.hp, ac: R.stats.ac, perception: R.stats.perception, initiative: R.stats.initiative, saves: R.saves, classDC: R.stats.classDC || null,
       skills: R.skills, lores: R.lores, speeds: R.speeds, casting: R.casting, strikes: R.strikes, bulk: R.bulk, focus: R.focus,
       senses: R.senses, languages: S.details.languages.value.slice(), size: S.traits.size.value, traits: S.traits.value.slice(),
       resist: R.resist, weak: R.weak, immune: R.immune,

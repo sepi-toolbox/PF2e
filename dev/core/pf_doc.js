@@ -64,13 +64,23 @@
     if (!legacyId) return null;
     if (PF.ref('feats', legacyId) && PF.ref('feats', legacyId).system.category === 'classfeature') return legacyId;
     let row = null;
-    try { const SC = root.SUBCLASS_DB || (isNode ? (require('../data/derived/subclasses.json').rows || require('../data/derived/subclasses.json')) : null); row = (SC || []).find(r => r.id === legacyId); } catch (e) {}
+    try { const SC = (typeof SUBCLASS_DB !== 'undefined' && SUBCLASS_DB.length ? SUBCLASS_DB : null) || root.SUBCLASS_DB || (isNode ? (require('../data/derived/subclasses.json').rows || require('../data/derived/subclasses.json')) : null); row = (SC || []).find(r => r.id === legacyId); } catch (e) {}
     const en = row && row.name_en; if (!en) return null;
     const cls = PF.get('classes', classSlug); const clsEn = cls ? (cls.name_en || cls.name) : '';
     for (const t of [en, en + ' Order', en + ' Muse', en + ' Racket', en + ' Instinct', en + ' Mystery', en + ' Patron', clsEn + ' ' + en, en + ' ' + clsEn]) {
       const f = featByEn(t); if (f && f.system.category === 'classfeature') return f.system.slug;
     }
     const f = featByEn(en); return f ? f.system.slug : null;
+  }
+
+  // 상태 이상: 한글 이름·영어 이름·slug → slug
+  let _cond = null;
+  function condMap() {
+    if (_cond && Object.keys(_cond).length) return _cond;
+    let rows = root.CONDITIONS_DATA;
+    if ((!rows || !rows.length) && isNode) { try { const j = require('../data/derived/conditions.json'); rows = j.rows || j; } catch (e) {} }
+    const m = {}; for (const c of (rows || [])) { m[c.id] = c.id; if (c.name) m[c.name] = c.id; if (c.en) m[c.en] = c.id; }
+    if (rows && rows.length) _cond = m; return m;
   }
 
   const SLOT = { ancestryFeat: 'ancestry', classFeat: 'class', skillFeat: 'skill', generalFeat: 'general', archetypeFeat: 'archetype', bgSkillFeat: 'background' };
@@ -143,27 +153,51 @@
     (s.equip || []).forEach((e, i) => {
       const slug = e._data && e._data.id; const type = e._type || 'equipment';
       const it = { slug: slug || null, type, qty: int(e.qty) || 1 };
-      if (!slug) { it.name = e.name; it.custom = true; }
+      if (!slug) { it.name = e.name; it.custom = true; it.bulk = parseFloat(e.bulk) || 0; }
+      if (e._broken) it.broken = true;
+      if (type === 'armor' && e._equipped && s.armorBulkOverride != null && s.armorBulkOverride !== '') it.bulkOverride = parseFloat(s.armorBulkOverride) || 0;
       if (type === 'armor') {
-        it.carry = e._equipped ? 'worn' : 'stowed';
+        it.carry = (e._equipped && !s.armorStowed) ? 'worn' : 'stowed';
         if (e._equipped) it.runes = { potency: int(s.armorPotency), resilient: int(s.armorResilient) };
-      } else if (type === 'shield') { it.carry = e._equipped ? 'held' : 'stowed'; it.hands = 1; }
+      } else if (type === 'shield') { it.carry = (e._equipped && !s.shieldStowed) ? 'held' : 'stowed'; it.hands = 1; }
       else if (type === 'weapon') {
-        const w = wByEquip[i] || {};
+        const w = wByEquip[i] || {}; if (w._broken) it.broken = true;
         it.carry = w._dropped ? 'dropped' : (w._stowed ? 'stowed' : 'held'); it.hands = w._twoHand ? 2 : 1;
         it.runes = { potency: int(w._potency), striking: int(w._striking), property: (w._propertyRunes || []).slice() };
       } else { it.carry = e._holdMode === 'held' ? 'held' : (e._equipped || e._holdMode === 'worn' ? 'worn' : 'stowed'); if (e._invested) it.invested = true; }
       d.inventory.items.push(it);
     });
+    // 가방 안 물건: 꺼내 들지 않은 것으로 센다. 부피를 없애 주는 가방이면 부피 0.
+    (s.containers || []).forEach((cn, ci) => { for (const e of ((cn && cn.items) || [])) {
+      const slug = e._data && e._data.id; const it = { slug: slug || null, type: e._type || 'equipment', qty: int(e.qty) || 1, carry: 'stowed', container: ci };
+      if (!slug) { it.name = e.name; it.custom = true; it.bulk = parseFloat(e.bulk) || 0; }
+      if (cn.ignoreBulk) it.noBulk = true;
+      d.inventory.items.push(it);
+    } });
     const c = s.currency || {}; d.inventory.money = { pp: int(c.pp), gp: int(c.gp), sp: int(c.sp), cp: int(c.cp) };
 
     d.play.hp = { cur: s.hp ? int(s.hp.cur) : null, temp: s.hp ? int(s.hp.temp) : 0 };
     d.play.shieldRaised = !!s.shieldRaised;
+    // 상태 이상: 옛 저장은 한글 이름(또는 slug)이 키. 과적은 부피에서, 파손은 물건에서 나오므로 옮기지 않는다.
+    const cmap = condMap();
+    for (const k in (s.conditions || {})) {
+      const v = s.conditions[k]; if (!v) continue; const slug = cmap[k]; if (!slug || slug === 'encumbered' || slug === 'broken') continue;
+      const n = v === true ? true : (int(v) || true); const cur = d.play.conditions[slug];
+      d.play.conditions[slug] = (typeof n === 'number' && typeof cur === 'number') ? Math.max(cur, n) : (typeof cur === 'number' ? cur : n);
+    }
+    // 켜고 끄는 효과. 옛 "임시 숙련"(조상의 장수)도 여기로.
+    Object.assign(d.play.toggles, s.coreToggles || {});
+    if (s.tempSkillTrained) d.play.toggles['ancestral-longevity'] = s.tempSkillTrained;
+    if (s.tempSkillExpert) d.play.toggles['expert-longevity'] = s.tempSkillExpert;
+    // 앱이 따로 묻지 않던 선택(선택 필요 칸에서 고른 값)
+    for (const k in (s.coreChoices || {})) B.choices[k] = Object.assign({}, B.choices[k], s.coreChoices[k]);
+    // 손으로 넣는 값: 추가 이동 속도
+    const xs = s.extraSpeeds || {}; for (const k in xs) if (int(xs[k]) > 0) (d.manual.speeds = d.manual.speeds || {})[k] = int(xs[k]);
     if (warn.length) d.warnings = warn;
     return d;
   }
 
-  const API = { SCHEMA, empty, fromLegacy, enOf, featByEn, featSlug, subclassSlug };
+  const API = { SCHEMA, empty, fromLegacy, enOf, featByEn, featSlug, subclassSlug, condMap };
   root.PFDoc = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

@@ -13,6 +13,7 @@ const EXC = process.argv.includes('--strict') ? [] : JSON.parse(fs.readFileSync(
 // 정답지 → 코어 입력 문서. 옛 저장본을 변환하고, 앱이 묻지 않던 선택은 Foundry 쪽에서 쓰인 답을 넣는다.
 export function docOf(g) {
   const doc = PFDoc.fromLegacy(g.save);
+  doc.play.conditions = {};   // 표본 저장본에는 옛 앱 버그로 붙은 빈사·무의식이 남아 있다. Foundry 쪽은 상태 이상 없이 쟀다.
   for (const c of (g.foundry.choices || [])) { const i = c.indexOf('='); const slug = c.slice(0, i); let sel; try { sel = JSON.parse(c.slice(i + 1)); } catch (e) { continue; } const o = doc.build.choices[slug] = doc.build.choices[slug] || {}; for (const k in sel) if (sel[k] != null && o[k] == null) o[k] = sel[k]; }
   return doc;
 }

@@ -734,6 +734,9 @@ function hasWeaponTrait(w, traitKey) {
 
 // ── Hit & Damage Calculation ──
 function calcWeaponHit(w) {
+  // 계산 코어: 장비와 이어진 무기는 코어의 타격 수치(능력치·숙련·룬·재주·상태 이상 반영)
+  const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
+  if (_st) return _st.mod;
   let cat = getWeaponCategory(w);
   const wpName = w.name || w._dbData?.name_ko || '';
   // 무기 친숙: 해당 무기를 한 카테고리 낮춰 취급 (군용→단순, 고급→군용)
@@ -775,6 +778,23 @@ function calcWeaponHit(w) {
 }
 
 function calcWeaponDamage(w) {
+  const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
+  if (_st) {
+    // 계산 코어: 주사위 + 늘 붙는 수정치. 피해 종류는 한글로. 속성 룬의 추가 피해는 무기 카드가 들고 있는 값을 덧붙인다.
+    const dk = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
+    const D = _st.damage; let dice = D.dice, c = 0; const xd = [];
+    (D.extraDice || []).forEach(d => { if (d.critical === true) return; if (!d.category && !d.type && d.die === D.die) dice += d.n; else if (!d.type || d.type === D.type) { if (!d.category && d.die === D.die) dice += d.n; else xd.push(d.n + d.die); } else xd.push(d.n + d.die + ' ' + dk(d.type)); });
+    const others = [];
+    (D.mods || []).forEach(m => { if (!m.enabled || !m.value || m.critical === true) return; if (m.damageType && m.damageType !== D.type) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + dk(m.damageType)); return; } if (m.damageCategory) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + ({ splash: '튐', persistent: '지속', precision: '정밀' }[m.damageCategory] || m.damageCategory)); return; } c += m.value; });
+    let str = dice ? dice + D.die : '';
+    if (c > 0) str += '+' + c; else if (c < 0) str += c;
+    if (!str) str = '0';
+    if (D.type) str += ' ' + dk(D.type);
+    xd.forEach(x => { str += ' + ' + x; }); others.forEach(x => { str += ' ' + x; });
+    (w._runeDamage || []).filter(d => !d.persistent).forEach(d => { str += ' + ' + d.dice + ' ' + dk(d.type); });
+    const am = (D.mods || []).find(m => m.type === 'ability' && m.enabled);
+    return { str, abilMod: am ? am.value : 0 };
+  }
   // Parse base damage dice from DB or stored string
   const rawDmg = w._dbData?.damage || w.dmg || '';
   const diceMatch = rawDmg.match(/(\d+)?d(\d+)/);

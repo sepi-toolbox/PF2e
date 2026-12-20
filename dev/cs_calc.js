@@ -24,6 +24,16 @@ function syncProfRankBadge(badgeId, selectId) {
   el.className = 'prof-rank-badge ' + (RANK_CLASSES[v] || '');
 }
 
+// 계산 코어(core/pf_core.js)가 낸 시트. 준비가 안 됐거나 꺼져 있으면 null → 옛 계산으로 표시.
+function _core() { return (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; }
+// 수치 칸에 값 쓰기. 켜진 페널티(능력치 제외)가 있으면 빨갛게.
+function _paintStat(el, st, opt) {
+  if (!el || !st) return;
+  const v = st.value; el.textContent = (opt && opt.plain) ? String(v) : fmtBonus(v);
+  const pen = (st.mods || []).some(m => m.enabled && m.type !== 'ability' && m.value < 0);
+  el.style.color = pen ? 'var(--red-light)' : '';
+}
+
 function syncAllProfRanks() {
   ['simple','martial','advanced','unarmed'].forEach(c => syncProfRankText('rank-weapon-'+c, 'prof-weapon-'+c));
   if (typeof updateWeaponTeml === 'function') updateWeaponTeml();  // 무기 탭 상단 TEML 스케일 pill
@@ -40,7 +50,9 @@ function syncAllProfRanks() {
   if (typeSel && typeDisp) typeDisp.textContent = typeSel.selectedOptions[0]?.textContent || '—';
   // 크기 + 이동속도 표시
   const sizeEl = document.getElementById('char-size');
-  if (sizeEl) sizeEl.textContent = state.selectedAncestry?.size || state.size || '중형';
+  const _S = _core();
+  const _G = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary) || null;
+  if (sizeEl) sizeEl.textContent = (_S && _G && _G.sizeKo && _G.sizeKo(_S.size)) || state.selectedAncestry?.size || state.size || '중형';
   const speedDisp = document.getElementById('speed-display');
   const speedVal = document.getElementById('speed');
   if (speedDisp && speedVal) {
@@ -48,12 +60,22 @@ function syncAllProfRanks() {
     // 풀 기반 type별 max 합산 (v530~)
     const speedExtra = (typeof getStackedBonus === 'function') ? getStackedBonus('speed', null) : {total:0, picks:[]};
     const baseSpeed = parseInt(speedVal.value || '25') + speedExtra.total + armorPen.speed;
-    speedDisp.textContent = Math.max(5, baseSpeed);
+    speedDisp.textContent = _S ? _S.speeds.land.value : Math.max(5, baseSpeed);
     speedDisp.dataset.bonusPicks = JSON.stringify(speedExtra.picks);
   }
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
-  if (sensesEl) {
+  if (sensesEl && _S) {
+    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저광 시야·암시야), 나머지는 용어집.
+    const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
+    const txt = _S.senses.map(sn => {
+      const v = VK[sn.type];
+      if (v) return VISION_KO[v] + ' (' + VISION_EN[v] + ')';
+      const ko = (_G && _G.senseKo && _G.senseKo(sn.type)) || sn.type;
+      return ko + (sn.acuity && sn.acuity !== 'precise' ? ' (' + ({ imprecise: '부정확', vague: '모호' }[sn.acuity] || sn.acuity) + ')' : '') + (sn.range ? ' ' + sn.range + '피트' : '');
+    }).join(', ');
+    sensesEl.textContent = txt || '—';
+  } else if (sensesEl) {
     const ancVision = state.selectedAncestry?.vision || 'none';
     const stateVision = state.vision || 'none';
     // 더 좋은 시야를 사용 (상위 암시야 > 암시야 > 저광 시야 > 없음)
@@ -919,6 +941,21 @@ function renderLores() {
   const intMod = getMod('int');
   const pen = (typeof getCondPenalty === 'function') ? getCondPenalty() : { all: 0, stupefied: 0 };
   const penalty = (pen.all || 0) + (pen.stupefied || 0);
+  const _S = _core();
+  if (_S) {   // 계산 코어: 지식 기술 목록 전체(배경·재주·규칙이 준 것 + 손으로 넣은 것)
+    const customSet = new Set((state.customLores || []).map(l => String(l.name || '').trim().toLowerCase()));
+    const rows = _S.lores.slice();
+    if (!rows.length) { host.innerHTML = '<div style="color:var(--text2);font-size:11px;padding:2px 0;">없음 — 「＋ 편집」으로 추가하거나 배경·재주로 획득합니다.</div>'; return; }
+    host.innerHTML = rows.map((lo, i) => {
+      const rk = ['U', 'T', 'E', 'M', 'L'][lo.rank] || 'U';
+      const isCustom = lo.source === 'manual' || customSet.has(String(lo.name || '').trim().toLowerCase());
+      const nm = (lo.name || '').trim() ? String(lo.name).replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
+      const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>';
+      return `<div class="skill-row"><span class="prof-rank-badge">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span></div>`;
+    }).join('');
+    rows.forEach((lo, i) => _paintStat(document.getElementById('lore-val-' + i), lo));
+    return;
+  }
   const granted = (state._loreSources || []).map(s => ({ name: s.name, rank: s.rank || 2, kind: 'granted' }));
   const custom = (state.customLores || []).map(l => ({ name: l.name, rank: l.rank || 2, kind: 'custom' }));
   const all = granted.concat(custom);
@@ -1580,6 +1617,8 @@ function buildSpellSlots() {
 // - 결함 1개 = -1
 // - 동일 출처 묶음 내: 같은 속성에 2번 배분 불가 (UI에서 강제)
 function calcMod(a) {
+  const _S = _core();
+  if (_S && _S.abilities[a]) return { mod: _S.abilities[a].mod, partial: _S.abilities[a].partial };
   const lv = getLevel();
   // 출처별 묶음 (각 묶음 내에서 동일 속성 중복 불가)
   const batches = [
@@ -2359,6 +2398,11 @@ function _resolveChoiceValidity() {
 }
 
 function recalcAll() {
+  // 계산 코어가 화면용으로 덮어 둔 등급 칸을 옛 빌더 코드의 값으로 되돌린 뒤 시작 (core/pf_bridge.js)
+  if (typeof PFBridge !== 'undefined') PFBridge.begin();
+  try { _recalcAllBody(); } finally { if (typeof PFBridge !== 'undefined') PFBridge.end(); }
+}
+function _recalcAllBody() {
   // 성장(빌더) 기술 훈련/향상 기여를 먼저 걷어냄 — heritage/bg/feat가 깨끗한 base에서 prevRank 스냅샷하도록.
   clearGrowthSkills();
   // 선택 유효성 판정(효과 보류·불일치 표시의 단일 소스) — 부여 적용 전에 계산.
@@ -2372,6 +2416,8 @@ function recalcAll() {
   // 성장(빌더) 기술 훈련/향상 재적용 — 모든 트레인드 부여(클래스고정/유산/배경/재주) 확정 후 마지막에.
   //   향상(+2)은 트레인드 base를 요구하므로 최하단. lore도 assignLoreSlots 후라 지식 향상 대상도 커버.
   applyGrowthSkills();
+  // 여기까지가 옛 빌더의 부여 처리. 이제 계산 코어로 시트를 내고, 등급 칸을 코어 등급으로 덮는다.
+  if (typeof PFBridge !== 'undefined') PFBridge.paintRanks();
   ['str','dex','con','int','wis','cha'].forEach(a => {
     const {mod, partial} = calcMod(a);
     const mEl = document.getElementById('mod-'+a);
@@ -2550,6 +2596,16 @@ function applyPenaltyColor(el, base, penalty) {
 }
 
 function recalcAC() {
+  const _S = _core();
+  if (_S) {
+    const st = _S.ac, mv = slug => { const m = st.mods.find(x => x.slug === slug && x.enabled); return m ? m.value : 0; };
+    const acEl = document.getElementById('val-ac');
+    if (acEl) { _paintStat(acEl, st, { plain: true }); acEl.dataset.bonusPicks = '[]'; }
+    ['prof-ac', 'prof-ac2'].forEach(id => { const el = document.getElementById(id); if (el) el.value = String(st.rank * 2); });
+    const set = (id, v, sign) => { const el = document.getElementById(id); if (el) el.textContent = (sign || v >= 0 ? '+' : '') + v; };
+    set('ac-item-display', mv('armor'), true); set('ac-dex-display', mv('dex')); set('ac-prof-display', mv('proficiency'), true);
+    return;
+  }
   const baseAc = parseInt(document.getElementById('armor-ac')?.value||0);
   const potency = state.armorPotency || 0;
   // 파손 시 AC 보너스 절반
@@ -2608,6 +2664,11 @@ function syncArmorProf() {
 }
 
 function recalcSaves() {
+  const _S = _core();
+  if (_S) {
+    [['fortitude', 'val-fort'], ['reflex', 'val-ref'], ['will', 'val-will']].forEach(([k, id]) => { const el = document.getElementById(id); _paintStat(el, _S.saves[k]); if (el) el.dataset.bonusPicks = '[]'; });
+    return;
+  }
   const lv = getLevel();
   const pen = getCondPenalty();
   const pairs = [
@@ -2628,6 +2689,13 @@ function recalcSaves() {
 }
 
 function recalcPerc() {
+  const _S = _core();
+  if (_S) {
+    const pe = document.getElementById('val-perc'), ie = document.getElementById('val-init');
+    _paintStat(pe, _S.perception); if (pe) pe.dataset.bonusPicks = '[]';
+    _paintStat(ie, _S.initiative || _S.perception); if (ie) ie.dataset.bonusPicks = '[]';
+    return;
+  }
   const total = getMod('wis') + getProfBonus('prof-perc');
   // 지각 풀 보너스 자동 합산 (v531~)
   const percEl = document.getElementById('val-perc');
@@ -2662,6 +2730,8 @@ function getClassKeyAttr() {
 }
 
 function recalcClassDC() {
+  const _S = _core();
+  if (_S && _S.classDC) { _paintStat(document.getElementById('val-classdc'), _S.classDC, { plain: true }); return; }
   const total = 10 + getMod(getClassKeyAttr()) + getProfBonus('prof-classdc');
   document.getElementById('val-classdc').textContent = total;
 }
@@ -2669,8 +2739,9 @@ function recalcClassDC() {
 function recalcSpellStats() {
   const keyAttr = getClassKeyAttr();
   const prof = getProfBonus('prof-spatk');
-  const atk = getMod(keyAttr) + prof;
-  const dc = 10 + getMod(keyAttr) + prof;
+  const _S = _core(), _cst = _S && _S.casting[0];
+  const atk = _cst ? _cst.atk : getMod(keyAttr) + prof;
+  const dc = _cst ? _cst.dc : 10 + getMod(keyAttr) + prof;
   const atkEl = document.getElementById('val-spatk');
   if (atkEl) atkEl.textContent = fmtBonus(atk);
   const dcEl = document.getElementById('val-spdc');
@@ -2733,6 +2804,17 @@ function recalcSkills() {
 function recalcSkill(id) {
   const sk = SKILLS.find(s=>s.id===id);
   if (!sk) return;
+  const _S = _core();
+  if (_S && _S.skills[id]) {
+    _paintStat(document.getElementById('sk-val-'+id), _S.skills[id]);
+    if (typeof syncProfRankBadge === 'function') syncProfRankBadge('rank-sk-'+id, 'sk-prof-'+id);
+    const nameEl0 = document.querySelector(`#skills-list .skill-row:nth-child(${SKILLS.indexOf(sk)+1}) .skill-name`);
+    const tl0 = nameEl0?.querySelector('.temp-trained-label');
+    const isTemp0 = state.tempSkillTrained === id || state.tempSkillExpert === id;
+    if (isTemp0 && !tl0 && nameEl0) { const span = document.createElement('span'); span.className = 'temp-trained-label'; span.style.cssText = 'font-size:9px;color:var(--accent);margin-left:4px;'; span.textContent = '(임시 숙련)'; nameEl0.appendChild(span); }
+    else if (!isTemp0 && tl0) tl0.remove();
+    return;
+  }
   let rank = parseInt(document.getElementById('sk-prof-'+id)?.value||0);
   // 재주에 의한 기술 숙련 적용
   const featSkill = state._fb?.skills?.[id];
@@ -2883,9 +2965,12 @@ function renderResistances() {
   const halfLv = Math.max(1, Math.floor(lv / 2));
   const collected = [];   // {type, value, source}
 
+  const _S = _core();
+  // 계산 코어: 저항·약점·면역 전부(유산·재주·클래스 특성·아이템). 룬 저항(2)만 아래 옛 경로에서 더한다.
+  if (_S) _S.resist.forEach(r => { if (r.type && r.type !== 'custom' && r.value > 0) collected.push({ type: r.type, value: r.value, source: _coreSourceName(r.source) }); });
   // 1) 유산 저항
   const heritage = state.selectedHeritage;
-  const heff = getHeritageEffects(heritage);
+  const heff = _S ? {} : getHeritageEffects(heritage);
   if (heff.resistances) {
     heff.resistances.forEach(r => {
       const val = _resolveResistFormula(r.formula, lv, halfLv);
@@ -2912,7 +2997,7 @@ function renderResistances() {
   try { Object.values(state.feats || {}).forEach(a => (a || []).forEach(f => { if (f) { const s = (typeof featSlug === 'function') ? featSlug(f) : (f && (f.id || f.name)); if (s) _resSources.push({ slug: s, name: (f.name_ko || f.name || s) }); } })); } catch (e) {}
   if (state.selectedSubclass && state.selectedSubclass.id) _resSources.push({ slug: state.selectedSubclass.id, name: (state.selectedSubclass.name_ko || state.selectedSubclass.name || state.selectedSubclass.id) });
   if (state.selectedBackground && state.selectedBackground.id) _resSources.push({ slug: state.selectedBackground.id, name: (state.selectedBackground.name_ko || state.selectedBackground.name || state.selectedBackground.id) });
-  _resSources.forEach(src => {
+  (_S ? [] : _resSources).forEach(src => {
     (getEffectRows(src.slug) || []).forEach(r => {
       if (r.type !== 'resistance') return;
       const val = _resolveResistFormula(r.value, lv, halfLv);
@@ -2931,17 +3016,29 @@ function renderResistances() {
     else { cur.value = Math.max(cur.value, r.value); cur.sources.add(r.source); }
   });
 
-  if (merged.size === 0) {
+  const dtKo = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
+  // 약점·면역 (계산 코어)
+  const extra = [];
+  if (_S) {
+    _S.weak.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${dtKo(r.type)} ${r.value}</span>`); });
+    _S.immune.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${dtKo(r.type)}</span>`); });
+  }
+  if (merged.size === 0 && !extra.length) {
     list.innerHTML = '';   // 잔여 저항 태그 제거 (출처 변경 시 stale 방지)
     wrap.style.display = 'none';
     return;
   }
   wrap.style.display = '';
-  const dtKo = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
   list.innerHTML = Array.from(merged.entries()).map(([type, info]) => {
     const src = Array.from(info.sources).join(', ').replace(/"/g, '');
     return `<span class="tag" title="출처: ${src}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${dtKo(type)} ${info.value}</span>`;
-  }).join('');
+  }).join('') + extra.join('');
+}
+// 코어가 알려 주는 출처 slug → 화면 이름
+function _coreSourceName(slug) {
+  if (!slug) return '';
+  try { for (const c of ['feats', 'heritages', 'ancestries', 'equipment', 'backgrounds', 'classes', 'conditions']) { const d = PF2eData.ref(c, slug); if (d) return String(d.name_ko || d.name).replace(/"/g, ''); } } catch (e) {}
+  return slug;
 }
 
 // 총 부피 = 장비 + 배낭(ignoreBulk 제외) + 동전(100개당 0.1). recalcBulk·isOverloaded 공용 단일 소스.
@@ -2963,17 +3060,19 @@ function getTotalBulk() {
 function getBulkLimit() { return getMod('str') + 10 + (state._fb?.bulk || 0); }
 
 function recalcBulk() {
-  const total = getTotalBulk();
+  const _S = _core();
+  // 계산 코어: 부피 = 정수 부피 + 가벼움(L) 10개당 1. 과적 기준 = 5 + 근력, 소지 한계 = 10 + 근력 (+효과)
+  const total = _S ? _S.bulk.value + _S.bulk.light / 10 : getTotalBulk();
   document.getElementById('bulk-total').textContent = total.toFixed(1).replace('.0','');
-  const maxBulk = getBulkLimit();              // 소지 한계
-  const encThreshold = maxBulk - 5;            // 과적 기준
+  const maxBulk = _S ? _S.bulk.max : getBulkLimit();              // 소지 한계
+  const encThreshold = _S ? _S.bulk.enc : maxBulk - 5;            // 과적 기준
   document.getElementById('bulk-max').textContent = encThreshold;
 
   // 과적/초과 상태 판정
   const bulkStatus = document.getElementById('bulk-status');
   const bulkTotal = document.getElementById('bulk-total');
-  const isEncumbered = total > encThreshold;
-  const isOverloaded = total > maxBulk;
+  const isEncumbered = _S ? _S.bulk.value > encThreshold : total > encThreshold;
+  const isOverloaded = _S ? _S.bulk.value > maxBulk : total > maxBulk;
 
   if (isOverloaded) {
     if (bulkStatus) { bulkStatus.textContent = '⛔ 소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = '#ff4444'; }
@@ -3012,7 +3111,8 @@ function recalcSpeed(isEncumbered) {
   const encPenalty = isEncumbered ? (hasUI ? 5 : 10) : 0;
   // 활성 보너스 풀에서 이속 보너스 (type별 1개) — 재주/주문 효과 (v530~)
   const speedExtra = getStackedBonus('speed', null);
-  const effSpeed = Math.max(5, baseSpeed + speedExtra.total - encPenalty);
+  const _S = _core();
+  const effSpeed = _S ? _S.speeds.land.value : Math.max(5, baseSpeed + speedExtra.total - encPenalty);
   const dispEl = document.getElementById('speed-display');
   if (dispEl) {
     dispEl.textContent = effSpeed;
@@ -3037,7 +3137,8 @@ function updateHP() {
     const ancHP = state.selectedAncestry.hp;
     const clsHP = state.selectedClass.hp;
     const conMod = getMod('con');
-    const max = ancHP + (state._heritageHpBonus || 0) + (clsHP + conMod) * lv + (state._fb?.hp || 0);
+    const _S = _core();
+    const max = _S ? _S.hp.value : ancHP + (state._heritageHpBonus || 0) + (clsHP + conMod) * lv + (state._fb?.hp || 0);
     const maxEl = document.getElementById('hp-max');
     const curEl = document.getElementById('hp-cur');
     const oldMax = parseInt(maxEl.value || 0);
@@ -3063,7 +3164,8 @@ function renderExtraSpeeds() {
   const types = [['climb','등반'],['swim','수영'],['fly','비행'],['burrow','굴착']];
   let html = '';
   types.forEach(([key, label]) => {
-    const val = Math.max(state.extraSpeeds[key] || 0, state._fb?.extraSpeeds?.[key] || 0);
+    const _S = _core();
+    const val = _S ? ((_S.speeds[key] && _S.speeds[key].value) || 0) : Math.max(state.extraSpeeds[key] || 0, state._fb?.extraSpeeds?.[key] || 0);
     if (val && val > 0) {
       html += `<div style="text-align:center;cursor:pointer;" onclick="openSpeedModal()">
         <div style="font-size:8px;color:var(--text2);text-transform:uppercase;">${label}</div>
