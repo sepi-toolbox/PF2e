@@ -896,7 +896,8 @@
       resist: R.resist, weak: R.weak, immune: R.immune,
       proficiencies: clone(S.proficiencies), attributes: clone(S.attributes), resources: clone(S.resources),
       conditions: A.items.filter(i => i.type === 'condition').map(i => ({ slug: i.slug, value: i.badge, source: i.grantedBy })),
-      items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, choices: i.sel })),
+      items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, choices: i.sel,
+        name: i.doc.name_ko || i.doc.name, nameEn: i.doc.name_en || i.doc.name, actionType: (i.doc.system.actionType && i.doc.system.actionType.value) || null, actions: (i.doc.system.actions && i.doc.system.actions.value) || null })),
       toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && L(t.label) !== t.label ? L(t.label) : null) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
       choices: choiceViews(A), situations: SIT, ledger: A.ledger, options: A.opts,
     };

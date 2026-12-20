@@ -1,30 +1,25 @@
 {
-  "note": "계산 코어와 Foundry 수치가 달라도 틀림으로 세지 않는 곳. ids·key 는 정규식. 근거 없이 늘리지 않는다 — docs/ACCURACY_BASELINE.md 의 예외 목록과 같이 고친다.",
-  "exceptions": [
-    {
-      "ids": "champion-(05|10|15|20)",
-      "key": "lores",
-      "reason": "「홉고블린 지식」 재주: 원본 데이터에 지식 기술을 만드는 규칙이 빠져 Foundry 에는 지식이 안 생긴다. 규칙서대로 추가 지식(홉고블린 지식)을 준다."
-    },
-    {
-      "ids": "(alchemist|investigator)-\\d+",
-      "key": "bulk",
-      "reason": "Foundry 는 클래스가 주는 물건(제조법 책, 다용도 약병)을 소지품에 넣는다. 패스포지는 소지품을 캐릭터 문서가 정하므로 넣지 않는다(선물 목록으로만 알린다)."
-    },
-    {
-      "ids": "witch-\\d+|wizard-20",
-      "key": "bulk",
-      "reason": "크기를 바꾸는 규칙(개미 콜로=소형, 후예 변신=대형)이 걸린 캐릭터에서 Foundry 가 지팡이 부피를 0으로 낸다. 규칙서로는 1."
-    },
-    {
-      "ids": "oracle-(05|10|15|20)",
-      "key": "bulk",
-      "reason": "Foundry 는 재주가 주는 물건(텐구 깃털 부채)을 소지품에 넣는다. 패스포지는 선물 목록으로만 알린다."
-    },
-    {
-      "ids": "(druid|witch|wizard)-\\d+",
-      "key": "dmg.staff",
-      "reason": "표본 저장본에서는 지팡이를 두 손으로 들고 있어 양손 특성(d8)이 적용된다. Foundry 로 가져오면 무기가 손에 들려 있지 않아 d4 로 나온다(가져오기 형식에 쥔 손 정보가 없음)."
-    }
-  ]
+ "note": "계산 코어와 Foundry 수치가 달라도 틀림으로 세지 않는 곳. ids·key 는 정규식. 근거 없이 늘리지 않는다 — docs/ACCURACY_BASELINE.md 의 예외 목록과 같이 고친다.",
+ "exceptions": [
+  {
+   "ids": "champion-(05|10|15|20)",
+   "key": "lores",
+   "reason": "「홉고블린 지식」 재주: 원본 데이터에 지식 기술을 만드는 규칙이 빠져 Foundry 에는 지식이 안 생긴다. 규칙서대로 추가 지식(홉고블린 지식)을 준다."
+  },
+  {
+   "ids": "(alchemist|investigator)-\\d+",
+   "key": "bulk",
+   "reason": "Foundry 는 클래스가 주는 물건(제조법 책, 다용도 약병)을 소지품에 넣는다. 패스포지는 소지품을 캐릭터 문서가 정하므로 넣지 않는다(선물 목록으로만 알린다)."
+  },
+  {
+   "ids": "witch-\\d+|wizard-20",
+   "key": "bulk",
+   "reason": "크기를 바꾸는 규칙(개미 콜로=소형, 후예 변신=대형)이 걸린 캐릭터에서 Foundry 가 지팡이 부피를 0으로 낸다. 규칙서로는 1."
+  },
+  {
+   "ids": "oracle-(05|10|15|20)",
+   "key": "bulk",
+   "reason": "Foundry 는 재주가 주는 물건(텐구 깃털 부채)을 소지품에 넣는다. 패스포지는 선물 목록으로만 알린다."
+  }
+ ]
 }

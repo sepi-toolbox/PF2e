@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.331').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.332').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2984,6 +2984,15 @@ function renderResistances() {
   const _S = _core();
   // 계산 코어: 저항·약점·면역 전부(유산·재주·클래스 특성·아이템). 룬 저항(2)만 아래 옛 경로에서 더한다.
   if (_S) _S.resist.forEach(r => { if (r.type && r.type !== 'custom' && r.value > 0) collected.push({ type: r.type, value: r.value, source: _coreSourceName(r.source) }); });
+  // 종류가 정해진 피해 유형이 아닌 것(예: 「불경한 타격·관통·참격 피해」에 저항)은 규칙의 문구 그대로 보여 준다.
+  const _iwrText = r => { const t = (r.label && typeof PFCore !== 'undefined' && PFCore.label) ? PFCore.label(r.label) : ''; return (t && !/^PF2E\./.test(t)) ? t : '특수'; };
+  const _customTags = [];
+  const _esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  if (_S) {
+    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${_esc(_iwrText(r))} ${r.value}</span>`); });
+    _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
+    _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
+  }
   // 1) 유산 저항
   const heritage = state.selectedHeritage;
   const heff = _S ? {} : getHeritageEffects(heritage);
@@ -3032,13 +3041,16 @@ function renderResistances() {
     else { cur.value = Math.max(cur.value, r.value); cur.sources.add(r.source); }
   });
 
-  const dtKo = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
+  // 피해 유형이 아닌 저항 대상(치명타·정밀 피해 등)은 여기서 이름을 붙인다
+  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '튐 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
+  const dtKo = (t) => { if (_IWR_KO[t]) return _IWR_KO[t]; const k = (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; if (k && k !== t) return k; try { const c = PF2eData.ref('conditions', t); if (c) return c.name_ko || c.name; } catch (e) {} const g = (typeof PF2eData !== 'undefined' && PF2eData.traitKo) ? PF2eData.traitKo(t) : null; return g || k; };
   // 약점·면역 (계산 코어)
   const extra = [];
   if (_S) {
     _S.weak.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${dtKo(r.type)} ${r.value}</span>`); });
     _S.immune.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${dtKo(r.type)}</span>`); });
   }
+  _customTags.forEach(t => extra.push(t));
   if (merged.size === 0 && !extra.length) {
     list.innerHTML = '';   // 잔여 저항 태그 제거 (출처 변경 시 stale 방지)
     wrap.style.display = 'none';

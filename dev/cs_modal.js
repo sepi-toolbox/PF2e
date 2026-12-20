@@ -1350,7 +1350,7 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
   const kidsHtml = kids.length ? `<div class="gcf-grants">${kids.map(c => _growthGrantChildHtml(c, gm, 1)).join('')}</div>` : '';
   const nameKo = (f.name_ko || (featData && featData.name_ko) || slug).split(' (')[0].trim();
   const nameEn = f.name_en || (featData && featData.name_en) || '';
-  const badge = (opts && opts.granted) ? '<span class="gcf-gbadge">부여 재주</span>' : '';
+  const badge = (opts && opts.granted) ? `<span class="gcf-gbadge">${opts.grantedFrom ? String(opts.grantedFrom).replace(/[<>&"]/g, '') + ' 부여' : '부여 재주'}</span>` : '';
   // 무료 재주(배경 부여)는 예시(Pathbuilder)처럼 특성 배지(General·Skill 등)도 함께 표시.
   let _traitsHtml = '';
   if (opts && opts.freeFeat && featData && Array.isArray(featData.traits) && featData.traits.length && typeof traitTag === 'function') {
@@ -1501,6 +1501,44 @@ function _coreChoiceAnswered(c) {
   const m = state.coreChoices && state.coreChoices[c.key];
   return !!(m && m[c.flag] != null);
 }
+// ── 규칙으로 받은 재주·특성 (계산 코어의 항목 목록에서) ──
+//   재주가 다른 재주를 주거나(추락 구르기 → 고양이 낙법), 혈통·유산이 특성을 주는 경우(예리한 눈, 발톱) 등
+//   옛 부여 트리가 그리지 못하던 것을 코어의 grantedBy 로 찾아 그 레벨에 상자로 보여 준다.
+//   반환: { [lv]: { anc: [...], other: [...] } } — anc 는 혈통·유산·배경이 준 것(1레벨 특성 묶음에), other 는 재주·특성이 준 것.
+function _growthCoreGrants(gm) {
+  const out = {};
+  let S = null; try { S = (typeof PFBridge !== 'undefined' && PFBridge.current) ? PFBridge.current() : null; } catch (e) { S = null; }
+  if (!S || !Array.isArray(S.items) || typeof featSlug !== 'function') return out;
+  // 이미 화면에 나오는 것: 클래스 특성과 그 아래 부여 트리, 출처 없는 부여 재주, 고른 재주, 선택으로 고른 것, 배경 무료 재주
+  const shown = new Set(gm.primary || []);
+  const walk = (slug, d) => { for (const c of ((gm.childrenOf || {})[slug] || [])) { if (c.kind === 'feat') shown.add(c.slug); if (d < 4) walk(c.slug, d + 1); } };
+  (gm.primary || new Set()).forEach(sl => walk(sl, 0));
+  (gm.orphanFeats || []).forEach(o => { shown.add(o.slug); walk(o.slug, 0); });
+  Object.values(state.feats || {}).forEach(arr => (arr || []).forEach(f => { if (f && !f._auto && !f._fromHeritage && !f._grantedBy && !f._fromFeat) shown.add(featSlug(f)); }));   // 직접 고른 재주만
+  (S.choices || []).forEach(c => { if (c.valueSlug) shown.add(c.valueSlug); });
+  try { const be = state.selectedBackground && typeof getBackgroundEffects === 'function' ? getBackgroundEffects(state.selectedBackground) : null; if (be && be.feat_id) shown.add(featSlug(be.feat_id)); } catch (e) {}
+  const typeOf = slug => { const x = S.items.find(i => i.slug === slug); return x ? x.type : null; };
+  const SKIP = new Set(['pet', 'additional-lore']);   // 내부용 항목 · 지식 목록에 이미 나오는 것
+  for (const it of S.items) {
+    if (it.type !== 'feat' || !it.grantedBy || it.category === 'classfeature' || SKIP.has(it.slug) || shown.has(it.slug)) continue;
+    shown.add(it.slug);
+    const lv = Math.max(1, it.level || 1), gt = typeOf(it.grantedBy);
+    const o = out[lv] || (out[lv] = { anc: [], other: [] });
+    (gt === 'ancestry' || gt === 'heritage' || gt === 'background' ? o.anc : o.other).push(it);
+  }
+  return out;
+}
+function _growthCoreGrantBoxes(list, lv, gm) {
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  const srcName = slug => { const x = S && S.items.find(i => i.slug === slug); return x ? String(x.name || '').split(' (')[0] : ''; };
+  return (list || []).map(it => {
+    try {
+      const src = srcName(it.grantedBy);
+      return _growthFeatureBoxHtml({ slug: it.slug, id: it.slug, name_ko: it.name, name_en: it.nameEn !== it.name ? it.nameEn : '' }, lv, gm, { granted: true, grantedFrom: src });
+    } catch (e) { return ''; }
+  }).join('');
+}
+
 function _growthCoreChoicesHtml(lv, gm) {
   if (typeof PFBridge === 'undefined' || typeof PFCore === 'undefined') return '';
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
@@ -1585,6 +1623,7 @@ function renderGrowthPlan() {
 
   const _growthTable = getGrowthTable(state.selectedClass);
   const gm = _growthGrantMap();   // 출처 기반 부여 트리(전 레벨 1회 계산)
+  const _coreGrants = _growthCoreGrants(gm);   // 코어가 아는 「받은 재주·특성」 가운데 위 트리에 없는 것
   for (let lv = 1; lv <= curLevel; lv++) {
     const plan = _growthTable[lv];
     if (!plan) continue;
@@ -1764,6 +1803,10 @@ function renderGrowthPlan() {
 
     // 클래스/서브클래스 특성 = 레벨 하단에 아코디언으로(예시 레이아웃)
     // 특성 그룹 순서: 클래스 특성 → 혈통/종족 기반 특성(시야) → 배경 기반 특성.
+    if (_coreGrants[lv]) {
+      _ancestryFeatBoxes += _growthCoreGrantBoxes(_coreGrants[lv].anc, lv, gm);
+      _featBoxes += _growthCoreGrantBoxes(_coreGrants[lv].other, lv, gm);
+    }
     if (_featBoxes || _ancestryFeatBoxes || _bgFeatBoxes) html += `<div class="growth-feats-section">${_featBoxes}${_ancestryFeatBoxes}${_bgFeatBoxes}</div>`;
     html += _growthCoreChoicesHtml(lv, gm);   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
   }
@@ -6793,7 +6836,7 @@ function renderActions() {
       // 행동 비용: 레거시 actionCost 또는 FVTT actionType/actions에서 도출
       const cost = fd.actionCost || (fd.actionType === 'reaction' ? 'reaction'
         : fd.actionType === 'free' ? 'free'
-        : (fd.actions != null ? String(fd.actions) + '행동' : null));
+        : (fd.actions != null ? String(fd.actions) : null));   // '1'|'2'|'3' — 비용 필터 값과 같은 표기
       if (!cost) return;
       const id = 'feat-auto-' + fd.id;  // slug 기반 id(이름 드리프트 무관)
       if (existingIds.has(id)) return;
@@ -6831,6 +6874,30 @@ function renderActions() {
       });
     });
   }
+
+  // 계산 코어의 항목 목록에서: 규칙으로 받은 행동(원인의 반응, 유산·혈통의 행동, 특성이 주는 행동)과 받은 재주 가운데 행동인 것.
+  //   위 옛 경로가 이미 넣은 것은 영문 이름으로 걸러 낸다. 받은 곳(출처)은 코어의 grantedBy 로 적는다.
+  try {
+    const S = (typeof PFBridge !== 'undefined' && PFBridge.current) ? PFBridge.current() : null;
+    if (S && Array.isArray(S.items) && typeof PF2eAction !== 'undefined' && PF2eAction.getActionLegacy) {
+      const have = new Set(visible.map(a => String(a.name_en || '').toLowerCase()));
+      const srcName = slug => { const x = S.items.find(i => i.slug === slug); return x ? String(x.name || '').split(' (')[0] : ''; };
+      for (const it of S.items) {
+        if (it.type !== 'action' && it.type !== 'feat') continue;
+        const at = it.actionType; if (!at || at === 'passive') continue;
+        const cost = at === 'reaction' ? 'reaction' : at === 'free' ? 'free' : String(it.actions || 1);
+        const la = it.type === 'action' ? PF2eAction.getActionLegacy(it.slug) : (typeof getFeat === 'function' ? getFeat(it.slug) : null);
+        if (!la) continue;
+        const key = String(la.name_en || it.nameEn || '').toLowerCase(); if (!key || have.has(key)) continue; have.add(key);
+        visible.push({
+          id: 'core-' + it.slug, cat: 'feat', cat_label: '재주 행동', name_ko: la.name_ko || it.name, name_en: la.name_en || it.nameEn,
+          cost, traits: la.traits || [], req_skill: null, req_rank: 0,
+          _grantedBySub: it.grantedBy ? srcName(it.grantedBy) : '',
+          summary: la.desc || la.summary || '', _fvttDesc: la.desc || '',
+        });
+      }
+    }
+  } catch (e) { console.warn('[행동 탭] 코어 항목 읽기 실패', e); }
 
   // _fb._customActions: 동적 행동 카드 추가
   if (state._fb?._customActions) {

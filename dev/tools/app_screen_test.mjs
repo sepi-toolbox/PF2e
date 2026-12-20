@@ -69,6 +69,16 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
   s.strikes = {}; (state.weapons || []).forEach(w => { const slug = w._dbData && w._dbData.id; if (!slug) return; let hit = null, dmg = null; try { hit = calcWeaponHit(w); } catch (e) {} try { dmg = calcWeaponDamage(w).str; } catch (e) {} s.strikes[slug] = { mod: hit, dmg }; });
   s.lores = Array.from(document.querySelectorAll('#lore-list .skill-row')).map(r => ({ rank: 'UTEML'.indexOf(r.querySelector('.prof-rank-badge').textContent.trim()), mod: parseInt(r.querySelector('.skill-total').textContent.replace('+', ''), 10), name: r.querySelector('.skill-name').textContent.trim() }));
   s.sensesText = (el('char-senses') || {}).textContent || ''; s.bulk = (el('bulk-total') || {}).textContent; s.size = (el('char-size') || {}).textContent;
+  // 화면에 글자로 나오는 것: 부피, 크기, 감각, 그 밖의 이동 속도, 저항·약점·면역
+  const G = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary) || null;
+  const SPK = { '등반': 'climb', '수영': 'swim', '비행': 'fly', '굴착': 'burrow' };
+  s.screen = {
+    bulk: parseFloat((el('bulk-total') || {}).textContent), enc: num('bulk-max'), size: String(s.size || '').trim(),
+    sizeKo: Object.fromEntries(['tiny', 'sm', 'med', 'lg', 'huge', 'grg'].map(k => [k, (G && G.sizeKo && G.sizeKo(k)) || k])),
+    senses: (s.sensesText && s.sensesText !== '—') ? s.sensesText.split(', ').length : 0,
+    speeds: Object.fromEntries(Array.from((el('extra-speeds') || { children: [] }).children).map(d => [SPK[d.children[0].textContent.trim()] || d.children[0].textContent.trim(), parseInt(d.children[1].textContent, 10)])),
+    riw: (el('resistances-display') && el('resistances-display').style.display !== 'none') ? el('resistances-list').querySelectorAll('.tag').length : 0,
+  };
   s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [], uiMiss } : null;
   s.built = built;
   try { return JSON.parse(JSON.stringify(s)); } catch (e) { return { serr: String(e) }; }
@@ -102,6 +112,14 @@ for (const f of files) {
   // 지식: 등급:수정치 묶음
   const want = Object.values(g.foundry.stats.lores || {}).map(x => x.rank + ':' + x.mod).sort().join(','), got = s.lores.map(x => x.rank + ':' + x.mod).sort().join(',');
   rows.push({ group: '지식', key: 'lores', got, want, ok: got === want });
+  if (!legacy && s.screen) {
+    const e = g.foundry.stats, sc = s.screen, add = (key, got, want) => rows.push({ group: '화면 표시', key, got, want, ok: JSON.stringify(got) === JSON.stringify(want) });
+    if (e.bulk) { add('bulk', [sc.bulk, sc.enc], [Math.round((e.bulk.value + e.bulk.light / 10) * 10) / 10, e.bulk.enc]); }
+    add('screen.size', sc.size, sc.sizeKo[e.size] || e.size);
+    add('screen.senses', sc.senses, (e.senses || []).length);
+    add('screen.speeds', Object.entries(sc.speeds).sort(), Object.entries(e.speeds || {}).filter(([k]) => k !== 'land' && k !== 'travel').sort());
+    add('screen.riw', sc.riw, (e.resist || []).length + (e.weak || []).length + (e.immune || []).length);
+  }
   rows = applyExceptions(g.id, rows, EXC); all.push({ id: g.id, rows });
   for (const r of rows) if (!r.ok) { const k = r.key.replace(/^(skill|skillRank|strike|dmg)\..*/, '$1.*'); (keyCount[k] = keyCount[k] || []).push(g.id); if (only && only !== true || process.argv.includes('--rows')) console.log(' ✘', g.id, r.key, JSON.stringify(r.got), '→', JSON.stringify(r.want)); }
   if (only && only !== true) console.log(JSON.stringify(s.core), s.sensesText, '| 부피', s.bulk, '| 크기', s.size, '| 지식', JSON.stringify(s.lores));
