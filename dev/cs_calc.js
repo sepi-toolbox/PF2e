@@ -680,7 +680,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.327').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.328').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1489,7 +1489,20 @@ function buildSkills() {
   });
 }
 
+// 상태 이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
+function _normalizeConditionKeys() {
+  if (!state.conditions || typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.length) return;
+  for (const k of Object.keys(state.conditions)) {
+    if (CONDITIONS_DATA.some(c => c.name === k)) continue;
+    const c = CONDITIONS_DATA.find(x => x.id === k || (x.en && String(x.en).toLowerCase() === String(k).toLowerCase()));
+    if (!c) continue;
+    const a = parseInt(state.conditions[k]) || 0, b = parseInt(state.conditions[c.name]) || 0;
+    if (a > b) state.conditions[c.name] = a;
+    delete state.conditions[k];
+  }
+}
 function buildConditions() {
+  _normalizeConditionKeys();
   const grid = document.getElementById('conditions-grid');
   grid.innerHTML = '';
   CONDITIONS_DATA.forEach(c => {
@@ -3147,7 +3160,7 @@ function updateHP() {
     // 그렇지 않으면 (피해를 입은 상태) 유지하되 새 최대치 초과 방지
     if (curEl) {
       const curHP = parseInt(curEl.value || 0);
-      if (curHP === 0 || curHP === oldMax) {
+      if (oldMax === 0 || curHP === oldMax) {   // 처음 정해지는 HP이거나 가득 찬 상태 → 새 최대치를 따라간다 (0까지 깎인 HP는 그대로 둔다)
         curEl.value = max;
       } else if (curHP > max) {
         curEl.value = max;
@@ -3231,18 +3244,38 @@ function toggleShieldRaise() {
   save();
 }
 
+let _hpCondRecalcQueued = false;
+// 쓰러짐·회복으로 상태 이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
+function _queueRecalcAfterHpCond() {
+  if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
+  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
+}
 function checkHpZero() {
-  const cur = parseInt(document.getElementById('hp-cur')?.value || 0);
+  const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');
+  const max = parseInt(maxEl?.value || 0), cur = parseInt(curEl?.value || 0);
+  if (!(max > 0)) return;   // 아직 HP가 정해지지 않은 캐릭터(혈통·클래스 고르기 전)는 쓰러진 게 아니다
+  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태 이상 목록이 오기 전에는 이름을 알 수 없다
+  const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
   if (cur <= 0) {
     // PF2e: HP 0 → 무의식 + 빈사 1 (부상 수치만큼 빈사 증가). 조건명은 slug로 해소.
-    const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
+    state._hpWasZero = true;
     if (!state.conditions[_unc]) {
       state.conditions[_unc] = 1;
       const wounded = state.conditions[_wnd] || 0;
       state.conditions[_dyi] = Math.max(state.conditions[_dyi] || 0, 1 + wounded);
       buildConditions();
       if (typeof renderActiveConditions === 'function') renderActiveConditions();
+      _queueRecalcAfterHpCond();
     }
-  }
+  } else if (state.conditions[_dyi]) {
+    // HP가 1 이상이 되면 빈사가 풀리고 깨어난다. 쓰러졌다 회복한 것이면 부상이 1 오른다.
+    // (HP가 가득한데 빈사가 남아 있던 옛 저장본은 부상 없이 걷어낸다)
+    state.conditions[_dyi] = 0; state.conditions[_unc] = 0;
+    if (state._hpWasZero) state.conditions[_wnd] = Math.min(4, (parseInt(state.conditions[_wnd]) || 0) + 1);
+    state._hpWasZero = false;
+    buildConditions();
+    if (typeof renderActiveConditions === 'function') renderActiveConditions();
+    _queueRecalcAfterHpCond();
+  } else state._hpWasZero = false;
 }
 

@@ -74,21 +74,38 @@
     if (id === 'prof-spatk') return P.spellcasting ? P.spellcasting.rank || 0 : null;
     const sv = SAVE_KEY[id.slice(5)]; return sv ? S.saves[sv].rank : null;
   }
-  // 다시 계산을 시작할 때: 코어가 덮었던 칸을 옛 코드의 값으로 돌려놓는다. 그 사이 다른 코드가 바꾼 칸은 그대로 둔다.
+  // 등급 칸에 값이 쓰이는 것을 지켜본다. 옛 코드가 쓴 값은 "옛 코드의 값"으로 적고, 코어가 덮은 표시는 지운다.
+  // (옛 코드가 코어와 같은 값을 써도 구분할 수 있어야 한다 — 값 비교만으로는 누가 썼는지 알 수 없다)
+  let painting = false;
+  const VAL = (typeof HTMLSelectElement !== 'undefined') ? Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value') : null;
+  function watch(el, id) {
+    if (!VAL || el.__pfWatched) return; el.__pfWatched = true;
+    Object.defineProperty(el, 'value', { configurable: true,
+      get() { return VAL.get.call(el); },
+      set(v) { VAL.set.call(el, v); if (!painting) { legacyVal[id] = VAL.get.call(el); delete painted[id]; } } });
+  }
+  // 다시 계산을 시작할 때: 코어가 덮었던 칸을 옛 코드의 값으로 돌려놓는다. 그 사이 옛 코드가 새로 쓴 칸은 그 값 그대로다.
   function begin() {
-    for (const id in painted) { const el = $(id); if (el && el.value === painted[id] && legacyVal[id] != null) el.value = legacyVal[id]; delete painted[id]; }
+    for (const id of rankIds()) { const el = $(id); if (el) watch(el, id); }
+    painting = true;
+    try { for (const id in painted) { const el = $(id); if (el && legacyVal[id] != null) el.value = legacyVal[id]; delete painted[id]; } } finally { painting = false; }
     inPass = false;
   }
   function paintRanks() {
     const S = refresh(); inPass = !!S; if (!S) return;
-    for (const id of rankIds()) {
-      const el = $(id); if (!el) continue; const r = coreRank(id, S); if (r == null) continue;
-      legacyVal[id] = el.value; const v = String(r * 2); el.value = v; painted[id] = v;
-    }
+    painting = true;
+    try {
+      for (const id of rankIds()) {
+        const el = $(id); if (!el) continue; const r = coreRank(id, S); if (r == null) continue;
+        watch(el, id);
+        if (painted[id] == null) legacyVal[id] = el.value;
+        const v = String(r * 2); el.value = v; painted[id] = v;
+      }
+    } finally { painting = false; }
   }
   function end() { inPass = false; }
   // 저장할 때 쓰는 등급 값: 코어가 덮은 칸이면 옛 코드의 값을 돌려준다 (저장본의 뜻이 바뀌지 않게).
-  function savedRank(id) { const el = $(id); if (!el) return undefined; return (painted[id] != null && el.value === painted[id] && legacyVal[id] != null) ? legacyVal[id] : el.value; }
+  function savedRank(id) { const el = $(id); if (!el) return undefined; return (painted[id] != null && legacyVal[id] != null) ? legacyVal[id] : el.value; }
 
   // ── 값 찾기
   function stat(kind, id) {

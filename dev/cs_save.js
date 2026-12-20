@@ -196,15 +196,19 @@ function collectData() {
     //   수동 입력 슬롯만 저장.
     if (sk.isLore && !(state._loreSlotSource && state._loreSlotSource[sk.id])) data.loreNames[sk.id] = document.getElementById('lore-name-'+sk.id)?.value;
   });
+  // 주문 슬롯은 새 객체에 담는다. (전에는 data.spellSlots 가 state.spellSlots 와 같은 객체여서, 저장할 때마다
+  //  시전자가 아닌 캐릭터의 슬롯 값이 {max:{max:…}} 로 한 겹씩 깊어졌다 → 저장본이 계속 커짐)
+  const _ssSrc = state.spellSlots || {}; data.spellSlots = {};
+  const _ssNum = v => { let n = 0; while (v && typeof v === 'object' && n++ < 200) v = v.max; return parseInt(v) || 0; };
   for (let r=1; r<=10; r++) {
     // CLASS_SPELL_TABLE 기반 클래스는 state 값 그대로 저장 (숫자)
     const hasAutoSlots = typeof getClassSpellData === 'function' && getClassSpellData();
     if (hasAutoSlots) {
-      data.spellSlots[r] = state.spellSlots?.[r] || 0;
+      data.spellSlots[r] = _ssNum(_ssSrc[r]);
     } else {
       const domMax = document.getElementById(`slots-max-${r}`)?.value;
       data.spellSlots[r] = {
-        max: domMax !== undefined ? domMax : (state.spellSlots?.[r] || 0),
+        max: domMax !== undefined ? domMax : _ssNum(_ssSrc[r]),
         checks: Array.from(document.querySelectorAll(`#slot-checks-${r} input`)).map(c=>c.checked),
       };
     }
@@ -507,7 +511,7 @@ function loadData(d) {
       for (let r = 1; r <= 10; r++) {
         const v = d.spellSlots[r];
         if (v && typeof v === 'object' && v.max !== undefined) {
-          state.spellSlots[r] = parseInt(v.max) || 0;
+          { let m = v.max, n = 0; while (m && typeof m === 'object' && n++ < 200) m = m.max; state.spellSlots[r] = parseInt(m) || 0; }   // 옛 저장본의 겹겹이 쌓인 값도 풀어 읽는다
         } else {
           state.spellSlots[r] = parseInt(v) || 0;
         }
