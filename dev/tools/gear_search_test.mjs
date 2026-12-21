@@ -43,6 +43,11 @@ try {
       }
       await act(row(slug));
       await visible(mobile?'.mobile-choice':'#modal-detail .btn-give');
+      if(type==='shield'){
+        const detail=mobile?'.mobile-choice':'#modal-detail';
+        assert.ok(await p.$eval(detail,e=>e.innerText.includes('경도') && e.innerText.includes('나무 방패')));
+        assert.equal(await p.$(detail+' .modal-detail-desc table'),null);
+      }
       await act(mobile?'.gear-action':'#modal-detail .btn-give');
       assert.deepEqual(await p.evaluate(()=>{const e=state.equip.at(-1);return [e._data.id,e._type]}),[slug,type]);
       const target=type==='weapon'?'weapons-list':type?'spare-defense':'equip-list';
