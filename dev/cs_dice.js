@@ -505,10 +505,10 @@ const DiceRoller = (() => {
       if (!_isFormEl) {
         const statRow = e.target.closest('.stat-row');
         if (statRow) {
-          const v = statRow.querySelector('#val-fort,#val-ref,#val-will,#val-perc,#val-classdc');
+          const v = statRow.querySelector('#val-fort,#val-ref,#val-will,#val-perc,#mobile-perception,#val-classdc');
           if (v && typeof openProfInfo === 'function') {
             const map = { 'val-fort': ['save', 'fort'], 'val-ref': ['save', 'ref'], 'val-will': ['save', 'will'],
-                          'val-perc': ['perc', 'perc'], 'val-classdc': ['classdc', 'classdc'] };
+                          'val-perc': ['perc', 'perc'], 'mobile-perception': ['perc','perc'], 'val-classdc': ['classdc', 'classdc'] };
             const [kind, sid] = map[v.id];
             openProfInfo(kind, sid);
             return;

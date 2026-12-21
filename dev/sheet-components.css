@@ -208,11 +208,11 @@
   background:var(--face);border:1px solid var(--rule);border-radius:2px;color:var(--wine);font-weight:650;box-shadow:var(--bead)
 }
 #app-layout #right-content .add-btn:hover {background:#fff5d7}
-#app-layout #right-content :is(.sheet-band,#mobile-action-filters legend,.gear-heading,#container-list .spell-rank-header,.pet-card-header),
+#app-layout #right-content :is(.sheet-band,.gear-heading,#container-list .spell-rank-header),
 #app-layout #sheet-identity .attr-name:not(:only-child) {
   font-family:var(--title-face);letter-spacing:.02em
 }
-#app-layout #right-content :is(.sheet-band,#mobile-action-filters legend,.gear-heading,#container-list .spell-rank-header,.pet-card-header) {
+#app-layout #right-content :is(.sheet-band,.gear-heading,#container-list .spell-rank-header) {
   background:var(--leather);color:#ffedc7;border:0;border-block:1px solid var(--rule);border-radius:0;
   font-size:15px;font-weight:700;line-height:1.5;padding:5px 10px;box-shadow:inset 0 0 0 1px #e6cb8738
 }
@@ -248,37 +248,27 @@
 /* 주문과 동료 */
 #app-layout .spell-header-bar {background:var(--face);border:1px solid var(--rule);box-shadow:var(--bead);border-radius:1px}
 #app-layout .spell-header-dc {font-size:16px;font-weight:700;color:var(--wine)}
-#app-layout #panel-spells :is(.spell-entry,.ritual-row,.spell-slot-row,.spell-rank-section),#app-layout .pet-card {
+#app-layout #panel-spells :is(.spell-entry,.ritual-row,.spell-slot-row,.spell-rank-section) {
   border:0;border-radius:0;background:var(--face);border-bottom:1px solid var(--fine);box-shadow:none
 }
 #app-layout #panel-spells .spell-rank-header {background:#e5ce9f;border-block:1px solid var(--rule);font-size:14px;color:var(--wine);text-align:left}
 #app-layout .spell-slot-fire {border-radius:1px;transform:rotate(45deg) scale(.8);background:var(--wine);box-shadow:inset 0 0 0 1px #ffdf9e}
 #app-layout .spell-slot-fire.used {background:transparent}
-#app-layout #panel-spells .ritual-top,#app-layout #pet-list>div:only-child:not(.pet-card),#app-layout #ritual-list:has(>:only-child:not(.ritual-row)) {background:var(--face);border:1px solid var(--fine)}
-#app-layout #panel-pets .pet-card-header > * {color:inherit}
-#app-layout #panel-spells .spell-subtabs button {border:1px solid var(--rule)!important;background:var(--vellum)!important;color:var(--wine)!important;border-radius:1px!important}
+#app-layout #panel-spells .ritual-top,#app-layout #ritual-list:has(>:only-child:not(.ritual-row)) {background:var(--face);border:1px solid var(--fine)}
 #app-layout .spell-slot-row:hover,#app-layout .ritual-row:hover {background:#ffefc9}
 /* 재주와 행동 */
-#app-layout #panel-feats .feat-entry,#app-layout #panel-actions .action-acc {
+#app-layout #panel-feats .feat-entry {
   border:none!important;border-bottom:1px solid var(--fine)!important;border-radius:0!important;
   background:var(--face)!important;margin:0;box-shadow:none
 }
-#app-layout #panel-feats .feat-entry:nth-child(even),#app-layout #panel-actions .action-acc:nth-child(even) {background:#efe1c1!important}
-#app-layout #panel-feats .feat-entry.expanded,#app-layout #panel-actions .action-acc:has(.cfb-head-open) {box-shadow:inset 3px 0 var(--accent)}
-#app-layout #panel-feats .feat-card-header,#app-layout .action-acc .cfb-head {background:transparent;border:none;padding:8px 10px;gap:8px!important}
-#app-layout #panel-feats .feat-card-header:hover,#app-layout .action-acc .cfb-head:hover {background:#fff1ca}
+#app-layout #panel-feats .feat-entry:nth-child(even) {background:#efe1c1!important}
+#app-layout #panel-feats .feat-entry.expanded {box-shadow:inset 3px 0 var(--accent)}
+#app-layout #panel-feats .feat-card-header {background:transparent;border:none;padding:8px 10px;gap:8px!important}
+#app-layout #panel-feats .feat-card-header:hover {background:#fff1ca}
 #app-layout #panel-feats .feat-card-header>span:first-child {font-weight:650;line-height:1.4;min-width:0}
 #app-layout #panel-feats .feat-level {clip-path:var(--badge);background:var(--wine);font-size:12px}
 #app-layout #panel-feats .feat-src {padding:0 10px 6px}
-#app-layout .action-acc .cfb-body,#app-layout #panel-feats .feat-detail {padding:10px 12px;margin:0;line-height:1.65;background:#fff6e185}
-#app-layout .action-acc .cfb-name {color:#402812;font-size:14px}
-#app-layout .action-acc .cfb-en {font-size:11px;font-weight:400;color:var(--text2)}
-#app-layout .action-filter-bar button,#app-layout #action-extra-filter {border-radius:2px;background:#f0e1bd;border:1px solid var(--rule)}
-#app-layout .action-filter-bar button.active {background:var(--leather);color:#ffefcc}
-#app-layout #mobile-action-filters fieldset {background:var(--face);border-bottom:1px solid var(--rule)}
-#app-layout #mobile-action-filters legend {margin:0 0 3px}
-#app-layout #mobile-action-filters input,#app-layout #action-extra-check {appearance:none;border:1px solid var(--rule);background:#fdf5df;width:16px;height:16px;border-radius:1px}
-#app-layout #mobile-action-filters input:checked,#app-layout #action-extra-check:checked {box-shadow:inset 0 0 0 3px var(--vellum);background:var(--accent)}
+#app-layout #panel-feats .feat-detail {padding:10px 12px;margin:0;line-height:1.65;background:#fff6e185}
 #app-layout #container-list .spell-rank-header {--inlay:#ba8947}
 #app-layout #container-list .spell-rank-header .spell-del {color:#ffedc5;font-size:16px!important;padding:3px 8px}
 /* 선택창 */
@@ -329,8 +319,6 @@
  #app-layout #panel-equip .equip-card {padding-inline:4px}
  #app-layout #panel-equip .equip-card-name {font-size:13px}
  #app-layout #panel-equip .equip-tag {font-size:10px;padding-inline:2px}
- #app-layout #panel-actions .action-acc .cfb-head {min-height:46px}
- #app-layout .action-filter-bar {padding-bottom:6px}
  #app-layout #panel-feats .feat-card-header {min-height:50px}
  #app-layout #right-content .gear-heading,#app-layout #right-content #container-list .spell-rank-header {text-align:center!important}
 }

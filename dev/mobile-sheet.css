@@ -33,7 +33,7 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 .growth-slot-value,.growth-slot.filled .growth-slot-value {font-size:14px;color:var(--accent);font-weight:600;line-height:1.4}
 .growth-slot.filled .growth-slot-value {color:var(--text);white-space:normal;overflow-wrap:anywhere}
 .growth-slot .spell-del {display:grid;place-items:center;min-height:38px;min-width:35px}
-.growth-level-header,.sheet-band,#mobile-action-filters legend {display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#581212,#882223,#581212);color:#fff0d7;min-height:32px;font-size:14px;letter-spacing:1px;font-weight:700;padding:4px 8px;margin:8px 0;border-block:1px solid var(--gold);border-radius:3px}
+.growth-level-header,.sheet-band {display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#581212,#882223,#581212);color:#fff0d7;min-height:32px;font-size:14px;letter-spacing:1px;font-weight:700;padding:4px 8px;margin:8px 0;border-block:1px solid var(--gold);border-radius:3px}
 .growth-gear-row {align-items:stretch;margin:8px 0}
 .growth-gear {flex:1 1 27%;max-width:48%;gap:7px;background:var(--bg2);border-color:var(--border2);padding:7px 2px 10px}
 .growth-gear[onclick^="growthPickSkillTrainingMulti"] {order:2}
@@ -85,7 +85,7 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 .wp-pill .wp-pill-label {font-size:12px}
 .wp-pill .teml-scale:has(.on) .teml-c:not(.on),.wp-pill .teml-scale:not(:has(.on)) .teml-c {display:none}
 .wp-pill .teml-scale:not(:has(.on))::before {content:'U';border:1px solid var(--border2);border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
-#panel-defense .weapon-top-btns,#panel-weapons .weapon-top-btns .mobile-only {display:none}
+#panel-defense .weapon-top-btns {display:none}
 #panel-defense .weapon-top {padding:0;background:transparent}
 :is(#armor-card,#shield-card) {display:flex;flex-direction:column}
 :is(#armor-card,#shield-card) .weapon-card-header {order:2;display:flex;gap:4px}
@@ -104,40 +104,15 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 }
 
 /* 장비, 주문, 동료 */
-#panel-spells .spell-subtabs.ritual-only {display:none!important}
-.spell-subtabs {flex-wrap:wrap;padding:0}
-.spell-subtab {padding:10px 7px;font-size:12px}
-#panel-spells .spell-subtabs button {font-size:13px!important;min-height:36px;margin-block:4px}
-.spell-header-bar {flex-wrap:wrap;gap:8px;justify-content:space-between}
-#restore-slots {width:100%;margin-bottom:6px}
-.ritual-top {flex-direction:column;align-items:stretch}
-.ritual-top .ritual-note {font-size:13px;flex:auto}
-.ritual-top .add-btn,#panel-pets .add-btn {font-size:14px!important;min-height:42px;width:100%}
-#pet-list .mobile-only {font-size:14px;line-height:1.8}
 
 /* 재주 열람, 행동 및 선택창 */
 #right-content #panel-feats .box {background:none;border:0;box-shadow:none;padding:0;margin:0}
-#panel-feats .box-title,#panel-feats .feat-entry:not(.expanded) .feat-src {display:none}
 #panel-feats .feat-card-header {background:#fff4dc90;min-height:44px;border:none}
 #panel-feats .feat-entry {border:1px solid var(--border2);margin-bottom:5px}
-#panel-feats:not(:has(:is(#feats-special,#feats-subclass,#heritage-display) .feat-entry)) h2:last-of-type,
-#panel-feats:not(:has([id^=feats-]:not(#feats-special,#feats-subclass) .feat-entry)) h2:first-of-type {display:none}
 #sheet-vitals .box-title .btn {justify-content:center;text-align:center;letter-spacing:0;padding-inline:3px}
 #panel-feats .feat-level {flex:none;min-width:24px;padding:3px 5px;text-align:center;border-radius:4px;background:var(--accent);color:#fff3de;font-size:12px;font-weight:600}
 #panel-feats .feat-card-header>span:first-child {font-size:13px!important}
 #panel-feats .feat-card-header::after {margin-left:3px}
-#action-filter-bar button:not([data-filter="all"],[data-filter="conditions"],[data-filter="toggles"]),
-#action-filter-bar:has(:is([data-filter="conditions"],[data-filter="toggles"]).active) + #mobile-action-filters,
-#panel-actions .action-group-title {display:none}
-#action-filter-bar {padding-bottom:0}
-#mobile-action-filters fieldset {border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0 0 8px}
-#mobile-action-filters legend {width:100%;text-align:center;margin:4px 0}
-#mobile-action-filters label {display:flex;align-items:center;gap:8px;justify-content:flex-start;padding-left:10%;font-size:13px;min-height:36px}
-#mobile-action-filters input {width:18px;height:18px;accent-color:var(--accent)}
-#panel-actions .action-acc .cfb-head {min-height:43px}
-#panel-actions .action-acc .cfb-name {font-size:14px}
-#panel-actions .action-acc-cost {order:1;margin-left:auto;flex:none}
-#panel-actions .cfb-chev {order:2}
 /* 미리보기는 목록 안에서만 스크롤하며 하단 확인·취소는 고정한다. */
 #modal-overlay:has(.picker-apply) .modal-header {background:#661a18;color:#fff0d2}
 #modal-overlay:has(.picker-apply) .modal-header * {color:inherit}

@@ -1,5 +1,6 @@
 // 동료를 직접 끼워 넣지 않고 빌드의 클래스·재주부터 실제로 선택한다.
 import {launch,openPage} from './oracle/lib.mjs';
+const touch=process.env.PF_TOUCH==='1';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const b=await launch();
@@ -8,10 +9,16 @@ assert.ok(!log.some(x=>x.startsWith("WAIT ")),log.join("\n"));
 const dir=process.env.SHOTS;
 if(dir)fs.mkdirSync(dir,{recursive:true});
 const shot=async name=>{if(dir)await p.screenshot({path:dir+'/'+name+'.png'})};
-const click=async s=>{await p.waitForSelector(s,{visible:true,timeout:3200});await p.click(s)};
+const tab=async name=>{if(touch)await p.tap('#right-tabs [data-tab='+name+']')};
+const click=async s=>{
+  if(touch && s.startsWith('#growth-plan'))await tab('growth');
+  if(touch && s.startsWith('#pc-pets'))await tab('pets');
+  await p.waitForSelector(s,{visible:true,timeout:3200});
+  if(touch)await p.tap(s);else await p.click(s);
+};
 const input=async(s,v)=>p.$eval(s,(n,v)=>{n.value=v;n.dispatchEvent(new Event('input',{bubbles:true}));},v);
 const text=s=>p.$eval(s,n=>n.innerText);
-const check=async re=>assert.match(await text('#pc-pets'),re);
+const check=async re=>{await tab('pets');assert.match(await text('#pc-pets'),re)};
 const pick=async n=>{
   const found=await p.$$eval('#modal-options .opt-row-name',(all,n)=>{
     const t=all.find(x=>x.firstChild.textContent.trim()===n);
@@ -22,7 +29,7 @@ const pick=async n=>{
   await click('#modal-options [data-test=pet]');
   await click('#modal-overlay .picker-apply');
 };
-const view=width=>p.setViewport({width,height:920});
+const view=width=>p.setViewport(touch?{width:width>900?390:width,height:844,hasTouch:true,isMobile:true}:{width,height:920});
 const reload=()=>p.evaluate(()=>{const d=JSON.parse(JSON.stringify(collectData()));_resetSheetForSwitch();loadData(d);_rebuildAllUI();recalcAll();switchTab('pets')});
 const cls=async name=>{await click(`#growth-plan [onclick="openModal('class')"]`);await pick(name)};
 const feat=`#growth-plan [onclick^="growthPickFeat(1,'classFeat'"]`;
@@ -31,6 +38,11 @@ const ok='#pet-window .accept';
 const top=()=>p.$eval('#right-content',el=>el.scrollTop=0);
 try{
   await view(1304);
+  if(touch) {
+    await p.waitForFunction(()=>typeof catalogsReady==='function');
+    await p.evaluate(()=>selectMode('player'));
+    await p.waitForFunction(()=>catalogsReady() && _loadComplete,{timeout:120000});
+  }
   await click('#right-tabs [data-tab=pets]');
   await check(/현재 레벨/);
   await shot('empty');
@@ -42,7 +54,9 @@ try{
   await check(/어린 오소리/);
   assert.equal(await text('.pet-health .ac-shield'),'15');
   await check(/HP 16 \/ 16/); await check(/1d8\+2/);await check(/1d6\+2/);
+  await tab('growth');
   assert.doesNotMatch(await text(feat),/선행 조건 미충족|Animal Companion/);
+  await tab('pets');
   await shot('badger');
   await toolbar(1);
   const all=await p.$$eval('[data-species]',els=>els.map(e=>e.dataset.species));
@@ -103,7 +117,7 @@ try{
   assert.ok(await p.$eval('.pet-notes textarea',n=>n.getBoundingClientRect().bottom<=innerHeight));
   await top();
   console.log('요약, 기술, 장비, 마갑, 상태, 효과, 피해, 메모, 저장 복원과 레벨 변경 통과');
-  for(const width of [901,1024,1440]){
+  for(const width of touch?[320,360,390,844]:[901,1024,1440]){
     await view(width);
     const bad=await p.$$eval('#pc-pets,#pc-pets section,#pc-pets button,#right-content',all=>all.filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+1).map(n=>n.className));
     assert.deepEqual(bad,[]);

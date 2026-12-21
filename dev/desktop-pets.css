@@ -1,5 +1,4 @@
-@media screen and (min-width:901px) {
-  #app-layout #panel-pets .mobile-only {display:none!important}
+@media screen {
   #app-layout #pc-pets {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--pc-gap);font-size:var(--pc-font)}
   #pc-pets .pet-nav {display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--wine);margin-bottom:5px}
   #pc-pets .pet-nav button {font:inherit;font-size:16px;cursor:pointer;color:var(--text2);padding:2px 4px 4px;background:none;border:0;overflow-wrap:anywhere}

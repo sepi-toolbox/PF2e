@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.367"></script>
-<script src="class_features_db.js?v=0.367"></script>
-<script src="effects_db.js?v=0.367"></script>
-<script src="prereqs_db.js?v=0.367"></script>
-<script src="changelog.js?v=0.367"></script>
-<script src="pf-ui.js?v=0.367"></script>
-<script src="gear-shell.js?v=0.367"></script>
+<script src="equipment_db.js?v=0.368"></script>
+<script src="class_features_db.js?v=0.368"></script>
+<script src="effects_db.js?v=0.368"></script>
+<script src="prereqs_db.js?v=0.368"></script>
+<script src="changelog.js?v=0.368"></script>
+<script src="pf-ui.js?v=0.368"></script>
+<script src="gear-shell.js?v=0.368"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.367">
+<link rel="stylesheet" href="app-shell.css?v=0.368">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -842,9 +842,11 @@ body.map-open{overflow:hidden;}
 .spell-bonus-btn{padding:5px 12px;background:var(--bg4);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-size:12px;font-weight:600;cursor:pointer;}
 .spell-bonus-btn:hover{border-color:var(--accent);color:var(--accent);}
 /* 신성 원천 서브탭(view-font): 클래스 콘텐츠 공유하되 캔트립/랭크 숨기고 신성 원천만 */
-#spell-content-class.view-font #spell-cantrips-section,
-#spell-content-class.view-font #spell-ranks-container{display:none !important;}
-#spell-content-class:not(.view-font) #spell-divine-font-section{display:none !important;}
+@media (min-width:901px) {
+  #spell-content-class.view-font #spell-cantrips-section,
+  #spell-content-class.view-font #spell-ranks-container,
+  #spell-content-class:not(.view-font) #spell-divine-font-section {display:none!important}
+}
 .bonus-spell-list{padding:6px 4px;}
 .bonus-spell-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--border);}
 .bonus-spell-label{font-size:13px;font-weight:600;color:var(--text);}
@@ -1070,35 +1072,6 @@ body.map-open{overflow:hidden;}
 /* ══════════════════════════════════
    ACTIONS TAB
    ══════════════════════════════════ */
-.action-filter-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 8px;}
-.action-filter-bar button{
-  background:var(--bg3);border:1px solid var(--border2);color:var(--text2);
-  padding:3px 10px;border-radius:12px;font-size:11px;cursor:pointer;
-}
-.action-filter-bar button:hover{border-color:var(--accent);color:var(--accent);}
-.action-filter-bar button.active{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-/* 행동경제 아이콘 필터 버튼 (FVTT 행동비용 아이콘) */
-.action-filter-bar button.af-eco{
-  width:34px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;
-  font-size:11px;line-height:1;border-radius:8px;
-}
-.action-filter-bar button.af-eco[data-filter="all"],
-.action-filter-bar button.af-eco.af-word{width:auto;padding:0 11px;font-size:12px;}
-.action-filter-bar button.af-eco .action-glyph{font-size:18px;line-height:1;}
-.action-filter-bar button.af-eco img{width:21px;height:21px;object-fit:contain;display:block;}
-@media(max-width:900px){
-  .action-filter-bar button.af-eco{width:38px;height:34px;}
-  .action-filter-bar button.af-eco .action-glyph{font-size:20px;}
-  .action-filter-bar button.af-eco img{width:23px;height:23px;}
-}
-/* 우측 끝 추가 필터 체크박스 (사용 가능/적용중인 것만) */
-.action-extra-filter{
-  margin-left:auto;display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;color:var(--text2);cursor:pointer;user-select:none;
-  padding:3px 8px;border:1px solid var(--border2);border-radius:12px;background:var(--bg3);white-space:nowrap;
-}
-.action-extra-filter:hover{border-color:var(--accent);color:var(--accent);}
-.action-extra-filter input{accent-color:var(--accent);width:14px;height:14px;cursor:pointer;margin:0;}
 .action-group-title{
   font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;
   border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:6px;
@@ -1131,20 +1104,12 @@ body.map-open{overflow:hidden;}
 .gift-row .gift-n{flex:1;min-width:0;}
 .gift-row .gift-s{font-size:11px;color:var(--text2);margin-left:6px;}
 .gift-row button{font-size:11px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;background:var(--bg3);color:var(--text);cursor:pointer;}
-.xcast { margin:14px 0 4px; padding:10px 12px; border:1px solid var(--border); border-left:3px solid var(--gold); border-radius:6px; background:var(--bg2); font-size:12.5px; }
-.xcast-h { font-weight:700; color:var(--accent); }
-.xcast-sub { font-weight:400; color:var(--text2); font-size:11.5px; margin-left:6px; }
-.xcast-b { margin-top:4px; color:var(--text1); }
-.xcast-n { margin-top:6px; color:var(--text2); font-size:11px; }
-.xcast-list { margin-top:6px; }
-.xcast-list .spell-rank-header { margin-top:8px; }
 .weapon-nat-h{margin:14px 2px 6px;font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.5px;}
 .weapon-card.weapon-nat .wc-flag{margin-left:8px;font-size:10px;color:var(--text2);font-weight:400;}
 /* 켜고 끄는 효과 카드 */
 .tg-sec-h{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.5px;margin:10px 2px 6px;}
 .tg-card.on{border-left:3px solid var(--accent)!important;}
 .tg-card .tg-sub{width:100%;margin-top:6px;padding:5px 8px;font-size:12px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:4px;}
-#af-toggles-btn.has-on::after{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:4px;vertical-align:middle;}
 .cond-card.on:hover{border-color:var(--red)!important;}
 .cond-stepper{display:inline-flex;align-items:center;gap:4px;}
 .cond-stepper button{width:20px;height:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--accent);border-radius:4px;cursor:pointer;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;}
@@ -2024,7 +1989,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .feat-entry, .action-card{
   border:1px solid var(--border) !important; border-radius:6px !important; background:var(--bg3) !important;
 }
-.spell-entry, .currency-card, .currency-box, .spell-dc-atk-box, .pet-card{ border-radius:6px; }
+.spell-entry, .currency-card, .currency-box, .spell-dc-atk-box{ border-radius:6px; }
 /* 카드형 헤더 바: 무기/방어 카드 헤더와 동일 톤 */
 .weapon-card-header, .defense-card-header{ background:var(--bg4); border-bottom:1px solid var(--border); }
 /* 상단 탭/헤더 바: 양피지 프레임 톤 일관 */
@@ -2063,15 +2028,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .cfb-body{ display:none; padding:8px 10px 10px; border-top:1px solid var(--border); font-size:11px; color:var(--text2); line-height:1.6; animation:spellAccIn .12s ease; }
 .cfb-body.cfb-open{ display:block; }
 .cfb-desc{ font-size:11px; color:var(--text2); line-height:1.6; }
-
-/* 행동 탭: 주문·클래스특성과 동일한 접이식 카드(cfb 재사용) — 단일 열 목록 + 비용 글리프 리드 */
-.action-acc-list{ display:block; }
-.action-acc{ margin-bottom:5px; }
-.action-acc .cfb-head{ gap:7px; }
-.action-acc .action-acc-cost{ min-width:20px; text-align:center; font-size:13px; }
-.action-acc .action-acc-cost .action-glyph{ font-size:16px; }
-.action-acc.action-acc-granted{ border-left:3px solid var(--accent); }
-.action-acc .cfb-body .action-traits{ margin-bottom:6px; }
 
 /* ── 장비 탭: 카테고리=가벼운 섹션(헤더 라벨) + 아이템=FVTT식 컴팩트 카드 ── */
 .equip-cat-section{ margin:10px 0 0; }
@@ -2138,21 +2094,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .action-card .action-req{ padding:0 8px 8px; }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
-.pet-card{ padding:0; overflow:hidden; }
-.pet-card-header{ background:var(--bg4); border-bottom:1px solid var(--border); padding:6px 10px; margin-bottom:0 !important; }
-.pet-card > div:not(.pet-card-header){ padding-left:10px; padding-right:10px; }
-.pet-card > div:last-child{ padding-bottom:10px; }
-.pet-card-header + div{ padding-top:8px; }
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.367">
-<link rel="stylesheet" href="desktop-gear.css?v=0.367">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.367">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.367">
-<link rel="stylesheet" href="pf-ui.css?v=0.367">
-<link rel="stylesheet" href="sheet-components.css?v=0.367">
-<link rel="stylesheet" href="desktop-spells.css?v=0.367">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.367">
-<link rel="stylesheet" href="desktop-pets.css?v=0.367">
+<link rel="stylesheet" href="player-layout.css?v=0.368">
+<link rel="stylesheet" href="desktop-gear.css?v=0.368">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.368">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.368">
+<link rel="stylesheet" href="pf-ui.css?v=0.368">
+<link rel="stylesheet" href="sheet-components.css?v=0.368">
+<link rel="stylesheet" href="desktop-spells.css?v=0.368">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.368">
+<link rel="stylesheet" href="desktop-pets.css?v=0.368">
+<link rel="stylesheet" href="mobile-panels.css?v=0.368" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2270,7 +2222,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.367</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.368</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2282,7 +2234,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <div id="sidebar">
     <div id="mobile-build-name" class="mobile-only"></div>
     <div id="growth-plan"></div>
-    <div id="future-plan" class="pc-only future-plan"></div>
+    <div id="future-plan" class="future-plan"></div>
   </div><!-- /#sidebar -->
 
 
@@ -2357,12 +2309,12 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="mobile-only" id="mobile-dc"></div>
       <div class="sheet-attributes">
       <div class="attr-grid">
-        <div class="attr-box"><div class="attr-name">근력<span class="mobile-only"> STR</span></div><div class="attr-score" id="mod-str">+0</div><div class="attr-mod" id="partial-str"></div></div>
-        <div class="attr-box"><div class="attr-name">민첩<span class="mobile-only"> DEX</span></div><div class="attr-score" id="mod-dex">+0</div><div class="attr-mod" id="partial-dex"></div></div>
-        <div class="attr-box"><div class="attr-name">건강<span class="mobile-only"> CON</span></div><div class="attr-score" id="mod-con">+0</div><div class="attr-mod" id="partial-con"></div></div>
-        <div class="attr-box"><div class="attr-name">지능<span class="mobile-only"> INT</span></div><div class="attr-score" id="mod-int">+0</div><div class="attr-mod" id="partial-int"></div></div>
-        <div class="attr-box"><div class="attr-name">지혜<span class="mobile-only"> WIS</span></div><div class="attr-score" id="mod-wis">+0</div><div class="attr-mod" id="partial-wis"></div></div>
-        <div class="attr-box"><div class="attr-name">매력<span class="mobile-only"> CHA</span></div><div class="attr-score" id="mod-cha">+0</div><div class="attr-mod" id="partial-cha"></div></div>
+        <div class="attr-box"><div class="attr-name">근력</div><div class="attr-score" id="mod-str">+0</div><div class="attr-mod" id="partial-str"></div></div>
+        <div class="attr-box"><div class="attr-name">민첩</div><div class="attr-score" id="mod-dex">+0</div><div class="attr-mod" id="partial-dex"></div></div>
+        <div class="attr-box"><div class="attr-name">건강</div><div class="attr-score" id="mod-con">+0</div><div class="attr-mod" id="partial-con"></div></div>
+        <div class="attr-box"><div class="attr-name">지능</div><div class="attr-score" id="mod-int">+0</div><div class="attr-mod" id="partial-int"></div></div>
+        <div class="attr-box"><div class="attr-name">지혜</div><div class="attr-score" id="mod-wis">+0</div><div class="attr-mod" id="partial-wis"></div></div>
+        <div class="attr-box"><div class="attr-name">매력</div><div class="attr-score" id="mod-cha">+0</div><div class="attr-mod" id="partial-cha"></div></div>
       </div>
       <div class="sheet-movement" style="display:flex;gap:0;margin-top:6px;border-top:1px solid var(--border);padding-top:6px;">
         <div style="flex:1;cursor:pointer;" onclick="openSpeedModal()">
@@ -2386,8 +2338,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button class="profile-remove" type="button" aria-label="초상화 제거" onclick="DesktopSheet.clearPhoto()"><pf-icon name="close"></pf-icon></button>
       </div>
       <div id="about-deity" class="box"></div>
-      <label class="pc-only profile-field">나이<input id="f-age" oninput="save()" placeholder="미입력" maxlength="60"></label>
-      <label class="pc-only profile-field">성별<input id="f-gender" oninput="save()" placeholder="미입력" maxlength="60"></label>
+      <label class="profile-field">나이<input id="f-age" oninput="save()" placeholder="미입력" maxlength="60"></label>
+      <label class="profile-field">성별<input id="f-gender" oninput="save()" placeholder="미입력" maxlength="60"></label>
       <div class="box" id="profile-langs">
         <button type="button" class="profile-edit" onclick="addLanguage()">언어 <span>편집</span></button>
         <div id="language-list"></div>
@@ -2395,7 +2347,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <div class="box" id="profile-notes">
       <div class="mobile-only box-title">메모</div>
-      <button class="pc-only sheet-command" type="button" onclick="autoSaveNow()">메모 저장</button>
+      <button class="sheet-command" type="button" onclick="autoSaveNow()">메모 저장</button>
       <textarea id="f-notes" oninput="save()" placeholder="외모, 성격, 믿는 것, 기억해 둘 일…" style="width:100%;min-height:96px;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px;font-size:13px;line-height:1.5;resize:vertical;font-family:inherit;"></textarea>
     </div>
     </div><!-- /#panel-about -->
@@ -2407,7 +2359,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="box-title">지각 · 클래스 DC</div>
       <div class="stat-row pbr">
         <button class="quick-check" type="button" title="지각 바로 굴리기"></button>
-        <span class="stat-label">지각<span class="mobile-only"> Perception</span></span>
+        <span class="stat-label">지각</span>
         <span class="prof-rank-badge" id="rank-perc">U</span>
         <select id="prof-perc" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-perc">+0</span>
@@ -2440,7 +2392,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div class="weapon-top-btns">
           <button class="wtop-btn" onclick="openWeaponBrowse()"><pf-icon name=plus></pf-icon> 무기 추가</button>
           <button class="sheet-command pc-only" onclick="DesktopSheet.print('weapons')">인쇄</button>
-          <button class="wtop-btn mobile-only" onclick="switchTab('actions')">행동 보기</button>
         </div>
         <select id="prof-weapon-simple" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <select id="prof-weapon-martial" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
@@ -2611,10 +2562,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="spell-subtab" id="spell-subtab-focus" onclick="switchSpellSubtab('focus')">집중 주문</span>
         <span class="spell-subtab" id="spell-subtab-innate" onclick="switchSpellSubtab('innate')">선천적 주문</span>
         <span class="spell-subtab" id="spell-subtab-ritual" onclick="switchSpellSubtab('ritual')">의식</span>
-        <span style="margin-left:auto;display:flex;gap:4px;align-items:center;">
-          <span id="btn-learn-spells" style="display:none;"><button onclick="openLearnSpellsPanel()" style="background:var(--accent);color:#000;border:none;padding:3px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;"><pf-icon name=book></pf-icon> 주문 배우기 <span id="learn-spells-warn" style="display:none;color:#f44336;"><pf-icon name=alert></pf-icon></span></button></span>
-          <span id="btn-memorize-spells" style="display:none;"><button onclick="openMemorizeModal()" style="background:var(--bg3);color:var(--text);border:1px solid var(--border);padding:3px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;"><pf-icon name=scroll></pf-icon> 주문 기억</button></span>
-        </span>
       </div>
 
       <!-- Class spells content -->
@@ -2703,7 +2650,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
       <!-- Rituals content (hidden by default) -->
       <div id="spell-content-ritual" style="display:none;">
-        <h2 class="mobile-only sheet-band">의식</h2>
         <div class="ritual-top">
           <span class="ritual-note">의식은 주문 슬롯을 쓰지 않습니다. 아는 의식을 적어 두고, 시전할 때 주 판정과 보조 판정을 굴립니다.</span>
           <button class="add-btn" onclick="openRitualPicker()" style="font-size:11px;padding:5px 12px;">＋ 의식 추가</button>
@@ -2793,10 +2739,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div class="box" id="sheet-skills" data-desktop="sheet-checks">
       <div class="box-title">기술 Skills</div>
       <div id="skills-list"></div>
+      <div class="mobile-only stat-row pbr">
+        <button class="quick-check" type="button" title="지각 바로 굴리기"></button>
+        <span class="stat-label">지각</span>
+        <span class="stat-val" id="mobile-perception">+0</span>
+        <span class="stat-break" id="mobile-perception-bd"></span>
+      </div>
       <!-- 지식(Lore) — 동적 목록: 부여 지식(배경·재주, 출처추적·읽기전용) + 커스텀 지식(모달에서 추가). 인라인 편집 없음. -->
       <div id="lore-section" style="margin-top:8px;border-top:2px solid var(--accent);padding-top:6px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <span class="box-title" style="margin:0;padding:0;border:0;">지식 Lore</span>
+          <span class="box-title" style="margin:0;padding:0;border:0;">지식</span>
           <button class="btn" onclick="openLoreModal()" style="font-size:11px;padding:2px 10px;">＋ 편집</button>
         </div>
         <div id="lore-list"></div>
@@ -2808,20 +2760,15 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
     <!-- ── 동료 Pets ── -->
     <div id="panel-pets" class="panel">
-      <div id="pc-pets" class="pc-only"></div>
-      <div id="pet-list" class="mobile-only"></div>
-      <div class="pet-commands mobile-only" style="display:flex;gap:4px;margin:8px;">
-        <button class="add-btn" onclick="addPet()" style="flex:1;">+ 동료 추가</button>
-        <button class="add-btn" onclick="addFamiliar()" style="flex:1;">+ 사역마 추가</button>
-      </div>
+      <div id="pc-pets"></div>
     </div>
 
     <!-- 재주와 특성 열람. 선택은 빌드에서만 한다. -->
     <div id="panel-feats" class="panel">
       <div class="feat-empty">아직 얻은 재주가 없습니다. 빌드에서 재주를 선택하세요.</div>
-      <div class="pc-only" id="feat-pending"></div>
+      <div id="feat-pending" data-mobile="mobile-dc"></div>
       <div class="feat-column" id="feat-choices">
-      <button class="sheet-command pc-only" onclick="DesktopSheet.print('choices')">인쇄</button>
+      <button class="sheet-command feat-print" onclick="DesktopSheet.print('choices')">인쇄</button>
       <h2 class="mobile-only sheet-band">재주</h2>
       <div class="box"><div class="box-title">혈통 재주</div><div id="feats-ancestry"></div></div>
       <div class="box"><div class="box-title">클래스 재주</div><div id="feats-class"></div></div>
@@ -2831,7 +2778,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="box"><div class="box-title">기타 재주</div><div id="feats-other"></div></div>
       </div>
       <div class="feat-column" id="feat-features">
-      <button class="sheet-command pc-only" onclick="DesktopSheet.print('features')">인쇄</button>
+      <button class="sheet-command feat-print" onclick="DesktopSheet.print('features')">인쇄</button>
       <h2 class="mobile-only sheet-band">특성</h2>
       <div class="box"><div class="box-title">클래스 특성</div><div id="feats-special"></div></div>
       <div class="box"><div class="box-title" id="feats-subclass-title">서브클래스</div><div id="feats-subclass"></div></div>
@@ -2840,7 +2787,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
 
     <div id="panel-actions" class="panel">
-      <div class="pc-only" id="action-tools">
+      <div id="action-tools">
+        <h2 class="sheet-band mobile-only">행동</h2>
         <div id="pc-action-groups" class="action-checks" role="group" aria-label="행동 분류"></div>
         <div id="pc-action-costs" class="action-checks" role="group" aria-label="행동 비용"></div>
         <div class="action-query">
@@ -2848,36 +2796,9 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <select id="action-scope" aria-label="검색 범위"><option value="names">이름</option><option value="all">이름과 설명</option><option value="traits">특성</option></select>
         </div>
         <div class="action-commands">
-          <button class="sheet-command" onclick="DesktopSheet.print('actions')">인쇄</button>
+          <button class="sheet-command pc-only" onclick="DesktopSheet.print('actions')">인쇄</button>
           <button class="sheet-command" id="reset-actions" hidden>필터 초기화</button>
         </div>
-      </div>
-      <div class="action-filter-bar mobile-only" id="action-filter-bar">
-        <button class="active af-eco" data-filter="all" onclick="setActionFilter('all',this)" title="전체" aria-label="전체">전체</button>
-        <button class="af-eco" data-filter="conditions" onclick="setActionFilter('conditions',this)" title="상태이상" aria-label="상태이상"><img src="data/icons/systems/pf2e/icons/conditions/dying.webp?v=0.367" alt="상태이상"></button>
-        <button class="af-eco af-word" data-filter="toggles" id="af-toggles-btn" onclick="setActionFilter('toggles',this)" title="켜고 끄는 효과 (자세·분노·주문형상 등)" aria-label="효과">효과</button>
-        <label class="action-extra-filter" id="action-extra-filter" title="사용 가능한 것만 표시">
-          <input type="checkbox" id="action-extra-check" onchange="toggleActionExtraFilter(this)">
-          <span id="action-extra-label">사용 가능한 것만</span>
-        </label>
-      </div>
-      <div class="mobile-only" id="mobile-action-filters" onchange="renderActions()">
-        <fieldset><legend>행동 분류</legend>
-          <label><input type="checkbox" value="feat" checked>재주·특성</label>
-          <label><input type="checkbox" value="skill" checked>기술</label>
-          <label><input type="checkbox" value="basic" checked>기본</label>
-          <label><input type="checkbox" value="exploration" checked>탐험</label>
-          <label><input type="checkbox" value="downtime" checked>막간</label>
-          <label><input type="checkbox" value="heritage" checked>유산</label>
-        </fieldset>
-        <fieldset><legend>행동 비용</legend>
-          <label><input type="checkbox" value="free" checked>자유</label>
-          <label><input type="checkbox" value="reaction" checked>반응</label>
-          <label><input type="checkbox" value="1" checked>1행동</label>
-          <label><input type="checkbox" value="2" checked>2행동</label>
-          <label><input type="checkbox" value="3" checked>3행동</label>
-          <label><input type="checkbox" value="activity" checked>활동</label>
-        </fieldset>
       </div>
       <div id="actions-content"></div>
     </div><!-- /#panel-actions -->
@@ -2956,43 +2877,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.367"></script>
-<script src="cs_calc.js?v=0.367"></script>
+<script src="cs_data.js?v=0.368"></script>
+<script src="cs_calc.js?v=0.368"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.367"></script>
-<script src="cs_pf2e_equip.js?v=0.367"></script>
-<script src="cs_pf2e_anc.js?v=0.367"></script>
-<script src="cs_pf2e_bg.js?v=0.367"></script>
-<script src="cs_pf2e_spell.js?v=0.367"></script>
-<script src="cs_pf2e_deity.js?v=0.367"></script>
-<script src="cs_pf2e_action.js?v=0.367"></script>
-<script src="cs_pf2e_feat.js?v=0.367"></script>
-<script src="cs_pf2e_class.js?v=0.367"></script>
-<script src="core/pf_doc.js?v=0.367"></script>
-<script src="core/pf_core.js?v=0.367"></script>
-<script src="core/pf_bridge.js?v=0.367"></script>
-<script src="cs_ui.js?v=0.367"></script>
-<script src="cs_modal.js?v=0.367"></script>
-<script src="desktop-gear.js?v=0.367"></script>
-<script src="desktop-spells.js?v=0.367"></script>
-<script src="desktop-sheet.js?v=0.367"></script>
-<script src="desktop-pets.js?v=0.367"></script>
-<script src="cs_feat_effects.js?v=0.367"></script>
-<script src="cs_save.js?v=0.367"></script>
-<script src="cs_session.js?v=0.367"></script>
-<script src="cs_dice.js?v=0.367"></script>
-<script src="cs_profinfo.js?v=0.367"></script>
-<script src="cs_export.js?v=0.367"></script>
-<script src="cs_import.js?v=0.367"></script>
-<script src="cs_map.js?v=0.367"></script>
+<script src="cs_pf2e.js?v=0.368"></script>
+<script src="cs_pf2e_equip.js?v=0.368"></script>
+<script src="cs_pf2e_anc.js?v=0.368"></script>
+<script src="cs_pf2e_bg.js?v=0.368"></script>
+<script src="cs_pf2e_spell.js?v=0.368"></script>
+<script src="cs_pf2e_deity.js?v=0.368"></script>
+<script src="cs_pf2e_action.js?v=0.368"></script>
+<script src="cs_pf2e_feat.js?v=0.368"></script>
+<script src="cs_pf2e_class.js?v=0.368"></script>
+<script src="core/pf_doc.js?v=0.368"></script>
+<script src="core/pf_core.js?v=0.368"></script>
+<script src="core/pf_bridge.js?v=0.368"></script>
+<script src="cs_ui.js?v=0.368"></script>
+<script src="cs_modal.js?v=0.368"></script>
+<script src="desktop-gear.js?v=0.368"></script>
+<script src="desktop-spells.js?v=0.368"></script>
+<script src="desktop-sheet.js?v=0.368"></script>
+<script src="desktop-pets.js?v=0.368"></script>
+<script src="cs_feat_effects.js?v=0.368"></script>
+<script src="cs_save.js?v=0.368"></script>
+<script src="cs_session.js?v=0.368"></script>
+<script src="cs_dice.js?v=0.368"></script>
+<script src="cs_profinfo.js?v=0.368"></script>
+<script src="cs_export.js?v=0.368"></script>
+<script src="cs_import.js?v=0.368"></script>
+<script src="cs_map.js?v=0.368"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.367"></script>
-<script src="cs_i18n.js?v=0.367"></script>
+<script src="cs_locale.js?v=0.368"></script>
+<script src="cs_i18n.js?v=0.368"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.367');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.368');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({

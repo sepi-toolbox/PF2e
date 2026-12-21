@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.367').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.368').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -462,7 +462,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.367')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.368')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2323,12 +2323,9 @@ function renderLanguages() {
     : state.languages.map((id, i) =>
       `<div style="display:flex;align-items:center;gap:4px;padding:2px 4px;font-size:12px;border-bottom:1px solid var(--border);">
         <span style="flex:1;color:var(--text);">${getLanguageKo(id)}</span>
-        <span class="spell-del" onclick="removeLanguage(${i})" style="cursor:pointer;">×</span>
+        <button type="button" aria-label="언어 삭제" class="spell-del" onclick="removeLanguage(${i})" style="cursor:pointer;">×</button>
       </div>`).join('');
-  ['language-list','language-list-mobile'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = html;
-  });
+  document.getElementById('language-list').innerHTML = html;
 }
 
 function renderFormulas() {
@@ -2432,7 +2429,10 @@ function switchSpellSubtab(tab) {
     const tabEl = document.getElementById('spell-subtab-'+t);
     if (tabEl) tabEl.classList.toggle('active', tab===t);
     const contentEl = document.getElementById('spell-content-'+t);   // font는 content div 없음
-    if (contentEl) contentEl.style.display = (t===tab || (t==='class' && tab==='font')) ? '' : 'none';
+    if (contentEl) {
+      const visible = _isNarrowLayout() ? tabEl?.style.display!=='none' : t===tab || (t==='class' && tab==='font');
+      contentEl.style.display = visible ? '' : 'none';
+    }
   });
 }
 
@@ -2445,7 +2445,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.367').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.368').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2622,47 +2622,6 @@ function xcastToggle(name, rank, idx) {
   renderSpells(); save();
 }
 function xcastRestAll() { const all = state.extraCasters || {}; for (const k in all) if (all[k]) all[k].used = {}; }
-function _renderExtraCasters(host, pr) {
-  if (!host) return;
-  let box = document.getElementById('spell-extra-casters');
-  const S = (typeof _core === 'function') ? _core() : null;
-  const list = S ? S.casting.filter(c => c.source === 'archetype' && c !== (pr && pr.entry)) : [];
-  if (!list.length) { if (box) box.remove(); return; }
-  if (!box) { box = document.createElement('div'); box.id = 'spell-extra-casters'; }
-  if (box.parentNode !== host || host.lastElementChild !== box) host.appendChild(box);
-  const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' }, AB = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  const q = t => String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-  const lv = getLevel() || 1, cantripRank = Math.max(1, Math.ceil(lv / 2));
-  box.innerHTML = list.map(c => {
-    let nm = c.name; try { const d = PF2eClass.getClassLegacy(c.name); if (d && d.name) nm = d.name; } catch (e) {}
-    const d = (state.extraCasters && state.extraCasters[c.name]) || {}, spont = c.type === 'spontaneous';
-    const row = (rank, i, rec) => {
-      const used = rank > 0 && !!(d.used && d.used[rank] && d.used[rank][i]);
-      const cast = rank > 0 ? `<span class="spell-cast-label${used ? ' cast-used' : ''}"${rec || spont ? ` onclick="xcastToggle('${q(c.name)}',${rank},${i})" title="${used ? '슬롯 복원' : '시전 (소모)'}"` : ' style="opacity:0.35;"'}>시전</span>` : '';
-      if (!rec) return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name empty" onclick="xcastPick('${q(c.name)}',${rank},${i})">${rank === 0 ? '캔트립 선택' : (spont ? '레퍼토리 주문 선택' : '준비 안 됨')}</span></div>`;
-      const sd = (typeof getSpell === 'function') ? (getSpell(rec.id) || getSpell(rec.name)) : null, label = (sd && sd.name_ko) || rec.name;
-      const actions = (typeof getActionIcons === 'function') ? getActionIcons(sd && sd.actions) : '';
-      const hi = (sd && !sd.is_cantrip && rank > (sd.rank || rank)) ? ` <span style="font-size:10px;color:var(--text2);">(${sd.rank}랭크에서 고양)</span>` : '';
-      return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name" onclick="toggleSpellInline(this,'${q((sd && sd.name_ko) || rec.name)}')">${iconImg('spell', sd || rec)}${esc(label)}${actions ? ' <span class="spell-actions-inline">' + actions + '</span>' : ''}${hi}</span><span class="spell-slot-del" onclick="xcastClear('${q(c.name)}',${rank},${i})" title="${rank === 0 ? '빼기' : (spont ? '빼기' : '준비 해제')}">×</span></div>`;
-    };
-    let body = '';
-    if (c.cantrips > 0) {
-      body += `<div class="spell-rank-header">캔트립 <span style="font-weight:400;font-size:11px;color:var(--text2);">${cantripRank}랭크로 시전 · 횟수 제한 없음</span></div>`;
-      for (let i = 0; i < c.cantrips; i++) body += row(0, i, (d.cantrips || [])[i] || null);
-    }
-    Object.keys(c.slots || {}).map(Number).filter(r => c.slots[r] > 0).sort((a, b) => a - b).forEach(r => {
-      const left = c.slots[r] - Object.keys((d.used && d.used[r]) || {}).filter(k => +k < c.slots[r]).length;
-      body += `<div class="spell-rank-header">${r}랭크 주문 <span style="font-weight:400;font-size:11px;color:var(--text2);">남은 슬롯 ${left} / ${c.slots[r]}</span></div>`;
-      for (let i = 0; i < c.slots[r]; i++) body += row(r, i, ((d.slots || {})[r] || [])[i] || null);
-    });
-    return `<div class="xcast"><div class="xcast-h">${esc(nm)} 헌신 <span class="xcast-sub">${esc(TR[c.tradition] || '전통 선택 필요')} · ${spont ? '즉흥' : '준비'} · ${esc(AB[c.ability] || '')}</span></div>
-      <div class="xcast-b"><b>DC ${c.dc}</b> · 주문 명중 ${fmtBonus(c.atk)}</div>
-      <div class="xcast-list">${body}</div>
-      <div class="xcast-n">이 헌신의 주문은 위 목록과 따로 셉니다. ${spont ? '슬롯마다 레퍼토리 주문을 하나씩 적고, 쓴 슬롯은 「시전」을 눌러 표시합니다.' : '슬롯마다 준비한 주문을 적고, 시전하면 「시전」을 눌러 표시합니다.'} 휴식하면 표시가 지워집니다.</div></div>`;
-  }).join('');
-}
-
 function pickSpellForSlot(type, rank, slotIndex) {
   _spellSlotPending = {type, rank, slotIndex};
   openModal('spell', type === 'cantrip' ? 'cantrip' : 'known');
@@ -2670,7 +2629,6 @@ function pickSpellForSlot(type, rank, slotIndex) {
 
 function renderSpells() {
   const lv = getLevel() || 1;
-  const maxRank = Math.min(10, Math.ceil(lv / 2)) || 1;
   const heightenedLevel = Math.max(1, Math.ceil(lv / 2)) || 1;
 
   // ── 선천적 주문 렌더링 (가장 먼저 — 다른 에러에 영향받지 않도록) ──
@@ -2728,114 +2686,22 @@ function renderSpells() {
   // Update sub-tab label with class name + 비시전 클래스 숨김
   const subtabClass = document.getElementById('spell-subtab-class');
   const _castPr = (typeof castProfile === 'function') ? castProfile() : null;   // 클래스 시전 또는 주문 시전 헌신
-  const desktop = typeof DesktopSpells !== 'undefined' && !_isNarrowLayout();
   const hasCastingClass = !!_castPr;
   if (subtabClass) {
     subtabClass.textContent = _castPr ? _castPr.name : (state.selectedClass ? state.selectedClass.name : '주문');
     subtabClass.style.display = hasCastingClass ? '' : 'none';
   }
-  const classContent = document.getElementById('spell-content-class');
-  // 또 다른 주문 시전(시전자 클래스가 주문 시전 헌신을 더 가진 경우): 수치만 카드로 보여 준다
-  try { if (!desktop) _renderExtraCasters(classContent, _castPr); } catch (e) {}
 
   // 집중 주문 탭: 집중 주문이 없으면 숨김
   const focusTab = document.getElementById('spell-subtab-focus');
   const focusArr = state.spells?.focus || [];
   if (focusTab) focusTab.style.display = focusArr.length > 0 ? '' : 'none';
 
-  // 현재 활성 탭이 숨겨지면 첫 번째 보이는 탭으로 전환
-  const allSubtabs = ['class','font','focus','innate','ritual'];
-  const activeTab = allSubtabs.find(t => document.getElementById('spell-subtab-'+t)?.classList.contains('active'));
-  const activeHidden = activeTab && document.getElementById('spell-subtab-'+activeTab)?.style.display === 'none';
-  if (activeHidden || (!hasCastingClass && activeTab === 'class')) {
-    const firstVisible = allSubtabs.find(t => {
-      const el = document.getElementById('spell-subtab-'+t);
-      return el && el.style.display !== 'none';
-    });
-    if (firstVisible) switchSpellSubtab(firstVisible);
-  }
 
   // Update TEML badges
   updateSpellTemlBadges();
   // Update breakdown
   updateSpellBreakdown();
-
-  // ── "주문 배우기" / "주문 기억" 버튼 표시/숨김 ──
-  // 좁은 화면의 기존 주문 기억 흐름. PC는 아래에서 DesktopSpells로 분기한다.
-  //   즉흥(바드/소서러)도 슬롯에 전통 전체 풀에서 준비. 레퍼토리·시그니처·주문서 습득한도 개념 폐지.
-  //   접근 불가 주문 필터(전통 게이트)는 memorize 모달에서 유지.
-  const hasSpellTable = ((typeof CLASS_SPELL_TABLE !== 'undefined') && !!CLASS_SPELL_TABLE[state.selectedClass?.id]) || !!(_castPr && _castPr.source === 'archetype');
-  const hasCasting = !!_castPr;
-  const isPreparedCaster = hasCasting && hasSpellTable;   // 전 시전자 = 준비형 렌더
-  const isPrepared = hasCasting;                          // 메모라이즈 버튼 게이트(전 시전자)
-  const isSpontaneous = false;                            // 즉흥 전용 경로 폐지
-  const memBtn = document.getElementById('btn-memorize-spells');
-  if (memBtn) memBtn.style.display = !desktop && isPrepared ? '' : 'none';
-  // "주문 배우기" 단계 폐지(v0.298) — 주문서형(위저드/위치)도 전통 전체에서 준비(클레릭식) → 배우기 버튼 숨김.
-  //   spontaneous(바드/소서러)는 아직 레퍼토리 방식이라 유지(후속 단계에서 전통 전체로 통합 예정).
-  const showLearnBtn = isSpontaneous;
-  const learnBtn = document.getElementById('btn-learn-spells');
-  if (learnBtn) learnBtn.style.display = showLearnBtn ? '' : 'none';
-  // 경고 배지: 배울 수 있는 주문이 남아있으면 표시
-  const learnWarn = document.getElementById('learn-spells-warn');
-  if (learnWarn && showLearnBtn) {
-    learnWarn.style.display = _hasUnlearnedSpells() ? '' : 'none';
-  }
-
-  // ── Cantrips ──
-  const cantripHeader = document.getElementById('cantrip-header');
-  if (cantripHeader) cantripHeader.textContent = `캔트립 (강화 랭크 ${heightenedLevel})`;
-
-  const cantripSlots = (state.cantripSlots || 5) + ((state.bonusSpellSlots && state.bonusSpellSlots[0]) || 0);
-  const cantripEl = document.getElementById('spells-cantrip');
-  if (cantripEl && !desktop) {
-    cantripEl.innerHTML = '';
-
-    if (isPreparedCaster) {
-      // ═══ PREPARED: 준비된 캔트립 표시 ═══
-      const prep = state.preparedSpells?.cantrip || [];
-      for (let i = 0; i < cantripSlots; i++) {
-        const name = prep[i] || null;
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        if (name) {
-          const spellData = getSpell(name);
-          const disp = (typeof spellDisplay === 'function') ? spellDisplay(name) : name;
-          const actions = getActionIcons(spellData?.actions);
-          row.innerHTML = `
-            <span class="spell-slot-name" onclick="toggleSpellInline(this,'${String(name).replace(/'/g,"\\'")}')">${iconImg('spell', spellData||{name})}${disp}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-            <span class="spell-slot-del" onclick="unprepareSlot(0,${i})" title="준비 해제">×</span>`;
-        } else {
-          row.innerHTML = `<span class="spell-slot-name empty" onclick="openPrepareSpellForSlot(0,${i})">준비 안 됨</span><span style="width:20px;"></span>`;
-        }
-        cantripEl.appendChild(row);
-      }
-    } else {
-      // ═══ SPONTANEOUS / FALLBACK ═══
-      const totalCantrips = Math.max(cantripSlots, (state.spells.cantrip||[]).length);
-      for (let i = 0; i < totalCantrips; i++) {
-        const spell = state.spells.cantrip[i] || null;
-        const isAuto = spell?._auto;
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        if (isAuto) row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-        if (spell) {
-          const spellData = getSpell(spell.name);
-          const actions = getActionIcons(spellData?.actions);
-          const srcLabel = isAuto && spell._source ? `<span style="font-size:9px;color:var(--accent);margin-left:auto;">${spell._source}</span>` : '';
-          row.innerHTML = `
-            <span class="spell-slot-name" onclick="toggleSpellInline(this,'${spell.name.replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-            ${srcLabel}
-            ${isAuto ? '<span style="width:20px;"></span>' : `<span class="spell-slot-del" onclick="removeSpellFromSlot('cantrip',${i})">×</span>`}`;
-        } else if (i < cantripSlots) {
-          row.innerHTML = `
-            <span class="spell-slot-name empty" onclick="pickSpellForSlot('cantrip',0,${i})">선택 안 됨</span>
-            <span class="spell-slot-dur"></span><span class="spell-slot-range"></span><span style="width:20px;"></span>`;
-        }
-        if (spell || i < cantripSlots) cantripEl.appendChild(row);
-      }
-    }
-  }
 
   // ── Focus spells ──
   // 집중 캔트립과 집중 주문 분리 렌더링 (주문 카탈로그의 is_cantrip 기반)
@@ -2870,255 +2736,8 @@ function renderSpells() {
   if (typeof renderFpChecks === 'function') renderFpChecks();
 
   // ── Divine Font (Cleric) ──
-  const dfSection = document.getElementById('spell-divine-font-section');
-  const dfBody = document.getElementById('divine-font-body');
-  const fontTab = document.getElementById('spell-subtab-font');
-  const hasFont = !!(state.divineFont && state.selectedClass?.deity_skill && !(state._invalidChoices && state._invalidChoices.divineFont));
-  if (fontTab) fontTab.style.display = hasFont ? '' : 'none';   // 신성 원천 서브탭은 원천 있을 때만
-  const spellTabs = document.querySelector('#panel-spells .spell-subtabs');
-  if (spellTabs) spellTabs.classList.toggle('ritual-only', allSubtabs.every(t =>
-    t === 'ritual' || document.getElementById('spell-subtab-'+t)?.style.display === 'none'));
-  if (desktop) {
-    DesktopSpells.render(_castPr, hasFont);
-    return;
-  }
-  if (dfSection && dfBody) {
-    // 신격과 불일치(선행조건 불일치)면 신성 원천 효과 보류 → 주문 탭 섹션 숨김(B안)
-    if (hasFont) {
-      dfSection.style.display = '';
-      const isHeal = state.divineFont === 'heal';
-      const dfSlug = isHeal ? 'heal' : 'harm';   // 정본 slug (name_ko '해악' 드리프트 무관)
-      const totalSlots = getDivineFontSlots();
-      const used = Math.min(state.divineFontUsed || 0, totalSlots);
-      document.getElementById('divine-font-label').textContent = isHeal ? 'Divine Font — Heal' : 'Divine Font — Harm';
-      // 신성 원천 주문은 일반 주문과 동일한 행 형식으로 표시 (범주만 다를 뿐). 슬롯은 영웅점수식 pip.
-      const dfSpell = getSpell(dfSlug);
-      const spellName = (dfSpell?.name_ko || (isHeal ? '치유' : '해악')) + (dfSpell?.name_en ? ` (${dfSpell.name_en})` : '');
-      const dfActions = getActionIcons(dfSpell?.actions);
-      const dfRange = (dfSpell && dfSpell.range) ? dfSpell.range : '가변';
-      // 예시(Pathbuilder)식: 슬롯마다 「시전 | 주문명 | 사거리」 행 N개(1행+pip → 슬롯별 Cast 행).
-      let rows = '';
-      for (let i = 0; i < totalSlots; i++) {
-        const isUsed = i >= (totalSlots - used);
-        rows += `<div class="spell-slot-row${isUsed ? ' slot-used' : ''}">
-          <span class="spell-cast-label${isUsed ? ' cast-used' : ''}" onclick="toggleDivineFontSlot(${i})" title="${isUsed ? '슬롯 복원' : '시전(슬롯 사용)'}">시전</span>
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${dfSlug}')">${iconImg('spell', dfSpell || {name:spellName})}${spellName}${dfActions ? ' <span class="spell-actions-inline">'+dfActions+'</span>' : ''}</span>
-          <span class="spell-slot-range">${dfRange}</span>
-        </div>`;
-      }
-      dfBody.innerHTML = `<div class="spell-slot-col-header"><span class="spell-cast-label" style="visibility:hidden;">시전</span><span style="flex:1;">주문</span><span style="width:70px;text-align:center;">사거리</span></div>${rows}`;
-    } else {
-      dfSection.style.display = 'none';
-    }
-  }
-
-  // ── Known spells grouped by rank ──
-  const ranksContainer = document.getElementById('spell-ranks-container');
-  if (!ranksContainer) return;
-  ranksContainer.innerHTML = '';
-
-  for (let r = 1; r <= maxRank; r++) {
-    const slotMax = parseInt(state.spellSlots?.[r] || 0) + ((state.bonusSpellSlots && state.bonusSpellSlots[r]) || 0);
-    // 이 랭크의 모든 known 주문 (auto + growth + 재주 부여 등)
-    const allAtRank = state.spells.known.filter(s => s.rank === r);
-
-    // spontaneous: 주문이나 슬롯이 하나도 없으면 섹션 스킵
-    if (isSpontaneous && allAtRank.length === 0 && slotMax === 0) continue;
-    // prepared: 슬롯 없으면 스킵
-    if (isPreparedCaster && slotMax === 0) continue;
-
-    const section = document.createElement('div');
-    section.className = 'spell-rank-section';
-
-    // ── Rank header ──
-    const header = document.createElement('div');
-    header.className = 'spell-rank-header';
-    if (isSpontaneous || isPreparedCaster) {
-      header.textContent = `${r}랭크 주문`;
-    } else {
-      header.innerHTML = `주문 랭크 ${r}
-        <span style="float:right;font-size:11px;color:var(--text2);">
-          슬롯: <input class="inline-edit" type="number" value="${slotMax}" min="0" max="10"
-            style="width:28px;font-size:11px;" oninput="state.spellSlots=state.spellSlots||{};state.spellSlots[${r}]=parseInt(this.value);renderSpells();save()">
-        </span>`;
-    }
-    section.appendChild(header);
-
-    // ── Fire icons for slot usage (prepared caster는 개별 주문에 🔥 표시) ──
-    if (slotMax > 0 && !isPreparedCaster) {
-      const firesDiv = document.createElement('div');
-      firesDiv.className = 'spell-slots-used';
-      firesDiv.style.justifyContent = 'center';   // 예시식: 랭크 헤더 아래 중앙 슬롯 pip
-      firesDiv.innerHTML = '';
-      const usedCount = getSpellSlotUsedCount(r, slotMax);
-      for (let c = 0; c < slotMax; c++) {
-        const isUsed = c >= (slotMax - usedCount);
-        const fire = document.createElement('span');
-        fire.className = 'spell-slot-fire' + (isUsed ? ' used' : '');
-        fire.setAttribute('aria-label',isUsed?'사용한 슬롯':'남은 슬롯');
-        fire.style.cursor = 'pointer';
-        fire.onclick = (function(rank, idx, total) {
-          return function() { toggleSpellSlotStar(rank, idx, total); };
-        })(r, c, slotMax);
-        firesDiv.appendChild(fire);
-      }
-      section.appendChild(firesDiv);
-    }
-
-    if (isSpontaneous) {
-      // ═══ SPONTANEOUS: 레퍼토리 나열 방식 ═══
-
-      // 시그니처 주문 고양: 낮은 랭크의 시그니처 주문을 이 랭크에도 표시
-      const sigHeightened = [];
-      const sigs = state.signatureSpells || {};
-      for (let sr = 1; sr < r; sr++) {
-        const sigName = sigs[sr];
-        if (!sigName) continue;
-        // 이미 이 랭크에 같은 주문을 배운 게 없을 때만 (slug 비교)
-        if (!allAtRank.some(s => spellSame(s, sigName))) {
-          sigHeightened.push({id: sigName, name: spellDisplay(sigName), originalRank: sr});
-        }
-      }
-
-      if (allAtRank.length === 0 && sigHeightened.length === 0) {
-        const emptyRow = document.createElement('div');
-        emptyRow.className = 'spell-slot-row';
-        emptyRow.style.opacity = '0.5';
-        emptyRow.innerHTML = '<span class="spell-slot-name" style="color:var(--text2);font-size:12px;">빌더에서 주문을 선택하세요</span>';
-        section.appendChild(emptyRow);
-      }
-
-      // 정식으로 배운 주문
-      allAtRank.forEach(spell => {
-        const spellData = getSpell(spell.name);
-        const actions = getActionIcons(spellData?.actions);
-        const isAuto = spell._auto;
-        const isSig = sigs[r] ? spellSame(sigs[r], spell) : false;
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        if (isAuto) row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-
-        let badges = '';
-        if (isSig) badges += '<span style="font-size:9px;color:var(--accent);margin-right:4px;">시그니처</span>';
-        if (isAuto) {
-          const srcName = spell._source ? spell._source.split(' (')[0].trim() : '클래스 부여';
-          badges += `<span style="font-size:9px;color:var(--accent);margin-left:auto;">${srcName}</span>`;
-        }
-        // _sourceFeat는 이제 slug — 표시는 _source(부여 재주명) 또는 getFeat로 재해소
-        const _sfName = spell._source || (typeof getFeat === 'function' && getFeat(spell._sourceFeat)?.name_ko) || spell._sourceFeat || '';
-        const srcFeat = spell._sourceFeat ? `<span style="font-size:9px;color:var(--accent);margin-left:auto;">${String(_sfName).split(' (')[0]}</span>` : '';
-
-        row.innerHTML = `
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(spell.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          ${badges}${srcFeat}`;
-        section.appendChild(row);
-      });
-
-      // 시그니처 고양 주문 (낮은 랭크에서 올라온 것)
-      sigHeightened.forEach(sig => {
-        const spellData = getSpell(sig.name);
-        const actions = getActionIcons(spellData?.actions);
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(212,175,55,0.08);';
-        row.innerHTML = `
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(sig.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', sig)}${sig.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          <span style="font-size:9px;color:var(--accent);margin-left:auto;">${sig.originalRank}랭크에서 고양</span>`;
-        section.appendChild(row);
-      });
-    } else if (isPreparedCaster) {
-      // ═══ PREPARED CASTER: 준비된 주문 + 🔥 시전 토글 ═══
-      const prep = state.preparedSpells?.[r] || [];
-      const colHeaderP = document.createElement('div');
-      colHeaderP.className = 'spell-slot-col-header';
-      colHeaderP.innerHTML = `<span style="width:40px;text-align:center;">시전</span><span style="flex:1;">주문</span><span style="width:70px;text-align:center;">지속</span><span style="width:70px;text-align:center;">사거리</span><span style="width:20px;"></span>`;
-      section.appendChild(colHeaderP);
-      for (let i = 0; i < slotMax; i++) {
-        const name = prep[i] || null;
-        const isCast = !!(state.spellSlotsUsed?.[r]?.[i]);
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row' + (isCast ? ' slot-used' : '');
-        if (name) {
-          const spellData = getSpell(name);
-          const actions = getActionIcons(spellData?.actions);
-          const dur = (spellData && spellData.duration) ? spellData.duration : '—';
-          const rng = (spellData && spellData.range) ? spellData.range : '—';
-          row.innerHTML = `
-            <span class="spell-cast-label${isCast?' cast-used':''}" onclick="togglePreparedCast(${r},${i})" title="${isCast?'슬롯 복원':'시전 (소모)'}">시전</span>
-            <span class="spell-slot-name" onclick="toggleSpellInline(this,'${String(name).replace(/'/g,"\\'")}')">${iconImg('spell', spellData||{name})}${(typeof spellDisplay==='function')?spellDisplay(name):name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-            <span class="spell-slot-dur">${dur}</span>
-            <span class="spell-slot-range">${rng}</span>
-            <span class="spell-slot-del" onclick="unprepareSlot(${r},${i})" title="준비 해제">×</span>`;
-        } else {
-          row.innerHTML = `
-            <span class="spell-cast-label" style="opacity:0.35;">시전</span>
-            <span class="spell-slot-name empty" onclick="openPrepareSpellForSlot(${r},${i})">준비 안 됨</span>
-            <span class="spell-slot-dur"></span>
-            <span class="spell-slot-range"></span>
-            <span style="width:20px;"></span>`;
-        }
-        section.appendChild(row);
-      }
-    } else {
-      // ═══ LEGACY FALLBACK: 기존 슬롯 방식 ═══
-      const spellsAtRank = allAtRank.filter(s => !s._auto);
-      const autoAtRank = allAtRank.filter(s => s._auto);
-
-      // Column headers
-      const colHeader = document.createElement('div');
-      colHeader.className = 'spell-slot-col-header';
-      colHeader.innerHTML = `
-        <span style="width:40px;text-align:center;">시전</span>
-        <span style="flex:1;">주문</span>
-        <span style="width:70px;text-align:center;">지속</span>
-        <span style="width:70px;text-align:center;">사거리</span>
-        <span style="width:20px;"></span>`;
-      section.appendChild(colHeader);
-
-      const totalSlots = Math.max(slotMax, spellsAtRank.length);
-      for (let i = 0; i < totalSlots; i++) {
-        const spell = spellsAtRank[i] || null;
-        const row = document.createElement('div');
-        const isCast = !!(state.spellSlotsUsed?.[r]?.[i]);
-        row.className = 'spell-slot-row' + (isCast ? ' slot-used' : '');
-        if (spell) {
-          const globalIdx = state.spells.known.indexOf(spell);
-          const spellData = getSpell(spell.name);
-          const actions = getActionIcons(spellData?.actions);
-          row.innerHTML = `
-            <span class="spell-cast-label${isCast?' cast-used':''}" onclick="toggleSpellCast(${r},${i})">Cast</span>
-            <span class="spell-slot-name" onclick="toggleSpellInline(this,'${spell.name.replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-            <span class="spell-slot-dur">\u2014</span>
-            <span class="spell-slot-range">\u2014</span>
-            <span class="spell-slot-del" onclick="removeSpell('known',${globalIdx})">×</span>`;
-        } else {
-          row.innerHTML = `
-            <span class="spell-cast-label">Cast</span>
-            <span class="spell-slot-name empty" onclick="pickSpellForSlot('known',${r},${i})">선택 안 됨</span>
-            <span class="spell-slot-dur"></span>
-            <span class="spell-slot-range"></span>
-            <span style="width:20px;"></span>`;
-        }
-        section.appendChild(row);
-      }
-      // _auto 주문
-      autoAtRank.forEach(spell => {
-        const spellData = getSpell(spell.name);
-        const actions = getActionIcons(spellData?.actions);
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-        const srcName = spell._source ? spell._source.split(' (')[0].trim() : '';
-        row.innerHTML = `
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(spell.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          <span style="font-size:9px;color:var(--accent);margin-left:auto;">${srcName || '클래스 부여'}</span>`;
-        section.appendChild(row);
-      });
-    }
-
-    ranksContainer.appendChild(section);
-  }
-
+  const hasFont = !!(state.divineFont && state.selectedClass?.deity_skill && !state._invalidChoices?.divineFont);
+  DesktopSpells.render(_castPr, hasFont);
 }
 
 function toggleSpellCast(rank, slotIdx) {
@@ -4940,7 +4559,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.367').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.368').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4950,7 +4569,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.367').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.368').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5271,86 +4890,7 @@ function _syncFamiliarDerived(p) {
 
 function renderPets() {
   state.pets ||= [];
-  if (typeof DesktopPets !== 'undefined' && !_isNarrowLayout()) {
-    DesktopPets.render();
-    return;
-  }
-  const el = document.getElementById('pet-list');
-  if (!el) return;
-  el.innerHTML = '';
-  if (state.pets.length === 0) {
-    el.innerHTML = '<div style="font-size:11px;color:var(--text2);text-align:center;padding:16px;"><span class="mobile-only">아직 등록한 동료가 없습니다.<br>동료를 추가하면 여기에서 능력과 체력을 관리할 수 있습니다.</span></div>';
-    return;
-  }
-  state.pets.forEach((p, i) => {
-    _syncFamiliarDerived(p);   // 데이터 파생(능력 개수·후원자 고정 능력) 갱신
-    const hpPct = p.hp.max > 0 ? Math.round((p.hp.cur/p.hp.max)*100) : 0;
-    const hpColor = hpPct > 50 ? '#2d8a5e' : hpPct > 25 ? '#a08a20' : '#a03030';
-    // 마갑 적용 계산 (파손 시 AC 보너스 절반)
-    const bd = p.bardingData || null;
-    const bardingAC = bd ? (p.bardingBroken ? Math.floor(bd.ac / 2) : bd.ac) : 0;
-    const effectiveAC = p.ac + bardingAC;
-    const effectiveSpeed = Math.max(0, p.speed + (bd ? bd.speed : 0));
-    const bardingCheckPen = bd ? bd.check : 0;
-    const bardingDexCap = bd ? bd.dex : 99;
-    el.innerHTML += `
-    <div class="box pet-card" style="margin-bottom:10px;">
-      <div class="pet-card-header" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <div>
-          <span style="font-size:14px;font-weight:700;color:var(--accent);">${p.name}</span>
-          <span style="font-size:10px;color:var(--text2);margin-left:6px;">${p.type||''}</span>
-        </div>
-        <div style="display:flex;gap:4px;">
-          <button class="defense-btn" onclick="editPet(${i})">편집</button>
-          ${!p.isFamiliar ? `<button class="defense-btn" onclick="openPetBarding(${i})">마갑</button>` : `<button class="defense-btn" onclick="openFamiliarAbilities(${i})">능력</button>`}
-          <button class="defense-btn" onclick="openPetSkills(${i})">스킬</button>
-          <button class="defense-btn" onclick="openPetConditions(${i})">상태</button>
-          <button class="defense-btn danger" onclick="removePet(${i})">삭제</button>
-        </div>
-      </div>
-      <!-- AC + HP -->
-      <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-        <div class="ac-shield" style="width:40px;height:40px;font-size:16px;line-height:40px;">${effectiveAC}</div>
-        <div style="flex:1;">
-          <div style="position:relative;background:var(--bg4);border:1px solid var(--border);border-radius:4px;height:22px;overflow:hidden;cursor:pointer;" onclick="openPetHpModal(${i})">
-            <div style="position:absolute;left:0;top:0;bottom:0;width:${hpPct}%;background:${hpColor};border-radius:3px;transition:width .3s;"></div>
-            ${(p.hp.temp||0) > 0 ? `<div style="position:absolute;right:0;top:0;bottom:0;width:${Math.min(100,(p.hp.temp/p.hp.max)*100)}%;background:#666;border-left:2px solid #999;"></div>` : ''}
-            <div style="position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;font-size:11px;font-weight:700;color:#fff;">HP ${p.hp.cur}/${p.hp.max}${(p.hp.temp||0)>0?' +임시'+p.hp.temp:''}</div>
-          </div>
-        </div>
-      </div>
-      ${p.barding && p.barding !== '없음' ? `<div style="font-size:10px;color:var(--text2);margin-bottom:4px;"><pf-icon name=shield></pf-icon> 마갑: <strong style="color:${p.bardingBroken?'var(--red-light)':'var(--text)'};">${p.bardingBroken?'파손된 ':''}${p.barding}</strong> <span style="color:var(--text2);">(AC+${bd?.ac||0} 민첩상한+${bd?.dex||0} 판정${bd?.check||0})</span>
-        <button onclick="event.stopPropagation();togglePetBardingBroken(${i})" style="font-size:9px;padding:1px 6px;border-radius:3px;cursor:pointer;margin-left:4px;${p.bardingBroken?'background:var(--red-bg);color:var(--red-light);border:1px solid var(--red);':'background:var(--bg4);color:var(--text2);border:1px solid var(--border2);'}">${p.bardingBroken?'파손됨':'정상'}</button>
-      </div>` : ''}
-      ${(p.conditions && Object.keys(p.conditions).some(k=>p.conditions[k]>0)) ? `<div style="font-size:10px;color:var(--red-light);margin-bottom:4px;"><pf-icon name=alert></pf-icon> ${Object.entries(p.conditions).filter(([,v])=>v>0).map(([k,v])=>{const cd=CONDITIONS_DATA.find(c=>c.name===k);return cd?.valued?k+' '+v:k;}).join(', ')}</div>` : ''}
-      <!-- Info row -->
-      <div style="display:flex;gap:8px;font-size:10px;color:var(--text2);margin-bottom:6px;flex-wrap:wrap;">
-        <span>이동 <strong style="color:${effectiveSpeed < p.speed ? 'var(--red-light)' : 'var(--text)'};">${effectiveSpeed}</strong>피트</span>
-        <span>크기 <strong style="color:var(--text);">${p.size}</strong></span>
-        ${p.senses ? `<span>감각 <strong style="color:var(--text);">${p.senses}</strong></span>` : ''}
-      </div>
-      <!-- Attacks -->
-      ${(p.attacks||[]).length > 0 ? `<div style="margin-bottom:6px;">
-        ${p.attacks.map(a => `<div style="display:flex;align-items:center;gap:8px;padding:3px 0;border-bottom:1px solid var(--border);font-size:12px;">
-          <span style="font-weight:600;color:var(--text);min-width:60px;">${a.name}</span>
-          <span style="color:var(--text2);">명중 <strong style="color:var(--accent);">${a.hit}</strong></span>
-          <span style="color:var(--text2);">피해 <strong style="color:var(--text);">${a.dmg}</strong></span>
-        </div>`).join('')}
-      </div>` : ''}
-      <!-- Saves + Stats -->
-      <div style="display:flex;gap:6px;font-size:10px;margin-bottom:4px;flex-wrap:wrap;">
-        <span style="color:var(--text2);">인내 <strong style="color:var(--text);">${p.fort>=0?'+':''}${p.fort}</strong></span>
-        <span style="color:var(--text2);">반사 <strong style="color:var(--text);">${p.ref>=0?'+':''}${p.ref}</strong></span>
-        <span style="color:var(--text2);">의지 <strong style="color:var(--text);">${p.will>=0?'+':''}${p.will}</strong></span>
-        <span style="color:var(--text2);">지각 <strong style="color:var(--text);">${p.perc>=0?'+':''}${p.perc}</strong></span>
-      </div>
-      <div style="display:flex;gap:4px;font-size:10px;flex-wrap:wrap;">
-        ${['str','dex','con','int','wis','cha'].map(a => `<span style="color:var(--text2);">${a.toUpperCase()} <strong style="color:${p[a]<0?'var(--red-light)':'var(--text)'};">${p[a]>=0?'+':''}${p[a]}</strong></span>`).join('')}
-      </div>
-      ${_familiarAbilitiesSectionHtml(p, i)}
-      ${p.notes ? `<div style="font-size:10px;color:var(--text2);margin-top:4px;padding-top:4px;border-top:1px solid var(--border);">${p.notes}</div>` : ''}
-    </div>`;
-  });
+  DesktopPets.render();
 }
 
 // ── 마갑 모달 ──
@@ -5700,13 +5240,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.367'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.367'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.368'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.368'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.367'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.368'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

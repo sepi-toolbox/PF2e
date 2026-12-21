@@ -712,11 +712,22 @@ function switchTab(id) {
   const active = tabs.querySelector('.active');
   if (active && active.offsetWidth) {
     const dx = active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
-    if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth)
+    if (_isNarrowLayout()) {
+      // 양 끝 탭을 누르면 다음 탭까지 드러낸다. 이름이 반쯤 잘리지 않도록 칸 단위로 옮긴다.
+      const style = getComputedStyle(tabs);
+      const pad = parseFloat(style.paddingLeft) || 0;
+      const step = active.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+      if (dx <= pad + 1 || dx + active.offsetWidth >= tabs.clientWidth - pad - 1) {
+        const center = tabs.scrollLeft + dx + (active.offsetWidth - tabs.clientWidth)/2;
+        tabs.scrollLeft = Math.round(center / step) * step;
+      }
+    } else if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth) {
       tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
+    }
   }
   if (id === 'pets') renderPets();
   if (id === 'actions') renderActions();
+  if (id === 'about' && _isNarrowLayout()) DesktopSheet.pending();
   if (id === 'feats') renderFeats();
 }
 
@@ -768,14 +779,8 @@ function syncSheetCaption() {
 }
 
 function showSheetEffects() {
-  if (!_isNarrowLayout()) {
-    document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
-    document.getElementById('sheet-effects-dialog').showModal();
-    return;
-  }
-  switchTab('actions');
-  setActionFilter('toggles', document.getElementById('af-toggles-btn'));
-  document.getElementById('right-content').scrollTop = 0;
+  document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
+  document.getElementById('sheet-effects-dialog').showModal();
 }
 
 function syncSheetTools() {
@@ -813,14 +818,9 @@ const _origRecalcAll = recalcAll;
 recalcAll = function() {
   _origRecalcAll();
   syncSheetCaption();
-  if (!_isNarrowLayout() && document.querySelector('#panel-pets.active')) renderPets();
+  if (document.querySelector('#panel-pets.active')) renderPets();
+  if (_isNarrowLayout() && document.querySelector('#panel-about.active')) DesktopSheet.pending();
   renderActiveConditions();
-  // sync mobile mirror
-  ['str','dex','con','int','wis','cha'].forEach(a => {
-    const src = document.getElementById('mod-' + a);
-    const dst = document.getElementById('mod-' + a + '-m');
-    if (src && dst) dst.textContent = src.textContent;
-  });
   // 정보 탭의 신격 칸, 방어 탭의 여벌 갑옷·방패
   if (typeof renderAboutDeity === 'function') renderAboutDeity();
   if (typeof renderSpareDefense === 'function') renderSpareDefense();

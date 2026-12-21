@@ -1,4 +1,4 @@
-// PC 시트에서만 쓰는 보기와 명령. 보유 항목과 선택값은 시트의 공용 상태를 읽는다.
+// PC와 모바일이 공유하는 보기와 명령. 보유 항목과 선택값은 시트의 공용 상태를 읽는다.
 const DesktopSheet = (() => {
   const el = id => document.getElementById(id);
   function node(tag, cls, label) {
@@ -74,8 +74,8 @@ const DesktopSheet = (() => {
   }
   function filterActions() {
     const checked = new Set([...el('action-tools').querySelectorAll('input:checked')].map(b=>b.value));
-    const q = normalize(query.value);
-    reset.hidden = !q && scope.value==='names' && checked.size===12;
+    const q = _isNarrowLayout() ? '' : normalize(query.value);
+    reset.hidden = !q && (_isNarrowLayout() || scope.value==='names') && checked.size===12;
     const frag = document.createDocumentFragment();
     for (const entry of entries) {
       const {a,key,group,cost,label,desc} = entry;
@@ -87,7 +87,10 @@ const DesktopSheet = (() => {
       const title = node('span','action-label',a.name_ko || a.name_en);
       const glyph = node('span','action-icon');
       if (cost!=='activity') glyph.innerHTML=getActionIcons(cost);
-      head.append(title,glyph,node('span','action-kind',label));
+      if (_isNarrowLayout()) {
+        if (a.req_skill && label.includes('(')) title.append(' '+label.slice(label.indexOf('(')));
+        head.append(title,glyph);
+      } else head.append(title,glyph,node('span','action-kind',label));
       const body = node('div','action-description');
       const addDetail = ()=>{
         if (body.childNodes.length) return;
@@ -125,7 +128,6 @@ const DesktopSheet = (() => {
   function pending() {
     const host = el('feat-pending');
     host.replaceChildren();
-    if (_isNarrowLayout()) return;
     const plan = getGrowthTable(state.selectedClass);
     let count = 0;
     for(let lv=1;lv<=getLevel();lv++) {
@@ -172,7 +174,7 @@ const DesktopSheet = (() => {
   function future(table,level) {
     const host = el('future-plan');
     host.replaceChildren();
-    if (_isNarrowLayout() || !state.selectedClass || level>=20) return;
+    if (!state.selectedClass || level>=20) return;
     const fragment = document.createDocumentFragment();
     for (let lv = Math.max(2,level+1); lv<=20; lv++) {
       const at = table[lv];

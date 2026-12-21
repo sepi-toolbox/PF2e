@@ -2065,7 +2065,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   // (구: showInfo 정보 팝업만 떠서 목록/교체가 불가했음 — 사용자 요청으로 통일)
   const clickAction = `growthPickFeat(${lv},'${key}','${featType}')`;
   const planned = state.plannedFeats?.[lv]?.[key];
-  if (!value && planned && !_isNarrowLayout()) {
+  if (!value && planned) {
     return PFUI.slot({value:String(planned.name).replace(/&/g,'&amp;').replace(/</g,'&lt;'), onclick:clickAction, icon, label:label.split(' ')[0]+' 재주 · 확정 필요',
       trailing:PFUI.clearButton(`DesktopSheet.clearPlan(${lv},'${key}')`)});
   }
@@ -6623,50 +6623,6 @@ function updateSpellSlotsForClass() {
 //  ACTIONS TAB
 // ═══════════════════════════════════════════════
 
-let _actionFilter = 'all';
-let _actionShowLocked = false;  // 행동: 기본=사용 가능한 것만, 체크 시 사용 못하는 것도 표시
-let _condActiveOnly = false;    // 상태이상: 적용 중인 것만
-let _tgActiveOnly = false;      // 효과: 켜진 것만
-
-function setActionFilter(f, btn) {
-  if (f === 'all' && _isNarrowLayout()) {
-    document.querySelectorAll('#mobile-action-filters input').forEach(box => box.checked = true);
-  }
-  _actionFilter = f;
-  document.querySelectorAll('#action-filter-bar button.af-eco').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderActions();
-}
-
-// 우측 끝 체크박스: 행동 탭이면 "사용 가능한 것만", 상태이상 탭이면 "적용 중인 것만"
-function toggleActionExtraFilter(cb) {
-  if (_actionFilter === 'conditions') _condActiveOnly = cb.checked;
-  else if (_actionFilter === 'toggles') _tgActiveOnly = cb.checked;
-  else _actionShowLocked = cb.checked;
-  renderActions();
-}
-
-// 컨텍스트(행동/상태이상)에 따라 체크박스 라벨·상태 동기화
-function _syncActionExtraFilter() {
-  const lbl = document.getElementById('action-extra-label');
-  const cb = document.getElementById('action-extra-check');
-  const wrap = document.getElementById('action-extra-filter');
-  if (!lbl || !cb) return;
-  if (_actionFilter === 'conditions') {
-    lbl.textContent = '적용 중인 것만';
-    cb.checked = _condActiveOnly;
-    if (wrap) wrap.title = '적용 중인 상태이상만 표시';
-  } else if (_actionFilter === 'toggles') {
-    lbl.textContent = '켜진 것만';
-    cb.checked = _tgActiveOnly;
-    if (wrap) wrap.title = '지금 켜져 있는 효과만 표시';
-  } else {
-    lbl.textContent = '사용 못하는 것도 보기';
-    cb.checked = _actionShowLocked;
-    if (wrap) wrap.title = '재주·유산·숙련이 없어 아직 못 쓰는 행동도 표시';
-  }
-}
-
 // ── 효과 탭: 재주·특성이 주는 켜고 끄는 효과 (계산 코어 sheet.toggles) ──
 //   켜면 그 효과가 수치(명중·피해·AC 등)에 바로 들어간다. 매일 고르는 것(임시 숙련 등)은 고르기만 한다.
 function _coreToggleList() {
@@ -6674,17 +6630,11 @@ function _coreToggleList() {
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
   return ((S && S.toggles) || []).filter(t => t.available && !t.situation);   // 상황 칸으로 옮겨 보여 주는 것은 뺀다
 }
-function _syncToggleDot() {
-  const b = document.getElementById('af-toggles-btn'); if (!b) return;
-  const list = _coreToggleList(), sits = _coreSituations();
-  b.style.display = (list.length || sits.length) ? '' : 'none';
-  b.classList.toggle('has-on', list.some(t => t.on && !t.always) || sits.some(x => x.on));
-}
 function _coreTogglesHtml() {
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const list = _coreToggleList().filter(t => !_tgActiveOnly || t.on);
-  const sits = _coreSituations().filter(x => !_tgActiveOnly || x.on);
-  if (!list.length && !sits.length) return `<div style="padding:16px;color:var(--text2);font-size:12px;text-align:center;">${_tgActiveOnly ? '켜진 효과가 없습니다.' : '켜고 끌 효과가 없습니다.'}</div>`;
+  const list = _coreToggleList();
+  const sits = _coreSituations();
+  if (!list.length && !sits.length) return '<div style="padding:16px;text-align:center;">켜고 끌 효과가 없습니다.</div>';
   let html = '';
   if (sits.length) {
     // 상황: 대상의 상태처럼 시트 밖에서 정해지는 조건. 켜면 그 조건이 걸린 효과(암습 등)가 수치에 들어간다.
@@ -6754,7 +6704,6 @@ function _afterCondChange() {
   if (typeof recalcAll === 'function') recalcAll();   // 상태이상이 파생 스탯에 반영(공포/메스꺼움/서투름/약화/현기증 등)
   else if (typeof buildConditions === 'function') buildConditions();
   if (typeof save === 'function') save();
-  renderActions();                                    // 상태이상 탭 갱신
 }
 function toggleCardCondition(name) {
   const c = CONDITIONS_DATA.find(x => x.name === name);
@@ -6820,81 +6769,8 @@ function isGrantedAction(action) {
   return !!(action.req_feat || action.req_heritage || action.cat === 'heritage' || action._grantedBySub);
 }
 
-function mobileActionCategory(a) {
-  if (a.cat === 'activity') return a.cat_label === '탐험 활동' ? 'exploration' : 'downtime';
-  if (a.cat === 'heritage' || a.req_heritage) return 'heritage';
-  if (a.cat === 'feat' || a.req_feat) return 'feat';
-  if (a.cat === 'skill' || a.req_skill) return 'skill';
-  return 'basic';
-}
-
 function renderActions() {
-  const container = document.getElementById('actions-content');
-  if (!container) return;
-
-  _syncActionExtraFilter();
-  const mobile = _isNarrowLayout() && !!document.getElementById('mobile-action-filters');
-  const refMode = _actionFilter === 'toggles' || _actionFilter === 'conditions';
-  document.querySelectorAll('#action-filter-bar button[data-filter]').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.filter === (mobile && !refMode ? 'all' : _actionFilter));
-  });
-
-  _syncToggleDot();
-  if (mobile && _actionFilter === 'toggles') { container.innerHTML = _coreTogglesHtml(); return; }
-
-  // Conditions reference tab — 행동 카드 형식 + FVTT 상태이상 아이콘
-  if (mobile && _actionFilter === 'conditions') {
-    const rows = CONDITIONS_DATA
-      .filter(c => !c.class_only || (state.selectedClass && state.selectedClass.id === c.class_only))  // 클래스 전용 상태이상(저주에 묶인=오라클)은 해당 클래스에서만
-      .map(c => {
-      const val = state.conditions[c.name] || 0;
-      const isActive = c.valued ? val > 0 : !!val;
-      return { c, val, isActive };
-    }).filter(o => !_condActiveOnly || o.isActive);
-
-    let html = '<div class="actions-grid">';
-    rows.forEach(({ c, val, isActive }) => {
-      const maxN = c.max || 4;
-      const maxStr = c.valued ? ` (최대 ${maxN})` : '';
-      const ico = (typeof iconImg === 'function' && iconImg('condition', c)) ||
-        '<span class="item-icon" style="display:inline-flex;align-items:center;justify-content:center;font-size:14px;background:var(--bg4);"><pf-icon name=alert></pf-icon></span>';
-      const activeStyle = isActive ? 'border-left:3px solid var(--red);background:var(--red-bg);' : '';
-      const dimStyle = isActive ? '' : 'opacity:0.7;';
-      const desc = (typeof resolveDescRefs === 'function') ? resolveDescRefs(c.desc) : c.desc;
-      const clickable = !c.auto;          // 과적 등 자동 상태이상은 클릭 토글 불가(부피로 관리)
-      const onClick = clickable ? ` onclick="toggleCardCondition('${c.name}')"` : '';
-      const cursorStyle = clickable ? 'cursor:pointer;' : 'cursor:default;';
-      // 우측: 자동=잠금 / 수치형 활성=스테퍼 / 단순 활성=적용 중
-      let statusHtml = '';
-      if (c.auto) {
-        statusHtml = `<span style="font-size:10px;color:var(--text2);flex-shrink:0;" title="부피에 따라 자동 적용/해제"><pf-icon name=lock></pf-icon> 자동${isActive?' 적용':''}</span>`;
-      } else if (isActive && c.valued) {
-        statusHtml = `<span class="cond-stepper" style="flex-shrink:0;">`
-          + `<button onclick="event.stopPropagation();stepCardCondition('${c.name}',-1)" title="감소">−</button>`
-          + `<span class="cond-stepper-val">${val}</span>`
-          + `<button onclick="event.stopPropagation();stepCardCondition('${c.name}',1)"${val>=maxN?' disabled':''} title="증가">＋</button>`
-          + `</span>`;
-      } else if (isActive) {
-        statusHtml = `<span style="font-size:10px;color:var(--red);font-weight:700;flex-shrink:0;">적용 중</span>`;
-      }
-      html += `<div class="action-card cond-card${isActive?' on':''}" style="${dimStyle}${activeStyle}${cursorStyle}"${onClick}>
-        <div class="action-card-head">
-          ${ico}
-          <div style="flex:1;min-width:0;">
-            <div class="action-name-ko"${isActive?' style="color:var(--red-light);"':''}>${c.name}${(c.valued&&val)?' '+val:''}</div>
-            <div class="action-name-en">${c.en}${maxStr}</div>
-          </div>
-          ${statusHtml}
-        </div>
-        <div class="action-summary">${desc}</div>
-      </div>`;
-    });
-    html += '</div>';
-    if (!rows.length) html = `<div style="color:var(--text2);padding:16px;">${_condActiveOnly?'적용 중인 상태이상이 없습니다.':'상태이상 데이터가 없습니다.'}</div>`;
-    container.innerHTML = html;
-    return;
-  }
-
+  if (!document.getElementById('actions-content')) return;
   // 풀: 전체 행동(큐레이션) — 비용 필터는 동적 추가(재주/커스텀)까지 합친 뒤 마지막에 적용
   let visible = [...((typeof PF2eAction !== 'undefined' && PF2eAction.curatedList) ? PF2eAction.curatedList() : [])];
 
@@ -7079,75 +6955,5 @@ function renderActions() {
     });
   }
 
-  if (!mobile && typeof DesktopSheet !== 'undefined') {
-    DesktopSheet.actions(visible.filter(isActionAvailable));
-    return;
-  }
-  const checked = new Set(Array.from(document.querySelectorAll('#mobile-action-filters input:checked'), el => el.value));
-  const costs = ['1','2','3','free','reaction'];
-  visible = visible.filter(a => checked.has(mobileActionCategory(a)) &&
-    checked.has(costs.includes(a.cost) ? a.cost : 'activity'));
-  document.querySelector('#action-filter-bar [data-filter="all"]').classList.toggle('active', !document.querySelector('#mobile-action-filters input:not(:checked)'));
-
-  // 모바일은 분류와 비용으로 거른 항목을 이름순으로 표시한다.
-  const groups = {};
-  visible.forEach(a => {
-    const key = mobile ? '행동' : a.cat_label;
-    if (!groups[key]) groups[key] = {available:[], locked:[]};
-    if (isActionAvailable(a)) groups[key].available.push(a);
-    else groups[key].locked.push(a);
-  });
-
-  const catOrder = ['재주 행동','유산 행동','기본 행동','운동 행동','곡예 행동','은신 행동','기만 행동','외교 행동','위협 행동','의학 행동','도둑질 행동','자연 행동','생존 행동','제작 행동','공연 행동','지식 행동','탐험 활동','막간 활동'];
-
-  let html = '';
-  const orderedGroups = [...catOrder.filter(k => groups[k]), ...Object.keys(groups).filter(k => !catOrder.includes(k))];
-
-  orderedGroups.forEach(label => {
-    const g = groups[label];
-    const all = _actionShowLocked ? [...g.available, ...g.locked] : [...g.available];
-    if (!all.length) return;
-    if (mobile) all.sort((a,b) => (a.name_ko || '').localeCompare(b.name_ko || '', 'ko'));
-    html += `<div style="margin-bottom:12px;"><div class="action-group-title">${label}</div><div class="action-acc-list">`;
-    all.forEach(a => {
-      const avail = isActionAvailable(a);
-      const granted = avail && isGrantedAction(a);
-      const opacity = avail ? '' : 'opacity:0.5;';
-      const costIcon = getActionCostIcon(a.cost);
-      const traitsHtml = (a.traits||[]).map(t => typeof traitTag==='function' ? traitTag(t) : `<span class="tag">${t}</span>`).join('');
-      let reqHtml = '';
-      if (!avail) {
-        if (a.req_feat) reqHtml = `<div class="action-req">재주 필요: ${a.req_feat_name || a.req_feat}</div>`;
-        else if (a.req_heritage) reqHtml = `<div class="action-req">유산 필요</div>`;
-        else if (a.req_skill && a.req_rank > 0) {
-          const rankNames = {2:'숙련',4:'전문가',6:'달인',8:'전설'};
-          const sk = SKILLS.find(s=>s.id===a.req_skill);
-          reqHtml = `<div class="action-req">${sk?sk.name:a.req_skill} ${rankNames[a.req_rank]||''} 필요</div>`;
-        }
-      }
-      const sourceHtml = granted ? `<div style="font-size:9px;color:var(--accent);margin-top:4px;">${a._grantedBySub ? (a._grantedBySub + ' 부여') : a.req_heritage ? '유산 부여' : a.req_feat ? '재주: '+(a.req_feat_name || a.req_feat) : ''}</div>` : '';
-      // 주문·클래스특성과 동일한 접이식 카드(cfb 아코디언): 헤더=비용+아이콘+이름+펼침 화살표, 본문=특성+전체 설명.
-      const descFull = (s=>typeof resolveDescRefs==='function'?resolveDescRefs(s):s)(_stripTraitLine(a._fvttDesc || a.summary || ''));
-      const iconHtml = (a.cat==='feat' && typeof iconImg==='function') ? iconImg('feat', a, 'cfb-ic') : '';
-      const iconWrap = iconHtml ? `<span class="cfb-icon">${iconHtml}</span>` : '';
-      const body = `${traitsHtml ? `<div class="action-traits">${traitsHtml}</div>` : ''}`
-        + `<div class="cfb-desc">${descFull || '<span style="color:var(--text2);">상세 설명이 없습니다.</span>'}</div>`
-        + `${sourceHtml}${reqHtml}`;
-      // 모바일 행동은 항목을 눌러 펼친다.
-      html += `<div class="cfb-card action-acc${granted ? ' action-acc-granted' : ''}" style="${opacity}">
-        <div class="cfb-head cfb-clickable" onclick="_toggleClassFeatInline(this)">
-          <span class="action-cost action-acc-cost">${costIcon}</span>
-          ${iconWrap}
-          <span class="cfb-name">${a.name_ko} <span class="cfb-en">${a.name_en}</span></span>
-          <span class="cfb-chev">▾</span>
-        </div>
-        <div class="cfb-body">${body}</div>
-      </div>`;
-    });
-    html += `</div></div>`;
-  });
-
-  if (!html) html = '<div style="color:var(--text2);padding:16px;">현재 사용 가능한 행동이 없습니다.</div>';
-  container.innerHTML = html;
+  DesktopSheet.actions(visible.filter(isActionAvailable));
 }
-

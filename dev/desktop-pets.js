@@ -1,4 +1,4 @@
-// PC 동료. 빌드에서 파생한 값은 매번 다시 계산하고, 편집한 값만 캐릭터별로 보관한다.
+// 동료 시트. 빌드에서 파생한 값은 매번 다시 계산하고, 편집한 값만 캐릭터별로 보관한다.
 const DesktopPets = (() => {
   const host = document.getElementById('pc-pets');
   const dialog = document.createElement('dialog');
@@ -306,7 +306,7 @@ const DesktopPets = (() => {
     });
   }
   function render(){
-    if(!host||_isNarrowLayout())return;
+    if(!host)return;
     const entries=roster();
     host.replaceChildren();
     if(entries.some(x=>x.kind==='animal'&&!x.c&&x.i==null)){

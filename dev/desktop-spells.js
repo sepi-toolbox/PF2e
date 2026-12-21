@@ -1,4 +1,4 @@
-// PC 주문 시트. 기존 저장본과 모바일은 같은 슬롯 배열을 사용한다.
+// PC와 모바일에서 기존 저장본의 슬롯 배열을 함께 사용한다.
 // 즉흥 시전에서는 배열이 레퍼토리, used가 그 랭크의 독립된 사용 횟수다.
 const DesktopSpells = (() => {
   const el = id => document.getElementById(id);
@@ -197,7 +197,9 @@ const DesktopSpells = (() => {
     }
     let tradition = trad, rank = 0, onlyBook = false, dirty = false;
     let selected = ref && getSpell(spellSlug(ref));
-    const overlay = el('modal-overlay'), list = el('modal-options'), detail = el('modal-detail');
+    const overlay = el('modal-overlay'), list = el('modal-options');
+    const narrow = _isNarrowLayout();
+    const detail = narrow ? node('div','ps-preview') : el('modal-detail');
     const search = el('modal-search'), filters = el('modal-filterbar');
     const clean = s => String(s).normalize('NFC').toLowerCase().replace(/[\s-]+/g,'');
     const pool = _allSpells().filter(s=>!s.is_focus && !s._doc?.system?.ritual &&
@@ -222,6 +224,14 @@ const DesktopSpells = (() => {
     }));
     function preview(s) {
       selected = s;
+      if (narrow) {
+        detail.remove();
+        const row = list.querySelector('.ps-choice.selected');
+        if (s && row) {
+          row.after(detail);
+          row.scrollIntoView({block:'start'});
+        }
+      }
       detail.replaceChildren();
       if (s) {
         detail.append(node('div','modal-detail-title',s.name_ko), node('div','modal-detail-en',s.name_en));
@@ -265,7 +275,11 @@ const DesktopSpells = (() => {
             marks[s.id] = !marked(s.id);
             dirty = true;
             b.setAttribute('aria-pressed',String(marked(s.id)));
-            if (onlyBook) listRows();
+            if (onlyBook) {
+              if (selected?.id===s.id) selected = null;
+              listRows();
+              preview(selected);
+            }
             if (!selected) _pickerReady(true);
           },s.name_ko+(p.id==='witch'?' 사역마':' 주문서')+' 표시 전환');
           b.innerHTML = PFUI.icon('book');
@@ -273,7 +287,9 @@ const DesktopSpells = (() => {
           line.append(b);
         }
         const pick = button('ps-option',null,()=>{
+          const collapse = narrow && line.classList.contains('selected');
           list.querySelector('.selected')?.classList.remove('selected');
+          if (collapse) { preview(null); return; }
           line.classList.add('selected');
           preview(s);
         });
@@ -291,18 +307,21 @@ const DesktopSpells = (() => {
     preview(selected);
     list.scrollTop = 0;
     list.querySelector('.selected')?.scrollIntoView({block:'nearest'});
-    search.focus();
+    if (!narrow) search.focus();
   }
 
   function printSheet() {
     const sheet = node('article','ps-printout');
-    sheet.append(node('h2','',[el('f-name').value,el('panel-spells').querySelector('.spell-subtab.active')?.textContent].filter(Boolean).join(' · ')));
-    // 현재 탭만 인쇄. 숨은 원천/일반 주문은 복사하지 않는다.
+    sheet.append(node('h2','',[el('f-name').value,_isNarrowLayout()?'주문':el('panel-spells').querySelector('.spell-subtab.active')?.textContent].filter(Boolean).join(' · ')));
+    // PC는 현재 탭만, 모바일은 한 화면에 표시된 모든 주문을 인쇄한다.
     for (const source of el('panel-spells').querySelectorAll(':scope > [id^=spell-content-],:scope > .ps-extra')) {
       if (!source.getClientRects().length) continue;
       const copy = source.cloneNode(true);
       const nodes = copy.querySelectorAll('*');
-      source.querySelectorAll('*').forEach((orig,i)=>{ if (nodes[i] && getComputedStyle(orig).display==='none') nodes[i].remove(); });
+      source.querySelectorAll('*').forEach((orig,i)=>{
+        if (orig.matches('.ps-duration,.ps-range,.ps-columns,.ps-blank')) return;
+        if (nodes[i] && getComputedStyle(orig).display==='none') nodes[i].remove();
+      });
       copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
       copy.removeAttribute('id');
       sheet.append(copy);
@@ -318,13 +337,13 @@ const DesktopSpells = (() => {
   function selectExtra(tab) {
     el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra').forEach(n=>{
       if (n.classList.contains('ps-extra-tab')) n.classList.toggle('active',n.dataset.tab===tab);
-      else n.hidden = n.dataset.tab!==tab;
+      else n.hidden = !_isNarrowLayout() && n.dataset.tab!==tab;
     });
   }
   let last;
   function resetLayout() {
     if (modalType==='desktop-spell') closeModal();
-    el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra,.ps-print').forEach(n=>n.remove());
+    el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra,.ps-print,.ps-band').forEach(n=>n.remove());
     if (!el('panel-spells').querySelector('.spell-subtab.active')) switchSpellSubtab('class');
     last = null;
   }
@@ -363,6 +382,18 @@ const DesktopSpells = (() => {
     }
     const key = [pr?.source,pr?.id,state.selectedClass?.id].join('/');
     const visible = [...panel.querySelectorAll('.spell-subtab')].filter(t=>t.style.display!=='none').map(t=>t.dataset.tab||t.id.replace('spell-subtab-',''));
+    // 같은 슬롯을 휴대폰에서는 하나의 세로 목록, 넓은 화면에서는 탭으로 표시한다.
+    panel.querySelectorAll('.ps-band').forEach(h=>h.remove());
+    if (_isNarrowLayout()) {
+      for (const t of visible) {
+        const extra = t.startsWith('extra-');
+        const block = extra ? [...panel.querySelectorAll('.ps-extra')].find(n=>n.dataset.tab===t)
+          : el(t==='font'?'spell-divine-font-section':'spell-content-'+t);
+        const name = extra ? [...panel.querySelectorAll('.ps-extra-tab')].find(n=>n.dataset.tab===t).textContent
+          : el('spell-subtab-'+t).textContent;
+        block.prepend(node('h2','sheet-band ps-band',name));
+      }
+    }
     switchSpellSubtab(last===key && visible.includes(old) ? old : visible[0]);
     last = key;
   }

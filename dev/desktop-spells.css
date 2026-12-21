@@ -1,5 +1,5 @@
-/* PC 주문표. 열 너비는 시트 폭을 따르며 모든 랭크에서 공유한다. */
-@media (min-width:901px),print {
+/* 주문표. 열 너비는 시트 폭을 따르며 모든 랭크에서 공유한다. */
+@media all {
   :is(#panel-spells,.ps-printout) {
     --cast:52px;--columns:minmax(0,1fr) minmax(48px,11%) minmax(72px,17%) minmax(70px,15%);
   }
@@ -76,7 +76,7 @@
   .ps-printout .ps-heading {break-after:avoid}
   .ps-printout .spent .ps-name {text-decoration:line-through}
 }
-@media (min-width:901px) {
+@media all {
   #app-layout #panel-spells .ps-font-choice {display:block;margin:16px auto}
   #app-layout #panel-spells #spell-content-innate>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:10px}
   #app-layout #panel-spells #spell-content-innate .ps-print {white-space:nowrap}

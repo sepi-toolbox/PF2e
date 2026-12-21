@@ -1,5 +1,6 @@
 // 로컬 시트와 기존 Foundry 표본으로 PC 주문 선택 → 시전 → 재로드 검증.
 import fs from 'node:fs';
+const touch=process.env.PF_TOUCH==='1';
 import assert from 'node:assert/strict';
 import {launch,openPage,HERE} from './oracle/lib.mjs';
 const dir = process.env.SHOTS;
@@ -11,13 +12,13 @@ const shot = async name => {
   await p.evaluate(()=>document.fonts.ready.then(()=>true));
   await p.screenshot({path:dir+'/'+name+'.png'});
 };
-const view = width => p.setViewport({width,height:920});
+const view = width => p.setViewport(touch?{width:width>900?390:width,height:844,hasTouch:true,isMobile:true}:{width,height:920});
 const load = async name => {
   console.log(name);
   await p.evaluate(a=>PFImport.apply(a),JSON.parse(fs.readFileSync(HERE+'/actors/'+name+'.json')));
   await p.evaluate(()=>{switchTab('spells');document.querySelector('#right-content').scrollTop=0;});
 };
-const click = sel => p.click(sel);
+const click = sel => touch?p.tap(sel):p.click(sel);
 const count = sel => p.$$eval(sel,rows=>rows.length);
 const active = () => p.$eval('.spell-subtab.active',t=>t.id || t.dataset.tab);
 const rank = '#spell-ranks-container [data-rank="1"] ';
@@ -29,6 +30,11 @@ const saveLoad = ()=>p.evaluate(()=>{
 });
 try {
   await view(1400);
+  if(touch) {
+    await p.waitForFunction(()=>typeof catalogsReady==='function');
+    await p.evaluate(()=>selectMode('player'));
+    await p.waitForFunction(()=>catalogsReady() && _loadComplete,{timeout:120000});
+  }
   await load('bard-01');
   assert.equal(await active(),'spell-subtab-class');
   assert.equal(await count('#spells-cantrip .ps-pick'),5);
@@ -37,18 +43,27 @@ try {
   await click(rank+'.ps-pick.empty');
   await search('so othe');
   await click(option('soothe')+'.ps-option');
+  if(touch){
+    await p.waitForSelector('.ps-choice.selected+.ps-preview',{visible:true,timeout:3000});
+    await click(option('soothe')+'.ps-option');
+    assert.ok(await p.$eval('.picker-apply',b=>b.disabled));
+    await click(option('soothe')+'.ps-option');
+  }
   await click('.picker-apply');
   assert.equal(await p.evaluate(()=>state.preparedSpells[1][0]),'soothe');
   await click(rank+'.ps-cast');
   assert.equal(await count(rank+'.ps-pip.spent'),1);
+  if(touch) await p.$eval('#right-content',n=>n.scrollTop=0);
   await shot('bard');
   await click(rank+'.ps-cast');
   assert.equal(await count(rank+'.ps-cast:enabled'),0);
   await click(rank+'.ps-pip.spent');
   assert.equal(await count(rank+'.ps-cast:enabled'),2);
-  await click('#spell-subtab-focus');
+  if(!touch) await click('#spell-subtab-focus');
+  else await p.waitForSelector('#spell-content-focus .ps-band',{visible:true,timeout:3000});
   await shot('focus');
-  await click('#spell-subtab-ritual');
+  if(!touch) await click('#spell-subtab-ritual');
+  else await p.waitForSelector('#spell-content-ritual .ps-band',{visible:true,timeout:3000});
   await load('Q-wizard-prep');
   assert.equal(await active(),'spell-subtab-class');
   assert.equal(await count(rank+'.ps-pip'),0);
@@ -80,7 +95,7 @@ try {
   assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.ps-choice')].every(n=>_wizardCurriculumSet().has(n.dataset.id))));
   await click('#modal-overlay .btn-cancel');
   await load('S-cleric-prep');
-  await click('#spell-subtab-font');
+  if(!touch) await click('#spell-subtab-font');
   assert.equal(await count('#divine-font-body .ps-line'),await p.evaluate(()=>getDivineFontSlots()));
   await click('#divine-font-body .ps-cast');
   assert.equal(await p.evaluate(()=>state.divineFontUsed),1);
@@ -100,7 +115,8 @@ try {
     window.print=orig;
     return parts;
   });
-  assert.deepEqual(printed,[await p.evaluate(()=>getDivineFontSlots()),1]);
+  if(touch) {assert.ok(printed[0]>await p.evaluate(()=>getDivineFontSlots()));assert.equal(printed[1],1);}
+  else assert.deepEqual(printed,[await p.evaluate(()=>getDivineFontSlots()),1]);
   await p.evaluate(()=>{resetUsedSpellSlots();renderSpells();});
   assert.equal(await count('#divine-font-body .ps-line.spent'),0);
   await p.evaluate(()=>{clearDivineFont();switchSpellSubtab('font');});
@@ -114,29 +130,34 @@ try {
   await click(rank+'.ps-cast');
   await shot('sorcerer');
   await load('M-sorcerer-bard');
-  await click('.ps-extra-tab');
-  assert.equal(await active(),'extra-bard');
+  if(!touch) await click('.ps-extra-tab');
+  if(!touch) assert.equal(await active(),'extra-bard');
+  else await p.waitForSelector('.ps-extra .ps-band',{visible:true,timeout:3000});
   await shot('dedication');
   assert.ok(await count('.ps-extra .ps-pick')>0);
   await click('.ps-extra .ps-pick');
   await click('.ps-choice .ps-option');
   await click('.picker-apply');
-  assert.equal(await active(),'extra-bard');
+  if(!touch) assert.equal(await active(),'extra-bard');
+  else await p.waitForSelector('.ps-extra .ps-band',{visible:true,timeout:3000});
   assert.ok(await p.evaluate(()=>state.extraCasters.bard.cantrips[0].id));
   await view(960);
   await shot('compact');
   assert.ok(await p.evaluate(()=>{const host=document.querySelector('#right-content');return host.scrollWidth<=host.clientWidth+1;}));
   await view(850);
-  await p.waitForSelector('#btn-memorize-spells',{visible:true,timeout:3000});
-  assert.equal(await count('.ps-extra'),0);
-  await view(1280);
-  await p.waitForSelector('.ps-extra-tab',{visible:true,timeout:3000});
+  await p.waitForSelector('.ps-extra .ps-band',{visible:true,timeout:3000});
+  assert.equal(await count('.ps-extra'),1);
+  assert.equal(await count('#btn-memorize-spells'),0);
+  if(!touch) {
+    await view(1280);
+    await p.waitForSelector('.ps-extra-tab',{visible:true,timeout:3000});
+  } else await view(390);
   await load('A-fighter');
   assert.equal(await active(),'spell-subtab-ritual');
   assert.equal(await count('#spell-ranks-container .ps-line'),0);
   await shot('ritual');
   assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
-  console.log('PASS PC 주문');
+  console.log(touch?'PASS 모바일 주문':'PASS PC 주문');
 } catch(e) {
   console.log(log.slice(-5),await p.evaluate(()=>[modalType,document.querySelector('#modal-title').textContent,document.querySelector('#modal-options').innerText.slice(0,100)]));
   await shot('error');

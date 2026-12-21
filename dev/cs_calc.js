@@ -676,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.367').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.368').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2510,6 +2510,7 @@ function recalcPerc() {
   const _S = _core();
   if (_S) {
     const pe = document.getElementById('val-perc'), ie = document.getElementById('val-init');
+    _paintStat(document.getElementById('mobile-perception'), _S.perception);
     _paintStat(pe, _S.perception); if (pe) pe.dataset.bonusPicks = '[]';
     _paintStat(ie, _S.initiative || _S.perception); if (ie) ie.dataset.bonusPicks = '[]';
     return;

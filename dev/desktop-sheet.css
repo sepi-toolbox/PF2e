@@ -152,11 +152,11 @@
   #app-layout #panel-spells .spell-teml .teml {height:20px;width:18px}
   #app-layout #right-content #panel-spells .spell-header-bar {flex-wrap:wrap}
   #app-layout #right-content :is(.weapon-card-header,.weapon-card-body) {padding-inline:9px}
-  #app-layout #panel-equip #gear-tools .mobile-only {display:none}
+  #app-layout #panel-equip #gear-tools .mobile-only,#sheet-skills .mobile-only {display:none}
   #app-layout #panel-feats .feat-column .feat-entry:focus-within {overflow:visible}
   #app-layout #panel-feats .feat-column:not(:has(.feat-entry)) {display:none}
   #app-layout #panel-feats:not(:has(#feat-choices .feat-entry)) #feat-features {grid-column:2}
-  #app-layout #right-content :is(.weapon-top,.equip-topbar,.spell-header-bar,.action-query,.pet-commands) button {letter-spacing:0}
+  #app-layout #right-content :is(.weapon-top,.equip-topbar,.spell-header-bar,.action-query) button {letter-spacing:0}
 
 
   #app-layout #panel-about.active {display:block}
@@ -194,7 +194,6 @@
   #app-layout #panel-feats .feat-detail {padding:6px 10px;font-size:var(--pc-font);overflow-wrap:anywhere}
   #app-layout #panel-feats .feat-detail img {max-width:100%}
   #action-tools {display:block}
-  #action-filter-bar {display:none!important}
   .action-checks,.action-query {margin:auto;max-width:580px;display:grid;gap:4px;grid-template-columns:repeat(6,minmax(0,1fr))}
   .action-checks label {display:flex;gap:5px;align-items:center;min-height:24px;cursor:pointer;font-size:var(--pc-font)}
   .action-checks .action-glyph {font-size:17px;color:var(--wine)}
@@ -234,7 +233,7 @@
   #sheet-paper :is(.feat-entry,.weapon-card,.pc-action) {break-inside:avoid;border-bottom:1px solid #bbb!important;padding:6px}
   #sheet-paper .action-kind {float:right}
 }
-@media screen and (min-width:901px) {
+@media screen {
   #app-layout #future-plan {display:block}
   #app-layout #future-plan .growth-slot-body {display:grid;align-content:center;gap:2px;align-self:stretch;background:none;border:0;font:inherit;text-align:left;padding:2px;cursor:pointer}
   #app-layout #future-plan .growth-slot-body:disabled {cursor:default}
