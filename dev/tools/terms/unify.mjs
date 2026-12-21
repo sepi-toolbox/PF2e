@@ -22,7 +22,7 @@ const rules = RULES.filter(r => !ONLY.length || ONLY.includes(r.id)).map(r => ({
   enRe: r.en ? new RegExp(r.en, r.enFlags == null ? 'i' : r.enFlags) : null,
   enNotRe: r.enNot ? new RegExp(r.enNot, r.enFlags == null ? 'i' : r.enFlags) : null,
   koNotRe: r.koNot ? new RegExp(r.koNot) : null,
-  scope: new Set(r.scope || (r.en ? ['desc', 'name', 'derived'] : ['desc', 'name', 'derived', 'glossary', 'ui'])),
+  scope: new Set([...(r.scope || (r.en ? ['desc', 'name', 'derived'] : ['desc', 'name', 'derived', 'glossary', 'ui'])), ...(((r.scope || ['desc']).includes('desc')) ? ['trait'] : [])]),
   st: { docs: 0, hits: 0, samples: [] },
 }));
 const strip = s => String(s || '').replace(/<[^>]+>/g, ' ');
@@ -135,11 +135,32 @@ if (SCOPE.has('derived')) {
     writeJSON(file, text, j);
   }
 }
+// ── 특성 설명표 (cs_data.js TRAIT_DB): Foundry 시스템 en.json의 TraitDescription*과 짝지어 영어 조건을 본다
+if (SCOPE.has('desc')) {
+  const EN_LANG = process.env.HOME + '/Library/Application Support/FoundryVTT/Data/systems/pf2e/lang/en.json';
+  if (fs.existsSync(EN_LANG)) {
+    const P = JSON.parse(fs.readFileSync(EN_LANG, 'utf8')).PF2E;
+    const file = 'cs_data.js'; const text = fs.readFileSync(file, 'utf8');
+    const i = text.indexOf('[', text.indexOf('const TRAIT_DB')); const j = text.indexOf('\n];', i) + 2;
+    const src = text.slice(i, j); const arr = JSON.parse(src);
+    if (JSON.stringify(arr, null, 2) !== src) throw new Error('TRAIT_DB 형식이 JSON.stringify(…, 2)와 다름');
+    const pascal = id => String(id).replace(/-\d+$|-d\d+$/, '').split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('');
+    for (const t of arr) {
+      if (!t.desc) continue;
+      const en = P['TraitDescription' + pascal(t.id)] || P['TraitDescription' + pascal(t.name_en || '')] || null;
+      t.desc = applyRules(t.desc, en == null ? null : en + ' ' + (t.name_en || ''), 'trait', 'TRAIT_DB/' + t.id);
+    }
+    const out = text.slice(0, i) + JSON.stringify(arr, null, 2) + text.slice(j);
+    if (out !== text) { changedFiles.push(file + ' (TRAIT_DB)'); if (APPLY) fs.writeFileSync(file, out); }
+  }
+}
 // ── 화면 문구 (영어 조건 없는 규칙만, 한글이 든 부분만 바뀐다)
 if (SCOPE.has('ui')) {
   for (const file of UI) {
     const text = fs.readFileSync(file, 'utf8');
-    const out = text.split('\n').map((line, i) => /[가-힣]/.test(line) ? applyRules(line, null, 'ui', `${file}:${i + 1}`) : line).join('\n');
+    // 한글 문자열을 비교·매핑하는 코드 줄(옛 표기 읽기 등)은 건드리지 않는다
+    const KEEP = /[=!]==\s*'[^']*[가-힣]|'[^']*[가-힣][^']*'\s*:\s*'[a-z][a-z-]*'|용어:유지/;
+    const out = text.split('\n').map((line, i) => /[가-힣]/.test(line) && !KEEP.test(line) ? applyRules(line, null, 'ui', `${file}:${i + 1}`) : line).join('\n');
     if (out !== text) { changedFiles.push(file); if (APPLY) fs.writeFileSync(file, out); }
   }
 }

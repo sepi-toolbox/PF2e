@@ -1827,7 +1827,7 @@ function renderGrowthPlan() {
           const choice = (state.classSkillChoices || [])[gi];
           const _sel = grp.includes(choice) ? choice : null;
           const _sk = _sel && typeof SKILLS !== 'undefined' ? SKILLS.find(s => s.id === _sel) : null;
-          _gears += PFUI.counter(_sel ? 0 : 1, '클래스 스킬', 'Class Skill', `growthPickClassSkill(${gi})`, !!_sel, _sk ? _sk.name : null);
+          _gears += PFUI.counter(_sel ? 0 : 1, '클래스 기술', 'Class Skill', `growthPickClassSkill(${gi})`, !!_sel, _sk ? _sk.name : null);
         });
         if (state.selectedClass && state.selectedClass.deity_skill) {
           // 신격 기술은 선택 항목이 아니라 신격이 자동으로 정함 → 부여 기술을 캡션으로 표시, 클릭=안내.
@@ -2229,7 +2229,7 @@ function growthPickClassSkill(gi) {
   const grp = (cls.choice_skill_groups || [])[gi]; if (!grp || !grp.length) return;
   const cur = (state.classSkillChoices || [])[gi] || '';
   _openChoicePicker({
-    title: '클래스 스킬 선택',
+    title: '클래스 기술 선택',
     modalType: 'class-skill-pick',
     hint: '이 클래스가 훈련시키는 기술을 하나 고르세요(택1).',
     options: grp.map(id => {

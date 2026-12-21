@@ -4,7 +4,7 @@
 //   en 이 없는 규칙은 뜻이 하나뿐인 말이라 영어 없이도(용어집·화면 문구까지) 바꾼다.
 //   josa:false 면 뒤 조사를 고치지 않는다(받침이 안 바뀌는 경우 등).
 const NB = '(?<![가-힣])';     // 앞이 한글이 아님(낱말 시작)
-const JE = '(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|으로|로|의|에|에게|도|만|이나|나|이며|며|이고|고|처럼|보다)(?![가-힣]))';  // 뒤가 끝·조사
+const JE = '(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|으로|로|의|에|에게|도|만|이나|나|이며|며|이고|고|처럼|보다|에서|입니다|이다|이라|이란|까지|부터|마다|으로써|로써|이라면|라면)(?![가-힣]))';  // 뒤가 끝·조사
 export const RULES = [
   // ── 기술·감각
   { id: 'darkvision', ko: '암흑 시야', from: NB + '암시야', to: '암흑 시야' },
@@ -24,7 +24,7 @@ export const RULES = [
   { id: 'arcana-bisul', ko: '주문학', from: NB + '비술(?=( ?(기술|판정|DC|숙련))|[,·]| 또는| 혹은)', to: '주문학', en: '\\bArcana\\b', enFlags: '' },
   { id: 'intimidation', ko: '위협', from: NB + '협박(?= ?(기술|판정|DC|숙련))', to: '위협', en: '\\bIntimidation\\b', enFlags: '' },
   // ── 규칙 용어
-  { id: 'flat-check', ko: '플랫 판정', from: NB + '(?:단순|평|평면|평탄) ?판정', to: '플랫 판정', en: '\\bflat check' },
+  { id: 'flat-check', ko: '플랫 판정', from: NB + '(?:단순|평|평면|평탄|고정|운) ?판정', to: '플랫 판정', en: '\\bflat\\b' },
   { id: 'class-dc', ko: '클래스 DC', from: NB + '직업 ?DC', to: '클래스 DC' },
   { id: 'bulk', ko: '부피', from: NB + '벌크', to: '부피', enNot: '\\bbulky\\b' },
   { id: 'focus-point', ko: '집중 점수', from: NB + '(?:포커스 ?(?:포인트|점수)|집중점' + JE + ')', to: '집중 점수' },
@@ -60,7 +60,7 @@ export const RULES = [
   { id: 'creature', ko: '크리처', from: '(?<![무미괴])생물(?:체)?(?!학)', to: '크리처', en: '\\bcreatures?\\b', enNot: '\\b(organisms?|living things?|life ?forms?)\\b' },
   { id: 'creature-being', ko: '크리처', from: NB + '생명체', to: '크리처', en: '\\bcreatures?\\b', enNot: '\\b(beings?|organisms?|living things?|life ?forms?)\\b' },
   { id: 'creature-typo', ko: '크리처', from: '크리쳐', to: '크리처' },
-  { id: 'perception', ko: '지각', from: NB + '감지(?=( ?(판정|DC|수정치|숙련|보너스|페널티|굴림))|\\(Perc|[,·] ?(곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식|내성|인내|반사|의지)| 또는 (곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식))', to: '지각', en: '\\bPerception\\b', enFlags: '' },
+  { id: 'perception', ko: '지각', from: NB + '감지(?=( ?(판정|DC|수정치|숙련|보너스|페널티|굴림))|\\(Perc|[,·] ?(곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식|내성|인내|반사|의지)| 또는 (곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식))', to: '지각', en: '\\bPerception\\b|\\[perception', enFlags: '' },
   { id: 'stride-verb', ko: '보폭 행동을 하', from: NB + '스트라이드(?=하)', to: '보폭 행동을 ', en: '\\bStrides?\\b', enFlags: '' },
   { id: 'step-verb', ko: '걸음 행동을 하', from: NB + '(?:발놀림|스텝)(?=하)', to: '걸음 행동을 ', en: '\\bSteps?\\b', enFlags: '' },
   { id: 'stride', ko: '보폭', from: NB + '스트라이드', to: '보폭', en: '\\bStrides?\\b', enFlags: '' },
@@ -110,6 +110,31 @@ export const RULES = [
   { id: 'uncommon', ko: '특이', from: NB + '비일상', to: '특이' },
   { id: 'difficult-terrain', ko: '어려운 지형', from: NB + '(?:(?:상급|극한|고급) )?험지', to: m => (/^(상급|극한|고급)/.test(m) ? '상급 ' : '') + '어려운 지형', en: '\\bdifficult terrain\\b' },
   { id: 'reach', ko: '도달', from: NB + '리치(?= 특성| 없음|가 없는)', to: '도달', en: '\\breach\\b' },
+  // 기술 이름 — "X 기능" → "X 기술", 변형(공예·의술·외교술…) → 정본. 기술 문맥에서만.
+  { id: 'skill-gineung', ko: '기술', from: NB + '(곡예|주문학|운동|제작|공예|기만|외교|위협|의학|의술|자연학|자연|오컬티즘|공연|종교학|종교|사회|은신|생존|도둑질|절도|지식) 기능' + JE, to: '$1 기술', en: '\\b(?:skill|Lore)' },
+  { id: 'skill-variant', ko: '기술 이름', from: NB + '(속임수|교섭|의술|공예|절도|은밀|연기|사회학|위협술|외교술|생존술|운동술|은신술|기만술|사회술|곡예술|의학술|공연술|제작술|도둑기술|비전|신비|종교|자연)(?=\\((?:숙련|전문가|달인|전설)\\)| 기술(?! 재주)(?=$|[^가-힣]|(?:과|와|에|을|이|은|도|의|로|으로|만|이나)(?![가-힣]))| 판정| DC \\d|(?:과|와) [가-힣]+ ?(?:지식|기술)에|(?:, | 또는 |과 |와 |이나 )(?:곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|은신술|도둑질)(?![가-힣]{2}))', koNot: '속임수, 기만', to: (m, v) => ({ 속임수:'기만', 교섭:'외교', 의술:'의학', 공예:'제작', 절도:'도둑질', 은밀:'은신', 연기:'공연', 사회학:'사회', 위협술:'위협', 외교술:'외교', 생존술:'생존', 운동술:'운동', 은신술:'은신', 기만술:'기만', 사회술:'사회', 곡예술:'곡예', 의학술:'의학', 공연술:'공연', 제작술:'제작', 도둑기술:'도둑질', 비전:'주문학', 신비:'오컬티즘', 종교:'종교학', 자연:'자연학' })[v], en: '\\b(?:Acrobatics|Arcana|Athletics|Crafting|Deception|Diplomacy|Intimidation|Medicine|Nature|Occultism|Performance|Religion|Society|Stealth|Survival|Thievery)\\b' },
+  // 링크 라벨을 벗기다 남은 "X(X)" 중복, "판정나" 조사, "자유 상승"
+  { id: 'dup-paren', ko: '(중복 괄호)', from: NB + '([가-힣]+(?: [가-힣]+)?)\\(\\1\\)', to: '$1', koNot: '시장에 내다 팔', scope: ['desc'] },
+  { id: 'pangjeong-na', ko: '판정이나', from: '판정나(?= )', to: '판정이나', josa: false, scope: ['desc'] },
+  { id: 'free-boost', ko: '자유 능력치 증강', from: NB + '자유 상승', to: '자유 능력치 증강', en: '\\bfree\\b' },
+  // 직역어 — 액션·리액션·인터랙트·트리거·속성 수정자·번성 (PF2e-KR에서 온 특성 설명·효과 설명에 많다)
+  { id: 'flourish-w', ko: '과시', from: NB + '번성(?= ?(?:액션|행동|특성))', to: '과시', en: '\\bflourish' },
+  { id: 'interact-action', ko: '상호작용 행동', from: NB + '(?:인터랙트|상호 ?작용) (?:액션|행동)', to: '상호작용 행동', en: '\\bInteract' },
+  { id: 'reaction-w', ko: '반응', from: NB + '리액션' + JE, to: '반응', en: '\\breactions?\\b' },
+  { id: 'action-digit', ko: 'N행동', from: '(?<![가-힣\\d])([123])-?액션', to: '$1행동', en: '\\bactions?\\b' },
+  { id: 'action-w', ko: '행동', from: NB + '액션' + JE, to: '행동', en: '\\bactions?\\b' },
+  { id: 'trigger-ing', ko: '발동시킨', from: NB + '트리거(?:링(?:한|하는|된)?|한|하는)(?= )', to: '발동시킨', en: '\\btrigger' },
+  { id: 'trigger-w', ko: '발동 조건', from: NB + '트리거(?=(?:이|가|을|를|은|는|에|의|로|와|과)(?![가-힣]))', to: '발동 조건', en: '\\btrigger' },
+  { id: 'trigger-adj', ko: '발동시킨', from: NB + '트리거(?= (?:크리처|대상|적|공격|주사위|피해|유형|효과|행동|판정))', to: '발동시킨', en: '\\btrigger' },
+  { id: 'attr-mod', ko: '수정치', from: NB + '(근력|민첩|건강|지능|지혜|매력|정신) (?:속성|능력치?) 수정(?:자|치)', to: '$1 수정치', en: '\\b(?:attribute|ability|modifier)' },
+  { id: 'attr-mod2', ko: '능력치 수정치', from: NB + '(?:속성|능력) 수정(?:자|치)', to: '능력치 수정치', en: '\\b(?:attribute|ability) modifier' },
+  { id: 'skill-seukil', ko: '기술', from: NB + '스킬' + JE, to: '기술', en: '\\bskills?\\b' },
+  { id: 'pangjeong-yeot', ko: '판정이었', from: '판정였', to: '판정이었', josa: false, scope: ['desc'] },
+  // 특성 설명표 전용 — 규칙 문장이라 '생물'은 거의 항상 creature (해양·수중 생물 같은 일반어는 뺀다)
+  { id: 'creature-trait', ko: '크리처', from: '(?<![가-힣]|해양 |수중 |바다 )생물(?![가-힣]{2}|학|체|군)', to: '크리처', scope: ['trait'] },
+  { id: 'darkvision-trait', ko: '암흑 시야', from: NB + '어둠 ?시야', to: '암흑 시야', scope: ['trait', 'desc'] },
+  { id: 'lowlight-yakgwang', ko: '저조도 시야', from: NB + '약광 ?시야', to: '저조도 시야', scope: ['trait', 'desc'] },
+  { id: 'cold-iron', ko: '냉철', from: NB + '(?:차가운 철|콜드 ?아이언)', to: '냉철', en: '\\bcold[- ]iron' },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
   { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];

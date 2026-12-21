@@ -58,8 +58,8 @@
 <div class="modal-overlay hidden" id="lore-modal"><div class="modal"><div class="modal-header"><h2 style="flex:1;">지식 Lore</h2></div><div class="modal-body" style="display:block;"><input id="lore-add-name"><div id="lore-modal-list"></div><div id="lore-modal-empty"></div></div></div></div>
 
 <div id="boot-status" style="color:#fff;font:12px monospace;padding:8px;"></div>
-<link rel="stylesheet" href="pf-ui.css?v=0.377">
-<script src="pf-ui.js?v=0.377"></script>
+<link rel="stylesheet" href="pf-ui.css?v=0.378">
+<script src="pf-ui.js?v=0.378"></script>
 <!-- 앱 스크립트 (Firebase SDK·auth 제외) -->
 <script src="equipment_db.js"></script>
 <script src="class_features_db.js"></script>
@@ -699,7 +699,7 @@ async function runFlow(flow, Q){
       assert('1.data-parsed', _grp.length === 1 && _grp[0].indexOf('acrobatics') >= 0 && _grp[0].indexOf('athletics') >= 0, 'choice_skill_groups=' + JSON.stringify(_grp));
       renderGrowthPlan();
       var _gp = function(){ return (document.getElementById('growth-plan')||{}).innerHTML || ''; };
-      assert('2.gauge-rendered', _gp().indexOf('클래스 스킬') >= 0, '빌더에 「클래스 스킬」 게이지');
+      assert('2.gauge-rendered', _gp().indexOf('클래스 기술') >= 0, '빌더에 「클래스 기술」 게이지');
       // 선택 시뮬레이션(피커 onSelect가 하는 일): athletics 선택
       state.classSkillChoices = state.classSkillChoices || [];
       state.classSkillChoices[0] = 'athletics';
@@ -719,7 +719,7 @@ async function runFlow(flow, Q){
       state.growth[1].skillTraining = [];
       // 재렌더 후에도 게이지 유지 + athletics 복원
       state.classSkillChoices[0] = 'athletics'; recalcAll(); renderGrowthPlan();
-      assert('5.persists', _gp().indexOf('클래스 스킬') >= 0 && parseInt((document.getElementById('sk-prof-athletics')||{}).value||'0') >= 2, 'ok');
+      assert('5.persists', _gp().indexOf('클래스 기술') >= 0 && parseInt((document.getElementById('sk-prof-athletics')||{}).value||'0') >= 2, 'ok');
 
     } else {
       assert('unknown-flow', false, 'flow='+flow);

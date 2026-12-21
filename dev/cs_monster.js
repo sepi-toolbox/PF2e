@@ -59,7 +59,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.377';
+  const _IIMG_VER = '0.378';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',
@@ -428,7 +428,7 @@
 
   // ─── 스탯블록 HTML 렌더 (FVTT 양피지 카드 스타일) ───────────────
   function renderStatBlock(id){
-    const c = getCreature(id); if(!c) return '<div class="mon-empty">생물을 찾을 수 없습니다.</div>';
+    const c = getCreature(id); if(!c) return '<div class="mon-empty">크리처를 찾을 수 없습니다.</div>';
     const v = view(id), sys = c.system||{}, e=_koOf(c);
     const imm=(sys.attributes?.immunities||[]).map(x=>_resName(x.type));
     const res=(sys.attributes?.resistances||[]).map(x=>`${_resName(x.type)}${x.value!=null?' '+x.value:''}`);
@@ -442,7 +442,7 @@
     h+=`<div class="mon-head">`;
     h+= _ico?`<img class="mon-portrait" src="${_ico}" alt="" loading="lazy">`:`<div class="mon-portrait mon-portrait-ph"><pf-icon name=paw></pf-icon></div>`;
     h+=`<div class="mon-titles"><div class="mon-name">${_esc(v.name.ko)}</div><div class="mon-en">${_esc(v.name.en)}</div></div>`;
-    h+=`<div class="mon-lv"><span>생물</span><b>${v.level}</b></div>`;
+    h+=`<div class="mon-lv"><span>크리처</span><b>${v.level}</b></div>`;
     h+=`</div>`;
 
     h+=`<div class="mon-body">`;
