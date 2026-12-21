@@ -1,4 +1,4 @@
-// 규칙 대장: 보유 6권의 재주·클래스 특성·유산을 하나씩 표본 캐릭터에 얹어 보고, 계산 코어가 그 규칙을 어떻게 다뤘는지 적는다.
+// 규칙 대장: 보유 6권의 재주·클래스 특성·유산·장비를 하나씩 표본 캐릭터에 얹어 보고, 계산 코어가 그 규칙을 어떻게 다뤘는지 적는다.
 //   → data/derived/rule_ledger.json  { note, summary, kinds:[{key, why, count, items[]}], unresolved:[…], items:{ <slug>: {…} } }
 //   "처리하지 못한 규칙은 버리지 않고 남긴다"는 재설계 원칙의 장부다. 앱은 이 파일을 읽지 않는다(검토용).
 //
@@ -58,11 +58,26 @@ for (const x of feats.concat(heritages)) {
   sum.applied += rec.applied; sum.conditional += rec.conditional; sum.rollTime += rec.rollTime; sum.notSheet += rec.notSheet;
   if (us.length || ur.length || ua.length || only) items[slug] = rec;
 }
+// 장비: 6권의 장비를 하나씩 착용(투자)하거나 들게 하고 같은 방식으로 적는다. 살펴볼 것이 남은 장비만 items 에 'equipment:<slug>' 로 남긴다.
+const esum = { items: 0, withRules: 0, rules: 0, clean: 0, unsupported: 0, unresolved: 0, error: 0 };
+if (!only) for (const x of J('data/store/equipment.json')) {
+  if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
+  const slug = x.system.slug; if (!slug) continue; esum.items++;
+  const n = (x.system.rules || []).length; if (!n) continue; esum.withRules++; esum.rules += n;
+  const doc = docFor('fighter'); const held = x.type === 'weapon' || x.type === 'shield' || /held/.test((x.system.usage && x.system.usage.value) || '');
+  doc.inventory.items.push({ slug, type: x.type, qty: 1, carry: held ? 'held' : 'worn', hands: held ? 1 : 0, invested: true });
+  let S; try { S = C.derive(doc); } catch (e) { esum.error++; items['equipment:' + slug] = { name: x.name, type: x.type, error: String(e && e.message || e).slice(0, 160) }; continue; }
+  const mine = e => e.item === slug, us = S.ledger.unsupported.filter(mine), ur = S.ledger.unresolved.filter(mine);
+  if (us.length) esum.unsupported++; if (ur.length) esum.unresolved++; if (!us.length && !ur.length) { esum.clean++; continue; }
+  items['equipment:' + slug] = { name: x.name, type: x.type, rules: n, unsupported: us.map(e => e.key + (e.why ? ' · ' + e.why : '')), unresolved: ur.map(e => e.key + ' → ' + e.ref) };
+}
+sum.equipment = esum;
 const kindList = Object.values(kinds).sort((a, b) => b.count - a.count), unresList = Object.values(unres).sort((a, b) => b.count - a.count);
 if (!only) fs.writeFileSync(path.join(DEV, 'data/derived/rule_ledger.json'), JSON.stringify({ note: '규칙 대장. tools/build_ledger.mjs 가 만든다. 앱은 읽지 않는다. items 에는 살펴볼 것이 남은 항목만 적는다.', summary: sum, kinds: kindList, unresolved: unresList, items: Object.fromEntries(Object.keys(items).sort().map(k => [k, items[k]])) }, null, 1) + '\n');
 console.log(`6권 재주·특성·유산 ${sum.items}개 · 규칙이 있는 것 ${sum.withRules}개(규칙 ${sum.rules}개)`);
 console.log(`  남김없이 다룬 항목 ${sum.clean} · 모르는 규칙이 있는 항목 ${sum.unsupported} · 가리키는 것을 못 찾은 항목 ${sum.unresolved} · 답할 후보가 없는 선택이 남은 항목 ${sum.unanswered} · 오류 ${sum.error}`);
 console.log(`  규칙 수: 조건부 ${sum.conditional} · 굴림 때 ${sum.rollTime} · 모름 ${sum.unsupportedRules} · 못 찾음 ${sum.unresolvedRules}  (반영·시트 밖은 규칙 하나가 여러 번 세어질 수 있어 항목별 값만 참고)`);
+if (!only) console.log(`6권 장비 ${esum.items}개 · 규칙이 있는 것 ${esum.withRules}개(규칙 ${esum.rules}개) · 남김없이 다룬 것 ${esum.clean} · 모르는 규칙 ${esum.unsupported} · 못 찾음 ${esum.unresolved} · 오류 ${esum.error}`);
 if (process.argv.includes('--list') || only) {
   console.log('== 모르는 규칙'); for (const k of kindList) console.log('  ' + String(k.count).padStart(4), k.key.padEnd(22), (k.why || '').padEnd(40), k.items.slice(0, 5).join(', '));
   console.log('== 못 찾은 것'); for (const k of unresList) console.log('  ' + String(k.count).padStart(4), k.key.padEnd(22), k.items.slice(0, 6).join(', '));

@@ -14,7 +14,16 @@
   "rollTime": 511,
   "notSheet": 3761,
   "unsupportedRules": 0,
-  "unresolvedRules": 12
+  "unresolvedRules": 12,
+  "equipment": {
+   "items": 1278,
+   "withRules": 267,
+   "rules": 456,
+   "clean": 267,
+   "unsupported": 0,
+   "unresolved": 0,
+   "error": 0
+  }
  },
  "kinds": [],
  "unresolved": [
