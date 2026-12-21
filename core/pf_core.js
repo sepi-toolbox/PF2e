@@ -262,7 +262,15 @@
     const opts = choiceOptions(A, inst, rule, C);
     if (v == null && B.exemplar && opts && inst.slug === B.subclass) { const o = opts.find(x => (x.value && typeof x.value === 'object' ? x.value.slug : x.value) === B.exemplar); if (o) take(o.value, 'app'); }   // 빌더의 표본 칸
     const skillList = opts && opts.length && opts.every(o => SKILLS[o.value]);
-    if (v == null && inst.type === 'class' && skillList && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; take(B.answers.classSkills[A._clsSkillIdx++], 'app'); }
+    if (inst.type === 'class' && skillList) {
+      // 직접 답한 그룹도 자리를 유지한다. 다른 클래스에서 남은 기술은 미선택으로 처리한다.
+      const index = A._clsSkillIdx || 0;
+      A._clsSkillIdx = index + 1;
+      const allowed = id => opts.some(o => o.value === id);
+      if (v != null && !allowed(v)) { v = null; how = null; }
+      const skills = B.answers && B.answers.classSkills;
+      if (Array.isArray(skills) && allowed(skills[index])) take(skills[index], 'app');
+    }
     if (v == null && inst.type === 'background' && skillList && B.answers && opts.some(o => o.value === B.answers.backgroundSkill)) take(B.answers.backgroundSkill, 'app');
     if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { const lv = legacyValue(A, inst, rule, inst.legacyChoice); if (lv != null) { inst._legacyUsed = true; take(lv, 'legacy'); } }
     if (v == null && opts && opts.length === 1) take(opts[0].value, 'single');
