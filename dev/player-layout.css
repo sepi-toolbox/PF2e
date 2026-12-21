@@ -17,6 +17,13 @@
 #panel-feats .feat-detail {color:var(--text);font-size:13px}
 .growth-gear-row {gap:6px}
 .growth-gear {flex-basis:min(92px,calc((100% - 12px) / 3));min-width:0}
+.quick-check {
+  display:inline-flex;order:-3;width:19px;height:21px;flex:none;padding:0;cursor:pointer;
+  border:none;background:var(--text2);opacity:.75;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' d='m12 1 10 6v10l-10 6-10-6V7zM12 1v5L5 16h14L12 6 2 7l3 9-3 1m3-1 7 7 7-7 3 1m-3-1 3-9-10-1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.quick-check:hover, .quick-check:focus-visible {background:var(--accent);opacity:1;transform:scale(1.15)}
+
 @media (min-width:901px) {
   /* 왼쪽은 성장 계획, 위는 시트 요약. 각 목록은 따로 스크롤한다. */
   #app-layout {
@@ -96,12 +103,6 @@
   .sheet-saves .pbr .stat-label span {font-size:10px;color:var(--text2)}
   #sheet-checks #sheet-perception .pbr:has(#val-classdc) {padding-left:30px}
   #sheet-checks #initiative-roll {padding-left:30px}
-  .quick-check {
-    display:inline-flex;order:-3;width:19px;height:21px;flex:none;padding:0;cursor:pointer;
-    border:none;background:var(--text2);opacity:.75;
-    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='black' stroke-width='1.6' stroke-linejoin='round' d='m12 1 10 6v10l-10 6-10-6V7zM12 1v5L5 16h14L12 6 2 7l3 9-3 1m3-1 7 7 7-7 3 1m-3-1 3-9-10-1'/%3E%3C/svg%3E") center / contain no-repeat;
-  }
-  .quick-check:hover, .quick-check:focus-visible {background:var(--accent);opacity:1;transform:scale(1.15)}
   #sheet-checks .pbr:has(.quick-check) {gap:6px}
   #sheet-perception .pbr:has(#val-classdc),#sheet-checks #initiative-roll {gap:6px}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:12px}
@@ -159,7 +160,6 @@
   #sheet-checks .pbr {padding-inline:1px}
 }
 @media (max-width:900px) {
-  .quick-check {display:none}
   #right-tabs .tab[data-tab="growth"] {order:-3}
   #right-tabs .tab[data-tab="about"] {order:-2}
   #right-tabs .tab[data-tab="defense"] {order:-1}

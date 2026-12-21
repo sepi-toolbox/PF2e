@@ -127,6 +127,19 @@ function _hasAncestralLongevity() {
   return _hasFeatSlug('ancestral-longevity');
 }
 
+function resetUsedSpellSlots() {
+  state.spellSlotsUsed = {};
+  if (typeof xcastRestAll === 'function') xcastRestAll();
+  state.divineFontUsed = 0;
+}
+
+function restoreSpellSlots() {
+  if (!confirm('모든 주문 슬롯을 회복할까요? 집중점과 선천 주문 사용 횟수는 유지됩니다.')) return;
+  resetUsedSpellSlots();
+  renderSpells();
+  save();
+}
+
 function applyRest() {
   if (document.getElementById('rest-hp')?.checked) {
     const conMod = Math.max(1, getMod('con'));
@@ -150,9 +163,7 @@ function applyRest() {
   }
   if (document.getElementById('rest-spells')?.checked) {
     // 주문 슬롯 사용 초기화
-    state.spellSlotsUsed = {};
-    if (typeof xcastRestAll === 'function') xcastRestAll();
-    state.divineFontUsed = 0;
+    resetUsedSpellSlots();
     // 선천 주문 사용 초기화
     state.innateSpellsUsed = {};
   }
@@ -3526,6 +3537,7 @@ function longRest() {
 let modalContext = null;
 
 function openModal(type, ctx) {
+  document.getElementById('modal-overlay')?.classList.toggle('feat-picker', type === 'feat');
   modalType = type;
   modalContext = ctx || null;
   modalSelected = null;
@@ -4274,7 +4286,7 @@ function renderOptions(data) {
 function selectOption(item, row) {
   modalSelected = item;
 
-  // Mobile accordion mode (≤700px)
+  // Mobile accordion mode (≤900px)
   if (window.innerWidth <= 900) {
     // Toggle: if same row already expanded, collapse it
     const existing = row?.nextElementSibling;
@@ -4365,7 +4377,7 @@ function selectOption(item, row) {
       if (typeof _restoreInitialChoicesUI === 'function') setTimeout(_restoreInitialChoicesUI, 0);
       // Confirm button for non-equip modals (초기 선택 UI가 있으면 자체 버튼 사용)
       const hasInitChoices = document.getElementById('modal-confirm-choice');
-      if (!hasInitChoices && modalType !== 'equip-browse' && modalType !== 'deity-pick' && modalType !== 'sanct-pick' && modalType !== 'font-pick') {
+      if (!hasInitChoices && modalType !== 'feat' && modalType !== 'equip-browse' && modalType !== 'deity-pick' && modalType !== 'sanct-pick' && modalType !== 'font-pick') {
         const confirmBtn = document.createElement('button');
         confirmBtn.textContent = '선택';
         confirmBtn.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
@@ -6397,6 +6409,7 @@ function closeModal() {
   //    페이지에 .modal/.modal-footer/.modal-close/.btn-confirm이 여러 개(#lore-modal이 DOM상 #modal-overlay보다 먼저)라
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
+  overlay.classList.remove('feat-picker');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
   const closeBtn = overlay.querySelector('#modal-overlay .modal-close');
@@ -6719,6 +6732,9 @@ let _condActiveOnly = false;    // 상태이상: 적용 중인 것만
 let _tgActiveOnly = false;      // 효과: 켜진 것만
 
 function setActionFilter(f, btn) {
+  if (f === 'all' && _isNarrowLayout()) {
+    document.querySelectorAll('#mobile-action-filters input').forEach(box => box.checked = true);
+  }
   _actionFilter = f;
   document.querySelectorAll('#action-filter-bar button.af-eco').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -6907,11 +6923,24 @@ function isGrantedAction(action) {
   return !!(action.req_feat || action.req_heritage || action.cat === 'heritage' || action._grantedBySub);
 }
 
+function mobileActionCategory(a) {
+  if (a.cat === 'activity') return a.cat_label === '탐험 활동' ? 'exploration' : 'downtime';
+  if (a.cat === 'heritage' || a.req_heritage) return 'heritage';
+  if (a.cat === 'feat' || a.req_feat) return 'feat';
+  if (a.cat === 'skill' || a.req_skill) return 'skill';
+  return 'basic';
+}
+
 function renderActions() {
   const container = document.getElementById('actions-content');
   if (!container) return;
 
   _syncActionExtraFilter();
+  const mobile = _isNarrowLayout() && !!document.getElementById('mobile-action-filters');
+  const refMode = _actionFilter === 'toggles' || _actionFilter === 'conditions';
+  document.querySelectorAll('#action-filter-bar button[data-filter]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === (mobile && !refMode ? 'all' : _actionFilter));
+  });
 
   _syncToggleDot();
   if (_actionFilter === 'toggles') { container.innerHTML = _coreTogglesHtml(); return; }
@@ -7156,7 +7185,13 @@ function renderActions() {
   // '활동' 필터 — 탐험/막간 활동(cat==='activity')만. 조우 행동과 별도 뷰로 구분.
   // 그 외 행동경제(비용) 필터 — _actionFilter 값('1'|'2'|'3'|'free'|'reaction')이 곧 a.cost.
   // '전체'는 활동 포함 전부. 활동은 cost=passive라 비용 필터엔 안 잡히고 '활동'/'전체'에서만 노출.
-  if (_actionFilter === 'activity') {
+  if (mobile) {
+    const checked = new Set(Array.from(document.querySelectorAll('#mobile-action-filters input:checked'), el => el.value));
+    const costs = ['1','2','3','free','reaction'];
+    visible = visible.filter(a => checked.has(mobileActionCategory(a)) &&
+      checked.has(costs.includes(a.cost) ? a.cost : 'activity'));
+    document.querySelector('#action-filter-bar [data-filter="all"]').classList.toggle('active', !document.querySelector('#mobile-action-filters input:not(:checked)'));
+  } else if (_actionFilter === 'activity') {
     visible = visible.filter(a => a.cat === 'activity');
   } else if (_actionFilter !== 'all') {
     visible = visible.filter(a => a.cost === _actionFilter);
@@ -7165,9 +7200,10 @@ function renderActions() {
   // Group by cat_label, separate available vs locked
   const groups = {};
   visible.forEach(a => {
-    if (!groups[a.cat_label]) groups[a.cat_label] = {available:[], locked:[]};
-    if (isActionAvailable(a)) groups[a.cat_label].available.push(a);
-    else groups[a.cat_label].locked.push(a);
+    const key = mobile ? '행동' : a.cat_label;
+    if (!groups[key]) groups[key] = {available:[], locked:[]};
+    if (isActionAvailable(a)) groups[key].available.push(a);
+    else groups[key].locked.push(a);
   });
 
   const catOrder = ['재주 행동','유산 행동','기본 행동','운동 행동','곡예 행동','은신 행동','기만 행동','외교 행동','위협 행동','의학 행동','도둑질 행동','자연 행동','생존 행동','제작 행동','공연 행동','지식 행동','탐험 활동','막간 활동'];
@@ -7179,6 +7215,7 @@ function renderActions() {
     const g = groups[label];
     const all = _actionShowLocked ? [...g.available, ...g.locked] : [...g.available];
     if (!all.length) return;
+    if (mobile) all.sort((a,b) => (a.name_ko || '').localeCompare(b.name_ko || '', 'ko'));
     html += `<div style="margin-bottom:12px;"><div class="action-group-title">${label}</div><div class="action-acc-list">`;
     all.forEach(a => {
       const avail = isActionAvailable(a);
@@ -7204,15 +7241,15 @@ function renderActions() {
       const body = `${traitsHtml ? `<div class="action-traits">${traitsHtml}</div>` : ''}`
         + `<div class="cfb-desc">${descFull || '<span style="color:var(--text2);">상세 설명이 없습니다.</span>'}</div>`
         + `${sourceHtml}${reqHtml}`;
-      // 행동 카드는 기본 펼침(cfb-open) — 클릭으로 접을 수 있음(주문·클래스특성은 기본 접힘 유지).
+      // PC에서는 설명도 함께 보여 주고 모바일에서는 선택한 행동만 펼친다.
       html += `<div class="cfb-card action-acc${granted ? ' action-acc-granted' : ''}" style="${opacity}">
-        <div class="cfb-head cfb-clickable cfb-head-open" onclick="_toggleClassFeatInline(this)">
+        <div class="cfb-head cfb-clickable${mobile ? "" : " cfb-head-open"}" onclick="_toggleClassFeatInline(this)">
           <span class="action-cost action-acc-cost">${costIcon}</span>
           ${iconWrap}
           <span class="cfb-name">${a.name_ko} <span class="cfb-en">${a.name_en}</span></span>
           <span class="cfb-chev">▾</span>
         </div>
-        <div class="cfb-body cfb-open">${body}</div>
+        <div class="cfb-body${mobile ? "" : " cfb-open"}">${body}</div>
       </div>`;
     });
     html += `</div></div>`;

@@ -1,0 +1,101 @@
+// PF_PORT에 로컬 개발 서버를 실행한 뒤 node tools/mobile_layout_test.mjs
+import { launch, openPage, HERE } from './oracle/lib.mjs';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const browser = await launch();
+try {
+  const {p, log} = await openPage(browser);
+  const shots = process.env.SHOTS;
+  if (shots) fs.mkdirSync(shots,{recursive:true});
+  const capture = async name => {
+    if (shots) await p.screenshot({path: shots + '/' + name + '.png'});
+  };
+  const viewport = width => p.setViewport({width,height:844,deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const visible = s => p.waitForSelector(s,{visible:true,timeout:4000});
+  const tap = async s => {await visible(s); await p.tap(s);};
+  const tab = t => tap('#right-tabs [data-tab="'+t+'"]');
+  const load = async name => {
+    const actor = JSON.parse(fs.readFileSync(HERE + '/actors/' + name + '.json','utf8'));
+    await p.evaluate(a => PFImport.apply(a),actor);
+  };
+  await viewport(390);
+  await p.waitForFunction(()=>typeof catalogsReady==='function');
+  await p.evaluate(()=>selectMode('player'));
+  await p.waitForFunction(()=>catalogsReady() && _loadComplete,{timeout:120000});
+  await visible('#sidebar.mobile-active #f-name');
+  await capture('new');
+  await tap('#hdr-gear');
+  await visible('#gear-menu.open');
+  await tap('#hdr-gear');
+  await tap('#mobile-dice');
+  await tap('#dice-tray.open .dice-tray-close');
+  await load('P-fighter-gear');
+  await tab('growth');
+  const slot = '#growth-plan [onclick^="growthPickFeat(1"][onclick*="class"]';
+  const feats = () => p.evaluate(()=>JSON.stringify([state.growth,state.feats]));
+  const before = await feats();
+  await tap(slot);
+  await visible('#modal-options .opt-row');
+  await capture('pick');
+  await tap('#modal-options .opt-row');
+  await capture('preview');
+  await tap('#modal-options .opt-row.expanded');
+  await p.waitForSelector('#modal-overlay .modal-footer .btn-confirm',{hidden:true,timeout:3000});
+  await tap('#modal-options .opt-row');
+  await visible('#modal-overlay .modal-footer .btn-confirm');
+  assert.equal(await feats(),before);
+  await tap('#modal-overlay .btn-cancel');
+  assert.equal(await feats(),before);
+  await tap(slot);
+  await tap('#modal-options .opt-row');
+  await tap('#modal-overlay .btn-confirm');
+  await p.waitForSelector('#modal-overlay.hidden',{timeout:4000});
+  assert.notEqual(await feats(),before);
+  console.log('재주 미리보기·취소·확정 통과');
+  await tab('actions');
+  const count = () => p.$$eval('#actions-content .action-acc',els=>els.length);
+  const all = await count();
+  assert.ok(all>1);
+  assert.equal(await p.$('#actions-content .cfb-open'),null);
+  await tap('#actions-content .action-acc .cfb-head');
+  await visible('#actions-content .cfb-open');
+  await tap('#mobile-action-filters input[value="skill"]');
+  const subset = await count();
+  await tap('#mobile-action-filters input[value="1"]');
+  assert.ok(all>subset && subset>await count());
+  await tap('#action-filter-bar [data-filter="all"]');
+  assert.equal(await count(),all);
+  console.log('행동 설명·분류 및 비용 조합·전체 복원 통과');
+  await tab('about');
+  for (const id of ['#f-level','#f-xp']) assert.ok(await p.$eval(id,e=>e.clientWidth>=70));
+  await capture('info');
+  await tab('defense');
+  await tap('#sheet-vitals .box-title button.mobile-only');
+  await visible('#af-toggles-btn.active');
+  await tap('#action-filter-bar [data-filter="all"]');
+  await visible('#mobile-action-filters');
+  await tab('skills');
+  await p.evaluate(()=>DiceRoller.onRoll(r=>{window.testRoll=r;}));
+  await tap('#skills-list .quick-check');
+  await p.waitForFunction(()=>window.testRoll,{timeout:12000});
+  assert.ok(await p.evaluate(()=>window.testRoll.modifier===parseInt(document.querySelector('#skills-list .skill-total').textContent,10)));
+  console.log('모바일 기술 굴림 통과');
+  await load('S-cleric-prep');
+  await tab('spells');
+  await capture('cleric');
+  await p.evaluate(()=>{state.spellSlotsUsed={1:1};state.divineFontUsed=1;state.innateSpellsUsed={test:1};});
+  await tap('#restore-slots');
+  assert.deepEqual(await p.evaluate(()=>[state.spellSlotsUsed,state.divineFontUsed,state.innateSpellsUsed]),[{},0,{test:1}]);
+  for (const w of [390,360,320]) {
+    await viewport(w);
+    for (const t of ['growth','about','defense','weapons','equip','skills','spells','pets','feats','actions']) {
+      await tab(t);
+      const sel = t === 'growth' ? '#sidebar' : '#right-content';
+      const overflow = await p.$eval(sel,n=>n.scrollWidth-n.clientWidth);
+      if (overflow>1) await capture('overflow-'+w+'-'+t);
+      assert.ok(overflow<=1,w+' '+t+' '+overflow);
+    }
+    console.log(w+'px 시전자 10개 탭 통과');
+  }
+  assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
+} finally {await browser.close();}

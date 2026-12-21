@@ -697,17 +697,18 @@ function switchTab(id) {
   const toggle = document.getElementById('plan-toggle');
   if (!layout || !toggle) return;
   // 원래 자리에 표식을 남겨 같은 입력 요소를 이동한다. 저장·계산·이벤트 연결은 그대로 유지한다.
-  const parts = Array.from(layout.querySelectorAll('[data-desktop]'), node => {
+  const parts = Array.from(layout.querySelectorAll('[data-desktop],[data-mobile]'), node => {
     const origin = document.createComment(node.id);
     node.before(origin);
-    return { node, origin, desktop: document.getElementById(node.dataset.desktop) };
+    return { node, origin };
   });
   function arrange(first) {
     const mobile = sheetNarrow.matches;
     layout.querySelector('[data-tab="weapons"]').textContent = mobile ? '공격' : '무기';
-    for (const { node, origin, desktop } of parts) {
-      if (mobile) origin.after(node);
-      else desktop.append(node);
+    for (const { node, origin } of parts) {
+      const target = mobile ? node.dataset.mobile : node.dataset.desktop;
+      if (target) document.getElementById(target).append(node);
+      else origin.after(node);
     }
     const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
     switchTab(first && mobile ? 'growth' : active || 'weapons');
