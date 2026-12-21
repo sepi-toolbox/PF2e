@@ -2975,7 +2975,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -7300,7 +7300,7 @@
    "features": [
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -10401,7 +10401,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -10517,7 +10517,7 @@
     },
     {
      "slug": "evolution-feat",
-     "name_ko": "진화 피트",
+     "name_ko": "진화 재주",
      "name_en": "Evolution Feat",
      "kind": "choice",
      "rules_n": 2,
@@ -11710,7 +11710,7 @@
    "features": [
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12391,7 +12391,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -14385,7 +14385,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 숙련",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,

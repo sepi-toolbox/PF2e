@@ -12,6 +12,7 @@
 <!-- renderGrowthPlan/보조 함수가 참조하는 최소 DOM -->
 <input type="hidden" id="level" value="1">
 <input type="hidden" id="f-level" value="1">
+<div id="language-list" hidden></div>
 <input type="hidden" id="hp-max" value="0">
 <input type="hidden" id="hp-cur" value="0">
 <!-- recalcAll이 무가드로 읽고/쓰는 시트 본문 요소 — 최소 스텁(flow 러너의 recalcAll 완주용) -->
@@ -57,8 +58,8 @@
 <div class="modal-overlay hidden" id="lore-modal"><div class="modal"><div class="modal-header"><h2 style="flex:1;">지식 Lore</h2></div><div class="modal-body" style="display:block;"><input id="lore-add-name"><div id="lore-modal-list"></div><div id="lore-modal-empty"></div></div></div></div>
 
 <div id="boot-status" style="color:#fff;font:12px monospace;padding:8px;"></div>
-<link rel="stylesheet" href="pf-ui.css?v=0.373">
-<script src="pf-ui.js?v=0.373"></script>
+<link rel="stylesheet" href="pf-ui.css?v=0.374">
+<script src="pf-ui.js?v=0.374"></script>
 <!-- 앱 스크립트 (Firebase SDK·auth 제외) -->
 <script src="equipment_db.js"></script>
 <script src="class_features_db.js"></script>
@@ -79,6 +80,7 @@
 <script src="cs_modal.js"></script>
 <script src="cs_feat_effects.js"></script>
 <script src="cs_profinfo.js"></script>
+<script>/* PC 주문 화면은 이 하니스의 검사 대상이 아니다: 빈 껍데기로 둔다 */ window.DesktopSpells = { render: function(){}, selectExtra: function(){} };</script>
 <script src="cs_save.js"></script>
 <script src="core/pf_doc.js"></script>
 <script src="core/pf_core.js"></script>

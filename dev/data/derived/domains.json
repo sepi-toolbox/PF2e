@@ -492,7 +492,7 @@
       "initialSpell_ko": "속삭임 같은 고요함",
       "advancedSpell": "safeguard-secret",
       "advancedSpell_ko": "비밀 보호",
-      "desc_ko": "비밀을 보호하고 비밀을 숨겨진 상태로 유지합니다.",
+      "desc_ko": "비밀을 보호하고 비밀을 숨겨짐 상태로 유지합니다.",
       "desc_en": "You protect secrets and keep them hidden."
     },
     {
@@ -547,7 +547,7 @@
       "initialSpell_ko": "군집 감지",
       "advancedSpell": "swarm-form",
       "advancedSpell_ko": "군집 형태",
-      "desc_ko": "수많은 생물을 제어할 수 있습니다.",
+      "desc_ko": "수많은 크리처를 제어할 수 있습니다.",
       "desc_en": "You exert control over masses of creatures."
     },
     {
@@ -690,7 +690,7 @@
       "initialSpell_ko": "드라코닉 발포",
       "advancedSpell": "",
       "advancedSpell_ko": "",
-      "desc_ko": "용, 린노르 및 기타 강력한 파충류 생물의 힘을 활용합니다.",
+      "desc_ko": "용, 린노르 및 기타 강력한 파충류 크리처의 힘을 활용합니다.",
       "desc_en": "You draw on the power of dragons, linnorms, and other powerful reptilian creatures."
     },
     {

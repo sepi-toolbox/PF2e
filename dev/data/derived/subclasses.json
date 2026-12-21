@@ -1437,7 +1437,7 @@
    "subclass_type": "수법",
    "name_ko": "건달",
    "name_en": "Ruffian",
-   "desc": "<p><em>완력과 위협으로 밀어붙이는 직접적인 로그입니다. 조직의 행동대원, 노상강도, 혹은 가문의 권세로 남을 윽박지르는 귀족일 수 있습니다.</em></p><p><strong>수법 효과</strong> 은밀 공격 무기 제한을 넘어 <b>어떤 무기로든 은밀 공격 피해</b>를 줄 수 있습니다(단, d8 초과 단순 무기나 d6 초과 군용·고급 무기는 제외). 무방비 대상에게 이 무기로 치명타를 내면 <b>치명 특성 효과</b>가 적용됩니다.</p><p><strong>수법 기술</strong> 위협, 평갑옷(중간 갑옷) — 평갑옷 숙련이 오를 때 중간 갑옷 숙련도 함께 오릅니다.</p><p><strong>핵심 능력치</strong> 근력을 핵심 능력치로 선택할 수 있습니다(기본 민첩과 택1).</p>",
+   "desc": "<p><em>완력과 위협으로 밀어붙이는 직접적인 로그입니다. 조직의 행동대원, 노상강도, 혹은 가문의 권세로 남을 윽박지르는 귀족일 수 있습니다.</em></p><p><strong>수법 효과</strong> 은밀 공격 무기 제한을 넘어 <b>어떤 무기로든 은밀 공격 피해</b>를 줄 수 있습니다(단, d8 초과 단순 무기나 d6 초과 군용·고급 무기는 제외). 무방비 대상에게 이 무기로 치명타를 내면 <b>치명 특성 효과</b>가 적용됩니다.</p><p><strong>수법 기술</strong> 위협, 평갑(중간 갑옷) — 평갑 숙련이 오를 때 중간 갑옷 숙련도 함께 오릅니다.</p><p><strong>핵심 능력치</strong> 근력을 핵심 능력치로 선택할 수 있습니다(기본 민첩과 택1).</p>",
    "granted_skills": [
     "intimidation"
    ],
@@ -1453,7 +1453,7 @@
    },
    "flavor": "완력과 위협으로 밀어붙이는 직접적인 로그입니다. 조직의 행동대원, 노상강도, 혹은 가문의 권세로 남을 윽박지르는 귀족일 수 있습니다.",
    "racket_benefit": "은밀 공격 무기 제한을 넘어 <b>어떤 무기로든 은밀 공격 피해</b>를 줄 수 있습니다(단, d8 초과 단순 무기나 d6 초과 군용·고급 무기는 제외). 무방비 대상에게 이 무기로 치명타를 내면 <b>치명 특성 효과</b>가 적용됩니다.",
-   "racket_skill": "위협, 평갑옷(중간 갑옷) — 평갑옷 숙련이 오를 때 중간 갑옷 숙련도 함께 오릅니다.",
+   "racket_skill": "위협, 평갑(중간 갑옷) — 평갑 숙련이 오를 때 중간 갑옷 숙련도 함께 오릅니다.",
    "key_attr": "str",
    "grants": 0,
    "rules_n": 0
@@ -2155,7 +2155,7 @@
    "subclass_type": "혈통",
    "name_ko": "혈통: 마녀",
    "name_en": "Bloodline: Hag",
-   "desc": "<p>오래전 한 마녀가 당신의 가문에 저주를 내렸거나, 당신은 마녀나 체인질링의 후예이며, 그들의 마법이 당신의 피와 영혼에 스며들었습니다.</p>\n\n<p><strong>혈통 기술</strong> 기만, 오컬트주의</p>\n<p><strong>마법적 재능</strong> 캔트립 <span class=\"ref-link\" data-ref=\"spells.daze\">정신 혼란</span>, 1레벨: <span class=\"ref-link\" data-ref=\"spells.illusory-disguise\">환상 변장</span>, 2nd: <span class=\"ref-link\" data-ref=\"spells.stupefy\">혼미</span>, 3rd: <span class=\"ref-link\" data-ref=\"spells.blindness\">실명</span>, 4th: <span class=\"ref-link\" data-ref=\"spells.outcasts-curse\">추방자의 저주</span>, 5th: <span class=\"ref-link\" data-ref=\"spells.mariners-curse\">항해자의 저주</span>, 6th: <span class=\"ref-link\" data-ref=\"spells.cursed-metamorphosis\">저주받은 변형</span>, (7th): <span class=\"ref-link\" data-ref=\"spells.warp-mind\">정신 왜곡</span>, (8th): <span class=\"ref-link\" data-ref=\"spells.quandary\">딜레마</span>, (9th): <span class=\"ref-link\" data-ref=\"spells.phantasmagoria\">환상극</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.jealous-hex\">질투의 저주</span>, 고급: <span class=\"ref-link\" data-ref=\"spells.horrific-visage\">끔찍한 얼굴</span>, 중급: <span class=\"ref-link\" data-ref=\"spells.youre-mine\">너는 내 거야</span></p>\n<p><strong>혈통 마법-보복의 악의</strong> 악의와 증오가 주변에 물리적 형태로 나타난다. 다음 턴이 끝나기 전에 당신에게 피해를 입힌 첫 번째 생물에게 주문 랭크당 4의 정신 피해를 입힌다(기본 의지 내성). 해당 시간 내에 피해를 입히지 않은 생물이 있다면, 그 원한을 흡수하여 다음 턴 시작 시 주문 랭크과 동일한 임시 HP를 얻는다. 이 임시 HP는 다음 턴 시작까지 지속된다.</p>",
+   "desc": "<p>오래전 한 마녀가 당신의 가문에 저주를 내렸거나, 당신은 마녀나 체인질링의 후예이며, 그들의 마법이 당신의 피와 영혼에 스며들었습니다.</p>\n\n<p><strong>혈통 기술</strong> 기만, 오컬트주의</p>\n<p><strong>마법적 재능</strong> 캔트립 <span class=\"ref-link\" data-ref=\"spells.daze\">정신 혼란</span>, 1레벨: <span class=\"ref-link\" data-ref=\"spells.illusory-disguise\">환상 변장</span>, 2nd: <span class=\"ref-link\" data-ref=\"spells.stupefy\">혼미</span>, 3rd: <span class=\"ref-link\" data-ref=\"spells.blindness\">실명</span>, 4th: <span class=\"ref-link\" data-ref=\"spells.outcasts-curse\">추방자의 저주</span>, 5th: <span class=\"ref-link\" data-ref=\"spells.mariners-curse\">항해자의 저주</span>, 6th: <span class=\"ref-link\" data-ref=\"spells.cursed-metamorphosis\">저주받은 변형</span>, (7th): <span class=\"ref-link\" data-ref=\"spells.warp-mind\">정신 왜곡</span>, (8th): <span class=\"ref-link\" data-ref=\"spells.quandary\">딜레마</span>, (9th): <span class=\"ref-link\" data-ref=\"spells.phantasmagoria\">환상극</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.jealous-hex\">질투의 저주</span>, 고급: <span class=\"ref-link\" data-ref=\"spells.horrific-visage\">끔찍한 얼굴</span>, 중급: <span class=\"ref-link\" data-ref=\"spells.youre-mine\">너는 내 거야</span></p>\n<p><strong>혈통 마법-보복의 악의</strong> 악의와 증오가 주변에 물리적 형태로 나타난다. 다음 턴이 끝나기 전에 당신에게 피해를 입힌 첫 번째 생물에게 주문 랭크당 4의 정신 피해를 입힌다(기본 의지 내성). 해당 시간 내에 피해를 입히지 않은 생물이 있다면, 그 원한을 흡수하여 다음 턴 시작 시 주문 랭크와 동일한 임시 HP를 얻는다. 이 임시 HP는 다음 턴 시작까지 지속된다.</p>",
    "granted_skills": [
     "deception",
     "occultism"
@@ -2235,7 +2235,7 @@
      "slug": "blood-magic-hag",
      "name_ko": "혈통 마법: 보복의 악의",
      "name_en": "Blood Magic: Retributive Spite",
-     "desc": "<p>악의와 증오가 주변에 물리적 형태로 나타난다. 다음 턴이 끝나기 전에 당신에게 피해를 입힌 첫 번째 생물에게 주문 랭크당 4의 정신 피해를 입힌다(기본 의지 내성). 해당 시간 내에 피해를 입히지 않은 생물이 있다면, 그 원한을 흡수하여 다음 턴 시작 시 주문 랭크과 동일한 임시 HP를 얻는다. 이 임시 HP는 다음 턴 시작까지 지속된다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
+     "desc": "<p>악의와 증오가 주변에 물리적 형태로 나타난다. 다음 턴이 끝나기 전에 당신에게 피해를 입힌 첫 번째 생물에게 주문 랭크당 4의 정신 피해를 입힌다(기본 의지 내성). 해당 시간 내에 피해를 입히지 않은 생물이 있다면, 그 원한을 흡수하여 다음 턴 시작 시 주문 랭크와 동일한 임시 HP를 얻는다. 이 임시 HP는 다음 턴 시작까지 지속된다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
      "kind": "feature"
     }
    ],

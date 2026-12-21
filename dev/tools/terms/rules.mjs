@@ -56,6 +56,40 @@ export const RULES = [
   { id: 'arcane-trad', ko: '비전', from: NB + '아케인(?= ?(주문|전통|마법|시전|목록))', to: '비전', en: '\\barcane\\b' },
   { id: 'primal-trad', ko: '원시', from: NB + '프라이멀(?= ?(주문|전통|마법|시전|목록))', to: '원시', en: '\\bprimal\\b' },
   { id: 'free-will', ko: '의지', from: NB + 'Will(?= ?(내성|DC))', to: '의지' },
+  // ── 2차 (2026-12-22)
+  { id: 'creature', ko: '크리처', from: '(?<![무미괴])생물(?:체)?(?!학)', to: '크리처', en: '\\bcreatures?\\b', enNot: '\\b(organisms?|living things?|life ?forms?)\\b' },
+  { id: 'creature-being', ko: '크리처', from: NB + '생명체', to: '크리처', en: '\\bcreatures?\\b', enNot: '\\b(beings?|organisms?|living things?|life ?forms?)\\b' },
+  { id: 'creature-typo', ko: '크리처', from: '크리쳐', to: '크리처' },
+  { id: 'perception', ko: '지각', from: NB + '감지(?=( ?(판정|DC|수정치|숙련|보너스|페널티|굴림))|\\(Perc|[,·] ?(곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식|내성|인내|반사|의지)| 또는 (곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식))', to: '지각', en: '\\bPerception\\b', enFlags: '' },
+  { id: 'stride-verb', ko: '보폭 행동을 하', from: NB + '스트라이드(?=하)', to: '보폭 행동을 ', en: '\\bStrides?\\b', enFlags: '' },
+  { id: 'step-verb', ko: '걸음 행동을 하', from: NB + '(?:발놀림|스텝)(?=하)', to: '걸음 행동을 ', en: '\\bSteps?\\b', enFlags: '' },
+  { id: 'stride', ko: '보폭', from: NB + '스트라이드', to: '보폭', en: '\\bStrides?\\b', enFlags: '' },
+  { id: 'step', ko: '걸음', from: NB + '(?:발놀림|스텝)(?![가-힣]{2})', to: '걸음', en: '\\bSteps?\\b', enFlags: '' },
+  { id: 'slowed', ko: '둔화', from: NB + '감속(?=( ?\\d)| ?상태| 수치|[은는이가을를과와,]|$)', to: '둔화', en: '\\bslowed\\b' },
+  { id: 'flanked', ko: '협공', from: NB + '측면 공격', to: '협공', en: '\\bflank' },
+  { id: 'dying', ko: '빈사', from: NB + '죽어가는 상태', to: '빈사 상태', en: '\\bdying\\b' },
+  { id: 'undetected', ko: '미탐지', from: NB + '(?:탐지|발각|감지)되지 않은 상태', to: '미탐지 상태', en: '\\bundetected\\b' },
+  { id: 'hidden', ko: '숨겨짐', from: NB + '숨겨진 상태', to: '숨겨짐 상태', en: '\\bhidden\\b' },
+  { id: 'weakness', ko: '약점', from: NB + '취약성', to: '약점', en: '\\bweakness', enNot: '\\bvulnerab' },
+  { id: 'polymorph', ko: '변이', from: NB + '다형(?:성)?(?= ?(효과|주문|마법|특성|전투))', to: '변이', en: '\\bpolymorph' },
+  { id: 'ally', ko: '아군', from: NB + '동맹(?=(들|에게|이|가|을|를|은|는|과|와|의|에| 한| 하나| 모두| 전원))', to: '아군', en: '\\ball(y|ies)\\b', enNot: '\\b(alliance|allied|allegiance)' },
+  { id: 'unarmored-def', ko: '비무장 방어', from: NB + '중갑 방어(?! 등급)', to: '비무장 방어', en: '\\bunarmored defense', enNot: '\\bheavy armor' },
+  { id: 'unarmored-def2', ko: '비무장 방어', from: NB + '무장 방어', to: '비무장 방어', en: '\\bunarmored defense' },
+  { id: 'armor-medium', ko: '평갑', from: NB + '(?:중갑(?:옷)?|중형 갑옷|중간 갑옷)', to: '평갑', en: '\\bmedium armor', enNot: '\\bheavy armor', koNot: '평갑' },
+  { id: 'armor-medium2', ko: '평갑', from: NB + '(?:중형 갑옷|중간 갑옷)', to: '평갑', en: '\\bmedium armor' },
+  { id: 'armor-mixed', ko: '평갑과 중갑', from: NB + '중갑(과 |이나 |, | 또는 |와 )중갑옷', to: '평갑$1중갑', en: '\\bmedium\\b', josa: false },
+  { id: 'unarmored-def3', ko: '비무장 방어', from: NB + '중갑옷 방어', to: '비무장 방어', en: '\\bunarmored defense' },
+  { id: 'armor-suffix', ko: '경갑/평갑/중갑', from: NB + '(경|평|중)갑옷', to: '$1갑' },
+  { id: 'master-prof', ko: '달인', from: NB + '마스터(?=(라면|인 경우|일 경우|가 되|가 됩|로 |으로 |이면|이라면|이며| 숙련| 등급| 이상| 수준|입니다|이고| 또는 전설))', to: '달인', en: '\\bmaster\\b', enNot: '\\b(familiar|masterwork|mastermind)', enFlags: 'i' },
+  { id: 'master-spellcasting', ko: '달인 주문 시전', from: NB + '마스터 주문 시전', to: '달인 주문 시전' },
+  { id: 'expert-prof', ko: '전문가', from: NB + '숙련자(?=(가 |라면|가 됩|가 되|로 |이상| 숙련| 등급| 수준| 또는 달인|이며|이고|입니다|이면|인 경우|일 경우))', to: '전문가', en: '\\bexpert\\b', koNot: '전문가' },
+  { id: 'feat', ko: '재주', from: '(?<![0-9]\\s?)(?<!(?:몇|수십|수백|수천|백|천|만|방|평방|입방|가시|함정) ?)피트(?! ?(?:이내|거리|떨어|높이|반경|길이|깊이|씩|까지|만큼|폭|너비|범위|사거리|정사각|원뿔|직선|폭발|발산|위|아래|이상 떨|이하로|더))', to: '재주', en: '\\bfeats?\\b', enNot: '\\bpits?\\b' },
+  { id: 'spell-rank', ko: '랭크', from: '(\\d+) ?(?:등급|위계|환)(?= ?(주문|캔트립|슬롯|이하|이상|의 주문))', to: '$1랭크', en: '\\brank' },
+  { id: 'spell-rank2', ko: '랭크', from: NB + '(주문|상쇄|슬롯) 등급', to: '$1 랭크', en: '\\brank' },
+  { id: 'ordinal-rank', ko: 'N랭크', from: '\\(?(\\d+)(?:st|nd|rd|th)\\)?[ -]?(랭크|레벨|등급)', to: (m, n, u) => n + (u === '레벨' ? '레벨' : '랭크') },
+  { id: 'heighten-head', ko: '주문 고양', from: '주문 강화(?=\\s*</h\\d>)', to: '주문 고양', en: '\\bHeighten' },
+  // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
+  { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];
 
 // 머리말 — en: 영어 머리말,  ko: 정본,  from: 바꿀 변형 (여러 정본에 걸친 변형은 영어와 짝이 맞을 때만 바뀐다)
@@ -113,3 +147,16 @@ export const HEADERS = [
 ];
 // 고양 머리말: 고양/강화/상승… (+N) 또는 (N레벨/단계/등급/위계/환/랭크…) → 고양 (+N) / 고양 (N랭크)
 export const HEIGHTEN = { ko: /^(고양됨|고양|강화됨|강화된 효과|강화|상승|상향 조정|고급화|상위 판본)\s*\(([^)]{1,10})\)\s*$/ };
+
+// 엔티티 이름 바로잡기 — '카테고리/slug': 새 이름. (행동 이름이 동사형·다른 용어와 겹치던 것)
+export const NAME_FIX = {
+  'actions/sustain': '유지',            // 지속(Persistent)과 겹침. Sustain = 유지
+  'actions/dismiss': '해제',            // 해산 → 해제
+  'actions/perform': '공연',            // 수행 → 공연 (Perform)
+  'actions/mount': '탑승',              // 탈것(명사) → 탑승
+  'actions/squeeze': '비집고 들어가기',  // 동사형 → 명사형
+  'actions/palm-an-object': '물건 숨겨 쥐기',  // 훔치기(Steal)와 겹침
+  'actions/point-out': '가리키기',      // 지적 → 가리키기
+  'actions/balance': '균형 잡기',
+  'feats/battle-medicine': '전투 의학', // 기술 이름(의학)과 맞춤
+};

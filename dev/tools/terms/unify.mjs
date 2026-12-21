@@ -4,7 +4,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fixJosa } from './josa.mjs';
-import { RULES, HEADERS, HEIGHTEN } from './rules.mjs';
+import { RULES, HEADERS, HEIGHTEN, NAME_FIX } from './rules.mjs';
 
 const args = process.argv.slice(2);
 const APPLY = args.includes('--apply');
@@ -21,6 +21,7 @@ const rules = RULES.filter(r => !ONLY.length || ONLY.includes(r.id)).map(r => ({
   re: new RegExp(r.from, 'g'),
   enRe: r.en ? new RegExp(r.en, r.enFlags == null ? 'i' : r.enFlags) : null,
   enNotRe: r.enNot ? new RegExp(r.enNot, r.enFlags == null ? 'i' : r.enFlags) : null,
+  koNotRe: r.koNot ? new RegExp(r.koNot) : null,
   scope: new Set(r.scope || (r.en ? ['desc', 'name', 'derived'] : ['desc', 'name', 'derived', 'glossary', 'ui'])),
   st: { docs: 0, hits: 0, samples: [] },
 }));
@@ -33,12 +34,15 @@ function applyRules(ko, en, where, label) {
     if (!r.scope.has(where)) continue;
     if (r.enRe) { if (en == null || !r.enRe.test(strip(en))) continue; if (r.enNotRe && r.enNotRe.test(strip(en))) continue; }
     else if (r.enNotRe && en != null && r.enNotRe.test(strip(en))) continue;
+    if (r.koNotRe && r.koNotRe.test(s)) continue;
     let n = 0; const before = s;
-    s = s.replace(r.re, (...a) => { const m = a[0]; const g = a.slice(1, a.findIndex((x, i) => i > 0 && typeof x === 'number')); const out = typeof r.to === 'function' ? r.to(m, ...g) : r.to.replace(/\$(\d)/g, (_, k) => g[k - 1] == null ? '' : g[k - 1]); if (out === m) return m; n++; return '\u0000' + out + '\u0001'; });
+    s = s.replace(r.re, (...a) => { const m = a[0]; const g = a.slice(1, a.findIndex((x, i) => i > 0 && typeof x === 'number')); const out = typeof r.to === 'function' ? r.to(m, ...g) : r.to.replace(/\$(\d)/g, (_, k) => g[k - 1] == null ? '' : g[k - 1]); if (out === m && !r.force) return m; n++; return '\u0000' + out + '\u0001'; });
     if (!n) continue;
     // 바꾼 낱말 뒤의 조사를 맞춘다
-    s = s.replace(/\u0000([^\u0001]*)\u0001([^\u0000]{0,6})/g, (m, w, rest) => w + (r.josa === false ? rest : fixJosa(w, rest)));
+    let jn = 0;
+    s = s.replace(/\u0000([^\u0001]*)\u0001([^\u0000]{0,6})/g, (m, w, rest) => { const fx = r.josa === false ? rest : fixJosa(w, rest); if (fx !== rest) jn++; return w + fx; });
     s = s.replace(/[\u0000\u0001]/g, '');
+    if (r.force) { if (s === before) continue; n = jn; }
     r.st.docs++; r.st.hits += n;
     if (r.st.samples.length < NS) {
       const i = firstDiff(before, s);
@@ -83,7 +87,7 @@ function fixHeaders(ko, en, label) {
 }
 
 // ── store
-const changedFiles = [];
+const changedFiles = []; const nameFixed = [];
 function fmtOf(text, j) { for (const [k, f] of [['min', x => JSON.stringify(x)], ['i1n', x => JSON.stringify(x, null, 1) + '\n'], ['i2n', x => JSON.stringify(x, null, 2) + '\n'], ['i1', x => JSON.stringify(x, null, 1)], ['i2', x => JSON.stringify(x, null, 2)], ['minn', x => JSON.stringify(x) + '\n']]) if (f(j) === text) return f; return null; }
 function writeJSON(file, text, j) { const f = fmtOf(text, JSON.parse(text)); if (!f) throw new Error('형식을 알 수 없음: ' + file); const out = f(j); if (out !== text) { changedFiles.push(file); if (APPLY) fs.writeFileSync(file, out); } }
 
@@ -94,6 +98,7 @@ for (const c of CATS) {
     const enDesc = d._desc_en || (d.system && d.system.description && d.system.description.value) || '';
     const enName = d.name_en || d.name || '';
     if (SCOPE.has('name') && d.name_ko) d.name_ko = applyRules(d.name_ko, enName, 'name', `${c}/${slug} 이름`);
+    const nf = NAME_FIX[`${c}/${slug}`]; if (nf && d.name_ko !== nf) { nameFixed.push(`${c}/${slug}: ${d.name_ko} → ${nf}`); d.name_ko = nf; }
     if (d._desc_ko) {
       let k = d._desc_ko;
       if (SCOPE.has('desc')) k = applyRules(k, enDesc + ' ' + enName, 'desc', `${c}/${slug}`);
@@ -144,6 +149,7 @@ for (const r of rules) {
   console.log(`■ ${r.id}  → 「${r.ko || ''}」  문서 ${r.st.docs} · ${r.st.hits}곳`);
   for (const s of r.st.samples) console.log('    ' + s.slice(0, 260));
 }
+if (nameFixed.length) console.log('■ 이름 바로잡기 ' + nameFixed.length + '\n    ' + nameFixed.join('\n    '));
 console.log(`■ 머리말  문서 ${hst.docs} · ${hst.hits}곳`); for (const s of hst.samples) console.log('    ' + s.slice(0, 200));
 const zero = rules.filter(r => !r.st.hits).map(r => r.id); if (zero.length) console.log('(바뀐 곳 없음: ' + zero.join(', ') + ')');
 console.log((APPLY ? '썼음: ' : '바뀔 파일: ') + [...new Set(changedFiles)].join(', '));
