@@ -5863,6 +5863,7 @@ function resetFromClass() {
   state.spellSlotsUsed = {};
   state.cantripSlots = 5;
   state.signatureSpells = {};
+  state.spellbookMarks = {};
   state.familiarSpells = null;
   state.preparedSpells = null;
   // Reset spell tradition/type
@@ -6274,7 +6275,8 @@ function closeModal() {
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
   overlay.querySelector('#pc-max-level')?.remove();
-  overlay.classList.remove('pc-gear-picker','pc-conditions');
+  if (overlay.classList.contains('pc-spell-picker')) document.getElementById('modal-filterbar').replaceChildren();
+  overlay.classList.remove('pc-gear-picker','pc-conditions','pc-spell-picker');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
   const closeBtn = overlay.querySelector('#modal-overlay .modal-close');

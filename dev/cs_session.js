@@ -316,7 +316,7 @@ function _resetSheetForSwitch() {
   state.spells = { cantrip:[], known:[], focus:[], innate:[] };
   state.rituals = []; if (typeof renderRituals === 'function') renderRituals();
   state.cantripSlots = 5; state.spellSlots = {}; state.spellSlotsUsed = {}; state.signatureSpells = {};
-  state.familiarSpells = null; state.preparedSpells = null;
+  state.spellbookMarks = {}; state.familiarSpells = null; state.preparedSpells = null;
   state.feats = { special:[], ancestry:[], class:[], general:[], skill:[], archetype:[], other:[] };
   state.conditions = {}; state.growth = {}; state.extraSpeeds = {};
   state.deity = null; state.divineFont = null; state.sanctification = null; state.divineFontUsed = 0;

@@ -184,6 +184,7 @@ function collectData() {
     bloodlineExemplar: state.bloodlineExemplar || null,   // 소서러 혈통 표본/원소/지니 유형 선택
     classFeatureChoices: state.classFeatureChoices || {}, // 클래스 특성 인라인 선택(자연의 목소리 등)
     signatureSpells: state.signatureSpells || {},
+    spellbookMarks: state.spellbookMarks || {},
     familiarSpells: state.familiarSpells || null,
     preparedSpells: state.preparedSpells || null,
     initialChoices: state.initialChoices || null,
@@ -663,6 +664,7 @@ function loadData(d) {
     if (d.bloodlineExemplar) state.bloodlineExemplar = d.bloodlineExemplar;
     if (d.classFeatureChoices) state.classFeatureChoices = d.classFeatureChoices;
     if (d.signatureSpells) state.signatureSpells = d.signatureSpells;
+    state.spellbookMarks = d.spellbookMarks || {};
     if (d.familiarSpells) state.familiarSpells = d.familiarSpells;
     if (d.preparedSpells) state.preparedSpells = d.preparedSpells;
     // v0.26~: 파생 주문 저장소(signature/familiar/prepared)도 slug로 정규화.
@@ -725,6 +727,10 @@ function switchTab(id) {
       else origin.after(node);
     }
     const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
+    if (!first && typeof DesktopSpells !== 'undefined') {
+      DesktopSpells.resetLayout();
+      renderSpells();
+    }
     switchTab(first && mobile ? 'growth' : active || 'weapons');
   }
   toggle.addEventListener('click', () => {
