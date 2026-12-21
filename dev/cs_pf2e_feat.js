@@ -86,6 +86,14 @@
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
     const lc = String(key || '').toLowerCase();
+    // 저장된 이름 「한글 (English)」은 영어 이름으로 찾는다. 한글 이름은 번역을 고치면 바뀌고, 서로 다른 재주가 같은 한글 이름을 쓴 적도 있다.
+    //   영어 이름에 괄호가 든 것(Animal Companion (Ranger))도 있으므로 끝이 " (영어 이름)" 인지로 보고, 여럿이면 긴 이름·고를 수 있는 재주를 앞세운다.
+    if (lc.charAt(lc.length - 1) === ')') {
+      let best = null;
+      for (const f of _list) { const en = (f.name_en || '').toLowerCase(); if (!en || !lc.endsWith(' (' + en + ')')) continue;
+        if (!best || en.length > (best.name_en || '').length || (en.length === (best.name_en || '').length && best.acquisition === 'auto' && f.acquisition !== 'auto')) best = f; }
+      if (best) return best;
+    }
     // 이름이 같은 것이 둘이면(일반 재주 「방패 막기」와 클래스 특성 「방패 막기」) 고를 수 있는 재주를 앞세운다 — 계산 코어(pf_doc.featByEn)와 같은 규칙
     let auto = null;
     for (const f of _list) { if ((f.name_en || '').toLowerCase() === lc || f.name_ko === key) { if (f.acquisition !== 'auto') return f; if (!auto) auto = f; } }

@@ -24634,7 +24634,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Manifestation",
-  "name_ko": "창조",
+  "name_ko": "발현",
   "_desc_en": "<p>You spin secrets from the fundaments of magic, shaping them into a power with nearly unlimited potential. You duplicate a spell of 9th rank or lower of the tradition from which you cast <em>manifestation</em>, or a spell of 7th rank or lower from any tradition. Though you can normally choose only spells that are common or to which you have access, the GM might allow broader options.</p>",
   "_desc_ko": "<p>마법의 근본에서 비밀을 자아내어, 거의 무한한 잠재력을 지닌 힘으로 빚어냅니다. <em>창조</em>를 시전한 전통에 속한 9등급 이하의 주문 하나, 또는 어떤 전통이든 7등급 이하의 주문 하나를 복제합니다. 일반적으로는 일반(common) 등급이거나 당신이 접근 권한을 가진 주문만 선택할 수 있지만, GM이 더 폭넓은 선택지를 허용할 수도 있습니다.</p>"
  },
@@ -40665,7 +40665,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Revival",
-  "name_ko": "부활",
+  "name_ko": "소생",
   "_desc_en": "<p>A burst of healing energy soothes living creatures and temporarily rouses those recently slain. All living targets regain 10d8+40 Hit Points.</p>\n<p>In addition, you return any number of dead targets to life temporarily, with the same effects and limitations as @UUID[Compendium.pf2e.spells-srd.Item.IkGYwHRLhkuoGReG]{Raise Dead}. The raised creatures have a number of temporary Hit Points equal to the Hit Points you gave living creatures, but no normal Hit Points. The raised creatures can't regain Hit Points or gain temporary Hit Points in other ways, and once <em>revival</em>'s duration ends, they lose all temporary Hit Points and die.</p>\n<p><em>Revival</em> can't resurrect creatures killed by @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{Disintegrate} or a death effect. It has no effect on undead.</p>",
   "_desc_ko": "<p>치유 에너지의 폭발이 살아있는 크리처를 어루만지고 최근에 죽은 자들을 일시적으로 깨웁니다. 살아있는 모든 대상은 10d8+40 HP를 회복합니다.</p>\n<p>또한, 임의의 수의 죽은 대상을 일시적으로 되살리며, 그 효과와 제약은 @link[spells.raise-dead]과 동일합니다. 되살아난 크리처는 당신이 살아있는 크리처에게 준 HP와 같은 수의 임시 HP를 얻지만, 일반 HP는 갖지 못합니다. 되살아난 크리처는 다른 방법으로 HP를 회복하거나 임시 HP를 얻을 수 없으며, <em>부활</em>의 지속시간이 끝나면 모든 임시 HP를 잃고 죽습니다.</p>\n<p><em>부활</em>은 @link[spells.disintegrate]나 죽음 효과로 죽은 크리처를 되살릴 수 없습니다. 언데드에게는 아무런 효과가 없습니다.</p>"
  },
@@ -42887,7 +42887,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Enthrall",
-  "name_ko": "매혹",
+  "name_ko": "사로잡기",
   "_desc_en": "<p>Your words fascinate your targets. You speak or sing without interruption throughout the casting and duration. Targets who notice your speech or song might give their undivided attention; each target must attempt a Will save. The GM might grant a circumstance bonus (to a maximum of +4) if the target is of an opposing religion, ancestry, or political leaning, or is otherwise unlikely to agree with what you're saying.</p>\n<p>Each creature that comes within range has to attempt a save when you Sustain the spell. If you're speaking, enthrall gains the linguistic trait.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected and notices that you tried to use magic.</p>\n<p><strong>Success</strong> The target needn't pay attention but doesn't notice you tried to use magic (it might notice others are enthralled).</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{Fascinated} with you. It can attempt another Will save if it witnesses actions or speech with which it disagrees. If it succeeds, it's no longer fascinated and is temporarily immune for 1 hour. If the target is subject to a hostile act, or if another creature succeeds at a Diplomacy or Intimidation check against it, the fascination ends immediately.</p>\n<p><strong>Critical Failure</strong> As failure, but the target can't attempt a save to end the fascination if it disagrees with you.</p>",
   "_desc_ko": "<p>당신의 말이 대상들을 매료시킵니다. 당신은 시전과 지속시간 내내 끊김 없이 말하거나 노래합니다. 당신의 말이나 노래를 인지한 대상은 온 신경을 집중하게 될 수 있습니다. 각 대상은 의지 내성을 시도해야 합니다. GM은 대상이 적대적인 종교, 혈통, 정치적 성향을 지녔거나 그 밖의 이유로 당신의 말에 동의할 가능성이 낮은 경우 상황 보너스(최대 +4)를 부여할 수 있습니다.</p>\n<p>당신이 주문을 유지할 때, 사거리 안에 들어오는 각 크리처는 내성을 시도해야 합니다. 당신이 말을 하고 있다면, 매혹은 언어(linguistic) 특성을 얻습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않으며, 당신이 마법을 사용하려 했음을 알아차립니다.</p>\n<p><strong>성공</strong> 대상은 주의를 기울일 필요가 없으며, 당신이 마법을 사용하려 했음을 알아차리지 못합니다(다른 이들이 매료되었음은 알아차릴 수 있습니다).</p>\n<p><strong>실패</strong> 대상은 당신에게 @link[conditions.fascinated] 상태가 됩니다. 대상은 자신이 동의하지 않는 행동이나 말을 목격하면 다시 의지 내성을 시도할 수 있습니다. 성공하면 더 이상 매혹되지 않으며 1시간 동안 일시적으로 면역이 됩니다. 대상이 적대적 행위의 대상이 되거나, 다른 크리처가 대상을 상대로 외교 또는 위협 판정에 성공하면 매혹은 즉시 종료됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 당신에게 동의하지 않더라도 매혹을 종료하기 위한 내성을 시도할 수 없습니다.</p>"
  },
@@ -42950,7 +42950,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Raise Dead",
-  "name_ko": "부활",
+  "name_ko": "망자 되살리기",
   "_desc_en": "<p>You attempt to call forth the dead creature's soul, requiring the creature's body to be present and relatively intact. The creature must have died within the past 3 days. If Pharasma has decided that the creature's time has come (at the GM's discretion), or if the creature doesn't wish to return to life, this spell automatically fails, but the cost isn't consumed in the casting.</p>\n<p>If the spell is successful, the creature returns to life with 1 Hit Point, no spells prepared or spell slots available, no points in any pools or any other daily resources, and still with any long-term debilitations of the old body. The time spent in the Boneyard leaves the target temporarily debilitated, making it @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 2}, @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 2}, and @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 2} for 1 week; these conditions can't be removed or reduced by any means until the week has passed. The creature is also permanently changed by its time in the afterlife, such as a slight personality shift, a streak of white in the hair, or a strange new birthmark.</p>\n<hr />\n<p><strong>Heightened (7th)</strong> The maximum level of the target increases to 15. The cost increases to the target's level (minimum 1) × 400 gp.</p>\n<p><strong>Heightened (8th)</strong> The maximum level of the target increases to 17. The cost increases to the target's level (minimum 1) × 800 gp.</p>\n<p><strong>Heightened (9th)</strong> The maximum level of the target increases to 19. The cost increases to the target's level (minimum 1) × 1,600 gp.</p>\n<p><strong>Heightened (10th)</strong> The maximum level of the target increases to 21. The cost increases to the target's level (minimum 1) × 3,200 gp.</p>",
   "_desc_ko": "<p>당신은 죽은 크리처의 영혼을 불러내려 시도하며, 이를 위해서는 크리처의 시신이 존재하고 비교적 온전해야 합니다. 크리처는 지난 3일 이내에 사망했어야 합니다. 파라스마가 크리처의 때가 되었다고 결정했거나(GM 재량), 크리처가 삶으로 돌아오기를 원하지 않는다면, 이 주문은 자동으로 실패하지만 시전에 필요한 비용은 소모되지 않습니다.</p>\n<p>주문이 성공하면, 크리처는 HP 1로 되살아나며, 준비된 주문이나 사용 가능한 주문 슬롯이 없고, 어떤 풀의 점수나 다른 일일 자원도 없으며, 이전 육신의 장기 쇠약이 그대로 남아 있습니다. 뼈의 정원(Boneyard)에서 보낸 시간은 대상을 일시적으로 쇠약하게 만들어, 1주일 동안 @link[conditions.clumsy]{2}, @link[conditions.drained]{2}, @link[conditions.enfeebled]{2} 상태가 됩니다. 이 상태이상들은 1주일이 지나기 전까지 어떤 수단으로도 제거하거나 경감할 수 없습니다. 또한 크리처는 사후 세계에서 보낸 시간으로 인해 미묘한 성격 변화, 머리카락 한 줄기가 하얗게 세는 것, 이상한 새 반점 같은 영구적인 변화를 겪습니다.</p>\n<hr />\n<p><strong>고양 (7레벨)</strong> 대상의 최대 레벨이 15로 증가합니다. 비용이 대상의 레벨(최소 1) × 400 gp로 증가합니다.</p>\n<p><strong>고양 (8레벨)</strong> 대상의 최대 레벨이 17로 증가합니다. 비용이 대상의 레벨(최소 1) × 800 gp로 증가합니다.</p>\n<p><strong>고양 (9레벨)</strong> 대상의 최대 레벨이 19로 증가합니다. 비용이 대상의 레벨(최소 1) × 1,600 gp로 증가합니다.</p>\n<p><strong>고양 (10레벨)</strong> 대상의 최대 레벨이 21로 증가합니다. 비용이 대상의 레벨(최소 1) × 3,200 gp로 증가합니다.</p>"
  },
@@ -95002,7 +95002,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Invoke Spirits",
-  "name_ko": "영혼 소환",
+  "name_ko": "원혼 소환",
   "_desc_en": "<p>Ragged apparitions of the dead rise to stalk the living. They deal 2d4 mental damage and 2d4 void damage to each living creature in the area, with a basic Will save. Additionally, creatures that critically fail the save are @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2} and are @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} for 1 round.</p>\n<p>On subsequent rounds, the first time you Sustain the Spell each round, you can move the area up to 30 feet within the range of the spell. Living creatures in the new area must attempt saves with the same effects as above, except that critically failing doesn't make them flee.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The mental damage and void damage each increase by 1d4.</p>",
   "_desc_ko": "<p>죽은 자들의 너덜너덜한 환영이 일어나 산 자들을 뒤쫓습니다. 이들은 해당 지역의 각 살아 있는 크리처에게 기본 의지 내성 판정과 함께 2d4 정신 피해와 2d4 공허 피해를 입힙니다. 추가로, 내성에 대실패한 크리처는 @link[conditions.frightened]{2} 상태가 되고 1라운드 동안 @link[conditions.fleeing] 상태가 됩니다.</p>\n<p>이후 라운드마다, 매 라운드 처음으로 주문을 유지할 때 주문의 사거리 내에서 지역을 최대 30피트까지 이동시킬 수 있습니다. 새 지역에 있는 살아 있는 크리처는 위와 동일한 효과로 내성을 시도해야 하며, 다만 대실패해도 도주하지는 않습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 정신 피해와 공허 피해가 각각 1d4씩 증가합니다.</p>"
  },
@@ -98630,7 +98630,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Dismantle",
-  "name_ko": "분해",
+  "name_ko": "해체",
   "_desc_en": "<p>You touch an object, and it immediately disassembles itself into its component pieces. The spell fails if the target lacks component pieces (such as a statue carved from one block of stone), and using it on a dangerous object like a snare or trap typically triggers it. The object gains the @UUID[Compendium.pf2e.conditionitems.Item.6dNUvdb1dhToNDj3]{Broken} condition, and the component pieces become small enough to be @UUID[Compendium.pf2e.conditionitems.Item.iU0fEDdBp3rXpTMC]{Hidden} under normal clothing and armor. You can @UUID[Compendium.pf2e.actionspf2e.Item.AjLSHZSWQ90exdLo]{Dismiss} the spell.</p>\n<p>When the spell ends, the object reassembles itself into its original form, appearing in your hand or hands if you have them free, or on the ground in front of you otherwise. Once reassembled, the object loses the Broken condition and its Hit Points return to the value the object had when you @UUID[Compendium.pf2e.actionspf2e.Item.aBQ8ajvEBByv45yz]{Cast the Spell}.</p><hr /><p><strong>Heightened (4th)</strong> The spell lasts for 10 minutes.</p>\n<p><strong>Heightened (6th)</strong> The spell lasts until your next daily preparations.</p>",
   "_desc_ko": "<p>물체 하나를 접촉하면, 그 물체가 즉시 구성 부품들로 스스로 분해됩니다. 대상에 구성 부품이 없는 경우(하나의 돌 덩어리를 깎아 만든 조각상 등)에는 주문이 실패하며, 올가미나 덫 같은 위험한 물체에 사용하면 대개 그것이 발동됩니다. 물체는 @link[conditions.broken] 상태이상을 얻으며, 구성 부품들은 일반적인 의복과 방어구 아래에 @link[conditions.hidden] 상태로 감출 수 있을 만큼 작아집니다. 당신은 이 주문을 @link[actions.dismiss]할 수 있습니다.</p>\n<p>주문이 종료되면 물체는 원래 형태로 다시 조립되어, 손이 비어 있다면 당신의 손 안에 나타나고, 그렇지 않으면 당신 앞의 바닥에 나타납니다. 다시 조립되면 물체는 파손 상태이상을 잃고, HP는 당신이 @link[actions.cast-a-spell]했을 때 물체가 가지고 있던 값으로 되돌아옵니다.</p><hr /><p><strong>고양 (4레벨)</strong> 주문이 10분간 지속됩니다.</p>\n<p><strong>고양 (6레벨)</strong> 주문이 당신의 다음 일일 준비 때까지 지속됩니다.</p>"
  },
@@ -119501,7 +119501,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Soothe",
-  "name_ko": "진정",
+  "name_ko": "위안",
   "_desc_en": "<p>You grace the target's mind, boosting its mental defenses and healing its wounds. The target regains 1d10+4 Hit Points when you Cast the Spell and gains a +2 status bonus to saves against mental effects for the duration.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.nkk4O5fyzrC0057i]{Spell Effect: Soothe}</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The amount of healing increases by 1d10+4.</p>",
   "_desc_ko": "<p>대상의 정신을 어루만져 정신적 방어를 강화하고 상처를 치유합니다. 대상은 주문을 시전할 때 1d10+4의 HP를 회복하며, 지속 시간 동안 정신 효과에 대한 내성에 +2 상태 보너스를 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이 1d10+4만큼 증가합니다.</p>"
  },

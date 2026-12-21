@@ -3,6 +3,8 @@
 // 사용(dev 폴더에서): sh tools/oracle/serve.zsh 로 서빙한 뒤
 //   node tools/app_screen_test.mjs [--id fighter-05] [--rows] [--answers]
 //   --answers  앱이 묻지 않는 선택에 Foundry 쪽 답을 넣는다 (state.coreChoices)
+//   --adopt    (--build 와 함께) 새로 만든 캐릭터가 표본과 다르지만 수치는 Foundry 와 모두 맞으면, 표본의 저장본을 새로 만든 것으로 바꿔 적는다
+//              (빌더가 고쳐져 저장되는 값이 달라졌을 때. 재주 구성이 달라져 수치가 어긋나면 바꾸지 않는다)
 //   --build    저장본을 불러오지 않고, 같은 설정으로 빈 화면에서 캐릭터를 새로 만든다(계산 코어를 켠 채 빌더가 제대로 도는지). 만든 저장본이 표본과 같은지도 본다
 //   --ui       같은 답을 빌더의 선택 칸(_onCoreChoice)으로 하나씩 고른다 — 화면에서 고를 수 있는지까지 확인
 import fs from 'fs'; import path from 'path';
@@ -87,13 +89,15 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
   try { return JSON.parse(JSON.stringify(s)); } catch (e) { return { serr: String(e) }; }
 }, save, answers, viaUi, cfg || null);
 
+const doAdopt = process.argv.includes('--adopt'), adopted = [];
 const all = [], keyCount = {}, saveDiff = []; let coreOff = 0; const t0 = Date.now();
 for (const f of files) {
   const g = JSON.parse(fs.readFileSync(path.join(G, f), 'utf8'));
   let answers = null;
   if (withAnswers) { answers = {}; for (const c of (g.foundry.choices || [])) { const i = c.indexOf('='); try { answers[c.slice(0, i)] = JSON.parse(c.slice(i + 1)); } catch (e) {} } }
   if (doBuild) { await p.close().catch(() => {}); ({ p, log } = await openPage(b)); await p.evaluate(AB_SRC); }
-  let s; try { s = await read(g.save, answers, doBuild ? g.cfg : null); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
+  // 새로 만들 때는 표본을 만들 때 고른 재주(picked)를 그대로 고른다
+  let s; try { s = await read(g.save, answers, doBuild ? Object.assign({}, g.cfg, { feats: Object.assign(Object.fromEntries((g.picked || []).map(x => [x.L + ':' + x.key, x.id])), g.cfg.feats || {}) }) : null); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
   if (!s || s.serr) { console.log('읽기 실패', g.id, s && s.serr); continue; }
   if (s.core && s.core.uiMiss && s.core.uiMiss.length) console.log('  ⚠', g.id, '화면에서 고를 수 없던 선택:', s.core.uiMiss.join(', '));
   if (doBuild && s.built) {
@@ -105,7 +109,8 @@ for (const f of files) {
       // 만든 캐릭터가 표본과 다르면(예: 지능 계산이 고쳐져 훈련 기술이 하나 늘어남) Foundry 정답과 견줄 수 없다 → 따로 센다
       saveDiff.push(g.id); console.log('  ≠', g.id, '만든 캐릭터가 표본과 다름:', diff.join(', '));
       if (only && only !== true) for (const k of diff) console.log('    ', k, '\n      지금:', norm(s.built[k]).slice(0, 400), '\n      표본:', norm(g.save[k]).slice(0, 400));
-      continue;
+      if (!doAdopt) continue;
+      s._adopt = true;
     }
   }
   if (!(s.core && s.core.has)) { coreOff++; console.log('  ⚠', g.id, '계산 코어가 돌지 않음', s.core && s.core.err ? String(s.core.err).slice(0, 300) : ''); }
@@ -123,12 +128,22 @@ for (const f of files) {
     add('screen.focus', sc.focus, e.focus || 0);
     add('screen.riw', sc.riw, (e.resist || []).length + (e.weak || []).length + (e.immune || []).length);
   }
-  rows = applyExceptions(g.id, rows, EXC); all.push({ id: g.id, rows });
+  rows = applyExceptions(g.id, rows, EXC);
+  if (s._adopt) {   // 표본과 다르게 만들어진 것: 수치가 모두 맞을 때만 표본의 저장본을 바꾼다. 전체 집계에는 넣지 않는다
+    const badRows = rows.filter(r => !r.ok);
+    const have = new Set(Object.values(s.built.feats || {}).flatMap(a => (a || []).map(f => f.id)));
+    for (const x of (g.picked || [])) if (!have.has(x.id)) badRows.push({ key: '고른 재주 ' + x.id, got: '없음', want: x.en });
+    if (!badRows.length) { const fp = path.join(G, g.id + '.json'); const raw = fs.readFileSync(fp, 'utf8'); g.save = JSON.parse(JSON.stringify(s.built)); fs.writeFileSync(fp, JSON.stringify(g) + (raw.endsWith('\n') ? '\n' : '')); adopted.push(g.id); saveDiff.pop(); console.log('    → 수치 ' + rows.length + '개가 모두 맞아 표본의 저장본을 바꿔 적음'); }
+    else console.log('    → 수치가 다른 곳이 있어 바꾸지 않음:', badRows.slice(0, 6).map(r => r.key + ' ' + JSON.stringify(r.got) + '≠' + JSON.stringify(r.want)).join(', '));
+    continue;
+  }
+  all.push({ id: g.id, rows });
   for (const r of rows) if (!r.ok) { const k = r.key.replace(/^(skill|skillRank|strike|dmg)\..*/, '$1.*'); (keyCount[k] = keyCount[k] || []).push(g.id); if (only && only !== true || process.argv.includes('--rows')) console.log(' ✘', g.id, r.key, JSON.stringify(r.got), '→', JSON.stringify(r.want)); }
   if (only && only !== true) console.log(JSON.stringify(s.core), s.sensesText, '| 부피', s.bulk, '| 크기', s.size, '| 지식', JSON.stringify(s.lores));
 }
 await b.close();
 const sum = summarize(all); printSummary(sum, '화면(계산 코어)' + ' ⇔ Foundry' + (withAnswers ? ' · 선택 답 넣음' : '') + (doBuild ? ' · 새로 만들기' : ''));
+if (adopted.length) console.log('  표본의 저장본을 바꿔 적은 것:', adopted.join(' '));
 if (doBuild) console.log('  표본과 똑같이 만들어진 캐릭터', files.length - saveDiff.length + '/' + files.length + (saveDiff.length ? ' · 다르게 만들어져 대조에서 뺀 것: ' + saveDiff.join(' ') : ''));
 console.log('  걸린 시간', Math.round((Date.now() - t0) / 1000) + 's ·', files.length, '개' + (coreOff ? ' · 코어 미동작 ' + coreOff : ''));
 for (const [k, v] of Object.entries(keyCount).sort((a, c) => c[1].length - a[1].length)) console.log(' ', k, v.length, [...new Set(v)].slice(0, 8).join(' '));

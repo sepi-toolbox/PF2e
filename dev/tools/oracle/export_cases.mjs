@@ -8,8 +8,9 @@ const OUT = path.join(WORK, 'export_cases'); fs.mkdirSync(OUT, { recursive: true
 const CASES = [
   { name: 'A-fighter', id: 'fighter-05', swap: { a1: 'natural-ambition', g3: 'ancestral-paragon' }, picks: { 'natural-ambition': ['reactive-shield'], 'ancestral-paragon': ['haughty-obstinacy'] } },
   { name: 'B-cleric', id: 'cleric-05', swap: { g3: 'shield-block-feat', '2': 'sap-life-feat' }, picks: {} },
-  { name: 'C-sorcerer', id: 'sorcerer-05', heritage: 'wellspring-gnome', swap: { a1: 'first-world-magic' }, picks: { 'wellspring-gnome': [0, 2] } },
-  { name: 'D-druid', id: 'druid-10', swap: { a9: 'bark-and-tendril' }, picks: {} },
+  { name: 'C-sorcerer', id: 'sorcerer-05', heritage: 'wellspring-gnome', swap: { a1: 'first-world-magic' }, picks: { 'wellspring-gnome': [0, 2], 'first-world-magic': ['tangle-vine'] } },
+  { name: 'D-druid', id: 'druid-10', swap: { a1: 'otherworldly-magic', a9: 'bark-and-tendril' }, picks: { 'otherworldly-magic': ['shield'] } },
+  { name: 'N-monk-qi', id: 'monk-05', swap: { '1': 'qi-spells' }, picks: { 'qi-spells': [0, 1] } },   // 기 주문 하나 + 전통(오컬트)
   // 사역마·제조법·보관 용기
   { name: 'E-witch', id: 'witch-05', swap: {}, picks: {}, run: `
       const it = (slug, q, extra) => { const d = PF2eEquip.getEquipLegacy(slug); return Object.assign({ name: d.name_ko || d.name, qty: q || 1, bulk: d.bulk || 0, _type: d.type === 'weapon' ? 'weapon' : (d.type === 'armor' ? 'armor' : 'gear'), _data: d }, extra || {}); };
