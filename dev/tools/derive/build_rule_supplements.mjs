@@ -11,7 +11,7 @@
 //   선천 주문 부여
 //   혈통 재주·유산 본문의 "You can cast [X] … as a (N랭크) (전통) innate spell (횟수)" / "You gain [X] and [Y] as … innate spells" 문장에서
 //     → { key:'InnateSpell', uuid, tradition, rank, uses }   uses: 'at-will' | '<n>/day' | '<n>/week'
-//   주문을 고르는 재주·유산은 아래 「고르는 선천 주문」에서 선택 칸(ChoiceSet)과 함께 만든다. 옛 선택 칸이 있는 셋(요정 세계 마법 등)은 그쪽이 맡는다.
+//   주문을 고르는 재주·유산은 아래 「고르는 선천 주문」에서 선택 칸(ChoiceSet)과 함께 만든다.
 // 사용: node tools/derive/build_rule_supplements.mjs [--list] [--out <파일>]
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
@@ -105,6 +105,7 @@ for (const x of feats.concat(heritages)) {
 const TR = 'arcane|divine|occult|primal';
 const TRKO = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };   // 주문 탭이 쓰는 이름
 const SEL = f => '{item|flags.system.rulesSelections.' + f + '}';
+const later = [];   // 다른 재주의 선천 주문 전통을 따르는 것: 그 재주들의 규칙이 다 만들어진 뒤에 채운다
 for (const x of feats.concat(heritages)) {
   if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
   const slug = x.system.slug; if (!slug || (rules[slug] || []).some(r => r.key === 'InnateSpell')) continue;
@@ -136,6 +137,9 @@ for (const x of feats.concat(heritages)) {
   const ranked = [...pick.matchAll(new RegExp('one (?:common )?(\\d+)(?:st|nd|rd|th)-rank (' + TR + ') spell', 'g'))].map(m => ({ rank: +m[1], tradition: m[2] }));
   const lm = pick.match(new RegExp('from (?:either )?the (' + TR + ') spell list(?: or the (' + TR + ') spell list)?'));
   const noRitual = { not: 'item:ritual' };
+  // "같은 혈통의 다른 재주로 얻은 선천 주문과 같은 전통에서 N랭크 주문 하나"                (초월적 통찰력)
+  const same = pick.match(/one (common )?(\d+)(?:st|nd|rd|th)-rank spell from the same tradition as an innate spell you previously gained from another (\w+) ancestry feat/);
+  if (same && !own.length) { later.push({ slug, row, trait: same[3], rank: +same[2], common: !!same[1], uses }); continue; }
   if (own.length) {
     for (const r of own) grant('spells:' + SEL(r.flag), rank);
     if (two && own.length === 1) { const r2 = JSON.parse(JSON.stringify(own[0])); r2.flag = own[0].flag + '2'; r2.prompt = '선천 주문 (둘째)'; delete r2.adjustName; out.push(r2); grant('spells:' + SEL(r2.flag), rank); }
@@ -160,13 +164,35 @@ for (const x of feats.concat(heritages)) {
   row.tradition = tlist ? tlist.join('/') : tradition; row.rank = rank; row.uses = uses; irows.push(row);
   rules[slug] = (rules[slug] || []).concat(out);
 }
+for (const L of later) {
+  const trs = new Set();
+  for (const y of feats) {
+    if (y.system.slug === L.slug || !BOOKS.test((y.system.publication || {}).title || '') || y.system.category !== 'ancestry' || !((y.system.traits || {}).value || []).includes(L.trait)) continue;
+    const rs = (y.system.rules || []).concat(rules[y.system.slug] || []);
+    for (const r of rs) if (r.key === 'InnateSpell') { if (/^[a-z]+$/.test(r.tradition || '')) trs.add(r.tradition); else for (const c of rs) if (c.key === 'ChoiceSet' && c.flag === 'innateTradition') for (const o of c.choices) trs.add(o.value); }
+  }
+  const ts = [...trs].sort(), out = [], row = L.row;
+  if (!ts.length) { row.skipped = '전통을 정할 재주가 없음'; row.uses = '-'; irows.push(row); continue; }
+  let tradition = ts[0];
+  if (ts.length > 1) { out.push({ key: 'ChoiceSet', flag: 'innateTradition', prompt: '선천 주문 전통', choices: ts.map(t => ({ value: t, label: TRKO[t] })) }); tradition = SEL('innateTradition'); }
+  const filter = ['item:rank:' + L.rank, { not: 'item:trait:cantrip' }, { not: 'item:ritual' }, 'item:tradition:' + tradition]; if (L.common) filter.push('item:rarity:common');
+  out.push({ key: 'ChoiceSet', flag: 'innateSpell', prompt: '선천 주문 (' + L.rank + '랭크)', choices: { itemType: 'spell', filter } });
+  out.push({ key: 'InnateSpell', uuid: SEL('innateSpell'), uses: L.uses, tradition, rank: L.rank });
+  row.how = L.rank + '랭크 · ' + L.trait + ' 혈통 재주의 선천 주문 전통'; row.tradition = ts.join('/'); row.rank = L.rank; row.uses = L.uses; irows.push(row);
+  rules[L.slug] = (rules[L.slug] || []).concat(out);
+}
+// 재주 본문이 아니라 클래스 설명에만 적힌 선택
+//   몽크의 기 주문: 처음 기 주문을 얻을 때 신성 주문인지 오컬트 주문인지 정한다 (Player Core 2, 몽크 「Qi Spells」). 수치는 같고 전통 표기만 달라진다.
+{ const add = { key: 'ChoiceSet', flag: 'focusTradition', prompt: '기 주문 전통', choices: ['divine', 'occult'].map(t => ({ value: t, label: TRKO[t] })) };
+  if (feats.some(x => x.system.slug === 'qi-spells')) { rules['qi-spells'] = (rules['qi-spells'] || []).concat([add]);
+    rows.push({ item: 'qi-spells', kind: 'tradition', type: 'feat', level: 1, spells: [], pick: 1, sentence: 'When you gain your first qi spell, decide whether your qi spells are divine spells or occult spells.' }); } }
 irows.sort((a, b) => a.item.localeCompare(b.item));
 rows.sort((a, b) => a.item.localeCompare(b.item));
 for (const r of irows) rows.push(r);
 const out = { note: '본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.', rows, rules: Object.fromEntries(Object.keys(rules).sort().map(k => [k, rules[k]])) };
 const oi = process.argv.indexOf('--out'); const OUTF = oi > 0 ? process.argv[oi + 1] : path.join(DEV, 'data/derived/rule_supplements.json');
 fs.writeFileSync(OUTF, JSON.stringify(out, null, 1) + '\n');
-{ const F = rows.filter(r => r.kind !== 'innate'), I = irows.filter(r => !r.skipped);
+{ const F = rows.filter(r => r.kind !== 'innate' && r.kind !== 'tradition'), I = irows.filter(r => !r.skipped);
   console.log('집중 주문 부여', F.filter(r => !r.skipped).length, '(그중 고르는 것', F.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', F.filter(r => r.skipped).length,
     '· 선천 주문 부여', new Set(I.filter(r => !r.pick).map(r => r.item)).size, '항목', I.filter(r => !r.pick).reduce((n, r) => n + r.spells.length, 0), '주문 · 고르는 선천 주문', I.filter(r => r.pick).length, '항목 (옛 선택 칸이 맡아 뺀 것', irows.filter(r => r.skipped).length + ')'); }
 if (process.argv.includes('--list')) for (const r of rows) if (r.kind === 'innate') console.log((r.skipped ? '  - ' : (r.pick ? '  i?' : '  i ')) + r.item.padEnd(30), String(r.tradition || '?').padEnd(7), String(r.rank || '-').padEnd(2), String(r.uses).padEnd(8), (r.how || r.skipped || r.spells.join(',')).slice(0, 44).padEnd(44), '|', r.sentence.slice(0, 100)); else console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));

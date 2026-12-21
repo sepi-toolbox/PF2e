@@ -424,6 +424,15 @@
    "sentence": "You gain [Inner Upheaval], [Qi Rush], or another 1st-rank monk qi spell you have access to.."
   },
   {
+   "item": "qi-spells",
+   "kind": "tradition",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "When you gain your first qi spell, decide whether your qi spells are divine spells or occult spells."
+  },
+  {
    "item": "shadows-web",
    "category": "class",
    "level": 14,
@@ -822,8 +831,10 @@
    "spells": [],
    "pick": 1,
    "sentence": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will.",
-   "skipped": "옛 선택 칸이 있음",
-   "uses": "-"
+   "how": "캔트립 [\"item:tradition:primal\"]",
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will"
   },
   {
    "item": "flourish-and-ruin",
@@ -1048,8 +1059,10 @@
    "spells": [],
    "pick": 1,
    "sentence": "Choose one common 2nd-rank spell from the same tradition as an innate spell you previously gained from another elf ancestry feat (from the arcane list if you have Otherworldly Magic, for example). You can cast that spell",
-   "skipped": "옛 선택 칸이 있음",
-   "uses": "-"
+   "how": "2랭크 · elf 혈통 재주의 선천 주문 전통",
+   "tradition": "arcane",
+   "rank": 2,
+   "uses": "1/day"
   },
   {
    "item": "otherworldly-magic",
@@ -1059,8 +1072,10 @@
    "spells": [],
    "pick": 1,
    "sentence": "Choose one cantrip from the arcane spell list. You can cast this cantrip as an arcane innate spell at will.",
-   "skipped": "옛 선택 칸이 있음",
-   "uses": "-"
+   "how": "캔트립 [\"item:tradition:arcane\"]",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "at-will"
   },
   {
    "item": "primal-rampage",
@@ -1813,6 +1828,26 @@
     "rank": 2
    }
   ],
+  "first-world-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:primal"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
   "flourish-and-ruin": [
    {
     "key": "InnateSpell",
@@ -2158,6 +2193,54 @@
     "rank": 2
    }
   ],
+  "otherworldly-acumen": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (2랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:2",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 2
+   }
+  ],
+  "otherworldly-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:arcane"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "arcane"
+   }
+  ],
   "peerless-warden": [
    {
     "key": "ChoiceSet",
@@ -2216,6 +2299,21 @@
    {
     "key": "FocusSpell",
     "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "focusTradition",
+    "prompt": "기 주문 전통",
+    "choices": [
+     {
+      "value": "divine",
+      "label": "신성"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
    }
   ],
   "rat-magic": [

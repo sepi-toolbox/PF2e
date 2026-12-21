@@ -838,7 +838,9 @@
         if (!(f.class ? (A.class && A.class.slug === f.class) : own(f.item))) continue;
         if (!focusSlugs.size && f.item) continue;
         if (R.casting.some(c => c.source !== 'innate' && c.ability === f.ability && (c.source === 'focus' || !f.tradition || c.tradition === f.tradition))) continue;
-        R.casting.push(castEntry(f.ability, Math.max(S.proficiencies.spellcasting.rank || 0, 1), { name: f.class || f.item, source: 'focus', tradition: f.tradition || null, type: 'focus', quiet: R.casting.length > 0 }));
+        // 전통을 플레이어가 정하는 집중 주문(몽크의 기 주문: 신성 또는 오컬트)은 그 답을 쓴다
+        const picked = f.tradition ? null : (A.items.find(i => i.sel && i.sel.focusTradition) || { sel: {} }).sel.focusTradition;
+        R.casting.push(castEntry(f.ability, Math.max(S.proficiencies.spellcasting.rank || 0, 1), { name: f.class || f.item, source: 'focus', tradition: f.tradition || picked || null, type: 'focus', quiet: R.casting.length > 0 }));
       }
     }
     strikes(A, R);

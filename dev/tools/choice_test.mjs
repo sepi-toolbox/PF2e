@@ -64,6 +64,27 @@ for (const [deity, yes, no] of [['sarenrae', 'lay-on-hands', 'touch-of-the-void'
   check('헌신 주문(' + deity + '): 원천에 맞는 주문만', o.includes('shields-of-the-spirit') && o.includes(yes) && !o.includes(no), o.join(','));
 }
 
+// 주문을 골라 선천 주문으로 받는 혈통 재주 (Player Core 「Otherworldly Magic」「First World Magic」「Otherworldly Acumen」)
+{ const spell = slug => PF.ref('spells', slug); const st = slug => { const d = spell(slug); return d ? d.system : null; };
+  for (const [slug, trad] of [['otherworldly-magic', 'arcane'], ['first-world-magic', 'primal']]) {
+    const { S } = run('fighter-05', slug); const o = optsOf(S, slug);
+    check(slug + ': 그 전통의 캔트립만 후보', o.length >= 10 && o.every(x => { const y = st(x.slug); return y && y.traits.value.includes('cantrip') && (y.traits.traditions || []).includes(trad); }), '후보 ' + o.length);
+    const pick = trad === 'arcane' ? 'shield' : 'tangle-vine'; const r = run('fighter-05', slug, [pick]); const g = r.S && (r.S.grantedInnate || []).find(x => x.source === slug);
+    check(slug + ': 고른 캔트립을 ' + trad + ' 선천 주문(제한 없음)으로 받는다', !r.miss && g && g.slug === pick && g.tradition === trad && g.uses === 'at-will', r.miss ? '후보에 없음 ' + r.miss : JSON.stringify(g)); }
+  const { S } = run('fighter-10', 'otherworldly-acumen'); const o = optsOf(S, 'otherworldly-acumen');
+  check('초월적 통찰력: 비전 2랭크 흔한 주문만 후보', o.length >= 10 && o.every(x => { const y = st(x.slug); return y && y.level.value === 2 && !y.traits.value.includes('cantrip') && (y.traits.traditions || []).includes('arcane') && (y.traits.rarity || 'common') === 'common'; }), '후보 ' + o.length);
+  const r = run('fighter-10', 'otherworldly-acumen', ['invisibility']); const g = r.S && (r.S.grantedInnate || []).find(x => x.source === 'otherworldly-acumen');
+  check('초월적 통찰력: 고른 주문을 하루 1회 비전 선천 주문으로 받는다', !r.miss && g && g.slug === 'invisibility' && g.tradition === 'arcane' && g.uses === '1/day' && g.rank === 2, r.miss ? '후보에 없음 ' + r.miss : JSON.stringify(g)); }
+
+// 몽크의 기 주문: 신성 주문인지 오컬트 주문인지 정한다 (Player Core 2 몽크 「Qi Spells」). 집중 주문 항목의 전통에 적힌다.
+{ const doc = load('monk-05'); doc.build.feats = doc.build.feats.filter(f => f.slug !== 'qi-spells'); doc.build.feats.push({ slot: 'test-1', level: 1, slug: 'qi-spells' });
+  let S = C.derive(doc); { const cs = S.choices.find(c => c.item === 'qi-spells' && c.flag === 'focusSpell'); (doc.build.choices[cs.key] = doc.build.choices[cs.key] || {}).focusSpell = C.optionsFor(S, cs.index)[0].value; S = C.derive(doc); }   // 기 주문부터 하나 고른다
+  const c = S.choices.find(c => c.item === 'qi-spells' && c.flag === 'focusTradition'); const o = c ? (C.optionsFor(S, c.index) || []) : [];
+  check('기 주문: 전통 후보는 신성·오컬트', o.map(x => x.value).join() === 'divine,occult', o.map(x => x.value).join());
+  const f0 = S.casting.find(x => x.source === 'focus'); check('기 주문: 고르기 전에는 전통이 비어 있다', !!f0 && f0.tradition == null, JSON.stringify(f0 && f0.tradition));
+  if (c) { (doc.build.choices[c.key] = doc.build.choices[c.key] || {}).focusTradition = 'occult'; S = C.derive(doc); }
+  const f1 = S.casting.find(x => x.source === 'focus'); check('기 주문: 고른 전통이 집중 주문 항목에 적힌다', !!f1 && f1.tradition === 'occult' && f1.dc === f0.dc && f1.atk === f0.atk, JSON.stringify(f1 && [f1.tradition, f1.dc, f0.dc])); }
+
 console.log(`재주·특성이 묻는 선택의 후보: ${ok}/${ok + bad.length}`);
 for (const b of bad) console.log('  ✘ ' + b);
 process.exit(bad.length ? 1 : 0);

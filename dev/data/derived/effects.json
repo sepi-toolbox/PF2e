@@ -13608,21 +13608,6 @@
   },
   {
    "owner_kind": "feat",
-   "owner_slug": "otherworldly-acumen",
-   "owner_name": "초월적 통찰력",
-   "owner_level": 9,
-   "category": "ancestry",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-otherworldly-acumen",
-   "choice_kind": "spell_rank",
-   "choice_label": "비전 2랭크 주문 선택",
-   "value": 2,
-   "target": "arcane"
-  },
-  {
-   "owner_kind": "feat",
    "owner_slug": "skill-training",
    "owner_name": "기술 훈련",
    "owner_level": 1,
@@ -13635,21 +13620,6 @@
    "choice_label": "숙련시킬 기술을 선택하세요",
    "value": "",
    "target": ""
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "otherworldly-magic",
-   "owner_name": "초월적 마법",
-   "owner_level": 1,
-   "category": "ancestry",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-otherworldly-magic",
-   "choice_kind": "spell_cantrip",
-   "choice_label": "비전 캔트립 선택",
-   "value": "",
-   "target": "arcane"
   },
   {
    "owner_kind": "feat",
@@ -14232,21 +14202,6 @@
    "choice_label": "무기 그룹을 선택하세요",
    "value": "",
    "target": ""
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "first-world-magic",
-   "owner_name": "제1세계 마법",
-   "owner_level": 1,
-   "category": "ancestry",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-first-world-magic",
-   "choice_kind": "spell_cantrip",
-   "choice_label": "원시 캔트립 선택",
-   "value": "",
-   "target": "primal"
   },
   {
    "owner_kind": "feat",

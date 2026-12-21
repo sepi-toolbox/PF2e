@@ -225,18 +225,6 @@
    "options": []
   }
  },
- "otherworldly-acumen": {
-  "choice": {
-   "id": "cho-otherworldly-acumen",
-   "kind": "spell_rank",
-   "label": "비전 2랭크 주문 선택",
-   "filter": {
-    "rank": 2,
-    "tradition": "arcane"
-   },
-   "options": []
-  }
- },
  "skill-training": {
   "choice": {
    "id": "cho-skill-training",
@@ -247,17 +235,6 @@
      "exclude_trained": true
     },
     "repeatable": true
-   },
-   "options": []
-  }
- },
- "otherworldly-magic": {
-  "choice": {
-   "id": "cho-otherworldly-magic",
-   "kind": "spell_cantrip",
-   "label": "비전 캔트립 선택",
-   "filter": {
-    "tradition": "arcane"
    },
    "options": []
   }
@@ -653,17 +630,6 @@
    "kind": "custom",
    "label": "무기 그룹을 선택하세요",
    "filter": null,
-   "options": []
-  }
- },
- "first-world-magic": {
-  "choice": {
-   "id": "cho-first-world-magic",
-   "kind": "spell_cantrip",
-   "label": "원시 캔트립 선택",
-   "filter": {
-    "tradition": "primal"
-   },
    "options": []
   }
  },

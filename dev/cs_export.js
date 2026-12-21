@@ -145,6 +145,7 @@
       //   가져오는 쪽은 둘 다 선택지의 값과 맞대어 답으로 쓴다.
       S.choices.forEach(c => {
         if (c.value == null || c.text || c.valueType || typeof c.value !== 'string') return;
+        if (c.flag === 'focusTradition' || c.flag === 'innateTradition') return;   // 앱이 보탠 전통 선택: 답은 주문 항목의 전통으로 나간다
         const sk = /^system\.skills\.([a-z-]+)\.rank$/.exec(c.value), v = sk ? sk[1] : c.value;   // 기술을 고르는 선택은 값이 경로로 적혀 있다(지휘자의 기술)
         if (/[.{|]/.test(v)) return;
         const par = itemOf(c.item), row = (par && par.nameEn) ? feats.find(f => f.name === par.nameEn && !f.choice && f.extra == null) : null;

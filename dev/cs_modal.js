@@ -76,12 +76,6 @@ function openRestModal() {
       <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">집착할 지식 분야를 변경합니다.</div>
       <input id="rest-obsession-topic" type="text" value="${_getObsessionTopic()}" placeholder="새 지식 분야..." style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
     </div>` : ''}
-    ${_hasOtherworldlyAcumen() ? `
-    <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
-      <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">🔮 이세계 통찰 — 주문 교체</div>
-      <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">휴식 1일을 소비하여 선천 주문을 같은 전통의 다른 2랭크 주문으로 교체할 수 있습니다.</div>
-      <button onclick="closeModal();_reopenAcumenChoice()" style="width:100%;padding:8px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:4px;color:var(--accent);cursor:pointer;font-size:12px;">주문 교체하기</button>
-    </div>` : ''}
     <div style="display:flex;gap:8px;margin-top:16px;">
       <button onclick="applyRest()" style="flex:1;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">적용</button>
       <button onclick="closeModal()" style="padding:10px 20px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;font-size:13px;cursor:pointer;">취소</button>
@@ -115,24 +109,6 @@ function _restDailyHtml() {
         ${(t.suboptions || []).map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}
       </select>
     </div>`).join('');
-}
-
-function _hasOtherworldlyAcumen() {
-  return _hasFeatSlug('otherworldly-acumen');
-}
-
-function _reopenAcumenChoice() {
-  // 해당 재주의 타입과 인덱스 찾기 (slug 기준)
-  for (const [type, arr] of Object.entries(state.feats)) {
-    const fi = arr.findIndex(f => f && featSlug(f) === 'otherworldly-acumen');
-    if (fi >= 0) {
-      const def = (typeof _getFeatEffectsDef === 'function') ? _getFeatEffectsDef('otherworldly-acumen') : null;
-      if (def?.choice && typeof openFeatChoiceModal === 'function') {
-        openFeatChoiceModal(type, fi, def.choice);
-      }
-      return;
-    }
-  }
 }
 
 function _hasGnomeObsession() {
