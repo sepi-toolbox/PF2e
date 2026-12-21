@@ -47,7 +47,7 @@ try {
       const last=[...document.querySelectorAll('#panel-defense button')].filter(b=>b.offsetHeight).at(-1);
       const box=last.getBoundingClientRect();
       return {bottom:area.getBoundingClientRect().bottom,rest:area.scrollHeight-area.clientHeight-area.scrollTop,
-        last:last.closest('[id]').id,label:last.textContent,lastY:box.bottom,
+        last:last.closest('[id]').id,label:last.textContent,lastY:box.bottom,widgetTop:document.querySelector('#dice-fab').getBoundingClientRect().top,
         reachable:last.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2))};
     });
     console.log(width,height,end,info);
@@ -55,6 +55,7 @@ try {
       fs.mkdirSync(process.env.SHOTS,{recursive:true});
       await p.screenshot({path:process.env.SHOTS+'/defense-'+width+'-'+inset+'.png'});
     }
+    assert.ok(info.widgetTop-info.lastY>=10,'방어 탭의 마지막 행과 주사위 위젯 사이 여백');
     assert.ok(info.bottom<=end+1 && info.rest<=1 && info.lastY<=end && info.reachable,'방어 탭의 마지막 버튼까지 스크롤할 수 있어야 함');
   }
   assert.deepEqual(log.filter(s=>s.startsWith('PAGEERR')),[]);

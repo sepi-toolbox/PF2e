@@ -119,7 +119,7 @@
     const b = document.createElement('button');
     b.id = 'i18n-toggle'; b.type = 'button'; b.setAttribute('data-no-i18n', '');
     b.title = '언어 전환 (한↔영) / Toggle language';
-    b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:99998;background:#221e18;color:#e8e3d8;' +
+    b.style.cssText = 'position:fixed;left:var(--edge-left,16px);bottom:var(--float-bottom,32px);z-index:99998;background:#221e18;color:#e8e3d8;' +
       'border:1px solid #4a3f2e;border-radius:18px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;' +
       'box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:.82;transition:opacity .15s;';
     b.onmouseenter = () => b.style.opacity = '1';

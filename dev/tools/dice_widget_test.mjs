@@ -33,7 +33,14 @@ try {
     await p.waitForSelector(fab,{visible:true});
     assert.equal((await p.$$('#dice-fab,#mobile-dice,.pc-dice')).length,1);
     assert.ok(await inside(fab));
+    const gap = height<=480 ? 24 : 32;
+    const bottom = s=>p.$eval(s,n=>innerHeight-n.getBoundingClientRect().bottom);
+    assert.equal(await bottom(fab),gap);
     await capture(width+'-widget');
+    // 홈 표시줄에 필요한 공간은 디자인 여백과 별도로 확보한다.
+    await p.evaluate(()=>document.documentElement.style.setProperty('--safe-bottom','34px'));
+    assert.equal(await bottom(fab),gap+34);
+    await p.evaluate(()=>document.documentElement.style.removeProperty('--safe-bottom'));
     await act(fab);
     assert.ok(await inside(close));
     assert.equal(await p.$eval(fab,b=>b.offsetWidth),0);
@@ -41,6 +48,7 @@ try {
     await act('.dice-btn[onclick*="Pool(6)"]');
     await act('.dice-btn[onclick*="Pool(6)"]');
     await act('.dice-btn[onclick*="Pool(8)"]');
+    assert.equal(await bottom(tray),gap);
     await capture(width+'-tray');
     await act('.dice-roll-btn');
     await p.waitForSelector('.dice-toast',{visible:true,timeout:20000});
@@ -69,8 +77,15 @@ try {
       assert.equal(await p.$eval(fab,b=>b.getBoundingClientRect().x<innerWidth/2),left);
     };
     await drag(true);
+    assert.equal(await bottom(fab),gap);
     await p.evaluate(()=>document.body.classList.add('in-session'));
     await p.waitForSelector('#map-fab',{visible:true,timeout:4000});
+    assert.ok(await p.evaluate(()=>{
+      const area=document.querySelector('#right-content');
+      area.scrollTop=area.scrollHeight;
+      const last=Array.from(document.querySelectorAll('#panel-defense button')).filter(b=>b.offsetHeight).at(-1);
+      return last.getBoundingClientRect().bottom+10<=document.querySelector('#map-fab').getBoundingClientRect().top;
+    }),'세션 지도 버튼 위로 방어 마지막 행을 올릴 수 있어야 함');
     await act(fab);
     assert.ok(await inside(close));
     assert.equal(await p.$eval('#map-fab',b=>b.offsetWidth),0);
@@ -82,6 +97,13 @@ try {
     assert.equal(await p.$(tray),null);
     await act('[onclick="openWeaponBrowse()"]');
     assert.equal(await p.$eval(fab,b=>b.offsetWidth),0);
+    if(mobile) {
+      const action='.pc-gear-picker .modal-footer .gear-action';
+      await p.waitForSelector(action,{visible:true,timeout:4000});
+      assert.ok(await bottom(action) >= (height<=480 ? 16 : 24)-1);
+      await p.evaluate(()=>document.documentElement.style.setProperty('--safe-bottom','34px'));
+      assert.ok(await bottom(action) >= (height<=480 ? 16 : 24)+33);
+    }
     await p.evaluate(()=>closeModal());
     console.log(width,'위젯 표시·굴림·기록·이동·닫기·선택창 통과');
   }

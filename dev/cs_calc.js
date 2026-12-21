@@ -684,7 +684,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.383').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.384').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2349,7 +2349,7 @@ function _coreErrorNotice() {
   if (!bad) { if (el) el.remove(); return; }
   if (!el) {
     el = document.createElement('div'); el.id = 'core-error-notice';
-    el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
+    el.style.cssText = 'position:fixed;left:var(--edge-left,16px);right:var(--edge-right,16px);bottom:var(--widget-row,32px);z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
     document.body.appendChild(el);
   }
   el.textContent = '수치를 계산하지 못했습니다. 화면의 숫자가 비어 있거나 맞지 않을 수 있습니다. 새로고침해도 계속되면 설정 메뉴의 버그 제보로 알려 주세요.';

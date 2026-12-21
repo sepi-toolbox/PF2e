@@ -159,12 +159,24 @@
   #app-layout {grid-template-columns:minmax(0,1fr)}
   #right-content, #sidebar {min-width:0}
   #sidebar.mobile-active ~ #right-content {display:none}
-  #right-content {overflow:visible;padding-bottom:120px}
-  #sidebar.mobile-active {padding-bottom:120px}
+  #right-content {overflow:visible}
   #sheet-vitals .box-title {gap:5px}
   .sheet-attributes .attr-name {font-size:10px;letter-spacing:0}
 }
 
+/* 주사위 위쪽 한 줄은 지도와 GM 전환에 사용한다. 목록은 위젯 위까지 스크롤된다. */
+:root {
+  --dice-size:48px;
+  --widget-row:calc(var(--float-bottom) + var(--dice-size) + 12px);
+  --widget-column:calc(var(--edge-right) + var(--dice-size) + 12px);
+  --switch-bottom:calc(var(--widget-row) + var(--dice-size) + 8px);
+}
+@media(max-width:900px) { :root {--dice-size:44px} }
+body {--sheet-bottom:var(--widget-row)}
+body.in-session {--sheet-bottom:calc(var(--widget-row) + var(--dice-size) + 12px)}
+@media(min-width:901px) {
+  body:has(#dice-fab.left) #app-layout.plan-hidden #sheet-checks #sheet-skills {padding-bottom:var(--widget-row)}
+}
 #header {flex-wrap:nowrap}
 #sheet-caption {font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #hdr-brand {flex-shrink:0}
