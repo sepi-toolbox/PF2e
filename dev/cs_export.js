@@ -127,6 +127,22 @@
       });
     });
 
+    // 다른 재주·특성이 물어서 고른 것(「타고난 야망」의 클래스 재주, 「조상의 파라곤」의 혈통 재주 등).
+    //   Foundry는 이것을 스스로 정하지 못한다. 고른 재주는 "어느 재주의 선택인지"와 함께, 고른 특성은 특성 목록에 적어 보낸다.
+    const chosenFeatures = [];
+    let S = null; try { S = (typeof PFBridge !== 'undefined' && PFBridge.current) ? PFBridge.current() : null; } catch (e) { S = null; }
+    if (S && Array.isArray(S.choices)) {
+      const itemOf = slug => S.items.find(i => i.slug === slug) || null;
+      S.choices.forEach(c => {
+        if (c.value == null || c.valueType !== 'feat' || !c.valueSlug) return;
+        const fd = featById(c.valueSlug), it = itemOf(c.valueSlug), par = itemOf(c.item);
+        const name = (it && it.nameEn) || (fd && fd.name_en); if (!name) return;
+        if (fd && fd.acquisition === 'auto') { if (!chosenFeatures.includes(name)) chosenFeatures.push(name); return; }   // 클래스 특성·혈통 특성
+        if (feats.some(f => f.name === name)) return;   // 슬롯에서 따로 고른 같은 재주가 있으면 그것으로 충분하다
+        feats.push({ name, slug: c.valueSlug, level: Math.max(1, int(c.level) || 1), choice: null, cat: 'chosen', type: 'Awarded Feat', parent: (par && par.nameEn) || null });
+      });
+    }
+
     // 장비
     const weapons = [], armor = [], gear = [];
     const STR = ['', 'striking', 'greaterStriking', 'majorStriking'], RES = ['', 'resilient', 'greaterResilient', 'majorResilient'];
@@ -178,13 +194,22 @@
       let isCantrip = false; try { const d = PF2eSpell.getSpellLegacy(s.id || name); isCantrip = !!(d && d.is_cantrip); } catch (e) {}
       (isCantrip ? casting.focus.cantrips : casting.focus.spells).push(name);
     });
-    (sp.innate || []).forEach(s => { const name = spellEn(s); if (name) casting.innate.push({ name, tradition: s.tradition || '', uses: s.uses || '' }); });
+    const TRAD_KO = { '비전': 'arcane', '신성': 'divine', '오컬트': 'occult', '원시': 'primal' };
+    (sp.innate || []).forEach(s => {
+      const name = spellEn(s); if (!name) { warn.push('영문명을 찾지 못한 선천 주문: ' + (s && s.name)); return; }
+      const t = String(s.tradition || '').trim(), tr = TRAD_KO[t] || (TRADS.includes(t.toLowerCase()) ? t.toLowerCase() : '');
+      let isCantrip = s.type === 'cantrip'; try { const d = PF2eSpell.getSpellLegacy(s.id || name); if (d && d.is_cantrip) isCantrip = true; } catch (e) {}
+      casting.innate.push({ name, tradition: tr, cantrip: isCantrip, rank: isCantrip ? 0 : (int(s.rank) || 1), uses: s.uses || '' });
+    });
+    const ci = S && Array.isArray(S.casting) ? S.casting.find(c => c.source === 'innate') : null;
+    casting.innateRank = ci ? int(ci.rank) || 1 : 1;
     for (let r = 0; r <= 10; r++) {
       if (r === 0) { casting.perDay.push(casting.tradition ? int(st.cantripSlots) || 5 : 0); continue; }
       const v = (st.spellSlots || {})[r];
       casting.perDay.push(typeof v === 'object' && v ? int(v.max) : int(v));
     }
-    if (casting.innate.length) warn.push('선천 주문은 내보내지 않습니다. Foundry가 재주·혈통에서 부여하는 것만 들어갑니다.');
+    if (casting.innate.some(x => !x.tradition)) warn.push('전통이 적히지 않은 선천 주문은 ' + (casting.tradition ? '클래스의 전통' : '비전') + '으로 내보냅니다: ' + casting.innate.filter(x => !x.tradition).map(x => x.name).join(', '));
+    if (casting.innate.some(x => !x.cantrip && x.uses && !/하루 1회/.test(x.uses))) warn.push('선천 주문의 사용 횟수는 내보내지 않습니다. Foundry에서 하루 1회로 들어가니 다른 것은 직접 고쳐 주세요.');
 
     const cur = data.currency || {};
     return {
@@ -198,6 +223,7 @@
       divineFont: st.divineFont || null, sanctification: st.sanctification || null,
       featureChoices: Object.keys(st.classFeatureChoices || {}).map(k => st.classFeatureChoices[k]).filter(Boolean)
         .concat(st.championBlessing ? [st.championBlessing] : []).concat(st.bloodlineExemplar ? [st.bloodlineExemplar] : []),
+      chosenFeatures,
       size: st.size || '', keyAbility, abilities,
       boosts: { ancFixed: b.ancFixed || [], ancFree: b.ancFree || [], ancFlaw: b.ancFlaw || [], bg: b.bg || [], cls: b.cls || null,
         levels: { 1: b.lv1 || [], 5: b.lv5 || [], 10: b.lv10 || [], 15: b.lv15 || [], 20: b.lv20 || [] } },
@@ -245,12 +271,19 @@
       }
       return row;
     });
+    // 다른 재주의 선택으로 고른 재주: Pathbuilder가 적는 방식대로 "그 재주의 선택"임을 붙인다(가져오는 쪽이 이것으로 선택을 채운다)
+    s.feats.forEach((f, i) => {
+      if (!f.parent) return;
+      const pi = s.feats.findIndex(x => x.name === f.parent && !x.parent);
+      feats[i].push(f.parent, 'childChoice', (pi >= 0 && feats[pi].length >= 7) ? feats[pi][4] : null);
+    });
 
     const specials = [];
     if (s.subclass && s.subclass.en) specials.push(s.subclass.en);
     if (s.divineFont) specials.push(s.divineFont === 'heal' ? 'Healing Font' : 'Harmful Font');
     if (s.sanctification) specials.push(s.sanctification === 'holy' ? 'Holy' : 'Unholy');
     (s.featureChoices || []).forEach(c => { const l = choiceLabel(c); if (l && !specials.includes(l)) specials.push(l); });
+    (s.chosenFeatures || []).forEach(l => { if (l && !specials.includes(l)) specials.push(l); });
 
     const casters = [];
     const lists = (map) => Object.keys(map).map(k => ({ spellLevel: int(k), list: map[k].slice() })).sort((a, b) => a.spellLevel - b.spellLevel);
@@ -263,6 +296,13 @@
       casters.push({ name: cname, magicTradition: mTrad, spellcastingType: (cm && cm.type) || s.casting.type, ability: (cm && cm.ability) || s.keyAbility, proficiency: cm ? cm.rank * 2 : s.profs.spell,
         focusPoints: 0, innate: false, perDay: s.casting.perDay.slice(), spells: lists(s.casting.spells), prepared: lists(s.casting.prepared), blendedSpells: [] });
     }
+    // 선천 주문: 전통마다 선천 시전 항목 하나. 능력치는 매력, 숙련은 코어가 계산한 값(주문 시전 숙련이 없으면 숙련)
+    const innByTrad = {};
+    (s.casting.innate || []).forEach(x => { const t = x.tradition || s.casting.tradition || 'arcane'; (innByTrad[t] = innByTrad[t] || {}); (innByTrad[t][x.rank] = innByTrad[t][x.rank] || []).push(x.name); });
+    Object.keys(innByTrad).forEach(t => {
+      casters.push({ name: cap(t) + ' Innate Spells', magicTradition: t, spellcastingType: 'innate', ability: 'cha', proficiency: (s.casting.innateRank || 1) * 2,
+        focusPoints: 0, innate: true, perDay: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], spells: lists(innByTrad[t]), prepared: [], blendedSpells: [] });
+    });
     const focus = {};
     if (s.casting.focus.cantrips.length || s.casting.focus.spells.length) {
       const t = (cf && cf.tradition) || mTrad || 'divine', fk = (cf && cf.ability) || s.keyAbility || 'cha';
