@@ -33,6 +33,25 @@ const CASES = [
   { name: 'I-champion', id: 'champion-05', swap: {}, picks: {}, pickAll: true },
   { name: 'J-rogue', id: 'rogue-10', swap: {}, picks: {}, pickAll: true },
   { name: 'K-wizard', id: 'wizard-05', swap: {}, picks: {}, pickAll: true },
+  // 가져오기(Foundry → 앱) 시험용: 룬·방패·동전·언어·지식·가방 / 준비한 주문 / 아는 주문과 대표 주문
+  { name: 'P-fighter-gear', id: 'fighter-10', swap: {}, picks: {}, run: `
+      const it = (slug, q) => { const d = PF2eEquip.getEquipLegacy(slug); return { name: d.name_ko || d.name, qty: q || 1, bulk: typeof d.bulk === 'number' ? d.bulk : 0, _type: null, _data: d }; };
+      const rune = id => { modalSelected = getRuneCatalog().find(x => x.id === id); _equipGiveMode = null; equipBrowseGive(); return state.equip.length - 1; };
+      renderWeapons();
+      ['weapon-potency-1', 'striking', 'flaming'].forEach(id => attachRune(rune(id), state.equip.findIndex(e => e._type === 'weapon')));
+      ['armor-potency-1', 'resilient'].forEach(id => attachRune(rune(id), state.equip.findIndex(e => e._type === 'armor' && e._equipped)));
+      state.equip.push(it('backpack'), it('healing-potion-minor', 3), it('rope'));
+      state.containers = [{ name: it('backpack').name, items: [it('torch', 2), it('rations')], ignoreBulk: false }];
+      state.languages = ['common', 'dwarven', 'draconic'];
+      state.customLores = [{ name: '용병', rank: 2 }];
+      document.getElementById('cur-gp').value = 37; document.getElementById('cur-sp').value = 4; document.getElementById('cur-pp').value = 1;` },
+  { name: 'Q-wizard-prep', id: 'wizard-05', swap: {}, picks: {}, run: `
+      state.preparedSpells = { cantrip: ['shield', 'detect-magic', 'light', 'electric-arc', 'prestidigitation'], 1: ['force-barrage', 'grease', 'fear'], 2: ['invisibility', 'dispel-magic'], 3: ['fireball', 'haste'] };` },
+  { name: 'R-sorcerer-known', id: 'sorcerer-05', swap: {}, picks: {}, run: `
+      state.preparedSpells = { cantrip: ['shield', 'detect-magic', 'light', 'telekinetic-projectile'], 1: ['fear', 'soothe', 'force-barrage'], 2: ['invisibility', 'dispel-magic'], 3: ['slow'] };
+      state.signatureSpells = { 1: 'fear', 2: 'dispel-magic' };` },
+  { name: 'S-cleric-prep', id: 'cleric-05', swap: {}, picks: {}, run: `
+      state.preparedSpells = { cantrip: ['shield', 'divine-lance', 'light', 'guidance', 'stabilize'], 1: ['bless', 'command', 'heal'], 2: ['restoration', 'silence'], 3: ['holy-light'] };` },
 ];
 const b = await launch();
 try {

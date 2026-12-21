@@ -7,11 +7,12 @@
 //              (빌더가 고쳐져 저장되는 값이 달라졌을 때. 재주 구성이 달라져 수치가 어긋나면 바꾸지 않는다)
 //   --build    저장본을 불러오지 않고, 같은 설정으로 빈 화면에서 캐릭터를 새로 만든다(계산 코어를 켠 채 빌더가 제대로 도는지). 만든 저장본이 표본과 같은지도 본다
 //   --ui       같은 답을 빌더의 선택 칸(_onCoreChoice)으로 하나씩 고른다 — 화면에서 고를 수 있는지까지 확인
+//   --import   저장본을 불러오지 않고, 그 표본의 Foundry 캐릭터 파일(tools/oracle/actors/<id>.json)을 가져오기(PFImport.apply)로 넣는다. 선택의 답도 파일에서 읽는다
 import fs from 'fs'; import path from 'path';
 import { launch, openPage, HERE } from './oracle/lib.mjs';
 import { compare, summarize, printSummary, applyExceptions } from './oracle/compare.mjs';
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : (process.argv[i + 1] || true); };
-const only = arg('--id'), viaUi = process.argv.includes('--ui'), doBuild = process.argv.includes('--build'), withAnswers = viaUi || process.argv.includes('--answers');
+const only = arg('--id'), doImport = process.argv.includes('--import'), viaUi = !doImport && process.argv.includes('--ui'), doBuild = process.argv.includes('--build'), withAnswers = !doImport && (viaUi || process.argv.includes('--answers'));
 const G = path.join(HERE, 'golden');
 const EXC = JSON.parse(fs.readFileSync(path.join(HERE, 'exceptions.json'), 'utf8')).exceptions;
 const files = fs.readdirSync(G).filter(x => x.endsWith('.json') && (!only || only === true || x.startsWith(only))).sort();
@@ -19,10 +20,11 @@ const files = fs.readdirSync(G).filter(x => x.endsWith('.json') && (!only || onl
 const b = await launch(); let { p, log } = await openPage(b);
 const AB_SRC = doBuild ? fs.readFileSync(path.join(HERE, 'ab.js'), 'utf8') : null;
 const SAVE_KEYS = ['boosts', 'profs', 'skillProfs', 'feats', 'growth', 'selectedClass', 'selectedSubclass', 'selectedAncestry', 'selectedBackground', 'selectedHeritage', 'classSkillChoices', 'initialChoices', 'deity', 'divineFont', 'sanctification', 'languages', 'spellSlots', 'trainableSkillSlots', 'vision', 'size'];
-const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaUi, cfg) => {
+const read = async (save, answers, cfg, actor) => p.evaluate(async (save, answers, viaUi, cfg, actor) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  let built = null;
-  if (cfg) { const o = await AB.build(cfg); if (o.error) throw new Error('만들기 실패: ' + o.error); built = o.data; }
+  let built = null, imp = null;
+  if (actor) { const r = await PFImport.apply(actor); built = r.data; imp = { missing: r.missing, notes: r.notes, unanswered: r.unanswered, counts: r.counts }; }
+  else if (cfg) { const o = await AB.build(cfg); if (o.error) throw new Error('만들기 실패: ' + o.error); built = o.data; }
   else {
     if (typeof _resetSheetForSwitch === 'function') _resetSheetForSwitch();   // 앞 캐릭터의 잔상 제거(앱이 시트를 바꿀 때 하는 것과 같다)
     loadData(JSON.parse(JSON.stringify(save)));
@@ -85,21 +87,33 @@ const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaU
     riw: (el('resistances-display') && el('resistances-display').style.display !== 'none') ? el('resistances-list').querySelectorAll('.tag').length : 0,
   };
   s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [], uiMiss } : null;
-  s.built = built;
+  s.built = built; s.imp = imp;
   try { return JSON.parse(JSON.stringify(s)); } catch (e) { return { serr: String(e) }; }
-}, save, answers, viaUi, cfg || null);
+}, save, answers, viaUi, cfg || null, actor || null);
 
 const doAdopt = process.argv.includes('--adopt'), adopted = [];
-const all = [], keyCount = {}, saveDiff = []; let coreOff = 0; const t0 = Date.now();
+const all = [], keyCount = {}, saveDiff = [], impStat = { n: 0, flagged: [], diff: [] }; let coreOff = 0; const t0 = Date.now();
 for (const f of files) {
   const g = JSON.parse(fs.readFileSync(path.join(G, f), 'utf8'));
   let answers = null;
   if (withAnswers) { answers = {}; for (const c of (g.foundry.choices || [])) { const i = c.indexOf('='); try { answers[c.slice(0, i)] = JSON.parse(c.slice(i + 1)); } catch (e) {} } }
   if (doBuild) { await p.close().catch(() => {}); ({ p, log } = await openPage(b)); await p.evaluate(AB_SRC); }
   // 새로 만들 때는 표본을 만들 때 고른 재주(picked)를 그대로 고른다
-  let s; try { s = await read(g.save, answers, doBuild ? Object.assign({}, g.cfg, { feats: Object.assign(Object.fromEntries((g.picked || []).map(x => [x.L + ':' + x.key, x.id])), g.cfg.feats || {}) }) : null); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
+  const actor = doImport ? JSON.parse(fs.readFileSync(path.join(HERE, 'actors', g.id + '.json'), 'utf8')) : null;
+  let s; try { s = actor ? await read(g.save, null, null, actor) : await read(g.save, answers, doBuild ? Object.assign({}, g.cfg, { feats: Object.assign(Object.fromEntries((g.picked || []).map(x => [x.L + ':' + x.key, x.id])), g.cfg.feats || {}) }) : null); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
   if (!s || s.serr) { console.log('읽기 실패', g.id, s && s.serr); continue; }
   if (s.core && s.core.uiMiss && s.core.uiMiss.length) console.log('  ⚠', g.id, '화면에서 고를 수 없던 선택:', s.core.uiMiss.join(', '));
+  if (doImport && s.imp) {
+    const im = s.imp; impStat.n++;
+    if (im.missing.length || im.notes.length || im.unanswered.length) { impStat.flagged.push(g.id); console.log('  ·', g.id, [im.missing.map(m => m.kind + ' ' + m.name + '(' + m.why + ')').join(', '), im.notes.join(' / '), im.unanswered.length ? '안 고른 선택: ' + im.unanswered.join(', ') : ''].filter(Boolean).join(' | ').slice(0, 700)); }
+    // 가져온 캐릭터가 표본의 저장본과 같은가(같은 캐릭터를 내보냈다 들여온 것이므로 같아야 한다). 기술을 올린 레벨은 Foundry가 적어 두지 않아 달라질 수 있다 → 따로 센다
+    //   언어는 표본이 혈통의 기본 언어를 빠뜨리고 만들어졌다(가져온 쪽이 Foundry와 같다). 배경이 준 재주 칸 표시(bgSkillFeat)와 빈 선택 칸("")도 만든 순서에 따라 달라지는 흔적이라 견주지 않는다.
+    const norm = v => JSON.stringify(v, (k, x) => (k === 'desc' || k === 'img' || k === '_doc') ? undefined : (Array.isArray(x) && k === 'chosenFixedSkills') ? x.filter(Boolean) : x);
+    const strip = gr => { const o = {}; for (const L in (gr || {})) { const c = Object.assign({}, gr[L]); delete c.skillIncrease; delete c.skillTraining; delete c.bgSkillFeat; const t = {}; Object.keys(c).sort().forEach(k => { t[k] = c[k]; }); if (Object.keys(t).length) o[L] = t; } return o; };
+    const diff = SAVE_KEYS.filter(k => k !== 'profs' && k !== 'spellSlots' && k !== 'languages' && (k === 'growth' ? norm(strip(s.built[k])) !== norm(strip(g.save[k])) : norm(s.built[k]) !== norm(g.save[k])));
+    if (diff.length) { impStat.diff.push(g.id); console.log('  ≠', g.id, '표본 저장본과 다른 항목:', diff.join(', ')); if (only && only !== true) { const walk = (x, y, pth, out) => { if (out.length > 12) return; if (x && y && typeof x === 'object' && typeof y === 'object') { for (const k of new Set(Object.keys(x).concat(Object.keys(y)))) walk(x[k], y[k], pth + '.' + k, out); } else if (JSON.stringify(x) !== JSON.stringify(y)) out.push(pth + ': 가져옴 ' + JSON.stringify(x) + ' ≠ 표본 ' + JSON.stringify(y)); };
+        for (const k of diff) { const out = []; walk(JSON.parse(norm(k === 'growth' ? strip(s.built[k]) : s.built[k]) || 'null'), JSON.parse(norm(k === 'growth' ? strip(g.save[k]) : g.save[k]) || 'null'), k, out); console.log('    ' + out.join('\n    ').slice(0, 1500)); } } }
+  }
   if (doBuild && s.built) {
     const flatMax = x => { let n = 0; while (x && typeof x === 'object' && n++ < 200) x = x.max; return parseInt(x) || 0; };   // 표본의 주문 슬롯은 옛 버그로 한 겹 더 싸여 있다
     const norm = v => JSON.stringify(v, (k, x) => (k === 'desc' || k === 'img' || k === '_doc') ? undefined : (k === 'max' && x && typeof x === 'object') ? flatMax(x) : x);
@@ -142,7 +156,8 @@ for (const f of files) {
   if (only && only !== true) console.log(JSON.stringify(s.core), s.sensesText, '| 부피', s.bulk, '| 크기', s.size, '| 지식', JSON.stringify(s.lores));
 }
 await b.close();
-const sum = summarize(all); printSummary(sum, '화면(계산 코어)' + ' ⇔ Foundry' + (withAnswers ? ' · 선택 답 넣음' : '') + (doBuild ? ' · 새로 만들기' : ''));
+const sum = summarize(all); printSummary(sum, '화면(계산 코어)' + ' ⇔ Foundry' + (withAnswers ? ' · 선택 답 넣음' : '') + (doBuild ? ' · 새로 만들기' : '') + (doImport ? ' · Foundry 파일 가져오기' : ''));
+if (doImport) console.log('  가져온 캐릭터', impStat.n + '/' + files.length, '· 표본 저장본과 같은 것', impStat.n - impStat.diff.length, '· 옮기지 못한 것이나 확인할 점이 나온 것', impStat.flagged.length);
 if (adopted.length) console.log('  표본의 저장본을 바꿔 적은 것:', adopted.join(' '));
 if (doBuild) console.log('  표본과 똑같이 만들어진 캐릭터', files.length - saveDiff.length + '/' + files.length + (saveDiff.length ? ' · 다르게 만들어져 대조에서 뺀 것: ' + saveDiff.join(' ') : ''));
 console.log('  걸린 시간', Math.round((Date.now() - t0) / 1000) + 's ·', files.length, '개' + (coreOff ? ' · 코어 미동작 ' + coreOff : ''));

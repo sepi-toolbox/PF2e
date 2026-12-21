@@ -156,6 +156,9 @@
 
     // 장비
     const weapons = [], armor = [], gear = [];
+    // 박아 넣은 속성 룬의 영문명. 가져오는 쪽은 "Flaming", "Flaming (Greater)" 꼴을 읽는다(룬 목록의 이름에서 "Rune"을 뗀다)
+    const propRunes = (idx) => (idx == null || idx < 0) ? [] : (st.equip || []).filter(e => e && e._isRune && e._attachedTo === idx && e._runeData && e._runeData.runeType === 'property')
+      .map(e => String(itemEn(e) || '').replace(/\s*\bRune\b/i, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
     const STR = ['', 'striking', 'greaterStriking', 'majorStriking'], RES = ['', 'resilient', 'greaterResilient', 'majorResilient'];
     (st.weapons || []).forEach(w => {
       if (!w || w._isShield) return;
@@ -164,7 +167,7 @@
       if (!name) { warn.push('영문명을 찾지 못한 무기: ' + w.name); return; }
       const dmg = String(d.damage || w.dmg || '').match(/(\d*)d(\d+)\s*([A-Za-z])?/);
       weapons.push({ name, qty: 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '',
-        pot: int(w._potency), str: STR[int(w._striking)] || '', runes: (w._propertyRunes || []).map(r => (r && (r.name_en || enOf(r.name) || r.name)) || '').filter(Boolean) });
+        pot: int(w._potency), str: STR[int(w._striking)] || '', runes: propRunes(w._fromEquip) });
     });
     const containers = [];
     let stowedArms = false;
@@ -181,7 +184,7 @@
       } else if (e._type === 'armor') {
         const on = !cont && !!e._equipped;
         armor.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'light', worn: on && !st.armorStowed,
-          pot: on ? int(st.armorPotency) : 0, res: on ? (RES[int(st.armorResilient)] || '') : '', runes: [] });
+          pot: on ? int(st.armorPotency) : 0, res: on ? (RES[int(st.armorResilient)] || '') : '', runes: on ? propRunes((st.equip || []).indexOf(e)) : [] });
         if (cont) stowedArms = true;
       } else if (e._type === 'shield') {
         armor.push({ name, qty: int(e.qty) || 1, prof: 'shield', worn: !cont && !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: [] });

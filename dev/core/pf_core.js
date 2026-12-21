@@ -710,7 +710,10 @@
     R.stats.perception = { value: pr.total, rank: S.perception.rank, mods: pr.mods };
     const ini = stat(['perception', 'wis-based', 'perception-check', 'check', 'all', 'initiative', 'perception-initiative'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)], { quiet: true });
     R.stats.initiative = { value: ini.total, rank: S.perception.rank, mods: ini.mods };
-    for (const k in SAVES) { const a = SAVES[k]; const r = stat([k, a + '-based', 'saving-throw', 'check', 'all'], [abilMod(A, a), profMod(A, S.saves[k].rank)]); R.saves[k] = { value: r.total, rank: S.saves[k].rank, mods: r.mods }; }
+    // 입은 갑옷의 탄력 룬: 내성 굴림에 아이템 보너스
+    const resil = (A.armor && A.armor.sys.runes && A.armor.sys.runes.resilient) || 0;
+    const resilMod = resil ? [{ slug: 'resilient', label: '탄력 룬', type: 'item', value: resil, source: A.armor.slug }] : [];
+    for (const k in SAVES) { const a = SAVES[k]; const r = stat([k, a + '-based', 'saving-throw', 'check', 'all'], [abilMod(A, a), profMod(A, S.saves[k].rank)].concat(resilMod)); R.saves[k] = { value: r.total, rank: S.saves[k].rank, mods: r.mods }; }
     // AC
     const ar = A.armor, as = ar && ar.sys; const cat = as ? as.category : 'unarmored';
     let dexCap = as && as.dexCap != null ? as.dexCap : null;
