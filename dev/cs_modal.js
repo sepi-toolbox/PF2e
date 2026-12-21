@@ -801,22 +801,25 @@ function _classHasInlineDeity(cls) {
 
 // ── 빌드에 "신격을 사용하는 효과"가 있는가 (대원칙0: 효과 데이터 파생) ──
 //   신격 선택 UI를 상시 노출하지 않고, 신격 의존 효과가 빌드에 생겼을 때만 파생시키기 위한 판정.
-//   데이터 마커(effects_db, 신규 스키마 없이 기존 것 재사용):
-//     ① grant_focus_spell target = $domain_initial|$domain_advanced (영역 집중주문 = 신격 영역 의존)
-//     ② choice.id = cho-domain-initiate|cho-advanced-domain (영역 선택 = 신격 영역 의존)
-//     ③ grant_feat target ∈ 신격 부여 노드(부여 체인 재귀) — dedication이 deity-*를, 교리가 domain-initiate를 부여
-const _DEITY_GRANT_TARGETS = new Set(['deity-cleric', 'deity-champion', 'domain-initiate', 'advanced-domain']);
+//   ① 그 재주·특성의 규칙(원본 + 보탠 규칙)이 신격의 영역을 묻거나 영역 주문을 준다 (계산 코어가 읽는 것과 같은 규칙)
+//   ② 옛 효과표의 grant_feat 이 신격 부여 노드로 이어진다(부여 체인 재귀) — dedication이 deity-*를, 교리가 domain-initiate를 부여
+const _DEITY_GRANT_TARGETS = new Set(['deity-cleric', 'deity-champion']);
+function _rulesUseDeity(slug) {
+  if (typeof PFCore === 'undefined' || !PFCore.rulesOf || typeof PF2eData === 'undefined') return false;
+  const d = PF2eData.get('feats', slug); if (!d) return false;
+  return PFCore.rulesOf(d).some(r => (r.key === 'ChoiceSet' && r.choices && ((typeof r.choices === 'string' && /deities\.domains$/.test(r.choices)) || r.choices.ownedDomains))
+    || (r.key === 'FocusSpell' && (r.domain || r.domainOf)));
+}
 function _slugUsesDeity(slug, _seen) {
-  if (!slug || typeof _getFeatEffectsDef !== 'function') return false;
+  if (!slug) return false;
   _seen = _seen || new Set();
   if (_seen.has(slug)) return false;
   _seen.add(slug);
-  const def = _getFeatEffectsDef(slug);
+  if (_DEITY_GRANT_TARGETS.has(slug) || _rulesUseDeity(slug)) return true;
+  const def = (typeof _getFeatEffectsDef === 'function') ? _getFeatEffectsDef(slug) : null;
   if (!def) return false;
-  if (def.choice && (def.choice.id === 'cho-domain-initiate' || def.choice.id === 'cho-advanced-domain')) return true;
   for (const r of (def.rows || [])) {
-    if (r.type === 'grant_focus_spell' && (r.target === '$domain_initial' || r.target === '$domain_advanced')) return true;
-    if (r.type === 'grant_feat' && (_DEITY_GRANT_TARGETS.has(r.target) || _slugUsesDeity(r.target, _seen))) return true;
+    if (r.type === 'grant_feat' && _slugUsesDeity(r.target, _seen)) return true;
   }
   return false;
 }
@@ -1085,7 +1088,7 @@ function _chipSel(selectHtml, o) {
   const t = document.createElement('template'); t.innerHTML = String(selectHtml).trim();
   const sel = t.content.querySelector('select'); if (!sel) return selectHtml;
   const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const opts = [...sel.options].map(op => ({ v: op.value, l: op.textContent.trim(), d: op.disabled }));
+  const opts = [...sel.options].filter(op => !o.icon || op.value !== '').map(op => ({ v: op.value, l: op.textContent.trim(), d: op.disabled }));   // 동작 메뉴(icon)에는 빈 안내 줄을 넣지 않는다
   const cur = sel.options[sel.selectedIndex] || null;
   const curV = cur ? cur.value : '', curL = cur ? cur.textContent.trim() : '';
   let keep = '';
@@ -1627,6 +1630,16 @@ function _coreChoiceHasOwnSlot(c, opts) {
   return false;
 }
 // 선택 하나를 선택 칸 한 줄로 (고른 것이 재주·특성이면 그 상자를 바로 아래에)
+// 선택지가 서브클래스(결단·뮤즈·교리 등)이면 서브클래스 칸과 같은 이름으로 보여 준다 — 원본 특성 이름("잎의 계급")과 빌더 이름("잎")이 달라서.
+var _subNameBySlug = null;
+function _subclassNameBySlug(slug) {
+  if (!slug || typeof SUBCLASS_DB === 'undefined' || typeof PFDoc === 'undefined' || !PFDoc.subclassSlug) return null;
+  if (!_subNameBySlug || _subNameBySlug._n !== SUBCLASS_DB.length) {
+    _subNameBySlug = { _n: SUBCLASS_DB.length };
+    for (const r of SUBCLASS_DB) { let k = null; try { k = PFDoc.subclassSlug(r.id, r.class_id); } catch (e) { k = null; } if (k && r.name_ko && !_subNameBySlug[k]) _subNameBySlug[k] = r.name_ko; }
+  }
+  return _subNameBySlug[slug] || null;
+}
 function _coreChoiceRowHtml(S, c, lv, gm, opts, sub) {
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
@@ -1639,7 +1652,7 @@ function _coreChoiceRowHtml(S, c, lv, gm, opts, sub) {
     const cur = c.value == null ? null : JSON.stringify(c.value);
     const o = (opts && cur != null) ? opts.find(x => JSON.stringify(x.value) === cur) : null;
     const icon = (o && o.img) ? _slotCircle('feat', { img: o.img, name: o.label }, '🧩') : '🧩';
-    out = _growthFieldHTML(icon, label, c.value == null ? '' : esc(c.valueLabel != null ? c.valueLabel : c.value), false, `openCoreChoicePicker(${c.index})`, clear);
+    out = _growthFieldHTML(icon, label, c.value == null ? '' : esc(_subclassNameBySlug(c.valueSlug || (o && o.slug)) || (c.valueLabel != null ? c.valueLabel : c.value)), false, `openCoreChoicePicker(${c.index})`, clear);
   }
   if (sub) out = out.replace('class="growth-slot ', 'class="growth-slot growth-slot-child ');
   if (c.valueSlug && c.valueType === 'feat' && gm && typeof getFeat === 'function' && getFeat(c.valueSlug)) {
@@ -1690,16 +1703,10 @@ function _legacyFeatChoiceInfo(featType, lv, value) {
   if (typeof _getFeatEffectsDef !== 'function' || typeof featSlug !== 'function') return null;
   const slug = featSlug(value); if (!slug) return null;
   const def = _getFeatEffectsDef(slug); const ch = def && def.choice; if (!ch) return null;
-  const isDomain = ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain';
-  if (!(ch.type === 'skill' || isDomain || (ch.type === 'custom' && ch.options && ch.options.length))) return null;   // 선택지 없는 목록(무기 숙련·선호 지형 등 아직 자동화하지 않은 것)은 칸을 만들지 않는다
+  if (!(ch.type === 'skill' || (ch.type === 'custom' && ch.options && ch.options.length))) return null;   // 선택지 없는 목록은 칸을 만들지 않는다
   const rec = (state.feats[featType] || []).find(f => f && f.level === lv && featSlug(f) === slug); if (!rec) return null;
   let options = [];
-  if (isDomain) {
-    const deity = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
-    let ds = (deity && Array.isArray(deity.domains)) ? deity.domains.slice() : [];
-    if (ch.id === 'cho-advanced-domain') { const ini = new Set(); Object.values(state.feats).flat().forEach(f => { if (f && featSlug(f) === 'domain-initiate' && f.choice) ini.add(f.choice); }); ds = ds.filter(x => ini.has(x)); }
-    options = ds.map(x => { const d = (typeof DOMAIN_DB !== 'undefined') ? DOMAIN_DB[x] : null; return { id: x, name: (d && d.name) || x, nameEn: (d && d.name_en) || '', desc: () => _coreOptionDesc({ value: x }) }; });
-  } else if (ch.type === 'custom') {
+  if (ch.type === 'custom') {
     options = ch.options.map(o => ({ id: o.id, name: o.name, desc: o.desc || '' }));
   } else {
     const minRank = (ch.filter && ch.filter.min_rank) || 0;
@@ -1740,7 +1747,6 @@ function _syncLegacyFeatChoice(S, c, o, text, cleared) {
   const n = x => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s_-]+/g, '');
   const keys = [(o.value && typeof o.value === 'object') ? o.value.slug : o.value, o.slug, o.label].filter(x => x != null).map(n);
   let cands = null;
-  if (ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain') { if (typeof o.value === 'string') rec.choice = o.value; return; }
   if (ch.type === 'skill') cands = ((typeof SKILLS !== 'undefined') ? SKILLS.filter(x => !x.isLore) : []).map(x => ({ id: x.id, name: x.name, en: x.en }));
   else if (ch.type === 'custom' && ch.options) cands = ch.options.map(x => ({ id: x.id, name: x.name }));
   else if (/^(feat_pick|ancestry_pick|weapon_pick|spell_cantrip|spell_rank)$/.test(ch.type)) { if (o.slug) rec.choice = o.slug; return; }   // 옛 값도 그 항목의 slug
@@ -1786,7 +1792,7 @@ function openCoreChoicePicker(index) {
   const hasDesc = opts.some(o => _coreOptionDoc(o) || (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string' && DOMAIN_DB[o.value]));
   _openChoicePicker({
     title, modalType: 'choice-pick', hint: prompt, direct: !hasDesc,   // 설명이 없는 목록(기술·무기 군 등)은 누르면 바로 고른다
-    options: opts.map((o, i) => ({ id: i, name: o.label, tag: (lvs.size > 1 && o.level) ? o.level + '레벨' : '',
+    options: opts.map((o, i) => ({ id: i, name: _subclassNameBySlug(o.slug) || o.label, tag: (lvs.size > 1 && o.level) ? o.level + '레벨' : '',
       nameEn: () => { const d = _coreOptionDoc(o); if (d) return d.name && d.name !== o.label ? d.name : ''; const dm = (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string') ? DOMAIN_DB[o.value] : null; return (dm && dm.name_en) || ''; },
       desc: () => _coreOptionDesc(o) })),
     current: cur == null ? null : opts.findIndex(o => JSON.stringify(o.value) === cur),
@@ -3751,8 +3757,11 @@ function _checkOnePrereq(cond) {
     const fs2 = cond.featSlug;
     // aliasSlug: 일반 재주 「방패 막기」(shield-block-feat)는 선행조건 「방패 막기」(shield-block)를 채운다
     const alias = id => { const f = (typeof getFeat === 'function') ? getFeat(id) : null; return f && f.aliasSlug; };
-    return Object.values(state.feats).flat().some(ff =>
-      ff && ff.id && (ff.id === fs2 || (typeof featSlug === 'function' && featSlug(ff.id) === fs2) || alias(ff.id) === fs2));
+    if (Object.values(state.feats).flat().some(ff =>
+      ff && ff.id && (ff.id === fs2 || (typeof featSlug === 'function' && featSlug(ff.id) === fs2) || alias(ff.id) === fs2))) return true;
+    // 계산 코어가 준 재주·특성도 가진 것이다(교리가 주는 영역 입문자, 결단 탐험가가 주는 결단의 재주 등) — 마지막으로 계산한 시트를 본다
+    const S = (typeof PFBridge !== 'undefined') ? PFBridge.sheet : null;
+    return !!(S && Array.isArray(S.items) && S.items.some(i => i.slug === fs2));
   }
   // 레거시(PREREQ_GROUPS, featSlug 없음): 이름 매칭 폴백
   if (cond.feat) {
@@ -4005,11 +4014,13 @@ function filterFeats() {
     const _editSlug = _editName && typeof featSlug === 'function' ? featSlug(_editName) : null;
     const _learnedNames = new Set();
     const _learnedIds = new Set();
+    const _learnedCount = {};   // 여러 번 고를 수 있는 재주의 횟수 제한용
     Object.values(state.feats).flat().forEach(ff => {
       if (!ff) return;
       if (_editSlug && typeof featSlug === 'function' && featSlug(ff) === _editSlug && ff.level === growthPendingLevel) return;
       if (ff.name) _learnedNames.add(ff.name);
       if (ff.id) _learnedIds.add(ff.id);
+      const _sl = typeof featSlug === 'function' ? featSlug(ff) : ff.id; if (_sl) _learnedCount[_sl] = (_learnedCount[_sl] || 0) + 1;
     });
 
     return _allFeats().filter(f => {
@@ -4025,7 +4036,7 @@ function filterFeats() {
         const fullName = f.name_ko + (f.name_en ? ` (${f.name_en})` : '');
         if (_learnedNames.has(fullName)) return false;
         if (f.id && _learnedIds.has(f.id)) return false;
-      }
+      } else if (f.id && isFinite(f.maxTakable) && (_learnedCount[f.id] || 0) >= f.maxTakable) return false;   // 정해진 횟수를 다 채움
       // 헌신 재주 특수 조건
       if (featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)) return false;
       if (ft === 'ancestry') {
@@ -4616,117 +4627,37 @@ function _existingFeatChoiceForModal(item) {
 
 function _buildFeatModalChoiceUI(item) {
   _modalChoices = {}; // 다른 타입 잔류값 초기화 (선택 안 한 재주면 빈 값)
-  if (typeof _getFeatEffectsDef !== 'function' || !item) return '';
-  const def = _getFeatEffectsDef(item.id || item.name_en || item.en || item.name_ko || item.name || '');
-  if (!def || !def.choice) return '';
-  const ch = def.choice;
-  // 영역 입문자/고급 영역: 옵션 = 현재 신격의 영역(동적). id로 판별(effects의 curated choice id).
-  const isDomainChoice = ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain';
-  // 인라인으로 다룰 타입만 (spell_cantrip 등 팝업형은 확정 후 기존 팝업 유지)
-  const inline = (ch.type === 'lore' || ch.type === 'skill' || ch.type === 'skill_fixed'
-    || ch.type === 'skill_defaults' || isDomainChoice || (ch.type === 'custom' && ch.options)
-    || (ch.type === 'feat_pick' && ch.inline));
-  if (!inline) return '';
-
-  const skills = (typeof SKILLS !== 'undefined') ? SKILLS.filter(s => !s.isLore) : [];
+  if (!item) return '';
+  // 재주에 딸린 선택은 창 안에서 묻지 않는다 — 재주를 고르면 빌더의 재주 칸 바로 아래에 선택 칸이 생긴다. 여기서는 그 사실만 알린다.
+  const _slug = item.id || (typeof featSlug === 'function' ? featSlug(item.name_ko || item.name || '') : '');
+  const _note = label => `<div class="feat-choice-note">📋 ${label || '선택'} — 재주를 고르면 재주 칸 바로 아래에서 고릅니다.</div>`;
+  let ask = null;   // 계산 코어가 묻는 선택(원본 규칙 + 보탠 규칙) 가운데 조건 없이 묻는 첫 번째
+  try {
+    const d = (typeof PF2eData !== 'undefined') ? PF2eData.ref('feats', _slug) : null;
+    const rs = d ? ((typeof PFCore !== 'undefined' && PFCore.rulesOf) ? PFCore.rulesOf(d) : (d.system.rules || [])) : [];
+    ask = rs.find(r => r.key === 'ChoiceSet' && !r.predicate && !r.requiresAny) || null;
+  } catch (e) {}
+  const _askLabel = () => { let l = ask && ask.prompt ? ((typeof PFCore !== 'undefined' && PFCore.label) ? PFCore.label(ask.prompt) : ask.prompt) : ''; return (l && !/^PF2E\./.test(l)) ? l : '선택'; };
+  const def = (typeof _getFeatEffectsDef === 'function') ? _getFeatEffectsDef(item.id || item.name_en || item.en || item.name_ko || item.name || '') : null;
+  const ch = def && def.choice;
+  if (!ch) return ask ? _note(_askLabel()) : '';
   const existing = _existingFeatChoiceForModal(item);
-  _modalChoices = { type: 'feat', featChoiceType: ch.type, featChoice: existing || '' };
-  // 하나를 고르는 선택(기술·영역·지식·목록)은 창 안에서 묻지 않는다 — 재주를 고르면 빌더의 재주 칸 바로 아래에 선택 칸이 생긴다.
-  //   (같은 재주를 다시 고를 때는 이미 고른 값을 그대로 이어 준다)
-  if (ch.type === 'lore' || ch.type === 'skill' || isDomainChoice || (ch.type === 'custom' && ch.options)) {
-    const _slug = item.id || (typeof featSlug === 'function' ? featSlug(item.name_ko || item.name || '') : '');
-    let _core = _slug === 'additional-lore';
-    try { const d = (typeof PF2eData !== 'undefined') ? PF2eData.ref('feats', _slug) : null; if (d && (d.system.rules || []).some(r => r.key === 'ChoiceSet')) _core = true; } catch (e) {}
-    if (!_core && ch.type === 'custom' && !isDomainChoice && !(ch.options || []).length) return '';   // 고를 것이 없는 목록
-    return `<div class="feat-choice-note">📋 ${ch.label || '선택'} — 재주를 고르면 재주 칸 바로 아래에서 고릅니다.</div>`;
+  if (ch.type === 'lore' || ch.type === 'skill' || (ch.type === 'custom' && ch.options)) {
+    // 같은 재주를 다시 고를 때는 이미 고른 값을 그대로 이어 준다
+    _modalChoices = { type: 'feat', featChoiceType: ch.type, featChoice: existing || '' };
+    if (!ask && _slug !== 'additional-lore' && ch.type === 'custom' && !(ch.options || []).length) return '';   // 고를 것이 없는 목록
+    return _note(ch.label);
   }
-
-  let inner = '', note = '비워 두면 나중에 재주 탭에서 입력할 수 있습니다.';
-  if (isDomainChoice) {
-    // 현재 신격(성장계획 신격 슬롯)의 영역만 선택 가능. 선택 영역 → 초기/고급 집중주문 부여($domain_initial/advanced).
-    const deity = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
-    const isAdv = ch.id === 'cho-advanced-domain';
-    const DB = (typeof DOMAIN_DB !== 'undefined') ? DOMAIN_DB : null;
-    if (!deity || !(Array.isArray(deity.domains) && deity.domains.length)) {
-      inner = `<div style="font-size:11px;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;">먼저 <b>신격</b>을 선택하세요 (성장계획 상단 🙏 신격 슬롯).</div>`;
-      note = '';
-    } else {
-      let domSlugs = deity.domains.slice();
-      if (isAdv) {
-        const initiated = new Set();
-        Object.values(state.feats).flat().forEach(f => { if (f && featSlug(f) === 'domain-initiate' && f.choice) initiated.add(f.choice); });
-        domSlugs = domSlugs.filter(s => initiated.has(s));
-      }
-      if (isAdv && !domSlugs.length) {
-        inner = `<div style="font-size:11px;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;">먼저 <b>영역 입문자</b>로 영역을 선택하세요.</div>`;
-        note = '';
-      } else {
-        const opts = domSlugs.map(slug => {
-          const d = DB ? DB[slug] : null;
-          const spSlug = d ? (isAdv ? d.advanced : d.initial) : null;
-          const sp = (spSlug && typeof getSpell === 'function') ? getSpell(spSlug) : null;
-          const nm = (d && d.name) || slug;
-          const spName = sp ? (sp.name_ko || sp.name_en) : (spSlug || '');
-          return { value: slug, name: nm + (spName ? ` — ${spName}` : '') };
-        });
-        inner = `<select id="feat-choice-sel" onchange="_modalChoices.featChoice=this.value" style="${_selStyle}">
-          <option value="">— 영역 선택 —</option>
-          ${opts.map(o => `<option value="${o.value}"${o.value === existing ? ' selected' : ''}>${o.name}</option>`).join('')}
-        </select>`;
-        note = `${deity.name_ko}의 영역에서 선택 → 해당 영역의 ${isAdv ? '고급' : '초기'} 집중주문을 얻습니다.`;
-      }
-    }
-  } else if (ch.type === 'lore') {
-    const cur = (existing || '').replace(/"/g, '&quot;');
-    inner = `<input type="text" id="feat-choice-lore" value="${cur}" placeholder="지식 분야 입력 (예: 소문 지식)" maxlength="30"
-      oninput="_modalChoices.featChoice=this.value" style="${_selStyle}">`;
-  } else if (ch.type === 'skill_fixed') {
+  if (ch.type === 'skill_fixed') {
     const fid = ch.fixedSkill || '';
-    _modalChoices.featChoice = fid;
-    const fname = (skills.find(s => s.id === fid) || {}).name || fid;
-    inner = `<div style="font-size:12px;">${fname}</div>`;
-    note = '';
-  } else if (ch.type === 'skill' || (ch.type === 'custom' && ch.options)) {
-    const minRank = (ch.type === 'skill' && ch.filter && ch.filter.min_rank) || 0;
-    const opts = (ch.type === 'custom')
-      ? ch.options.map(o => ({ value: o.id, name: o.name }))
-      : skills.filter(s => {
-          if (!minRank) return true;
-          const rank = parseInt((document.getElementById('sk-prof-' + s.id) || {}).value || 0);
-          return rank >= minRank || s.id === existing;
-        }).map(s => ({ value: s.id, name: s.name }));
-    inner = `<select id="feat-choice-sel" onchange="_modalChoices.featChoice=this.value" style="${_selStyle}">
-      <option value="">— 선택 —</option>
-      ${opts.map(o => `<option value="${o.value}"${o.value === existing ? ' selected' : ''}>${o.name}</option>`).join('')}
-    </select>`;
-  } else if (ch.type === 'skill_defaults') {
-    const defaults = ch.defaults || [];
-    const count = ch.count || defaults.length;
-    const vals = (existing || defaults.join(',')).split(',');
-    _modalChoices.featChoice = vals.slice(0, count).join(',');
-    for (let i = 0; i < count; i++) {
-      const sv = vals[i] || defaults[i] || '';
-      inner += `<div style="margin-bottom:4px;"><select data-fcd="${i}" onchange="_onFeatModalDefaultsChange(${count})" style="${_selStyle}">
-        ${skills.map(s => `<option value="${s.id}"${s.id === sv ? ' selected' : ''}>${s.name}</option>`).join('')}
-      </select></div>`;
-    }
-  } else if (ch.type === 'feat_pick' && ch.inline) {
-    // 결단 탐험가/다중 뮤즈: 2단계(주 결단 제외 결단/뮤즈 → 그 선결 1레벨 재주) + 효과 정보 박스. 확정 시 $choice grant_feat가 부여.
-    inner = (typeof _explorerHtml === 'function') ? _explorerHtml(ch, 'feat-choice', existing, 'modal') : '';
-    note = '주 결단/뮤즈를 제외한 결단/뮤즈를 고르고, 그 결단을 선결로 하는 1레벨 재주를 선택하세요.';
-  }
-
-  return `<div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:10px;">
+    _modalChoices = { type: 'feat', featChoiceType: ch.type, featChoice: fid };
+    const fname = (((typeof SKILLS !== 'undefined') ? SKILLS : []).find(x => x.id === fid) || {}).name || fid;
+    return `<div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:10px;">
     <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:6px;">📋 ${ch.label || '선택'}</div>
-    ${inner}
-    ${note ? `<div style="font-size:10px;color:var(--text2);margin-top:4px;">${note}</div>` : ''}
+    <div style="font-size:12px;">${fname}</div>
   </div>`;
-}
-
-function _onFeatModalDefaultsChange(count) {
-  const vals = [];
-  document.querySelectorAll('[data-fcd]').forEach(s => vals.push(s.value));
-  if (_modalChoices) _modalChoices.featChoice = vals.slice(0, count).join(',');
+  }
+  return '';   // 그 밖(재주·주문·무기·혈통 고르기)은 재주를 고른 뒤의 선택 칸·고르는 창이 맡는다
 }
 
 // confirmModal에서 방금 추가된 재주에 모달 상세의 인라인 choice 값을 반영

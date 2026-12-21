@@ -13749,32 +13749,6 @@
   },
   {
    "owner_kind": "feat",
-   "owner_slug": "multifarious-muse",
-   "owner_name": "다채로운 뮤즈",
-   "owner_level": 2,
-   "category": "class",
-   "rule": "curated",
-   "src": "effect",
-   "type": "grant_feat",
-   "target": "$choice"
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "multifarious-muse",
-   "owner_name": "다채로운 뮤즈",
-   "owner_level": 2,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-multifarious-muse",
-   "choice_kind": "feat_pick",
-   "choice_label": "뮤즈 선결 1레벨 재주 선택",
-   "value": 1,
-   "target": "bard"
-  },
-  {
-   "owner_kind": "feat",
    "owner_slug": "hold-mark",
    "owner_name": "홀드 마크",
    "owner_level": 1,
@@ -13841,33 +13815,6 @@
    "choice": "cho-bard-dedication",
    "choice_kind": "custom",
    "choice_label": "뮤즈를 선택하세요",
-   "value": "",
-   "target": ""
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "domain-initiate",
-   "owner_name": "영역 입문자",
-   "owner_level": 1,
-   "category": "class",
-   "rule": "curated",
-   "src": "effect",
-   "type": "grant_focus_spell",
-   "target": "$domain_initial",
-   "name": "영역 집중주문(초기)"
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "domain-initiate",
-   "owner_name": "영역 입문자",
-   "owner_level": 1,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-domain-initiate",
-   "choice_kind": "custom",
-   "choice_label": "영역을 선택하세요",
    "value": "",
    "target": ""
   },
@@ -13990,36 +13937,6 @@
   },
   {
    "owner_kind": "feat",
-   "owner_slug": "favored-prey",
-   "owner_name": "선호하는 사냥감",
-   "owner_level": 4,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-favored-prey",
-   "choice_kind": "custom",
-   "choice_label": "선호 사냥감을 선택하세요",
-   "value": "",
-   "target": ""
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "emblazon-energy",
-   "owner_name": "에너지 각인",
-   "owner_level": 8,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-emblazon-energy",
-   "choice_kind": "custom",
-   "choice_label": "에너지 유형을 선택하세요",
-   "value": "",
-   "target": ""
-  },
-  {
-   "owner_kind": "feat",
    "owner_slug": "nephilim-lore",
    "owner_name": "네필림 지식",
    "owner_level": 1,
@@ -14049,21 +13966,6 @@
   },
   {
    "owner_kind": "feat",
-   "owner_slug": "favored-terrain",
-   "owner_name": "선호 지형",
-   "owner_level": 2,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-favored-terrain",
-   "choice_kind": "custom",
-   "choice_label": "선호 지형을 선택하세요",
-   "value": "",
-   "target": ""
-  },
-  {
-   "owner_kind": "feat",
    "owner_slug": "goblin-lore",
    "owner_name": "고블린 지식",
    "owner_level": 1,
@@ -14090,33 +13992,6 @@
      8
     ]
    ]
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "advanced-domain",
-   "owner_name": "고급 영역",
-   "owner_level": 8,
-   "category": "class",
-   "rule": "curated",
-   "src": "effect",
-   "type": "grant_focus_spell",
-   "target": "$domain_advanced",
-   "name": "영역 집중주문(고급)"
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "advanced-domain",
-   "owner_name": "고급 영역",
-   "owner_level": 8,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-advanced-domain",
-   "choice_kind": "custom",
-   "choice_label": "고급 영역을 선택하세요",
-   "value": "",
-   "target": ""
   },
   {
    "owner_kind": "feat",
@@ -14190,21 +14065,6 @@
   },
   {
    "owner_kind": "feat",
-   "owner_slug": "weapon-proficiency",
-   "owner_name": "무기 숙련",
-   "owner_level": 1,
-   "category": "general",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-weapon-proficiency",
-   "choice_kind": "custom",
-   "choice_label": "무기 그룹을 선택하세요",
-   "value": "",
-   "target": ""
-  },
-  {
-   "owner_kind": "feat",
    "owner_slug": "elven-lore",
    "owner_name": "엘프 지식",
    "owner_level": 1,
@@ -14231,21 +14091,6 @@
      8
     ]
    ]
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "vengeful-hatred",
-   "owner_name": "vengeful-hatred",
-   "owner_level": "",
-   "category": "",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-vengeful-hatred",
-   "choice_kind": "custom",
-   "choice_label": "복수 대상 유형을 선택하세요",
-   "value": "",
-   "target": ""
   },
   {
    "owner_kind": "feat",
@@ -16385,32 +16230,6 @@
    "type": "rune",
    "runeType": "property",
    "attach": "weapon"
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "order-explorer",
-   "owner_name": "오더 익스플로러",
-   "owner_level": 2,
-   "category": "class",
-   "rule": "curated",
-   "src": "effect",
-   "type": "grant_feat",
-   "target": "$choice"
-  },
-  {
-   "owner_kind": "feat",
-   "owner_slug": "order-explorer",
-   "owner_name": "오더 익스플로러",
-   "owner_level": 2,
-   "category": "class",
-   "rule": "curated",
-   "src": "choice",
-   "type": "choice",
-   "choice": "cho-order-explorer",
-   "choice_kind": "feat_pick",
-   "choice_label": "결단 선결 1레벨 재주 선택",
-   "value": 1,
-   "target": "druid"
   },
   {
    "owner_kind": "feat",

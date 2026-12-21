@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.350').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.351').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.350')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.351')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -4300,10 +4300,10 @@ function openCustomCreateModal(createType, catId) {
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <div style="flex:1;">
         <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">부피</div>
-        <select id="ce-bulk" style="${s}">
+        ${_chipSel(`<select id="ce-bulk" style="${s}">
           <option value="0">\u2014 (없음)</option><option value="L">L (가벼움)</option>
           <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-        </select>
+        </select>`)}
       </div>
       <div style="flex:1;">
         <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">가격</div>
@@ -4374,12 +4374,12 @@ function _renderCustomEquipForm() {
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <div style="flex:1;">
           <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">부피</div>
-          <select id="ce-bulk" style="${s}">
+          ${_chipSel(`<select id="ce-bulk" style="${s}">
             <option value="0">— (없음)</option>
             <option value="L">L (가벼움)</option>
             <option value="1">1</option><option value="2">2</option><option value="3">3</option>
             <option value="4">4</option><option value="5">5</option>
-          </select>
+          </select>`)}
         </div>
         <div style="flex:1;">
           <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">가격</div>
@@ -4469,9 +4469,9 @@ function _updateCustomTypeFields() {
           </div>
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">손</div>
-            <select id="ce-hands" style="${s}">
+            ${_chipSel(`<select id="ce-hands" style="${s}">
               <option value="1">한손</option><option value="2">양손</option><option value="1+">한손+</option>
-            </select>
+            </select>`)}
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:6px;">
@@ -4481,20 +4481,20 @@ function _updateCustomTypeFields() {
           </div>
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">재장전</div>
-            <select id="ce-reload" style="${s}">
+            ${_chipSel(`<select id="ce-reload" style="${s}">
               <option value="">없음</option><option value="0">0</option><option value="1">1</option><option value="2">2</option>
-            </select>
+            </select>`)}
           </div>
         </div>
         <div style="display:flex;gap:8px;">
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">분류</div>
-            <select id="ce-category" style="${s}">
+            ${_chipSel(`<select id="ce-category" style="${s}">
               <option value="단순 근접">단순 근접</option><option value="단순 원거리">단순 원거리</option>
               <option value="군용 근접">군용 근접</option><option value="군용 원거리">군용 원거리</option>
               <option value="고급 근접">고급 근접</option><option value="고급 원거리">고급 원거리</option>
               <option value="비무장">비무장</option>
-            </select>
+            </select>`)}
           </div>
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">그룹</div>
@@ -4504,11 +4504,7 @@ function _updateCustomTypeFields() {
         <div style="margin-top:6px;">
           <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">특성</div>
           <div style="display:flex;gap:4px;margin-bottom:4px;">
-            <select id="ce-trait-select" style="${s}flex:1;">
-              <option value="">— 특성 선택 —</option>
-              ${_traitOptionsHtml()}
-            </select>
-            <button onclick="_addCustomTrait()" style="padding:4px 10px;background:var(--accent);color:var(--bg);border:none;border-radius:4px;font-size:11px;cursor:pointer;white-space:nowrap;">추가</button>
+            ${_chipSel(`<select id="ce-trait-select" onchange="_addCustomTrait()"><option value="">— 특성 선택 —</option>${_traitOptionsHtml()}</select>`, { icon: '＋ 특성 추가' })}
           </div>
           <div id="ce-traits-tags" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
         </div>
@@ -4544,9 +4540,9 @@ function _updateCustomTypeFields() {
           </div>
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">분류</div>
-            <select id="ce-category" style="${s}">
+            ${_chipSel(`<select id="ce-category" style="${s}">
               <option value="경갑">경갑</option><option value="평갑">평갑</option><option value="중갑">중갑</option>
-            </select>
+            </select>`)}
           </div>
         </div>
         <div style="display:flex;gap:8px;">
@@ -4556,10 +4552,7 @@ function _updateCustomTypeFields() {
           </div>
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">특성</div>
-            <select id="ce-trait-select" style="${s}" onchange="_addCustomTrait()">
-              <option value="">— 선택 —</option>
-              ${_traitOptionsHtml()}
-            </select>
+            ${_chipSel(`<select id="ce-trait-select" onchange="_addCustomTrait()"><option value="">— 선택 —</option>${_traitOptionsHtml()}</select>`, { icon: '＋ 특성 추가' })}
           </div>
         </div>
         <div id="ce-traits-tags" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
@@ -4683,14 +4676,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.350').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.351').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.350').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.351').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5438,13 +5431,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.350'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.350'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.351'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.351'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.350'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.351'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

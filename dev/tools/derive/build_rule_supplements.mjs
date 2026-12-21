@@ -186,13 +186,54 @@ for (const L of later) {
 { const add = { key: 'ChoiceSet', flag: 'focusTradition', prompt: '기 주문 전통', choices: ['divine', 'occult'].map(t => ({ value: t, label: TRKO[t] })) };
   if (feats.some(x => x.system.slug === 'qi-spells')) { rules['qi-spells'] = (rules['qi-spells'] || []).concat([add]);
     rows.push({ item: 'qi-spells', kind: 'tradition', type: 'feat', level: 1, spells: [], pick: 1, sentence: 'When you gain your first qi spell, decide whether your qi spells are divine spells or occult spells.' }); } }
+// ── 손으로 적은 보탬 ── 본문 문장에서 기계적으로 뽑을 수 없는 선택·부여·자동 효과 (근거 문장을 rows 에 남긴다)
+//   영역 주문: 영역 → 주문은 data/derived/domains.json 에서 읽어 out.domains 로 싣는다(코어가 FocusSpell 의 domain 을 이 표로 푼다).
+const domains = {}; for (const d of (J('data/derived/domains.json').rows || [])) if (d.slug) domains[d.slug] = { initial: d.initialSpell || null, advanced: d.advancedSpell || null };
+const TERRAINS = [['aquatic', 'Aquatic'], ['arctic', 'Arctic'], ['desert', 'Desert'], ['forest', 'Forest'], ['mountain', 'Mountain'], ['plains', 'Plains'], ['sky', 'Sky'], ['swamp', 'Swamp'], ['underground', 'Underground']];
+const ENERGY = ['acid', 'cold', 'electricity', 'fire', 'sonic'], cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
+const LAND = '@actor.system.movement.speeds.land.value', UJ = 'feature:unimpeded-journey', IN = 'favored-terrain-active';
+const MANUAL = {
+  'domain-initiate': { why: 'You gain an initial domain spell for that domain.', rules: [{ key: 'FocusSpell', domain: SEL('domainInitiate'), tier: 'initial' }] },
+  'deitys-domain': { why: "You gain the domain's initial domain spell as a devotion spell.", rules: [{ key: 'FocusSpell', domain: SEL('deitysDomain'), tier: 'initial' }] },
+  'advanced-domain': { why: 'You gain an advanced domain spell from one of your domains for which you have an initial domain spell.',
+    rules: [{ key: 'ChoiceSet', flag: 'advancedDomain', prompt: '고급 영역', choices: { ownedDomains: true } }, { key: 'FocusSpell', domain: SEL('advancedDomain'), tier: 'advanced' }] },
+  'advanced-deitys-domain': { why: "You gain an advanced domain spell from the domain you chose with Deity's Domain as a devotion spell.", rules: [{ key: 'FocusSpell', domainOf: { item: 'deitys-domain', flag: 'deitysDomain' }, tier: 'advanced' }] },
+  // 다채로운 뮤즈: 원본의 재주 목록은 바드 1레벨 재주 전부다 — 고른 뮤즈를 선행 조건으로 하는 것만 남긴다
+  'multifarious-muse': { why: 'You gain a 1st-level feat that requires that muse.', rules: [{ key: 'ChoiceSetPatch', flag: 'feat', prereqOf: 'muse' }] },
+  // 무기 숙련: 군용 무기 숙련. 이미 군용 무기에 숙련이었거나(클래스) 두 번째로 고른 것이면 고급 무기 하나. 11레벨부터 전문가.
+  'weapon-proficiency': { why: 'You become trained in all martial weapons. If you were already trained in all martial weapons, you become trained in one advanced weapon of your choice. If you are at least 11th level, you also become an expert in these weapons.',
+    rules: [{ key: 'ActiveEffectLike', mode: 'upgrade', path: 'system.proficiencies.attacks.martial.rank', value: 1 },
+      { key: 'ChoiceSet', flag: 'advancedWeapon', prompt: '고급 무기', requiresAny: [{ classAttack: 'martial', min: 1 }, { repeat: true }], choices: { itemType: 'weapon', slugsAsValues: true, filter: ['item:type:weapon', 'item:category:advanced', 'item:level:0'] } },
+      { key: 'MartialProficiency', slug: 'weapon-proficiency-' + SEL('advancedWeapon'), label: '무기 숙련', definition: ['item:base:' + SEL('advancedWeapon')], value: 1, predicate: [{ lt: ['self:level', 11] }] },
+      { key: 'MartialProficiency', slug: 'weapon-proficiency-' + SEL('advancedWeapon'), label: '무기 숙련', definition: ['item:base:' + SEL('advancedWeapon')], value: 2, predicate: [{ gte: ['self:level', 11] }] }] },
+  // 선호 지형: 지형을 고른다. 「방해받지 않는 여정」이 있으면 그 지형에 있는 동안 이동 속도 효과 — 「선호 지형에 있음」 스위치로 켠다.
+  'favored-terrain': { why: 'Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain.',
+    rules: [{ key: 'ChoiceSet', flag: 'favoredTerrain', prompt: '선호 지형', rollOption: 'favored-terrain', choices: TERRAINS.map(([v, l]) => ({ value: v, label: 'PF2E.Terrain.' + l })) },
+      { key: 'RollOption', option: IN, label: '선호 지형에 있음', toggleable: true },
+      // orBonus: 그 속도가 이미 있으면 속도를 주는 대신 상태 보너스(코어가 읽는다)
+      { key: 'BaseSpeed', selector: 'swim', value: LAND, orBonus: 10, label: '선호 지형', predicate: [IN, UJ, 'favored-terrain:aquatic'] },
+      { key: 'BaseSpeed', selector: 'climb', value: LAND, orBonus: 10, label: '선호 지형', predicate: [IN, UJ, { or: ['favored-terrain:forest', 'favored-terrain:mountain', 'favored-terrain:underground'] }] },
+      { key: 'FlatModifier', selector: 'land-speed', type: 'status', value: 10, label: '선호 지형', predicate: [IN, UJ, 'favored-terrain:plains'] },
+      { key: 'FlatModifier', selector: 'fly-speed', type: 'status', value: 10, label: '선호 지형', predicate: [IN, UJ, 'favored-terrain:sky'] }] },
+  'favored-prey': { why: 'Choose animals, beasts, dragons, or both fungi and plants as your favored prey.',
+    rules: [{ key: 'ChoiceSet', flag: 'favoredPrey', prompt: '선호하는 사냥감', rollOption: 'favored-prey', choices: [{ value: 'animal', label: 'PF2E.TraitAnimal' }, { value: 'beast', label: 'PF2E.TraitBeast' }, { value: 'dragon', label: 'PF2E.TraitDragon' }, { value: 'fungus-plant', label: '펑거스와 플랜트' }] }] },
+  // 에너지 각인: 문장을 새길 때 고르는 것이라 빌더의 선택이 아니다 — 무기 쪽 효과를 스위치로(추가 피해 1d4, 유형은 스위치의 하위 선택)
+  'emblazon-energy': { why: 'Weapon: Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type.',
+    rules: [{ key: 'RollOption', option: 'emblazon-energy', label: '에너지 각인 (무기)', toggleable: true, suboptions: ENERGY.map(t => ({ value: t, label: 'PF2E.Trait' + cap1(t) })) }]
+      .concat(ENERGY.map(t => ({ key: 'DamageDice', selector: 'strike-damage', diceNumber: 1, dieSize: 'd4', damageType: t, label: '에너지 각인', predicate: ['emblazon-energy:' + t] }))) },
+};
+for (const slug of Object.keys(MANUAL)) {
+  const x = feats.find(f => f.system.slug === slug && BOOKS.test((f.system.publication || {}).title || '')); if (!x) continue;
+  rules[slug] = (rules[slug] || []).concat(MANUAL[slug].rules);
+  rows.push({ item: slug, kind: 'manual', type: 'feat', level: (x.system.level || {}).value || 0, spells: [], pick: MANUAL[slug].rules.some(r => r.key === 'ChoiceSet') ? 1 : 0, sentence: MANUAL[slug].why });
+}
 irows.sort((a, b) => a.item.localeCompare(b.item));
 rows.sort((a, b) => a.item.localeCompare(b.item));
 for (const r of irows) rows.push(r);
-const out = { note: '본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.', rows, rules: Object.fromEntries(Object.keys(rules).sort().map(k => [k, rules[k]])) };
+const out = { note: '본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.', rows, rules: Object.fromEntries(Object.keys(rules).sort().map(k => [k, rules[k]])), domains };
 const oi = process.argv.indexOf('--out'); const OUTF = oi > 0 ? process.argv[oi + 1] : path.join(DEV, 'data/derived/rule_supplements.json');
 fs.writeFileSync(OUTF, JSON.stringify(out, null, 1) + '\n');
-{ const F = rows.filter(r => r.kind !== 'innate' && r.kind !== 'tradition'), I = irows.filter(r => !r.skipped);
+{ const F = rows.filter(r => r.kind !== 'innate' && r.kind !== 'tradition' && r.kind !== 'manual'), I = irows.filter(r => !r.skipped);
   console.log('집중 주문 부여', F.filter(r => !r.skipped).length, '(그중 고르는 것', F.filter(r => r.pick && !r.skipped).length + ')', '· 이미 있어 뺀 것', F.filter(r => r.skipped).length,
     '· 선천 주문 부여', new Set(I.filter(r => !r.pick).map(r => r.item)).size, '항목', I.filter(r => !r.pick).reduce((n, r) => n + r.spells.length, 0), '주문 · 고르는 선천 주문', I.filter(r => r.pick).length, '항목 (옛 선택 칸이 맡아 뺀 것', irows.filter(r => r.skipped).length + ')'); }
 if (process.argv.includes('--list')) for (const r of rows) if (r.kind === 'innate') console.log((r.skipped ? '  - ' : (r.pick ? '  i?' : '  i ')) + r.item.padEnd(30), String(r.tradition || '?').padEnd(7), String(r.rank || '-').padEnd(2), String(r.uses).padEnd(8), (r.how || r.skipped || r.spells.join(',')).slice(0, 44).padEnd(44), '|', r.sentence.slice(0, 100)); else console.log((r.skipped ? '  - ' : (r.pick ? '  ? ' : '  + ')) + r.item.padEnd(30), r.category.padEnd(12), r.spells.join(',').slice(0, 58).padEnd(58), '|', r.sentence.slice(0, 95));

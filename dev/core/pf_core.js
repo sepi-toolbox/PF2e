@@ -50,8 +50,17 @@
   // 본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙(data/derived/rule_supplements.json — 지금은 집중 주문 부여).
   //   항목의 원래 규칙 뒤에 이어 붙여 읽는다.
   let _supp = null; const _suppCache = new Map();
-  function setSupplements(j) { _supp = (j && j.rules) || {}; _suppCache.clear(); }
-  function suppData() { if (_supp == null) { _supp = {}; if (isNode) { try { _supp = require('../data/derived/rule_supplements.json').rules || {}; } catch (e) {} } } return _supp; }
+  let _suppDomains = null;
+  function setSupplements(j) { _supp = (j && j.rules) || {}; _suppDomains = (j && j.domains) || {}; _suppCache.clear(); }
+  function suppData() { if (_supp == null) { _supp = {}; _suppDomains = {}; if (isNode) { try { const j = require('../data/derived/rule_supplements.json'); _supp = j.rules || {}; _suppDomains = j.domains || {}; } catch (e) {} } } return _supp; }
+  function domainSpell(domain, tier) { suppData(); const d = _suppDomains && _suppDomains[domain]; return (d && d[tier]) || null; }   // 영역의 초기·고급 영역 주문(slug)
+  // 지금까지 고른 영역(영역 입문자·신의 영역 …의 답) — 「고급 영역」이 이 가운데서 고른다
+  function ownedDomains(A) { const out = []; for (const c of A.choices) { const ch = c.rule && c.rule.choices; if (typeof ch === 'string' && /deities\.domains$/.test(ch) && c.value != null && !out.includes(c.value)) out.push(c.value); } return out; }
+  // 보탠 규칙에만 쓰는 조건(원본 조건식으로 적을 수 없는 것). requiresAny: [{classAttack:'martial',min:1}, {repeat:true}] 가운데 하나라도 맞으면 된다
+  function suppCond(A, inst, rule) {
+    const rq = rule.requiresAny; if (!Array.isArray(rq)) return true;
+    return rq.some(q => (q.classAttack && (((A.class && A.class.doc.system.attacks) || {})[q.classAttack] || 0) >= (q.min || 1)) || (q.repeat && A.items.some(i => i !== inst && i.slug === inst.slug)));
+  }
   function rulesOf(d) {
     const own = (d && d.system && d.system.rules) || []; const sl = d && d.system && d.system.slug; const ex = sl && suppData()[sl];
     if (!ex) return own; let r = _suppCache.get(d); if (!r) { r = own.concat(ex); _suppCache.set(d, r); } return r;
@@ -241,13 +250,14 @@
   // 답을 찾는 순서: 그 항목에 직접 준 답 → 앱의 전용 칸(서브클래스·신격·클래스 기술·배경 기술·옛 단일 선택) → 선택지가 하나뿐
   function resolveChoice(A, inst, rule, C) {
     if (rule.predicate && !test(A, rule.predicate, C)) return;
+    if (!suppCond(A, inst, rule)) return;
     const flag = rule.flag || camel(rule.slug || inst.slug);
     const B = A.B; let v = inst.given[flag], how = v != null ? 'given' : null;
     const take = (val, h) => { if (v == null && val != null) { v = val; how = h; } };
     if (B.answers) take(B.answers[flag], 'app');
     const ch = rule.choices; const tags = [];
     if (ch && !Array.isArray(ch) && typeof ch === 'object') for (const f of (ch.filter || [])) { const m = typeof f === 'string' && /^item:tag:(.+)$/.exec(f); if (m) tags.push(m[1]); }
-    if (v == null && tags.length && B.subclass) { const sd = PF.ref('feats', B.subclass); const ot = (sd && sd.system.traits && sd.system.traits.otherTags) || []; if (tags.some(t => ot.includes(t))) take(B.subclass, 'app'); }
+    if (v == null && tags.length && B.subclass && !inst.slot) { const sd = PF.ref('feats', B.subclass); const ot = (sd && sd.system.traits && sd.system.traits.otherTags) || []; if (tags.some(t => ot.includes(t))) take(B.subclass, 'app'); }
     if (v == null && ch && ch.itemType === 'deity' && B.deity) take(B.deity, 'app');
     const opts = choiceOptions(A, inst, rule, C);
     if (v == null && B.exemplar && opts && inst.slug === B.subclass) { const o = opts.find(x => (x.value && typeof x.value === 'object' ? x.value.slug : x.value) === B.exemplar); if (o) take(o.value, 'app'); }   // 빌더의 표본 칸
@@ -524,6 +534,7 @@
       else if (rule.key === 'MartialProficiency') {
         if (rule.predicate && !test(A, rule.predicate, C)) continue;
         const kind = rule.kind === 'defense' ? 'defenses' : 'attacks'; const slug = inject(rule.slug, C);
+        if (typeof slug !== 'string' || slug.indexOf('{') !== -1) continue;   // 아직 답하지 않은 선택에 달린 숙련
         const val = rule.value != null ? evalNum(rule.value, C) : 1;
         const had = A.system.proficiencies[kind][slug];
         A.system.proficiencies[kind][slug] = { rank: Math.max((had && had.rank) || 0, 1, Math.min(4, isNaN(val) ? 1 : val)), definition: injectDeep(rule.definition || [], C), sameAs: rule.sameAs || null, maxRank: rule.maxRank ? RANK_NAME.indexOf(rule.maxRank) : 4, label: rule.label || slug, custom: true };
@@ -590,7 +601,7 @@
         default:
           if (ROLL_TIME.has(rule.key)) A.ledger.rollTime.push({ item: inst.slug, key: rule.key, selector: rule.selector || null });
           else if (NOT_SHEET.has(rule.key)) A.ledger.notSheet++;
-          else if (rule.key === 'FocusSpell' || rule.key === 'InnateSpell') { /* 보탠 규칙: 주문 시전 단계에서 따로 읽는다 */ }
+          else if (rule.key === 'FocusSpell' || rule.key === 'InnateSpell' || rule.key === 'ChoiceSetPatch') { /* 보탠 규칙: 주문 시전 단계에서 따로 읽는다 */ }
           else A.ledger.unsupported.push({ item: inst.slug, key: rule.key, why: '규칙 종류' });
       }
     }
@@ -758,14 +769,21 @@
     if (as && (as.speedPenalty || 0) < 0) { const v = Math.min(0, as.speedPenalty + (A.opts.has('armor:strength-requirement-met') ? 5 : 0)); if (v) spBase.push({ slug: 'armor-speed-penalty', label: '갑옷 속도 페널티', type: 'untyped', value: v, source: ar.slug }); }
     const land = stat(['land-speed', 'all-speeds', 'speed'], spBase);
     R.speeds.land = { value: land.total, mods: land.mods }; S.movement.speeds.land.value = land.total;
+    const orBonus = [];
     for (const { inst, rule } of A.synth.speeds) {
       const C = { A, inst }; if (rule.predicate && !test(A, rule.predicate, C)) { conditional(A, inst, rule, rule.selector + '-speed'); continue; }
       const v = evalNum(rule.value, C); if (isNaN(v)) continue; const sel = String(rule.selector).replace(/-speed$/, '');
+      if (rule.orBonus) { orBonus.push({ inst, rule, v, sel }); continue; }   // 보탠 규칙: 그 속도가 이미 있으면 속도 대신 상태 보너스 — 다른 속도를 다 모은 뒤에 정한다
       if (!R.speeds[sel] || R.speeds[sel].base < v) R.speeds[sel] = { base: v, source: inst.slug, fromLand: /speeds\.land/.test(String(rule.value)) }; A.ledger.applied++;
     }
     const ms = (A.doc.manual && A.doc.manual.speeds) || {};
     for (const k in ms) { const v = parseInt(ms[k], 10) || 0; if (k !== 'land' && v > 0 && (!R.speeds[k] || R.speeds[k].base < v)) R.speeds[k] = { base: v, source: 'manual' }; }
-    for (const k in R.speeds) { if (k === 'land') continue; if (R.speeds[k].fromLand) { R.speeds[k].value = R.speeds[k].base; R.speeds[k].mods = []; continue; } const r = stat([k + '-speed', 'all-speeds', 'speed'], [{ slug: 'base', label: '기본', value: R.speeds[k].base }], { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
+    for (const x of orBonus) {
+      if (R.speeds[x.sel]) R.speeds[x.sel].bonus = { slug: x.inst.slug, label: x.rule.label || x.inst.doc.name_ko || x.inst.doc.name, type: 'status', value: x.rule.orBonus, source: x.inst.slug };
+      else R.speeds[x.sel] = { base: x.v, source: x.inst.slug, fromLand: /speeds\.land/.test(String(x.rule.value)) };
+      A.ledger.applied++;
+    }
+    for (const k in R.speeds) { if (k === 'land') continue; const b0 = [{ slug: 'base', label: '기본', value: R.speeds[k].base }].concat(R.speeds[k].bonus ? [R.speeds[k].bonus] : []); if (R.speeds[k].fromLand) { const r = stat([k + '-speed'], b0, { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods.some(m => m.slug !== 'base' && m.enabled !== false) ? r.mods : []; continue; } /* 걷는 속도를 따라가는 속도: 걷는 속도에 든 보너스는 이미 들어 있다 — 그 속도만의 보너스만 더한다 */ const r = stat([k + '-speed', 'all-speeds', 'speed'], b0, { quiet: true }); R.speeds[k].value = r.total; R.speeds[k].mods = r.mods; }
     // 집중 주문: 재주·특성이 주는 것(보탠 규칙 FocusSpell) — 고르는 것은 답한 뒤에 들어온다
     R.grantedFocus = [];
     for (const inst of A.items) {
@@ -773,7 +791,16 @@
       for (const rule of rulesOf(inst.doc)) {
         if (rule.key !== 'FocusSpell') continue; const C = { A, inst };
         if (rule.predicate && !test(A, rule.predicate, C)) continue;
-        const u = inject(rule.uuid, C); if (typeof u !== 'string' || u.indexOf('{') !== -1) continue;
+        let u;
+        if (rule.domain || rule.domainOf) {   // 영역 주문: 고른 영역의 초기·고급 주문 (domainOf = 다른 재주에서 고른 영역)
+          let dm;
+          if (rule.domainOf) { const src = A.items.find(x => !x.suppressed && x.slug === rule.domainOf.item && x.sel && x.sel[rule.domainOf.flag] != null); dm = src ? src.sel[rule.domainOf.flag] : null; }
+          else dm = inject(rule.domain, C);
+          if (typeof dm !== 'string' || dm.indexOf('{') !== -1) continue;
+          const sl = domainSpell(dm, rule.tier || 'initial'); if (!sl) { A.ledger.unresolved.push({ item: inst.slug, key: 'FocusSpell', ref: 'domain:' + dm }); continue; }
+          u = 'spells:' + sl;
+        } else u = inject(rule.uuid, C);
+        if (typeof u !== 'string' || u.indexOf('{') !== -1) continue;
         const d = refItem(u); if (!d) { A.ledger.unresolved.push({ item: inst.slug, key: 'FocusSpell', ref: u }); continue; }
         if (!R.grantedFocus.some(x => x.slug === d.system.slug)) R.grantedFocus.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, cantrip: ((d.system.traits && d.system.traits.value) || []).includes('cantrip') });
         A.ledger.applied++;
@@ -1006,7 +1033,7 @@
       conditions: A.items.filter(i => i.type === 'condition').map(i => ({ slug: i.slug, value: i.badge, source: i.grantedBy })),
       items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, alias: i.doc.system.fvttSlug || null, choices: i.sel,
         name: i.doc.name_ko || i.doc.name, nameEn: i.doc.name_en || i.doc.name, actionType: (i.doc.system.actionType && i.doc.system.actionType.value) || null, actions: (i.doc.system.actions && i.doc.system.actions.value) || null })),
-      toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && L(t.label) !== t.label ? L(t.label) : null) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
+      toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && (L(t.label) !== t.label ? L(t.label) : (/[가-힣]/.test(t.label) ? t.label : null))) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
       choices: choiceViews(A), situations: SIT, ledger: A.ledger, options: A.opts,
     };
     Object.defineProperty(sheet, '_A', { value: A, enumerable: false });   // 선택지 목록을 물을 때 쓴다 (optionsFor)
@@ -1054,7 +1081,11 @@
     if (c.text) return null;
     const { inst, rule } = c, C = { A, inst }; let ch = rule.choices;
     if (typeof ch === 'string') {
-      if (/deities\.domains$/.test(ch)) { const dd = (A.deity && A.deity.doc.system.domains) || {}; return [].concat(dd.primary || [], dd.alternate || []).map(v => ({ value: v, label: L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label') })); }
+      if (/deities\.domains$/.test(ch)) {   // 신격의 영역. 같은 재주를 여러 번 고르면 매번 다른 영역(영역 입문자)
+        const dd = (A.deity && A.deity.doc.system.domains) || {};
+        const taken = A.choices.filter(x => x.inst !== inst && x.inst.slug === inst.slug && x.rule === rule && x.value != null).map(x => x.value);
+        return [].concat(dd.primary || [], dd.alternate || []).filter(v => !taken.includes(v) || sameVal(v, c.value)).map(v => ({ value: v, label: L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label') }));
+      }
       ch = { config: ch };
     }
     if (Array.isArray(ch)) {
@@ -1068,6 +1099,10 @@
       return out;
     }
     if (!ch || typeof ch !== 'object') return null;
+    if (ch.ownedDomains) {   // 보탠 규칙: 이미 고른 영역 가운데서(같은 재주를 여러 번 고르면 서로 다른 영역)
+      const taken = A.choices.filter(x => x.inst !== inst && x.rule === rule && x.value != null).map(x => x.value);
+      return ownedDomains(A).filter(v => !taken.includes(v) || sameVal(v, c.value)).map(v => ({ value: v, label: L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label') }));
+    }
     if (ch.config) {
       const mk = CONFIG_LIST[ch.config]; if (!mk) return null; let list = mk();
       if (ch.predicate) list = list.filter(o => sameVal(o.value, c.value) || PF.testPredicate(JSON.parse(JSON.stringify(ch.predicate).replace(/\{choice\|value\}/g, o.value)), A.opts));
@@ -1076,7 +1111,14 @@
     if (ch.filter) {
       const type = ch.itemType || 'feat'; const cat = { feat: 'feats', deity: 'deities', heritage: 'heritages', ancestry: 'ancestries', spell: 'spells', weapon: 'equipment', armor: 'equipment', shield: 'equipment', equipment: 'equipment', action: 'actions' }[type] || 'feats';
       const filter = injectDeep(ch.filter, C), out = [];
+      // 고른 재주가 서브클래스(결단·뮤즈)를 묻는 것은 '자기 것이 아닌' 서브클래스다
+      const notOwn = inst.slot && A.B.subclass && ch.filter.some(f => typeof f === 'string' && /^item:tag:/.test(f)) ? A.B.subclass : null;
+      // 보탠 규칙 ChoiceSetPatch: 앞선 선택(prereqOf)의 이름이 선행 조건에 적힌 것만 남긴다(다채로운 뮤즈 → 그 뮤즈의 재주)
+      const patch = rulesOf(inst.doc).find(r => r.key === 'ChoiceSetPatch' && r.flag === c.flag); let need = null;
+      if (patch && patch.prereqOf) { const sd = inst.selDoc && inst.selDoc[patch.prereqOf]; if (!sd) return []; need = String(sd.name_en || sd.name || '').toLowerCase(); }
       for (const d of PF.all(cat)) {
+        if (notOwn && d.system.slug === notOwn) continue;
+        if (need && !(((d.system.prerequisites && d.system.prerequisites.value) || []).some(q => String(q.value || '').toLowerCase().indexOf(need) !== -1))) continue;
         const o = docOptions(d); let ok;
         try { ok = PF.testPredicate(filter, o); if (!ok) { const m = new Set(A.opts); for (const x of o) m.add(x); ok = PF.testPredicate(filter, m); } } catch (e) { ok = false; }
         if (!ok) continue; const io = itemOpt(d); if (ch.slugsAsValues) io.value = io.slug; out.push(io);
@@ -1090,6 +1132,7 @@
     const ch = c.rule.choices;
     if (Array.isArray(ch)) { const o = ch.find(x => sameVal(x.value, v)); if (o && o.label) { const l = L(o.label); if (l !== o.label || !String(l).startsWith('PF2E.')) return l; } }
     if (typeof v === 'string') { const d = refItem(v); if (d && (v.startsWith('Compendium.') || !Array.isArray(ch))) return d.name_ko || d.name; }
+    if (ch && ch.ownedDomains) return L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label');
     const cfg = typeof ch === 'string' ? ch : (ch && ch.config); if (cfg && CONFIG_LIST[cfg]) { const o = CONFIG_LIST[cfg]().find(x => x.value === v); if (o) return o.label; }
     if (typeof ch === 'string' && /deities\.domains$/.test(ch)) return L('PF2E.Item.Deity.Domain.' + cap(v) + '.Label');
     return typeof v === 'object' ? (v.label ? L(v.label) : JSON.stringify(v)) : String(v);
@@ -1134,7 +1177,7 @@
     };
   }
 
-  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, setSlots, slotsFor, setSupplements, slotData, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
+  const API = { derive, flat, optionsFor, stack: stackMods, setLabels, setSlots, slotsFor, setSupplements, rulesOf, slotData, label: L, evalNum, sluggify, ABILS, SKILLS, SAVES, RANK_NAME, ROLL_TIME, NOT_SHEET, _newActor: newActor };
   root.PFCore = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

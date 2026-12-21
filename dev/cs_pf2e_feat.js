@@ -74,7 +74,9 @@
       acquisition: isAuto ? 'auto' : 'selectable',
       actionType: (s.actionType && s.actionType.value) || null,
       actions: (s.actions && s.actions.value) != null ? s.actions.value : null,
-      repeatable: /특수.{0,4}여러 번|repeatedly|each time you/i.test(PF.descKo(doc) || doc.name || ''),
+      // 여러 번 고를 수 있는 재주: 원본의 maxTakable(null = 제한 없음, 숫자 = 그 횟수까지). 본문 문구로 찾던 옛 판정은 번역 문구가 바뀌어 하나도 못 잡았다.
+      maxTakable: s.maxTakable === null ? Infinity : (s.maxTakable > 1 ? s.maxTakable : 1),
+      repeatable: s.maxTakable === null || s.maxTakable > 1,
       img: doc.img || null, _fvtt: true, _reEffects: true, _doc: doc,
     };
   }

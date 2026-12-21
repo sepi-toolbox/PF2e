@@ -566,11 +566,6 @@ function _getChoiceDisplayName(feat) {
     const muse = SUBCLASS_DB.find(s => s.id === feat.choice);
     if (muse) return muse.name_ko + ' ' + (muse.subclass_type || '뮤즈');
   }
-  // 영역(도메인) 선택: DOMAIN_DB에서 한글 영역명
-  if ((def?.choice?.id === 'cho-domain-initiate' || def?.choice?.id === 'cho-advanced-domain')
-      && typeof DOMAIN_DB !== 'undefined' && feat.choice && DOMAIN_DB[feat.choice]) {
-    return DOMAIN_DB[feat.choice].name || feat.choice;
-  }
   // 커스텀 옵션이면 _getFeatEffectsDef로 def.choice.options 검색
   if (def && def.choice && def.choice.options) {
     const opt = def.choice.options.find(o => o.id === feat.choice);
@@ -621,7 +616,6 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
   const def = _getFeatEffectsDef(nameEn);
   if (!def || !def.choice) return '';
   const ch = def.choice;
-  const isDomainChoice = ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain';
   const uid = `fc-${featType}-${featIndex}`;
   const current = feat.choice || '';
   const displayName = _getChoiceDisplayName(feat);
@@ -629,39 +623,7 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
   let html = `<div class="feat-choice-ctrl" style="margin-top:8px;padding:8px;background:var(--bg4);border-radius:6px;border:1px solid var(--border);">`;
   html += `<div style="font-size:11px;color:var(--accent);margin-bottom:6px;font-weight:600;">${ch.label || '선택'}</div>`;
 
-  if (isDomainChoice) {
-    // 영역 입문자/고급 영역: 현재 신격(성장계획 신격 슬롯)의 영역만. 선택 → 해당 영역 집중주문 부여.
-    const deity = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
-    const isAdv = ch.id === 'cho-advanced-domain';
-    const DB = (typeof DOMAIN_DB !== 'undefined') ? DOMAIN_DB : null;
-    if (!deity || !(Array.isArray(deity.domains) && deity.domains.length)) {
-      html += `<div style="font-size:11px;color:var(--text2);">먼저 <b>신격</b>을 선택하세요 (성장계획 🙏 신격 슬롯).</div>`;
-    } else {
-      let domSlugs = deity.domains.slice();
-      if (isAdv) {
-        const initiated = new Set();
-        Object.values(state.feats).flat().forEach(f => { if (f && featSlug(f) === 'domain-initiate' && f.choice) initiated.add(f.choice); });
-        domSlugs = domSlugs.filter(s => initiated.has(s));
-      }
-      if (isAdv && !domSlugs.length) {
-        html += `<div style="font-size:11px;color:var(--text2);">먼저 <b>영역 입문자</b>로 영역을 선택하세요.</div>`;
-      } else {
-        html += `<select id="${uid}" onchange="_onFeatChoiceInline('${featType}',${featIndex},'custom')"
-          style="width:100%;padding:6px 8px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;">
-          <option value="">— 영역 선택 —</option>`;
-        domSlugs.forEach(slug => {
-          const d = DB ? DB[slug] : null;
-          const spSlug = d ? (isAdv ? d.advanced : d.initial) : null;
-          const sp = (spSlug && typeof getSpell === 'function') ? getSpell(spSlug) : null;
-          const nm = (d && d.name) || slug;
-          const spName = sp ? (sp.name_ko || sp.name_en) : (spSlug || '');
-          html += `<option value="${slug}"${slug === current ? ' selected' : ''}>${nm}${spName ? ' — ' + spName : ''}</option>`;
-        });
-        html += `</select>`;
-        if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 영역을 선택하세요.</div>`;
-      }
-    }
-  } else if (ch.type === 'skill_fixed') {
+  if (ch.type === 'skill_fixed') {
     const skills = typeof SKILLS !== 'undefined' ? SKILLS : [];
     const fixedId = ch.fixedSkill || '';
     const fixedName = skills.find(s => s.id === fixedId)?.name || fixedId;
@@ -733,9 +695,6 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
     });
     html += `</select>`;
     if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 선택하지 않은 항목이 있습니다.</div>`;
-  } else if (ch.type === 'feat_pick' && ch.inline) {
-    // 결단 탐험가/다중 뮤즈 등: 2단계(주 결단 제외 결단/뮤즈 선택 → 그 선결 1레벨 재주 선택) + 효과 정보 박스.
-    html += _explorerHtml(ch, uid, current, 'tab', featType, featIndex);
   } else {
     // 기타 타입 (spell_cantrip 등) — 기존 모달 사용
     const escapedName = feat.name.replace(/'/g, "\\'");
@@ -1298,77 +1257,6 @@ function _featPickCandidates(cd) {
   });
 }
 
-// ── 서브클래스 탐험형(결단 탐험가/다중 뮤즈 등): 주 서브클래스 제외한 결단/뮤즈 선택 → 그 선결 1레벨 재주 선택 ──
-//   cd.pickCategory=클래스(druid/bard), cd.prereqPattern=서브클래스 종류 키워드(order/muse). SUBCLASS_DB에서 해당 클래스 서브클래스를
-//   name_en으로 재주 선결과 매칭(예 "Untamed"→"untamed order", "Warrior"→"warrior muse"). 주 서브클래스(state.selectedSubclass)는 제외.
-function _subclassExplorerOptions(cd) {
-  const SD = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB : ((typeof window !== 'undefined' && window.SUBCLASS_DB) || []);
-  const cls = cd.pickCategory, primaryId = (state.selectedSubclass && state.selectedSubclass.id) || '';
-  const cands = _featPickCandidates(cd);
-  const out = [];
-  for (const sub of SD.filter(s => s && (s.class_id === cls || s.class === cls))) {
-    if (sub.id === primaryId) continue;   // 이미 고른 주 결단/뮤즈 제외
-    const key = (sub.name_en || sub.name_ko || '').toLowerCase().trim();
-    if (!key) continue;
-    const re = new RegExp('(^|[^a-z])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i');
-    const feats = cands.filter(f => re.test(_prereqStr(f)));
-    if (feats.length) out.push({ subId: sub.id, subName: sub.name_ko || sub.name_en || sub.id, feats });
-  }
-  return out;
-}
-// 선택 재주 정보 박스(효과 요약) — 고를 정보 제공.
-function _explorerFeatInfo(slug) {
-  if (!slug || typeof getFeat !== 'function') return '';
-  const f = getFeat(slug); if (!f) return '';
-  let desc = f.desc_ko || f._desc_ko || f.description || (f.description && f.description.value) || '';
-  desc = String(desc).replace(/<[^>]+>/g, '').replace(/@[A-Za-z]+\[[^\]]*\]({[^}]*})?/g, '').trim();
-  if (desc.length > 260) desc = desc.slice(0, 260) + '…';
-  const nm = f.name_ko + (f.name_en ? ` (${f.name_en})` : '');
-  return `<div style="font-weight:600;color:var(--accent);margin-bottom:3px;">${nm}</div><div>${desc || '(설명 없음)'}</div>`;
-}
-const _explorerCache = {};
-// 2단계 UI HTML. mode='modal'(→_modalChoices.featChoice) | 'tab'(→feat.choice+recalc). idPrefix로 DOM·캐시 구분.
-function _explorerHtml(cd, idPrefix, current, mode, featType, featIndex) {
-  const opts = _subclassExplorerOptions(cd);
-  _explorerCache[idPrefix] = { opts, mode, featType, featIndex };
-  let curOrder = '';
-  if (current) for (const o of opts) if (o.feats.some(f => f.id === current)) { curOrder = o.subId; break; }
-  const ss = 'width:100%;padding:6px 8px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;margin-bottom:6px;';
-  let h = `<select id="${idPrefix}-ord" onchange="_onExplorerOrder('${idPrefix}')" style="${ss}"><option value="">— 결단/뮤즈 선택 —</option>`;
-  h += opts.map(o => `<option value="${o.subId}"${o.subId === curOrder ? ' selected' : ''}>${o.subName}</option>`).join('') + `</select>`;
-  h += `<select id="${idPrefix}-feat" onchange="_onExplorerFeat('${idPrefix}')" style="${ss}${curOrder ? '' : 'display:none;'}">`;
-  if (curOrder) { const o = opts.find(x => x.subId === curOrder); h += `<option value="">— 재주 선택 —</option>` + o.feats.map(f => `<option value="${f.id}"${f.id === current ? ' selected' : ''}>${f.name_ko}${f.name_en ? ' (' + f.name_en + ')' : ''}</option>`).join(''); }
-  h += `</select>`;
-  h += `<div id="${idPrefix}-info" style="font-size:11px;line-height:1.5;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;${current ? '' : 'display:none;'}">${current ? _explorerFeatInfo(current) : ''}</div>`;
-  if (!current) h += `<div id="${idPrefix}-warn" style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 결단/뮤즈와 재주를 선택하세요.</div>`;
-  return h;
-}
-function _onExplorerOrder(idPrefix) {
-  const cache = _explorerCache[idPrefix]; if (!cache) return;
-  const ordEl = document.getElementById(idPrefix + '-ord'), featEl = document.getElementById(idPrefix + '-feat'), infoEl = document.getElementById(idPrefix + '-info');
-  const o = cache.opts.find(x => x.subId === ordEl.value);
-  if (!o) { if (featEl) featEl.style.display = 'none'; if (infoEl) infoEl.style.display = 'none'; return; }
-  featEl.innerHTML = `<option value="">— 재주 선택 —</option>` + o.feats.map(f => `<option value="${f.id}">${f.name_ko}${f.name_en ? ' (' + f.name_en + ')' : ''}</option>`).join('');
-  featEl.style.display = '';
-  // 결단에 재주가 하나면 자동 선택
-  if (o.feats.length === 1) { featEl.value = o.feats[0].id; _onExplorerFeat(idPrefix); }
-  else if (infoEl) infoEl.style.display = 'none';
-}
-function _onExplorerFeat(idPrefix) {
-  const cache = _explorerCache[idPrefix]; if (!cache) return;
-  const featEl = document.getElementById(idPrefix + '-feat'), infoEl = document.getElementById(idPrefix + '-info');
-  const val = featEl ? featEl.value : '';
-  if (infoEl) { infoEl.innerHTML = val ? _explorerFeatInfo(val) : ''; infoEl.style.display = val ? '' : 'none'; }
-  const warnEl = document.getElementById(idPrefix + '-warn'); if (warnEl) warnEl.style.display = val ? 'none' : '';
-  if (cache.mode === 'modal') { if (typeof _modalChoices !== 'undefined' && _modalChoices) _modalChoices.featChoice = val; }
-  else if (cache.mode === 'tab' && cache.featType != null && state.feats[cache.featType]?.[cache.featIndex]) {
-    state.feats[cache.featType][cache.featIndex].choice = val;
-    if (typeof renderFeats === 'function') renderFeats();   // 커밋 상태·부여 재주 반영(컨트롤 재빌드)
-    try { recalcAll(); } catch (e) { console.error(e); }
-    if (typeof save === 'function') save();
-  }
-}
-
 function _applyFeatChoice(choiceId) {
   if (!modalContext) return;
   const {featType, featIndex, choiceDef} = modalContext;
@@ -1465,8 +1353,7 @@ function checkFeatChoice(featName, featType, featIndex) {
     const t = def.choice.type;
     // 인라인 컨트롤이 있는 타입(기술/지식/커스텀)은 팝업 생략 → 선택 모달 상세 패널의 인라인 UI
     //   (_buildFeatModalChoiceUI, 배경 지식 입력과 동일 방식) + 재주 탭 인라인에서 입력/편집.
-    if (t === 'skill' || t === 'skill_fixed' || t === 'skill_defaults' || t === 'lore' || ((t === 'custom' || t === 'familiar_pick') && def.choice.options)
-        || (t === 'feat_pick' && def.choice.inline)) {   // 인라인 재주선택(결단탐험 등)=팝업 생략, 상세패널/재주탭 드롭다운
+    if (t === 'skill' || t === 'skill_fixed' || t === 'skill_defaults' || t === 'lore' || ((t === 'custom' || t === 'familiar_pick') && def.choice.options)) {
       return false;
     }
     openFeatChoiceModal(featType, featIndex, def.choice);

@@ -337,27 +337,6 @@
    "options": []
   }
  },
- "multifarious-muse": {
-  "rows": [
-   {
-    "type": "grant_feat",
-    "target": "$choice"
-   }
-  ],
-  "choice": {
-   "id": "cho-multifarious-muse",
-   "kind": "feat_pick",
-   "label": "뮤즈 선결 1레벨 재주 선택",
-   "filter": {
-    "pickCategory": "bard",
-    "pickMaxLevel": 1,
-    "prereqPattern": "muse",
-    "skipPrereq": true,
-    "inline": true
-   },
-   "options": []
-  }
- },
  "hold-mark": {
   "choice": {
    "id": "cho-hold-mark",
@@ -402,24 +381,6 @@
    "filter": null,
    "options": []
   }
- },
- "domain-initiate": {
-  "choice": {
-   "id": "cho-domain-initiate",
-   "kind": "custom",
-   "label": "영역을 선택하세요",
-   "filter": {
-    "repeatable": true
-   },
-   "options": []
-  },
-  "rows": [
-   {
-    "type": "grant_focus_spell",
-    "target": "$domain_initial",
-    "name": "영역 집중주문(초기)"
-   }
-  ]
  },
  "canny-acumen": {
   "choice": {
@@ -492,24 +453,6 @@
    "options": []
   }
  },
- "favored-prey": {
-  "choice": {
-   "id": "cho-favored-prey",
-   "kind": "custom",
-   "label": "선호 사냥감을 선택하세요",
-   "filter": null,
-   "options": []
-  }
- },
- "emblazon-energy": {
-  "choice": {
-   "id": "cho-emblazon-energy",
-   "kind": "custom",
-   "label": "에너지 유형을 선택하세요",
-   "filter": null,
-   "options": []
-  }
- },
  "nephilim-lore": {
   "rows": [
    {
@@ -536,15 +479,6 @@
    }
   ]
  },
- "favored-terrain": {
-  "choice": {
-   "id": "cho-favored-terrain",
-   "kind": "custom",
-   "label": "선호 지형을 선택하세요",
-   "filter": null,
-   "options": []
-  }
- },
  "goblin-lore": {
   "rows": [
    {
@@ -568,25 +502,6 @@
       8
      ]
     ]
-   }
-  ]
- },
- "advanced-domain": {
-  "choice": {
-   "id": "cho-advanced-domain",
-   "kind": "custom",
-   "label": "고급 영역을 선택하세요",
-   "filter": {
-    "repeatable": true,
-    "filterByInitiated": true
-   },
-   "options": []
-  },
-  "rows": [
-   {
-    "type": "grant_focus_spell",
-    "target": "$domain_advanced",
-    "name": "영역 집중주문(고급)"
    }
   ]
  },
@@ -624,15 +539,6 @@
    "options": []
   }
  },
- "weapon-proficiency": {
-  "choice": {
-   "id": "cho-weapon-proficiency",
-   "kind": "custom",
-   "label": "무기 그룹을 선택하세요",
-   "filter": null,
-   "options": []
-  }
- },
  "elven-lore": {
   "rows": [
    {
@@ -658,15 +564,6 @@
     ]
    }
   ]
- },
- "vengeful-hatred": {
-  "choice": {
-   "id": "cho-vengeful-hatred",
-   "kind": "custom",
-   "label": "복수 대상 유형을 선택하세요",
-   "filter": null,
-   "options": []
-  }
  },
  "composition-spells": {
   "rows": [
@@ -2320,27 +2217,6 @@
     "attach": "weapon"
    }
   ]
- },
- "order-explorer": {
-  "rows": [
-   {
-    "type": "grant_feat",
-    "target": "$choice"
-   }
-  ],
-  "choice": {
-   "id": "cho-order-explorer",
-   "kind": "feat_pick",
-   "label": "결단 선결 1레벨 재주 선택",
-   "filter": {
-    "pickCategory": "druid",
-    "pickMaxLevel": 1,
-    "prereqPattern": "order",
-    "skipPrereq": true,
-    "inline": true
-   },
-   "options": []
-  }
  },
  "voice-of-nature": {
   "choice": {

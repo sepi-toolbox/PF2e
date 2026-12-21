@@ -2,6 +2,24 @@
  "note": "본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.",
  "rows": [
   {
+   "item": "advanced-deitys-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain an advanced domain spell from the domain you chose with Deity's Domain as a devotion spell."
+  },
+  {
+   "item": "advanced-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 1,
+   "sentence": "You gain an advanced domain spell from one of your domains for which you have an initial domain spell."
+  },
+  {
    "item": "advanced-qi-spells",
    "category": "class",
    "level": 6,
@@ -107,6 +125,15 @@
    "sentence": "You gain the [Counter Performance] composition spell."
   },
   {
+   "item": "deitys-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain the domain's initial domain spell as a devotion spell."
+  },
+  {
    "item": "devotion-spells",
    "category": "classfeature",
    "level": 1,
@@ -119,6 +146,24 @@
    "sentence": "Choose either [Shields of the Spirit] or a spell based on your deity's divine font ([Lay on Hands] if your deity allows heal , [Touch of the Void] if your deity allows harm ).."
   },
   {
+   "item": "domain-initiate",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain an initial domain spell for that domain."
+  },
+  {
+   "item": "emblazon-energy",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 0,
+   "sentence": "Weapon: Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type."
+  },
+  {
    "item": "fatal-aria",
    "category": "class",
    "level": 20,
@@ -128,6 +173,24 @@
    ],
    "sentence": "You learn the [Fatal Aria] composition spell..",
    "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "favored-prey",
+   "kind": "manual",
+   "type": "feat",
+   "level": 4,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose animals, beasts, dragons, or both fungi and plants as your favored prey."
+  },
+  {
+   "item": "favored-terrain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 2,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain."
   },
   {
    "item": "fortissimo-composition",
@@ -370,6 +433,15 @@
    "sentence": "You gain your choice of one warden spell from the master warden spells.."
   },
   {
+   "item": "multifarious-muse",
+   "kind": "manual",
+   "type": "feat",
+   "level": 2,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain a 1st-level feat that requires that muse."
+  },
+  {
    "item": "ode-to-ouroboros",
    "category": "class",
    "level": 10,
@@ -483,6 +555,15 @@
     "untamed-form"
    ],
    "sentence": "You gain the [Untamed Form] order spell, which lets you transform into a variety of shapes that you can expand with druid feats.."
+  },
+  {
+   "item": "weapon-proficiency",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "You become trained in all martial weapons. If you were already trained in all martial weapons, you become trained in one advanced weapon of your choice. If you are at least 11th level, you also become an expert in these weapons."
   },
   {
    "item": "wild-winds-initiate",
@@ -1332,6 +1413,31 @@
   }
  ],
  "rules": {
+  "advanced-deitys-domain": [
+   {
+    "key": "FocusSpell",
+    "domainOf": {
+     "item": "deitys-domain",
+     "flag": "deitysDomain"
+    },
+    "tier": "advanced"
+   }
+  ],
+  "advanced-domain": [
+   {
+    "key": "ChoiceSet",
+    "flag": "advancedDomain",
+    "prompt": "고급 영역",
+    "choices": {
+     "ownedDomains": true
+    }
+   },
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.advancedDomain}",
+    "tier": "advanced"
+   }
+  ],
   "advanced-qi-spells": [
    {
     "key": "ChoiceSet",
@@ -1601,6 +1707,13 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.WILXkjU5Yq3yw10r"
    }
   ],
+  "deitys-domain": [
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.deitysDomain}",
+    "tier": "initial"
+   }
+  ],
   "devotion-spells": [
    {
     "key": "ChoiceSet",
@@ -1647,6 +1760,13 @@
     "rank": 7
    }
   ],
+  "domain-initiate": [
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.domainInitiate}",
+    "tier": "initial"
+   }
+  ],
   "draconic-veil": [
    {
     "key": "InnateSpell",
@@ -1669,6 +1789,91 @@
     "uses": "1/day",
     "tradition": "divine",
     "rank": 2
+   }
+  ],
+  "emblazon-energy": [
+   {
+    "key": "RollOption",
+    "option": "emblazon-energy",
+    "label": "에너지 각인 (무기)",
+    "toggleable": true,
+    "suboptions": [
+     {
+      "value": "acid",
+      "label": "PF2E.TraitAcid"
+     },
+     {
+      "value": "cold",
+      "label": "PF2E.TraitCold"
+     },
+     {
+      "value": "electricity",
+      "label": "PF2E.TraitElectricity"
+     },
+     {
+      "value": "fire",
+      "label": "PF2E.TraitFire"
+     },
+     {
+      "value": "sonic",
+      "label": "PF2E.TraitSonic"
+     }
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "acid",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:acid"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "cold",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:cold"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "electricity",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:electricity"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "fire",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:fire"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "sonic",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:sonic"
+    ]
    }
   ],
   "enthralling-allure": [
@@ -1753,6 +1958,138 @@
     "uses": "1/day",
     "tradition": "divine",
     "rank": 1
+   }
+  ],
+  "favored-prey": [
+   {
+    "key": "ChoiceSet",
+    "flag": "favoredPrey",
+    "prompt": "선호하는 사냥감",
+    "rollOption": "favored-prey",
+    "choices": [
+     {
+      "value": "animal",
+      "label": "PF2E.TraitAnimal"
+     },
+     {
+      "value": "beast",
+      "label": "PF2E.TraitBeast"
+     },
+     {
+      "value": "dragon",
+      "label": "PF2E.TraitDragon"
+     },
+     {
+      "value": "fungus-plant",
+      "label": "펑거스와 플랜트"
+     }
+    ]
+   }
+  ],
+  "favored-terrain": [
+   {
+    "key": "ChoiceSet",
+    "flag": "favoredTerrain",
+    "prompt": "선호 지형",
+    "rollOption": "favored-terrain",
+    "choices": [
+     {
+      "value": "aquatic",
+      "label": "PF2E.Terrain.Aquatic"
+     },
+     {
+      "value": "arctic",
+      "label": "PF2E.Terrain.Arctic"
+     },
+     {
+      "value": "desert",
+      "label": "PF2E.Terrain.Desert"
+     },
+     {
+      "value": "forest",
+      "label": "PF2E.Terrain.Forest"
+     },
+     {
+      "value": "mountain",
+      "label": "PF2E.Terrain.Mountain"
+     },
+     {
+      "value": "plains",
+      "label": "PF2E.Terrain.Plains"
+     },
+     {
+      "value": "sky",
+      "label": "PF2E.Terrain.Sky"
+     },
+     {
+      "value": "swamp",
+      "label": "PF2E.Terrain.Swamp"
+     },
+     {
+      "value": "underground",
+      "label": "PF2E.Terrain.Underground"
+     }
+    ]
+   },
+   {
+    "key": "RollOption",
+    "option": "favored-terrain-active",
+    "label": "선호 지형에 있음",
+    "toggleable": true
+   },
+   {
+    "key": "BaseSpeed",
+    "selector": "swim",
+    "value": "@actor.system.movement.speeds.land.value",
+    "orBonus": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:aquatic"
+    ]
+   },
+   {
+    "key": "BaseSpeed",
+    "selector": "climb",
+    "value": "@actor.system.movement.speeds.land.value",
+    "orBonus": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     {
+      "or": [
+       "favored-terrain:forest",
+       "favored-terrain:mountain",
+       "favored-terrain:underground"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "FlatModifier",
+    "selector": "land-speed",
+    "type": "status",
+    "value": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:plains"
+    ]
+   },
+   {
+    "key": "FlatModifier",
+    "selector": "fly-speed",
+    "type": "status",
+    "value": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:sky"
+    ]
    }
   ],
   "fey-touched-gnome": [
@@ -2177,6 +2514,13 @@
     "tradition": "primal"
    }
   ],
+  "multifarious-muse": [
+   {
+    "key": "ChoiceSetPatch",
+    "flag": "feat",
+    "prereqOf": "muse"
+   }
+  ],
   "night-magic": [
    {
     "key": "InnateSpell",
@@ -2544,6 +2888,71 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.8RWfKConLYFZpQ9X"
    }
   ],
+  "weapon-proficiency": [
+   {
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.proficiencies.attacks.martial.rank",
+    "value": 1
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "advancedWeapon",
+    "prompt": "고급 무기",
+    "requiresAny": [
+     {
+      "classAttack": "martial",
+      "min": 1
+     },
+     {
+      "repeat": true
+     }
+    ],
+    "choices": {
+     "itemType": "weapon",
+     "slugsAsValues": true,
+     "filter": [
+      "item:type:weapon",
+      "item:category:advanced",
+      "item:level:0"
+     ]
+    }
+   },
+   {
+    "key": "MartialProficiency",
+    "slug": "weapon-proficiency-{item|flags.system.rulesSelections.advancedWeapon}",
+    "label": "무기 숙련",
+    "definition": [
+     "item:base:{item|flags.system.rulesSelections.advancedWeapon}"
+    ],
+    "value": 1,
+    "predicate": [
+     {
+      "lt": [
+       "self:level",
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "key": "MartialProficiency",
+    "slug": "weapon-proficiency-{item|flags.system.rulesSelections.advancedWeapon}",
+    "label": "무기 숙련",
+    "definition": [
+     "item:base:{item|flags.system.rulesSelections.advancedWeapon}"
+    ],
+    "value": 2,
+    "predicate": [
+     {
+      "gte": [
+       "self:level",
+       11
+      ]
+     }
+    ]
+   }
+  ],
   "wellspring-gnome": [
    {
     "key": "ChoiceSet",
@@ -2609,5 +3018,263 @@
     "tradition": "occult"
    }
   ]
+ },
+ "domains": {
+  "abomination": {
+   "initial": "lift-natures-caul",
+   "advanced": "fearful-feast"
+  },
+  "air": {
+   "initial": "pushing-gust",
+   "advanced": "disperse-into-air"
+  },
+  "ambition": {
+   "initial": "ignite-ambition",
+   "advanced": "competitive-edge"
+  },
+  "change": {
+   "initial": "adapt-self",
+   "advanced": "adaptive-ablation"
+  },
+  "cities": {
+   "initial": "face-in-the-crowd",
+   "advanced": "pulse-of-civilization"
+  },
+  "cold": {
+   "initial": "winter-bolt",
+   "advanced": "diamond-dust"
+  },
+  "confidence": {
+   "initial": "veil-of-confidence",
+   "advanced": "delusional-pride"
+  },
+  "creation": {
+   "initial": "creative-splash",
+   "advanced": "artistic-flourish"
+  },
+  "darkness": {
+   "initial": "cloak-of-shadow",
+   "advanced": "darkened-sight"
+  },
+  "death": {
+   "initial": "deaths-call",
+   "advanced": "eradicate-undeath"
+  },
+  "decay": {
+   "initial": "withering-grasp",
+   "advanced": "fallow-field"
+  },
+  "delirium": {
+   "initial": "clouded-focus",
+   "advanced": "ephemeral-hazards"
+  },
+  "destruction": {
+   "initial": "cry-of-destruction",
+   "advanced": "destructive-aura"
+  },
+  "disorientation": {
+   "initial": "clouded-focus",
+   "advanced": "ephemeral-hazards"
+  },
+  "dragon": {
+   "initial": "draconic-barrage",
+   "advanced": "roar-of-the-dragon"
+  },
+  "dreams": {
+   "initial": "sweet-dream",
+   "advanced": "dreamers-call"
+  },
+  "dust": {
+   "initial": "parch",
+   "advanced": "dust-storm"
+  },
+  "duty": {
+   "initial": "oathkeepers-insignia",
+   "advanced": "dutiful-challenge"
+  },
+  "earth": {
+   "initial": "hurtling-stone",
+   "advanced": "localized-quake"
+  },
+  "family": {
+   "initial": "soothing-words",
+   "advanced": "community-restoration"
+  },
+  "fate": {
+   "initial": "read-fate",
+   "advanced": "tempt-fate"
+  },
+  "fire": {
+   "initial": "fire-ray",
+   "advanced": "flame-barrier"
+  },
+  "freedom": {
+   "initial": "unimpeded-stride",
+   "advanced": "word-of-freedom"
+  },
+  "glyph": {
+   "initial": "redact",
+   "advanced": "ghostly-transcription"
+  },
+  "healing": {
+   "initial": "healers-blessing",
+   "advanced": "rebuke-death"
+  },
+  "indulgence": {
+   "initial": "overstuff",
+   "advanced": "take-its-course"
+  },
+  "introspection": {
+   "initial": "guided-introspection",
+   "advanced": "confront-selves"
+  },
+  "knowledge": {
+   "initial": "scholarly-recollection",
+   "advanced": "know-the-enemy"
+  },
+  "lightning": {
+   "initial": "charged-javelin",
+   "advanced": "bottle-the-storm"
+  },
+  "luck": {
+   "initial": "bit-of-luck",
+   "advanced": "lucky-break"
+  },
+  "magic": {
+   "initial": "magics-vessel",
+   "advanced": "mystic-beacon"
+  },
+  "metal": {
+   "initial": "serrate",
+   "advanced": "repel-metal"
+  },
+  "might": {
+   "initial": "athletic-rush",
+   "advanced": "enduring-might"
+  },
+  "moon": {
+   "initial": "moonbeam",
+   "advanced": "touch-of-the-moon"
+  },
+  "naga": {
+   "initial": "split-the-tongue",
+   "advanced": "ordained-purpose"
+  },
+  "nature": {
+   "initial": "vibrant-thorns",
+   "advanced": "natures-bounty"
+  },
+  "nightmares": {
+   "initial": "waking-nightmare",
+   "advanced": "shared-nightmare"
+  },
+  "nothingness": {
+   "initial": "empty-inside",
+   "advanced": "door-to-beyond"
+  },
+  "pain": {
+   "initial": "savor-the-sting",
+   "advanced": "retributive-pain"
+  },
+  "passion": {
+   "initial": "charming-touch",
+   "advanced": "captivating-adoration"
+  },
+  "perfection": {
+   "initial": "perfected-mind",
+   "advanced": "perfected-body"
+  },
+  "plague": {
+   "initial": "divine-plagues",
+   "advanced": "foul-miasma"
+  },
+  "protection": {
+   "initial": "protectors-sacrifice",
+   "advanced": "protectors-sphere"
+  },
+  "repose": {
+   "initial": "share-burden",
+   "advanced": "font-of-serenity"
+  },
+  "secrecy": {
+   "initial": "whispering-quiet",
+   "advanced": "safeguard-secret"
+  },
+  "sorrow": {
+   "initial": "lament",
+   "advanced": "overflowing-sorrow"
+  },
+  "soul": {
+   "initial": "eject-soul",
+   "advanced": "ectoplasmic-interstice"
+  },
+  "star": {
+   "initial": "zenith-star",
+   "advanced": "asterism"
+  },
+  "sun": {
+   "initial": "dazzling-flash",
+   "advanced": "vital-luminance"
+  },
+  "swarm": {
+   "initial": "swarmsense",
+   "advanced": "swarm-form"
+  },
+  "time": {
+   "initial": "delay-consequence",
+   "advanced": "stasis"
+  },
+  "toil": {
+   "initial": "practice-makes-perfect",
+   "advanced": "tireless-worker"
+  },
+  "travel": {
+   "initial": "agile-feet",
+   "advanced": "travelers-transit"
+  },
+  "trickery": {
+   "initial": "sudden-shift",
+   "advanced": "tricksters-twin"
+  },
+  "truth": {
+   "initial": "word-of-truth",
+   "advanced": "glimpse-the-truth"
+  },
+  "tyranny": {
+   "initial": "touch-of-obedience",
+   "advanced": "commanding-lash"
+  },
+  "undeath": {
+   "initial": "touch-of-undeath",
+   "advanced": "malignant-sustenance"
+  },
+  "vigil": {
+   "initial": "object-memory",
+   "advanced": "remember-the-lost"
+  },
+  "void": {
+   "initial": "scramble-body",
+   "advanced": null
+  },
+  "water": {
+   "initial": "tidal-surge",
+   "advanced": "downpour"
+  },
+  "wealth": {
+   "initial": "appearance-of-wealth",
+   "advanced": "precious-metals"
+  },
+  "wood": {
+   "initial": "arms-of-nature",
+   "advanced": "wood-walk"
+  },
+  "wyrmkin": {
+   "initial": "draconic-barrage",
+   "advanced": null
+  },
+  "zeal": {
+   "initial": "weapon-surge",
+   "advanced": "zeal-for-battle"
+  }
  }
 }
