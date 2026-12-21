@@ -62,6 +62,16 @@
   // 스탯 종류별 팝업 설정 조립
   function buildProfInfoConfig(kind, id) {
     const lv = (typeof getLevel === 'function') ? getLevel() : 1;
+    if (kind === 'skill' && id?.startsWith('lore-val-')) {
+      const lore = PFBridge.current()?.lores?.[Number(id.slice('lore-val-'.length))];
+      if (!lore) return null;
+      const label = lore.name || '지식';
+      return {
+        title: '지식', label: _esc(label), rank: lore.rank * 2, mod: lore.value, _lore: lore,
+        cols: [{h: ATTR_KO[lore.ability || 'int'], v: 0}, {h: '숙련', v: 0}, {h: '장비', v: 0}],
+        desc: LORE_DESC, actions: null, roll: { category: 'skill', label, mod: lore.value },
+      };
+    }
     if (kind === 'skill') {
       const sk = (typeof SKILLS !== 'undefined') ? SKILLS.find(s => s.id === id) : null;
       if (!sk) return null;
@@ -320,7 +330,7 @@
   function openProfInfo(kind, id) {
     const cfg = buildProfInfoConfig(kind, id);
     if (!cfg) return;
-    const _st = cfg._strike || ((kind === 'skill' || kind === 'save' || kind === 'perc' || kind === 'classdc' || kind === 'ac') ? _coreStat(kind, id) : null);
+    const _st = cfg._lore || cfg._strike || ((kind === 'skill' || kind === 'save' || kind === 'perc' || kind === 'classdc' || kind === 'ac') ? _coreStat(kind, id) : null);
     _colsFromCore(cfg, _st);
     cfg.modsHtml = _modsCard(_st) + (cfg._strike ? _damageCard(cfg._strike, cfg.desc) : '');
     if (cfg._strike) cfg.desc = '';

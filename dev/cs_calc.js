@@ -85,6 +85,8 @@ function syncAllProfRanks() {
     }).join(', ');
     sensesEl.textContent = txt || '—';
   } else if (sensesEl) sensesEl.textContent = '—';
+  const sensesRow = document.getElementById('sheet-senses');
+  if (sensesRow) sensesRow.hidden = !sensesEl || sensesEl.textContent === '—';
   // 저항 표시
   renderResistances();
   // 추가 속도 표시
@@ -100,6 +102,7 @@ function syncAllProfRanks() {
   // 무기/방어구 숙련 요약
   updateWeaponProfSummary();
   updateArmorProfSummary();
+  if (typeof syncSheetTools === 'function') syncSheetTools();
 }
 
 function _buildProfSummaryHTML(label, items) {
@@ -673,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.354').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.355').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -938,9 +941,9 @@ function renderLores() {
     host.innerHTML = rows.map((lo, i) => {
       const rk = ['U', 'T', 'E', 'M', 'L'][lo.rank] || 'U';
       const isCustom = lo.source === 'manual' || customSet.has(String(lo.name || '').trim().toLowerCase());
-      const nm = (lo.name || '').trim() ? String(lo.name).replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
+      const nm = (lo.name || '').trim() ? String(lo.name).replace(/&/g, '&amp;').replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
       const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>';
-      return `<div class="skill-row pbr"><span class="prof-rank-badge">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span><span class="stat-break" id="lore-val-${i}-bd"></span></div>`;
+      return `<div class="skill-row pbr"><button class="quick-check" type="button" title="지식 바로 굴리기"></button><span class="prof-rank-badge ${RANK_CLASSES[lo.rank * 2] || ''}">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span><span class="stat-break" id="lore-val-${i}-bd"></span></div>`;
     }).join('');
     rows.forEach((lo, i) => _paintStat(document.getElementById('lore-val-' + i), lo));
     return;
@@ -1437,6 +1440,7 @@ function buildSkills() {
     const row = document.createElement('div');
     row.className = 'skill-row pbr';
     row.innerHTML = `
+      <button class="quick-check" type="button" title="${sk.name} 바로 굴리기"></button>
       <span class="prof-rank-badge" id="rank-sk-${sk.id}">U</span>
       <select id="sk-prof-${sk.id}" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
       <span class="skill-attr">${sk.attr.toUpperCase()}</span>
@@ -1522,6 +1526,7 @@ function renderActiveConditions() {
   });
   if (active.length === 0) {
     box.style.display = 'none';
+    list.replaceChildren();
     return;
   }
   box.style.display = '';
@@ -1530,7 +1535,7 @@ function renderActiveConditions() {
     const valText = c.valued ? ` ${v}` : '';
     const removeBtn = c.auto
       ? `<span style="color:var(--text2);font-size:10px;opacity:0.3;" title="부피 줄여야 해제">🔒</span>`
-      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="state.conditions['${c.name}']=0;buildConditions();save();">✕</span>`;
+      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="toggleCardCondition('${c.name}')">✕</span>`;
     return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;">
       <span style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}${valText}</span>
       <span style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
@@ -2453,7 +2458,7 @@ function _recalcAllBody() {
   if (typeof renderSpells === 'function') renderSpells();
   // 행동 탭이 활성화된 경우에만 재렌더
   if (document.getElementById('panel-actions')?.classList.contains('active')) renderActions();
-  // 재주 탭 갱신 (숙련 변경 → 드롭다운 반영)
+  // 재주 탭이 열려 있으면 빌드 변경을 반영
   if (typeof renderFeats === 'function') renderFeats();
   // 세션 중이면 활성 상태이상을 내 맵 토큰에 동기화(변경 시에만 write) → GM 지도에 표시
   if (typeof syncTokenConditions === 'function') syncTokenConditions();

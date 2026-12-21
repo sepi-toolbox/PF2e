@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.354').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.355').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -460,7 +460,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.354')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.355')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2398,7 +2398,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.354').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.355').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3188,8 +3188,9 @@ function addFeat(type) {
 }
 
 function renderFeats() {
-  // 재주 탭 제거(v0.282) — 패널이 없으면 no-op. 여러 곳에서 호출되므로 안전 가드.
-  if (!document.getElementById('feats-special')) return;
+  // 빌드에서만 선택한다. 목록을 열거나, 열린 채로 빌드가 바뀔 때에만 그린다.
+  if (!document.getElementById('panel-feats')?.classList.contains('active')) return;
+  const text = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   // 유산 표시 — 아코디언
   const herDisplay = document.getElementById('heritage-display');
   if (herDisplay) {
@@ -3249,7 +3250,7 @@ function renderFeats() {
     const el = document.getElementById('feats-'+t);
     if (!el) return;
     el.innerHTML = '';
-    state.feats[t].forEach((f,i) => {
+    (state.feats[t] || []).filter(Boolean).forEach(f => {
       // 서브클래스 선택 슬롯(혈통/뮤즈/교의 등 kind=subclass)은 위 「서브클래스」 단락이 대체 → 클래스 특성에서 스킵. slug로 식별(이름 매칭 폐지).
       if (t === 'special' && _subIsThisClass && _subSelSlugs.has(featSlug(f))) return;
       const isAuto = f._auto;
@@ -3274,8 +3275,6 @@ function renderFeats() {
       const catLabels = {ancestry:'혈통',class:'클래스',general:'일반',skill:'기술',archetype:'원형',special:'클래스 특성',other:'기타'};
       const fTraits = (featData?.traits||[]).map(t2 => typeof traitTag==='function' ? traitTag(t2) : `<span class="tag">${t2}</span>`).join(' ');
       const fMeta = `<span class="tag-meta">${featData?.feat_level||f.level||1}레벨</span> <span class="tag-meta">${catLabels[featData?.category]||catLabels[t]||t}</span>`;
-      // choiceUI가 feat.choice를 초기화할 수 있으므로 먼저 호출
-      const choiceUI = _buildFeatChoiceUI(f, t, i);
       const choiceBadge = f.choice && typeof _getChoiceDisplayName === 'function' ? _getChoiceDisplayName(f) : '';
       const hasChoiceIssue = typeof _hasFeatChoiceIssue === 'function' && _hasFeatChoiceIssue(f);
       const hasPrereqIssue = typeof _hasFeatPrereqIssue === 'function' && _hasFeatPrereqIssue(f);
@@ -3309,9 +3308,9 @@ function renderFeats() {
       }
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${f.name || labels[t] + ' 재주'}</span>${typeof _featActionGlyph==='function'?_featActionGlyph(featData):''}${redDot}
+          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${text(f.name || labels[t] + ' 재주')}</span>${typeof _featActionGlyph==='function'?_featActionGlyph(featData):''}${redDot}
           <span style="flex:1;"></span>
-          ${choiceBadge ? `<span style="font-size:10px;color:var(--accent);flex-shrink:0;">[${choiceBadge}]</span>` : ''}
+          ${choiceBadge ? `<span style="font-size:10px;color:var(--accent);flex-shrink:0;">[${text(choiceBadge)}]</span>` : ''}
         </div>
         <div class="feat-src"><span style="color:var(--text2);font-size:10px;">${fMeta}</span></div>
         ${fTraits ? `<div class="feat-traits-row">${fTraits}</div>` : ''}
@@ -3321,10 +3320,9 @@ function renderFeats() {
           ${subBox}
           ${_classChoiceBox}
           ${typeof _buildFeatActionCard==='function'?_buildFeatActionCard(featData):''}
-          ${choiceUI}
         </div>`;
       div.addEventListener('click', (e) => {
-        if (e.target.closest('.feat-choice-ctrl')) return;
+        if (e.target.closest('button,a,input')) return;
         _toggleFeatAccordion(div);
       });
       el.appendChild(div);
@@ -4869,14 +4867,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.354').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.355').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.354').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.355').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5624,13 +5622,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.354'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.354'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.355'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.355'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.354'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.355'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

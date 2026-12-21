@@ -189,7 +189,7 @@ function openConditionModal() {
   modalType = 'condition-pick';
   document.getElementById('modal-title').textContent = '상태이상 추가';
   const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = '';
+  if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   // footer: 닫기만
@@ -266,12 +266,7 @@ function renderConditionList() {
     container.appendChild(row);
   });
 
-  // 모바일 아코디언용: 검색 이벤트 연결
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl && !searchEl._condBound) {
-    searchEl.addEventListener('input', renderConditionList);
-    searchEl._condBound = true;
-  }
+
 }
 
 function openResetModal() {
@@ -4580,6 +4575,7 @@ function showItemDetail(item) {
 }
 
 function filterOptions() {
+  if (modalType === 'condition-pick') { renderConditionList(); return; }
   if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
   if (_choiceCfg && modalType === (_choiceCfg.modalType || 'choice-pick')) { _filterChoiceRows(); return; }   // 공용 고르는 창

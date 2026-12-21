@@ -661,35 +661,101 @@ function loadData(d) {
   if (_autoSaveDebounce) { clearTimeout(_autoSaveDebounce); _autoSaveDebounce = null; }
 }
 
-// ── PATHBUILDER STYLE: switchTab override ──
-// Override original to handle new panel IDs + mobile sidebar/center
-function _isNarrowLayout() { return !!(window.matchMedia && window.matchMedia('(max-width:900px)').matches); }
-function switchTab(id, el) {
-  if (id === 'info') id = 'about';          // 옛 이름
-  if (id === 'growth' && !_isNarrowLayout()) id = 'about';   // 넓은 화면에서는 빌드가 왼쪽에 늘 보인다
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('#right-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
-  const tabEl = document.querySelector('#right-tabs .tab[data-tab="' + id + '"]');
-  if (tabEl && tabEl.scrollIntoView && tabEl.offsetParent) { try { tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
+// 시트가 넓으면 빌드와 판정 목록은 탭 바깥에서 계속 보인다.
+const sheetNarrow = window.matchMedia('(max-width:900px)');
+function _isNarrowLayout() { return sheetNarrow.matches; }
 
-  // 빌드: 넓은 화면에서는 왼쪽에 늘 보이고, 좁은 화면에서는 첫 탭이다.
-  const sb = document.getElementById('sidebar');
-  if (id === 'growth') {
-    sb?.classList.add('mobile-active');
-  } else {
-    document.getElementById('panel-' + id)?.classList.add('active');
-    sb?.classList.remove('mobile-active');
-  }
-
-  if (id === 'actions') renderActions();
-  // 지도는 탭이 아니라 상단 바의 전체화면 토글(MapView.toggleFullscreen)로 이동됨 (v545~)
-}
-// 창 폭이 바뀌어 빌드 탭이 사라지면(좁은 → 넓은) 빈 화면이 되지 않게 정보 탭으로.
-try {
-  window.matchMedia('(max-width:900px)').addEventListener('change', function (e) {
-    if (!e.matches && !document.querySelector('#right-content > .panel.active')) switchTab('about');
+function switchTab(id) {
+  if (id === 'info') id = 'about';
+  if (!_isNarrowLayout() && (id === 'growth' || id === 'skills')) id = 'weapons';
+  const content = document.getElementById('right-content');
+  const tabs = document.getElementById('right-tabs');
+  const prev = tabs.querySelector('.active')?.dataset.tab;
+  tabs.querySelectorAll('.tab').forEach(t => {
+    const active = t.dataset.tab === id;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-pressed', String(active));
   });
-} catch (e) {}
+  content.querySelectorAll(':scope > .panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  document.getElementById('sidebar').classList.toggle('mobile-active', id === 'growth');
+  if (prev !== id) {
+    content.scrollTop = 0;
+    if (_isNarrowLayout()) window.scrollTo(0, 0);
+  }
+  const active = tabs.querySelector('.active');
+  if (active && active.offsetWidth) {
+    const dx = active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+    if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth)
+      tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
+  }
+  if (id === 'actions') renderActions();
+  if (id === 'feats') renderFeats();
+}
+
+(function initSheetLayout() {
+  const layout = document.getElementById('app-layout');
+  const toggle = document.getElementById('plan-toggle');
+  if (!layout || !toggle) return;
+  // 원래 자리에 표식을 남겨 같은 입력 요소를 이동한다. 저장·계산·이벤트 연결은 그대로 유지한다.
+  const parts = Array.from(layout.querySelectorAll('[data-desktop]'), node => {
+    const origin = document.createComment(node.id);
+    node.before(origin);
+    return { node, origin, desktop: document.getElementById(node.dataset.desktop) };
+  });
+  function arrange(first) {
+    const mobile = sheetNarrow.matches;
+    layout.querySelector('[data-tab="weapons"]').textContent = mobile ? '공격' : '무기';
+    for (const { node, origin, desktop } of parts) {
+      if (mobile) origin.after(node);
+      else desktop.append(node);
+    }
+    const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
+    switchTab(first && mobile ? 'growth' : active || 'weapons');
+  }
+  toggle.addEventListener('click', () => {
+    const hidden = layout.classList.toggle('plan-hidden');
+    toggle.setAttribute('aria-expanded', String(!hidden));
+    toggle.textContent = hidden ? '빌드 열기' : '빌드 접기';
+  });
+  sheetNarrow.addEventListener('change', () => arrange(false));
+  arrange(true);
+})();
+
+function syncSheetCaption() {
+  const caption = document.getElementById('sheet-caption');
+  if (!caption) return;
+  const name = document.getElementById('f-name').value.trim();
+  const cls = state.selectedClass?.name;
+  caption.textContent = [name, cls && (cls + ' ' + getLevel() + '레벨')].filter(Boolean).join('  ·  ');
+}
+
+function showSheetEffects() {
+  switchTab('actions');
+  setActionFilter('toggles', document.getElementById('af-toggles-btn'));
+  document.getElementById('right-content').scrollTop = 0;
+}
+
+function syncSheetTools() {
+  const host = document.getElementById('sheet-toggles');
+  if (!host) return;
+  const switches = _coreToggleList();
+  const situations = _coreSituations();
+  document.getElementById('sheet-effects-button').hidden = !(switches.length || situations.length);
+  host.replaceChildren();
+  function add(label, on, click) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip-sel' + (on ? ' active' : '');
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(on));
+    button.onclick = click;
+    host.append(button);
+  }
+  for (const t of switches) {
+    if (!t.always) add(t.label, t.on, () => _onCoreToggle(t.option));
+  }
+  for (const sit of situations) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
+}
 
 // Fix recalcAll to also update mobile mirror attribute displays + auto-save
 let _loadComplete = false;   // true = UI 초기화 + 클라우드 로드 모두 완료
@@ -705,6 +771,8 @@ function _checkReady() {
 const _origRecalcAll = recalcAll;
 recalcAll = function() {
   _origRecalcAll();
+  syncSheetCaption();
+  renderActiveConditions();
   // sync mobile mirror
   ['str','dex','con','int','wis','cha'].forEach(a => {
     const src = document.getElementById('mod-' + a);
