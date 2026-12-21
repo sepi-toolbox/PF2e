@@ -175,6 +175,7 @@ function applyRest() {
   if (document.getElementById('rest-spells')?.checked) {
     // 주문 슬롯 사용 초기화
     state.spellSlotsUsed = {};
+    if (typeof xcastRestAll === 'function') xcastRestAll();
     state.divineFontUsed = 0;
     // 선천 주문 사용 초기화
     state.innateSpellsUsed = {};
@@ -3271,6 +3272,7 @@ function unprepareSlot(rank, slotIdx) {
 function longRest() {
   // 모든 소모된 슬롯 복원 (준비 내용은 유지)
   state.spellSlotsUsed = {};
+  if (typeof xcastRestAll === 'function') xcastRestAll();
   // 집중 포인트도 복원
   const fpCur = document.getElementById('fp-cur');
   const fpMax = document.getElementById('fp-max');
@@ -3840,8 +3842,9 @@ function filterSpells() {
   if (!_spells.length) return [];
   const q = document.getElementById('modal-search')?.value.toLowerCase()||'';
   // 위치: 후원자 전통 사용, 그 외: 클래스 전통
-  const classTrad = (castProfile() || {}).tradition || '';   // 클래스·서브클래스 또는 주문 시전 헌신의 전통
   const pending = typeof _spellSlotPending !== 'undefined' ? _spellSlotPending : null;
+  const xcast = !!(pending && pending.xcast);   // 둘째 시전 항목(주문 시전 헌신)의 칸을 채우는 중: 그 헌신의 전통만
+  const classTrad = xcast ? pending.tradition : ((castProfile() || {}).tradition || '');   // 클래스·서브클래스 또는 주문 시전 헌신의 전통
   const gPending = typeof _growthSpellPending !== 'undefined' ? _growthSpellPending : null;
   const fPending = typeof _growthFamiliarPending !== 'undefined' ? _growthFamiliarPending : null;
   let slotType = pending?.type || '';  // 'cantrip', 'known', 'focus'
@@ -3862,7 +3865,7 @@ function filterSpells() {
     }
   }
 
-  const _deitySet = (typeof deitySpellSlugSet === 'function') ? deitySpellSlugSet() : new Set();  // 신격 주문=전통 무관 편입
+  const _deitySet = (!xcast && typeof deitySpellSlugSet === 'function') ? deitySpellSlugSet() : new Set();  // 신격 주문=전통 무관 편입(클레릭 자신의 주문에만)
   return _spells.filter(sp => {
     // 클래스 전통 필터 (any면 모두 허용). 신격 주문(Cleric Spells)은 전통 무관 편입.
     if (classTrad && classTrad !== 'any' && sp.traditions && !sp.traditions.includes(classTrad) && !_deitySet.has(sp.id)) return false;
@@ -6090,6 +6093,12 @@ function confirmModal() {
     // growth 주문 선택 (spontaneous caster)
     if (_growthSpellPending) {
       applyGrowthSpellSelection(sp.name_ko);
+      closeModal();
+      return;
+    }
+    if (_spellSlotPending && _spellSlotPending.xcast) {
+      const pending = _spellSlotPending; _spellSlotPending = null;
+      xcastSet(pending.xcast, pending.rank, pending.slotIndex, sp);
       closeModal();
       return;
     }

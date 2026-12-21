@@ -186,6 +186,7 @@ function collectData() {
     familiarSpells: state.familiarSpells || null,
     preparedSpells: state.preparedSpells || null,
     initialChoices: state.initialChoices || null,
+    extraCasters: state.extraCasters || {},   // 둘째 시전 항목(주문 시전 헌신)에 적은 주문과 사용 표시
     coreChoices: state.coreChoices || {},   // 앱이 따로 묻지 않던 선택(선택 필요 칸) — 계산 코어가 읽는다
     coreToggles: state.coreToggles || {},   // 켜고 끄는 효과
     portrait: state.portrait || null,
@@ -300,6 +301,7 @@ function loadData(d) {
     }
     state.portrait = d.portrait || null;
     state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? d.coreChoices : {};
+    state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};
     state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
     if (d.fields) {

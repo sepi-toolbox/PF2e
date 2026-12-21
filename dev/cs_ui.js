@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.341').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.342').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.341')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.342')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2381,6 +2381,37 @@ function updateSpellBreakdown() {
   if (typeof recalcSpellStats === 'function') recalcSpellStats();
 }
 
+// 주문 시전 헌신을 둘째로 가진 시전자(시전 클래스 + 다른 클래스 헌신, 또는 헌신 둘): 그 헌신의 주문을 따로 적고 쓴다.
+//   슬롯 수·캔트립 수·DC·명중은 계산 코어의 시전 항목에서, 고른 주문과 사용 표시는 state.extraCasters[헌신 클래스]에 둔다.
+function _xcastData(name) {
+  if (!state.extraCasters || typeof state.extraCasters !== 'object') state.extraCasters = {};
+  const d = state.extraCasters[name] || (state.extraCasters[name] = {});
+  if (!Array.isArray(d.cantrips)) d.cantrips = []; if (!d.slots || typeof d.slots !== 'object') d.slots = {}; if (!d.used || typeof d.used !== 'object') d.used = {};
+  return d;
+}
+function _xcastEntry(name) { const S = (typeof _core === 'function') ? _core() : null; return S ? (S.casting.find(c => c.source === 'archetype' && c.name === name) || null) : null; }
+function xcastPick(name, rank, idx) {
+  const c = _xcastEntry(name); if (!c) return;
+  if (!c.tradition) { alert('이 헌신의 주문 전통이 아직 정해지지 않았습니다. 성장 빌더에서 먼저 선택하세요.'); return; }
+  _spellSlotPending = { type: rank === 0 ? 'cantrip' : 'known', rank, slotIndex: idx, xcast: name, tradition: c.tradition };
+  openModal('spell', rank === 0 ? 'cantrip' : 'known');
+}
+function xcastSet(name, rank, idx, sp) {
+  const d = _xcastData(name), rec = { id: sp.id || null, name: sp.name_ko || sp.name };
+  if (rank === 0) d.cantrips[idx] = rec; else { (d.slots[rank] = d.slots[rank] || [])[idx] = rec; if (d.used[rank]) delete d.used[rank][idx]; }
+  renderSpells(); save();
+}
+function xcastClear(name, rank, idx) {
+  const d = _xcastData(name);
+  if (rank === 0) d.cantrips[idx] = null; else { if (d.slots[rank]) d.slots[rank][idx] = null; if (d.used[rank]) delete d.used[rank][idx]; }
+  renderSpells(); save();
+}
+function xcastToggle(name, rank, idx) {
+  const d = _xcastData(name); const u = d.used[rank] || (d.used[rank] = {});
+  if (u[idx]) delete u[idx]; else u[idx] = true;
+  renderSpells(); save();
+}
+function xcastRestAll() { const all = state.extraCasters || {}; for (const k in all) if (all[k]) all[k].used = {}; }
 function _renderExtraCasters(host, pr) {
   if (!host) return;
   let box = document.getElementById('spell-extra-casters');
@@ -2391,12 +2422,34 @@ function _renderExtraCasters(host, pr) {
   if (box.parentNode !== host || host.lastElementChild !== box) host.appendChild(box);
   const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' }, AB = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const q = t => String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const lv = getLevel() || 1, cantripRank = Math.max(1, Math.ceil(lv / 2));
   box.innerHTML = list.map(c => {
     let nm = c.name; try { const d = PF2eClass.getClassLegacy(c.name); if (d && d.name) nm = d.name; } catch (e) {}
-    const slots = Object.keys(c.slots || {}).map(Number).sort((a, b) => a - b).map(r => `${r}랭크 ${c.slots[r]}`).join(' · ');
-    return `<div class="xcast"><div class="xcast-h">${esc(nm)} 헌신 <span class="xcast-sub">${esc(TR[c.tradition] || '전통 선택 필요')} · ${c.type === 'spontaneous' ? '즉흥' : '준비'} · ${esc(AB[c.ability] || '')}</span></div>
-      <div class="xcast-b"><b>DC ${c.dc}</b> · 주문 명중 ${fmtBonus(c.atk)} · 캔트립 ${c.cantrips}${slots ? ' · ' + slots : ''}</div>
-      <div class="xcast-n">이 헌신의 주문은 위 목록과 따로 셉니다. 준비·사용 표시는 아직 지원하지 않습니다.</div></div>`;
+    const d = (state.extraCasters && state.extraCasters[c.name]) || {}, spont = c.type === 'spontaneous';
+    const row = (rank, i, rec) => {
+      const used = rank > 0 && !!(d.used && d.used[rank] && d.used[rank][i]);
+      const cast = rank > 0 ? `<span class="spell-cast-label${used ? ' cast-used' : ''}"${rec || spont ? ` onclick="xcastToggle('${q(c.name)}',${rank},${i})" title="${used ? '슬롯 복원' : '시전 (소모)'}"` : ' style="opacity:0.35;"'}>시전</span>` : '';
+      if (!rec) return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name empty" onclick="xcastPick('${q(c.name)}',${rank},${i})">${rank === 0 ? '캔트립 선택' : (spont ? '레퍼토리 주문 선택' : '준비 안 됨')}</span></div>`;
+      const sd = (typeof getSpell === 'function') ? (getSpell(rec.id) || getSpell(rec.name)) : null, label = (sd && sd.name_ko) || rec.name;
+      const actions = (typeof getActionIcons === 'function') ? getActionIcons(sd && sd.actions) : '';
+      const hi = (sd && !sd.is_cantrip && rank > (sd.rank || rank)) ? ` <span style="font-size:10px;color:var(--text2);">(${sd.rank}랭크에서 고양)</span>` : '';
+      return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name" onclick="toggleSpellInline(this,'${q((sd && sd.name_ko) || rec.name)}')">${iconImg('spell', sd || rec)}${esc(label)}${actions ? ' <span class="spell-actions-inline">' + actions + '</span>' : ''}${hi}</span><span class="spell-slot-del" onclick="xcastClear('${q(c.name)}',${rank},${i})" title="${rank === 0 ? '빼기' : (spont ? '빼기' : '준비 해제')}">✕</span></div>`;
+    };
+    let body = '';
+    if (c.cantrips > 0) {
+      body += `<div class="spell-rank-header">캔트립 <span style="font-weight:400;font-size:11px;color:var(--text2);">${cantripRank}랭크로 시전 · 횟수 제한 없음</span></div>`;
+      for (let i = 0; i < c.cantrips; i++) body += row(0, i, (d.cantrips || [])[i] || null);
+    }
+    Object.keys(c.slots || {}).map(Number).filter(r => c.slots[r] > 0).sort((a, b) => a - b).forEach(r => {
+      const left = c.slots[r] - Object.keys((d.used && d.used[r]) || {}).filter(k => +k < c.slots[r]).length;
+      body += `<div class="spell-rank-header">${r}랭크 주문 <span style="font-weight:400;font-size:11px;color:var(--text2);">남은 슬롯 ${left} / ${c.slots[r]}</span></div>`;
+      for (let i = 0; i < c.slots[r]; i++) body += row(r, i, ((d.slots || {})[r] || [])[i] || null);
+    });
+    return `<div class="xcast"><div class="xcast-h">${esc(nm)} 헌신 <span class="xcast-sub">${esc(TR[c.tradition] || '전통 선택 필요')} · ${spont ? '즉흥' : '준비'} · ${esc(AB[c.ability] || '')}</span></div>
+      <div class="xcast-b"><b>DC ${c.dc}</b> · 주문 명중 ${fmtBonus(c.atk)}</div>
+      <div class="xcast-list">${body}</div>
+      <div class="xcast-n">이 헌신의 주문은 위 목록과 따로 셉니다. ${spont ? '슬롯마다 레퍼토리 주문을 하나씩 적고, 쓴 슬롯은 「시전」을 눌러 표시합니다.' : '슬롯마다 준비한 주문을 적고, 시전하면 「시전」을 눌러 표시합니다.'} 휴식하면 표시가 지워집니다.</div></div>`;
   }).join('');
 }
 
@@ -4632,14 +4685,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.341').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.342').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.341').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.342').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5387,13 +5440,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.341'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.341'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.342'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.342'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.341'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.342'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

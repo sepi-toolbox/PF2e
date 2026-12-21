@@ -201,6 +201,18 @@
       let isCantrip = s.type === 'cantrip'; try { const d = PF2eSpell.getSpellLegacy(s.id || name); if (d && d.is_cantrip) isCantrip = true; } catch (e) {}
       casting.innate.push({ name, tradition: tr, cantrip: isCantrip, rank: isCantrip ? 0 : (int(s.rank) || 1), uses: s.uses || '' });
     });
+    // 둘째 시전 항목(주문 시전 헌신): 슬롯 수·능력치는 코어에서, 적어 둔 주문은 state.extraCasters 에서
+    casting.extra = [];
+    const cmain = (typeof castMain === 'function') ? castMain() : null;
+    ((S && Array.isArray(S.casting)) ? S.casting : []).filter(c => c.source === 'archetype' && c !== cmain).forEach(c => {
+      const d = (st.extraCasters || {})[c.name] || {}; let cen = c.name; try { const cd = PF2eData.get('classes', c.name); if (cd) cen = cd.name_en || cd.name; } catch (e) {}
+      const perDay = [int(c.cantrips)]; for (let r = 1; r <= 10; r++) perDay.push(int((c.slots || {})[r]));
+      const spells = {}, prepared = {};
+      (d.cantrips || []).slice(0, perDay[0]).forEach(x => { if (x) add(spells, 0, spellEn(x)); });
+      Object.keys(d.slots || {}).forEach(k => { const r = int(k); (d.slots[k] || []).slice(0, perDay[r] || 0).forEach(x => { if (!x) return; const n = spellEn(x); if (!n) return; if (c.type !== 'spontaneous') add(prepared, r, n); if (!(spells[r] || []).includes(n)) add(spells, r, n); }); });
+      if (!c.tradition) { warn.push(cen + ' 헌신의 주문 전통이 정해지지 않아 그 주문은 내보내지 않습니다.'); return; }
+      casting.extra.push({ name: 'Archetype ' + cen, tradition: c.tradition, type: c.type === 'spontaneous' ? 'spontaneous' : 'prepared', ability: c.ability, rank: int(c.rank), perDay, spells, prepared });
+    });
     const ci = S && Array.isArray(S.casting) ? S.casting.find(c => c.source === 'innate') : null;
     casting.innateRank = ci ? int(ci.rank) || 1 : 1;
     for (let r = 0; r <= 10; r++) {
@@ -296,6 +308,10 @@
       casters.push({ name: cname, magicTradition: mTrad, spellcastingType: (cm && cm.type) || s.casting.type, ability: (cm && cm.ability) || s.keyAbility, proficiency: cm ? cm.rank * 2 : s.profs.spell,
         focusPoints: 0, innate: false, perDay: s.casting.perDay.slice(), spells: lists(s.casting.spells), prepared: lists(s.casting.prepared), blendedSpells: [] });
     }
+    (s.casting.extra || []).forEach(x => {
+      casters.push({ name: x.name, magicTradition: x.tradition, spellcastingType: x.type, ability: x.ability, proficiency: x.rank * 2,
+        focusPoints: 0, innate: false, perDay: x.perDay.slice(), spells: lists(x.spells), prepared: lists(x.prepared), blendedSpells: [] });
+    });
     // 선천 주문: 전통마다 선천 시전 항목 하나. 능력치는 매력, 숙련은 코어가 계산한 값(주문 시전 숙련이 없으면 숙련)
     const innByTrad = {};
     (s.casting.innate || []).forEach(x => { const t = x.tradition || s.casting.tradition || 'arcane'; (innByTrad[t] = innByTrad[t] || {}); (innByTrad[t][x.rank] = innByTrad[t][x.rank] || []).push(x.name); });
