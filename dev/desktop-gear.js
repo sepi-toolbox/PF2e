@@ -18,7 +18,12 @@ const DesktopGear = (() => {
     consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'마법봉'}],
     magic: ['마법 아이템', {all:'전체', invested:'투자', wand:'마법봉', rune:'룬'}],
   };
-  let category, sub, catalog, condition;
+  const combatFilters = {
+    weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'고급',unarmed:'비무장',proficient:'숙련'},
+    armor: {all:'전체',light:'경장',medium:'중장',heavy:'중량',unarmored:'비무장'},
+    shield: {},
+  };
+  let category, sub, catalog, condition, combatType;
   const button = PFUI.button;
   function reference(name) {
     const link = el('pc-prd');
@@ -160,7 +165,7 @@ const DesktopGear = (() => {
     for (const item of PF2eEquip.list()) {
       if (runeIds.has(item.slug)) continue;
       if (['weapon','armor','shield'].includes(item.type)) {
-        entries.push({item,group:'combat',kind:item.type});
+        entries.push({item,group:'combat',kind:item.type,training:PF2eData.get('equipment',item.slug)?.system?.category});
         continue;
       }
       const traits = item.traits;
@@ -183,11 +188,19 @@ const DesktopGear = (() => {
     const max = el('pc-max-level').value;
     const query = PF2eEquip.searchKey(q);
     const rows = document.createDocumentFragment();
-    for (const {item,group,kind} of catalog) {
+    for (const {item,group,kind,training} of catalog) {
       // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
       const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
-      if (!weaponRune && category !== 'all' && group !== category) continue;
-      if (!weaponRune && sub && sub !== 'all' && kind !== sub && !item.traits?.includes(sub)) continue;
+      if (combatType) {
+        if (kind !== combatType || training?.endsWith('-barding')) continue;
+        if (category !== 'all' && (category === 'magic') !== item.traits.includes('magical')) continue;
+        if (sub === 'proficient') {
+          if (Number(el('prof-weapon-' + training)?.value || 0) < 2) continue;
+        } else if (sub && sub !== 'all' && training !== sub) continue;
+      } else {
+        if (!weaponRune && category !== 'all' && group !== category) continue;
+        if (!weaponRune && sub && sub !== 'all' && kind !== sub && !item.traits?.includes(sub)) continue;
+      }
       if (!PF2eEquip.matchesSearch(item,query)) continue;
       if (max !== '' && Number(item.level || 0) > Number(max)) continue;
       const row = button(item.name_ko || item.name_en, () => {
@@ -196,7 +209,7 @@ const DesktopGear = (() => {
         if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
         modalSelected = entry;
         showEquipDetail(entry);
-        if (group === 'combat') {
+        if (group === 'combat' && !combatType) {
           const note = document.createElement('p');
           note.className = 'gear-destination';
           note.textContent = kind === 'weapon'
@@ -219,7 +232,7 @@ const DesktopGear = (() => {
       rows.append(row);
     }
     options.append(rows);
-    if (!options.childElementCount && query && (category !== 'all' || sub !== 'all' || max !== '')) {
+    if (!options.childElementCount && query && (category !== 'all' || (sub && sub !== 'all') || max !== '')) {
       const reset = button('전체에서 다시 검색',()=>{
         el('pc-max-level').value = '';
         choose('all');
@@ -238,7 +251,7 @@ const DesktopGear = (() => {
   function choose(group) {
     category = group;
     const subs = el('equip-subtabs');
-    const filters = Object.entries(groups[group][1]);
+    const filters = Object.entries(combatFilters[combatType] || groups[group][1]);
     sub = filters[0]?.[0];
     for (const b of el('gear-cat-tabs').querySelectorAll('[data-cat]')) b.classList.toggle('active', b.dataset.cat === group);
     subs.replaceChildren();
@@ -255,21 +268,30 @@ const DesktopGear = (() => {
     render();
   }
   function custom() {
+    if (combatType) {
+      const type = combatType;
+      closeModal();
+      openCustomCreateModal(type, type, _equipGiveMode);
+      return;
+    }
     const cat = category === 'consumable' ? 'consumable' : sub === 'ammo' ? 'ammo' : sub === 'misc' ? 'treasure' : 'gear';
     closeModal();
     openCustomCreateModal('gear',cat);
   }
-  function open() {
+  function open(type = null) {
+    combatType = type;
     bindBody();
     overlay.classList.add('pc-gear-picker');
     const tabs = el('gear-cat-tabs');
     tabs.replaceChildren();
-    for (const [id,[title]] of Object.entries(groups)) {
+    const sections = combatType ? {standard:['표준'],magic:['마법'],custom:['사용자 지정'],all:['전체']} : groups;
+    for (const [id,[title]] of Object.entries(sections)) {
+      if (id === 'custom') { tabs.append(button(title,custom,'equip-tab')); continue; }
       const tab = button(title,()=>choose(id),'equip-tab');
       tab.dataset.cat = id;
       tabs.append(tab);
     }
-    tabs.append(button('사용자 지정',custom,'equip-tab'));
+    if (!combatType) tabs.append(button('사용자 지정',custom,'equip-tab'));
     const filter = button('필터',()=>{
       const field = el('pc-max-level');
       field.hidden = !field.hidden;
@@ -299,7 +321,7 @@ const DesktopGear = (() => {
     footer.replaceChildren(button('닫기',closeModal));
     addReference();
     if (mobile()) {
-      footer.firstChild.textContent='완료';
+      footer.firstChild.textContent=combatType?'취소':'완료';
       footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
     } else footer.append(button('사용자 지정',custom),coins);
     for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
@@ -308,7 +330,7 @@ const DesktopGear = (() => {
     }
     // 장비 탭에서 처음 검색할 때는 무기, 갑옷, 방패를 포함한다.
     search.placeholder = '이름 또는 종류 검색';
-    choose('all');
+    choose(combatType ? 'standard' : 'all');
     if (!catalog) _ensureEquipData().then(ok=>{
       if (!overlay.classList.contains('pc-gear-picker')) return;
       if (!ok) {options.textContent='장비 목록을 불러오지 못했습니다.';return;}

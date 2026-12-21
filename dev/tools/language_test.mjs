@@ -82,7 +82,7 @@ try {
     ]){
       await tab(id);
       await act(button);
-      if(mobile && id==='equip')await act('.gear-filter');
+      if(mobile)await act('.gear-filter');
       await p.waitForSelector('#modal-search',{visible:true,timeout:4000});
       await p.type('#modal-search',q);
       const found=await p.$$eval('#modal-options .opt-row',els=>els.filter(e=>e.offsetWidth).map(e=>e.innerText));
@@ -93,7 +93,7 @@ try {
         await p.screenshot({path:process.env.SHOTS+'/'+width+'-'+id+'.png'});
       }
       await act('#modal-options .opt-row');
-      const details=mobile?(id==='equip'?'.mobile-choice':'#modal-options .opt-row-detail.open .btn-give'):'#modal-detail .btn-give';
+      const details=mobile?'.mobile-choice':'#modal-detail .btn-give';
       await p.waitForSelector(details,{visible:true,timeout:4000});
       assert.ok(await p.evaluate(()=>!!modalSelected),id+' 검색 결과 선택');
       await act('#modal-overlay .modal-footer button:first-of-type');
