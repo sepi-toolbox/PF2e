@@ -1,0 +1,21 @@
+{
+ "note": "store_gap.cjs 가 쓰는 번역. feats: 저장소에 빠져 있던 재주(같은 이름의 클래스 특성과 slug가 겹쳐 들어오지 못했다). twins: 그 재주의 번역이 잘못 얹혀 있던 같은 이름의 클래스 특성 — 자기 영어 본문에 맞춰 다시 옮긴 것.",
+ "feats": {
+  "jM72TjJ965jocBV8": { "slug": "shield-block-feat", "name_ko": "방패 막기", "desc_ko": "<p><strong>발동</strong> 방패를 든 상태에서 공격으로 물리 피해(타격, 관통, 베기)를 입게 될 때.</p>\n<hr />\n<p>방패를 제자리에 대어 일격을 막아냅니다. 방패는 그 경도만큼의 피해를 대신 막아 주며, 남은 피해는 당신과 방패가 각각 나누어 받아 방패가 부서지거나 파괴될 수 있습니다.</p>" },
+  "NMWXHGWUcZGoLDKb": { "slug": "reactive-strike-feat", "name_ko": "반응 타격", "desc_from_action": "reactive-strike" },
+  "7wk6yVM3OJdc4LEU": { "slug": "champions-reaction-feat", "name_ko": "챔피언의 반응", "desc_ko": "<p>당신은 자신의 대의와 연관된 챔피언의 반응을 사용할 수 있습니다.</p>" },
+  "Ig431EeRy3FKMmMq": { "slug": "keen-recollection-feat", "name_ko": "예리한 기억력", "desc_ko": "<p>당신은 온갖 종류의 정보를 떠올릴 수 있습니다. @link[feats.keen-recollection] 클래스 특성을 얻습니다.</p>" },
+  "NlEZ0piDxg9buXCL": { "slug": "advanced-alchemy-feat", "name_ko": "고급 연금술", "desc_ko": "<p>고급 연금술의 혜택을 얻으며, 일일 준비 때 연금술 소모품 4개를 만들 수 있습니다.</p>" },
+  "TiNlehXIDEnIl95M": { "slug": "sap-life-feat", "name_ko": "생명력 흡수", "desc_ko": "<p>당신은 적의 생명력을 빼앗습니다. @link[spells.harm] 주문을 시전해 살아 있는 크리처 하나 이상에게 피해를 주면, 그 <em>해악</em> 주문의 랭크만큼 HP를 회복합니다. 당신이 살아 있는 크리처가 아니라면 이 재주의 혜택을 받지 못합니다.</p>" },
+  "Y8sKn8NH1wC7Mrui": { "slug": "fangs-feat", "name_ko": "송곳니", "desc_ko": "<p>앞니가 길고 날카로운 진짜 송곳니로 자랐습니다. 피를 뽑아내기에 알맞습니다. 1d6 관통 피해를 주는 송곳니 비무장 공격을 얻습니다. 송곳니는 난투 무기군에 속하고 붙잡기와 비무장 특성이 있습니다.</p>" },
+  "io6eJGrw701WbmYe": { "slug": "surprise-attack-feat", "name_ko": "기습 공격", "desc_ko": "<p>적이 반응하기 전에 행동합니다. 전투 첫 라운드에 기만이나 은신으로 우선권을 굴렸다면, 아직 행동하지 않은 크리처는 당신에게 @link[conditions.off-guard] 상태가 됩니다.</p>" }
+ },
+ "twins": {
+  "shield-block": "<p>일반 재주 @link[feats.shield-block-feat]를 얻습니다. 방패로 피해를 줄이는 반응입니다.</p>",
+  "reactive-strike": "<p>늘 약점을 살피다가, 방어에 빈틈을 보인 적을 재빨리 공격할 수 있습니다. @link[actions.reactive-strike] 반응을 얻습니다.</p>",
+  "champions-reaction": "<p>당신의 대의가 특별한 반응을 줍니다. 자세한 내용은 각 대의를 보세요.</p>",
+  "keen-recollection": "<p>전문 분야가 아닌 주제에서도 관련된 사실을 떠올릴 수 있습니다. 미숙련 기술로 @link[actions.recall-knowledge] 판정을 할 때, 숙련 보너스가 +0이 아니라 당신의 레벨과 같습니다.</p>",
+  "advanced-alchemy": "<p>일일 준비 때 시간을 들여 그날 쓸 연금술 아이템을 만듭니다.</p>\n<p>이때 제작 판정을 하지 않으며, 연금술사의 실험실 대신 연금술사 도구 세트를 쓸 수 있고, 아이템을 만드는 데 보통 걸리는 날수와 연금술 원재료 요구를 모두 무시합니다.</p>\n<p>4 + 지능 수정치만큼의 연금술 아이템을 제작할 수 있습니다. 각 아이템은 당신의 제조법 책에 있어야 하고, 아이템 레벨이 당신의 레벨 이하여야 하며, 소모품 특성이 있어야 합니다.</p>\n<p>이렇게 만든 아이템은 주입된 특성을 가지며, 24시간이 지나거나 다음 일일 준비를 할 때까지 중 먼저 오는 때까지 효력을 유지합니다.</p>",
+  "surprise-attack": "<p>적이 반응하기도 전에 전투에 뛰어듭니다. 전투 첫 라운드에 기만이나 은신으로 우선권을 굴렸다면, 아직 행동하지 않은 크리처는 당신에게 @link[conditions.off-guard] 상태가 됩니다.</p>"
+ }
+}

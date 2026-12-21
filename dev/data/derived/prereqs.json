@@ -10269,6 +10269,42 @@
    "target": "forensic-medicine-methodology",
    "value": "",
    "src_text": "forensic medicine methodology"
+  },
+  {
+   "owner_slug": "champions-reaction-feat",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "feat",
+   "target": "champion-dedication",
+   "value": "",
+   "src_text": "Champion Dedication"
+  },
+  {
+   "owner_slug": "keen-recollection-feat",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "feat",
+   "target": "investigator-dedication",
+   "value": "",
+   "src_text": "Investigator Dedication"
+  },
+  {
+   "owner_slug": "advanced-alchemy-feat",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "feat",
+   "target": "alchemist-dedication",
+   "value": "",
+   "src_text": "Alchemist Dedication"
+  },
+  {
+   "owner_slug": "surprise-attack-feat",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "feat",
+   "target": "assassin-dedication",
+   "value": "",
+   "src_text": "Assassin Dedication"
   }
  ]
 }

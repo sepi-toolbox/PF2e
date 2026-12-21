@@ -66,6 +66,7 @@
     const clsSlugs = traitsV.filter(t => CLASS_SLUGS.has(t));  // 클래스 소속(영문 slug) — 필터 통일용
     return {
       id: s.slug, name_ko: PF.nameKo(doc), name_en: doc.name_en || doc.name,
+      aliasSlug: s.fvttSlug || undefined,   // 같은 이름의 클래스 특성과 겹쳐 slug 를 달리한 재주: 원래 slug(선행조건이 가리키는 이름)
       category: cat, feat_level: (s.level && s.level.value) || 0,
       _classSlugs: clsSlugs.length ? clsSlugs : undefined,
       traits: traitsV.map(_traitKo), traitSlugs: traitsV.slice(), rarity: (s.traits && s.traits.rarity) || 'common',
@@ -129,8 +130,10 @@
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
     const lc = String(key || '').toLowerCase();
-    for (const f of _list) { if ((f.name_en || '').toLowerCase() === lc || f.name_ko === key) return f; }
-    return null;
+    // 이름이 같은 것이 둘이면(일반 재주 「방패 막기」와 클래스 특성 「방패 막기」) 고를 수 있는 재주를 앞세운다 — 계산 코어(pf_doc.featByEn)와 같은 규칙
+    let auto = null;
+    for (const f of _list) { if ((f.name_en || '').toLowerCase() === lc || f.name_ko === key) { if (f.acquisition !== 'auto') return f; if (!auto) auto = f; } }
+    return auto;
   }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성

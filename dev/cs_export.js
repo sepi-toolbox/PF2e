@@ -35,7 +35,7 @@
     const all = (typeof _allFeats === 'function') ? _allFeats() : [];
     if (!_featByEn || _featByEn._n !== all.length) {
       _featByEn = new Map(); _featByEn._n = all.length;
-      all.forEach(f => { if (f && f.name_en) { const k = f.name_en.toLowerCase(); if (!_featByEn.has(k)) _featByEn.set(k, f); } });
+      all.forEach(f => { if (f && f.name_en) { const k = f.name_en.toLowerCase(), cur = _featByEn.get(k); if (!cur || (cur.acquisition === 'auto' && f.acquisition !== 'auto')) _featByEn.set(k, f); } });   // 이름이 같으면 고를 수 있는 재주를 앞세운다
     }
     return _featByEn.get(String(name || '').toLowerCase()) || null;
   }
@@ -112,7 +112,8 @@
         if (!e || !e.name) return;
         const id = e.id || e._featId || e.slug || null;
         const enName = enOf(e.name);
-        let f = (enName && featByEn(enName)) || featById(id);
+        const byId = featById(id);   // 저장된 id 의 영문명이 이름과 같으면 그 재주가 맞다(이름이 같은 재주·특성이 따로 있는 경우)
+        let f = (byId && enName && String(byId.name_en || '').toLowerCase() === enName.toLowerCase()) ? byId : ((enName && featByEn(enName)) || byId);
         if (f && id && f.id !== id && enName) warn.push('재주 식별값이 이름과 다릅니다: ' + e.name + ' (저장된 id: ' + id + ')');
         const name = (f && f.name_en) || enName;
         if (!name) { warn.push('영문명을 찾지 못한 재주: ' + e.name); return; }

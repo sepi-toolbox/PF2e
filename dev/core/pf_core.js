@@ -192,7 +192,7 @@
 
   function itemOptions(A, inst) {
     const d = inst.doc, s = inst.slug;
-    if (inst.type === 'feat') { A.opts.add((d.system.category === 'classfeature' ? 'feature:' : 'feat:') + s); }
+    if (inst.type === 'feat') { const pre = d.system.category === 'classfeature' ? 'feature:' : 'feat:'; A.opts.add(pre + s); if (d.system.fvttSlug) A.opts.add(pre + d.system.fvttSlug); }   // fvttSlug: 같은 이름의 클래스 특성과 겹쳐 저장소 slug 를 달리한 재주의 원래 slug
     else if (inst.type === 'ancestry') { A.opts.add('ancestry:' + s); A.opts.add('self:ancestry:' + s); }
     else if (inst.type === 'heritage') { A.opts.add('heritage:' + s); A.opts.add('self:heritage:' + s); }
     else if (inst.type === 'background') { A.opts.add('background:' + s); }
@@ -581,6 +581,7 @@
         default:
           if (ROLL_TIME.has(rule.key)) A.ledger.rollTime.push({ item: inst.slug, key: rule.key, selector: rule.selector || null });
           else if (NOT_SHEET.has(rule.key)) A.ledger.notSheet++;
+          else if (rule.key === 'FocusSpell' || rule.key === 'InnateSpell') { /* 보탠 규칙: 주문 시전 단계에서 따로 읽는다 */ }
           else A.ledger.unsupported.push({ item: inst.slug, key: rule.key, why: '규칙 종류' });
       }
     }
@@ -990,7 +991,7 @@
       resist: R.resist, weak: R.weak, immune: R.immune,
       proficiencies: clone(S.proficiencies), attributes: clone(S.attributes), resources: clone(S.resources),
       conditions: A.items.filter(i => i.type === 'condition').map(i => ({ slug: i.slug, value: i.badge, source: i.grantedBy })),
-      items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, choices: i.sel,
+      items: A.items.filter(i => i.type !== 'strike' && i.type !== 'condition').map(i => ({ slug: i.slug, type: i.type, category: i.doc.system.category || null, level: i.level || 0, slot: i.slot || null, grantedBy: i.grantedBy || null, alias: i.doc.system.fvttSlug || null, choices: i.sel,
         name: i.doc.name_ko || i.doc.name, nameEn: i.doc.name_en || i.doc.name, actionType: (i.doc.system.actionType && i.doc.system.actionType.value) || null, actions: (i.doc.system.actions && i.doc.system.actions.value) || null })),
       toggles: A.toggles.map(t => Object.assign({}, t, { label: (t.label && L(t.label) !== t.label ? L(t.label) : null) || t.itemName, suboptions: t.suboptions.map(o => ({ value: o.value, label: L(o.label) })) })),
       choices: choiceViews(A), situations: SIT, ledger: A.ledger, options: A.opts,

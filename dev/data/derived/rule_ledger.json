@@ -1,0 +1,206 @@
+{
+ "note": "규칙 대장. tools/build_ledger.mjs 가 만든다. 앱은 읽지 않는다. items 에는 살펴볼 것이 남은 항목만 적는다.",
+ "summary": {
+  "items": 2277,
+  "withRules": 1185,
+  "clean": 1175,
+  "unsupported": 0,
+  "unresolved": 10,
+  "unanswered": 5,
+  "error": 0,
+  "rules": 2659,
+  "applied": 785,
+  "conditional": 885,
+  "rollTime": 511,
+  "notSheet": 3759,
+  "unsupportedRules": 0,
+  "unresolvedRules": 14
+ },
+ "kinds": [],
+ "unresolved": [
+  {
+   "key": "GrantItem",
+   "count": 8,
+   "items": [
+    "deity-cleric",
+    "deity-champion",
+    "instinct-ability",
+    "natural-ambition",
+    "cultural-adaptability",
+    "ancestral-paragon"
+   ]
+  },
+  {
+   "key": "ActiveEffectLike",
+   "count": 6,
+   "items": [
+    "third-path-to-perfection",
+    "flexible-studies",
+    "ancestral-longevity",
+    "expert-longevity"
+   ]
+  }
+ ],
+ "items": {
+  "ancestral-longevity": {
+   "name": "Ancestral Longevity",
+   "type": "ancestry",
+   "level": 1,
+   "rules": 2,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "ActiveEffectLike → system.skills.{item|flags.system.rulesSelections.ancestralLongevity}.rank"
+   ]
+  },
+  "ancestral-paragon": {
+   "name": "Ancestral Paragon",
+   "type": "general",
+   "level": 3,
+   "rules": 2,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.ancestralParagon}"
+   ],
+   "unanswered": [
+    "ancestralParagon"
+   ]
+  },
+  "bloodline-mutation": {
+   "name": "Bloodline Mutation",
+   "type": "class",
+   "level": 20,
+   "rules": 14,
+   "applied": 3,
+   "notSheet": 1,
+   "conditional": 3,
+   "rollTime": 0,
+   "unanswered": [
+    "traitOne"
+   ]
+  },
+  "cultural-adaptability": {
+   "name": "Cultural Adaptability",
+   "type": "ancestry",
+   "level": 5,
+   "rules": 3,
+   "applied": 2,
+   "notSheet": 2,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.feat}"
+   ],
+   "unanswered": [
+    "feat"
+   ]
+  },
+  "deity-champion": {
+   "name": "Deity (Champion)",
+   "type": "classfeature",
+   "level": 1,
+   "rules": 7,
+   "applied": 3,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.deity}",
+    "GrantItem → {item|flags.system.rulesSelections.deity}"
+   ]
+  },
+  "deity-cleric": {
+   "name": "Deity (Cleric)",
+   "type": "classfeature",
+   "level": 1,
+   "rules": 7,
+   "applied": 2,
+   "notSheet": 0,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.deity}",
+    "GrantItem → {item|flags.system.rulesSelections.deity}"
+   ]
+  },
+  "expert-longevity": {
+   "name": "Expert Longevity",
+   "type": "ancestry",
+   "level": 9,
+   "rules": 2,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "ActiveEffectLike → system.skills.{item|flags.system.rulesSelections.expertLongevity}.rank"
+   ]
+  },
+  "flexible-studies": {
+   "name": "Flexible Studies",
+   "type": "class",
+   "level": 1,
+   "rules": 2,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "ActiveEffectLike → system.skills.{item|flags.system.rulesSelections.flexibleStudies}.rank",
+    "ActiveEffectLike → system.skills.{item|flags.system.rulesSelections.flexibleStudies}.rank"
+   ]
+  },
+  "instinct-ability": {
+   "name": "Instinct Ability",
+   "type": "class",
+   "level": 6,
+   "rules": 3,
+   "applied": 1,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.furyInstinct}"
+   ]
+  },
+  "natural-ambition": {
+   "name": "Natural Ambition",
+   "type": "ancestry",
+   "level": 1,
+   "rules": 2,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 0,
+   "unresolved": [
+    "GrantItem → {item|flags.system.rulesSelections.naturalAmbition}"
+   ],
+   "unanswered": [
+    "naturalAmbition"
+   ]
+  },
+  "third-path-to-perfection": {
+   "name": "Third Path to Perfection",
+   "type": "classfeature",
+   "level": 15,
+   "rules": 6,
+   "applied": 0,
+   "notSheet": 1,
+   "conditional": 0,
+   "rollTime": 8,
+   "unresolved": [
+    "ActiveEffectLike → system.saves.{item|flags.system.rulesSelections.pathToPerfection}.rank",
+    "ActiveEffectLike → system.saves.{item|flags.system.rulesSelections.pathToPerfection}.rank"
+   ],
+   "unanswered": [
+    "pathToPerfection",
+    "pathToPerfection"
+   ]
+  }
+ }
+}

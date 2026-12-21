@@ -1533,6 +1533,7 @@ function _growthCoreGrants(gm) {
   const SKIP = new Set(['pet', 'additional-lore']);   // 내부용 항목 · 지식 목록에 이미 나오는 것
   for (const it of S.items) {
     if (it.type !== 'feat' || !it.grantedBy || it.category === 'classfeature' || SKIP.has(it.slug) || shown.has(it.slug)) continue;
+    if (it.alias && it.alias === it.grantedBy) continue;   // 클래스 특성 「방패 막기」가 같은 이름의 재주를 건네는 경우: 특성 상자 하나로 충분하다
     shown.add(it.slug);
     const lv = Math.max(1, it.level || 1), gt = typeOf(it.grantedBy);
     const o = out[lv] || (out[lv] = { anc: [], other: [] });
@@ -3518,8 +3519,10 @@ function _checkOnePrereq(cond) {
   // 재주 보유: {feat, featSlug}. ★ featSlug 있으면 슬러그로만 체크(번역명 무관, slug 원칙).
   if (cond.featSlug) {
     const fs2 = cond.featSlug;
+    // aliasSlug: 일반 재주 「방패 막기」(shield-block-feat)는 선행조건 「방패 막기」(shield-block)를 채운다
+    const alias = id => { const f = (typeof getFeat === 'function') ? getFeat(id) : null; return f && f.aliasSlug; };
     return Object.values(state.feats).flat().some(ff =>
-      ff && ff.id && (ff.id === fs2 || (typeof featSlug === 'function' && featSlug(ff.id) === fs2)));
+      ff && ff.id && (ff.id === fs2 || (typeof featSlug === 'function' && featSlug(ff.id) === fs2) || alias(ff.id) === fs2));
   }
   // 레거시(PREREQ_GROUPS, featSlug 없음): 이름 매칭 폴백
   if (cond.feat) {
@@ -6717,7 +6720,7 @@ function getSkillRank(skillId) {
 function getLearnedFeatSlugs() {
   const slugs = new Set();
   Object.values(state.feats).forEach(arr => {
-    arr.forEach(f => { const s = (typeof featSlug === 'function') ? featSlug(f) : (f && f.id); if (s) slugs.add(s); });
+    arr.forEach(f => { const s = (typeof featSlug === 'function') ? featSlug(f) : (f && f.id); if (s) { slugs.add(s); const fd = (typeof getFeat === 'function') ? getFeat(s) : null; if (fd && fd.aliasSlug) slugs.add('alias:' + fd.aliasSlug); } });
   });
   return slugs;
 }
@@ -6729,7 +6732,10 @@ function isActionAvailable(action) {
   if (action.req_feat) {
     // req_feat = slug(신) 또는 이름(구/큐레이션) — featSlug로 해소해 보유 slug와 대조.
     const learned = getLearnedFeatSlugs();
-    if (!learned.has((typeof featSlug === 'function') ? featSlug(action.req_feat) : action.req_feat)) return false;
+    const want = (typeof featSlug === 'function') ? featSlug(action.req_feat) : action.req_feat;
+    // 이름이 같은 재주와 클래스 특성(일반 재주 「방패 막기」 ↔ 클래스 특성 「방패 막기」)은 어느 쪽을 가졌든 같은 행동을 쓴다
+    const wf = (typeof getFeat === 'function') ? getFeat(want) : null;
+    if (!learned.has(want) && !(wf && wf.aliasSlug && learned.has(wf.aliasSlug)) && !learned.has('alias:' + want)) return false;
   }
   if (action.req_skill) {
     if (getSkillRank(action.req_skill) < action.req_rank) return false;
@@ -6840,6 +6846,7 @@ function renderActions() {
         : (fd.actions != null ? String(fd.actions) : null));   // '1'|'2'|'3' — 비용 필터 값과 같은 표기
       if (!cost) return;
       const id = 'feat-auto-' + fd.id;  // slug 기반 id(이름 드리프트 무관)
+      if (fd.aliasSlug && existingIds.has(fd.aliasSlug)) return;   // 같은 이름의 행동 카드가 이미 나와 있다(반응 타격)
       if (existingIds.has(id)) return;
       existingIds.add(id);
       const desc = (fd.desc||fd.summary||'').replace(/^\[(?:반응|1행동|2행동|3행동|자유 행동)\]\s*/, '');
