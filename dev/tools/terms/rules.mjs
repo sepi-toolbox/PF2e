@@ -178,6 +178,22 @@ export const RULES = [
   { id: 'counteract-ka', ko: '상쇄', from: NB + '(?:카운터액트|카운터 액트|반작용)(?= ?판정| 랭크| 수정치)|' + NB + '카운터액트', to: '상쇄', en: '\\bcounteract' },
   { id: 'counteract-dup', ko: '상쇄 판정', from: '상쇄 (?:검사|판정)\\((?:상쇄 판정|상쇄)\\)', to: '상쇄 판정', scope: ['desc'] },
   { id: 'ordinal-bare', ko: '(서수)', from: '(랭크|레벨)(은|는) (\\d+)(?:st|nd|rd|th)(?=이다|입니다)', to: '$1$2 $3', josa: false, scope: ['desc'] },
+  // 행동 이름 — 다툼 없는 변형만 (밀치기/페인트/사기 저하/방패 들기는 결정 대기)
+  { id: 'act-grapple', ko: '붙잡기', from: NB + '(?:그래플|움켜잡기)' + JE, to: '붙잡기', en: '\\bGrapple\\b' },
+  { id: 'act-sneak', ko: '은밀 이동', from: NB + '잠행' + JE, to: '은밀 이동', en: '\\bSneak\\b' },
+  { id: 'act-tumble', ko: '회피 돌파', from: NB + '(?:굴러 통과|텀블)' + JE, to: '회피 돌파', en: '\\bTumble Through\\b' },
+  { id: 'act-diversion', ko: '주의 분산', from: NB + '주의 (?:돌리기|끌기)' + JE, to: '주의 분산', en: '\\bCreate a Diversion\\b' },
+  { id: 'act-treat-wounds', ko: '상처 치료', from: NB + '부상 치료' + JE, to: '상처 치료', en: '\\bTreat Wounds\\b' },
+  { id: 'act-take-cover', ko: '엄폐하기', from: NB + '엄폐 취하기' + JE, to: '엄폐하기', en: '\\bTake Cover\\b' },
+  { id: 'act-sense-motive', ko: '의도 감지', from: NB + '(?:동기 파악|의도 파악|동기 감지)' + JE, to: '의도 감지', en: '\\bSense Motive\\b' },
+  { id: 'act-disarm', ko: '무장 해제', from: NB + '무장해제' + JE, to: '무장 해제', scope: ['desc', 'trait'] },
+  { id: 'act-hide', ko: '숨기', from: NB + '은신(?=\\(Hide\\))', to: '숨기', en: '\\bHide\\b' },
+  { id: 'athletics-neungryeok', ko: '운동 판정', from: NB + '운동 능력(?= 판정)', to: '운동', en: '\\bAthletics\\b' },
+  // 전통 이름 — 비전/신성/원시 (용어집). 고유 이름의 '아케인 X'·'프라이멀 X'도 같이 (오컬트↔비학은 결정 대기)
+  { id: 'trad-arcane-all', ko: '비전', from: NB + '아케인', to: '비전', en: '\\barcane\\b' },
+  { id: 'trad-primal-all', ko: '원시', from: NB + '프라이멀(한)?', to: (m, h) => h ? '원시적인' : '원시', en: '\\bprimal\\b' },
+  { id: 'trad-divine-all', ko: '신성', from: NB + '디바인', to: '신성', en: '\\bdivine\\b' },
+  { id: 'trad-derived', ko: '비전/원시/신성', from: NB + '(아케인|프라이멀한|프라이멀|디바인)', to: (m, w) => ({ 아케인: '비전', 프라이멀한: '원시적인', 프라이멀: '원시', 디바인: '신성' })[w], scope: ['derived', 'trait'] },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
   { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];

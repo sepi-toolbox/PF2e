@@ -186,7 +186,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-school",
-   "owner_name": "아케인 학파",
+   "owner_name": "비전 학파",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -441,7 +441,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-thesis",
-   "owner_name": "아케인 논문",
+   "owner_name": "비전 논문",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -839,7 +839,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-bond",
-   "owner_name": "아케인 결속",
+   "owner_name": "비전 결속",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -4314,7 +4314,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "primal-dragonblood",
-   "owner_name": "프라이멀 용의 피",
+   "owner_name": "원시 용의 피",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -5665,7 +5665,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-dragonblood",
-   "owner_name": "아케인 용혈",
+   "owner_name": "비전 용혈",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -5680,14 +5680,14 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-dragonblood",
-   "owner_name": "아케인 용혈",
+   "owner_name": "비전 용혈",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "arcane-sense",
-   "name": "아케인 감각",
+   "name": "비전 감각",
    "condition": "",
    "cond_value": ""
   },

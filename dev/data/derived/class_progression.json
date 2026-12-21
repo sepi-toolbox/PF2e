@@ -1751,7 +1751,7 @@
     },
     {
      "slug": "primal-hierophant",
-     "name_ko": "프라이멀 계시자",
+     "name_ko": "원시 계시자",
      "name_en": "Primal Hierophant",
      "kind": "feature",
      "rules_n": 0,
@@ -4260,7 +4260,7 @@
    "features": [
     {
      "slug": "arcane-thesis",
-     "name_ko": "아케인 논문",
+     "name_ko": "비전 논문",
      "name_en": "Arcane Thesis",
      "kind": "subclass",
      "rules_n": 2,
@@ -4271,7 +4271,7 @@
     },
     {
      "slug": "arcane-school",
-     "name_ko": "아케인 학파",
+     "name_ko": "비전 학파",
      "name_en": "Arcane School",
      "kind": "subclass",
      "rules_n": 2,
@@ -4282,7 +4282,7 @@
     },
     {
      "slug": "arcane-bond",
-     "name_ko": "아케인 결속",
+     "name_ko": "비전 결속",
      "name_en": "Arcane Bond",
      "kind": "feature",
      "rules_n": 1,
@@ -9920,7 +9920,7 @@
     },
     {
      "slug": "arcane-cascade",
-     "name_ko": "아케인 캐스케이드",
+     "name_ko": "비전 캐스케이드",
      "name_en": "Arcane Cascade",
      "kind": "feature",
      "rules_n": 2,

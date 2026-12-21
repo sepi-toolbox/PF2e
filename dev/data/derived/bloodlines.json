@@ -498,7 +498,7 @@
    "exemplars": [
     {
      "name_en": "Arcane",
-     "name_ko": "아케인",
+     "name_ko": "비전",
      "tradition": "arcane",
      "skill": "arcana",
      "damage": null,
@@ -579,7 +579,7 @@
     },
     {
      "name_en": "Primal",
-     "name_ko": "프라이멀",
+     "name_ko": "원시",
      "tradition": "primal",
      "skill": "nature",
      "damage": null,
@@ -1344,7 +1344,7 @@
    "advanced": "extend-blood-magic",
    "advanced_ko": "혈마법 연장",
    "greater": "arcane-countermeasure",
-   "greater_ko": "아케인 대응",
+   "greater_ko": "비전 대응",
    "granted": [
     {
      "rank": 0,
@@ -1583,7 +1583,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "The primal fire of life and death flows through you or one target. Choose to have either you or a target of the spell gain temporary Hit Points equal to the spell's rank for 1 round, or to have a target of the spell take fire damage equal to the spell's rank (if the spell already deals initial fire damage, combine this with the spell's initial damage before determining weaknesses and resistances).",
-    "text_ko": "생명과 죽음의 프라이멀한 불꽃이 당신 또는 하나의 대상에게 흐릅니다. 당신이나 대상 중 하나가 1라운드 동안 주문 랭크에 해당하는 임시 HP를 얻거나, 대상이 주문 랭크에 해당하는 화염 피해를 입도록 선택합니다(주문이 이미 초기 화염 피해를 입히는 경우, 약점과 저항을 결정하기 전에 이 피해를 주문의 초기 피해와 합산합니다)."
+    "text_ko": "생명과 죽음의 원시적인 불꽃이 당신 또는 하나의 대상에게 흐릅니다. 당신이나 대상 중 하나가 1라운드 동안 주문 랭크에 해당하는 임시 HP를 얻거나, 대상이 주문 랭크에 해당하는 화염 피해를 입도록 선택합니다(주문이 이미 초기 화염 피해를 입히는 경우, 약점과 저항을 결정하기 전에 이 피해를 주문의 초기 피해와 합산합니다)."
    },
    "exemplars": null
   },

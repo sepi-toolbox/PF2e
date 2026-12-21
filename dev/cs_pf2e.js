@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.380`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.381`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -288,15 +288,30 @@
       return `<span class="ref-dmg">${parts.join(' + ')}</span>`;
     });
     s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; const rl = basic ? 'basic-save' : type === 'flat' ? 'flat-check' : ''; return rl && rule(rl) ? `<span class="ref-check ref-link rule-link" data-rule="${rl}">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>` : `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
+    // 링크가 정본 이름으로 바뀌므로 뒤 조사를 그 이름의 받침에 맞춘다(라벨 기준으로 적힌 조사 → 의도 감지을 같은 어긋남 방지)
+    const JP = '((?:이라면|라면|이라는|라는|이라고|라고|으로|로|이나|나|이며|며|이|가|을|를|은|는|과|와)(?![가-힣]))?';
+    const josa = (name, p) => {
+      if (!p) return '';
+      const ch = String(name).replace(/<[^>]*>/g, '').trim().slice(-1); let jong = null;
+      const c = ch.charCodeAt(0);
+      if (c >= 0xAC00 && c <= 0xD7A3) jong = (c - 0xAC00) % 28;
+      else if (/[0-9]/.test(ch)) jong = [21, 8, 0, 16, 0, 0, 1, 8, 8, 0][+ch];   // 영 일 이 삼 사 오 육 칠 팔 구
+      if (jong == null) return p;
+      const has = jong !== 0, rieul = jong === 8;
+      const pair = { 이: ['이', '가'], 가: ['이', '가'], 을: ['을', '를'], 를: ['을', '를'], 은: ['은', '는'], 는: ['은', '는'], 과: ['과', '와'], 와: ['과', '와'], 이나: ['이나', '나'], 나: ['이나', '나'], 이며: ['이며', '며'], 며: ['이며', '며'], 이라면: ['이라면', '라면'], 라면: ['이라면', '라면'], 이라는: ['이라는', '라는'], 라는: ['이라는', '라는'], 이라고: ['이라고', '라고'], 라고: ['이라고', '라고'] }[p];
+      if (pair) return has ? pair[0] : pair[1];
+      if (p === '으로' || p === '로') return (has && !rieul) ? '으로' : '로';
+      return p;
+    };
     // @link[cat.slug]{label}: 프로젝트 네이티브 엔티티 링크 → 항상 정본 name_ko로 렌더(라벨은 참조마다 제각각이라 불일치 원인).
     // 라벨의 뒤 숫자(조건 값 등, 예 "기절 2")만 정본명에 보존. 미해소 엔티티일 때만 라벨/슬러그 폴백.
-    s = s.replace(/@link\[([a-z]+)\.([a-z0-9._-]+)\](?:\{([^}]*)\})?/g, (m, cat, slug, label) => {
+    s = s.replace(new RegExp('@link\\[([a-z]+)\\.([a-z0-9._-]+)\\](?:\\{([^}]*)\\})?' + JP, 'g'), (m, cat, slug, label, jp) => {
       let name = ''; try { const t = get(cat, slug); if (t) name = t.name_ko || t.name; } catch (e) {}
       if (name) {
         const numM = label && label.match(/([0-9]+)\s*$/);
         if (numM && !/[0-9]\s*$/.test(name)) name += ' ' + numM[1];
       } else name = label || slug.replace(/-/g, ' ');
-      return `<span class="ref-link" data-ref="${cat}.${slug}">${_escDesc(name)}</span>`;
+      return `<span class="ref-link" data-ref="${cat}.${slug}">${_escDesc(name)}</span>` + josa(name, jp);
     });
     // 저널(규칙 문서) 링크 → 규칙 사전 / 아키타입이면 그 헌신 재주 / 혈통 문서면 그 혈통
     s = s.replace(/@UUID\[Compendium\.pf2e\.journals\.JournalEntry\.(\w+)(?:\.JournalEntryPage\.(\w+))?[^\]]*\](?:\{([^}]*)\})?/g, (m, jid, pid, label) => {
@@ -308,7 +323,7 @@
       return label ? `<span class="ref-link">${_escDesc(label)}</span>` : '';
     });
     // @UUID: 참조 엔티티 정본 한글명으로 해소(로드된 카테고리 한정, 미해소 시 라벨 폴백)
-    s = s.replace(/@UUID\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, uuid, label) => { let name = ''; try { const t = getByUuid((uuid || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = name || label; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
+    s = s.replace(new RegExp('@UUID\\[([^\\]]+)\\](?:\\{([^}]*)\\})?' + JP, 'g'), (m, uuid, label, jp) => { let name = ''; try { const t = getByUuid((uuid || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = name || label; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` + (name ? josa(name, jp) : (jp || '')) : (jp || ''); });
     // @Embed: 인라인 임베드 → 참조 엔티티 정본명(전체 임베드 대신 명칭 링크)
     s = s.replace(/@Embed\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { let name = ''; try { const t = getByUuid((body || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = label || name; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
     s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
