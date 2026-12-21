@@ -748,6 +748,29 @@ function weaponRefHtml(slug, link) {
   return _NATURAL_WEAPON_KO[slug] || slug;  // 아이템 없음 → 한글 폴백(깨진 @link 금지)
 }
 
+// 미리보기와 확정은 분리한다. 긴 설명을 읽는 동안에도 같은 위치에서 확정할 수 있다.
+function _pickerFooter(commit) {
+  const footer = document.querySelector('#modal-overlay .modal-footer');
+  if (!footer) return;
+  footer.style.display = '';
+  footer.innerHTML = '<button type="button" class="btn btn-cancel" onclick="closeModal()">취소</button>' +
+    '<button type="button" class="btn btn-confirm picker-apply" disabled>확인</button>';
+  footer.querySelector('.picker-apply').onclick = commit;
+}
+
+function _pickerReady(ready) {
+  const apply = document.querySelector('#modal-overlay .picker-apply');
+  if (apply) { apply.disabled = !ready; apply.textContent = '확인'; }
+}
+
+function _clearPickerPreview() {
+  const options = document.getElementById('modal-options');
+  options.querySelectorAll('.selected,.expanded').forEach(row=>row.classList.remove('selected','expanded'));
+  options.querySelectorAll('.opt-row-detail.open').forEach(d=>d.remove());
+  document.getElementById('modal-detail').replaceChildren();
+  _pickerReady(false);
+}
+
 function openDeityPicker() {
   const _deities = _allDeities();
   if (!_deities.length) return;
@@ -762,11 +785,10 @@ function openDeityPicker() {
   document.getElementById('modal-title').textContent = `신격 선택 (${_deities.length})`;
   const fbar = document.getElementById('modal-filterbar'); if(fbar) fbar.innerHTML='';
   const searchEl = document.getElementById('modal-search');
-  if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름·영역으로 검색'; searchEl.oninput=function(){ _filterDeityRows(this.value); }; }
+  if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름·영역으로 검색'; }
   document.getElementById('modal-options').innerHTML = items;
   document.getElementById('modal-detail').innerHTML = '<div class="modal-detail-empty">신격을 선택하면 상세 정보가 표시됩니다.</div>';
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  if(footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  _pickerFooter(confirmDeity);
   modalType = 'deity-pick';
   _pendingDeityId = null;
   // 이미 고른 신격이 있으면 그 행을 하이라이트 + 미리보기(클래스·배경·타 선택 피커와 동일). 데스크톱은 상세, 모바일은 아코디언.
@@ -781,7 +803,12 @@ var _pendingDeityId = null;
 function _filterDeityRows(q) {
   q = (q||'').trim().toLowerCase();
   document.querySelectorAll('#modal-options .opt-row').forEach(r => {
-    r.style.display = (!q || (r.getAttribute('data-s')||'').includes(q)) ? '' : 'none';
+    const hit = !q || (r.getAttribute('data-s')||'').includes(q);
+    r.style.display = hit ? '' : 'none';
+    if (!hit && r.dataset.id === _pendingDeityId) {
+      _pendingDeityId = null;
+      _clearPickerPreview();
+    }
   });
 }
 
@@ -789,9 +816,11 @@ function previewDeity(id, row) {
   const d = _getDeity(id);
   if(!d) return;
   _pendingDeityId = id;
+  _pickerReady(true);
+  document.getElementById('modal-search')?.blur();
 
   // 행 선택 표시
-  document.querySelectorAll('.opt-row').forEach(r=>r.classList.remove('selected'));
+  document.querySelectorAll('#modal-options .opt-row.selected').forEach(r=>r.classList.remove('selected'));
   if(row) row.classList.add('selected');
 
   const sanctLabel = (d.sanctification||[]).length ? d.sanctification.map(s=>s==='holy'?'신성(Holy)':'불경(Unholy)').join(' / ') : '없음';
@@ -815,13 +844,12 @@ function previewDeity(id, row) {
       <div><b>영역:</b> ${domainsStr||'—'}</div>
       ${fontStr?`<div><b>신성 원천:</b> ${fontStr}</div>`:''}
     </div>
-    ${descStr}
-    <button onclick="confirmDeity()" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">선택 확정</button>`;
+    ${descStr}`;
 
   // 모바일: 아코디언
   if (window.innerWidth <= 900) {
-    document.querySelectorAll('.opt-row-detail.open').forEach(d=>d.classList.remove('open'));
-    document.querySelectorAll('.opt-row.expanded').forEach(r=>r.classList.remove('expanded'));
+    document.querySelectorAll('#modal-options .opt-row-detail.open').forEach(d=>d.remove());
+    document.querySelectorAll('#modal-options .opt-row.expanded').forEach(r=>r.classList.remove('expanded'));
     if(row) {
       row.classList.add('expanded');
       let detailDiv = row.nextElementSibling;
@@ -1052,6 +1080,12 @@ function _openChoicePicker(cfg) {
   if (detail) detail.innerHTML = `<div class="modal-detail-empty">${cfg.hint || '항목을 선택하면 설명이 표시됩니다.'}</div>`;
   const listEl = ov.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
   const footer = ov.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  if (!cfg.direct && cfg.options.length) {
+    cfg.pendingIndex = null;
+    _pickerFooter(() => {
+      if (cfg.pendingIndex !== null) _confirmChoice(cfg.pendingIndex);
+    });
+  }
   // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
   if (window.innerWidth > 900) {
     const idx = cfg.options.findIndex(o => o.id === cfg.current);
@@ -1066,19 +1100,26 @@ function _filterChoiceRows() {
     const o = cfg.options[+row.getAttribute('data-i')];
     const hit = !q || (String(o.name) + ' ' + String(o.nameEn || '')).toLowerCase().indexOf(q) !== -1;
     row.style.display = hit ? '' : 'none';
-    const det = row.nextElementSibling; if (det && det.classList.contains('opt-row-detail') && !hit) det.classList.remove('open');
+    if (!hit && cfg.pendingIndex === Number(row.dataset.i)) {
+      cfg.pendingIndex = null;
+      _clearPickerPreview();
+    }
   });
 }
 function _previewChoice(i, row) {
   const cfg = _choiceCfg; if (!cfg) return;
   const o = cfg.options[i]; if (!o) return;
+  cfg.pendingIndex = i;
+  document.querySelectorAll('#modal-options .choice-row.selected').forEach(r=>r.classList.remove('selected'));
+  row?.classList.add('selected');
+  _pickerReady(true);
+  document.getElementById('modal-search')?.blur();
   const src = cfg.source ? `<div class="choice-src">${cfg.source}</div>` : '';
   if (typeof o.desc === 'function') { try { o.desc = o.desc() || ''; } catch (e) { o.desc = ''; } }
   const detailHtml = `
     <div class="modal-detail-title">${o.name}</div>
     ${o.nameEn ? `<div class="modal-detail-en">${o.nameEn}</div>` : ''}
-    <div style="margin:12px 0;font-size:13px;line-height:1.75;">${o.desc || ''}</div>${src}
-    <button onclick="_confirmChoice(${i})" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">선택 확정</button>`;
+    <div style="margin:12px 0;font-size:13px;line-height:1.75;">${o.desc || ''}</div>${src}`;
   if (window.innerWidth <= 900) {
     document.querySelectorAll('#modal-options .opt-row-detail.open').forEach(d => d.classList.remove('open'));
     document.querySelectorAll('#modal-options .opt-row.expanded').forEach(r => r.classList.remove('expanded'));
@@ -1089,8 +1130,6 @@ function _previewChoice(i, row) {
       det.innerHTML = detailHtml; det.classList.add('open');
     }
   } else {
-    document.querySelectorAll('#modal-options .choice-row').forEach(r => r.classList.remove('selected'));
-    if (row) row.classList.add('selected');
     const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = detailHtml;
   }
 }
@@ -3418,7 +3457,6 @@ function longRest() {
 let modalContext = null;
 
 function openModal(type, ctx) {
-  document.getElementById('modal-overlay')?.classList.toggle('feat-picker', type === 'feat');
   modalType = type;
   modalContext = ctx || null;
   modalSelected = null;
@@ -3472,9 +3510,7 @@ function openModal(type, ctx) {
     document.getElementById('modal-title').textContent = `${state.selectedClass.name} — ${stype} 선택`;
   }
 
-  // 초기 선택 UI가 있는 타입은 footer 숨김 (자체 확인 버튼 사용)
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  if (footer) footer.style.display = ['class','ancestry','background'].includes(type) ? 'none' : '';
+  _pickerFooter(confirmModal);
 
   // 미준비: 로딩 안내만 표시하고 종료(준비되면 위 게이트가 재오픈해 정상 렌더)
   if (!_dataReady) {
@@ -4027,6 +4063,8 @@ function filterWeapons() {
 }
 
 function renderOptions(data) {
+  modalSelected = null;
+  _pickerReady(false);
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
@@ -4166,19 +4204,23 @@ function renderOptions(data) {
 
 function selectOption(item, row) {
   modalSelected = item;
+  const initial = ['class','background','ancestry'].includes(modalType);
+  _pickerReady(!initial);
+  document.getElementById('modal-search')?.blur();
 
   // Mobile accordion mode (≤900px)
   if (window.innerWidth <= 900) {
     // Toggle: if same row already expanded, collapse it
     const existing = row?.nextElementSibling;
     if (existing && existing.classList.contains('opt-row-detail') && existing.classList.contains('open')) {
-      existing.classList.remove('open');
+      existing.remove();
       row.classList.remove('expanded');
+      _pickerReady(false);
       modalSelected = null;
       return;
     }
     // Collapse all others
-    document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
+    document.querySelectorAll('#modal-options .opt-row-detail.open').forEach(d => d.remove());
     document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
     // Build detail HTML
     let detailHtml = '';
@@ -4220,11 +4262,7 @@ function selectOption(item, row) {
         <div style="font-size:12px;line-height:1.7;color:var(--text2);margin-bottom:8px;">${shortDesc}</div>
         ${ancStatBlock}
         ${clsStatBlock}
-        ${choicesHtml}
-        <button id="modal-confirm-choice" onclick="confirmModal()" disabled
-          style="width:100%;margin-top:10px;padding:10px;background:var(--bg4);color:var(--text2);border:1px solid var(--border);border-radius:4px;font-size:13px;font-weight:600;cursor:not-allowed;">
-          모든 항목을 선택하세요
-        </button>`;
+        ${choicesHtml}`;
     } else {
       const nameKo = item.name || item.name_ko || '';
       let mDesc = item.desc || item.summary || '';
@@ -4254,17 +4292,7 @@ function selectOption(item, row) {
       }
       detailDiv.innerHTML = detailHtml;
       detailDiv.classList.add('open');
-      // 초기 선택 UI: 이전 값 복원 + 검증 트리거
-      if (typeof _restoreInitialChoicesUI === 'function') setTimeout(_restoreInitialChoicesUI, 0);
-      // Confirm button for non-equip modals (초기 선택 UI가 있으면 자체 버튼 사용)
-      const hasInitChoices = document.getElementById('modal-confirm-choice');
-      if (!hasInitChoices && modalType !== 'feat' && modalType !== 'formula-pick' && modalType !== 'equip-browse' && modalType !== 'deity-pick' && modalType !== 'sanct-pick' && modalType !== 'font-pick') {
-        const confirmBtn = document.createElement('button');
-        confirmBtn.textContent = '선택';
-        confirmBtn.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
-        confirmBtn.onclick = () => confirmModal();
-        detailDiv.appendChild(confirmBtn);
-      }
+      if (initial) _restoreInitialChoicesUI();
     }
     return;
   }
@@ -4443,12 +4471,8 @@ function showItemDetail(item) {
         <div style="font-size:12px;line-height:1.7;color:var(--text2);margin-bottom:10px;">${shortDesc}</div>
         ${ancStatBlock}
         ${clsStatBlock}
-        ${choicesHtml}
-        <button id="modal-confirm-choice" onclick="confirmModal()" disabled
-          style="width:100%;margin-top:14px;padding:10px;background:var(--bg4);color:var(--text2);border:1px solid var(--border);border-radius:4px;font-size:13px;font-weight:600;cursor:not-allowed;">
-          모든 항목을 선택하세요
-        </button>`;
-      setTimeout(_restoreInitialChoicesUI, 0);
+        ${choicesHtml}`;
+      _restoreInitialChoicesUI();
       return;
     }
   }
@@ -4468,6 +4492,7 @@ function showItemDetail(item) {
 }
 
 function filterOptions() {
+  if (modalType === 'deity-pick') { _filterDeityRows(document.getElementById('modal-search').value); return; }
   if (modalType === 'condition-pick') { renderConditionList(); return; }
   if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
@@ -5784,11 +5809,9 @@ function _restoreInitialChoicesUI() {
 function _onInitialChoiceChange() { _validateInitialChoices(); }
 
 function _validateInitialChoices() {
-  // ⚠ 확정 버튼은 뷰(데스크톱 상세패널 / 모바일 아코디언)마다 렌더돼 같은 id가 여럿 존재할 수 있음.
-  //   getElementById는 첫 매치만 잡아 안 보이는 버튼만 갱신 → 실제 보이는 버튼이 disabled로 남음(모바일 스틱 버그).
-  //   → 모든 [id="modal-confirm-choice"]를 갱신한다.
-  const btns = document.querySelectorAll('[id="modal-confirm-choice"]');
-  if (!btns.length) return;
+  if (!['class','background','ancestry'].includes(modalType) || !modalSelected) return;
+  const apply = document.querySelector('#modal-overlay .picker-apply');
+  if (!apply) return;
   let valid = true;
 
   if (_modalChoices.type === 'class') {
@@ -5800,23 +5823,8 @@ function _validateInitialChoices() {
     // 혈통은 언어 선택 UI를 제거(언어는 시트 본문에서 관리) → 필수 선택 없음, 항상 확정 가능.
   }
 
-  btns.forEach(btn => {
-    if (valid) {
-      btn.disabled = false;
-      btn.style.background = 'var(--accent)';
-      btn.style.color = '#fff';
-      btn.style.cursor = 'pointer';
-      btn.style.border = 'none';
-      btn.textContent = '선택 확정';
-    } else {
-      btn.disabled = true;
-      btn.style.background = 'var(--bg4)';
-      btn.style.color = 'var(--text2)';
-      btn.style.cursor = 'not-allowed';
-      btn.style.border = '1px solid var(--border)';
-      btn.textContent = '모든 항목을 선택하세요';
-    }
-  });
+  apply.disabled = !valid;
+  apply.textContent = valid ? '확인' : '기술을 선택하세요';
 }
 
 //  CASCADE RESET FUNCTIONS
@@ -6291,7 +6299,7 @@ function closeModal() {
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
   overlay.querySelector('#pc-max-level')?.remove();
-  overlay.classList.remove('feat-picker','pc-gear-picker','pc-conditions');
+  overlay.classList.remove('pc-gear-picker','pc-conditions');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
   const closeBtn = overlay.querySelector('#modal-overlay .modal-close');
@@ -6330,7 +6338,13 @@ function closeModal() {
   const detailEl = document.getElementById('modal-detail');
   if (detailEl) { detailEl.style.display = ''; detailEl.innerHTML = '<div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div>'; }
   const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = '';
+  if (searchEl) {
+    searchEl.style.display = '';
+    searchEl.placeholder = '검색...';
+    searchEl.oninput = filterOptions;
+  }
+  _pendingDeityId = null;
+  _choiceCfg = null;
   // Mobile: reset detail-open + 주문 기억 마커
   const body = document.getElementById('modal-body');
   if (body) { body.classList.remove('detail-open'); body.classList.remove('mem-modal'); }

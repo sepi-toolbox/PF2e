@@ -40,7 +40,7 @@ try {
   await tap('#modal-options .opt-row');
   await capture('preview');
   await tap('#modal-options .opt-row.expanded');
-  await p.waitForSelector('#modal-overlay .modal-footer .btn-confirm',{hidden:true,timeout:3000});
+  assert.ok(await p.$eval('#modal-overlay .modal-footer .btn-confirm',b=>b.disabled));
   await tap('#modal-options .opt-row');
   await visible('#modal-overlay .modal-footer .btn-confirm');
   assert.equal(await feats(),before);

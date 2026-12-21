@@ -777,6 +777,48 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
   const container = document.getElementById('modal-options');
   container.innerHTML = '';
 
+  // 재주를 고른 직후 같은 창에서 이어지는 선택. 이전 재주의 확정 버튼을 재사용하지 않는다.
+  let pending;
+  function prepareFollowup(count) {
+    if (!count) {
+      container.textContent = '선택 가능한 항목이 없습니다.';
+      const footer = overlay.querySelector('.modal-footer');
+      footer.style.display = '';
+      footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+      return;
+    }
+    _pickerFooter(() => {
+      if (pending != null) _applyFeatChoice(pending);
+    });
+    searchEl.style.display = '';
+    searchEl.value = '';
+    searchEl.oninput = () => {
+      const q = searchEl.value.trim().toLowerCase();
+      for (const row of container.querySelectorAll('.opt-row')) {
+        const hit = row.textContent.toLowerCase().includes(q);
+        row.style.display = hit ? '' : 'none';
+        if (!hit && row.classList.contains('selected')) {
+          pending = null;
+          _clearPickerPreview();
+        }
+      }
+    };
+  }
+  function previewFollowup(row, value) {
+    pending = value;
+    searchEl.blur();
+    _pickerReady(true);
+    container.querySelectorAll('.selected').forEach(r=>r.classList.remove('selected'));
+    row.classList.add('selected');
+    if (window.innerWidth > 900) { detail.scrollTop = 0; return; }
+    container.querySelector('.opt-row-detail.open')?.remove();
+    const preview = document.createElement('div');
+    preview.className = 'opt-row-detail open';
+    preview.append(...detail.childNodes);
+    row.after(preview);
+    row.scrollIntoView({block:'nearest'});
+  }
+
   if (choiceDef.type === 'skill' || choiceDef.type === 'skill_trained') {
     SKILLS.forEach(sk => {
       if (sk.isLore) return; // 지식 기술은 별도 처리
@@ -899,8 +941,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     if (listEl2) { listEl2.style.display = ''; listEl2.style.width = ''; listEl2.style.borderRight = ''; }
     const detail2 = document.getElementById('modal-detail');
     if (detail2) detail2.style.display = '';
-    const confirmBtn2 = document.querySelector('#modal-overlay .btn-confirm');
-    if (confirmBtn2) confirmBtn2.style.display = '';
+    _pickerFooter(confirmModal);
     const closeBtn2 = document.querySelector('#modal-overlay .modal-close');
     if (closeBtn2) closeBtn2.style.display = '';
     const closeBtnM2 = document.getElementById('modal-close-m');
@@ -1027,21 +1068,10 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     }
     cantrips.sort((a,b) => (a.name_ko||'').localeCompare(b.name_ko||''));
 
-    // 주문 선택 모달과 동일한 구조로 전환
-    if (searchEl) {
-      searchEl.style.display = '';
-      searchEl.value = '';
-      searchEl.oninput = () => {
-        const q = searchEl.value.toLowerCase();
-        container.querySelectorAll('.opt-row').forEach(row => {
-          row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-      };
-    }
+    prepareFollowup(cantrips.length);
     // 디테일 패널 활성화
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">캔트립을 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
-    modalContext._selectedSpell = null;
 
     cantrips.forEach(sp => {
       const row = document.createElement('div');
@@ -1050,40 +1080,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const actions = typeof getActionIcons==='function' ? getActionIcons(sp.actions) : (sp.actions||'');
       row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${sp.name_ko}</span>${actions?`<span class="opt-row-actions">${actions}</span>`:''}`;
       row.onclick = () => {
-        modalContext._selectedSpell = sp.name_ko;
-        if (window.innerWidth <= 900) {
-          // 모바일: 아코디언
-          document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-          document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
-          row.classList.add('expanded');
-          let detailDiv = row.nextElementSibling;
-          if (!detailDiv || !detailDiv.classList.contains('opt-row-detail')) {
-            detailDiv = document.createElement('div'); detailDiv.className = 'opt-row-detail'; row.after(detailDiv);
-          }
-          const rankStr = sp.is_cantrip ? '캔트립' : `랭크 ${sp.rank}`;
-          const spTraits = [...(sp.traditions||[]),...(sp.traits||[])].map(t => typeof traitTag==='function' ? traitTag(t) : `<span class="tag">${t}</span>`).join('');
-          const spDesc = sp.desc || sp.summary || '';
-          detailDiv.innerHTML = `
-            <div style="margin-bottom:4px;"><span class="tag-meta">${rankStr}</span></div>
-            ${spTraits ? '<div style="margin-bottom:6px;">'+spTraits+'</div>' : ''}
-            <div style="font-size:12px;line-height:1.6;">${resolveDescRefs(spDesc)}</div>
-            <button onclick="if(modalContext._selectedSpell)_applyFeatChoice(modalContext._selectedSpell)" style="width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">선택</button>`;
-          detailDiv.classList.add('open');
-        } else {
-          // PC: 우측 패널
-          container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-          row.classList.add('selected');
-          if (typeof showItemDetail === 'function') showItemDetail(sp);
-          // detail 패널에 선택 확정 버튼 추가
-          const detailEl = document.getElementById('modal-detail');
-          if (detailEl) {
-            const btn = document.createElement('button');
-            btn.textContent = '이 캔트립 선택';
-            btn.style.cssText = 'width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
-            btn.onclick = () => _applyFeatChoice(sp.name_ko);
-            detailEl.appendChild(btn);
-          }
-        }
+        showItemDetail(sp);
+        previewFollowup(row, sp.name_ko);
       };
       container.appendChild(row);
     });
@@ -1096,13 +1094,9 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       .map(f => f.choice);
     const available = _ancAll.filter(a => a.id !== myAnc && !alreadyAdopted.includes(a.id));
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(available.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">혈통을 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
-    modalContext._selectedSpell = null;
 
     available.forEach(anc => {
       const row = document.createElement('div');
@@ -1110,9 +1104,6 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">🧬</span><span class="opt-row-name">${anc.name} <span style="color:var(--text2);font-size:10px;">${anc.en}</span></span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        modalContext._selectedSpell = anc.id;
         // 상세 정보 표시
         const detailEl = document.getElementById('modal-detail');
         if (detailEl) {
@@ -1125,7 +1116,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
               ${(anc.flaws||[]).length ? '<div><b>결함:</b> '+anc.flaws.map(k=>ATTR_KO[k]).join(', ')+'</div>' : ''}
               <div><b>특성:</b> ${anc.traits.join(', ')}</div>
             </div>
-            <button onclick="_applyFeatChoice(modalContext._selectedSpell)" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">이 혈통 선택</button>`;
+          `;
+          previewFollowup(row, anc.id);
         }
       };
       container.appendChild(row);
@@ -1142,10 +1134,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 비일반만 (원본 slug)
     });
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(candidates.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">무기를 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
@@ -1156,8 +1145,6 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">⚔</span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel} · ${w.damage||''}</span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
         // 상세 정보
         const detEl = document.getElementById('modal-detail');
         if (detEl) {
@@ -1171,7 +1158,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
               ${w.range ? '<div><b>사거리:</b> '+w.range+'ft.</div>' : ''}
             </div>
             ${traitsHtml ? '<div style="margin:6px 0;">'+traitsHtml+'</div>' : ''}
-            <button onclick="_applyFeatChoice('${(w.name_ko||'').replace(/'/g,"\\'")}')" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">이 무기 선택</button>`;
+          `;
+          previewFollowup(row, w.name_ko);
         }
       };
       container.appendChild(row);
@@ -1180,10 +1168,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     // ── 범용 재주 선택 모달 (적응력, 자연 야심, 고급 일반 훈련 등) — 후보 산출은 공용 _featPickCandidates ──
     const candidates = _featPickCandidates(choiceDef);
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(candidates.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">재주를 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
@@ -1203,20 +1188,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${cf.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${cf.name_en||''}</span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        if (typeof showItemDetail === 'function') showItemDetail(cf);
-        const detEl = document.getElementById('modal-detail');
-        if (detEl) {
-          const btn = document.createElement('button');
-          btn.textContent = '이 재주 선택';
-          btn.style.cssText = 'width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
-          btn.onclick = () => {
-            const fullName = cf.name_ko + (cf.name_en ? ' (' + cf.name_en + ')' : '');
-            _applyFeatChoice(fullName);
-          };
-          detEl.appendChild(btn);
-        }
+        showItemDetail(cf);
+        previewFollowup(row, cf.name_ko + (cf.name_en ? ' (' + cf.name_en + ')' : ''));
       };
       container.appendChild(row);
     });

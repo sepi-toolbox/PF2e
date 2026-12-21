@@ -1,4 +1,7 @@
 /* 플레이어 시트의 공통 조작부 */
+#modal-overlay .modal-footer .btn-confirm:disabled {opacity:.55;cursor:not-allowed}
+#modal-overlay .picker-apply {min-width:94px;background:var(--accent);color:#fff7df}
+#modal-overlay .modal-footer:has(.picker-apply) .btn {min-height:37px;font-size:14px;justify-content:center}
 #right-tabs .tab, #initiative-roll {
   font-family:inherit;background:transparent;border:0;border-bottom:2px solid transparent;
 }

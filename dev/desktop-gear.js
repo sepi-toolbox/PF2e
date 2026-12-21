@@ -4,9 +4,13 @@ const DesktopGear = (() => {
   const mobile = () => window.innerWidth <= 900;
   const el = id => document.getElementById(id);
   const overlay = el('modal-overlay');
-  const options = el('modal-options');
-  const detail = el('modal-detail');
-  const search = el('modal-search');
+  // 갑옷 옵션 창이 공용 모달 본문을 교체하므로 매번 현재 노드를 가져온다.
+  let options, detail, search;
+  function bindBody() {
+    options = el('modal-options');
+    detail = el('modal-detail');
+    search = el('modal-search');
+  }
   const footer = overlay.querySelector('.modal-footer');
   const groups = {
     gear: ['장비', {adventure:'모험 장비', ammo:'탄약', misc:'기타', attachment:'무기 부착물'}],
@@ -81,6 +85,7 @@ const DesktopGear = (() => {
       options.scrollTop += top - 3;
   }
   function conditions(id) {
+    bindBody();
     modalType = 'condition-pick';
     overlay.classList.add('pc-conditions');
     overlay.classList.remove('hidden');
@@ -238,6 +243,7 @@ const DesktopGear = (() => {
     openCustomCreateModal('gear',cat);
   }
   function open() {
+    bindBody();
     overlay.classList.add('pc-gear-picker');
     const tabs = el('gear-cat-tabs');
     tabs.replaceChildren();
