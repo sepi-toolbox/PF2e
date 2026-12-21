@@ -195,6 +195,7 @@ function applyRest() {
 }
 
 function openConditionModal() {
+  if (window.innerWidth > 900) return DesktopGear.conditions();
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'condition-pick';
@@ -218,6 +219,7 @@ function openConditionModal() {
 }
 
 function renderConditionList() {
+  if (document.getElementById('modal-overlay')?.classList.contains('pc-conditions')) return DesktopGear.render();
   const q = document.getElementById('modal-search')?.value?.toLowerCase() || '';
   const container = document.getElementById('modal-options');
   container.innerHTML = '';
@@ -6409,7 +6411,7 @@ function closeModal() {
   //    페이지에 .modal/.modal-footer/.modal-close/.btn-confirm이 여러 개(#lore-modal이 DOM상 #modal-overlay보다 먼저)라
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('feat-picker');
+  overlay.classList.remove('feat-picker','pc-gear-picker','pc-conditions');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
   const closeBtn = overlay.querySelector('#modal-overlay .modal-close');

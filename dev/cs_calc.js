@@ -676,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.356').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.357').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1533,12 +1533,17 @@ function renderActiveConditions() {
   list.innerHTML = active.map(c => {
     const v = state.conditions[c.name];
     const valText = c.valued ? ` ${v}` : '';
+    const steps = c.valued && !c.auto ? `<div class="pc-only cond-controls">
+      <button aria-label="${c.name} 감소" onclick="stepCardCondition('${c.name}',-1)">−</button>
+      <b>${v}</b><button aria-label="${c.name} 증가" onclick="stepCardCondition('${c.name}',1)" ${v >= (c.max || 4) ? 'disabled' : ''}>＋</button>
+    </div>` : '';
     const removeBtn = c.auto
       ? `<span style="color:var(--text2);font-size:10px;opacity:0.3;" title="부피 줄여야 해제">🔒</span>`
       : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="toggleCardCondition('${c.name}')">✕</span>`;
     return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;">
-      <span style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}${valText}</span>
-      <span style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
+      <span class="cond-current" data-condition="${c.id}" style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}<span class="mobile-only">${valText}</span></span>
+      <span class="mobile-only" style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
+      ${steps}
       ${removeBtn}
     </div>`;
   }).join('');

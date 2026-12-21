@@ -1,0 +1,314 @@
+// PC 장비와 상태이상은 공용 모달에서 목록과 설명을 따로 보여 준다.
+// 목록에서 고르는 동안에는 캐릭터에 쓰지 않는다.
+const DesktopGear = (() => {
+  const el = id => document.getElementById(id);
+  const overlay = el('modal-overlay');
+  const options = el('modal-options');
+  const detail = el('modal-detail');
+  const search = el('modal-search');
+  const footer = overlay.querySelector('.modal-footer');
+  const groups = {
+    gear: ['장비', {adventure:'모험 장비', ammo:'탄약', misc:'기타', attachment:'무기 부착물'}],
+    consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'마법봉'}],
+    magic: ['마법 아이템', {all:'전체', invested:'투자', wand:'마법봉', rune:'룬'}],
+    all: ['전체', {}],
+  };
+  let category, sub, catalog, condition;
+  function button(label, fn, cls='btn') {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls;
+    b.textContent = label;
+    b.onclick = fn;
+    return b;
+  }
+  function reference(name) {
+    const link = el('pc-prd');
+    if (!link) return;
+    if (name) link.href = 'https://2e.aonprd.com/Search.aspx?q=' + encodeURIComponent(name);
+    else link.removeAttribute('href');
+    link.setAttribute('aria-disabled',String(!name));
+  }
+  function addReference() {
+    const a = document.createElement('a');
+    a.id = 'pc-prd';
+    a.className = 'btn';
+    a.textContent = 'PRD';
+    a.title = 'Archives of Nethys에서 규칙 검색 (새 탭)';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    footer.append(a);
+  }
+  function resetSelection() {
+    condition = modalSelected = null;
+    detail.replaceChildren();
+    options.scrollTop = detail.scrollTop = 0;
+    reference(null);
+    if (el('pc-apply')) el('pc-apply').disabled = true;
+  }
+  function select(row, name) {
+    options.querySelector('.selected')?.classList.remove('selected');
+    row.classList.add('selected');
+    detail.scrollTop = 0;
+    reference(name);
+  }
+  function conditions(id) {
+    modalType = 'condition-pick';
+    overlay.classList.add('pc-conditions');
+    overlay.classList.remove('hidden');
+    el('modal-title').textContent = '상태이상 적용';
+    search.style.display = '';
+    search.value = '';
+    el('modal-filterbar').replaceChildren();
+    const apply = button('적용', () => {
+      if (!condition || condition.auto) return;
+      const c = condition;
+      closeModal();
+      if (c.valued) stepCardCondition(c.name, 1);
+      else if (!state.conditions[c.name]) toggleCardCondition(c.name);
+    });
+    apply.id = 'pc-apply';
+    footer.replaceChildren(apply, button('취소',closeModal));
+    addReference();
+    render();
+    if (id) {
+      const selected = Array.from(options.children).find(row=>row.dataset.condition === id);
+      selected?.click();
+      selected?.scrollIntoView({block:'nearest'});
+    }
+    search.focus();
+  }
+  function renderConditions(q) {
+    const rows = CONDITIONS_DATA.filter(c => c.id !== 'broken' &&
+      (!c.class_only || c.class_only === state.selectedClass?.id) &&
+      (c.name + ' ' + c.en).toLowerCase().includes(q)).sort((a,b)=>a.en.localeCompare(b.en));
+    for (const c of rows) {
+      const value = Number(state.conditions[c.name] || 0);
+      const row = button(c.name, () => {
+        select(row,c.en);
+        condition = c;
+        const heading = document.createElement('h3');
+        heading.textContent = c.name + ' · ' + c.en;
+        const desc = document.createElement('p');
+        desc.textContent = c.desc;
+        detail.replaceChildren(heading,desc);
+        PF2eData.loadCategory('conditions').then(()=>{
+          if (!desc.isConnected) return;
+          const html = PF2eData.descKo(PF2eData.get('conditions',c.id));
+          if (html) {
+            const body = document.createElement('div');
+            body.innerHTML = resolveDescRefs(PF2eData.enrichDesc(html));
+            desc.replaceWith(body);
+          }
+        }).catch(()=>{}); // 전체 문서를 읽지 못하면 이미 표시된 요약을 유지한다.
+        const max = c.valued ? c.max || 4 : 1;
+        el('pc-apply').disabled = !!c.auto || value >= max;
+        if (c.auto || value) {
+          const note = document.createElement('p');
+          note.textContent = c.auto ? '소지 부피에 따라 자동으로 적용됩니다.' :
+            c.valued && value < max ? '현재 ' + value + '단계입니다. 적용하면 한 단계 올라갑니다.' :
+            '이미 적용 중입니다. 시트 상단에서 조정할 수 있습니다.';
+          detail.append(note);
+        }
+      }, 'opt-row');
+      const en = document.createElement('small');
+      en.textContent = c.en;
+      row.append(en);
+      if (value) row.append(' ✓' + (c.valued ? ' ' + value : ''));
+      row.dataset.condition = c.id;
+      options.append(row);
+    }
+  }
+  // 분류는 장비 문서의 타입과 특성을 기준으로 한다. 룬은 부착 가능한 카탈로그를 우선한다.
+  function buildCatalog() {
+    const runes = getRuneCatalog();
+    const runeIds = new Set(runes.map(r=>r.id));
+    const entries = [];
+    for (const item of PF2eEquip.list()) {
+      if (['weapon','armor','shield'].includes(item.type) || runeIds.has(item.slug)) continue;
+      const traits = item.traits;
+      let group = 'gear', kind = 'adventure';
+      if (item.type === 'ammo') kind = 'ammo';
+      else if (item.type === 'treasure') kind = 'misc';
+      else if (item.type === 'consumable') group = 'consumable';
+      else if (traits.some(t=>['magical','arcane','occult','divine','primal','invested'].includes(t))) group = 'magic';
+      else if (traits.some(t=>t.startsWith('attached'))) kind = 'attachment';
+      entries.push({item,group,kind});
+    }
+    for (const r of runes) entries.push({item:r,group:'magic',kind:'rune'});
+    const collator = new Intl.Collator('ko',{numeric:true});
+    entries.sort((a,b) => Number(b.item.type==='kit')-Number(a.item.type==='kit') ||
+      collator.compare(a.item.name_ko || '', b.item.name_ko || ''));
+    return entries;
+  }
+  function renderGear(q) {
+    if (!catalog) { options.textContent = '장비 목록을 불러오는 중…'; return; }
+    const max = el('pc-max-level').value;
+    const rows = document.createDocumentFragment();
+    for (const {item,group,kind} of catalog) {
+      // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
+      const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
+      if (!weaponRune && category !== 'all' && group !== category) continue;
+      if (!weaponRune && sub && sub !== 'all' && kind !== sub && !item.traits?.includes(sub)) continue;
+      if (q && !(item.name_ko+' '+item.name_en).toLowerCase().includes(q)) continue;
+      if (max !== '' && Number(item.level || 0) > Number(max)) continue;
+      const row = button(item.name_ko || item.name_en, () => {
+        select(row,item.name_en || item.name_ko);
+        const entry = kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.get('equipment',item.slug));
+        if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
+        modalSelected = entry;
+        showEquipDetail(entry);
+        detail.prepend(detail.querySelector('.equip-give-buy'));
+        if (item.type === 'kit') detail.querySelector('.equip-give-buy label')?.remove();
+        const badge = level.cloneNode(true);
+        detail.querySelector('.modal-detail-title').append(badge);
+      },'opt-row');
+      row.dataset.gear = item.slug || item.id;
+      const level = document.createElement('span');
+      level.className = 'gear-level';
+      level.textContent = item.level ?? 0;
+      level.title = '아이템 레벨';
+      row.append(level);
+      rows.append(row);
+    }
+    options.append(rows);
+  }
+  function render() {
+    resetSelection();
+    options.replaceChildren();
+    const q = search.value.trim().toLowerCase();
+    if (overlay.classList.contains('pc-conditions')) renderConditions(q);
+    else renderGear(q);
+    if (!options.hasChildNodes()) options.textContent = '조건에 맞는 항목이 없습니다.';
+  }
+  function choose(group) {
+    category = group;
+    const subs = el('equip-subtabs');
+    const filters = Object.entries(groups[group][1]);
+    sub = filters[0]?.[0];
+    for (const b of el('gear-cat-tabs').querySelectorAll('[data-cat]')) b.classList.toggle('active', b.dataset.cat === group);
+    subs.replaceChildren();
+    for (const [id,title] of filters) {
+      const tab = button(title,()=>{
+        sub = id;
+        for (const b of subs.children) b.classList.toggle('active', b === tab);
+        render();
+      }, 'equip-subtab');
+      tab.classList.toggle('active',id === sub);
+      subs.append(tab);
+    }
+    render();
+  }
+  function custom() {
+    const cat = category === 'consumable' ? 'consumable' : sub === 'ammo' ? 'ammo' : sub === 'misc' ? 'treasure' : 'gear';
+    closeModal();
+    openCustomCreateModal('gear',cat);
+  }
+  function open() {
+    overlay.classList.add('pc-gear-picker');
+    const tabs = el('gear-cat-tabs');
+    tabs.replaceChildren();
+    for (const [id,[title]] of Object.entries(groups)) {
+      const tab = button(title,()=>choose(id),'equip-tab');
+      tab.dataset.cat = id;
+      tabs.append(tab);
+    }
+    tabs.append(button('사용자 지정',custom,'equip-tab'));
+    const filter = button('필터',()=>{
+      const field = el('pc-max-level');
+      field.hidden = !field.hidden;
+      if (field.hidden) { field.value=''; render(); } else field.focus();
+    },'gear-filter');
+    const limit = document.createElement('input');
+    limit.type='number'; limit.min=0; limit.placeholder='최대 레벨'; limit.id='pc-max-level';
+    limit.setAttribute('aria-label','최대 아이템 레벨');
+    limit.hidden=true;
+    limit.oninput=render;
+    tabs.append(limit,filter);
+    el('equip-subtabs').style.display='';
+    const coins=el('modal-currency');
+    footer.replaceChildren(button('닫기',closeModal));
+    addReference();
+    footer.append(button('사용자 지정',custom),coins);
+    for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
+      const value = el('mc-'+unit);
+      value.parentNode.dataset.label = label;
+    }
+    choose('gear');
+    if (!catalog) _ensureEquipData().then(ok=>{
+      if (!overlay.classList.contains('pc-gear-picker')) return;
+      if (!ok) {options.textContent='장비 목록을 불러오지 못했습니다.';return;}
+      catalog=buildCatalog();
+      render();
+    });
+    search.focus();
+  }
+  // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.
+  // 부피는 선택창에서만 미리 보여 주고 소지품 합산은 기존 코어에 맡긴다.
+  function kitContents(entry) {
+    const kit = PF2eData.get('equipment',entry.id);
+    if (kit?.type !== 'kit') return null;
+    const packs = Object.values(kit.system.items || {});
+    if (packs.length !== 1 || !packs[0].isContainer) return null;
+    const bag = packs[0];
+    const items = [];
+    let light = 0;
+    for (const part of Object.values(bag.items || {})) {
+      const data = PF2eEquip.getEquipLegacy(part.name);
+      if (!data) return null;
+      const qty = part.quantity || 1;
+      const bulk = data.bulk === 'L' ? 0.1 : Number(data.bulk) || 0;
+      light += Math.round(10 * bulk) * qty;
+      items.push({name:data.name_ko, qty, bulk, _data:data, _invCat:data.invCat});
+    }
+    return {bulk:light/10, bag:{name:entry.name_ko, items, ignoreBulk:false}};
+  }
+  function receiveKit(entry) {
+    if (!overlay.classList.contains('pc-gear-picker') || entry._ptype !== 'kit') return false;
+    if (isOverloaded()) { alert('소지 한계를 초과해 배낭을 받을 수 없습니다.'); return true; }
+    const pack = kitContents(entry);
+    if (!pack) return false;
+    (state.containers ||= []).push(pack.bag);
+    renderContainers();
+    renderEquip();
+    recalcAll();
+    save();
+    closeModal();
+    return true;
+  }
+  function print() {
+    el('gear-print')?.remove();
+    const paper = document.createElement('article');
+    paper.id = 'gear-print';
+    const line = (tag,content) => {
+      const node = document.createElement(tag);
+      node.textContent = content;
+      paper.append(node);
+    };
+    line('h1', (el('f-name').value || '캐릭터')+' · 장비');
+    line('p', Array.from(document.querySelectorAll('.currency-chip'),c=>c.title+' '+c.querySelector('input').value).join('   ·   '));
+    line('p','총 부피 '+el('bulk-total').textContent+'   /   과적 기준 '+el('bulk-max').textContent+'   /   한계 '+el('bulk-limit').textContent);
+    const items = (name, list) => {
+      line('h2',name);
+      for (const it of list) line('div',it.name+' × '+(it.qty || 1)+'     부피 '+(it.bulk || '—'));
+    };
+    items('기본 소지품',state.equip.filter(e=>!['weapon-shield','armor'].includes(_getInvCat(e)) && !(e._isRune && e._attachedTo != null)));
+    for (const c of state.containers || []) items(c.name,c.items);
+    if (state.formulas?.length) {
+      line('h2','제조법');
+      for (const f of state.formulas) line('div',f.name+' · '+f.level+'레벨');
+    }
+    document.body.append(paper);
+    window.addEventListener('afterprint',()=>paper.remove(),{once:true});
+    window.print();
+  }
+  el('active-conditions-list').addEventListener('click',event=>{
+    const label = event.target.closest('.cond-current');
+    if (label && window.innerWidth > 900) conditions(label.dataset.condition);
+  });
+  window.matchMedia('(max-width:900px)').addEventListener('change',()=>{
+    if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
+        (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
+  });
+  return {open, conditions, render, print, receiveKit};
+})();

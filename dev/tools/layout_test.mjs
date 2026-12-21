@@ -47,8 +47,7 @@ try {
   await click('.sheet-tools button:nth-child(2)');
   await p.type('#modal-search', 'frightened');
   await click('#modal-options .opt-row');
-  await click('#modal-detail button');
-  await click('#modal-overlay .modal-close');
+  await click('#pc-apply');
   await click('#active-conditions-list > div > span:last-child');
   await p.waitForSelector('#active-conditions-list > div', {hidden:true, timeout:3000});
   await tab('weapons');
