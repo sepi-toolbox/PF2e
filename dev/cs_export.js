@@ -129,7 +129,7 @@
 
     // 다른 재주·특성이 물어서 고른 것(「타고난 야망」의 클래스 재주, 「조상의 파라곤」의 혈통 재주 등).
     //   Foundry는 이것을 스스로 정하지 못한다. 고른 재주는 "어느 재주의 선택인지"와 함께, 고른 특성은 특성 목록에 적어 보낸다.
-    const chosenFeatures = [];
+    const chosenFeatures = [], choiceAnswers = [];
     let S = null; try { S = (typeof PFBridge !== 'undefined' && PFBridge.current) ? PFBridge.current() : null; } catch (e) { S = null; }
     if (S && Array.isArray(S.choices)) {
       const itemOf = slug => S.items.find(i => i.slug === slug) || null;
@@ -140,6 +140,16 @@
         if (fd && fd.acquisition === 'auto') { if (!chosenFeatures.includes(name)) chosenFeatures.push(name); return; }   // 클래스 특성·혈통 특성
         if (feats.some(f => f.name === name)) return;   // 슬롯에서 따로 고른 같은 재주가 있으면 그것으로 충분하다
         feats.push({ name, slug: c.valueSlug, level: Math.max(1, int(c.level) || 1), choice: null, cat: 'chosen', type: 'Awarded Feat', parent: (par && par.nameEn) || null });
+      });
+      // 재주가 아닌 답(피해 유형, 기술, 지형 등): 그 재주를 고른 줄이 있으면 거기에 붙이고, 없으면(클래스 특성 등) 특성 목록에 적는다.
+      //   가져오는 쪽은 둘 다 선택지의 값과 맞대어 답으로 쓴다.
+      S.choices.forEach(c => {
+        if (c.value == null || c.text || c.valueType || typeof c.value !== 'string') return;
+        const sk = /^system\.skills\.([a-z-]+)\.rank$/.exec(c.value), v = sk ? sk[1] : c.value;   // 기술을 고르는 선택은 값이 경로로 적혀 있다(지휘자의 기술)
+        if (/[.{|]/.test(v)) return;
+        const par = itemOf(c.item), row = (par && par.nameEn) ? feats.find(f => f.name === par.nameEn && !f.choice && f.extra == null) : null;
+        if (row) row.extra = v;
+        else choiceAnswers.push(v.split('-').map(cap).join(' '));   // 같은 답이 두 번이면 두 번 적는다(몽크의 완벽으로 가는 길: 인내 → 반사 → 인내)
       });
     }
 
@@ -155,25 +165,60 @@
       weapons.push({ name, qty: 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '',
         pot: int(w._potency), str: STR[int(w._striking)] || '', runes: (w._propertyRunes || []).map(r => (r && (r.name_en || enOf(r.name) || r.name)) || '').filter(Boolean) });
     });
-    (st.equip || []).forEach((e, idx) => {
+    const containers = [];
+    let stowedArms = false;
+    const putEquip = (e, cont) => {
       if (!e || !e.name) return;
-      if (e._type === 'weapon') return;                       // 무기 탭 카드에서 처리
-      if (e._isRune) { if (e._attachedTo == null) { const n = itemEn(e); if (n) gear.push({ name: n, qty: int(e.qty) || 1 }); } return; }
+      if (e._isRune) { if (e._attachedTo == null || cont) { const n = itemEn(e); if (n) gear.push({ name: n, qty: int(e.qty) || 1, container: cont }); } return; }
       const name = itemEn(e);
       if (!name) { warn.push('영문명을 찾지 못한 장비(직접 만든 장비는 내보내지 않습니다): ' + e.name); return; }
-      const d = e._data || {};
-      if (e._type === 'armor') {
-        armor.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'light', worn: !!e._equipped && !st.armorStowed,
-          pot: e._equipped ? int(st.armorPotency) : 0, res: e._equipped ? (RES[int(st.armorResilient)] || '') : '', runes: [] });
+      const d = e._data || e._dbData || {};
+      if (e._type === 'weapon') {                             // 가방 안의 무기. 꺼내 둔 무기는 위의 무기 탭 카드에서 처리
+        const dmg = String(d.damage || e.dmg || '').match(/(\d*)d(\d+)\s*([A-Za-z])?/);
+        weapons.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '', pot: 0, str: '', runes: [] });
+        stowedArms = true;
+      } else if (e._type === 'armor') {
+        const on = !cont && !!e._equipped;
+        armor.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'light', worn: on && !st.armorStowed,
+          pot: on ? int(st.armorPotency) : 0, res: on ? (RES[int(st.armorResilient)] || '') : '', runes: [] });
+        if (cont) stowedArms = true;
       } else if (e._type === 'shield') {
-        armor.push({ name, qty: int(e.qty) || 1, prof: 'shield', worn: !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: [] });
+        armor.push({ name, qty: int(e.qty) || 1, prof: 'shield', worn: !cont && !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: [] });
+        if (cont) stowedArms = true;
       } else {
-        gear.push({ name, qty: int(e.qty) || 1, invested: !!e._invested });
+        gear.push({ name, qty: int(e.qty) || 1, invested: !cont && !!e._invested, container: cont });
       }
+    };
+    (st.equip || []).forEach(e => { if (e && e._type === 'weapon') return; putEquip(e, null); });   // 무기는 무기 탭 카드에서 처리
+    // 보관 용기: 이름이 장비 목록에 있으면 그 물건으로, 없으면 같은 이름의 빈 용기로 들어간다
+    (st.containers || []).forEach((c, ci) => {
+      if (!c) return;
+      const key = 'pf-container-' + (ci + 1);
+      containers.push({ key, name: itemEn({ name: c.name }) || String(c.name || '').trim() || 'Backpack', ignoreBulk: !!c.ignoreBulk });
+      (c.items || []).forEach(e => putEquip(e, key));
     });
-    if ((st.containers || []).length) warn.push('가방 안에 넣은 구성은 내보내지 않습니다. 아이템은 모두 꺼낸 상태로 들어갑니다.');
-    if ((st.pets || []).length) warn.push('동료·사역마는 내보내지 않습니다.');
-    if ((st.formulas || []).length) warn.push('제조식은 내보내지 않습니다.');
+    if (stowedArms) warn.push('가방 안에 넣은 무기·갑옷·방패는 꺼낸 상태로 들어갑니다(들거나 입지는 않은 상태).');
+    // 사역마: 이름과 고른 능력. 동물 동료는 Pathmuncher만으로는 들어가지 않는다
+    const familiars = [];
+    (st.pets || []).forEach(p => {
+      if (!p) return;
+      if (!p.isFamiliar) { warn.push('동물 동료는 내보내지 않습니다: ' + (p.name || '')); return; }
+      const ab = [];
+      const FA = (typeof FAMILIAR_ABILITIES !== 'undefined') ? FAMILIAR_ABILITIES : [];
+      const abEn = (id, nm) => { const a = FA.find(x => x.id === id); let info = null; try { info = (typeof PF2eClass !== 'undefined' && PF2eClass.familiarAbility) ? PF2eClass.familiarAbility(id) : null; } catch (e2) {}
+        return (a && a.en) || (info && (info.name_en || info.en)) || enOf(nm) || ''; };
+      if (p.patronAbility) { const n = abEn(p.patronAbility.slug, p.patronAbility.name); if (n) ab.push(n); }
+      (p.featGrantedAbilities || []).forEach(g => { const n = abEn(g.slug, g.name); if (n) ab.push(n); });
+      (p.familiarAbilities || []).forEach(id => { const n = abEn(id, ''); if (n) ab.push(n); else warn.push('영문명을 찾지 못한 사역마 능력: ' + id); });
+      familiars.push({ name: String(p.name || '').replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim(), abilities: ab.filter((x, i, all) => all.indexOf(x) === i) });
+    });
+    // 제조법
+    const formulas = [];
+    (st.formulas || []).forEach(f => {
+      if (!f || !f.name) return;
+      const n = itemEn({ name: f.name });
+      if (n) { if (!formulas.includes(n)) formulas.push(n); } else warn.push('영문명을 찾지 못한 제조법: ' + f.name);
+    });
 
     // 주문
     const casting = { tradition: '', type: '', perDay: [], spells: {}, prepared: {}, focus: { cantrips: [], spells: [] }, innate: [], focusPoints: int(val('fp-max')) };
@@ -235,14 +280,14 @@
       divineFont: st.divineFont || null, sanctification: st.sanctification || null,
       featureChoices: Object.keys(st.classFeatureChoices || {}).map(k => st.classFeatureChoices[k]).filter(Boolean)
         .concat(st.championBlessing ? [st.championBlessing] : []).concat(st.bloodlineExemplar ? [st.bloodlineExemplar] : []),
-      chosenFeatures,
+      chosenFeatures, choiceAnswers,
       size: st.size || '', keyAbility, abilities,
       boosts: { ancFixed: b.ancFixed || [], ancFree: b.ancFree || [], ancFlaw: b.ancFlaw || [], bg: b.bg || [], cls: b.cls || null,
         levels: { 1: b.lv1 || [], 5: b.lv5 || [], 10: b.lv10 || [], 15: b.lv15 || [], 20: b.lv20 || [] } },
       hpMax: int(val('hp-max')), speed: int(val('speed')),
       profs, skills, lores, feats, granted,
       languages: (st.languages || []).slice(),
-      weapons, armor, gear,
+      weapons, armor, gear, containers, familiars, formulas,
       money: { pp: int(cur.pp), gp: int(cur.gp), sp: int(cur.sp), cp: int(cur.cp) },
       casting, warnings: warn,
     };
@@ -276,7 +321,7 @@
     Object.assign(prof, s.skills);
 
     const feats = s.feats.map(f => {
-      const row = [f.name, choiceLabel(f.choice), f.type, f.level];
+      const row = [f.name, f.extra != null ? f.extra : choiceLabel(f.choice), f.type, f.level];
       if (f.type !== 'Awarded Feat') {
         const who = f.type === 'Ancestry Feat' ? (s.ancestry ? s.ancestry.en : 'Ancestry') : f.type === 'Class Feat' || f.type === 'Archetype Feat' ? (s.cls ? s.cls.en : 'Class') : f.type.replace(' Feat', '');
         row.push(who + ' Feat ' + f.level, 'standardChoice', null);
@@ -296,6 +341,7 @@
     if (s.sanctification) specials.push(s.sanctification === 'holy' ? 'Holy' : 'Unholy');
     (s.featureChoices || []).forEach(c => { const l = choiceLabel(c); if (l && !specials.includes(l)) specials.push(l); });
     (s.chosenFeatures || []).forEach(l => { if (l && !specials.includes(l)) specials.push(l); });
+    { const had = specials.slice(), seen = {}; (s.choiceAnswers || []).forEach(l => { if (!l) return; seen[l] = (seen[l] || 0) + 1; if (seen[l] > 1 || !had.includes(l)) specials.push(l); }); }
 
     const casters = [];
     const lists = (map) => Object.keys(map).map(k => ({ spellLevel: int(k), list: map[k].slice() })).sort((a, b) => a.spellLevel - b.spellLevel);
@@ -337,14 +383,15 @@
       proficiencies: prof, mods: {},
       feats, specials,
       lores: s.lores.map(l => [l.name, l.rank]),
-      equipmentContainers: {},
-      equipment: s.gear.map(e => e.invested ? [e.name, e.qty, 'Invested'] : [e.name, e.qty]),
+      equipmentContainers: Object.fromEntries((s.containers || []).map(c => [c.key, { containerName: c.name, bagOfHolding: !!c.ignoreBulk, backpack: /backpack/i.test(c.name) }])),
+      equipment: s.gear.map(e => e.container ? [e.name, e.qty, e.container] : e.invested ? [e.name, e.qty, 'Invested'] : [e.name, e.qty]),
       specificProficiencies: { trained: [], expert: [], master: [], legendary: [] },
       weapons: s.weapons.map(w => ({ name: w.name, qty: w.qty, prof: w.prof, die: w.die, pot: w.pot, str: w.str, mat: null, display: w.name, runes: w.runes, damageType: w.damageType, extraDamage: [], increasedDice: false, isInventor: false })),
       money: s.money,
       armor: s.armor.map(a => ({ name: a.name, qty: a.qty, prof: a.prof, pot: a.pot, res: a.res, mat: null, display: a.name, worn: a.worn, runes: a.runes })),
       spellCasters: casters, focusPoints: s.casting.focusPoints, focus,
-      formula: [], pets: [], familiars: [],
+      formula: (s.formulas || []).length ? [{ type: 'other', known: s.formulas.slice() }] : [],
+      pets: [], familiars: (s.familiars || []).map(f => ({ type: 'Familiar', name: f.name ? 'Familiar (' + f.name + ')' : 'Familiar', specific: null, abilities: f.abilities.slice() })),
     };
   }
 
