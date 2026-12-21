@@ -198,7 +198,7 @@ const DiceRoller = (() => {
     card.innerHTML = `
       <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
         <h3 style="margin:0;color:var(--gold);font-size:14px">${labelText(opts.label)}</h3>
-        <button id="brm-x" style="background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px">✕</button>
+        <button id="brm-x" style="background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px">×</button>
       </div>
       <div style="padding:12px 16px;overflow-y:auto;flex:1">
         ${bodyHtml}
@@ -213,7 +213,7 @@ const DiceRoller = (() => {
       </div>
       <div style="padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end">
         <button id="brm-cancel" style="padding:8px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);cursor:pointer">취소</button>
-        <button id="brm-roll" style="padding:8px 16px;background:var(--gold);border:none;border-radius:4px;color:#000;font-weight:600;cursor:pointer">🎲 굴리기</button>
+        <button id="brm-roll" style="padding:8px 16px;background:var(--gold);border:none;border-radius:4px;color:#000;font-weight:600;cursor:pointer"><pf-icon name=die></pf-icon> 굴리기</button>
       </div>
     `;
     overlay.appendChild(card);
@@ -378,8 +378,8 @@ const DiceRoller = (() => {
     if (pool.length > 0) {
       html += `<div class="dice-pool-info">
         <span class="dice-pool-label">${poolLabel()}</span>
-        <button class="dice-roll-btn" onclick="DiceRoller.rollPool()">🎲 굴리기!</button>
-        <button class="dice-clear-btn" onclick="DiceRoller.clearPool()">✕</button>
+        <button class="dice-roll-btn" onclick="DiceRoller.rollPool()"><pf-icon name=die></pf-icon> 굴리기!</button>
+        <button class="dice-clear-btn" onclick="DiceRoller.clearPool()">×</button>
       </div>`;
     }
 
@@ -387,7 +387,7 @@ const DiceRoller = (() => {
     html += `<div class="dice-quick">
       <button class="dice-quick-btn" onclick="DiceRoller.rollAdvDis(false)" style="font-size:10px">유리 2d20↑</button>
       <button class="dice-quick-btn" onclick="DiceRoller.rollAdvDis(true)" style="font-size:10px">불리 2d20↓</button>
-      <button class="dice-quick-btn dice-log-toggle ${logOpen?'active':''}" onclick="DiceRoller.toggleLog()">📜 기록</button>
+      <button class="dice-quick-btn dice-log-toggle ${logOpen?'active':''}" onclick="DiceRoller.toggleLog()"><pf-icon name=scroll></pf-icon> 기록</button>
     </div>`;
 
     body.innerHTML = html;
@@ -469,7 +469,7 @@ const DiceRoller = (() => {
         const label = statEl.querySelector('.stat-label')?.textContent || '';
         const card = statEl.closest('.weapon-card');
         const nameEl = card?.querySelector('.weapon-card-name');
-        const wpName = nameEl?.textContent?.replace(/[⚔\s파손된\s]/g,'').trim().split('[')[0].trim() || '무기';
+        const wpName = nameEl?.textContent?.replace(/[\s파손된]/g,'').trim().split('[')[0].trim() || '무기';
 
         if (label.includes('명중')) {
           e.stopPropagation();
@@ -505,10 +505,10 @@ const DiceRoller = (() => {
       if (!_isFormEl) {
         const statRow = e.target.closest('.stat-row');
         if (statRow) {
-          const v = statRow.querySelector('#val-fort,#val-ref,#val-will,#val-perc,#val-classdc');
+          const v = statRow.querySelector('#val-fort,#val-ref,#val-will,#val-perc,#mobile-perception,#val-classdc');
           if (v && typeof openProfInfo === 'function') {
             const map = { 'val-fort': ['save', 'fort'], 'val-ref': ['save', 'ref'], 'val-will': ['save', 'will'],
-                          'val-perc': ['perc', 'perc'], 'val-classdc': ['classdc', 'classdc'] };
+                          'val-perc': ['perc', 'perc'], 'mobile-perception': ['perc','perc'], 'val-classdc': ['classdc', 'classdc'] };
             const [kind, sid] = map[v.id];
             openProfInfo(kind, sid);
             return;
@@ -543,7 +543,7 @@ const DiceRoller = (() => {
     // FAB 버튼
     const fab = document.createElement('button');
     fab.id = 'dice-fab';
-    fab.innerHTML = '🎲';
+    fab.innerHTML = '<pf-icon name=die></pf-icon>';
     fab.title = '주사위 굴리기';
     fab.onclick = toggleTray;
     document.body.appendChild(fab);
@@ -553,8 +553,8 @@ const DiceRoller = (() => {
     tray.id = 'dice-tray';
     tray.innerHTML = `
       <div class="dice-tray-header">
-        <span>🎲 주사위</span>
-        <button class="dice-tray-close" onclick="DiceRoller.toggleTray()">✕</button>
+        <span><pf-icon name=die></pf-icon> 주사위</span>
+        <button class="dice-tray-close" onclick="DiceRoller.toggleTray()">×</button>
       </div>
       <div id="dice-tray-body"></div>
       <div id="dice-log-panel"></div>
@@ -589,7 +589,7 @@ const DiceRoller = (() => {
     const modStr = data.modifier ? ` ${fmtMod(data.modifier)}` : '';
 
     toast.innerHTML = `
-      <div class="dice-toast-who">🎲 ${data.characterName || '???'}</div>
+      <div class="dice-toast-who"><pf-icon name=die></pf-icon> ${data.characterName || '???'}</div>
       <div class="dice-toast-header">
         <span class="dice-toast-label">${labelText(data.label || '')}</span>
         <span class="dice-toast-total">${data.total}</span>

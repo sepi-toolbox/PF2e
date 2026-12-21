@@ -1,0 +1,324 @@
+/* Pathforge 플레이어 시트. 영역 배치와 탭 순서는 player-layout / mobile-sheet가 관리한다. */
+:root {
+  --vellum:#f8efd9;
+  --vellum-low:#ebdaba;
+  --rule:#b49560;
+  --fine:rgba(115,78,31,.28);
+  --gilt:#e4c482;
+  --wine:#681917;
+  --dark-wine:#40100f;
+  --leather:#511010 url("data/fvtt-assets/sheet/red_bg.webp") repeat;
+  --face:linear-gradient(105deg,#faf2de,#f1e4c8);
+  --bead:inset 0 0 0 1px #fff8e8aa,0 1px 1px #5b36121c;
+  --title-face:Eczar,'AppleMyungjo','Batang',serif;
+  --badge:polygon(50% 0,96% 16%,96% 71%,50% 100%,4% 71%,4% 16%);
+}
+#header,.app-header {border-top:0;border-bottom:3px double var(--gilt);box-shadow:0 2px 5px #5132162a}
+#header .app-brand,#lobby-header .app-brand {font:600 18px/1.25 Eczar,serif;color:#f1d38c;letter-spacing:.01em}
+#header #sheet-caption {font-size:14px;letter-spacing:.02em}
+#header #hdr-gear,.app-header .hdr-gear-btn {background:transparent;color:#f2d99f;border:none}
+#header #hdr-gear pf-icon,.app-header .hdr-gear-btn pf-icon {width:21px;height:21px;--inlay:var(--wine)}
+#header #save-status {color:#f2d99f!important}
+/* 빌드는 낱장의 목록, 성장 단계는 금박 띠와 남은 횟수 표식 */
+#app-layout #sidebar {background:#e1cfa9;border-right:1px solid var(--rule);box-shadow:inset -3px 0 0 #f6e9cb}
+#app-layout .growth-core-section {background:var(--face);border:1px solid var(--rule);box-shadow:var(--bead)}
+#app-layout #sidebar .growth-slot,#app-layout #about-deity .growth-slot {
+  min-height:50px;background:var(--face);box-shadow:none;border:0;border-bottom:1px solid var(--fine);border-radius:0;
+  margin:0;padding:7px 8px;gap:10px;position:relative;
+}
+#app-layout #sidebar .growth-slot:hover,#app-layout #about-deity .growth-slot:hover {background:#fff6de;box-shadow:inset 3px 0 var(--accent)}
+#app-layout #sidebar .growth-slot:not(.filled):not(.gcf-box) {background:#f1dfb8;box-shadow:inset 3px 0 var(--accent)}
+#app-layout .growth-slot .growth-slot-icon {
+  width:34px;height:34px;flex:none;border-radius:2px;background:#ebd5a8;border:1px solid var(--rule);
+  box-shadow:0 0 0 2px #fff6dd,0 0 0 3px var(--fine);color:var(--accent);--inlay:#f6e6bf;
+}
+#app-layout .growth-slot-icon .slot-img {border-radius:1px}
+#app-layout .growth-slot .growth-slot-body {min-width:0;line-height:1.3}
+#app-layout #sidebar .growth-slot-label,#about-deity .growth-slot-label {color:#765029;font-size:11px;font-weight:650}
+#app-layout .growth-slot-label small,#app-layout .gcf-fen {color:#816a49;font-size:10px;letter-spacing:.035em}
+#app-layout #sidebar .growth-slot-value {font-size:13px;line-height:1.4;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+#app-layout #sidebar .growth-slot-value .pf-en {font-size:.86em;color:#665539;font-weight:400}
+#app-layout #sidebar .growth-slot:not(.filled) .growth-slot-value {color:var(--wine)}
+#app-layout .growth-slot button.spell-del {font-size:14px;color:#845c36}
+#app-layout #sidebar .growth-level-header {
+  background:var(--leather);font:700 14px/1.4 var(--title-face);letter-spacing:.04em;color:#ffefca;
+  border:1px solid #885127;border-radius:0;box-shadow:inset 0 1px #bc8c4b,inset 0 -1px #bc8c4b;
+  padding:6px 12px;margin:11px 0 0;display:flex;justify-content:center;gap:12px;
+}
+#app-layout #sidebar .growth-level-header:before,#app-layout #sidebar .growth-level-header:after {
+  content:'';height:1px;background:linear-gradient(90deg,transparent,#d7ae68);flex:1
+}
+#app-layout #sidebar .growth-level-header:after {transform:scaleX(-1)}
+#app-layout .growth-gear-row {display:flex;gap:0;margin:0;background:#ead9b5;border:1px solid var(--rule);border-top:0}
+#app-layout .growth-gear-row .growth-gear {
+  border:0;border-radius:0;border-right:1px solid var(--fine);background:transparent;
+  flex:1 1 30%;min-height:66px;max-width:100%;padding:6px 1px;gap:4px;justify-content:center;align-items:center
+}
+#app-layout .growth-gear-row .growth-gear:last-child {border-right:0}
+#app-layout .growth-gear-row .growth-gear:hover {background:#f6e9ca}
+#app-layout .growth-gear .growth-gear-circle {
+  border:0;clip-path:var(--badge);width:25px;height:27px;background:var(--wine);margin:0;box-shadow:none
+}
+#app-layout .growth-gear .growth-gear-circle:before {content:none}
+#app-layout .growth-gear.filled .growth-gear-circle {background:#77532a}
+#app-layout .growth-gear .growth-gear-num {font:700 15px/1 Eczar,serif;color:#fff0ce}
+#app-layout .growth-gear .growth-gear-label {font-size:11px;color:#412813;font-weight:650;order:0}
+#app-layout .growth-gear-label .en {display:none}
+#app-layout .growth-gear-label .growth-gear-sub {font-size:10px;display:inline;margin-left:3px}
+#app-layout #sidebar .growth-slot.gcf-box {min-height:37px;padding:6px 8px;background:#eadcbc}
+#app-layout #sidebar .growth-slot.gcf-box .gcf-fic {border-radius:2px;background:transparent;border:0}
+#app-layout .gcf-fic img {border-radius:2px}
+#app-layout .gcf-fname {font-size:12px;color:#562219}
+/* 탭과 도구 */
+#app-layout #right-tabs {background:var(--leather);border-bottom:2px solid #af8549;gap:0;padding:0;box-shadow:inset 0 1px #b9955d}
+#app-layout #right-tabs .tab {border:0;border-right:1px solid #e0b76a44;border-radius:0;color:#f9edcd;font-weight:600;background:transparent;--inlay:#af794b;padding-block:11px;position:relative}
+#app-layout #right-tabs .tab.active {background:var(--vellum);color:var(--accent);--inlay:#d8b168;box-shadow:inset 0 3px #b68841}
+#app-layout #right-tabs .tab:not(.active):hover {background:#ffffff19}
+#app-layout #right-tabs .tab pf-icon {width:19px;height:19px;vertical-align:middle}
+#app-layout #right-content {background:rgba(239,224,192,.23)}
+#app-layout .box,#app-layout .weapon-top,#app-layout .weapon-card {
+  background:var(--face);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--bead)
+}
+#app-layout .box-title,.weapon-nat-h,.gear-heading {letter-spacing:.02em;font-weight:700;color:var(--wine)}
+#app-layout :is(.sheet-tools button,.wtop-btn,#plan-toggle,.weapon-btn,#gear-tools button,#mobile-equip-add button,#sheet-vitals .box-title .btn),#modal-overlay .modal-footer .btn {
+  border:1px solid #987642;background:linear-gradient(#f9efd5,#e5ce9f);color:#472d18;
+  font-family:inherit;border-radius:2px;box-shadow:inset 0 0 0 1px #fff6dcaa,0 1px 1px #54300824;
+  font-weight:600;letter-spacing:0;text-shadow:none;cursor:pointer;
+}
+#app-layout :is(.sheet-tools button,.wtop-btn,#plan-toggle,.weapon-btn,#gear-tools button,#mobile-equip-add button):hover {background:#fff5d9;color:var(--accent);border-color:var(--accent)}
+#app-layout :is(.wtop-btn:first-child,.weapon-btn.wb-roll,#gear-tools button:first-child,#mobile-equip-add button:first-child),
+#modal-overlay .modal-footer .btn.btn-confirm,#modal-overlay .modal-footer #pc-apply:enabled {
+  background:var(--leather);color:#fff0c9;--inlay:#bd9251;border-color:#5d1810;box-shadow:inset 0 0 0 1px #bc874aba
+}
+#app-layout :is(.weapon-btn.wb-roll,.wtop-btn:first-child):hover {filter:brightness(1.28)}
+#app-layout .sheet-tools button {font-size:13px}
+#app-layout .sheet-tools button pf-icon {width:18px;height:18px;color:var(--wine);vertical-align:-4px}
+#app-layout #sheet-toggles .chip-sel {background:transparent;color:#492f1f;border:none;border-radius:0;padding:4px;gap:5px}
+#sheet-toggles .chip-sel:before {content:'';width:11px;height:11px;display:inline-block;border:1px solid #987747;background:#f7edd4;flex:none}
+#app-layout #sheet-toggles .chip-sel.active {color:var(--wine);font-weight:700}
+#sheet-toggles .chip-sel.active:before {background:var(--wine);box-shadow:inset 0 0 0 2px #fff2cf}
+#sheet-toggles .chip-sel.active pf-icon {display:none}
+/* 캐릭터 요약과 숙련 */
+#sheet-summary {border-bottom:1px solid var(--rule);background:#e4d2a9}
+#app-layout #sheet-identity input:not([type=hidden]) {background:transparent!important;border:none!important;border-bottom:1px solid var(--rule)!important;border-radius:0;color:var(--wine)!important}
+#app-layout #sheet-identity input:focus {background:#fff6d9!important}
+#app-layout #sheet-identity #f-name {font-size:17px!important}
+#app-layout #sheet-identity #char-portrait {border-radius:3px!important;border:1px solid var(--rule)!important;background-color:var(--vellum-low)!important}
+#sheet-identity .sheet-fields label {color:#76502a!important;font-weight:600}
+#app-layout #sheet-identity .attr-score {font:700 19px/1.22 Eczar,serif;color:#531816}
+#app-layout .hp-gauge-bar,#app-layout .shield-gauge-bar {border:1px solid #614023;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px #fff2ca}
+#app-layout .hp-gauge-fill,#app-layout .shield-gauge-fill {border-radius:0;box-shadow:inset 0 1px #fff6, inset 0 -2px #0002}
+#app-layout .hp-gauge-text {text-shadow:0 1px 2px #160c01b0;letter-spacing:.02em}
+#app-layout .hero-star {background:#f7e8c3;transform:rotate(45deg) scale(.8);border-radius:1px;border:2px solid #926f3d;box-shadow:inset 0 0 0 2px #f7e8c3}
+#app-layout .hero-star.filled {background:var(--accent)}
+#app-layout #sheet-checks {background:#f4e7c9;border-color:var(--rule)}
+#app-layout #sheet-checks .box {background:transparent;border:none;box-shadow:none}
+#app-layout #sheet-checks .pbr,#panel-skills .skill-row {border-bottom:1px solid #8d6a3c2b}
+#sheet-checks .pbr:nth-child(even) {background:#ab783510}
+#app-layout .pbr .prof-rank-badge {border:0;border-radius:0;clip-path:var(--badge);color:#ffefd0;background:#958267;font-size:10px}
+#app-layout .prof-rank-badge.trained {background:#355a40}
+#app-layout .prof-rank-badge.expert {background:#27465a}
+#app-layout .prof-rank-badge.master {background:#613450}
+#app-layout .prof-rank-badge.legendary {background:#845520}
+#app-layout .pbr .quick-check {background:#77552e}
+#app-layout .pbr .quick-check:hover {background:var(--wine)}
+#app-layout .teml-scale {gap:1px}
+:is(#app-layout,#modal-overlay) .teml-scale .teml-c,#app-layout .spell-teml .teml {border:1px solid #c3a574;background:#eee0bd;color:#725431;border-radius:1px;font-family:Eczar,serif;box-shadow:none}
+:is(#app-layout,#modal-overlay) .teml-scale .teml-c.on,#app-layout .spell-teml .teml.on {background:var(--wine);color:#ffe9bc;border-color:#7e321b}
+#app-layout .wp-pill .teml-scale :is(.teml-c.on),#app-layout .wp-pill .teml-scale:not(:has(.on)):before {
+  clip-path:var(--badge);width:25px;height:27px;border:none;border-radius:0;font-size:14px;font-weight:600
+}
+#app-layout .wp-pill .teml-scale:not(:has(.on)):before {background:#806c4d;color:#fff1d0}
+#app-layout .wp-pill+.wp-pill {border-left:1px solid var(--fine);border-radius:0}
+#app-layout .weapon-prof-row {gap:0}
+#app-layout #right-content .weapon-top {background:var(--face);border-radius:1px;border-color:var(--rule)}
+/* 무기와 방어구 */
+#app-layout .weapon-card {border:1px solid #936f37;border-radius:2px;margin-top:12px}
+#app-layout .weapon-card-body {padding:0 14px 10px}
+#app-layout .weapon-card-name {
+  margin:0 -14px 8px;padding:7px 12px;background:var(--leather);color:#fff1cc;
+  font:700 17px/1.35 var(--title-face);gap:9px;border-bottom:2px solid var(--rule);
+}
+#app-layout .weapon-card-name .item-icon {width:30px;height:30px;border:1px solid var(--gilt);border-radius:2px;box-shadow:0 0 0 2px #38100e}
+#app-layout .weapon-card-name>span:not(.prof-rank-badge) {font:500 12px/1.3 sans-serif!important;color:#eacc96!important;margin:0!important}
+#app-layout .weapon-card-name:hover {color:white}
+#app-layout .weapon-card-traits {margin:3px 0 6px}
+#app-layout .trait-tag {background:#ddc798;color:#4a2b15;border:0;border-left:2px solid #976937;border-radius:0;padding:2px 6px;font-size:11px}
+#app-layout .weapon-stat-row {margin-top:5px}
+#app-layout .weapon-stat {gap:9px;align-items:center}
+#app-layout .weapon-stat .stat-label {font-size:12px;font-weight:650;color:#725027;min-width:28px}
+#app-layout .weapon-stat .stat-val {font-size:18px;font-weight:700}
+#app-layout .weapon-stat .stat-val.dmg {font-size:15px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+#app-layout .weapon-card .stat-break {background:#f1e1bd;padding:5px 9px;gap:9px;border-inline:1px solid var(--fine)}
+#app-layout .weapon-card .sb-l {font-size:11px}
+#app-layout .weapon-card .sb-v {font-size:14px}
+#app-layout .weapon-card-header {background:#e2cda5;padding:6px 10px;gap:5px;border-color:var(--rule)}
+#app-layout .weapon-card-header .weapon-btn {padding:5px 12px;min-height:30px;font-size:12px}
+#app-layout .weapon-btn.danger {background:transparent;color:var(--red);box-shadow:none;border-color:transparent}
+#app-layout .weapon-nat-h {display:flex;gap:9px;align-items:center;margin:16px 0 0;font-size:13px}
+#app-layout .weapon-nat-h:after {content:'';height:1px;flex:1;background:var(--rule)}
+#app-layout .weapon-nat .weapon-card-name {background:#e4cfaa;color:#4b2812;border-color:#b89865;border-bottom-width:1px}
+#app-layout .weapon-nat .weapon-card-name>span.wc-flag {color:var(--text2)!important}
+@media(min-width:1151px) {
+  #app-layout #right-tabs .tab {padding-inline:clamp(9px,1vw,18px);flex:1;display:flex;align-items:center;justify-content:center}
+  #app-layout #right-tabs .tab-mobile-only {display:none}
+}
+#app-layout .weapon-stat .stat-val {width:auto;min-width:0;max-width:100%;text-align:left}
+#app-layout .weapon-stat-dmg {max-width:100%;white-space:normal}
+#app-layout .weapon-card-header .weapon-btn.wb-roll,#app-layout #gear-tools button:first-child,#app-layout #mobile-equip-add button:first-child {
+  background:var(--leather);color:#ffefca;--inlay:#bca26b;border-color:#642316;box-shadow:inset 0 0 0 1px #bc874aba
+}
+#app-layout #sidebar .growth-slot-icon:has(img) {background:#251c17}
+#app-layout #sidebar .growth-slot.filled .growth-slot-value {line-height:1.32}
+#app-layout .pf-en {font-size:11px;font-weight:400;line-height:1.25;color:var(--text2)}
+#app-layout .pf-en .action-glyph {white-space:nowrap}
+#app-layout .growth-slot .action-glyph {display:inline}
+#sheet-vitals .sheet-saves .pbr {border-bottom:none}
+@media(max-width:900px) {
+ #header #hdr-brand:has(+ #sheet-caption:not(:empty)){font-size:0}
+ #app-layout #right-tabs .tab {padding:10px 11px;min-width:clamp(56px,16vw,86px)}
+ #app-layout #sidebar .growth-slot {min-height:57px;padding:8px 10px}
+ #app-layout #sidebar .growth-slot-value {font-size:15px}
+ #app-layout #sidebar .growth-slot.gcf-box {min-height:45px}
+ #app-layout .growth-gear-row .growth-gear {min-height:69px}
+ #app-layout .growth-gear .growth-gear-label {font-size:12px}
+ #app-layout .weapon-card .stat-break {padding:3px 4px;gap:3px}
+ #app-layout .weapon-card .sb-l {font-size:10px}
+ #app-layout .weapon-card .sb-v {font-size:12px}
+ #app-layout .weapon-card-body {padding:0 8px 9px}
+ #app-layout .weapon-card-name {margin:0 -8px 6px;padding:6px 9px;font-size:16px}
+ #app-layout .weapon-stat-row {gap:4px}
+ #app-layout .weapon-card-header {padding:5px;gap:4px;flex-wrap:wrap}
+ #app-layout .weapon-card-header .weapon-btn {padding:4px 6px;min-height:36px;font-size:12px}
+ #app-layout .wp-pill .teml-c {width:24px;height:26px}
+ #app-layout .weapon-stat .stat-val {font-size:16px}
+ #app-layout .weapon-stat .stat-val.dmg {font-size:14px}
+}
+
+/* 공통 명령 단추와 구분선 */
+#app-layout #right-content :is(.weapon-btn.wb-roll,#mobile-equip-add button:first-child,#gear-tools button:first-child,.wtop-btn:first-child) {
+  background:var(--leather);color:#ffefca;--inlay:#cb9f5c;border-color:#642316;box-shadow:inset 0 0 0 1px #bc874aba;
+}
+#app-layout .defense-card .weapon-stat-row {gap:10px 16px}
+#app-layout .defense-card .weapon-stat {gap:5px}
+#app-layout .weapon-card-name .prof-rank-badge {clip-path:var(--badge);color:var(--wine);background:#efd297;border:none;width:20px;height:22px}
+#app-layout .defense-card .weapon-stat .stat-label {min-width:auto}
+#app-layout .defense-card .weapon-stat .stat-val {font-size:15px}
+#app-layout #right-content :is(.add-btn,.spell-bonus-btn,.bag-edit button,#restore-slots),#mobile-container form button {
+  background:var(--face);border:1px solid var(--rule);border-radius:2px;color:var(--wine);font-weight:650;box-shadow:var(--bead)
+}
+#app-layout #right-content .add-btn:hover {background:#fff5d7}
+#app-layout #right-content :is(.sheet-band,.gear-heading,#container-list .spell-rank-header),
+#app-layout #sheet-identity .attr-name:not(:only-child) {
+  font-family:var(--title-face);letter-spacing:.02em
+}
+#app-layout #right-content :is(.sheet-band,.gear-heading,#container-list .spell-rank-header) {
+  background:var(--leather);color:#ffedc7;border:0;border-block:1px solid var(--rule);border-radius:0;
+  font-size:15px;font-weight:700;line-height:1.5;padding:5px 10px;box-shadow:inset 0 0 0 1px #e6cb8738
+}
+#app-layout #right-content .sheet-band {margin:8px 0 0}
+#app-layout #right-content .sheet-band:first-child {margin-top:0}
+#app-layout #panel-about :is(.box-title,.stat-label) {letter-spacing:.015em}
+#app-layout #panel-about .box-title button,#app-layout #lore-section .btn {
+  font-size:12px;font-weight:600;line-height:1.5;border:1px solid var(--rule);color:var(--wine);background:var(--vellum);border-radius:2px
+}
+#app-layout :is(textarea,#f-notes) {background:#fcf1d8;border:1px solid var(--rule);border-radius:1px;padding:9px;line-height:1.7}
+#app-layout :is(#panel-actions,#panel-feats) .item-icon,#app-layout .equip-card-fig img {border-radius:2px;border:1px solid var(--rule)}
+/* 장비 목록과 수량 조절 */
+#app-layout #panel-equip .equip-card {
+  background:var(--face);padding:8px 7px;border-radius:0;border:0;border-bottom:1px solid var(--fine);margin:0
+}
+#app-layout #panel-equip .equip-card.held {box-shadow:inset 3px 0 var(--accent)}
+#app-layout #panel-equip .equip-card.equip-open {background:#ffedc2}
+#app-layout #panel-equip .equip-card-name {font-size:14px;font-weight:650}
+#app-layout .equip-card .equip-tag {border:none;border-radius:0;background:none;color:var(--text2);font-size:11px;padding:0 4px}
+#app-layout .equip-card .equip-tag.hold {border-right:1px solid var(--rule);color:var(--wine)}
+#app-layout #panel-equip .equip-qty {display:inline-flex;align-items:center;gap:0;border:1px solid var(--rule);border-radius:2px;overflow:hidden;background:var(--vellum)}
+#app-layout #panel-equip .equip-qty b {min-width:23px;text-align:center;padding-inline:2px;font-size:13px;font-weight:650}
+#app-layout #panel-equip :is(.qty-btn,.chip-sel) {border:1px solid var(--rule);border-radius:2px;background:#ead7ae;color:var(--wine);font-size:12px}
+#app-layout #panel-equip .equip-qty .qty-btn {border:0;width:27px;min-height:28px;font-size:16px}
+#app-layout #panel-equip .equip-qty .qty-btn:hover {background:#dfc590}
+#app-layout #mobile-gear-print {border-radius:3px;box-shadow:var(--bead);background:var(--leather)}
+#app-layout .currency-chip:focus-within {outline:2px solid var(--accent)}
+#app-layout #container-list .spell-slot-row {background:var(--face);border-bottom:1px solid var(--fine)}
+#app-layout #panel-equip .bulk-inline {border-block:1px solid var(--fine);padding:6px 1px;background:#ead8b4}
+#app-layout .spell-subtabs {background:var(--vellum-low);border-bottom:1px solid var(--rule);gap:0}
+#app-layout .spell-subtab {border:0;border-right:1px solid var(--fine);border-radius:0;font-weight:600;padding:9px 14px}
+#app-layout .spell-subtab.active {background:var(--vellum);color:var(--wine);box-shadow:inset 0 -3px var(--wine)}
+/* 주문과 동료 */
+#app-layout .spell-header-bar {background:var(--face);border:1px solid var(--rule);box-shadow:var(--bead);border-radius:1px}
+#app-layout .spell-header-dc {font-size:16px;font-weight:700;color:var(--wine)}
+#app-layout #panel-spells :is(.spell-entry,.ritual-row,.spell-slot-row,.spell-rank-section) {
+  border:0;border-radius:0;background:var(--face);border-bottom:1px solid var(--fine);box-shadow:none
+}
+#app-layout #panel-spells .spell-rank-header {background:#e5ce9f;border-block:1px solid var(--rule);font-size:14px;color:var(--wine);text-align:left}
+#app-layout .spell-slot-fire {border-radius:1px;transform:rotate(45deg) scale(.8);background:var(--wine);box-shadow:inset 0 0 0 1px #ffdf9e}
+#app-layout .spell-slot-fire.used {background:transparent}
+#app-layout #panel-spells .ritual-top,#app-layout #ritual-list:has(>:only-child:not(.ritual-row)) {background:var(--face);border:1px solid var(--fine)}
+#app-layout .spell-slot-row:hover,#app-layout .ritual-row:hover {background:#ffefc9}
+/* 재주와 행동 */
+#app-layout #panel-feats .feat-entry {
+  border:none!important;border-bottom:1px solid var(--fine)!important;border-radius:0!important;
+  background:var(--face)!important;margin:0;box-shadow:none
+}
+#app-layout #panel-feats .feat-entry:nth-child(even) {background:#efe1c1!important}
+#app-layout #panel-feats .feat-entry.expanded {box-shadow:inset 3px 0 var(--accent)}
+#app-layout #panel-feats .feat-card-header {background:transparent;border:none;padding:8px 10px;gap:8px!important}
+#app-layout #panel-feats .feat-card-header:hover {background:#fff1ca}
+#app-layout #panel-feats .feat-card-header>span:first-child {font-weight:650;line-height:1.4;min-width:0}
+#app-layout #panel-feats .feat-level {clip-path:var(--badge);background:var(--wine);font-size:12px}
+#app-layout #panel-feats .feat-src {padding:0 10px 6px}
+#app-layout #panel-feats .feat-detail {padding:10px 12px;margin:0;line-height:1.65;background:#fff6e185}
+#app-layout #container-list .spell-rank-header {--inlay:#ba8947}
+#app-layout #container-list .spell-rank-header .spell-del {color:#ffedc5;font-size:16px!important;padding:3px 8px}
+/* 선택창 */
+#modal-overlay .modal-footer .btn {text-align:center;justify-content:center}
+#modal-overlay .aopt-acbox {border-radius:2px;border-color:var(--rule);background:#efdfbc}
+#modal-overlay .aopt-pick {border-radius:2px;border-color:var(--rule);background:var(--face)}
+#modal-overlay .aopt-pick:hover {border-color:var(--wine);color:var(--wine)}
+#modal-overlay .modal,.modal-overlay .modal,#gear-menu,.pi-modal,#mobile-container {border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face)}
+#modal-overlay .modal-header,#modal-overlay:has(.picker-apply) .modal-header,.modal-overlay .modal-header {
+  background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55;
+}
+.modal-overlay .modal-header :is(h2,.modal-close,.modal-close-mobile),#modal-overlay .modal-header #modal-title {color:inherit}
+#modal-overlay .modal-list-header,.modal-overlay .modal-footer {background:#e6d2a9;border-color:var(--rule)}
+#modal-overlay #modal-search,#modal-overlay input.modal-search,#modal-overlay #pc-max-level {
+  background:#fff6df;color:var(--text);border-radius:1px;box-shadow:inset 1px 1px 3px #88632c1c;border:1px solid var(--rule)
+}
+#modal-overlay #modal-search:focus {outline:1px solid var(--accent)}
+#modal-overlay #modal-options .opt-row {border-radius:0;border-bottom:1px solid var(--fine);font-family:inherit}
+#modal-overlay #modal-options .opt-row:is(.selected,.expanded) {background:#eddbb5;box-shadow:inset 3px 0 var(--accent);border-left-color:var(--accent)}
+#modal-overlay .opt-row-name {font-size:14px;font-weight:600}
+#modal-overlay .opt-row-icon {border-radius:2px}
+#modal-overlay .modal-detail,#modal-overlay :is(.mobile-choice,.opt-inline-detail,.opt-row-detail) {background:#fbf0d6;line-height:1.65}
+#modal-overlay .modal-detail-title {color:var(--wine);font-weight:700}
+#modal-overlay .modal-footer .btn:disabled {filter:saturate(.45);opacity:.55}
+#gear-menu .gear-sec-head {background:var(--leather);color:#fae8c5;padding:6px 9px;letter-spacing:.05em;font-weight:700}
+#gear-menu .btn.btn-ghost {border:none;border-radius:0;border-bottom:1px solid var(--fine);background:none}
+#gear-menu .btn.btn-ghost:hover {background:#e4cc9d}
+#gear-menu .gear-box {border-radius:2px;background:#ecd8b3}
+/* 로비 */
+#mode-select .mode-card,#mode-select .mode-card.gm-locked {border:1px solid var(--rule);border-radius:2px;box-shadow:inset 0 0 0 3px var(--vellum),inset 0 0 0 4px var(--fine);background:var(--face)}
+#mode-select .mode-card.gm-locked {background:#e6d5b0;box-shadow:inset 0 0 0 3px #e6d5b0,inset 0 0 0 4px var(--fine)}
+#mode-select .mode-card:not(.gm-locked):hover {background:#faecc3;border-color:var(--accent)}
+#mode-select .mode-card-title {font:700 21px/1.35 var(--title-face)}
+@media(max-width:900px) {
+ #app-layout #sheet-identity .attr-box {background:none;border:0;border-bottom:1px solid var(--fine);border-radius:0}
+ #app-layout #sheet-identity .attr-name {background:var(--leather);border-radius:1px}
+ #app-layout #sheet-skills {padding:1px 6px}
+ #app-layout #sheet-skills .skill-row {border-radius:0}
+ #app-layout #sheet-skills .skill-row:nth-child(even) {background:#9f713612}
+ #app-layout #panel-equip .currency-chip,#modal-overlay .modal-currency .modal-currency-item {
+  border-radius:2px;background:var(--face);border:1px solid var(--rim);border-top:4px solid var(--rim);box-shadow:var(--bead);
+  width:23%;height:52px;
+ }
+ #app-layout .spell-subtab {padding:10px 8px}
+ #app-layout #panel-equip .equip-qty .qty-btn {min-height:32px}
+ #app-layout #panel-equip .equip-card-fig {width:34px;height:34px}
+ #app-layout #panel-equip .equip-card-fig img {width:32px;height:32px}
+ #app-layout #panel-equip .equip-card {padding-inline:4px}
+ #app-layout #panel-equip .equip-card-name {font-size:13px}
+ #app-layout #panel-equip .equip-tag {font-size:10px;padding-inline:2px}
+ #app-layout #panel-feats .feat-card-header {min-height:50px}
+ #app-layout #right-content .gear-heading,#app-layout #right-content #container-list .spell-rank-header {text-align:center!important}
+}

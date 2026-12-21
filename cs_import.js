@@ -579,7 +579,7 @@
     const open = sec('아직 고르지 않은 선택 ' + (rep.unanswered || []).length, (rep.unanswered || []).map(x => '<li>' + esc(x) + '</li>'));
     const clean = !miss && !notes && !open;
     ov.innerHTML = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);width:460px;max-width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">'
-      + '<div class="cl-header"><span class="cl-title">Foundry에서 가져오기</span><button class="cl-close" aria-label="닫기" onclick="document.getElementById(\'pfimport-modal\').remove()">✕</button></div>'
+      + '<div class="cl-header"><span class="cl-title">Foundry에서 가져오기</span><button class="cl-close" aria-label="닫기" onclick="document.getElementById(\'pfimport-modal\').remove()">×</button></div>'
       + '<div class="cl-content"><div class="cl-info" style="text-align:left;"><div class="cl-info-thanks" style="margin-top:0;">「' + esc(rep.name) + '」 ' + esc(rep.level) + '레벨을 가져왔습니다.</div>'
       + (sum ? '<div class="cl-info-row">' + esc(sum) + '</div>' : '') + (clean ? '<div class="cl-info-row">옮기지 못한 것이 없습니다.</div>' : '') + '</div>'
       + miss + open + notes + '</div></div>';
@@ -603,7 +603,7 @@
     const curName = ((el('f-name') || {}).value || '').trim();
     const has = !!(state.selectedClass || state.selectedAncestry);
     if (!confirm('Foundry의 「' + spec.name + '」(' + spec.level + '레벨 ' + ((spec.cls && spec.cls.name) || '') + ')을(를) 가져옵니다.\n\n'
-      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' 「' + curName + '」' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 ⚙ 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
+      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' 「' + curName + '」' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
     try { if (typeof _sheetLoadingShow === 'function') _sheetLoadingShow(); } catch (e) {}
     let rep = null;
     try { rep = await apply(json); }

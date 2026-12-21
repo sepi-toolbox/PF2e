@@ -607,11 +607,11 @@ var MapView = (function() {
   let _areaDrag = null;       // 배치 중(러버밴드): {ox,oy(월드 원점), cx,cy(월드 현재), start(스크린)}
   // GM 마스터링 핀 (GM 전용): 5종 이모지 핀 배치 + 메모 편집 — 플레이어엔 안 보임
   const PIN_TYPES = {
-    env:       { emoji: '🌲', label: '환경',  color: '#5aa469' },
-    encounter: { emoji: '⚔️', label: '조우',  color: '#e05a4e' },
-    trap:      { emoji: '🪤', label: '함정',  color: '#e0842a' },
-    treasure:  { emoji: '💰', label: '보물',  color: '#e2b23a' },
-    npc:       { emoji: '👤', label: 'NPC',   color: '#4a90d9' }
+    env:       { icon: 'tree', label: '환경',  color: '#5aa469' },
+    encounter: { icon: 'sword', label: '조우',  color: '#e05a4e' },
+    trap:      { icon: 'trap', label: '함정',  color: '#e0842a' },
+    treasure:  { icon: 'chest', label: '보물',  color: '#e2b23a' },
+    npc:       { icon: 'person', label: 'NPC',   color: '#4a90d9' }
   };
   let _pinTool   = null;      // 선택된 핀 종류(배치 모드): env|encounter|trap|treasure|npc|null
   let _pinMenu   = false;     // 핀 종류 플라이아웃 열림 여부
@@ -1142,9 +1142,8 @@ var MapView = (function() {
     _ctx.beginPath(); _ctx.arc(sx, sy, R, 0, Math.PI * 2);
     _ctx.fillStyle = 'rgba(24,14,12,0.88)'; _ctx.fill();
     _ctx.lineWidth = 2.5; _ctx.strokeStyle = def.color; _ctx.stroke();
-    _ctx.font = '18px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     _ctx.textAlign = 'center'; _ctx.textBaseline = 'middle';
-    _ctx.fillText(def.emoji, sx, sy + 1);
+    PFUI.drawIcon(_ctx, def.icon, sx, sy, 20, def.color);
     if (hasNotes) {                                             // 메모 있음 → 우상단 골드 점
       _ctx.beginPath(); _ctx.arc(sx + R * 0.74, sy - R * 0.74, 4.5, 0, Math.PI * 2);
       _ctx.fillStyle = '#f1c40f'; _ctx.fill();
@@ -1178,7 +1177,7 @@ var MapView = (function() {
   function _syncPinEditorType(type) {
     var def = PIN_TYPES[type] || PIN_TYPES.npc;
     var hd = document.getElementById('pin-ed-head');
-    if (hd) hd.textContent = def.emoji + ' ' + def.label;
+    if (hd) hd.textContent = def.label;
     var row = document.getElementById('pin-ed-types');
     if (row) { var bs = row.querySelectorAll('[data-pt]'); for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-pt') === type); }
   }
@@ -1261,7 +1260,7 @@ var MapView = (function() {
   // 안개 도구 선택: mode(reveal=공개 / recover=제거) + shape(free/rect/circle). 선택 시 안개 자동 활성+그리기 on
   function setFogTool(mode, shape) {
     if (!_effGM() || typeof MapSync === 'undefined') return;
-    if (!_bg.loaded) { alert('먼저 드로어 ✎ 지도 편집에서 배경 이미지를 넣어주세요.'); return; }
+    if (!_bg.loaded) { alert('먼저 드로어 지도 편집에서 배경 이미지를 넣어주세요.'); return; }
     _enableFog();
     _brush.mode = (mode === 'recover') ? 'recover' : 'reveal';
     _brush.shape = (shape === 'rect' || shape === 'circle') ? shape : 'free';
@@ -1612,7 +1611,7 @@ var MapView = (function() {
     MapSync.resizeMapImage(file)
       .then(function(r) { return MapSync.setBackground(r.dataUrl, r.w, r.h); })
       .catch(function(err) { console.error('[MapView upload]', err); alert('배경 업로드 실패: ' + err); })
-      .then(function() { if (_uploadBtn) { _uploadBtn.disabled = false; _uploadBtn.textContent = '🖼 이미지 선택'; } });
+      .then(function() { if (_uploadBtn) { _uploadBtn.disabled = false; _uploadBtn.textContent = '이미지 선택'; } });
   }
 
   // ── 렌더 루프 (dirty-flag + 보간 중 연속 재draw) ──
@@ -2228,10 +2227,10 @@ var MapView = (function() {
       nm.className = 'md-name'; nm.textContent = m.name || '(이름 없음)';
       nm.onclick = function() { MapSync.setActiveMap(m.id).catch(function(e) { console.warn('[setActiveMap]', e); }); };
       const ren = document.createElement('button');
-      ren.className = 'md-act'; ren.title = '편집(이름/배경/격자)'; ren.textContent = '✎';
+      ren.className = 'md-act'; ren.title = '편집(이름/배경/격자)'; ren.innerHTML = '<pf-icon name=quill></pf-icon>';
       ren.onclick = function(ev) { ev.stopPropagation(); openMapEdit(m.id); };
       const del = document.createElement('button');
-      del.className = 'md-act md-del'; del.title = '삭제'; del.textContent = '🗑';
+      del.className = 'md-act md-del'; del.title = '삭제'; del.innerHTML = '<pf-icon name=bin></pf-icon>';
       del.onclick = function(ev) {
         ev.stopPropagation();
         if (maps.length <= 1) { alert('마지막 지도는 삭제할 수 없습니다.'); return; }
@@ -2365,7 +2364,7 @@ var MapView = (function() {
     if (syC - r < 50) { box.style.top = Math.round(syC + r) + 'px'; box.style.transform = 'translate(-50%, 8px)'; }
     else { box.style.top = Math.round(syC - r) + 'px'; box.style.transform = 'translate(-50%, calc(-100% - 8px))'; }
     const hb = document.getElementById('mta-hide');
-    if (hb) hb.textContent = t.hidden ? '👁 보이기' : '🙈 숨기기';
+    if (hb) hb.textContent = t.hidden ? '보이기' : '숨기기';
     const stb = document.getElementById('mta-stat');
     if (stb) stb.style.display = t.monsterId ? '' : 'none';   // 몬스터 연결된 토큰만 스탯 버튼
     const hasHp = t.hpMax > 0;                                // HP 추적 토큰만 피해/회복
@@ -2384,7 +2383,7 @@ var MapView = (function() {
     const t = MapSync.getToken(_actionTokenId); if (!t) { _hideTokenActions(); return; }
     MapSync.upsertToken(_actionTokenId, { hidden: !t.hidden }).catch(function(e) { console.warn('[tokenHide]', e); });
     const hb = document.getElementById('mta-hide');
-    if (hb) hb.textContent = !t.hidden ? '👁 보이기' : '🙈 숨기기';
+    if (hb) hb.textContent = !t.hidden ? '보이기' : '숨기기';
     _markDirty();
   }
   function tokenActionRemove() {
@@ -2552,8 +2551,8 @@ var MapView = (function() {
     if (urlIn && document.activeElement !== urlIn) urlIn.value = (st && st.bgUrl) || '';
     const bg = document.getElementById('mme-bg-status');
     if (bg) {
-      if (st && st.bgUrl) bg.textContent = _bg.loaded ? ('✓ URL 배경 (' + _bg.w + '×' + _bg.h + ', 원본 해상도)') : 'URL 로딩 중…';
-      else if (st && st.bgImage) bg.textContent = _bg.loaded ? ('✓ 업로드 배경 (' + _bg.w + '×' + _bg.h + ', 축소 저장)') : '업로드 로딩 중…';
+      if (st && st.bgUrl) bg.textContent = _bg.loaded ? ('URL 배경 (' + _bg.w + '×' + _bg.h + ', 원본 해상도)') : 'URL 로딩 중…';
+      else if (st && st.bgImage) bg.textContent = _bg.loaded ? ('업로드 배경 (' + _bg.w + '×' + _bg.h + ', 축소 저장)') : '업로드 로딩 중…';
       else bg.textContent = '없음';
     }
   }
@@ -2581,12 +2580,12 @@ var MapView = (function() {
   function _repoUpload(file) {
     const stEl = document.getElementById('mme-bg-status');
     const say = function(t) { if (stEl) stEl.textContent = t; };
-    if (file.size > 40 * 1024 * 1024) { say('✗ 40MB 초과 — 웹용은 5~20MB JPEG/WebP 권장'); return; }
+    if (file.size > 40 * 1024 * 1024) { say('40MB 초과 — 웹용은 5~20MB JPEG/WebP 권장'); return; }
     const tok = _ghToken(false);
-    if (!tok) { say('✗ 토큰 없음 — 업로드 취소'); return; }
+    if (!tok) { say('토큰 없음 — 업로드 취소'); return; }
     say('리포 커밋 중… (' + (Math.round(file.size / 1024 / 102.4) / 10) + 'MB)');
     const rd = new FileReader();
-    rd.onerror = function() { say('✗ 파일 읽기 실패'); };
+    rd.onerror = function() { say('파일 읽기 실패'); };
     rd.onload = function() {
       const b64 = String(rd.result).split(',')[1] || '';
       const m = file.name.match(/^(.*?)(\.(png|jpe?g|webp|gif|avif))?$/i);
@@ -2601,10 +2600,10 @@ var MapView = (function() {
       }).then(function(res) {
         if (res.status === 401 || res.status === 403) {
           try { localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
-          say('✗ 토큰 인증 실패 — 버튼을 다시 누르면 토큰을 새로 물어봅니다');
+          say('토큰 인증 실패 — 버튼을 다시 누르면 토큰을 새로 물어봅니다');
           throw 'auth';
         }
-        if (!res.ok) { say('✗ 커밋 실패 (HTTP ' + res.status + ')'); throw 'http-' + res.status; }
+        if (!res.ok) { say('커밋 실패 (HTTP ' + res.status + ')'); throw 'http-' + res.status; }
         return res.json();
       }).then(function() {
         // raw URL은 커밋 직후 수 초 내 서빙됨 — cb 프로브로 확인 후(404 CDN 캐시 오염 방지) 클린 URL 저장
@@ -2620,7 +2619,7 @@ var MapView = (function() {
           };
           img.onerror = function() {
             if (++tries < 10) setTimeout(probe, 3000);
-            else say('✗ 반영 확인 실패 — 잠시 후 URL 칸에 직접 적용: ' + url);
+            else say('반영 확인 실패 — 잠시 후 URL 칸에 직접 적용: ' + url);
           };
           img.src = url + '?cb=' + Date.now();
         };
@@ -2651,7 +2650,7 @@ var MapView = (function() {
       };
       img.onerror = function() {
         if (useCors) { probe(false); return; }   // 외부 호스트 무CORS 폴백(표시는 됨, CCTV 캡처만 불가)
-        if (stEl) stEl.textContent = '✗ 이미지를 불러올 수 없습니다 (URL 확인)';
+        if (stEl) stEl.textContent = '이미지를 불러올 수 없습니다 (URL 확인)';
       };
       img.src = url;
     };

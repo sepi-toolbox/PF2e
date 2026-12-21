@@ -638,8 +638,8 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
       <button onclick="_onFeatChoiceInline('${featType}',${featIndex},'lore')"
         style="padding:6px 12px;font-size:12px;background:var(--accent);color:var(--bg);border:none;border-radius:4px;cursor:pointer;white-space:nowrap;font-weight:600;">확인</button>
     </div>`;
-    if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 선택하지 않은 항목이 있습니다.</div>`;
-    else if (typeof loreSlotFullForFeat === 'function' && loreSlotFullForFeat(feat)) html += `<div style="margin-top:4px;font-size:11px;color:#ff9800;">⚠ 지식 슬롯(2칸)이 가득 차 아직 적용되지 않았습니다. 다른 지식 출처를 제거하면 자동으로 적용됩니다.</div>`;
+    if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;"><pf-icon name=alert></pf-icon> 선택하지 않은 항목이 있습니다.</div>`;
+    else if (typeof loreSlotFullForFeat === 'function' && loreSlotFullForFeat(feat)) html += `<div style="margin-top:4px;font-size:11px;color:#ff9800;"><pf-icon name=alert></pf-icon> 지식 슬롯(2칸)이 가득 차 아직 적용되지 않았습니다. 다른 지식 출처를 제거하면 자동으로 적용됩니다.</div>`;
   } else if (ch.type === 'skill') {
     const skills = typeof SKILLS !== 'undefined' ? SKILLS : [];
     const minRank = ch.filter?.min_rank || 0;
@@ -657,12 +657,12 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
     if (!current || !isValidSkill) {
       // 유효하지 않은 값이면 초기화
       if (current && !isValidSkill) feat.choice = '';
-      html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 선택하지 않은 항목이 있습니다.</div>`;
+      html += `<div style="margin-top:4px;font-size:11px;color:#f44336;"><pf-icon name=alert></pf-icon> 선택하지 않은 항목이 있습니다.</div>`;
     } else if (minRank > 0) {
       const curRank = parseInt(document.getElementById('sk-prof-' + current)?.value || 0);
       if (curRank < minRank) {
         const curName = skills.find(s => s.id === current)?.name || current;
-        html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ ${curName}이(가) 숙련되어 있지 않습니다.</div>`;
+        html += `<div style="margin-top:4px;font-size:11px;color:#f44336;"><pf-icon name=alert></pf-icon> ${curName}이(가) 숙련되어 있지 않습니다.</div>`;
       }
     }
   } else if (ch.type === 'skill_defaults') {
@@ -694,7 +694,7 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
       html += `<option value="${o.id}"${sel}>${o.name}</option>`;
     });
     html += `</select>`;
-    if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 선택하지 않은 항목이 있습니다.</div>`;
+    if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;"><pf-icon name=alert></pf-icon> 선택하지 않은 항목이 있습니다.</div>`;
   } else {
     // 기타 타입 (spell_cantrip 등) — 기존 모달 사용
     const escapedName = feat.name.replace(/'/g, "\\'");
@@ -840,64 +840,39 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     const selected = new Set();
     modalContext._multiSelected = selected;
 
-    // 하단에 확정 버튼 표시
-    const footer = document.querySelector('#modal-overlay .modal-footer');
-    if (footer) {
-      footer.style.display = '';
-      footer.innerHTML = `<button class="btn btn-confirm" id="skill-multi-confirm" disabled style="opacity:.4;cursor:not-allowed;">0/${maxPick}개 선택됨 — 선택 완료</button>`;
-      document.getElementById('skill-multi-confirm').onclick = () => {
-        if (selected.size === maxPick) _applyFeatChoice([...selected].join(','));
-      };
-    }
-
+    const footer = overlay.querySelector('.modal-footer');
+    footer.style.display = '';
+    const apply = PFUI.picker(footer, closeModal, () => {
+      if (selected.size === maxPick) _applyFeatChoice([...selected].join(','));
+    });
+    apply.id = 'skill-multi-confirm';
     function updateMultiBtn() {
-      const btn = document.getElementById('skill-multi-confirm');
-      if (!btn) return;
-      const done = selected.size === maxPick;
-      btn.textContent = `${selected.size}/${maxPick}개 선택됨 — 선택 완료`;
-      btn.disabled = !done;
-      btn.style.opacity = done ? '1' : '.4';
-      btn.style.cursor = done ? 'pointer' : 'not-allowed';
+      apply.textContent = `확인 (${selected.size}/${maxPick})`;
+      apply.disabled = selected.size !== maxPick;
     }
+    updateMultiBtn();
 
     SKILLS.forEach(sk => {
       if (sk.isLore) return;
       const rank = parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0);
       if (choiceDef.filter?.exclude_trained && rank >= 2) return;
 
-      const row = document.createElement('div');
-      row.className = 'opt-row';
-      row.style.cursor = 'pointer';
-      row.style.display = 'flex';
-      row.style.alignItems = 'center';
-      row.style.gap = '8px';
+      const row = PFUI.button('', () => {
+        if (selected.has(sk.id)) selected.delete(sk.id);
+        else if (selected.size < maxPick) selected.add(sk.id);
+        const picked = selected.has(sk.id);
+        row.classList.toggle('selected', picked);
+        row.setAttribute('aria-pressed', String(picked));
+        updateMultiBtn();
+      }, 'opt-row pf-multi-row');
+      row.setAttribute('aria-pressed', 'false');
       const check = document.createElement('span');
       check.className = 'skill-multi-check';
-      check.style.cssText = 'width:18px;height:18px;border:2px solid var(--border,#555);border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all .15s;';
-      row.appendChild(check);
+      check.append(PFUI.iconNode('check'));
       const label = document.createElement('span');
       label.className = 'opt-row-name';
       label.textContent = `${sk.name} (${sk.en})`;
-      row.appendChild(label);
-
-      row.onclick = () => {
-        if (selected.has(sk.id)) {
-          selected.delete(sk.id);
-          check.textContent = '';
-          check.style.background = '';
-          check.style.borderColor = 'var(--border,#555)';
-          row.classList.remove('selected');
-        } else {
-          if (selected.size >= maxPick) return; // 최대 도달
-          selected.add(sk.id);
-          check.textContent = '✓';
-          check.style.background = 'var(--accent,#d4a04a)';
-          check.style.borderColor = 'var(--accent,#d4a04a)';
-          check.style.color = '#000';
-          row.classList.add('selected');
-        }
-        updateMultiBtn();
-      };
+      row.append(check, label);
       container.appendChild(row);
     });
   } else if (choiceDef.type === 'lore') {
@@ -1078,7 +1053,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
       const actions = typeof getActionIcons==='function' ? getActionIcons(sp.actions) : (sp.actions||'');
-      row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${sp.name_ko}</span>${actions?`<span class="opt-row-actions">${actions}</span>`:''}`;
+      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=scroll></pf-icon></span><span class="opt-row-name">${sp.name_ko}</span>${actions?`<span class="opt-row-actions">${actions}</span>`:''}`;
       row.onclick = () => {
         showItemDetail(sp);
         previewFollowup(row, sp.name_ko);
@@ -1102,7 +1077,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span class="opt-row-icon">🧬</span><span class="opt-row-name">${anc.name} <span style="color:var(--text2);font-size:10px;">${anc.en}</span></span>`;
+      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=branch></pf-icon></span><span class="opt-row-name">${anc.name} <span style="color:var(--text2);font-size:10px;">${anc.en}</span></span>`;
       row.onclick = () => {
         // 상세 정보 표시
         const detailEl = document.getElementById('modal-detail');
@@ -1143,7 +1118,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span class="opt-row-icon">⚔</span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel} · ${w.damage||''}</span>`;
+      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=sword></pf-icon></span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel} · ${w.damage||''}</span>`;
       row.onclick = () => {
         // 상세 정보
         const detEl = document.getElementById('modal-detail');
@@ -1186,7 +1161,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${cf.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${cf.name_en||''}</span>`;
+      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=scroll></pf-icon></span><span class="opt-row-name">${cf.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${cf.name_en||''}</span>`;
       row.onclick = () => {
         showItemDetail(cf);
         previewFollowup(row, cf.name_ko + (cf.name_en ? ' (' + cf.name_en + ')' : ''));

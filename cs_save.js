@@ -93,7 +93,7 @@ function autoSaveNow() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }, _allowDestructive).then((res) => {
     if (res.skipped === 'stale') { if (st) { st.textContent = '다른 기기 변경 감지 — 동기화 중'; st.style.color = '#f5c518'; } return; }
-    if (res.skipped === 'destructive') { console.warn('[autoSave] 파괴적 저장 차단', res); if (st) { st.textContent = '⚠ 빈 데이터 저장 차단됨'; st.style.color = '#e74c3c'; } return; }
+    if (res.skipped === 'destructive') { console.warn('[autoSave] 파괴적 저장 차단', res); if (st) { st.textContent = '빈 데이터 저장 차단됨'; st.style.color = '#e74c3c'; } return; }
     _lastSavedJson = json; _lastWrittenJson = json;
     if (typeof _refreshCurrentSlotMeta === 'function') _refreshCurrentSlotMeta(data);  // 슬롯 표시(이름·시간) 즉시 갱신
     if (st) { st.textContent = '저장완료'; st.style.color = '#27ae60'; }
@@ -114,6 +114,8 @@ function collectData() {
       name: document.getElementById('f-name')?.value,
       level: document.getElementById('f-level')?.value,
       xp: document.getElementById('f-xp')?.value,
+      age: document.getElementById('f-age')?.value,
+      gender: document.getElementById('f-gender')?.value,
       notes: document.getElementById('f-notes')?.value,
       languages: document.getElementById('f-languages')?.value,
       combatNotes: document.getElementById('combat-notes')?.value,
@@ -155,12 +157,14 @@ function collectData() {
     selectedBackground: state.selectedBackground?.id || null,
     selectedHeritage:   state.selectedHeritage?.id   || null,
     weapons: state.weapons, equip: state.equip, containers: state.containers || [], formulas: state.formulas || [], languages: state.languages || [], pets: state.pets || [],
+    petSheets: state.petSheets || {},
     spells: state.spells, spellSlots: state.spellSlots, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
     feats: state.feats, conditions: state.conditions,
     customLores: state.customLores || [],
     rituals: (state.rituals && state.rituals.length) ? state.rituals : undefined,   // 아는 의식(슬러그). 없으면 저장하지 않는다
     classSkillChoices: state.classSkillChoices || [],
     growth: state.growth,
+    plannedFeats: state.plannedFeats || {},
     vision: state.vision || null,
     size: state.size || null,
     trainableSkillSlots: state.trainableSkillSlots || 0,
@@ -184,6 +188,7 @@ function collectData() {
     bloodlineExemplar: state.bloodlineExemplar || null,   // 소서러 혈통 표본/원소/지니 유형 선택
     classFeatureChoices: state.classFeatureChoices || {}, // 클래스 특성 인라인 선택(자연의 목소리 등)
     signatureSpells: state.signatureSpells || {},
+    spellbookMarks: state.spellbookMarks || {},
     familiarSpells: state.familiarSpells || null,
     preparedSpells: state.preparedSpells || null,
     initialChoices: state.initialChoices || null,
@@ -301,10 +306,15 @@ function loadData(d) {
       Object.assign(state.boosts, d.boosts);
     }
     state.portrait = d.portrait || null;
+    state.plannedFeats = d.plannedFeats || {};
     state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? { ...d.coreChoices } : {};
     state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};
     state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
+    for (const field of ['age','gender']) {
+      const input = document.getElementById('f-'+field);
+      if (input) input.value = d.fields?.[field] ?? '';
+    }
     if (d.fields) {
       ['name','level','xp','notes','languages','speed'].forEach(f => {
         const el = document.getElementById('f-'+f) || document.getElementById(f);
@@ -488,7 +498,9 @@ function loadData(d) {
       });
       if (typeof renderLanguages === 'function') renderLanguages();
     }
-    if (d.pets) { state.pets = d.pets; if (typeof renderPets === 'function') renderPets(); }
+    state.petSheets = d.petSheets || {};
+    state.pets = Array.isArray(d.pets) ? d.pets : [];
+    if (typeof renderPets === 'function') renderPets();
     if (d.extraSpeeds) state.extraSpeeds = d.extraSpeeds;
     if (d.shieldRaised) state.shieldRaised = d.shieldRaised;
     state.rituals = Array.isArray(d.rituals) ? d.rituals.filter(x => typeof x === 'string') : [];
@@ -663,6 +675,7 @@ function loadData(d) {
     if (d.bloodlineExemplar) state.bloodlineExemplar = d.bloodlineExemplar;
     if (d.classFeatureChoices) state.classFeatureChoices = d.classFeatureChoices;
     if (d.signatureSpells) state.signatureSpells = d.signatureSpells;
+    state.spellbookMarks = d.spellbookMarks || {};
     if (d.familiarSpells) state.familiarSpells = d.familiarSpells;
     if (d.preparedSpells) state.preparedSpells = d.preparedSpells;
     // v0.26~: 파생 주문 저장소(signature/familiar/prepared)도 slug로 정규화.
@@ -699,10 +712,22 @@ function switchTab(id) {
   const active = tabs.querySelector('.active');
   if (active && active.offsetWidth) {
     const dx = active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
-    if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth)
+    if (_isNarrowLayout()) {
+      // 양 끝 탭을 누르면 다음 탭까지 드러낸다. 이름이 반쯤 잘리지 않도록 칸 단위로 옮긴다.
+      const style = getComputedStyle(tabs);
+      const pad = parseFloat(style.paddingLeft) || 0;
+      const step = active.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
+      if (dx <= pad + 1 || dx + active.offsetWidth >= tabs.clientWidth - pad - 1) {
+        const center = tabs.scrollLeft + dx + (active.offsetWidth - tabs.clientWidth)/2;
+        tabs.scrollLeft = Math.round(center / step) * step;
+      }
+    } else if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth) {
       tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
+    }
   }
+  if (id === 'pets') renderPets();
   if (id === 'actions') renderActions();
+  if (id === 'about' && _isNarrowLayout()) DesktopSheet.pending();
   if (id === 'feats') renderFeats();
 }
 
@@ -718,13 +743,22 @@ function switchTab(id) {
   });
   function arrange(first) {
     const mobile = sheetNarrow.matches;
-    layout.querySelector('[data-tab="weapons"]').textContent = mobile ? '공격' : '무기';
+    layout.querySelector('[data-tab="weapons"] span').textContent = mobile ? '공격' : '무기';
     for (const { node, origin } of parts) {
       const target = mobile ? node.dataset.mobile : node.dataset.desktop;
       if (target) document.getElementById(target).append(node);
       else origin.after(node);
     }
     const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
+    if (!first && typeof DesktopSpells !== 'undefined') {
+      DesktopSpells.resetLayout();
+      renderGrowthPlan();
+      renderSpells();
+    }
+    if (!first) {
+      document.getElementById('sheet-effects-dialog')?.close();
+      if (typeof DesktopPets !== 'undefined') DesktopPets.reset();
+    }
     switchTab(first && mobile ? 'growth' : active || 'weapons');
   }
   toggle.addEventListener('click', () => {
@@ -745,9 +779,8 @@ function syncSheetCaption() {
 }
 
 function showSheetEffects() {
-  switchTab('actions');
-  setActionFilter('toggles', document.getElementById('af-toggles-btn'));
-  document.getElementById('right-content').scrollTop = 0;
+  document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
+  document.getElementById('sheet-effects-dialog').showModal();
 }
 
 function syncSheetTools() {
@@ -755,21 +788,19 @@ function syncSheetTools() {
   if (!host) return;
   const switches = _coreToggleList();
   const situations = _coreSituations();
-  document.getElementById('sheet-effects-button').hidden = !(switches.length || situations.length);
+  document.getElementById('sheet-effects-button').disabled = !(switches.length || situations.length);
   host.replaceChildren();
   function add(label, on, click) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'chip-sel' + (on ? ' active' : '');
-    button.textContent = label;
+    const button = PFUI.button(label, click, 'chip-sel' + (on ? ' active' : ''));
     button.setAttribute('aria-pressed', String(on));
-    button.onclick = click;
+    if (on) button.prepend(PFUI.iconNode('check'));
     host.append(button);
   }
+  if (document.getElementById('sheet-effects-dialog')?.open) document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
   for (const t of switches) {
-    if (!t.always) add(t.label, t.on, () => _onCoreToggle(t.option));
+    if (!t.always && t.on) add(t.label, t.on, () => _onCoreToggle(t.option));
   }
-  for (const sit of situations) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
+  for (const sit of situations) if (sit.on) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
 }
 
 // Fix recalcAll to also update mobile mirror attribute displays + auto-save
@@ -787,13 +818,9 @@ const _origRecalcAll = recalcAll;
 recalcAll = function() {
   _origRecalcAll();
   syncSheetCaption();
+  if (document.querySelector('#panel-pets.active')) renderPets();
+  if (_isNarrowLayout() && document.querySelector('#panel-about.active')) DesktopSheet.pending();
   renderActiveConditions();
-  // sync mobile mirror
-  ['str','dex','con','int','wis','cha'].forEach(a => {
-    const src = document.getElementById('mod-' + a);
-    const dst = document.getElementById('mod-' + a + '-m');
-    if (src && dst) dst.textContent = src.textContent;
-  });
   // 정보 탭의 신격 칸, 방어 탭의 여벌 갑옷·방패
   if (typeof renderAboutDeity === 'function') renderAboutDeity();
   if (typeof renderSpareDefense === 'function') renderSpareDefense();

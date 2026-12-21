@@ -76,7 +76,7 @@ window.PF_COL = { dataOverrides: PF_ENV === 'dev' ? 'data_overrides_dev' : 'data
   .dm-grid .dm-ref.ok{color:var(--accent)}
   .dm-grid .dm-ref.ok:hover{background:#fff3d6;border-color:var(--gold2);text-decoration:underline}
   .dm-grid .dm-ref.broken{color:#b00;background:#fde8e8;border-color:#e6a2a2}
-  .dm-grid .dm-ref.broken::before{content:'⚠ '}
+  .dm-grid .dm-ref.broken::before{content:'! '}
   .dm-grid .dm-ref.pending{color:var(--text2)}
   .dm-grid td.edited{background:#fff3d6;box-shadow:inset 3px 0 0 var(--edit)}
   .dm-grid td.empty-ko{color:#b99;font-style:italic}
@@ -102,6 +102,8 @@ window.PF_COL = { dataOverrides: PF_ENV === 'dev' ? 'data_overrides_dev' : 'data
   .dm-empty{padding:40px;text-align:center;color:var(--text2)}
   .dm-loading{padding:40px;text-align:center;color:var(--gold)}
 </style>
+<link rel="stylesheet" href="pf-ui.css?v=0.371">
+<script src="pf-ui.js?v=0.371"></script>
 </head>
 <body>
   <div class="dm-top">
@@ -111,7 +113,7 @@ window.PF_COL = { dataOverrides: PF_ENV === 'dev' ? 'data_overrides_dev' : 'data
     <input class="dm-search" id="dm-search" placeholder="검색 (slug/이름/영문/설명)…" oninput="DM.onSearch(this.value)">
     <span class="dm-diffbadge" id="dm-diff">변경 0</span>
     <button class="dm-btn" id="dm-revert" onclick="DM.revertAll()" title="이 세션 편집 전부 되돌리기 (Ctrl+Z=한 단계씩)">되돌리기</button>
-    <button class="dm-btn primary" id="dm-cloud" onclick="DM.cloudSave()" title="Firestore에 저장 → pathforge에 반영 (로그인한 소유자, 로컬 서버 불필요)">☁ 클라우드 저장</button>
+    <button class="dm-btn primary" id="dm-cloud" onclick="DM.cloudSave()" title="Firestore에 저장 → pathforge에 반영 (로그인한 소유자, 로컬 서버 불필요)"><pf-icon name=upload></pf-icon> 클라우드 저장</button>
     <button class="dm-btn" id="dm-commit" onclick="DM.commit()" title="로컬 override 파일 + dev git 커밋 (컴패니언 서버 필요)">파일 커밋</button>
     <span class="dm-auth" id="dm-auth"></span>
   </div>
@@ -759,7 +761,7 @@ const DM = (function(){
     const r=rows.find(x=>rowSlug(x)===slug); const orig=r?(''+(rawVal(r,field)||'')):'';
     td.setAttribute('contenteditable','true'); td.classList.remove('empty-ko');
     if(td.textContent==='(미번역)')td.textContent='';
-    document.getElementById('dm-status').innerHTML='✏ 편집 <b>'+esc(field)+'</b> — '+esc(COLGUIDE[field]||'')+'  (Enter=확정, Esc=취소)';
+    document.getElementById('dm-status').innerHTML='<pf-icon name=quill></pf-icon> 편집 <b>'+esc(field)+'</b> — '+esc(COLGUIDE[field]||'')+'  (Enter=확정, Esc=취소)';
     td.focus(); document.execCommand&&document.execCommand('selectAll',false,null);
     const done=()=>{
       td.removeAttribute('contenteditable');
@@ -799,7 +801,7 @@ const DM = (function(){
   function openDetail(r){
     if(!r){closeDetail();return;}
     const d=document.getElementById('dm-detail'); d.classList.add('open'); const inner=document.getElementById('dm-detail-inner');
-    const close='<span class="close" onclick="DM.closeDetail()">✕</span>';
+    const close='<span class="close" onclick="DM.closeDetail()">×</span>';
     if(r._flat){
       if(curTab.id==='traits'){
         inner.innerHTML=close+'<h3>'+esc(cellVal(r,'name_ko'))+'</h3><div class="slug">'+esc(r.name_en)+' · '+esc(r.slug)+'</div>'+
@@ -910,9 +912,9 @@ const DM = (function(){
   function updateAuthUI(){
     const el=document.getElementById('dm-auth');
     if(el){
-      if(_isOwner) el.innerHTML='<span title="소유자 — 편집 가능">👑 '+esc((_user&&_user.displayName)||'소유자')+'</span> <button onclick="DM.logout()">로그아웃</button>';
-      else if(_user) el.innerHTML='<span title="소유자 아님 — 읽기 전용">🔒 읽기 전용</span> <button onclick="DM.logout()">로그아웃</button>';
-      else el.innerHTML='<button onclick="DM.login()" title="소유자 로그인 시 편집·저장 가능">🔑 소유자 로그인</button>';
+      if(_isOwner) el.innerHTML='<span title="소유자 — 편집 가능"><pf-icon name=crown></pf-icon> '+esc((_user&&_user.displayName)||'소유자')+'</span> <button onclick="DM.logout()">로그아웃</button>';
+      else if(_user) el.innerHTML='<span title="소유자 아님 — 읽기 전용"><pf-icon name=lock></pf-icon> 읽기 전용</span> <button onclick="DM.logout()">로그아웃</button>';
+      else el.innerHTML='<button onclick="DM.login()" title="소유자 로그인 시 편집·저장 가능"><pf-icon name=lock></pf-icon> 소유자 로그인</button>';
     }
     const cloud=document.getElementById('dm-cloud'), commit=document.getElementById('dm-commit');
     if(cloud) cloud.disabled=!_isOwner;
