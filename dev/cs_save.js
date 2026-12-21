@@ -93,7 +93,7 @@ function autoSaveNow() {
     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
   }, _allowDestructive).then((res) => {
     if (res.skipped === 'stale') { if (st) { st.textContent = '다른 기기 변경 감지 — 동기화 중'; st.style.color = '#f5c518'; } return; }
-    if (res.skipped === 'destructive') { console.warn('[autoSave] 파괴적 저장 차단', res); if (st) { st.textContent = '⚠ 빈 데이터 저장 차단됨'; st.style.color = '#e74c3c'; } return; }
+    if (res.skipped === 'destructive') { console.warn('[autoSave] 파괴적 저장 차단', res); if (st) { st.textContent = '빈 데이터 저장 차단됨'; st.style.color = '#e74c3c'; } return; }
     _lastSavedJson = json; _lastWrittenJson = json;
     if (typeof _refreshCurrentSlotMeta === 'function') _refreshCurrentSlotMeta(data);  // 슬롯 표시(이름·시간) 즉시 갱신
     if (st) { st.textContent = '저장완료'; st.style.color = '#27ae60'; }
@@ -718,7 +718,7 @@ function switchTab(id) {
   });
   function arrange(first) {
     const mobile = sheetNarrow.matches;
-    layout.querySelector('[data-tab="weapons"]').textContent = mobile ? '공격' : '무기';
+    layout.querySelector('[data-tab="weapons"] span').textContent = mobile ? '공격' : '무기';
     for (const { node, origin } of parts) {
       const target = mobile ? node.dataset.mobile : node.dataset.desktop;
       if (target) document.getElementById(target).append(node);
@@ -758,12 +758,9 @@ function syncSheetTools() {
   document.getElementById('sheet-effects-button').hidden = !(switches.length || situations.length);
   host.replaceChildren();
   function add(label, on, click) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'chip-sel' + (on ? ' active' : '');
-    button.textContent = label;
+    const button = PFUI.button(label, click, 'chip-sel' + (on ? ' active' : ''));
     button.setAttribute('aria-pressed', String(on));
-    button.onclick = click;
+    if (on) button.prepend(PFUI.iconNode('check'));
     host.append(button);
   }
   for (const t of switches) {

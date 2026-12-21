@@ -300,7 +300,7 @@ document.addEventListener('click', () => {
   }
   function render(ref, withClose) {
     const b = body(ref); if (!b) return null;
-    const close = withClose ? '<span class="reflink-close" style="float:right;cursor:pointer;color:var(--gold,#c9a44a);font-weight:700;margin:-2px -4px 0 8px;font-size:15px;line-height:1">✕</span>' : '';
+    const close = withClose ? '<span class="reflink-close" style="float:right;cursor:pointer;color:var(--gold,#c9a44a);font-weight:700;margin:-2px -4px 0 8px;font-size:15px;line-height:1">×</span>' : '';
     return close + '<div style="color:var(--gold,#c9a44a);font-weight:700;margin-bottom:4px">' + b.name + '</div>' + (b.desc ? '<div style="color:#ddd">' + b.desc + '</div>' : '<div style="color:#999">(설명 없음)</div>');
   }
   function place(el) {
@@ -676,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.360').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.361').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1153,27 +1153,27 @@ function setSkillTrained(id) {
 // feat/spell을 slug(fs/ss)로 식별 — 이름 편집·번역 드리프트에 불변(구: 한글명 키 → 드리프트로 조용히 미매칭).
 const SPELL_FEAT_MODS = [
   // 주사위 변경
-  { fs:'healing-hands', ss:'heal', note:'🔷 <b>치유의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
-  { fs:'harming-hands', ss:'harm', note:'🔷 <b>해로운 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
-  { fs:'magic-hands', ss:'heal', note:'🔷 <b>마법 손</b> — 상처 치료 성공 시 d8→d10, 치유에 레벨만큼 상태 보너스.' },
+  { fs:'healing-hands', ss:'heal', note:'<b>치유의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
+  { fs:'harming-hands', ss:'harm', note:'<b>해로운 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
+  { fs:'magic-hands', ss:'heal', note:'<b>마법 손</b> — 상처 치료 성공 시 d8→d10, 치유에 레벨만큼 상태 보너스.' },
   // 시전 방식 변경
-  { fs:'selective-energy', ss:'heal', note:'🔷 <b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
-  { fs:'selective-energy', ss:'harm', note:'🔷 <b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
-  { fs:'fast-channel', ss:'heal', note:'🔷 <b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
-  { fs:'fast-channel', ss:'harm', note:'🔷 <b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
-  { fs:'ebb-and-flow', ss:'heal', note:'🔷 <b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
-  { fs:'ebb-and-flow', ss:'harm', note:'🔷 <b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
+  { fs:'selective-energy', ss:'heal', note:'<b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
+  { fs:'selective-energy', ss:'harm', note:'<b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
+  { fs:'fast-channel', ss:'heal', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
+  { fs:'fast-channel', ss:'harm', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
+  { fs:'ebb-and-flow', ss:'heal', note:'<b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
+  { fs:'ebb-and-flow', ss:'harm', note:'<b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
   // 추가 효과
-  { fs:'divine-infusion', ss:'heal', note:'🔷 <b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 활력 피해 (5랭크 2d6, 8랭크 3d6).' },
-  { fs:'divine-infusion', ss:'harm', note:'🔷 <b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 공허 피해 (5랭크 2d6, 8랭크 3d6).' },
-  { fs:'martyr', ss:'heal', note:'🔷 <b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
-  { fs:'martyr', ss:'harm', note:'🔷 <b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
-  { fs:'defensive-recovery', ss:'heal', note:'🔷 <b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
-  { fs:'defensive-recovery', ss:'harm', note:'🔷 <b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
-  { fs:'channeling-block', ss:'heal', note:'🔷 <b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
-  { fs:'channeling-block', ss:'harm', note:'🔷 <b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
+  { fs:'divine-infusion', ss:'heal', note:'<b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 활력 피해 (5랭크 2d6, 8랭크 3d6).' },
+  { fs:'divine-infusion', ss:'harm', note:'<b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 공허 피해 (5랭크 2d6, 8랭크 3d6).' },
+  { fs:'martyr', ss:'heal', note:'<b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
+  { fs:'martyr', ss:'harm', note:'<b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
+  { fs:'defensive-recovery', ss:'heal', note:'<b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
+  { fs:'defensive-recovery', ss:'harm', note:'<b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
+  { fs:'channeling-block', ss:'heal', note:'<b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
+  { fs:'channeling-block', ss:'harm', note:'<b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
   // 축복 관련
-  { fs:'eternal-blessing', ss:'bless', note:'🔷 <b>영원한 축복</b> — 영구적으로 15피트 반경 축복 효과. 해산 가능, 1분 후 자동 복귀.' },
+  { fs:'eternal-blessing', ss:'bless', note:'<b>영원한 축복</b> — 영구적으로 15피트 반경 축복 효과. 해산 가능, 1분 후 자동 복귀.' },
 ];
 
 function getSpellFeatNotes(spellRef) {
@@ -1264,13 +1264,13 @@ function _infoResolveItem(type, name) {
   if (item && brokenEquip) {
     item = {...item}; // 원본 보존을 위해 복사
     item.name_ko = '파손된 ' + item.name_ko;
-    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);">⚠ 파손됨:</strong> 명중 굴림 -2 페널티.';
+    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 명중 굴림 -2 페널티.';
     if (item.ac_bonus !== undefined) {
       const original = item.ac_bonus;
       item.ac_bonus = Math.floor(original / 2);
-      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);">⚠ 파손됨:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
+      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
     }
-    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);">⚠ 파손됨:</strong> 방패 올리기로 AC 보너스를 받을 수 없습니다.';
+    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 방패 올리기로 AC 보너스를 받을 수 없습니다.';
   }
 
   // DB에 없으면 커스텀 장비 데이터 확인 후 임시 카드
@@ -1538,10 +1538,10 @@ function renderActiveConditions() {
       <b>${v}</b><button aria-label="${c.name} 증가" onclick="stepCardCondition('${c.name}',1)" ${v >= (c.max || 4) ? 'disabled' : ''}>＋</button>
     </div>` : '';
     const removeBtn = c.auto
-      ? `<span style="color:var(--text2);font-size:10px;opacity:0.3;" title="부피 줄여야 해제">🔒</span>`
-      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="toggleCardCondition('${c.name}')">✕</span>`;
+      ? `<span style="color:var(--text2);font-size:10px;opacity:0.3;" title="부피 줄여야 해제"><pf-icon name=lock></pf-icon></span>`
+      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="toggleCardCondition('${c.name}')">×</span>`;
     return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;">
-      <span class="cond-current" data-condition="${c.id}" style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}<span class="mobile-only">${valText}</span></span>
+      <span class="cond-current" data-condition="${c.id}" style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'<pf-icon name=alert></pf-icon> '}${c.name}<span class="mobile-only">${valText}</span></span>
       <span class="mobile-only" style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
       ${steps}
       ${removeBtn}
@@ -2344,7 +2344,7 @@ function _coreErrorNotice() {
     el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
     document.body.appendChild(el);
   }
-  el.textContent = '수치를 계산하지 못했습니다. 화면의 숫자가 비어 있거나 맞지 않을 수 있습니다. 새로고침해도 계속되면 ⚙ 메뉴의 버그 제보로 알려 주세요.';
+  el.textContent = '수치를 계산하지 못했습니다. 화면의 숫자가 비어 있거나 맞지 않을 수 있습니다. 새로고침해도 계속되면 설정 메뉴의 버그 제보로 알려 주세요.';
 }
 // 주문 전통이 서브클래스 자료에 적혀 있으면(위치 후원자·소서러 혈통·오라클 신비) 전통 칸을 거기에 맞춘다.
 //   저장(spell.tradition)·계산 코어·Foundry 내보내기가 모두 이 칸 하나를 읽는다.
@@ -2752,7 +2752,7 @@ function renderResistances() {
   const _customTags = [];
   const _esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   if (_S) {
-    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${_esc(_iwrText(r))} ${r.value}</span>`); });
+    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> ${_esc(_iwrText(r))} ${r.value}</span>`); });
     _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
     _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
   }
@@ -2794,7 +2794,7 @@ function renderResistances() {
   wrap.style.display = '';
   list.innerHTML = Array.from(merged.entries()).map(([type, info]) => {
     const src = Array.from(info.sources).join(', ').replace(/"/g, '');
-    return `<span class="tag" title="출처: ${src}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${dtKo(type)} ${info.value}</span>`;
+    return `<span class="tag" title="출처: ${src}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> ${dtKo(type)} ${info.value}</span>`;
   }).join('') + extra.join('');
 }
 // 코어가 알려 주는 출처 slug → 화면 이름
@@ -2823,10 +2823,10 @@ function recalcBulk() {
   const isOverloaded = _S.bulk.value > maxBulk;
 
   if (isOverloaded) {
-    if (bulkStatus) { bulkStatus.textContent = '⛔ 소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = '#ff4444'; }
+    if (bulkStatus) { bulkStatus.textContent = '소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = '#ff4444'; }
     if (bulkTotal) bulkTotal.style.color = '#ff4444';
   } else if (isEncumbered) {
-    if (bulkStatus) { bulkStatus.textContent = '⚠ 과적 (서투름 1, 속도 -10ft)'; bulkStatus.style.color = '#ffaa00'; }
+    if (bulkStatus) { bulkStatus.textContent = '과적 (서투름 1, 속도 -10ft)'; bulkStatus.style.color = '#ffaa00'; }
     if (bulkTotal) bulkTotal.style.color = '#ffaa00';
   } else {
     if (bulkStatus) { bulkStatus.textContent = ''; bulkStatus.style.color = ''; }
@@ -2945,7 +2945,8 @@ function updateShieldInfo() {
     raiseBtn.style.background = raised ? 'var(--accent-bg)' : 'var(--bg4)';
     raiseBtn.style.color = raised ? 'var(--accent)' : 'var(--text2)';
     raiseBtn.style.borderColor = raised ? 'var(--accent)' : 'var(--border2)';
-    raiseBtn.textContent = raised ? '🛡 방패 내리기' : '🛡 방패 들기';
+    raiseBtn.setAttribute('aria-pressed', String(raised));
+    raiseBtn.querySelector('span').textContent = raised ? '방패 내리기' : '방패 들기';
   }
   const acDisp = document.getElementById('shield-ac-display');
   const hardDisp = document.getElementById('shield-hard-display');

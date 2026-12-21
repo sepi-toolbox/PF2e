@@ -63,15 +63,15 @@
   var MODALS = ''
     + '<div id="changelog-modal" onclick="if(event.target===this)closeChangelog()">'
     +   '<div class="cl-panel">'
-    +     '<div class="cl-header"><span class="cl-title">📋 업데이트 &amp; 공지</span>'
-    +       '<button class="cl-close" onclick="closeChangelog()" aria-label="닫기">✕</button></div>'
+    +     '<div class="cl-header"><span class="cl-title"><pf-icon name=scroll></pf-icon> 업데이트 &amp; 공지</span>'
+    +       '<button class="cl-close" onclick="closeChangelog()" aria-label="닫기">×</button></div>'
     +     '<div id="changelog-body" class="cl-content"></div>'
     +   '</div>'
     + '</div>'
     + '<div id="bugreport-modal" onclick="if(event.target===this)closeBugReport()">'
     +   '<div class="br-panel">'
-    +     '<div class="br-header"><span class="br-title">🐞 버그 제보</span>'
-    +       '<button class="br-close" onclick="closeBugReport()" aria-label="닫기">✕</button></div>'
+    +     '<div class="br-header"><span class="br-title"><pf-icon name=bug></pf-icon> 버그 제보</span>'
+    +       '<button class="br-close" onclick="closeBugReport()" aria-label="닫기">×</button></div>'
     +     '<div class="br-content">'
     +       '<div class="br-intro">각종 기능은 1인 개발이라 플레이테스트가 충분히 이루어지지 않은 상태라 많은 제보 부탁드립니다. 항상 감사합니다 :)</div>'
     +       '<label class="br-label" for="br-name">제보자 이름</label>'
@@ -123,7 +123,7 @@
     var maj = _major();
     _log().filter(function (e) { return String(e.v).split('.')[0] === maj; }).forEach(function (e) {
       html += '<div class="cl-entry"><div class="cl-entry-head"><span class="cl-ver">v' + e.v + '</span><span class="cl-date">' + esc(e.date || '') + '</span></div>'
-        + '<ul class="cl-items">' + (e.items || []).map(function (it) { return '<li>' + esc(it) + '</li>'; }).join('') + '</ul></div>';
+        + '<ul class="cl-items">' + (e.items || []).map(function (it) { return '<li>' + esc(it.replace(/[\p{Extended_Pictographic}\uFE0F] */gu, '')) + '</li>'; }).join('') + '</ul></div>';
     });
     html += '</div>';
     body.innerHTML = html;

@@ -30,8 +30,8 @@
   <div class="modal">
     <div class="modal-header" id="modal-header-bar">
       <h2 id="modal-title" style="flex:1;">선택</h2>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-      <button id="modal-close-m" class="modal-close-mobile" onclick="closeModal()">✕</button>
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <button id="modal-close-m" class="modal-close-mobile" onclick="closeModal()">×</button>
     </div>
     <div class="modal-body" id="modal-body">
       <div class="modal-list">
@@ -57,6 +57,8 @@
 <div class="modal-overlay hidden" id="lore-modal"><div class="modal"><div class="modal-header"><h2 style="flex:1;">지식 Lore</h2></div><div class="modal-body" style="display:block;"><input id="lore-add-name"><div id="lore-modal-list"></div><div id="lore-modal-empty"></div></div></div></div>
 
 <div id="boot-status" style="color:#fff;font:12px monospace;padding:8px;"></div>
+<link rel="stylesheet" href="pf-ui.css?v=0.361">
+<script src="pf-ui.js?v=0.361"></script>
 <!-- 앱 스크립트 (Firebase SDK·auth 제외) -->
 <script src="equipment_db.js"></script>
 <script src="class_features_db.js"></script>
@@ -623,7 +625,8 @@ async function runFlow(flow, Q){
       assert('1.class-committed', state.selectedClass && state.selectedClass.id === 'fighter', 'cls='+(state.selectedClass&&state.selectedClass.id));
       assert('2.no-deity-initial', typeof _buildUsesDeity === 'function' && _buildUsesDeity() === false, '_buildUsesDeity='+(typeof _buildUsesDeity==='function'?_buildUsesDeity():'undef'));
       renderGrowthPlan();
-      assert('3.no-deity-field', gp().indexOf('신격 Deity') < 0, '초기 성장플랜에 신격 필드 없어야');
+      const deitySlot = () => document.querySelector('#growth-plan .growth-slot[onclick="openDeityPicker()"]');
+      assert('3.no-deity-field', !deitySlot(), '초기 성장플랜에 신격 필드 없어야');
       var _df = PF2eFeat.getFeatLegacy('domain-initiate');
       assert('4.deity-feat-in-catalog', !!_df, 'domain-initiate → '+(_df?(_df.name_en||_df.name_ko):'null'));
       if (_df) {
@@ -631,7 +634,7 @@ async function runFlow(flow, Q){
         state.feats.archetype.push({ name: (_df.name_ko||'')+' ('+(_df.name_en||'')+')', slug: 'domain-initiate', level: 1 });
         assert('5.uses-deity-after', _buildUsesDeity() === true, '재주 추가 후 _buildUsesDeity='+_buildUsesDeity());
         renderGrowthPlan();
-        assert('6.deity-field-appears', gp().indexOf('신격 Deity') >= 0, '신격 사용 재주 추가 후 신격 필드 파생돼야');
+        assert('6.deity-field-appears', deitySlot()?.querySelector('.growth-slot-label')?.textContent.trim() === '신격 Deity', '신격 사용 재주 추가 후 신격 필드 파생돼야');
       }
 
     } else if (flow === 'default-build') {

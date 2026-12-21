@@ -19,14 +19,7 @@ const DesktopGear = (() => {
     all: ['전체', {}],
   };
   let category, sub, catalog, condition;
-  function button(label, fn, cls='btn') {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = cls;
-    b.textContent = label;
-    b.onclick = fn;
-    return b;
-  }
+  const button = PFUI.button;
   function reference(name) {
     const link = el('pc-prd');
     if (!link) return;
@@ -151,7 +144,10 @@ const DesktopGear = (() => {
       const en = document.createElement('small');
       en.textContent = c.en;
       row.append(en);
-      if (value) row.append(' ✓' + (c.valued ? ' ' + value : ''));
+      if (value) {
+        row.append(PFUI.iconNode('check'), c.valued ? ' ' + value : '');
+        row.setAttribute('aria-description', '적용 중');
+      }
       row.dataset.condition = c.id;
       options.append(row);
     }

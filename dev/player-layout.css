@@ -99,7 +99,7 @@
   #shield-info-row > div {justify-content:flex-start!important}
   #sheet-toggles {display:flex;flex-wrap:wrap;gap:5px;padding:4px 0}
   #sheet-toggles:empty {display:none}
-  #sheet-toggles .active::before {content:'✓'}
+  #sheet-toggles .active pf-icon {margin-right:3px}
   #active-conditions-list > div {padding:5px!important;background:var(--accent-bg)}
   #active-conditions-list > div > span:last-child {font-size:14px!important;padding:4px 8px}
   #sheet-vitals .sheet-saves .pbr .stat-label {white-space:nowrap;font-size:12px}

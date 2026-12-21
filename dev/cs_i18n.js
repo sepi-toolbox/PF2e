@@ -112,7 +112,7 @@
   // ── 좌하단 토글 버튼 자동 주입 ──
   function _syncToggle() {
     const b = document.getElementById('i18n-toggle');
-    if (b) b.textContent = _on ? '🌐 한국어' : '🌐 EN';
+    if (b) b.textContent = _on ? '한국어' : 'EN';
   }
   function _injectToggle() {
     if (document.getElementById('i18n-toggle')) return;

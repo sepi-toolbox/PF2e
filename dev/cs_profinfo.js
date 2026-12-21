@@ -346,7 +346,7 @@
       <div class="pi-modal">
         <div class="pi-title">${cfg.title}</div>
         <div class="pi-card pi-head">
-          ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()">🎲 <span>굴림</span></button>' : ''}
+          ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()"><pf-icon name=die></pf-icon> <span>굴림</span></button>' : ''}
           <span class="pi-label">${cfg.label} <span class="pi-label-v">${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span></span>
           <span class="pi-teml">${_temlHtml(cfg.rank)}</span>
           <span class="pi-cols">${_colsHtml(cfg.cols)}</span>

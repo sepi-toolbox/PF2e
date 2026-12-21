@@ -1,0 +1,87 @@
+pf-icon {display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;flex:none;pointer-events:none;line-height:0}
+pf-icon svg {display:block}
+.slot-img + pf-icon {display:none}
+.pf-button {font:inherit;font-weight:650;min-height:36px;padding:6px 16px;cursor:pointer}
+pf-icon[name=close] {width:1em;height:1em}
+
+/* 기존 시트의 양피지·가죽·금색 변수를 쓴다. */
+#mode-select {overflow-y:auto}
+#mode-select .mode-select-body {min-height:min-content}
+#mode-select .mode-card {
+  border-radius:6px;padding:30px 24px;gap:10px;
+  box-shadow:inset 0 0 0 3px var(--bg3),inset 0 0 0 4px var(--border);
+}
+#mode-select .mode-card:hover {transform:none;border-color:var(--accent);background:var(--accent-bg)}
+#mode-select .mode-card-icon {color:var(--accent);font-size:41px;display:flex;align-items:center;gap:11px}
+#mode-select .mode-card-icon:before,#mode-select .mode-card-icon:after {
+  content:"";width:31px;height:1px;background:var(--border2);
+}
+#mode-select .mode-card-icon svg {stroke-width:1.4}
+#mode-select .mode-card-title {font-size:20px;line-height:1.45}
+#mode-select .gm-lock-badge {color:var(--text2);background:transparent;border:none}
+#mode-select .mode-card.gm-locked {opacity:1;filter:none;background:var(--bg2);border-color:var(--border)}
+#mode-select .gm-locked :is(.mode-card-title,.mode-card-icon) {color:var(--text2)}
+#mode-select .lobby-credit,#mode-select .lobby-credit a {color:var(--text2)}
+:is(.hdr-gear-btn,#hdr-gear) pf-icon {width:17px;height:17px}
+#gear-menu button.btn:has(>pf-icon) {justify-content:flex-start!important;gap:9px;padding-inline:12px}
+#gear-menu button pf-icon {width:16px;height:16px}
+#app-layout button:focus-visible,#mode-select button:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+#right-tabs button.tab pf-icon,.sheet-tools button pf-icon {margin-right:6px}
+#right-tabs button.tab pf-icon {width:16px;height:16px}
+#right-tabs button.tab {white-space:nowrap}
+#sheet-summary .sheet-tools button {padding-inline:3px}
+#sheet-toggles .chip-sel {border-radius:4px}
+#app-layout .growth-gear {font-family:inherit;cursor:pointer}
+#app-layout .growth-gear-num pf-icon {width:17px;height:17px;vertical-align:middle}
+#app-layout .growth-slot-label small {font-size:.9em;font-weight:400;margin-left:1px}
+#app-layout .growth-slot-icon pf-icon {width:65%;height:65%;color:var(--accent)}
+#app-layout .growth-slot > pf-icon[name=next] {font-size:13px;color:var(--accent)}
+#app-layout .growth-slot button.spell-del {
+  flex:none;display:grid;place-items:center;width:26px;height:28px;cursor:pointer;
+  font-size:16px;color:var(--text2);border:none;background:none;border-radius:3px;
+}
+#app-layout .growth-slot button.spell-del:is(:hover,:focus-visible) {background:var(--red-bg);color:var(--red)}
+#app-layout .growth-gear.filled .growth-gear-circle {background:var(--accent)}
+#app-layout .gcf-fname {font-size:12px}
+#app-layout .gcf-fen {font-size:10px}
+#modal-overlay .modal-footer .pf-button {font-weight:650;min-height:37px;border-radius:4px;font-family:inherit}
+#modal-overlay .modal-footer .pf-button.btn-confirm {background:var(--accent);color:#fff4dc}
+#modal-overlay .modal-footer .pf-button:disabled {cursor:not-allowed}
+#modal-overlay .modal-close pf-icon,#modal-overlay .modal-close-mobile pf-icon {display:block;margin:auto}
+#app-layout .weapon-card-header .weapon-btn {min-height:26px}
+#app-layout #shield-raise-btn[aria-pressed=true] {box-shadow:inset 0 0 0 1px var(--accent)}
+@media(max-width:1150px) {
+  #right-tabs .tab pf-icon,.sheet-tools button pf-icon {display:none}
+}
+@media(max-width:900px) {
+  #app-layout .growth-slot button.spell-del {min-width:35px;min-height:38px}
+  #app-layout .gcf-box {min-height:44px;justify-content:center}
+  #app-layout .growth-slot-icon pf-icon {width:21px;height:21px}
+  #app-layout .weapon-card-header .weapon-btn {min-height:36px}
+  #sheet-vitals .box-title .btn pf-icon {margin-right:2px}
+}
+@media(max-width:600px) {
+  #mode-select .mode-select-body {padding:16px}
+  #mode-select .mode-select-inner {max-width:360px}
+  #mode-select .mode-card {padding:21px 14px;gap:6px}
+  #mode-select .mode-card-icon {font-size:31px}
+  #mode-select .mode-card-title {font-size:18px}
+  #mode-select .mode-card-desc {line-height:1.45}
+  #mode-select .mode-cards {gap:12px}
+}
+#header #hdr-gear.open {transform:none}
+#gear-menu #gear-join-session:not(:hover) {color:#34562e}
+#modal-options button.pf-multi-row {display:flex;align-items:center;gap:8px;text-align:left;width:100%;border:0;border-bottom:1px solid var(--border);cursor:pointer;color:var(--text)}
+#modal-options button.pf-multi-row:not(.selected) {background:transparent}
+.pf-multi-row .skill-multi-check {width:18px;height:18px;border:1px solid var(--border2);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none;color:transparent}
+.pf-multi-row.selected .skill-multi-check {color:var(--bg2);border-color:var(--accent);background:var(--accent)}
+.growth-slot-body:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:900px) {
+  #header #hdr-gear.open {transform:none;color:#ffedc8}
+  #header #hdr-gear::before {content:none}
+  #header #hdr-gear pf-icon {display:block;width:23px;height:23px}
+  #modal-options button.pf-multi-row {min-height:44px}
+}
+@media (pointer:coarse) {
+  #mode-select button,#app-layout button,#modal-overlay :is(button,.opt-row),#hdr-gear { -webkit-tap-highlight-color:rgba(110,20,20,.12) }
+}

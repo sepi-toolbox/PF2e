@@ -34,9 +34,11 @@ window.PF_COL = { characters: PF_ENV === 'dev' ? 'characters_dev' : 'characters'
                   sessions:   PF_ENV === 'dev' ? 'sessions_dev'   : 'sessions' };
 window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.360">
-<script src="changelog.js?v=0.360"></script>
-<script src="gear-shell.js?v=0.360"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.361">
+<script src="changelog.js?v=0.361"></script>
+<link rel="stylesheet" href="pf-ui.css?v=0.361">
+<script src="pf-ui.js?v=0.361"></script>
+<script src="gear-shell.js?v=0.361"></script>
 <style>
 /* FVTT 양피지 테마 — CharacterSheet.html과 통일 */
 :root{
@@ -117,7 +119,7 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
   <span class="app-brand">Pathforge - GM (dev)</span>
   <div style="flex:1;"></div>
   <div class="hdr-actions">
-    <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정 · 모드 선택" aria-label="설정">⚙</button>
+    <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정 · 모드 선택" aria-label="설정"><pf-icon name=settings></pf-icon></button>
   </div>
 </div>
 
@@ -125,14 +127,14 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 <div id="gear-menu" onclick="event.stopPropagation()">
   <div class="gear-sec-head">범용</div>
   <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="(window.top||window).location.href='./'">🔁 모드 선택으로</button>
-  <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()">📲 웹앱 설치</button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()">📋 업데이트 로그<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openBugReport()">🐞 버그 제보</button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="(window.top||window).location.href='./'"><pf-icon name=back></pf-icon> 모드 선택으로</button>
+  <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 로그<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
 </div>
 
 <div id="login-prompt">
-  <p style="color:#666;">우측 상단 ⚙ 메뉴에서 Google 로그인을 해주세요.</p>
+  <p style="color:#666;">우측 상단 설정 메뉴에서 Google 로그인을 해주세요.</p>
 </div>
 
 <div id="main" style="display:none;">
@@ -228,7 +230,7 @@ auth.onAuthStateChanged(user => {
       '<button class="btn btn-ghost" onclick="auth.signOut()">로그아웃</button>';
     // GM 도구는 소유자 전용 — 비소유자는 차단(진짜 잠금은 firestore.rules). UX 차원 게이트.
     if (user.uid !== PF2E_OWNER_UID) {
-      prompt.innerHTML = '<p style="color:#888;">🔒 GM 도구는 소유자 전용입니다.</p>';
+      prompt.innerHTML = '<p style="color:#888;"><pf-icon name=lock></pf-icon> GM 도구는 소유자 전용입니다.</p>';
       prompt.style.display = 'flex';
       main.style.display = 'none';
       stopListening();
@@ -339,7 +341,7 @@ function renderSessionDetail(s) {
       ' <button class="btn btn-gray btn-small" onclick="navigator.clipboard.writeText(\'' + s.joinCode + '\').then(()=>alert(\'복사됨!\'))">복사</button></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
         '<button class="btn btn-gold" onclick="startSession()">GM 모드로 보기 →</button>' +
-        '<button class="btn btn-green" onclick="startGMSheets()">🎭 시트 관리 →</button>' +
+        '<button class="btn btn-green" onclick="startGMSheets()"><pf-icon name=crown></pf-icon> 시트 관리 →</button>' +
       '</div>' +
     '</div>';
 
@@ -529,7 +531,7 @@ function showRemoteToast(data) {
   var modStr = mod ? ' ' + (mod >= 0 ? '+' : '') + mod : '';
 
   toast.innerHTML =
-    '<div class="dice-toast-who">🎲 ' + (data.characterName || '???') + '</div>' +
+    '<div class="dice-toast-who"><pf-icon name=die></pf-icon> ' + (data.characterName || '???') + '</div>' +
     '<div class="dice-toast-header"><span class="dice-toast-label">' + (data.label || '') + '</span><span class="dice-toast-total">' + data.total + '</span></div>' +
     '<div class="dice-toast-detail">' + diceStr + modStr + '</div>';
 
@@ -543,7 +545,7 @@ function showRemoteToast(data) {
 }
 </script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.360"></script>
-<script src="cs_i18n.js?v=0.360"></script>
+<script src="cs_locale.js?v=0.361"></script>
+<script src="cs_i18n.js?v=0.361"></script>
 </body>
 </html>

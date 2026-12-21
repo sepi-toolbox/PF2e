@@ -270,7 +270,7 @@ function sessionSaveNow() {
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     }).then((res) => {
       if (res.skipped === 'stale') { if (st) { st.textContent = '다른 곳 변경 감지 — 동기화 중'; st.style.color = 'var(--accent)'; } return; }
-      if (res.skipped === 'destructive') { console.warn('[sessionSave] 파괴적 저장 차단 — 빈/축소 데이터로 덮어쓰기 거부', res); if (st) { st.textContent = '⚠ 데이터 손실 방지 — 저장 보류'; st.style.color = 'var(--red-light)'; } return; }
+      if (res.skipped === 'destructive') { console.warn('[sessionSave] 파괴적 저장 차단 — 빈/축소 데이터로 덮어쓰기 거부', res); if (st) { st.textContent = '데이터 손실 방지 — 저장 보류'; st.style.color = 'var(--red-light)'; } return; }
       _lastWrittenJson = jsonData;   // _lastSavedData/_gmLastSavedData 는 write 전 설정됨
       if (st) { st.textContent = '저장완료'; st.style.color = 'var(--green)'; }
       _saveRetryCount = 0;
@@ -348,7 +348,7 @@ function loadSessionCharacter(uid) {
   if (st) { st.textContent = '불러오는 중...'; st.style.color = 'var(--accent)'; }
   _sheetLoadingShow();   // 화면 덮는 로딩 연출 — 로드 완료(성공/빈/실패) 시 해제
   _loadComplete = false;
-  _resetSheetForSwitch();   // ⚠ 이전 플레이어 잔상 제거(핵심 — 데이터 누수/빈 슬롯 시 이전 시트 잔존 방지)
+  _resetSheetForSwitch();   // 이전 플레이어 잔상 제거(핵심 — 데이터 누수/빈 슬롯 시 이전 시트 잔존 방지)
   // 세션 players map에서 해당 플레이어의 슬롯 확인
   const slotId = _currentSession.players[uid]?.slotId;
   if (!slotId) {
@@ -368,7 +368,7 @@ function loadSessionCharacter(uid) {
         _rebuildAllUI();
         _cloudResolved = true; _checkReady();
         recalcAll();
-        if (st) { st.textContent = '✓ 불러오기 완료'; st.style.color = 'var(--green)'; }
+        if (st) { st.textContent = '불러오기 완료'; st.style.color = 'var(--green)'; }
       } else {
         if (st) { st.textContent = '빈 캐릭터'; st.style.color = 'var(--text2)'; }
         _rebuildAllUI(); recalcAll();   // 빈 시트로 반영(이전 플레이어 잔존 방지)
@@ -660,11 +660,11 @@ function updateSessionBar() {
   // GM: 참가 코드 표시, 플레이어: 세션 이름만 표시
   var midInfo = _isGM
     ? '<span style="color:#888;font-size:11px;">참가 코드: <strong style="color:#fff;font-family:monospace;letter-spacing:2px;">' + _currentSession.joinCode + '</strong>' +
-        '<button onclick="navigator.clipboard.writeText(\'' + _currentSession.joinCode + '\').then(()=>this.textContent=\'✓\').catch(()=>{})" style="background:none;border:none;color:#f5c518;cursor:pointer;font-size:11px;margin-left:4px;" title="코드 복사">📋</button></span>'
+        '<button onclick="navigator.clipboard.writeText(\'' + _currentSession.joinCode + '\').then(()=>this.textContent=\'복사됨\').catch(()=>{})" style="background:none;border:none;color:#f5c518;cursor:pointer;font-size:11px;margin-left:4px;" title="코드 복사">복사</button></span>'
     : '';
   bar.innerHTML =
     '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;">' +
-      '<span style="color:#f5c518;font-weight:700;">🎮 ' + (_currentSession.name || '세션') + '</span>' +
+      '<span style="color:#f5c518;font-weight:700;"><pf-icon name=die></pf-icon> ' + (_currentSession.name || '세션') + '</span>' +
       roleLabel +
       midInfo +
       '<span style="color:#888;font-size:11px;">참가자 ' + playerCount + '명</span>' +
@@ -771,7 +771,7 @@ function openGMSessionChoiceModal() {
   const overlay = _getOrCreateSessionOverlay();
   overlay.innerHTML =
     '<div class="session-modal" style="max-width:360px;text-align:center;">' +
-      '<h3 style="color:#f5c518;margin:0 0 20px;">📜 게임마스터 모드</h3>' +
+      '<h3 style="color:#f5c518;margin:0 0 20px;"><pf-icon name=scroll></pf-icon> 게임마스터 모드</h3>' +
       '<button onclick="openCreateSessionModal()" style="width:100%;padding:12px;background:#f5c518;color:#000;border:none;border-radius:6px;cursor:pointer;font-size:15px;font-weight:700;margin-bottom:16px;">새 세션 만들기</button>' +
       '<div style="border-top:1px solid #444;padding-top:12px;">' +
         '<button onclick="closeSessionModal();localStorage.removeItem(\'pf2e_appMode\');showModeSelection();" style="background:none;border:none;color:#888;cursor:pointer;font-size:12px;">← 뒤로가기</button>' +
@@ -1063,10 +1063,10 @@ function _preserveAndRecalc() {
 function _flashSyncIndicator() {
   const st = document.getElementById('save-status');
   if (st) {
-    st.textContent = '🔄 동기화됨';
+    st.textContent = '동기화됨';
     st.style.color = '#3498db';
     setTimeout(function() {
-      if (st.textContent === '🔄 동기화됨') { st.textContent = ''; }
+      if (st.textContent === '동기화됨') { st.textContent = ''; }
     }, 2000);
   }
 }
@@ -1093,12 +1093,12 @@ function _showGMSyncStatus(status) {
     el.textContent = '⏳ 동기화 대기...';
     el.style.color = 'var(--accent)';
   } else if (status === 'error') {
-    el.textContent = '⚠ 동기화 오류';
+    el.textContent = '동기화 오류';
     el.style.color = 'var(--red-light)';
   } else if (status === 'done') {
     var now = new Date();
     var time = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0') + ':' + now.getSeconds().toString().padStart(2,'0');
-    el.textContent = '✓ ' + time + ' 동기화됨';
+    el.textContent = time + ' 동기화됨';
     el.style.color = 'var(--green)';
   }
 }
@@ -1187,7 +1187,7 @@ function _ensureGMSwitchFab() {
     document.body.appendChild(fab);
   }
   var count = Object.keys(_currentSession.players || {}).length;
-  fab.innerHTML = '👥<span class="gm-fab-badge">' + count + '</span>';
+  fab.innerHTML = '<pf-icon name=person></pf-icon><span class="gm-fab-badge">' + count + '</span>';
   fab.style.display = 'flex';   // CSS 기본값 display:none 을 인라인으로 덮어 노출 (''로는 none 유지됨)
   _updateGMSwitchPopup();
 }
@@ -1212,13 +1212,13 @@ function _updateGMSwitchPopup() {
   var sessName = (_currentSession.name || '세션');
   var lobbyLink = '<a class="gm-popup-lobby" href="GMSheet.html">← 로비로</a>';
   if (!uids.length) {
-    popup.innerHTML = '<div class="gm-popup-header">🎮 ' + sessName + '</div>' +
+    popup.innerHTML = '<div class="gm-popup-header"><pf-icon name=die></pf-icon> ' + sessName + '</div>' +
       '<div style="padding:12px;color:#666;font-size:12px;text-align:center;">참가자 없음</div>' + lobbyLink;
     return;
   }
 
   // 캐릭터 이름을 비동기로 로드하여 표시
-  var html = '<div class="gm-popup-header">🎮 ' + sessName + '</div>';
+  var html = '<div class="gm-popup-header"><pf-icon name=die></pf-icon> ' + sessName + '</div>';
   uids.forEach(function(uid) {
     var p = players[uid];
     var isActive = uid === _gmActiveTab;

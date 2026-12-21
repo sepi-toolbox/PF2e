@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.360').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.361').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -71,12 +71,12 @@ function priceWithIcons(priceStr, px) {
     `${num} ${coinIcon(den, px || 15)}`);
 }
 
-// 빌더 슬롯 원형 아이콘: 선택된 아이템 이미지를 원에 채움(없으면 이모지 폴백)
+// 빌더 슬롯 원형 아이콘: 선택된 아이템 이미지를 원에 채움(없으면 공통 도안)
 function iconCircle(scope, item, fallback) {
   const rel = _iconRel(scope, item) || _iconImgField(item);
   if (!rel) return fallback || '';
   return '<img class="slot-img" src="data/icons/' + rel.replace(/"/g, '%22') +
-    '" loading="lazy" onerror="this.replaceWith(document.createTextNode(\'' + (fallback || '') + '\'))">';
+    '" loading="lazy" alt="" onerror="this.remove()">' + (fallback || '');
 }
 
 function addWeapon(data) {
@@ -314,7 +314,7 @@ function renderAboutDeity() {
   const key = (state.deity || '') + '|' + (d ? d.name_ko : '');
   if (el.dataset.k === key && el.innerHTML) return;
   el.dataset.k = key;
-  el.innerHTML = _growthFieldHTML('🙏', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
+  el.innerHTML = _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
     "openDeityPicker()", state.deity ? "clearDeity()" : null);
 }
 
@@ -460,7 +460,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.360')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.361')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -631,7 +631,7 @@ function _aoptPickerChrome(titleTxt) {
 }
 function _aoptRow(item, sel) {
   return `<div class="opt-row${sel ? ' selected' : ''}" data-pk="${item._pk}" onclick="_aoptSelectPick('${item._pk}')">
-    <div class="opt-row-icon">📄</div>
+    <div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>
     <span class="opt-row-name">${item.name_ko}</span>
     <span class="opt-row-level r${Math.min(item.level,10)}">Lv ${item.level}</span>
     <span class="opt-row-price">${typeof priceWithIcons==='function'?priceWithIcons(item.price,14):item.price}</span>
@@ -1131,10 +1131,10 @@ function renderWeapons() {
     card.innerHTML = `
       <div class="weapon-card-body">
         <div class="weapon-card-name" onclick="showInfo('weapon','${escapedName}')">
-          ${iconImg('equipment', w) || '⚔ '}${w._broken?'<span style="color:var(--red-light);">파손된 </span>':''}${w.name||'무기'}${runeInfo}${isDropped ? '<span class="wc-flag" style="color:var(--red-light,#c66);">[바닥]</span>' : ''}${w._twoHand ? '<span class="wc-flag" style="color:var(--accent);">[양손]</span>' : ''}
+          ${iconImg('equipment', w) || '<pf-icon name=sword></pf-icon> '}${w._broken?'<span style="color:var(--red-light);">파손된 </span>':''}${w.name||'무기'}${runeInfo}${isDropped ? '<span class="wc-flag" style="color:var(--red-light,#c66);">[바닥]</span>' : ''}${w._twoHand ? '<span class="wc-flag" style="color:var(--accent);">[양손]</span>' : ''}
         </div>
         ${traitHtml ? `<div class="weapon-card-traits">${traitHtml}</div>` : ''}
-        ${wpProfVal > 0 ? (_bd ? '' : `<div class="weapon-prof-line"><span class="prof-rank-badge ${wpProfCls}">${wpTemlLetter}</span> ${wpCatLabel} 무기 ${wpProfName}</div>`) : `<div class="weapon-prof-line warn">⚠ ${wpCatLabel} 무기 미숙련</div>`}
+        ${wpProfVal > 0 ? (_bd ? '' : `<div class="weapon-prof-line"><span class="prof-rank-badge ${wpProfCls}">${wpTemlLetter}</span> ${wpCatLabel} 무기 ${wpProfName}</div>`) : `<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> ${wpCatLabel} 무기 미숙련</div>`}
         <div class="weapon-stat-row weapon-atk-row">
           <div class="weapon-stat"${_st ? ` onclick="event.stopPropagation();openProfInfo('strike', ${i})" style="cursor:pointer;" title="명중·피해 계산 내역"` : ' title="명중 굴림"'}>
             <span class="stat-label">명중</span>
@@ -1151,12 +1151,12 @@ function renderWeapons() {
         ${rangeHtml}
       </div>
       <div class="weapon-card-header weapon-card-foot">
-        <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림">🎲 굴림</button>
+        <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴림</button>
         <button class="weapon-btn" onclick="weaponOptionsMenu(${i},event)" title="옵션">옵션</button>
         <button class="weapon-btn" onclick="weaponRunesPopup(${i},event)" title="룬">룬</button>
         <button class="weapon-btn" onclick="showInfo('weapon','${escapedName}')" title="정보">정보</button>
         ${stowBtn}
-        <button class="weapon-btn danger" onclick="removeWeapon(${i})" title="삭제">✕</button>
+        <button class="weapon-btn danger" onclick="removeWeapon(${i})" title="삭제">×</button>
         <span style="flex:1;"></span>
         <button class="weapon-reorder" onclick="moveWeapon(${i},-1)" title="위로 이동" ${isFirst?'disabled':''}>▲</button>
         <button class="weapon-reorder" onclick="moveWeapon(${i},1)" title="아래로 이동" ${isLast?'disabled':''}>▼</button>
@@ -1189,7 +1189,7 @@ function _renderNaturalStrikes(list) {
       <div class="weapon-card-body">
         <div class="weapon-card-name">${esc(st.name)}${src && String(src).split(' (')[0] !== st.name ? `<span class="wc-flag">${esc(String(src).split(' (')[0])}</span>` : ''}</div>
         ${traitHtml ? `<div class="weapon-card-traits">${traitHtml}</div>` : ''}
-        ${st.rank > 0 ? '' : '<div class="weapon-prof-line warn">⚠ 비무장 공격 미숙련</div>'}
+        ${st.rank > 0 ? '' : '<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> 비무장 공격 미숙련</div>'}
         <div class="weapon-stat-row weapon-atk-row">
           <div class="weapon-stat" onclick="event.stopPropagation();openProfInfo('strike', 'core:${esc(st.slug)}')" style="cursor:pointer;" title="명중·피해 계산 내역">
             <span class="stat-label">명중</span>
@@ -1671,7 +1671,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
     const runeRow = document.createElement('div');
     runeRow.className = 'equip-rune-attached';
     runeRow.innerHTML = `
-      <span style="flex:1;min-width:0;font-size:11px;display:inline-flex;align-items:center;cursor:pointer;" onclick="showInfo('rune','${(r.name||'').replace(/'/g,"\\'")}')">${iconImg('equipment', r, 'ico-sm')||'✨ '}<span style="color:var(--accent);white-space:nowrap;flex-shrink:0;">${r.name||'룬'}</span><span style="font-size:9px;color:var(--text2);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">${r._runeData?.desc||''}</span></span>
+      <span style="flex:1;min-width:0;font-size:11px;display:inline-flex;align-items:center;cursor:pointer;" onclick="showInfo('rune','${(r.name||'').replace(/'/g,"\\'")}')">${iconImg('equipment', r, 'ico-sm')||'<pf-icon name=star></pf-icon> '}<span style="color:var(--accent);white-space:nowrap;flex-shrink:0;">${r.name||'룬'}</span><span style="font-size:9px;color:var(--text2);margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">${r._runeData?.desc||''}</span></span>
       <button class="equip-toggle" onclick="event.stopPropagation();detachRune(${ri})" style="flex-shrink:0;font-size:9px;padding:2px 8px;">해제</button>`;
     row.appendChild(runeRow);
   });
@@ -2002,7 +2002,7 @@ function addContainer() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'container-add';
-  document.getElementById('modal-title').textContent = '📦 배낭 추가';
+  document.getElementById('modal-title').textContent = '배낭 추가';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -2026,7 +2026,7 @@ function addContainer() {
   container.innerHTML = `<div style="padding:16px;">
     <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">배낭 유형을 선택하거나 직접 입력하세요.</div>
     ${presets.map(p => `<div class="opt-row" style="cursor:pointer;" onclick="createContainer('${p.name}')">
-      <div class="opt-row-icon">📦</div>
+      <div class="opt-row-icon"><pf-icon name=pack></pf-icon></div>
       <span class="opt-row-name">${p.name}</span>
       <span style="font-size:10px;color:var(--text2);">${p.desc}</span>
     </div>`).join('')}
@@ -2278,7 +2278,7 @@ function renderLanguagePickList() {
       row.className = 'opt-row' + (isSelected ? ' selected' : '');
       if (!isSelected && isFull) row.style.opacity = '0.4';
       row.innerHTML = `
-        <div class="opt-row-icon">${isSelected ? '✓' : '🗣'}</div>
+        <div class="opt-row-icon">${isSelected ? '<pf-icon name=check></pf-icon>' : '<pf-icon name=person></pf-icon>'}</div>
         <span class="opt-row-name">${getLanguageKo(id)}</span>`;
       row.style.cursor = (isSelected || !isFull) ? 'pointer' : 'default';
       if (isSelected || !isFull) {
@@ -2322,7 +2322,7 @@ function renderLanguages() {
     : state.languages.map((id, i) =>
       `<div style="display:flex;align-items:center;gap:4px;padding:2px 4px;font-size:12px;border-bottom:1px solid var(--border);">
         <span style="flex:1;color:var(--text);">${getLanguageKo(id)}</span>
-        <span class="spell-del" onclick="removeLanguage(${i})" style="cursor:pointer;">✕</span>
+        <span class="spell-del" onclick="removeLanguage(${i})" style="cursor:pointer;">×</span>
       </div>`).join('');
   ['language-list','language-list-mobile'].forEach(id => {
     const el = document.getElementById(id);
@@ -2342,10 +2342,10 @@ function renderFormulas() {
   }
   state.formulas.forEach((f, i) => {
     el.innerHTML += `<div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-bottom:1px solid var(--border);font-size:12px;">
-      <span style="color:var(--accent);font-size:10px;">📜</span>
+      <span style="color:var(--accent);font-size:10px;"><pf-icon name=scroll></pf-icon></span>
       <span style="flex:1;color:var(--text);">${f.name}</span>
       <span style="font-size:10px;color:var(--text2);">Lv ${f.level}</span>
-      <span class="spell-del" onclick="removeFormula(${i})" style="cursor:pointer;width:20px;text-align:center;">✕</span>
+      <span class="spell-del" onclick="removeFormula(${i})" style="cursor:pointer;width:20px;text-align:center;">×</span>
     </div>`;
   });
 }
@@ -2443,7 +2443,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.360').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.361').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2479,13 +2479,13 @@ function renderRituals() {
   if (!_ritualKo) { _loadRitualKo().then(renderRituals); }
   el.innerHTML = state.rituals.map((slug, i) => {
     const sp = (typeof getSpell === 'function') ? getSpell(slug) : null;
-    if (!sp) return `<div class="ritual-row"><div class="ritual-head"><span class="ritual-name">${slug}</span><span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;">✕</span></div></div>`;
+    if (!sp) return `<div class="ritual-row"><div class="ritual-head"><span class="ritual-name">${slug}</span><span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;">×</span></div></div>`;
     return `<div class="ritual-row" onclick="toggleRitualDetail(${i}, this)">
       <div class="ritual-head">
         ${(typeof iconImg === 'function' && iconImg('spell', sp)) || ''}
         <span class="ritual-name">${sp.name_ko}</span>
         <span class="ritual-rank">랭크 ${sp.rank}</span>
-        <span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;" title="지우기">✕</span>
+        <span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;" title="지우기">×</span>
       </div>
       <div class="ritual-meta">${_ritualMetaHtml(sp)}</div>
     </div>`;
@@ -2642,7 +2642,7 @@ function _renderExtraCasters(host, pr) {
       const sd = (typeof getSpell === 'function') ? (getSpell(rec.id) || getSpell(rec.name)) : null, label = (sd && sd.name_ko) || rec.name;
       const actions = (typeof getActionIcons === 'function') ? getActionIcons(sd && sd.actions) : '';
       const hi = (sd && !sd.is_cantrip && rank > (sd.rank || rank)) ? ` <span style="font-size:10px;color:var(--text2);">(${sd.rank}랭크에서 고양)</span>` : '';
-      return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name" onclick="toggleSpellInline(this,'${q((sd && sd.name_ko) || rec.name)}')">${iconImg('spell', sd || rec)}${esc(label)}${actions ? ' <span class="spell-actions-inline">' + actions + '</span>' : ''}${hi}</span><span class="spell-slot-del" onclick="xcastClear('${q(c.name)}',${rank},${i})" title="${rank === 0 ? '빼기' : (spont ? '빼기' : '준비 해제')}">✕</span></div>`;
+      return `<div class="spell-slot-row${used ? ' slot-used' : ''}">${cast}<span class="spell-slot-name" onclick="toggleSpellInline(this,'${q((sd && sd.name_ko) || rec.name)}')">${iconImg('spell', sd || rec)}${esc(label)}${actions ? ' <span class="spell-actions-inline">' + actions + '</span>' : ''}${hi}</span><span class="spell-slot-del" onclick="xcastClear('${q(c.name)}',${rank},${i})" title="${rank === 0 ? '빼기' : (spont ? '빼기' : '준비 해제')}">×</span></div>`;
     };
     let body = '';
     if (c.cantrips > 0) {
@@ -2701,7 +2701,7 @@ function renderSpells() {
           let checks = '';
           for (let u = 0; u < maxUses; u++) {
             const isUsed = u >= (maxUses - used);
-            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;font-size:14px;margin:0 1px;">🔥</span>`;
+            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;font-size:14px;margin:0 1px;"><pf-icon name=flame></pf-icon></span>`;
           }
           usesHtml = `<span style="margin-left:6px;">${checks}</span>`;
         }
@@ -2801,7 +2801,7 @@ function renderSpells() {
           const actions = getActionIcons(spellData?.actions);
           row.innerHTML = `
             <span class="spell-slot-name" onclick="toggleSpellInline(this,'${String(name).replace(/'/g,"\\'")}')">${iconImg('spell', spellData||{name})}${disp}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-            <span class="spell-slot-del" onclick="unprepareSlot(0,${i})" title="준비 해제">✕</span>`;
+            <span class="spell-slot-del" onclick="unprepareSlot(0,${i})" title="준비 해제">×</span>`;
         } else {
           row.innerHTML = `<span class="spell-slot-name empty" onclick="openPrepareSpellForSlot(0,${i})">준비 안 됨</span><span style="width:20px;"></span>`;
         }
@@ -2823,7 +2823,7 @@ function renderSpells() {
           row.innerHTML = `
             <span class="spell-slot-name" onclick="toggleSpellInline(this,'${spell.name.replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
             ${srcLabel}
-            ${isAuto ? '<span style="width:20px;"></span>' : `<span class="spell-slot-del" onclick="removeSpellFromSlot('cantrip',${i})">✕</span>`}`;
+            ${isAuto ? '<span style="width:20px;"></span>' : `<span class="spell-slot-del" onclick="removeSpellFromSlot('cantrip',${i})">×</span>`}`;
         } else if (i < cantripSlots) {
           row.innerHTML = `
             <span class="spell-slot-name empty" onclick="pickSpellForSlot('cantrip',0,${i})">선택 안 됨</span>
@@ -2992,7 +2992,7 @@ function renderSpells() {
         if (isAuto) row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
 
         let badges = '';
-        if (isSig) badges += '<span style="font-size:9px;color:var(--accent);margin-right:4px;">★ 시그니처</span>';
+        if (isSig) badges += '<span style="font-size:9px;color:var(--accent);margin-right:4px;">시그니처</span>';
         if (isAuto) {
           const srcName = spell._source ? spell._source.split(' (')[0].trim() : '클래스 부여';
           badges += `<span style="font-size:9px;color:var(--accent);margin-left:auto;">${srcName}</span>`;
@@ -3016,7 +3016,7 @@ function renderSpells() {
         row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(212,175,55,0.08);';
         row.innerHTML = `
           <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(sig.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', sig)}${sig.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          <span style="font-size:9px;color:var(--accent);margin-left:auto;">★ ${sig.originalRank}랭크에서 고양</span>`;
+          <span style="font-size:9px;color:var(--accent);margin-left:auto;">${sig.originalRank}랭크에서 고양</span>`;
         section.appendChild(row);
       });
     } else if (isPreparedCaster) {
@@ -3041,7 +3041,7 @@ function renderSpells() {
             <span class="spell-slot-name" onclick="toggleSpellInline(this,'${String(name).replace(/'/g,"\\'")}')">${iconImg('spell', spellData||{name})}${(typeof spellDisplay==='function')?spellDisplay(name):name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
             <span class="spell-slot-dur">${dur}</span>
             <span class="spell-slot-range">${rng}</span>
-            <span class="spell-slot-del" onclick="unprepareSlot(${r},${i})" title="준비 해제">✕</span>`;
+            <span class="spell-slot-del" onclick="unprepareSlot(${r},${i})" title="준비 해제">×</span>`;
         } else {
           row.innerHTML = `
             <span class="spell-cast-label" style="opacity:0.35;">시전</span>
@@ -3083,7 +3083,7 @@ function renderSpells() {
             <span class="spell-slot-name" onclick="toggleSpellInline(this,'${spell.name.replace(/'/g,"\\'")}')">${iconImg('spell', spell)}${spell.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
             <span class="spell-slot-dur">\u2014</span>
             <span class="spell-slot-range">\u2014</span>
-            <span class="spell-slot-del" onclick="removeSpell('known',${globalIdx})">✕</span>`;
+            <span class="spell-slot-del" onclick="removeSpell('known',${globalIdx})">×</span>`;
         } else {
           row.innerHTML = `
             <span class="spell-cast-label">Cast</span>
@@ -3187,7 +3187,7 @@ function renderSpellSlotList(elId, arr, type, heightenedLevel) {
     row.innerHTML = `
       <span class="spell-slot-name" onclick="toggleSpellInline(this,'${s.name.replace(/'/g,"\\'")}')">${iconImg('spell', spellData || s)}${s.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
       ${rightLabel}
-      ${isAuto ? '' : `<span class="spell-slot-del" onclick="removeSpell('${type}',${i})" style="margin-left:10px;">✕</span>`}`;
+      ${isAuto ? '' : `<span class="spell-slot-del" onclick="removeSpell('${type}',${i})" style="margin-left:10px;">×</span>`}`;
     el.appendChild(row);
   });
 }
@@ -3330,11 +3330,11 @@ function renderFeats() {
       // 선행 문구는 설명(desc)에서 관리 — 영어 원문 미표시. 기계 conds 미충족 시 경고만.
       let fPrereq = '';
       if (hasPrereqIssue) {
-        fPrereq = `<div style="margin-top:4px;background:#ff980020;border:1px solid #ff9800;border-radius:4px;padding:4px 8px;color:#ff9800;font-size:11px;font-weight:600;">⚠ 선행 조건이 충족되지 않았습니다</div>`;
+        fPrereq = `<div style="margin-top:4px;background:#ff980020;border:1px solid #ff9800;border-radius:4px;padding:4px 8px;color:#ff9800;font-size:11px;font-weight:600;"><pf-icon name=alert></pf-icon> 선행 조건이 충족되지 않았습니다</div>`;
       }
-      const redDot = hasChoiceIssue ? '<span style="font-size:11px;color:#f44336;flex-shrink:0;line-height:1;" title="선택 필요">⚠</span>'
-        : hasPrereqIssue ? '<span style="font-size:11px;color:#ff9800;flex-shrink:0;line-height:1;" title="선행 조건 미충족">⚠</span>'
-        : hasLoreOverflow ? '<span style="font-size:11px;color:#ff9800;flex-shrink:0;line-height:1;" title="지식 슬롯 가득 참 — 다른 지식 제거 시 자동 적용">⚠</span>' : '';
+      const redDot = hasChoiceIssue ? '<span style="font-size:11px;color:#f44336;flex-shrink:0;line-height:1;" title="선택 필요"><pf-icon name=alert></pf-icon></span>'
+        : hasPrereqIssue ? '<span style="font-size:11px;color:#ff9800;flex-shrink:0;line-height:1;" title="선행 조건 미충족"><pf-icon name=alert></pf-icon></span>'
+        : hasLoreOverflow ? '<span style="font-size:11px;color:#ff9800;flex-shrink:0;line-height:1;" title="지식 슬롯 가득 참 — 다른 지식 제거 시 자동 적용"><pf-icon name=alert></pf-icon></span>' : '';
       // 서브클래스 선택 특성(방법론·교의·기질 등): 선택한 서브클래스만 박스로 표시(모든 옵션 나열 방지)
       const _sub = state.selectedSubclass;
       const _isSubChoice = t === 'special' && _sub && _sub.class_id === state.selectedClass?.id
@@ -3682,7 +3682,7 @@ function _refreshLearnSpellsList() {
     row.innerHTML = `
       <span class="opt-row-name" style="flex:1;display:inline-flex;align-items:center;min-width:0;">${ic}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sp.name_ko} <span style="color:var(--text2);font-size:11px;">${sp.name_en}</span></span></span>
       ${actions ? `<span style="font-size:11px;color:var(--accent);margin-right:6px;">${actions}</span>` : ''}
-      <button class="ls-learn-btn${isLearned ? ' learned' : ''}">${isLearned ? '✓ 취소' : '배우기'}</button>
+      <button class="ls-learn-btn${isLearned ? ' learned' : ''}">${isLearned ? '취소' : '배우기'}</button>
       <span class="ls-chevron">▾</span>`;
     // 습득/취소 — 행 펼침과 분리 (정보만 보고 싶을 때 습득되지 않도록)
     const btn = row.querySelector('.ls-learn-btn');
@@ -3736,11 +3736,11 @@ function _learnSpellDetailHtml(item) {
   const _atkEl = document.getElementById(item.is_focus ? 'spell-atk-val-focus' : 'spell-atk-val');
   const _atk = _atkEl ? (parseInt(String(_atkEl.textContent).replace(/[^0-9\-]/g, '')) || 0) : 0;
   if (item.isAttack) {
-    diceBtns += `<button style="${_bs}" onclick="if(typeof DiceRoller!=='undefined')DiceRoller.rollCheck(${_atk},'주문 명중: ${_esc(item.name_ko)}')">🎲 주문 명중 ${_atk >= 0 ? '+' : ''}${_atk}</button>`;
+    diceBtns += `<button style="${_bs}" onclick="if(typeof DiceRoller!=='undefined')DiceRoller.rollCheck(${_atk},'주문 명중: ${_esc(item.name_ko)}')"><pf-icon name=die></pf-icon> 주문 명중 ${_atk >= 0 ? '+' : ''}${_atk}</button>`;
   }
   if (item.damageFormula) {
     const _dlabel = (item.damageParts || []).map(d => d.formula).join(' + ') || item.damageFormula;
-    diceBtns += `<button style="${_bs}" onclick="if(typeof DiceRoller!=='undefined')DiceRoller.rollDamage('${_esc(item.damageFormula)}','주문 피해: ${_esc(item.name_ko)}')">🎲 ${_dlabel}</button>`;
+    diceBtns += `<button style="${_bs}" onclick="if(typeof DiceRoller!=='undefined')DiceRoller.rollDamage('${_esc(item.damageFormula)}','주문 피해: ${_esc(item.name_ko)}')"><pf-icon name=die></pf-icon> ${_dlabel}</button>`;
   }
   const diceRow = diceBtns ? `<div style="display:flex;gap:8px;margin:2px 0 8px;flex-wrap:wrap;">${diceBtns}</div>` : '';
   const spellMeta = (typeof _spellMetaHtml === 'function') ? _spellMetaHtml(item) : '';   // 공용 정본
@@ -4332,7 +4332,7 @@ function showEquipDetail(item) {
     ${descHtml}
     <div class="equip-give-buy">
       ${modalType === 'formula-pick'
-        ? `<button class="btn-give" onclick="recordFormula('${nameKo.replace(/'/g,"\\'")}')">📜 제조법 기록</button>`
+        ? `<button class="btn-give" onclick="recordFormula('${nameKo.replace(/'/g,"\\'")}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
         : `<label style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--text2);margin-bottom:6px;cursor:pointer;"><input type="checkbox" id="equip-broken-check"> 파손 상태로 획득</label>
            <button class="btn-give" onclick="equipBrowseGive()">획득</button>
            <button class="btn-buy" onclick="equipBrowseBuy()">구매</button>`}
@@ -4924,14 +4924,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.360').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.361').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.360').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.361').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -4945,7 +4945,7 @@ function addPet() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-add';
-  document.getElementById('modal-title').textContent = '🐾 동료 추가';
+  document.getElementById('modal-title').textContent = '동료 추가';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
@@ -4964,7 +4964,7 @@ function addPet() {
   const customRow = document.createElement('div');
   customRow.className = 'opt-row';
   customRow.style.cursor = 'pointer';
-  customRow.innerHTML = '<div class="opt-row-icon">✏</div><span class="opt-row-name">직접 입력 (커스텀)</span>';
+  customRow.innerHTML = '<div class="opt-row-icon"><pf-icon name=quill></pf-icon></div><span class="opt-row-name">직접 입력 (커스텀)</span>';
   customRow.onclick = () => {
     closeModal();
     const name = prompt('동료 이름:');
@@ -4986,7 +4986,7 @@ function addPet() {
     row.className = 'opt-row';
     row.style.cursor = 'pointer';
     row.innerHTML = `
-      <div class="opt-row-icon">🐾</div>
+      <div class="opt-row-icon"><pf-icon name=paw></pf-icon></div>
       <div style="flex:1;">
         <div class="opt-row-name">${c.name_ko} <span style="color:var(--text2);font-size:10px;">${c.name_en}</span></div>
         <div style="font-size:10px;color:var(--text2);">${c.size} | 속도 ${c.speed}피트 | HP ${c.hp}/Lv</div>
@@ -5056,7 +5056,7 @@ function editPet(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-edit';
-  document.getElementById('modal-title').textContent = '🐾 ' + p.name + ' 편집';
+  document.getElementById('modal-title').textContent = p.name + ' 편집';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5131,7 +5131,7 @@ function openPetHpModal(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-hp';
-  document.getElementById('modal-title').textContent = '❤ ' + p.name + ' HP';
+  document.getElementById('modal-title').textContent = p.name + ' HP';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5155,28 +5155,28 @@ function openPetHpModal(i) {
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;">
       <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">❤️ 회복</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=heart></pf-icon> 회복</div>
         <div style="display:flex;gap:6px;">
           <input type="number" id="pet-hp-heal" min="0" value="0" onkeydown="if(event.key==='Enter')applyPetHp(${i},'heal')" style="${inputStyle}">
           <button onclick="applyPetHp(${i},'heal')" style="padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
         </div>
       </div>
       <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">⚔️ 피해</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=sword></pf-icon> 피해</div>
         <div style="display:flex;gap:6px;">
           <input type="number" id="pet-hp-dmg" min="0" value="0" onkeydown="if(event.key==='Enter')applyPetHp(${i},'dmg')" style="${inputStyle}">
           <button onclick="applyPetHp(${i},'dmg')" style="padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
         </div>
       </div>
       <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">🔧 HP 직접 설정</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=tool></pf-icon> HP 직접 설정</div>
         <div style="display:flex;gap:6px;">
           <input type="number" id="pet-hp-set" min="0" value="${cur}" onkeydown="if(event.key==='Enter')applyPetHp(${i},'set')" style="${inputStyle}">
           <button onclick="applyPetHp(${i},'set')" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
         </div>
       </div>
       <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">🛡 임시 HP</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=shield></pf-icon> 임시 HP</div>
         <div style="display:flex;gap:6px;">
           <input type="number" id="pet-hp-temp" min="0" value="${temp}" onkeydown="if(event.key==='Enter')applyPetHp(${i},'temp')" style="${inputStyle}">
           <button onclick="applyPetHp(${i},'temp')" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
@@ -5296,10 +5296,10 @@ function renderPets() {
           </div>
         </div>
       </div>
-      ${p.barding && p.barding !== '없음' ? `<div style="font-size:10px;color:var(--text2);margin-bottom:4px;">🛡 마갑: <strong style="color:${p.bardingBroken?'var(--red-light)':'var(--text)'};">${p.bardingBroken?'파손된 ':''}${p.barding}</strong> <span style="color:var(--text2);">(AC+${bd?.ac||0} 민첩상한+${bd?.dex||0} 판정${bd?.check||0})</span>
+      ${p.barding && p.barding !== '없음' ? `<div style="font-size:10px;color:var(--text2);margin-bottom:4px;"><pf-icon name=shield></pf-icon> 마갑: <strong style="color:${p.bardingBroken?'var(--red-light)':'var(--text)'};">${p.bardingBroken?'파손된 ':''}${p.barding}</strong> <span style="color:var(--text2);">(AC+${bd?.ac||0} 민첩상한+${bd?.dex||0} 판정${bd?.check||0})</span>
         <button onclick="event.stopPropagation();togglePetBardingBroken(${i})" style="font-size:9px;padding:1px 6px;border-radius:3px;cursor:pointer;margin-left:4px;${p.bardingBroken?'background:var(--red-bg);color:var(--red-light);border:1px solid var(--red);':'background:var(--bg4);color:var(--text2);border:1px solid var(--border2);'}">${p.bardingBroken?'파손됨':'정상'}</button>
       </div>` : ''}
-      ${(p.conditions && Object.keys(p.conditions).some(k=>p.conditions[k]>0)) ? `<div style="font-size:10px;color:var(--red-light);margin-bottom:4px;">⚠ ${Object.entries(p.conditions).filter(([,v])=>v>0).map(([k,v])=>{const cd=CONDITIONS_DATA.find(c=>c.name===k);return cd?.valued?k+' '+v:k;}).join(', ')}</div>` : ''}
+      ${(p.conditions && Object.keys(p.conditions).some(k=>p.conditions[k]>0)) ? `<div style="font-size:10px;color:var(--red-light);margin-bottom:4px;"><pf-icon name=alert></pf-icon> ${Object.entries(p.conditions).filter(([,v])=>v>0).map(([k,v])=>{const cd=CONDITIONS_DATA.find(c=>c.name===k);return cd?.valued?k+' '+v:k;}).join(', ')}</div>` : ''}
       <!-- Info row -->
       <div style="display:flex;gap:8px;font-size:10px;color:var(--text2);margin-bottom:6px;flex-wrap:wrap;">
         <span>이동 <strong style="color:${effectiveSpeed < p.speed ? 'var(--red-light)' : 'var(--text)'};">${effectiveSpeed}</strong>피트</span>
@@ -5336,7 +5336,7 @@ function openPetBarding(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-barding';
-  document.getElementById('modal-title').textContent = '🛡 ' + p.name + ' — 마갑 선택';
+  document.getElementById('modal-title').textContent = p.name + ' — 마갑 선택';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5368,7 +5368,7 @@ function openPetBarding(i) {
     row.style.cursor = 'pointer';
     const priceText = b.ac > 0 ? (b.bulk >= 4 ? b.name.includes('합성') ? '12gp' : '20gp' : b.name.includes('패딩') ? '4sp' : b.name.includes('가죽') ? '4gp' : '10gp') : '';
     row.innerHTML = `
-      <div class="opt-row-icon">${isCur ? '✓' : '🛡'}</div>
+      <div class="opt-row-icon">${isCur ? '<pf-icon name=check></pf-icon>' : '<pf-icon name=shield></pf-icon>'}</div>
       <span class="opt-row-name" style="flex:1;">${b.name}</span>
       ${priceText ? `<span style="font-size:11px;color:var(--text2);">${priceText}</span>` : ''}`;
 
@@ -5458,7 +5458,7 @@ function openPetSkills(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-skills';
-  document.getElementById('modal-title').textContent = '📖 ' + p.name + ' — 스킬';
+  document.getElementById('modal-title').textContent = p.name + ' — 스킬';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5514,7 +5514,7 @@ function openPetConditions(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-conditions';
-  document.getElementById('modal-title').textContent = '⚠ ' + p.name + ' — 상태이상';
+  document.getElementById('modal-title').textContent = p.name + ' — 상태이상';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
@@ -5547,7 +5547,7 @@ function renderPetCondList(i) {
     row.className = 'opt-row';
     row.style.cursor = 'pointer';
     row.innerHTML = `
-      <div class="opt-row-icon" style="${isActive ? 'background:var(--red-bg);color:var(--red-light);' : ''}">${isActive ? '⚠' : '◻'}</div>
+      <div class="opt-row-icon" style="${isActive ? 'background:var(--red-bg);color:var(--red-light);' : ''}">${isActive ? '<pf-icon name=alert></pf-icon>' : '◻'}</div>
       <div style="flex:1;">
         <div class="opt-row-name">${c.name} <span style="color:var(--text2);font-size:10px;">${c.en}</span></div>
         <div style="font-size:10px;color:var(--text2);margin-top:2px;">${c.desc.substring(0, 60)}...</div>
@@ -5679,15 +5679,15 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.360'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.360'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.361'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.361'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.360'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.361'">
     <div style="flex:1;min-width:0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
+      <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
     </div>
   </div>`;
@@ -5705,7 +5705,7 @@ function _familiarAbilitiesSectionHtml(p, petIdx) {
   }
   const total = p.maxAbilities || 2, used = (p.patronAbility ? 1 : 0) + (p.featGrantedAbilities || []).length + (p.familiarAbilities || []).length;
   const header = `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
-      <span style="font-size:10px;color:var(--text2);">🐾 사역마 능력 <span style="color:var(--text);">${used}/${total}</span></span>
+      <span style="font-size:10px;color:var(--text2);"><pf-icon name=paw></pf-icon> 사역마 능력 <span style="color:var(--text);">${used}/${total}</span></span>
       <button class="defense-btn" style="padding:1px 8px;font-size:10px;" onclick="openFamiliarAbilities(${petIdx})">능력 선택</button>
     </div>`;
   const body = boxes.length ? `<div style="display:grid;grid-template-columns:1fr;gap:4px;">${boxes.join('')}</div>`
@@ -5718,7 +5718,7 @@ function addFamiliar() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'familiar-add';
-  document.getElementById('modal-title').textContent = '🐱 사역마 추가';
+  document.getElementById('modal-title').textContent = '사역마 추가';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5817,7 +5817,7 @@ function openFamiliarAbilities(petIdx) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'familiar-abilities';
-  document.getElementById('modal-title').textContent = '🐱 ' + p.name + ' — 능력 선택 (' + p.familiarAbilities.length + '/' + max + ')';
+  document.getElementById('modal-title').textContent = p.name + ' — 능력 선택 (' + p.familiarAbilities.length + '/' + max + ')';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
@@ -5843,7 +5843,7 @@ function renderFamiliarAbilityList(petIdx) {
   container.innerHTML = '';
 
   const titleEl = document.getElementById('modal-title');
-  if (titleEl) titleEl.textContent = '🐱 ' + p.name + ' — 능력 선택 (' + selected.length + '/' + max + ')';
+  if (titleEl) titleEl.textContent = p.name + ' — 능력 선택 (' + selected.length + '/' + max + ')';
 
   // 후원자 고정 능력(잠금) — 서브클래스 성장 데이터에서 부여. 해제 불가, 자유 슬롯을 차지하지 않음.
   if (p.patronAbility) {
@@ -5852,7 +5852,7 @@ function renderFamiliarAbilityList(petIdx) {
     lock.className = 'opt-row selected';
     lock.style.cursor = 'default';
     lock.innerHTML = `
-      <div class="opt-row-icon">🔒</div>
+      <div class="opt-row-icon"><pf-icon name=lock></pf-icon></div>
       <div style="flex:1;">
         <div class="opt-row-name">${pa.name} <span style="color:var(--text2);font-size:10px;">후원자 고정</span></div>
       </div>`;
@@ -5875,7 +5875,7 @@ function renderFamiliarAbilityList(petIdx) {
     lock.style.cursor = 'default';
     const tag = g.bonus ? '재주 부여 · 보너스' : '재주 부여';
     lock.innerHTML = `
-      <div class="opt-row-icon">🔒</div>
+      <div class="opt-row-icon"><pf-icon name=lock></pf-icon></div>
       <div style="flex:1;">
         <div class="opt-row-name">${g.name} <span style="color:var(--text2);font-size:10px;">${tag}</span></div>
       </div>`;
@@ -5899,7 +5899,7 @@ function renderFamiliarAbilityList(petIdx) {
     row.className = 'opt-row' + (isSelected ? ' selected' : '');
     if (!isSelected && isFull) row.style.opacity = '0.4';
     row.innerHTML = `
-      <div class="opt-row-icon">${isSelected ? '✓' : '✦'}</div>
+      <div class="opt-row-icon">${isSelected ? '<pf-icon name=check></pf-icon>' : '<pf-icon name=star></pf-icon>'}</div>
       <div style="flex:1;">
         <div class="opt-row-name">${a.name} <span style="color:var(--text2);font-size:10px;">${a.en}</span></div>
       </div>`;
