@@ -162,6 +162,22 @@ export const RULES = [
   { id: 'greater-darkvision', ko: '상위 암흑 시야', from: NB + '(?:향상된|고급|강화된) 암흑 시야', to: '상위 암흑 시야', en: '\\bgreater darkvision' },
   { id: 'truesight', ko: '진시야', from: NB + '진실의 시야', to: '진시야', en: '\\btruesight' },
   { id: 'sense-space', ko: '(감각 띄어쓰기)', from: NB + '(진동|생명|마법|생각|동작|파동|혈액)감지', to: '$1 감지', josa: false },
+  // 굴림·점수 표기
+  { id: 'spell-attack', ko: '주문 명중', from: NB + '주문 공격(?= ?(?:굴림|수정치|보너스|롤|판정))', to: '주문 명중', en: '\\bspell attack' },
+  { id: 'attack-roll2', ko: '명중 굴림', from: NB + '공격 (?:롤|판정)', to: '명중 굴림', en: '\\battack rolls?\\b' },
+  { id: 'focus-point2', ko: '집중 점수', from: NB + '(?:집중 포인트|초점 점수)', to: '집중 점수', en: '\\bfocus points?\\b' },
+  { id: 'boost-sangseung', ko: '능력치 증강', from: NB + '능력치 상승', to: '능력치 증강', en: '\\bboosts?\\b' },
+  { id: 'penalty-spell', ko: '페널티', from: NB + '패널티', to: '페널티' },
+  { id: 'roll-gulim', ko: '굴림', from: NB + '(명중|피해|내성|주사위|d20) 롤' + JE, to: '$1 굴림', en: '\\brolls?\\b' },
+  { id: 'flat-geomsa', ko: '플랫 판정', from: NB + '(?:평탄화|평면|플랫) 검사', to: '플랫 판정', en: '\\bflat\\b' },
+  // '검사' = check 직역 → 판정 / 내성 굴림
+  { id: 'save-geomsa', ko: '내성 굴림', from: NB + '(?:(인내|반사|의지|Fortitude|Reflex|Will) )?(?:저항|내성) 검사', to: (m, a) => (a ? ({ Fortitude: '인내', Reflex: '반사', Will: '의지' }[a] || a) + ' ' : '') + '내성 굴림', en: '\\bsav(?:e|es|ing throws?)\\b' },
+  { id: 'check-geomsa', ko: '판정', from: NB + '(기술|지각|운동 능력|능력치|능력|곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식|회복|[가-힣]+ 지식) 검사', to: (m, a) => (a === '운동 능력' ? '운동' : a) + ' 판정', en: '\\bchecks?\\b' },
+  { id: 'check-geomsa2', ko: '판정', from: NB + '검사(?=에서|에 (?:성공|실패)|를 (?:시도|굴)|에 \\+|에 -|에서 \\+)', to: '판정', en: '\\bchecks?\\b', koNot: '위조품 검사' },
+  { id: 'performance-check', ko: '공연', from: NB + '(?:수행|연주)(?= 판정| 기술| DC)', to: '공연', en: '\\bPerformance\\b' },
+  { id: 'counteract-ka', ko: '상쇄', from: NB + '(?:카운터액트|카운터 액트|반작용)(?= ?판정| 랭크| 수정치)|' + NB + '카운터액트', to: '상쇄', en: '\\bcounteract' },
+  { id: 'counteract-dup', ko: '상쇄 판정', from: '상쇄 (?:검사|판정)\\((?:상쇄 판정|상쇄)\\)', to: '상쇄 판정', scope: ['desc'] },
+  { id: 'ordinal-bare', ko: '(서수)', from: '(랭크|레벨)(은|는) (\\d+)(?:st|nd|rd|th)(?=이다|입니다)', to: '$1$2 $3', josa: false, scope: ['desc'] },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
   { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];

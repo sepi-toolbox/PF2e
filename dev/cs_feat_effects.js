@@ -1087,7 +1087,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
             <div class="modal-detail-en">${anc.en}</div>
             <div style="margin:12px 0;font-size:13px;line-height:1.7;">
               <div><b>HP:</b> ${anc.hp} | <b>크기:</b> ${anc.size} | <b>속도:</b> ${anc.speed}피트</div>
-              <div><b>부스트:</b> ${[...(anc.boosts||[]).map(k=>ATTR_KO[k]), ...(anc.boost_choices||[]).map(g=>g.map(k=>ATTR_KO[k]).join('/')), ...Array(anc.free_boosts||0).fill('자유')].join(', ')}</div>
+              <div><b>능력치 증강:</b> ${[...(anc.boosts||[]).map(k=>ATTR_KO[k]), ...(anc.boost_choices||[]).map(g=>g.map(k=>ATTR_KO[k]).join('/')), ...Array(anc.free_boosts||0).fill('자유')].join(', ')}</div>
               ${(anc.flaws||[]).length ? '<div><b>결함:</b> '+anc.flaws.map(k=>ATTR_KO[k]).join(', ')+'</div>' : ''}
               <div><b>특성:</b> ${anc.traits.join(', ')}</div>
             </div>
