@@ -88,8 +88,30 @@ export const RULES = [
   { id: 'spell-rank2', ko: '랭크', from: NB + '(주문|상쇄|슬롯) 등급', to: '$1 랭크', en: '\\brank' },
   { id: 'ordinal-rank', ko: 'N랭크', from: '\\(?(\\d+)(?:st|nd|rd|th)\\)?[ -]?(랭크|레벨|등급)', to: (m, n, u) => n + (u === '레벨' ? '레벨' : '랭크') },
   { id: 'heighten-head', ko: '주문 고양', from: '주문 강화(?=\\s*</h\\d>)', to: '주문 고양', en: '\\bHeighten' },
+  // ── 3차 (2026-12-22)
+  { id: 'strike-melee', ko: '근접/원거리 타격', from: NB + '(근접|원거리) (?:강타|일격)(?! ?(?:룬|\\())', to: '$1 타격', en: '\\bStrikes?\\b', enFlags: '', enNot: '\\b[Ss]triking\\b' },
+  { id: 'strike-mech', ko: '타격', from: NB + '강타(?=(?:를|을) ?(?:가하|가해|수행|시도|사용)|(?:가|는) ?(?:명중|성공|대성공|적중|피해)|(?:로|에) ?(?:명중|대해|성공|피해))', to: '타격', en: '\\bStrikes?\\b', enFlags: '', enNot: '\\b[Ss]triking\\b' },
+  { id: 'sustain-verb', ko: '유지', from: NB + '지속(?=하|할|한 |해|합)', to: '유지', en: '\\bSustain', enFlags: '' },
+  { id: 'counteract-mu', ko: '상쇄', from: NB + '무효화(?= 판정|하려|하면|할 수|합니다|한다|\\(counteract\\))', to: '상쇄', en: '\\bcounteract' },
+  { id: 'ally-dongryo', ko: '아군', from: NB + '동료(?![가-힣]{2})', to: '아군', en: '\\ball(?:y|ies)\\b', enNot: '\\b(?:companion|comrade|colleague|friend|partner|peer|cohort|squadmate|teammate|associate|fellow)s?\\b' },
+  { id: 'intimidation2', ko: '위협', from: NB + '협박(?= 기술| 판정| DC| 숙련|\\(|,| 또는|과 |와 |이나 )', to: '위협', en: '\\bIntimidation\\b', enFlags: '' },
+  { id: 'occultism-list', ko: '오컬티즘', from: NB + '오컬트(?=(?:, ?| 또는 | 혹은 |이나 |와 |과 )(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작)(?![가-힣]{2}))|(?<=(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작)(?:, ?| 또는 | 혹은 |이나 |와 |과 ))오컬트(?![가-힣]{2})', to: '오컬티즘', en: '\\bOccultism\\b', enFlags: '' },
+  { id: 'skill-list-a', ko: '자연학/종교학', from: NB + '(자연|종교)(?!학)(?=(?:, ?| 또는 | 혹은 |이나 |와 |과 )(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작|자연|종교|오컬트)(?![가-힣]{2}))', to: '$1학', en: '\\b(?:Nature|Religion)\\b', enFlags: '' },
+  { id: 'skill-list-b', ko: '자연학/종교학', from: '(?<=(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작)(?:, ?| 또는 | 혹은 |이나 |와 |과 ))(자연|종교)(?!학)(?![가-힣]{2})', to: '$1학', en: '\\b(?:Nature|Religion)\\b', enFlags: '' },
+  { id: 'dc-nanido', ko: '클래스 DC/주문 DC', from: NB + '(직업|클래스|주문) 난이도(?:\\(DC\\))?', to: m => (m.startsWith('주문') ? '주문' : '클래스') + ' DC', en: '\\b(?:class|spell) DC\\b' },
+  { id: 'controlled2', ko: '지배됨', from: NB + '(?:통제|제어)(?:됨|된|당한|당함)(?= ?상태)', to: '지배됨', en: '\\bcontrolled\\b' },
+  { id: 'flourish-trait', ko: '과시', from: NB + '화려(?:한)? ?(?=특성)', to: '과시 ', en: '\\b[Ff]lourish\\b', josa: false },
+  { id: 'ac-bangeoryeok', ko: 'AC', from: NB + '방어력(?=에 [+–-] ?\\d)', to: 'AC', en: '\\bAC\\b', enFlags: '', koNot: '이동 효과에 대한 방어력' },
+  { id: 'broken-threshold', ko: 'BT', from: '(HP \\d+, ?)방어력 (\\d+)', to: '$1BT $2', en: '\\bBT\\b', enFlags: '' },
+  { id: 'class-feature', ko: '클래스 특성', from: NB + '클래스 특징', to: '클래스 특성', en: '\\bclass features?\\b' },
+  { id: 'recall-knowledge', ko: '지식 회상', from: NB + '지식 상기', to: '지식 회상', en: '\\bRecall Knowledge\\b' },
+  { id: 'sonic', ko: '음파', from: NB + '소닉(?= ?피해| ?저항| ?약점| ?특성)', to: '음파', en: '\\bsonic\\b' },
+  { id: 'unholy-trait', ko: '불경', from: NB + '부정(?= ?(?:특성|피해|크리처|존재))', to: '불경', en: '\\bunholy\\b', enNot: '\\bnegative\\b' },
+  { id: 'uncommon', ko: '특이', from: NB + '비일상', to: '특이' },
+  { id: 'difficult-terrain', ko: '어려운 지형', from: NB + '(?:(?:상급|극한|고급) )?험지', to: m => (/^(상급|극한|고급)/.test(m) ? '상급 ' : '') + '어려운 지형', en: '\\bdifficult terrain\\b' },
+  { id: 'reach', ko: '도달', from: NB + '리치(?= 특성| 없음|가 없는)', to: '도달', en: '\\breach\\b' },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
-  { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
+  { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];
 
 // 머리말 — en: 영어 머리말,  ko: 정본,  from: 바꿀 변형 (여러 정본에 걸친 변형은 영어와 짝이 맞을 때만 바뀐다)

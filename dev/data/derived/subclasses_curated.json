@@ -739,7 +739,7 @@
      "slug": "patron-familiar-silence-in-snow",
      "name_ko": "얼어붙는 서리 사역마",
      "name_en": "Familiar of Freezing Rime",
-     "desc": "당신의 사역마는 만지면 차갑고, 그 숨결은 언제나 눈에 보입니다. 주술을 시전하거나 유지할 때, 사역마 공간의 한 칸을 중심으로 한 5피트 폭발(burst) 범위에 얼음을 만들어낼 수 있습니다. 그 칸들은 당신의 다음 턴 시작까지 험지(difficult terrain)가 됩니다.",
+     "desc": "당신의 사역마는 만지면 차갑고, 그 숨결은 언제나 눈에 보입니다. 주술을 시전하거나 유지할 때, 사역마 공간의 한 칸을 중심으로 한 5피트 폭발(burst) 범위에 얼음을 만들어낼 수 있습니다. 그 칸들은 당신의 다음 턴 시작까지 어려운 지형(difficult terrain)가 됩니다.",
      "kind": "feature"
     }
    ],
