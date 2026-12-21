@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.374`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.375`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -255,7 +255,16 @@
     });
     // 잔여 [[…]]{라벨} 폴백
     s = s.replace(/\[\[((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label) => `<span class="ref-roll">${_escDesc(label || body.replace(/^\s*\/[a-z]+\s*/i, '').replace(/#.*$/, '').trim())}</span>`);
-    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](\{[^}]*\})?/g, (m, body) => {
+    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](\{[^}]*\})?/g, (m, body, lb) => {
+      if (/@/.test(body)) { // 수식형: 라벨이 있으면 라벨이 정본 표기, 없으면 수식을 한글로 푼다
+        if (lb && lb.length > 2) return `<span class="ref-dmg">${_escDesc(lb.slice(1, -1))}</span>`;
+        const fparts = _splitTop(body.replace(/\|[^\[\]()]*$/, '')).map(p => {
+          const mm = p.match(/^(.*?)(?:\[([^\]]+)\])?$/); const types = (mm[2] || '').split(',').map(t => t.trim()).filter(Boolean);
+          const persistent = types.includes('persistent'); const dts = types.filter(t => t !== 'persistent' && t !== 'healing' || types.length === 1).map(t => _DMG_KO[t] !== undefined ? _DMG_KO[t] : t).filter(Boolean);
+          return `${humanizeFormula(mm[1].trim())} ${persistent ? '지속 ' : ''}${dts.join(' ')}`.replace(/\s+/g, ' ').trim();
+        });
+        return `<span class="ref-dmg">${_escDesc(fparts.join(' + '))}</span>`;
+      }
       const parts = body.split(/,(?![^\[]*\])/).map(p => {
         const mm = p.match(/\(?\s*([0-9dD()+\-* ]+?)\s*\)?\s*\[([^\]]+)\]/);
         if (!mm) return p.replace(/[\[\]]/g, ' ').trim();
@@ -282,8 +291,11 @@
     s = s.replace(/@Embed\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { let name = ''; try { const t = getByUuid((body || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = label || name; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
     s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m, l) => l || '');
+    s = humanizeFormulasInText(s);
     return s;
   }
+  // 최상위 쉼표로만 나눈다(괄호·대괄호 안의 쉼표는 그대로)
+  function _splitTop(str) { const out = []; let d = 0, cur = ''; for (const c of str) { if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; if (c === ',' && d === 0) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; }
 
   // 비-엔티티 매크로(@Check/@Damage/@Template/[[…]] 굴림)를 "지금 시트에 보이는 한글 평문"으로 굽는다(span 없이).
   // 데이터 정리용(bake) — enrichDesc의 해당 변환과 동일 결과의 평문. @UUID/@Embed(엔티티 참조)는 건드리지 않음(→ @link 단계에서 처리).
@@ -448,6 +460,110 @@
   }
   function _dig(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
 
+  // ---- FVTT 수식 → 읽을 수 있는 한글 (설명문에 수식이 그대로 보이지 않게) ----
+  // "(ceil(@actor.level/2)+2)d4" → "(레벨의 절반(올림)+2)d4", ternary(gte(@actor.level,5),2,1) → "1(5레벨부터 2)"
+  const _FVAR = { 'actor.level': '레벨', 'item.rank': '주문 랭크', 'item.level': '주문 랭크', 'item.system.level.value': '아이템 레벨' };
+  const _ABIL_KO = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
+  function _fvarKo(path) {
+    if (_FVAR[path]) return _FVAR[path];
+    let m = /^actor\.abilities\.(\w+)\.mod$/.exec(path); if (m) return (_ABIL_KO[m[1]] || m[1]) + ' 수정치';
+    m = /^actor\.strikes\.ranged/.exec(path); if (m) return '원거리 타격 수정치';
+    m = /^actor\.strikes/.exec(path); if (m) return '타격 수정치';
+    return null;
+  }
+  function humanizeFormula(src) {
+    const s = String(src); let i = 0;
+    const ws = () => { while (s[i] === ' ') i++; };
+    function num() { const m = /^\d+(\.\d+)?/.exec(s.slice(i)); if (!m) return null; i += m[0].length; return { t: 'n', v: +m[0] }; }
+    function primary() {
+      ws(); let node;
+      if (s[i] === '(') { i++; node = expr(); ws(); if (s[i] !== ')') throw 0; i++; node = { t: 'p', a: node }; }
+      else if (s[i] === '@') { const m = /^@([A-Za-z][\w.]*)/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; const ko = _fvarKo(m[1]); if (!ko) throw 0; node = { t: 'v', ko }; }
+      else if (/[a-z]/.test(s[i] || '')) { const m = /^([a-z]+)\s*\(/.exec(s.slice(i)); if (!m) throw 0; i += m[0].length; const args = []; ws(); if (s[i] !== ')') { args.push(expr()); ws(); while (s[i] === ',') { i++; args.push(expr()); ws(); } } if (s[i] !== ')') throw 0; i++; node = { t: 'f', f: m[1], args }; }
+      else { node = num(); if (!node) throw 0; }
+      ws();
+      if (s[i] === 'd' && /\d/.test(s[i + 1] || '')) { i++; const n = num(); node = { t: 'd', a: node, n: n.v }; }
+      return node;
+    }
+    function unary() { ws(); if (s[i] === '-') { i++; return { t: 'neg', a: unary() }; } return primary(); }
+    function term() { let a = unary(); ws(); while (s[i] === '*' || s[i] === '/') { const op = s[i++]; a = { t: 'b', op, a, b: unary() }; ws(); } return a; }
+    function expr() { let a = term(); ws(); while (s[i] === '+' || s[i] === '-') { const op = s[i++]; a = { t: 'b', op, a, b: term() }; ws(); } return a; }
+    const strip = n => (n && n.t === 'p') ? strip(n.a) : n;
+    function chain(n) { // ternary(gte(V,k),a,ternary(...)) → {ko, steps:[[k,a]], def}
+      const steps = []; let ko = null; n = strip(n);
+      while (n.t === 'f' && n.f === 'ternary' && n.args.length === 3) {
+        const c = strip(n.args[0]); if (!(c.t === 'f' && c.f === 'gte' && c.args.length === 2)) return null;
+        const v = strip(c.args[0]), k = strip(c.args[1]); if (v.t !== 'v' || k.t !== 'n') return null;
+        if (ko && ko !== v.ko) return null; ko = v.ko; steps.push([k.v, r(n.args[1])]); n = strip(n.args[2]);
+      }
+      if (!steps.length) return null;
+      return { ko, steps: steps.reverse(), def: r(n) };
+    }
+    function r(n) {
+      switch (n.t) {
+        case 'n': return String(n.v);
+        case 'v': return n.ko;
+        case 'p': return isSum(n.a) ? '(' + r(strip(n.a)) + ')' : r(n.a);
+        case 'neg': return '-' + r(n.a);
+        case 'd': { const a = strip(n.a); return (a.t === 'n' ? r(a) : group(r(a))) + 'd' + n.n; }
+        case 'b': {
+          const b = strip(n.b);
+          if (n.op === '/' && b.t === 'n' && b.v === 2) return wrap(n.a) + '의 절반';
+          if (n.op === '*' && b.t === 'n') return wrap(n.a) + '×' + b.v;
+          if (n.op === '*' || n.op === '/') return wrap(n.a) + (n.op === '*' ? '×' : '÷') + wrap(n.b);
+          return r(n.a) + ' ' + n.op + ' ' + r(n.b);
+        }
+        case 'f': {
+          const A = n.args;
+          if ((n.f === 'floor' || n.f === 'ceil' || n.f === 'round') && A.length === 1) { const q = n.f === 'floor' ? '내림' : n.f === 'ceil' ? '올림' : '반올림'; return addq(strip(A[0]), q); }
+          if ((n.f === 'max' || n.f === 'min') && A.length === 2) {
+            const a = strip(A[0]), b = strip(A[1]);
+            const [k, x] = a.t === 'n' ? [a, b] : b.t === 'n' ? [b, a] : [null, null];
+            if (k) return addq(x, (n.f === 'max' ? '최소 ' : '최대 ') + k.v);
+          }
+          if (n.f === 'ternary') { const c = chain(n); if (c) { const unit = c.ko === '레벨' ? '레벨' : c.ko === '주문 랭크' ? '랭크' : ' ' + c.ko; return c.def + '(' + c.steps.map(([k, a]) => `${k}${unit}부터 ${a}`).join(', ') + ')'; } }
+          if (n.f === 'resolve' && A.length === 1) return r(A[0]);
+          throw 0;
+        }
+      }
+      throw 0;
+    }
+    function group(x) { let d = 0; if (x[0] !== '(') return '(' + x + ')'; for (let k = 0; k < x.length; k++) { if (x[k] === '(') d++; else if (x[k] === ')') { d--; if (d === 0 && k < x.length - 1) return '(' + x + ')'; } } return x; }
+    const isSum = n => { n = strip(n); return n.t === 'b' && (n.op === '+' || n.op === '-'); };
+    function wrap(n) { return isSum(n) ? '(' + r(strip(n)) + ')' : r(n); }
+    function addq(x, q) { return isSum(x) ? '(' + r(strip(x)) + ', ' + q + ')' : r(x) + '(' + q + ')'; }
+    try { let ast = expr(); ws(); if (i !== s.length) throw 0; if (ast.t === 'p' && strip(ast).t === 'd') ast = strip(ast); return r(ast); }
+    catch (e) { return s.replace(/@([A-Za-z][\w.]*)/g, (m, p) => _fvarKo(p) || m); }
+  }
+  // 글 속에 그대로 남은 수식(@actor.level 등)을 찾아 한글로 바꾼다. 수식 앞뒤 괄호·주사위(d6)까지 한 덩어리로 본다.
+  function humanizeFormulasInText(text) {
+    if (!/@(actor|item)\./.test(text)) return text;
+    let out = '', pos = 0; const re = /@(actor|item)\.[\w.]+/g; let m;
+    const okc = c => /[A-Za-z0-9_.@()+\-*/, ]/.test(c);
+    while ((m = re.exec(text))) {
+      if (m.index < pos) continue;
+      let a = m.index, b = m.index + m[0].length;
+      while (a > pos && okc(text[a - 1]) && !/[가-힣]/.test(text[a - 1])) a--;
+      while (a < m.index && (text[a] === ' ' || text[a] === ',' || /[a-z]/i.test(text[a]) && !/^[a-z]+\(/i.test(text.slice(a)) && text[a] !== '@')) a++;
+      // 오른쪽: 괄호 균형을 맞추고 연산이 이어지는 동안 넓힌다
+      let depth = 0; for (let k = a; k < b; k++) { if (text[k] === '(') depth++; else if (text[k] === ')') depth--; }
+      while (b < text.length) {
+        const c = text[b];
+        if (c === ')') { if (depth <= 0) break; depth--; b++; continue; }
+        if (c === '(') { depth++; b++; continue; }
+        if (depth > 0 && okc(c)) { b++; continue; }
+        if (/[0-9+\-*/.]/.test(c) || (c === ' ' && /^ ?[+\-*/] ?[\d@(a-z]/.test(text.slice(b)))) { b++; continue; }
+        break;
+      }
+      while (depth < 0 && text[a] === '(') { a++; depth++; }
+      while (a < b && text[a] === '(' && depth > 0) { a++; depth--; }
+      const dm = /^d\d+/.exec(text.slice(b)); if (dm) b += dm[0].length;
+      const seg = text.slice(a, b).trim(); if (!seg) continue;
+      const raw = text.slice(a, b), lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0];
+      out += text.slice(pos, a) + lead + humanizeFormula(seg) + trail; pos = b; re.lastIndex = b;
+    }
+    return out + text.slice(pos);
+  }
   // ---- FVTT 수식 평가: "max(1,floor(@actor.level/2))" / "@actor.level" / "floor(@actor.abilities.str.mod/2)" ----
   // ctx.actor = { level, abilities:{str..cha = mod 숫자} }. 미지원 형태(삼항 등)는 NaN(graceful).
   function evalFormula(val, ctx) {
@@ -472,7 +588,7 @@
   const API = {
     CATEGORIES, loadCategory, loadCategorySync, get, ref, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize,
     loadGlossary, glossary, traitKo,
-    testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula,
+    testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
   };
   root.PF2eData = API;
