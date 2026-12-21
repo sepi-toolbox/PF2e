@@ -758,7 +758,7 @@ function _pickerFooter(commit) {
 
 function _pickerReady(ready) {
   const apply = document.querySelector('#modal-overlay .picker-apply');
-  if (apply) { apply.disabled = !ready; apply.textContent = '확인'; }
+  if (apply) { apply.disabled = !ready; apply.textContent = modalType === 'feat' && growthPendingLevel > getLevel() ? '계획에 저장' : '확인'; }
 }
 
 function _clearPickerPreview() {
@@ -1029,7 +1029,7 @@ function _openChipMenu(btn) {
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const m = document.createElement('div'); m.id = 'chip-menu'; m.className = 'chip-menu'; m._btn = btn;
   m.innerHTML = opts.map((x, i) => `<div class="chip-menu-item${x.v === input.value ? ' cur' : ''}${x.d ? ' dis' : ''}" data-i="${i}">${esc(x.l) || '—'}</div>`).join('');
-  document.body.appendChild(m);
+  (btn.closest('dialog[open]') || document.body).appendChild(m);
   const r = btn.getBoundingClientRect();
   m.style.minWidth = Math.max(120, r.width) + 'px';
   const w = m.offsetWidth, h = m.offsetHeight;
@@ -1993,10 +1993,7 @@ function renderGrowthPlan() {
   }
 
   container.innerHTML = html;
-
-  // Also update the mobile growth panel
-  const mobileContainer = document.getElementById('growth-plan-mobile');
-  if (mobileContainer) mobileContainer.innerHTML = html;
+  if (typeof DesktopSheet !== 'undefined') DesktopSheet.future(_growthTable,curLevel);
   } catch(e) { console.error('renderGrowthPlan error:', e); container.innerHTML = '<div style="color:red;padding:8px;">성장 플랜 렌더링 오류: '+e.message+'</div>'; }
 }
 
@@ -2067,6 +2064,11 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   // 채워진 슬롯 클릭 = 클래스/배경과 동일하게 선택 모달 재오픈(목록 + 현재 재주 하이라이트).
   // (구: showInfo 정보 팝업만 떠서 목록/교체가 불가했음 — 사용자 요청으로 통일)
   const clickAction = `growthPickFeat(${lv},'${key}','${featType}')`;
+  const planned = state.plannedFeats?.[lv]?.[key];
+  if (!value && planned && !_isNarrowLayout()) {
+    return PFUI.slot({value:String(planned.name).replace(/&/g,'&amp;').replace(/</g,'&lt;'), onclick:clickAction, icon, label:label.split(' ')[0]+' 재주 · 확정 필요',
+      trailing:PFUI.clearButton(`DesktopSheet.clearPlan(${lv},'${key}')`)});
+  }
   // 선택된 재주 아이콘으로 원 교체
   const _fd = value && typeof getFeat === 'function' ? (getFeat(value) || getFeat(value.split(' (')[0].trim())) : null;
   const circleIco = value ? _slotCircle('feat', _fd || { name: value }, icon) : icon;
@@ -2103,6 +2105,11 @@ function growthPickFeat(lv, key, featType) {
   growthPendingKey = key;
   growthPendingFeatType = featType;
   openModal('feat', featType);
+  if (lv > getLevel()) {
+    document.getElementById('modal-title').textContent = lv+'레벨 재주 계획';
+    const apply = document.querySelector('#modal-overlay .picker-apply');
+    if (apply) apply.textContent = '계획에 저장';
+  }
 }
 
 function growthClearFeat(lv, key, featType) {
@@ -3518,13 +3525,14 @@ function openModal(type, ctx) {
   // ── 재주(성장 빌더): 슬롯에 이미 선택된 재주가 있으면 하이라이트 + 상세 표시 ──
   // 클래스/배경과 동일한 재오픈 경험(목록 유지 + 선택된 항목 하이라이트).
   else if (type === 'feat' && growthPendingKey !== null && growthPendingLevel !== null) {
-    const _curFeat = state.growth && state.growth[growthPendingLevel] && state.growth[growthPendingLevel][growthPendingKey];
+    const planned = state.plannedFeats?.[growthPendingLevel]?.[growthPendingKey];
+    const _curFeat = state.growth?.[growthPendingLevel]?.[growthPendingKey] || planned?.name;
     if (_curFeat) {
       const _matchKo = String(_curFeat).split(' (')[0].trim();
       const rows = document.querySelectorAll('#modal-options .opt-row');
       for (const row of rows) {
         const nameEl = row.querySelector('.opt-row-name');
-        if (nameEl && nameEl.textContent.trim() === _matchKo) { row.click(); break; }
+        if (planned?.id ? row.dataset.featId === String(planned.id) : nameEl?.firstChild?.textContent.trim() === _matchKo) { row.click(); break; }
       }
     }
   }
@@ -4138,6 +4146,7 @@ function renderOptions(data) {
     // 재주는 이름 옆 행동비용 글리프(featCostGlyph)로 통일 — 빌더 슬롯(growthFeatSlotHTML)과 동일 파생.
     //   (재주 자체 actionType 우선 → passive면 동일 슬러그 행동 카탈로그 비용 폴백. 원칙#1 단일 소스.)
     const _isFeatRow = modalType === 'feat';
+    if (_isFeatRow && item.id) row.dataset.featId = item.id;
     const _featGlyph = (_isFeatRow && typeof featCostGlyph === 'function') ? featCostGlyph(item, item.id || item.slug) : '';
 
     // 전제조건 미달 체크
@@ -4521,7 +4530,9 @@ function _existingFeatChoiceForModal(item) {
   //   새 추가(빈 슬롯이거나 다른 재주)엔 프리필 금지 — 반복 재주(추가 지식)를 새로 넣을 때 다른 인스턴스의
   //   지식명이 복제돼 모두 같은 슬롯(동명)으로 몰리던 버그 방지.
   if (growthPendingKey == null || growthPendingLevel == null) return '';
-  const cur = state.growth && state.growth[growthPendingLevel] && state.growth[growthPendingLevel][growthPendingKey];
+  const planned = state.plannedFeats?.[growthPendingLevel]?.[growthPendingKey];
+  if (planned && planned.id === item.id) return planned.choice || '';
+  const cur = state.growth?.[growthPendingLevel]?.[growthPendingKey];
   if (!cur) return '';
   const itemSlug = item.id || featSlug(item.name_ko || item.name || '');
   if (!itemSlug || featSlug(cur) !== itemSlug) return '';
@@ -5810,6 +5821,7 @@ function resetFromClass() {
   if (state.initialChoices) delete state.initialChoices.class;
   // Reset all level selections
   state.growth = {};
+  state.plannedFeats = {};
   // Reset all feats
   state.feats = {special:[], ancestry:[], class:[], general:[], skill:[], archetype:[], other:[]};
   // Reset boosts (class + all level boosts)
@@ -5878,6 +5890,7 @@ function resetFromClass() {
 }
 
 function resetFromAncestry() {
+  for (const plan of Object.values(state.plannedFeats || {})) delete plan.ancestryFeat;
   // Reset initialChoices for ancestry
   if (state.initialChoices) delete state.initialChoices.ancestry;
   // Reset heritage
@@ -6098,6 +6111,16 @@ function confirmModal() {
       const gLv = growthPendingLevel;
       const gKey = growthPendingKey;
       const gType = growthPendingFeatType;
+      if (gLv > getLevel()) {
+        // 미래의 선택은 현재 캐릭터의 재주·효과에 넣지 않는다. 해당 레벨에서 선행조건을 확인하고 확정한다.
+        const entry = {id:modalSelected.id,name:featName};
+        _applyModalFeatChoice(entry);
+        const plan = state.plannedFeats ||= {};
+        (plan[gLv] ||= {})[gKey] = entry;
+        closeModal(); renderGrowthPlan(); save();
+        return;
+      }
+      if (state.plannedFeats?.[gLv]) delete state.plannedFeats[gLv][gKey];
       if (!state.growth[gLv]) state.growth[gLv] = {};
       // Clear old feat if replacing
       const oldName = state.growth[gLv][gKey];
@@ -6816,10 +6839,10 @@ function renderActions() {
   });
 
   _syncToggleDot();
-  if (_actionFilter === 'toggles') { container.innerHTML = _coreTogglesHtml(); return; }
+  if (mobile && _actionFilter === 'toggles') { container.innerHTML = _coreTogglesHtml(); return; }
 
   // Conditions reference tab — 행동 카드 형식 + FVTT 상태이상 아이콘
-  if (_actionFilter === 'conditions') {
+  if (mobile && _actionFilter === 'conditions') {
     const rows = CONDITIONS_DATA
       .filter(c => !c.class_only || (state.selectedClass && state.selectedClass.id === c.class_only))  // 클래스 전용 상태이상(저주에 묶인=오라클)은 해당 클래스에서만
       .map(c => {
@@ -7055,22 +7078,17 @@ function renderActions() {
     });
   }
 
-  // '활동' 필터 — 탐험/막간 활동(cat==='activity')만. 조우 행동과 별도 뷰로 구분.
-  // 그 외 행동경제(비용) 필터 — _actionFilter 값('1'|'2'|'3'|'free'|'reaction')이 곧 a.cost.
-  // '전체'는 활동 포함 전부. 활동은 cost=passive라 비용 필터엔 안 잡히고 '활동'/'전체'에서만 노출.
-  if (mobile) {
-    const checked = new Set(Array.from(document.querySelectorAll('#mobile-action-filters input:checked'), el => el.value));
-    const costs = ['1','2','3','free','reaction'];
-    visible = visible.filter(a => checked.has(mobileActionCategory(a)) &&
-      checked.has(costs.includes(a.cost) ? a.cost : 'activity'));
-    document.querySelector('#action-filter-bar [data-filter="all"]').classList.toggle('active', !document.querySelector('#mobile-action-filters input:not(:checked)'));
-  } else if (_actionFilter === 'activity') {
-    visible = visible.filter(a => a.cat === 'activity');
-  } else if (_actionFilter !== 'all') {
-    visible = visible.filter(a => a.cost === _actionFilter);
+  if (!mobile && typeof DesktopSheet !== 'undefined') {
+    DesktopSheet.actions(visible.filter(isActionAvailable));
+    return;
   }
+  const checked = new Set(Array.from(document.querySelectorAll('#mobile-action-filters input:checked'), el => el.value));
+  const costs = ['1','2','3','free','reaction'];
+  visible = visible.filter(a => checked.has(mobileActionCategory(a)) &&
+    checked.has(costs.includes(a.cost) ? a.cost : 'activity'));
+  document.querySelector('#action-filter-bar [data-filter="all"]').classList.toggle('active', !document.querySelector('#mobile-action-filters input:not(:checked)'));
 
-  // Group by cat_label, separate available vs locked
+  // 모바일은 분류와 비용으로 거른 항목을 이름순으로 표시한다.
   const groups = {};
   visible.forEach(a => {
     const key = mobile ? '행동' : a.cat_label;
@@ -7114,15 +7132,15 @@ function renderActions() {
       const body = `${traitsHtml ? `<div class="action-traits">${traitsHtml}</div>` : ''}`
         + `<div class="cfb-desc">${descFull || '<span style="color:var(--text2);">상세 설명이 없습니다.</span>'}</div>`
         + `${sourceHtml}${reqHtml}`;
-      // PC에서는 설명도 함께 보여 주고 모바일에서는 선택한 행동만 펼친다.
+      // 모바일 행동은 항목을 눌러 펼친다.
       html += `<div class="cfb-card action-acc${granted ? ' action-acc-granted' : ''}" style="${opacity}">
-        <div class="cfb-head cfb-clickable${mobile ? "" : " cfb-head-open"}" onclick="_toggleClassFeatInline(this)">
+        <div class="cfb-head cfb-clickable" onclick="_toggleClassFeatInline(this)">
           <span class="action-cost action-acc-cost">${costIcon}</span>
           ${iconWrap}
           <span class="cfb-name">${a.name_ko} <span class="cfb-en">${a.name_en}</span></span>
           <span class="cfb-chev">▾</span>
         </div>
-        <div class="cfb-body${mobile ? "" : " cfb-open"}">${body}</div>
+        <div class="cfb-body">${body}</div>
       </div>`;
     });
     html += `</div></div>`;

@@ -676,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.365').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.366').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2690,6 +2690,8 @@ function updateHpGauge() {
 function updateShieldGauge() {
   const shieldHp = parseInt(document.getElementById('shield-hp')?.value)||0;
   const shieldName = document.getElementById('shield-name')?.value||'';
+  const empty = document.getElementById('summary-no-shield');
+  if (empty) empty.hidden = !!shieldName;
   const wrap = document.getElementById('shield-gauge-wrap');
   if (!wrap) return;
   if (!shieldName) { wrap.style.display = 'none'; return; }

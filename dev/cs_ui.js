@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.365').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.366').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -241,7 +241,7 @@ function renderShieldCard() {
   card.innerHTML = `
     <div class="weapon-card-header">
       <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
-      <button class="weapon-btn" onclick="showInfo('shield','${name.replace(/'/g, "\\'")}')">정보</button>
+      <button class="weapon-btn mobile-only" onclick="showInfo('shield','${name.replace(/'/g, "\\'")}')">정보</button>
       <button class="weapon-btn danger" onclick="removeShield()">제거</button>
       <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
       <button class="weapon-btn" onclick="shieldRunesPopup(event)">룬</button>
@@ -342,7 +342,7 @@ function toggleShieldStow() {
 let _equipGiveMode = null;  // 'wear-armor' | 'equip-shield' | null
 let armorBrowseCat = '';               // '' | light | medium | heavy | unarmored
 let armorBrowseKind = 'standard';      // standard(비마법) | magic(마법 트레잇)
-function openArmorBrowse() {
+function openArmorBrowse(spare = false) {
   equipBrowseMode = 'armor';
   equipBrowseTab = 'armor';
   equipBrowseSubTab = '';
@@ -351,13 +351,13 @@ function openArmorBrowse() {
   modalType = 'equip-browse';
   modalSelected = null;
   modalContext = null;
-  _equipGiveMode = 'wear-armor';
+  _equipGiveMode = spare ? null : 'wear-armor';
 
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.value = ''; searchEl.style.display = ''; }
-  document.getElementById('modal-title').textContent = '갑옷 변경';
+  document.getElementById('modal-title').textContent = spare ? '여벌 갑옷 추가' : '갑옷 변경';
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
 
   let tabContainer = document.getElementById('equip-tab-container');
@@ -429,10 +429,10 @@ function renderArmorBrowseItems() {
   if (opts && !items.length) { opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">해당 조건의 갑옷이 없습니다.</div>'; return; }
   renderOptions(items);
 }
-function openShieldBrowse() {
+function openShieldBrowse(spare = false) {
   openEquipBrowse('shield');
-  _equipGiveMode = 'equip-shield';
-  const t = document.getElementById('modal-title'); if (t) t.textContent = '방패 변경';
+  _equipGiveMode = spare ? null : 'equip-shield';
+  const t = document.getElementById('modal-title'); if (t) t.textContent = spare ? '여벌 방패 추가' : '방패 변경';
 }
 
 function _wornArmorEquipIdx() { return state.equip.findIndex(e => e._type === 'armor' && e._equipped); }
@@ -462,7 +462,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.365')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.366')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -1161,7 +1161,7 @@ function renderWeapons() {
         <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴림</button>
         <button class="weapon-btn" onclick="weaponOptionsMenu(${i},event)" title="옵션">옵션</button>
         <button class="weapon-btn" onclick="weaponRunesPopup(${i},event)" title="룬">룬</button>
-        <button class="weapon-btn" onclick="showInfo('weapon','${escapedName}')" title="정보">정보</button>
+        <button class="weapon-btn mobile-only" onclick="showInfo('weapon','${escapedName}')" title="정보">정보</button>
         ${stowBtn}
         <button class="weapon-btn danger" onclick="removeWeapon(${i})" title="삭제">×</button>
         <span style="flex:1;"></span>
@@ -2445,7 +2445,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.365').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.366').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3299,6 +3299,7 @@ function renderFeats() {
     }
   }
 
+  if (typeof DesktopSheet !== 'undefined') DesktopSheet.pending();
   const types = ['special','ancestry','class','general','skill','archetype','other'];
   const labels = {'special':'클래스 특성','ancestry':'혈통','class':'클래스','general':'일반','skill':'기술','archetype':'원형','other':'기타'};
   types.forEach(t => {
@@ -3363,7 +3364,7 @@ function renderFeats() {
       }
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${text(f.name || labels[t] + ' 재주')}</span>${typeof _featActionGlyph==='function'?_featActionGlyph(featData):''}${redDot}
+          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${text(f.name || labels[t] + ' 재주').replace(/ (\([A-Za-z][^()]*\))$/, ' <span class="feat-original">$1</span>')}</span>${featCostGlyph(featData,featSlug(f))}${redDot}
           <span style="flex:1;"></span>
           ${choiceBadge ? `<span style="font-size:10px;color:var(--accent);flex-shrink:0;">[${text(choiceBadge)}]</span>` : ''}
           <span class="mobile-only feat-level">${Number(f.level || featData?.feat_level) || 1}</span>
@@ -3385,6 +3386,14 @@ function renderFeats() {
     });
   });
 
+  for (const head of document.querySelectorAll('#panel-feats .feat-card-header')) {
+    head.tabIndex = 0;
+    head.setAttribute('role','button');
+    head.setAttribute('aria-expanded','false');
+    head.onkeydown = event => {
+      if (event.key==='Enter' || event.key===' ') { event.preventDefault(); head.click(); }
+    };
+  }
   // 소속 항목이 없는 단락은 박스째 숨김(빈 컨테이너 → 부모 .box display:none). CSS :has 백업 + 확실한 JS 처리.
   ['feats-special','feats-subclass','heritage-display','feats-ancestry','feats-class','feats-general','feats-skill','feats-archetype','feats-other'].forEach(id => {
     const c = document.getElementById(id);
@@ -3396,9 +3405,13 @@ function renderFeats() {
 function _toggleFeatAccordion(div) {
   // 다른 열린 아코디언 닫기
   div.parentElement?.querySelectorAll('.feat-entry.expanded').forEach(el => {
-    if (el !== div) el.classList.remove('expanded');
+    if (el !== div) {
+      el.classList.remove('expanded');
+      el.querySelector('.feat-card-header')?.setAttribute('aria-expanded','false');
+    }
   });
-  div.classList.toggle('expanded');
+  const expanded = div.classList.toggle('expanded');
+  div.querySelector('.feat-card-header')?.setAttribute('aria-expanded',String(expanded));
 }
 
 function cascadeRemoveFeats() {
@@ -4927,14 +4940,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.365').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.366').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.365').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.366').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5259,7 +5272,7 @@ function renderPets() {
   if (!state.pets) state.pets = [];
   el.innerHTML = '';
   if (state.pets.length === 0) {
-    el.innerHTML = '<div style="font-size:11px;color:var(--text2);text-align:center;padding:16px;"><span class="pc-only">반려동물을 추가하세요</span><span class="mobile-only">아직 등록한 동료가 없습니다.<br>동료를 추가하면 여기에서 능력과 체력을 관리할 수 있습니다.</span></div>';
+    el.innerHTML = '<div style="font-size:11px;color:var(--text2);text-align:center;padding:16px;"><span class="mobile-only">아직 등록한 동료가 없습니다.<br>동료를 추가하면 여기에서 능력과 체력을 관리할 수 있습니다.</span></div>';
     return;
   }
   state.pets.forEach((p, i) => {
@@ -5680,13 +5693,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.365'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.365'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.366'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.366'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.365'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.366'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

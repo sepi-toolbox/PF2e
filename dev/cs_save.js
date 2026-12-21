@@ -114,6 +114,8 @@ function collectData() {
       name: document.getElementById('f-name')?.value,
       level: document.getElementById('f-level')?.value,
       xp: document.getElementById('f-xp')?.value,
+      age: document.getElementById('f-age')?.value,
+      gender: document.getElementById('f-gender')?.value,
       notes: document.getElementById('f-notes')?.value,
       languages: document.getElementById('f-languages')?.value,
       combatNotes: document.getElementById('combat-notes')?.value,
@@ -161,6 +163,7 @@ function collectData() {
     rituals: (state.rituals && state.rituals.length) ? state.rituals : undefined,   // 아는 의식(슬러그). 없으면 저장하지 않는다
     classSkillChoices: state.classSkillChoices || [],
     growth: state.growth,
+    plannedFeats: state.plannedFeats || {},
     vision: state.vision || null,
     size: state.size || null,
     trainableSkillSlots: state.trainableSkillSlots || 0,
@@ -302,10 +305,15 @@ function loadData(d) {
       Object.assign(state.boosts, d.boosts);
     }
     state.portrait = d.portrait || null;
+    state.plannedFeats = d.plannedFeats || {};
     state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? { ...d.coreChoices } : {};
     state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};
     state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
+    for (const field of ['age','gender']) {
+      const input = document.getElementById('f-'+field);
+      if (input) input.value = d.fields?.[field] ?? '';
+    }
     if (d.fields) {
       ['name','level','xp','notes','languages','speed'].forEach(f => {
         const el = document.getElementById('f-'+f) || document.getElementById(f);
@@ -729,8 +737,10 @@ function switchTab(id) {
     const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
     if (!first && typeof DesktopSpells !== 'undefined') {
       DesktopSpells.resetLayout();
+      renderGrowthPlan();
       renderSpells();
     }
+    if (!first) document.getElementById('sheet-effects-dialog')?.close();
     switchTab(first && mobile ? 'growth' : active || 'weapons');
   }
   toggle.addEventListener('click', () => {
@@ -751,6 +761,11 @@ function syncSheetCaption() {
 }
 
 function showSheetEffects() {
+  if (!_isNarrowLayout()) {
+    document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
+    document.getElementById('sheet-effects-dialog').showModal();
+    return;
+  }
   switchTab('actions');
   setActionFilter('toggles', document.getElementById('af-toggles-btn'));
   document.getElementById('right-content').scrollTop = 0;
@@ -761,7 +776,7 @@ function syncSheetTools() {
   if (!host) return;
   const switches = _coreToggleList();
   const situations = _coreSituations();
-  document.getElementById('sheet-effects-button').hidden = !(switches.length || situations.length);
+  document.getElementById('sheet-effects-button').disabled = !(switches.length || situations.length);
   host.replaceChildren();
   function add(label, on, click) {
     const button = PFUI.button(label, click, 'chip-sel' + (on ? ' active' : ''));
@@ -769,10 +784,11 @@ function syncSheetTools() {
     if (on) button.prepend(PFUI.iconNode('check'));
     host.append(button);
   }
+  if (document.getElementById('sheet-effects-dialog')?.open) document.getElementById('sheet-effects-body').innerHTML = _coreTogglesHtml();
   for (const t of switches) {
-    if (!t.always) add(t.label, t.on, () => _onCoreToggle(t.option));
+    if (!t.always && t.on) add(t.label, t.on, () => _onCoreToggle(t.option));
   }
-  for (const sit of situations) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
+  for (const sit of situations) if (sit.on) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
 }
 
 // Fix recalcAll to also update mobile mirror attribute displays + auto-save

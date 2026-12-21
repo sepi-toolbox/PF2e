@@ -63,7 +63,6 @@
   .sheet-fields label {display:block;letter-spacing:0!important}
   .sheet-fields input {height:25px!important;font-family:inherit;border-bottom-width:1px!important}
   .sheet-fields > div:has(#f-name) {order:3}
-  .sheet-fields #char-portrait {align-self:center}
   .sheet-tools button, #plan-toggle {
     line-height:1.25;font-family:inherit;font-size:12px;font-weight:600;
     background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);
@@ -104,8 +103,6 @@
   #active-conditions-list > div > span:last-child {font-size:14px!important;padding:4px 8px}
   #sheet-vitals .sheet-saves .pbr .stat-label {white-space:nowrap;font-size:12px}
   .sheet-saves .pbr .stat-label span {font-size:10px;color:var(--text2)}
-  #sheet-checks #sheet-perception .pbr:has(#val-classdc) {padding-left:30px}
-  #sheet-checks #initiative-roll {padding-left:30px}
   #sheet-checks .pbr:has(.quick-check) {gap:6px}
   #sheet-perception .pbr:has(#val-classdc),#sheet-checks #initiative-roll {gap:6px}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:12px}
@@ -141,22 +138,15 @@
   .wp-pill .teml-scale:not(:has(.on)):before {content:'U';color:var(--text2);border:1px solid var(--border);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
   .wp-pill .teml-scale {order:-1}
   #weapon-prof-summary {display:none!important}
-  .weapon-top-btns .wtop-btn {min-width:26%}
-  #panel-about.active {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   #panel-about .box {margin:0}
-  #panel-about .box:last-child {grid-column:1/-1}
   #panel-about #f-notes {min-height:180px!important}
 }
 @media (min-width:901px) and (max-width:1160px) {
   #sheet-summary {gap:6px;padding:6px}
-  .sheet-tools {grid-template-columns:repeat(2,1fr)}
-  .sheet-tools:has([hidden]) {grid-template-columns:1fr 1fr}
-  .sheet-tools:has([hidden]) button:last-child {grid-column:1/-1}
   .sheet-tools button {padding:3px}
   #right-tabs {padding:0;gap:0}
   #right-tabs .tab {flex:1;padding:9px 4px;font-size:13px}
   #right-content {padding:6px}
-  .wp-pill {flex-direction:column;gap:2px;font-size:11px}
   #sheet-vitals {grid-template-columns:auto minmax(0,1fr) 115px}
   .sheet-saves .pbr .stat-label span {display:none}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:11px}

@@ -310,7 +310,7 @@ function _resetSheetForSwitch() {
   // ── state 초기 템플릿으로 리셋 ──
   state.selectedClass = null; state.selectedSubclass = null;
   state.selectedAncestry = null; state.selectedBackground = null; state.selectedHeritage = null;
-  state.portrait = null;
+  state.portrait = null; state.plannedFeats = {};
   state.boosts = { ancFixed:[], ancFlaw:[], ancFree:[], bg:[], cls:null, lv1:[], lv5:[], lv10:[], lv15:[], lv20:[] };
   state.weapons = []; state.equip = []; state.containers = []; state.formulas = []; state.languages = []; state.pets = [];
   state.spells = { cantrip:[], known:[], focus:[], innate:[] };
@@ -328,7 +328,7 @@ function _resetSheetForSwitch() {
   // ── DOM 입력/버튼 리셋(loadData가 '존재 시에만' 세팅하는 값들) ──
   var g = function(id){ return document.getElementById(id); };
   var setv = function(id, v){ var el = g(id); if (el) el.value = v; };
-  ['f-name','name','f-xp','xp','f-notes','notes','combat-notes','equip-notes','hp-cur','hp-max','hp-temp','shield-hp-cur'].forEach(function(id){ setv(id, ''); });
+  ['f-name','name','f-xp','xp','f-age','f-gender','f-notes','notes','combat-notes','equip-notes','hp-cur','hp-max','hp-temp','shield-hp-cur'].forEach(function(id){ setv(id, ''); });
   setv('f-level','1'); setv('level','1'); setv('speed','25');
   setv('dying','0'); setv('wounded','0'); setv('fp-cur','0'); setv('fp-max','0');
   setv('hero-points','1'); if (typeof loadHeroPoints === 'function') { try { loadHeroPoints(1); } catch(e){} }
