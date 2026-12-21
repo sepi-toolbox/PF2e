@@ -566,11 +566,6 @@ function _getChoiceDisplayName(feat) {
     const muse = SUBCLASS_DB.find(s => s.id === feat.choice);
     if (muse) return muse.name_ko + ' ' + (muse.subclass_type || '뮤즈');
   }
-  // 영역(도메인) 선택: DOMAIN_DB에서 한글 영역명
-  if ((def?.choice?.id === 'cho-domain-initiate' || def?.choice?.id === 'cho-advanced-domain')
-      && typeof DOMAIN_DB !== 'undefined' && feat.choice && DOMAIN_DB[feat.choice]) {
-    return DOMAIN_DB[feat.choice].name || feat.choice;
-  }
   // 커스텀 옵션이면 _getFeatEffectsDef로 def.choice.options 검색
   if (def && def.choice && def.choice.options) {
     const opt = def.choice.options.find(o => o.id === feat.choice);
@@ -621,7 +616,6 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
   const def = _getFeatEffectsDef(nameEn);
   if (!def || !def.choice) return '';
   const ch = def.choice;
-  const isDomainChoice = ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain';
   const uid = `fc-${featType}-${featIndex}`;
   const current = feat.choice || '';
   const displayName = _getChoiceDisplayName(feat);
@@ -629,39 +623,7 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
   let html = `<div class="feat-choice-ctrl" style="margin-top:8px;padding:8px;background:var(--bg4);border-radius:6px;border:1px solid var(--border);">`;
   html += `<div style="font-size:11px;color:var(--accent);margin-bottom:6px;font-weight:600;">${ch.label || '선택'}</div>`;
 
-  if (isDomainChoice) {
-    // 영역 입문자/고급 영역: 현재 신격(성장계획 신격 슬롯)의 영역만. 선택 → 해당 영역 집중주문 부여.
-    const deity = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
-    const isAdv = ch.id === 'cho-advanced-domain';
-    const DB = (typeof DOMAIN_DB !== 'undefined') ? DOMAIN_DB : null;
-    if (!deity || !(Array.isArray(deity.domains) && deity.domains.length)) {
-      html += `<div style="font-size:11px;color:var(--text2);">먼저 <b>신격</b>을 선택하세요 (성장계획 🙏 신격 슬롯).</div>`;
-    } else {
-      let domSlugs = deity.domains.slice();
-      if (isAdv) {
-        const initiated = new Set();
-        Object.values(state.feats).flat().forEach(f => { if (f && featSlug(f) === 'domain-initiate' && f.choice) initiated.add(f.choice); });
-        domSlugs = domSlugs.filter(s => initiated.has(s));
-      }
-      if (isAdv && !domSlugs.length) {
-        html += `<div style="font-size:11px;color:var(--text2);">먼저 <b>영역 입문자</b>로 영역을 선택하세요.</div>`;
-      } else {
-        html += `<select id="${uid}" onchange="_onFeatChoiceInline('${featType}',${featIndex},'custom')"
-          style="width:100%;padding:6px 8px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;">
-          <option value="">— 영역 선택 —</option>`;
-        domSlugs.forEach(slug => {
-          const d = DB ? DB[slug] : null;
-          const spSlug = d ? (isAdv ? d.advanced : d.initial) : null;
-          const sp = (spSlug && typeof getSpell === 'function') ? getSpell(spSlug) : null;
-          const nm = (d && d.name) || slug;
-          const spName = sp ? (sp.name_ko || sp.name_en) : (spSlug || '');
-          html += `<option value="${slug}"${slug === current ? ' selected' : ''}>${nm}${spName ? ' — ' + spName : ''}</option>`;
-        });
-        html += `</select>`;
-        if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 영역을 선택하세요.</div>`;
-      }
-    }
-  } else if (ch.type === 'skill_fixed') {
+  if (ch.type === 'skill_fixed') {
     const skills = typeof SKILLS !== 'undefined' ? SKILLS : [];
     const fixedId = ch.fixedSkill || '';
     const fixedName = skills.find(s => s.id === fixedId)?.name || fixedId;
@@ -733,9 +695,6 @@ function _buildFeatChoiceUI(feat, featType, featIndex) {
     });
     html += `</select>`;
     if (!current) html += `<div style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 선택하지 않은 항목이 있습니다.</div>`;
-  } else if (ch.type === 'feat_pick' && ch.inline) {
-    // 결단 탐험가/다중 뮤즈 등: 2단계(주 결단 제외 결단/뮤즈 선택 → 그 선결 1레벨 재주 선택) + 효과 정보 박스.
-    html += _explorerHtml(ch, uid, current, 'tab', featType, featIndex);
   } else {
     // 기타 타입 (spell_cantrip 등) — 기존 모달 사용
     const escapedName = feat.name.replace(/'/g, "\\'");
@@ -798,25 +757,67 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = 'none'; }
   // spell_cantrip: 닫기/취소/선택 전부 숨김 (선택 필수, detail 내 버튼만 사용)
   if (isSpellChoice || choiceDef.type === 'lore' || choiceDef.type === 'custom' || choiceDef.type === 'muse_pick' || choiceDef.type === 'ancestry_pick' || choiceDef.type === 'feat_pick' || choiceDef.type === 'skill_multi' || choiceDef.type === 'weapon_pick') {
-    const closeBtn = document.querySelector('.modal-close');
+    const closeBtn = document.querySelector('#modal-overlay .modal-close');
     const closeBtnM = document.getElementById('modal-close-m');
-    const footer = document.querySelector('.modal-footer');
+    const footer = document.querySelector('#modal-overlay .modal-footer');
     if (closeBtn) closeBtn.style.display = 'none';
     if (closeBtnM) closeBtnM.style.display = 'none';
     if (footer) footer.style.display = 'none';
   }
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
 
   const container = document.getElementById('modal-options');
   container.innerHTML = '';
+
+  // 재주를 고른 직후 같은 창에서 이어지는 선택. 이전 재주의 확정 버튼을 재사용하지 않는다.
+  let pending;
+  function prepareFollowup(count) {
+    if (!count) {
+      container.textContent = '선택 가능한 항목이 없습니다.';
+      const footer = overlay.querySelector('.modal-footer');
+      footer.style.display = '';
+      footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+      return;
+    }
+    _pickerFooter(() => {
+      if (pending != null) _applyFeatChoice(pending);
+    });
+    searchEl.style.display = '';
+    searchEl.value = '';
+    searchEl.oninput = () => {
+      const q = searchEl.value.trim().toLowerCase();
+      for (const row of container.querySelectorAll('.opt-row')) {
+        const hit = row.textContent.toLowerCase().includes(q);
+        row.style.display = hit ? '' : 'none';
+        if (!hit && row.classList.contains('selected')) {
+          pending = null;
+          _clearPickerPreview();
+        }
+      }
+    };
+  }
+  function previewFollowup(row, value) {
+    pending = value;
+    searchEl.blur();
+    _pickerReady(true);
+    container.querySelectorAll('.selected').forEach(r=>r.classList.remove('selected'));
+    row.classList.add('selected');
+    if (window.innerWidth > 900) { detail.scrollTop = 0; return; }
+    container.querySelector('.opt-row-detail.open')?.remove();
+    const preview = document.createElement('div');
+    preview.className = 'opt-row-detail open';
+    preview.append(...detail.childNodes);
+    row.after(preview);
+    row.scrollIntoView({block:'nearest'});
+  }
 
   if (choiceDef.type === 'skill' || choiceDef.type === 'skill_trained') {
     SKILLS.forEach(sk => {
@@ -840,7 +841,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     modalContext._multiSelected = selected;
 
     // 하단에 확정 버튼 표시
-    const footer = document.querySelector('.modal-footer');
+    const footer = document.querySelector('#modal-overlay .modal-footer');
     if (footer) {
       footer.style.display = '';
       footer.innerHTML = `<button class="btn btn-confirm" id="skill-multi-confirm" disabled style="opacity:.4;cursor:not-allowed;">0/${maxPick}개 선택됨 — 선택 완료</button>`;
@@ -936,17 +937,16 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     const fbar2 = document.getElementById('modal-filterbar');
     if (fbar2) fbar2.innerHTML = '';
     // 목록 + 상세 패널 레이아웃 복원 (서브클래스 모달과 동일)
-    const listEl2 = document.querySelector('.modal-list');
+    const listEl2 = document.querySelector('#modal-overlay .modal-list');
     if (listEl2) { listEl2.style.display = ''; listEl2.style.width = ''; listEl2.style.borderRight = ''; }
     const detail2 = document.getElementById('modal-detail');
     if (detail2) detail2.style.display = '';
-    const confirmBtn2 = document.querySelector('.btn-confirm');
-    if (confirmBtn2) confirmBtn2.style.display = '';
-    const closeBtn2 = document.querySelector('.modal-close');
+    _pickerFooter(confirmModal);
+    const closeBtn2 = document.querySelector('#modal-overlay .modal-close');
     if (closeBtn2) closeBtn2.style.display = '';
     const closeBtnM2 = document.getElementById('modal-close-m');
     if (closeBtnM2) closeBtnM2.style.display = '';
-    const footer2 = document.querySelector('.modal-footer');
+    const footer2 = document.querySelector('#modal-overlay .modal-footer');
     if (footer2) footer2.style.display = '';
 
     // 필터링된 뮤즈 목록으로 renderOptions 호출
@@ -999,12 +999,12 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     const isDomain = choiceDef.label && choiceDef.label.includes('영역');
     if (isDomain && typeof DOMAIN_DB !== 'undefined') {
       // 모달 레이아웃 재구성: list+detail 패널 사용
-      const listEl2 = document.querySelector('.modal-list');
+      const listEl2 = document.querySelector('#modal-overlay .modal-list');
       if (listEl2) { listEl2.style.width = '140px'; listEl2.style.borderRight = '1px solid var(--border,#444)'; }
       const detail2 = document.getElementById('modal-detail');
       if (detail2) { detail2.style.display = ''; detail2.innerHTML = '<div style="color:#888;padding:40px 16px;text-align:center;">영역을 선택하세요</div>'; }
       // 확정 버튼 표시
-      const footer2 = document.querySelector('.modal-footer');
+      const footer2 = document.querySelector('#modal-overlay .modal-footer');
       if (footer2) { footer2.style.display = ''; footer2.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">취소</button><button class="btn btn-confirm" id="domain-confirm-btn" disabled style="opacity:0.5;">확정</button>'; }
 
       let selectedDomainId = null;
@@ -1068,21 +1068,10 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     }
     cantrips.sort((a,b) => (a.name_ko||'').localeCompare(b.name_ko||''));
 
-    // 주문 선택 모달과 동일한 구조로 전환
-    if (searchEl) {
-      searchEl.style.display = '';
-      searchEl.value = '';
-      searchEl.oninput = () => {
-        const q = searchEl.value.toLowerCase();
-        container.querySelectorAll('.opt-row').forEach(row => {
-          row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
-        });
-      };
-    }
+    prepareFollowup(cantrips.length);
     // 디테일 패널 활성화
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">캔트립을 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
-    modalContext._selectedSpell = null;
 
     cantrips.forEach(sp => {
       const row = document.createElement('div');
@@ -1091,40 +1080,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const actions = typeof getActionIcons==='function' ? getActionIcons(sp.actions) : (sp.actions||'');
       row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${sp.name_ko}</span>${actions?`<span class="opt-row-actions">${actions}</span>`:''}`;
       row.onclick = () => {
-        modalContext._selectedSpell = sp.name_ko;
-        if (window.innerWidth <= 900) {
-          // 모바일: 아코디언
-          document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-          document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
-          row.classList.add('expanded');
-          let detailDiv = row.nextElementSibling;
-          if (!detailDiv || !detailDiv.classList.contains('opt-row-detail')) {
-            detailDiv = document.createElement('div'); detailDiv.className = 'opt-row-detail'; row.after(detailDiv);
-          }
-          const rankStr = sp.is_cantrip ? '캔트립' : `랭크 ${sp.rank}`;
-          const spTraits = [...(sp.traditions||[]),...(sp.traits||[])].map(t => typeof traitTag==='function' ? traitTag(t) : `<span class="tag">${t}</span>`).join('');
-          const spDesc = sp.desc || sp.summary || '';
-          detailDiv.innerHTML = `
-            <div style="margin-bottom:4px;"><span class="tag-meta">${rankStr}</span></div>
-            ${spTraits ? '<div style="margin-bottom:6px;">'+spTraits+'</div>' : ''}
-            <div style="font-size:12px;line-height:1.6;">${resolveDescRefs(spDesc)}</div>
-            <button onclick="if(modalContext._selectedSpell)_applyFeatChoice(modalContext._selectedSpell)" style="width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">선택</button>`;
-          detailDiv.classList.add('open');
-        } else {
-          // PC: 우측 패널
-          container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-          row.classList.add('selected');
-          if (typeof showItemDetail === 'function') showItemDetail(sp);
-          // detail 패널에 선택 확정 버튼 추가
-          const detailEl = document.getElementById('modal-detail');
-          if (detailEl) {
-            const btn = document.createElement('button');
-            btn.textContent = '이 캔트립 선택';
-            btn.style.cssText = 'width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
-            btn.onclick = () => _applyFeatChoice(sp.name_ko);
-            detailEl.appendChild(btn);
-          }
-        }
+        showItemDetail(sp);
+        previewFollowup(row, sp.name_ko);
       };
       container.appendChild(row);
     });
@@ -1137,13 +1094,9 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       .map(f => f.choice);
     const available = _ancAll.filter(a => a.id !== myAnc && !alreadyAdopted.includes(a.id));
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(available.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">혈통을 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
-    modalContext._selectedSpell = null;
 
     available.forEach(anc => {
       const row = document.createElement('div');
@@ -1151,9 +1104,6 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">🧬</span><span class="opt-row-name">${anc.name} <span style="color:var(--text2);font-size:10px;">${anc.en}</span></span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        modalContext._selectedSpell = anc.id;
         // 상세 정보 표시
         const detailEl = document.getElementById('modal-detail');
         if (detailEl) {
@@ -1166,7 +1116,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
               ${(anc.flaws||[]).length ? '<div><b>결함:</b> '+anc.flaws.map(k=>ATTR_KO[k]).join(', ')+'</div>' : ''}
               <div><b>특성:</b> ${anc.traits.join(', ')}</div>
             </div>
-            <button onclick="_applyFeatChoice(modalContext._selectedSpell)" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">이 혈통 선택</button>`;
+          `;
+          previewFollowup(row, anc.id);
         }
       };
       container.appendChild(row);
@@ -1183,10 +1134,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 비일반만 (원본 slug)
     });
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(candidates.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">무기를 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
@@ -1197,8 +1145,6 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">⚔</span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel} · ${w.damage||''}</span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
         // 상세 정보
         const detEl = document.getElementById('modal-detail');
         if (detEl) {
@@ -1212,7 +1158,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
               ${w.range ? '<div><b>사거리:</b> '+w.range+'ft.</div>' : ''}
             </div>
             ${traitsHtml ? '<div style="margin:6px 0;">'+traitsHtml+'</div>' : ''}
-            <button onclick="_applyFeatChoice('${(w.name_ko||'').replace(/'/g,"\\'")}')" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">이 무기 선택</button>`;
+          `;
+          previewFollowup(row, w.name_ko);
         }
       };
       container.appendChild(row);
@@ -1221,18 +1168,15 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     // ── 범용 재주 선택 모달 (적응력, 자연 야심, 고급 일반 훈련 등) — 후보 산출은 공용 _featPickCandidates ──
     const candidates = _featPickCandidates(choiceDef);
 
-    if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; searchEl.oninput = () => {
-      const q = searchEl.value.toLowerCase();
-      container.querySelectorAll('.opt-row').forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'; });
-    };}
+    prepareFollowup(candidates.length);
     if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">재주를 선택하면 상세 정보가 표시됩니다.</div>'; }
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
     if (candidates.length === 0) {
       container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text2);">선택 가능한 재주가 없습니다.<br><span style="font-size:11px;">전제조건(능력치 등)을 확인하세요.</span></div>';
-      const closeBtn2 = document.querySelector('.modal-close');
+      const closeBtn2 = document.querySelector('#modal-overlay .modal-close');
       const closeBtnM2 = document.getElementById('modal-close-m');
-      const footer2 = document.querySelector('.modal-footer');
+      const footer2 = document.querySelector('#modal-overlay .modal-footer');
       if (closeBtn2) closeBtn2.style.display = '';
       if (closeBtnM2) closeBtnM2.style.display = '';
       if (footer2) { footer2.style.display = ''; footer2.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>'; }
@@ -1244,20 +1188,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       row.style.cursor = 'pointer';
       row.innerHTML = `<span class="opt-row-icon">📄</span><span class="opt-row-name">${cf.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${cf.name_en||''}</span>`;
       row.onclick = () => {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        if (typeof showItemDetail === 'function') showItemDetail(cf);
-        const detEl = document.getElementById('modal-detail');
-        if (detEl) {
-          const btn = document.createElement('button');
-          btn.textContent = '이 재주 선택';
-          btn.style.cssText = 'width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
-          btn.onclick = () => {
-            const fullName = cf.name_ko + (cf.name_en ? ' (' + cf.name_en + ')' : '');
-            _applyFeatChoice(fullName);
-          };
-          detEl.appendChild(btn);
-        }
+        showItemDetail(cf);
+        previewFollowup(row, cf.name_ko + (cf.name_en ? ' (' + cf.name_en + ')' : ''));
       };
       container.appendChild(row);
     });
@@ -1296,77 +1228,6 @@ function _featPickCandidates(cd) {
     if (f.id && ownedSlugs.has(f.id)) return false;
     return true;
   });
-}
-
-// ── 서브클래스 탐험형(결단 탐험가/다중 뮤즈 등): 주 서브클래스 제외한 결단/뮤즈 선택 → 그 선결 1레벨 재주 선택 ──
-//   cd.pickCategory=클래스(druid/bard), cd.prereqPattern=서브클래스 종류 키워드(order/muse). SUBCLASS_DB에서 해당 클래스 서브클래스를
-//   name_en으로 재주 선결과 매칭(예 "Untamed"→"untamed order", "Warrior"→"warrior muse"). 주 서브클래스(state.selectedSubclass)는 제외.
-function _subclassExplorerOptions(cd) {
-  const SD = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB : ((typeof window !== 'undefined' && window.SUBCLASS_DB) || []);
-  const cls = cd.pickCategory, primaryId = (state.selectedSubclass && state.selectedSubclass.id) || '';
-  const cands = _featPickCandidates(cd);
-  const out = [];
-  for (const sub of SD.filter(s => s && (s.class_id === cls || s.class === cls))) {
-    if (sub.id === primaryId) continue;   // 이미 고른 주 결단/뮤즈 제외
-    const key = (sub.name_en || sub.name_ko || '').toLowerCase().trim();
-    if (!key) continue;
-    const re = new RegExp('(^|[^a-z])' + key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z]|$)', 'i');
-    const feats = cands.filter(f => re.test(_prereqStr(f)));
-    if (feats.length) out.push({ subId: sub.id, subName: sub.name_ko || sub.name_en || sub.id, feats });
-  }
-  return out;
-}
-// 선택 재주 정보 박스(효과 요약) — 고를 정보 제공.
-function _explorerFeatInfo(slug) {
-  if (!slug || typeof getFeat !== 'function') return '';
-  const f = getFeat(slug); if (!f) return '';
-  let desc = f.desc_ko || f._desc_ko || f.description || (f.description && f.description.value) || '';
-  desc = String(desc).replace(/<[^>]+>/g, '').replace(/@[A-Za-z]+\[[^\]]*\]({[^}]*})?/g, '').trim();
-  if (desc.length > 260) desc = desc.slice(0, 260) + '…';
-  const nm = f.name_ko + (f.name_en ? ` (${f.name_en})` : '');
-  return `<div style="font-weight:600;color:var(--accent);margin-bottom:3px;">${nm}</div><div>${desc || '(설명 없음)'}</div>`;
-}
-const _explorerCache = {};
-// 2단계 UI HTML. mode='modal'(→_modalChoices.featChoice) | 'tab'(→feat.choice+recalc). idPrefix로 DOM·캐시 구분.
-function _explorerHtml(cd, idPrefix, current, mode, featType, featIndex) {
-  const opts = _subclassExplorerOptions(cd);
-  _explorerCache[idPrefix] = { opts, mode, featType, featIndex };
-  let curOrder = '';
-  if (current) for (const o of opts) if (o.feats.some(f => f.id === current)) { curOrder = o.subId; break; }
-  const ss = 'width:100%;padding:6px 8px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;margin-bottom:6px;';
-  let h = `<select id="${idPrefix}-ord" onchange="_onExplorerOrder('${idPrefix}')" style="${ss}"><option value="">— 결단/뮤즈 선택 —</option>`;
-  h += opts.map(o => `<option value="${o.subId}"${o.subId === curOrder ? ' selected' : ''}>${o.subName}</option>`).join('') + `</select>`;
-  h += `<select id="${idPrefix}-feat" onchange="_onExplorerFeat('${idPrefix}')" style="${ss}${curOrder ? '' : 'display:none;'}">`;
-  if (curOrder) { const o = opts.find(x => x.subId === curOrder); h += `<option value="">— 재주 선택 —</option>` + o.feats.map(f => `<option value="${f.id}"${f.id === current ? ' selected' : ''}>${f.name_ko}${f.name_en ? ' (' + f.name_en + ')' : ''}</option>`).join(''); }
-  h += `</select>`;
-  h += `<div id="${idPrefix}-info" style="font-size:11px;line-height:1.5;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;${current ? '' : 'display:none;'}">${current ? _explorerFeatInfo(current) : ''}</div>`;
-  if (!current) h += `<div id="${idPrefix}-warn" style="margin-top:4px;font-size:11px;color:#f44336;">⚠ 결단/뮤즈와 재주를 선택하세요.</div>`;
-  return h;
-}
-function _onExplorerOrder(idPrefix) {
-  const cache = _explorerCache[idPrefix]; if (!cache) return;
-  const ordEl = document.getElementById(idPrefix + '-ord'), featEl = document.getElementById(idPrefix + '-feat'), infoEl = document.getElementById(idPrefix + '-info');
-  const o = cache.opts.find(x => x.subId === ordEl.value);
-  if (!o) { if (featEl) featEl.style.display = 'none'; if (infoEl) infoEl.style.display = 'none'; return; }
-  featEl.innerHTML = `<option value="">— 재주 선택 —</option>` + o.feats.map(f => `<option value="${f.id}">${f.name_ko}${f.name_en ? ' (' + f.name_en + ')' : ''}</option>`).join('');
-  featEl.style.display = '';
-  // 결단에 재주가 하나면 자동 선택
-  if (o.feats.length === 1) { featEl.value = o.feats[0].id; _onExplorerFeat(idPrefix); }
-  else if (infoEl) infoEl.style.display = 'none';
-}
-function _onExplorerFeat(idPrefix) {
-  const cache = _explorerCache[idPrefix]; if (!cache) return;
-  const featEl = document.getElementById(idPrefix + '-feat'), infoEl = document.getElementById(idPrefix + '-info');
-  const val = featEl ? featEl.value : '';
-  if (infoEl) { infoEl.innerHTML = val ? _explorerFeatInfo(val) : ''; infoEl.style.display = val ? '' : 'none'; }
-  const warnEl = document.getElementById(idPrefix + '-warn'); if (warnEl) warnEl.style.display = val ? 'none' : '';
-  if (cache.mode === 'modal') { if (typeof _modalChoices !== 'undefined' && _modalChoices) _modalChoices.featChoice = val; }
-  else if (cache.mode === 'tab' && cache.featType != null && state.feats[cache.featType]?.[cache.featIndex]) {
-    state.feats[cache.featType][cache.featIndex].choice = val;
-    if (typeof renderFeats === 'function') renderFeats();   // 커밋 상태·부여 재주 반영(컨트롤 재빌드)
-    try { recalcAll(); } catch (e) { console.error(e); }
-    if (typeof save === 'function') save();
-  }
 }
 
 function _applyFeatChoice(choiceId) {
@@ -1465,8 +1326,7 @@ function checkFeatChoice(featName, featType, featIndex) {
     const t = def.choice.type;
     // 인라인 컨트롤이 있는 타입(기술/지식/커스텀)은 팝업 생략 → 선택 모달 상세 패널의 인라인 UI
     //   (_buildFeatModalChoiceUI, 배경 지식 입력과 동일 방식) + 재주 탭 인라인에서 입력/편집.
-    if (t === 'skill' || t === 'skill_fixed' || t === 'skill_defaults' || t === 'lore' || ((t === 'custom' || t === 'familiar_pick') && def.choice.options)
-        || (t === 'feat_pick' && def.choice.inline)) {   // 인라인 재주선택(결단탐험 등)=팝업 생략, 상세패널/재주탭 드롭다운
+    if (t === 'skill' || t === 'skill_fixed' || t === 'skill_defaults' || t === 'lore' || ((t === 'custom' || t === 'familiar_pick') && def.choice.options)) {
       return false;
     }
     openFeatChoiceModal(featType, featIndex, def.choice);

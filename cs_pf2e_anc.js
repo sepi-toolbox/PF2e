@@ -1,14 +1,13 @@
 /* cs_pf2e_anc.js — 혈통(Ancestry)/유산(Heritage) ACCESS 어댑터 (P4 파일럿)
  * FVTT ancestries.base(50) + heritages.base(322) ⊕ 한글 OVERLAY → 빌더가 쓰는 레거시 형태로 노출.
- * 자동화(유산 효과)는 cs_re_engine.js(REEngine)로 system.rules를 해석해 getHeritageEffects 형태로 변환.
- * 의존: cs_pf2e.js(PF2eData), cs_re_engine.js(REEngine). DOM 무관(데이터 백본). 배선은 cs_modal/cs_calc/cs_save.
+ * 유산 효과는 계산 코어(core/pf_core.js)로 유산이 있을 때와 없을 때를 내어 그 차이를 getHeritageEffects 형태로 옮긴다.
+ * 의존: cs_pf2e.js(PF2eData), 계산 코어. DOM 무관(데이터 백본). 배선은 cs_modal/cs_calc/cs_save.
  * 설계: dev/FVTT_NATIVE_REBASE.md §5 P4. 레거시 ANCESTRIES/HERITAGE_DB는 미준비 시 폴백.
  */
 (function (root) {
   'use strict';
   const isNode = typeof window === 'undefined';
   const PF = root.PF2eData || (isNode ? require('/tmp/PF2e-publish/dev/cs_pf2e.js') : null);
-  const RE = root.REEngine || (isNode ? require('/tmp/PF2e-publish/dev/cs_re_engine.js') : null);
 
   let _ready = false;
   let _sense = null;   // creatures/_glossary.ko.json.sense
@@ -116,17 +115,18 @@
   // ctx = { level, abilities:{str..cha mod}, ancestrySlug, ancestryTraits, choices:{flag:value} }
   function heritageEffects(herDoc, ctx) {
     ctx = ctx || {};
-    if (!RE || !herDoc) return {};
-    const a = RE.build({
-      level: ctx.level || 1, abilities: ctx.abilities || {},
-      ancestry: ctx.ancestrySlug || null, class: ctx.classSlug || null,
-      traits: ctx.ancestryTraits || [],
-      items: [{ doc: herDoc, choices: ctx.choices || {} }],
-    });
+    const Core = root.PFCore || (isNode ? require('/tmp/PF2e-publish/dev/core/pf_core.js') : null), Doc = root.PFDoc || (isNode ? require('/tmp/PF2e-publish/dev/core/pf_doc.js') : null);
+    if (!Core || !Doc || !herDoc) return {};
+    // 계산 코어로 "이 유산이 있을 때"와 "없을 때"를 내어 그 차이를 옛 빌더가 읽는 모양으로 옮긴다.
+    const slug = herDoc.system.slug;
+    const mk = h => { const d = Doc.empty(); d.build.level = ctx.level || 1; d.build.ancestry = ctx.ancestrySlug || null; d.build.heritage = h; if (h && ctx.choices) d.build.choices[slug] = Object.assign({}, ctx.choices); return d; };
+    let S1, S0; try { S1 = Core.derive(mk(slug)); S0 = Core.derive(mk(null)); } catch (e) { return {}; }
     const out = {};
     // 감각: vision형은 vision으로 승격, 그 외는 extraSenses(한글)
-    for (const raw of a.senses) {
-      const sl = String(raw).split(':')[0];
+    const had = new Set(S0.senses.map(x => x.type));
+    for (const sn of S1.senses) {
+      if (had.has(sn.type)) continue;
+      const sl = sn.type;
       if (VISION_MAP[sl] && VISION_MAP[sl] !== 'none') {
         const cand = VISION_MAP[sl];
         if (!out.vision || (VISION_RANK[cand] || 0) > (VISION_RANK[out.vision] || 0)) out.vision = cand;
@@ -134,30 +134,13 @@
         out.extraSenses = (out.extraSenses ? out.extraSenses + ', ' : '') + _senseKo(sl);
       }
     }
-    // HP 보너스 (selector 'hp' FlatModifier 스택 합산)
-    const hp = RE.getStatistic(a, 'hp').total;
-    if (hp) out.hpBonus = hp;
-    // 저항 / 취약 (값은 RE가 @actor.level 등 평가 완료)
-    if (a.iwr.resistances.length) out.resistances = a.iwr.resistances.map(r => ({ type: _dmgKo(r.type), value: (typeof r.value === 'number' ? r.value : r.value) }));
-    if (a.iwr.weaknesses.length) out.weaknesses = a.iwr.weaknesses.map(r => ({ type: _dmgKo(r.type), value: r.value }));
-    // 부여 재주 (GrantItem 해소 doc 중 feat 타입 → 레거시 슬러그)
-    const feats = (a.grantedDocs || []).filter(d => d && d.type === 'feat');
-    if (feats.length) out.grantFeats = feats.map(d => (d.system && d.system.slug) || d._id);
-    // 선천 주문 (GrantItem 해소 doc 중 spell 타입) — 레거시 grant_innate_spell 패리티. 서브클래스 어댑터와 동일 스캔.
-    const spellDocs = (a.grantedDocs || []).filter(d => d && d.type === 'spell');
-    if (spellDocs.length) out.innateSpells = spellDocs.map(d => {
-      const trads = (d.system && d.system.traits && d.system.traits.traditions) || [];
-      return { name: PF.nameKo(d), tradition: trads.length ? _traitKo(trads[0]) : '선천', type: '선천', uses: '하루 1회' };
-    });
-    // 부여 무기 (GrantItem 해소 doc 중 weapon 타입) — 레거시 grant_weapon 패리티
-    const wpn = (a.grantedDocs || []).find(d => d && d.type === 'weapon');
-    if (wpn) out.grantWeapon = { name: PF.nameKo(wpn), category: (wpn.system && wpn.system.category) || null };
-    // 숙련 rank 변경 (ActiveEffectLike system.skills.X.rank → grantSkills)
-    for (const path of Object.keys(a.dataChanges || {})) {
-      const m = path.match(/^system\.skills\.([a-z-]+)\.rank$/);
-      if (m && a.dataChanges[path] >= 1) (out.grantSkills = out.grantSkills || []).push(m[1]);
-    }
-    // 다재다능/혼합 혈통(base 혈통 없음: 네피림·담피르·체인질링·아이우바린 등): 유산 자체의 계보(lineage)
+    // 부여 재주·무기·기술 훈련 (유산이 있어서 생긴 것)
+    const before = new Set(S0.items.map(i => i.type + ':' + i.slug));
+    const added = S1.items.filter(i => i.slug !== slug && !before.has(i.type + ':' + i.slug));
+    const feats = added.filter(i => i.type === 'feat');
+    if (feats.length) out.grantFeats = feats.map(i => i.slug);
+    for (const k of Object.keys(S1.skills)) if ((S1.skills[k].rank || 0) >= 1 && !(S0.skills[k] && S0.skills[k].rank >= 1)) (out.grantSkills = out.grantSkills || []).push(k);
+  // 다재다능/혼합 혈통(base 혈통 없음: 네피림·담피르·체인질링·아이우바린 등): 유산 자체의 계보(lineage)
     //   트레잇을 extraFeats로 노출 → filterFeats의 혈통 재주 풀(_ancestryTraits)에 합류해 계보 재주가
     //   재주 선택 목록에 뜨고, "아무 X 계보 재주" 선행조건도 매칭된다(3곳 소비처 단일 소스).
     const _hs = herDoc.system || {};
@@ -165,8 +148,6 @@
       const _tv = (_hs.traits && _hs.traits.value) || [];
       if (_tv.length) out.extraFeats = _tv.map(_traitKo);
     }
-    // 미구현/조건부 RE 로그 (디버그)
-    if (a._log && a._log.length) out._log = a._log.slice();
     return out;
   }
 

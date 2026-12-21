@@ -19,7 +19,7 @@
     if (!DB) return;
     for (const r of (rows || [])) {
       if (!r || !r.slug) continue;
-      DB[r.slug] = { name: r.name_ko || r.slug, initial: r.initialSpell || '', advanced: r.advancedSpell || '' };
+      DB[r.slug] = { name: r.name_ko || r.slug, name_en: r.name_en || '', desc: r.desc_ko || '', initial: r.initialSpell || '', advanced: r.advancedSpell || '' };
     }
   }
   function loadDomains() {
@@ -31,7 +31,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/domains.json?v=0.323').then(r => r.json()).then(j => { _fillDomainDB(j.rows); _domainsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/domains.json?v=0.359').then(r => r.json()).then(j => { _fillDomainDB(j.rows); _domainsLoaded = true; }).catch(() => {});
   }
 
   // 기술 한글명(오프라인 고정 — 글로서리 미의존). lore=지식.

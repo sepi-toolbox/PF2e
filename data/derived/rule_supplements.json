@@ -1,0 +1,3280 @@
+{
+ "note": "본문에는 있지만 원본 규칙에 없는 효과를 보태는 규칙. tools/derive/build_rule_supplements.mjs 가 재주·특성 본문에서 만든다. 손으로 고치지 말 것.",
+ "rows": [
+  {
+   "item": "advanced-deitys-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain an advanced domain spell from the domain you chose with Deity's Domain as a devotion spell."
+  },
+  {
+   "item": "advanced-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 1,
+   "sentence": "You gain an advanced domain spell from one of your domains for which you have an initial domain spell."
+  },
+  {
+   "item": "advanced-qi-spells",
+   "category": "class",
+   "level": 6,
+   "pick": 1,
+   "spells": [
+    "qi-blast",
+    "shrink-the-span"
+   ],
+   "sentence": "You gain [Qi Blast], [Shrink the Span], or another 3rd-rank qi spell you have access to.."
+  },
+  {
+   "item": "advanced-warden",
+   "category": "class",
+   "level": 4,
+   "pick": 1,
+   "spells": [
+    "animal-feature",
+    "enlarge-companion",
+    "hunters-luck",
+    "soothing-mist"
+   ],
+   "sentence": "You gain your choice of one warden spell from the advanced warden spells.."
+  },
+  {
+   "item": "beastmasters-trance",
+   "category": "class",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "beastmaster-trance"
+   ],
+   "sentence": "You gain the focus spell [Beastmaster Trance]."
+  },
+  {
+   "item": "blessed-one-dedication",
+   "category": "class",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "lay-on-hands"
+   ],
+   "sentence": "You gain the [Lay on Hands] devotion spell."
+  },
+  {
+   "item": "blessed-sacrifice",
+   "category": "class",
+   "level": 4,
+   "pick": 0,
+   "spells": [
+    "protectors-sacrifice"
+   ],
+   "sentence": "You gain the [Protector's Sacrifice] domain spell as a devotion spell."
+  },
+  {
+   "item": "cackle",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "cackle"
+   ],
+   "sentence": "You learn the [Cackle] hex.."
+  },
+  {
+   "item": "champions-sacrifice",
+   "category": "class",
+   "level": 12,
+   "pick": 0,
+   "spells": [
+    "champions-sacrifice"
+   ],
+   "sentence": "You can cast the [Champion's Sacrifice] devotion spell.."
+  },
+  {
+   "item": "clinging-shadows-initiate",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "clinging-shadows-stance"
+   ],
+   "sentence": "You gain the [Clinging Shadows Stance] qi spell."
+  },
+  {
+   "item": "composition-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "counter-performance"
+   ],
+   "sentence": "You learn the [Counter Performance] composition spell, protecting against auditory and visual effects..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "counter-perform",
+   "category": "class",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "counter-performance"
+   ],
+   "sentence": "You gain the [Counter Performance] composition spell."
+  },
+  {
+   "item": "deitys-domain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain the domain's initial domain spell as a devotion spell."
+  },
+  {
+   "item": "devotion-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "shields-of-the-spirit",
+    "lay-on-hands",
+    "touch-of-the-void"
+   ],
+   "sentence": "Choose either [Shields of the Spirit] or a spell based on your deity's divine font ([Lay on Hands] if your deity allows heal , [Touch of the Void] if your deity allows harm ).."
+  },
+  {
+   "item": "domain-initiate",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain an initial domain spell for that domain."
+  },
+  {
+   "item": "emblazon-energy",
+   "kind": "manual",
+   "type": "feat",
+   "level": 8,
+   "spells": [],
+   "pick": 0,
+   "sentence": "Weapon: Choose acid, cold, electricity, fire, or sonic. The weapon deals an extra 1d4 damage of that type."
+  },
+  {
+   "item": "fatal-aria",
+   "category": "class",
+   "level": 20,
+   "pick": 0,
+   "spells": [
+    "fatal-aria"
+   ],
+   "sentence": "You learn the [Fatal Aria] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "favored-prey",
+   "kind": "manual",
+   "type": "feat",
+   "level": 4,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose animals, beasts, dragons, or both fungi and plants as your favored prey."
+  },
+  {
+   "item": "favored-terrain",
+   "kind": "manual",
+   "type": "feat",
+   "level": 2,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose aquatic, arctic, desert, forest, mountain, plains, sky, swamp, or underground as your favored terrain. If you have the unimpeded journey class feature, you gain a second benefit while in your favored terrain."
+  },
+  {
+   "item": "fortissimo-composition",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "fortissimo-composition"
+   ],
+   "sentence": "You learn the [Fortissimo Composition] spellshape focus spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "grandmaster-qi-spells",
+   "category": "class",
+   "level": 18,
+   "pick": 1,
+   "spells": [
+    "embrace-nothingness",
+    "qi-form"
+   ],
+   "sentence": "You gain [Embrace Nothingness], [Qi Form], or another 9th-rank qi spell you have access to.."
+  },
+  {
+   "item": "harmonize-self",
+   "category": "class",
+   "level": 4,
+   "pick": 0,
+   "spells": [
+    "harmonize-self"
+   ],
+   "sentence": "You gain the [Harmonize Self] qi spell.."
+  },
+  {
+   "item": "heros-defiance",
+   "category": "classfeature",
+   "level": 19,
+   "pick": 0,
+   "spells": [
+    "heros-defiance"
+   ],
+   "sentence": "You gain the [Hero's Defiance] devotion spell.."
+  },
+  {
+   "item": "hex-spells",
+   "category": "classfeature",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "patrons-puppet",
+    "phase-familiar"
+   ],
+   "sentence": "You learn your choice of the [Patron's Puppet] hex or [Phase Familiar] hex, which let you command your familiar or defend it from harm, respectively."
+  },
+  {
+   "item": "hymn-of-healing",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "hymn-of-healing"
+   ],
+   "sentence": "You learn the [Hymn of Healing] composition spell, which imbues your music with rich melodies that help your allies recover from harm..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "impaling-briars",
+   "category": "class",
+   "level": 16,
+   "pick": 0,
+   "spells": [
+    "impaling-briars"
+   ],
+   "sentence": "You gain the [Impaling Briars] order spell.."
+  },
+  {
+   "item": "initiate-warden",
+   "category": "class",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "gravity-weapon",
+    "heal-companion",
+    "magic-hide"
+   ],
+   "sentence": "You gain your choice of one warden spell from these initial warden spells (or another you have access to).."
+  },
+  {
+   "item": "invoke-disaster",
+   "category": "class",
+   "level": 18,
+   "pick": 0,
+   "spells": [
+    "storm-lord"
+   ],
+   "sentence": "You gain the [Storm Lord] order spell.."
+  },
+  {
+   "item": "lesson-of-death",
+   "category": "classfeature",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "curse-of-death"
+   ],
+   "sentence": "You gain the [Curse of Death] hex, and your familiar learns [Raise Dead].."
+  },
+  {
+   "item": "lesson-of-dreams",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "veil-of-dreams"
+   ],
+   "sentence": "You gain the [Veil of Dreams] hex, and your familiar learns [Sleep].."
+  },
+  {
+   "item": "lesson-of-elements",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "elemental-betrayal"
+   ],
+   "sentence": "You gain the [Elemental Betrayal] hex."
+  },
+  {
+   "item": "lesson-of-life",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "life-boost"
+   ],
+   "sentence": "You gain the [Life Boost] hex, and your familiar learns [Spirit Link].."
+  },
+  {
+   "item": "lesson-of-mischief",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "deceivers-cloak"
+   ],
+   "sentence": "You gain the [Deceiver's Cloak] hex, and your familiar learns [Mad Monkeys].."
+  },
+  {
+   "item": "lesson-of-protection",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "blood-ward"
+   ],
+   "sentence": "You gain the [Blood Ward] hex; your familiar learns [Mystic Armor].."
+  },
+  {
+   "item": "lesson-of-renewal",
+   "category": "classfeature",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "restorative-moment"
+   ],
+   "sentence": "You gain the [Restorative Moment] hex, and your familiar learns [Field of Life].."
+  },
+  {
+   "item": "lesson-of-shadow",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "malicious-shadow"
+   ],
+   "sentence": "You gain the [Malicious Shadow] hex, and your familiar learns [Chilling Darkness].."
+  },
+  {
+   "item": "lesson-of-snow",
+   "category": "classfeature",
+   "level": 6,
+   "pick": 0,
+   "spells": [
+    "personal-blizzard"
+   ],
+   "sentence": "You gain the [Personal Blizzard] hex, and your familiar learns [Wall of Wind].."
+  },
+  {
+   "item": "lesson-of-vengeance",
+   "category": "classfeature",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "needle-of-vengeance"
+   ],
+   "sentence": "You gain the [Needle of Vengeance] hex, and your familiar learns [Phantom Pain].."
+  },
+  {
+   "item": "lingering-composition",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "lingering-composition"
+   ],
+   "sentence": "You learn the [Lingering Composition] focus spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "loremasters-etude",
+   "category": "class",
+   "level": 2,
+   "pick": 0,
+   "spells": [
+    "loremasters-etude"
+   ],
+   "sentence": "You learn the [Loremaster's Etude] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "master-qi-spells",
+   "category": "class",
+   "level": 16,
+   "pick": 1,
+   "spells": [
+    "medusas-wrath",
+    "touch-of-death"
+   ],
+   "sentence": "You gain [Medusa's Wrath], [Touch of Death], or another 8th-rank qi spell you have access to.."
+  },
+  {
+   "item": "masterful-warden",
+   "category": "class",
+   "level": 6,
+   "pick": 1,
+   "spells": [
+    "ephemeral-tracking",
+    "rangers-bramble"
+   ],
+   "sentence": "You gain your choice of one warden spell from the master warden spells.."
+  },
+  {
+   "item": "multifarious-muse",
+   "kind": "manual",
+   "type": "feat",
+   "level": 2,
+   "spells": [],
+   "pick": 0,
+   "sentence": "You gain a 1st-level feat that requires that muse."
+  },
+  {
+   "item": "ode-to-ouroboros",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "ode-to-ouroboros"
+   ],
+   "sentence": "You learn the [Ode to Ouroboros] composition spell, which enables you to temporarily spare your allies from death..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "peerless-warden",
+   "category": "class",
+   "level": 10,
+   "pick": 1,
+   "spells": [
+    "hunters-vision",
+    "terrain-transposition"
+   ],
+   "sentence": "You gain your choice of one warden spell from the peerless warden spells.."
+  },
+  {
+   "item": "pied-piping",
+   "category": "class",
+   "level": 20,
+   "pick": 0,
+   "spells": [
+    "pied-piping"
+   ],
+   "sentence": "You learn the [Pied Piping] composition spell, which enables you to control the actions of weak-minded individuals..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "primal-summons",
+   "category": "class",
+   "level": 12,
+   "pick": 0,
+   "spells": [
+    "primal-summons"
+   ],
+   "sentence": "You gain the [Primal Summons] order spell.."
+  },
+  {
+   "item": "qi-spells",
+   "category": "class",
+   "level": 1,
+   "pick": 1,
+   "spells": [
+    "inner-upheaval",
+    "qi-rush"
+   ],
+   "sentence": "You gain [Inner Upheaval], [Qi Rush], or another 1st-rank monk qi spell you have access to.."
+  },
+  {
+   "item": "qi-spells",
+   "kind": "tradition",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "When you gain your first qi spell, decide whether your qi spells are divine spells or occult spells."
+  },
+  {
+   "item": "shadows-web",
+   "category": "class",
+   "level": 14,
+   "pick": 0,
+   "spells": [
+    "shadows-web"
+   ],
+   "sentence": "You gain the [Shadow's Web] qi spell.."
+  },
+  {
+   "item": "soothing-ballad",
+   "category": "class",
+   "level": 14,
+   "pick": 0,
+   "spells": [
+    "soothing-ballad"
+   ],
+   "sentence": "You learn the [Soothing Ballad] composition spell..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "spectral-advance",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "spectral-advance"
+   ],
+   "sentence": "You gain the [Spectral Advance] devotion spell, which lets you move to an enemy, bypassing hindrances.."
+  },
+  {
+   "item": "symphony-of-the-unfettered-heart",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "symphony-of-the-unfettered-heart"
+   ],
+   "sentence": "You learn the [Symphony of the Unfettered Heart] composition spell, which enables you to protect an ally against incapacitating conditions..",
+   "skipped": "효과 자료에 이미 부여가 있음"
+  },
+  {
+   "item": "untamed-form",
+   "category": "class",
+   "level": 1,
+   "pick": 0,
+   "spells": [
+    "untamed-form"
+   ],
+   "sentence": "You gain the [Untamed Form] order spell, which lets you transform into a variety of shapes that you can expand with druid feats.."
+  },
+  {
+   "item": "weapon-proficiency",
+   "kind": "manual",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "You become trained in all martial weapons. If you were already trained in all martial weapons, you become trained in one advanced weapon of your choice. If you are at least 11th level, you also become an expert in these weapons."
+  },
+  {
+   "item": "wild-winds-initiate",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "wild-winds-stance"
+   ],
+   "sentence": "You gain the [Wild Winds Stance] qi spell.."
+  },
+  {
+   "item": "wind-caller",
+   "category": "class",
+   "level": 8,
+   "pick": 0,
+   "spells": [
+    "stormwind-flight"
+   ],
+   "sentence": "You gain the [Stormwind Flight] order spell.."
+  },
+  {
+   "item": "wind-jump",
+   "category": "class",
+   "level": 10,
+   "pick": 0,
+   "spells": [
+    "wind-jump"
+   ],
+   "sentence": "You gain the [Wind Jump] qi spell.."
+  },
+  {
+   "item": "ancestors-rage",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "animal-form"
+   ],
+   "tradition": "occult",
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Animal Form] (canine form only) once per day as a 5th-rank occult innate spell.."
+  },
+  {
+   "item": "arcane-sense",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [
+    "detect-magic"
+   ],
+   "tradition": "arcane",
+   "rank": 1,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast 1st-rank [Detect Magic] at will as an arcane innate spell."
+  },
+  {
+   "item": "avatars-audience",
+   "kind": "innate",
+   "type": "feat",
+   "level": 20,
+   "spells": [
+    "interplanar-teleport"
+   ],
+   "tradition": "divine",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "Third, once per day, you can cast [Interplanar Teleport] as a divine innate spell, but only to travel to the realm of your deity."
+  },
+  {
+   "item": "bark-and-tendril",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "entangling-flora",
+    "oaken-resilience"
+   ],
+   "tradition": "primal",
+   "rank": 2,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Entangling Flora] and [Oaken Resilience] as 2nd-rank primal innate spells once per day each.."
+  },
+  {
+   "item": "bone-investiture",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "dinosaur-form"
+   ],
+   "tradition": null,
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Dinosaur Form] on yourself as a 5th-rank innate spell once per day.."
+  },
+  {
+   "item": "bone-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from either the occult spell list or the primal spell list. You can cast this cantrip as an innate spell at will, and it's heightened to a spell rank equal to half your level rounded up..",
+   "how": "캔트립 [{\"or\":[\"item:tradition:occult\",\"item:tradition:primal\"]}]",
+   "tradition": "primal/occult",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "boneyards-call",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "interplanar-teleport"
+   ],
+   "tradition": "divine",
+   "rank": null,
+   "uses": "2/week",
+   "either": false,
+   "sentence": "You can cast [Interplanar Teleport] as a divine innate spell twice per week."
+  },
+  {
+   "item": "breath-like-honey",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "enthrall"
+   ],
+   "tradition": "occult",
+   "rank": 3,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "In addition, you can cast [Enthrall] as a 3rd-rank occult innate spell once per day, except the spell has a range of 30 feet and the olfactory trait instead of the auditory trait."
+  },
+  {
+   "item": "call-of-the-green-man",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "plant-form"
+   ],
+   "tradition": "primal",
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "Once per day, you can cast [Plant Form] as a 5th-rank primal innate spell."
+  },
+  {
+   "item": "cautious-curiosity",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "disguise-magic",
+    "silence"
+   ],
+   "tradition": null,
+   "rank": 2,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Disguise Magic] and [Silence] as 2nd-rank arcane or occult innate spells."
+  },
+  {
+   "item": "celestial-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose two of the following spells: [Clear Mind], [Everlight], [Humanoid Form], [Revealing Light], [Share Life], or [Sure Footing]. You can use each of the chosen spells once per day as 2nd-rank divine innate spells..",
+   "how": "원본 선택 칸",
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day"
+  },
+  {
+   "item": "celestial-mercy",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "cleanse-affliction"
+   ],
+   "tradition": "divine",
+   "rank": 4,
+   "uses": "2/day",
+   "either": false,
+   "sentence": "You can cast [Cleanse Affliction] twice per day as a 4th-rank divine innate spell.."
+  },
+  {
+   "item": "distant-cackle",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "ventriloquism"
+   ],
+   "tradition": "occult",
+   "rank": 1,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Ventriloquism] once per day as a 1st-rank occult innate spell.."
+  },
+  {
+   "item": "divine-declaration",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "divine-decree"
+   ],
+   "tradition": "divine",
+   "rank": 7,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "Once per day, you can cast [Divine Decree] as a 7th-rank divine innate spell.."
+  },
+  {
+   "item": "draconic-veil",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "humanoid-form"
+   ],
+   "tradition": null,
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Humanoid Form] as a 5th-rank innate spell once per day, except that the duration is increased to 1 hour."
+  },
+  {
+   "item": "duskwalker-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "augury",
+    "peaceful-rest"
+   ],
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Augury] and [Peaceful Rest] each once per day as 2nd-rank divine innate spells.."
+  },
+  {
+   "item": "enthralling-allure",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "charm"
+   ],
+   "tradition": "divine",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Charm] as a divine innate spell once per day."
+  },
+  {
+   "item": "evolved-spellhorn",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 1st-rank arcane spell and one common 2nd-rank arcane spell. You can cast each of these spells once per day as arcane innate spells..",
+   "how": "1랭크 arcane + 2랭크 arcane",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "1/day"
+  },
+  {
+   "item": "extraplanar-supplication",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "bless",
+    "bane"
+   ],
+   "pick": 1,
+   "sentence": "Choose either [Bless] or [Bane]. You can cast the chosen spell once per day as a 1st-rank divine innate spell..",
+   "how": "본문 목록",
+   "tradition": "divine",
+   "rank": 1,
+   "uses": "1/day"
+  },
+  {
+   "item": "fey-touched-gnome",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will.",
+   "how": "캔트립 [\"item:tradition:primal\"]",
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "fiendish-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose two of the following spells: [Disguise Magic], [False Vitality], [Invisibility], [See the Unseen], [Shatter], or [Paranoia]. You can use each of the chosen spells once per day as 2nd-rank divine innate spells..",
+   "how": "원본 선택 칸",
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day"
+  },
+  {
+   "item": "first-world-adept",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "invisibility",
+    "revealing-light"
+   ],
+   "tradition": "primal",
+   "rank": 2,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Invisibility] and [Revealing Light] as 2nd-rank primal innate spells."
+  },
+  {
+   "item": "first-world-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will.",
+   "how": "캔트립 [\"item:tradition:primal\"]",
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "flourish-and-ruin",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "field-of-life",
+    "tangling-creepers"
+   ],
+   "tradition": "primal",
+   "rank": 6,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Field of Life] and [Tangling Creepers] as 6th-rank primal innate spells once per day each.."
+  },
+  {
+   "item": "form-of-the-dragon",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "dragon-form"
+   ],
+   "tradition": null,
+   "rank": 8,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Dragon Form] as an 8th-rank innate spell once per day."
+  },
+  {
+   "item": "fossil-rider",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "mask-of-terror"
+   ],
+   "tradition": null,
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Mask of Terror] on yourself as an innate spell once per day."
+  },
+  {
+   "item": "grandmothers-wisdom",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "augury"
+   ],
+   "tradition": "occult",
+   "rank": 2,
+   "uses": "2/day",
+   "either": false,
+   "sentence": "You can cast [Augury] twice per day as a 2nd-rank occult innate spell.."
+  },
+  {
+   "item": "greater-magical-scholastics",
+   "kind": "innate",
+   "type": "feat",
+   "level": 10,
+   "spells": [
+    "augury",
+    "locate",
+    "veil-of-privacy"
+   ],
+   "tradition": "occult",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Augury], [Locate], and [Veil of Privacy] as occult innate spells, each once per day."
+  },
+  {
+   "item": "greater-than-the-sum",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "enlarge"
+   ],
+   "tradition": "primal",
+   "rank": 6,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Enlarge] as a 6th-rank primal innate spell once per day.."
+  },
+  {
+   "item": "grown-of-oak",
+   "kind": "innate",
+   "type": "feat",
+   "level": 6,
+   "spells": [
+    "oaken-resilience"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast [Oaken Resilience] at will as an innate primal spell with a spell rank one lower than the highest rank of spells you can cast."
+  },
+  {
+   "item": "hag-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common spell of 4th rank or lower from those available to a coven, including the spells contributed to a coven by a hag of your mother's type. You can cast this spell once per day as a 4th-rank occult innate s",
+   "how": "원본 선택 칸",
+   "tradition": "occult",
+   "rank": 4,
+   "uses": "1/day"
+  },
+  {
+   "item": "homeward-bound",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "interplanar-teleport"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Interplanar Teleport] as a primal innate spell."
+  },
+  {
+   "item": "impaling-bone",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "impaling-spike"
+   ],
+   "tradition": "occult",
+   "rank": 7,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "Once per day, you can cast [Impaling Spike] as a 7th-rank innate occult spell, except the spike is made of bone instead of cold iron."
+  },
+  {
+   "item": "liminal-catfolk",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [
+    "detect-magic"
+   ],
+   "tradition": "occult",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Detect Magic] cantrip as an occult innate spell at will."
+  },
+  {
+   "item": "magical-scholastics",
+   "kind": "innate",
+   "type": "feat",
+   "level": 4,
+   "spells": [
+    "detect-magic",
+    "guidance",
+    "read-aura"
+   ],
+   "tradition": "occult",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Detect Magic], [Guidance], and [Read Aura] as occult innate cantrips.."
+  },
+  {
+   "item": "mariners-fire",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [
+    "ignition"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Ignition] cantrip as a primal innate spell at will, heightened to a spell rank equal to half your level rounded up."
+  },
+  {
+   "item": "mountainkeeper-tengu",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [
+    "vitality-lash"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Vitality Lash] cantrip as a primal innate spell at will."
+  },
+  {
+   "item": "night-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "animal-form",
+    "mist"
+   ],
+   "tradition": "divine",
+   "rank": 2,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Animal Form] (wolf only, using the statistics for a canine) and [Mist] as 2nd-rank divine innate spells."
+  },
+  {
+   "item": "otherworldly-acumen",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 2nd-rank spell from the same tradition as an innate spell you previously gained from another elf ancestry feat (from the arcane list if you have Otherworldly Magic, for example). You can cast that spell",
+   "how": "2랭크 · elf 혈통 재주의 선천 주문 전통",
+   "tradition": "arcane",
+   "rank": 2,
+   "uses": "1/day"
+  },
+  {
+   "item": "otherworldly-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one cantrip from the arcane spell list. You can cast this cantrip as an arcane innate spell at will.",
+   "how": "캔트립 [\"item:tradition:arcane\"]",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "primal-rampage",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "unfettered-movement",
+    "mountain-resilience"
+   ],
+   "tradition": "primal",
+   "rank": 4,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Unfettered Movement] and [Mountain Resilience] as 4th-rank primal innate spells that you can cast once per day."
+  },
+  {
+   "item": "rat-magic",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "animal-messenger"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Animal Messenger] once per day as a primal innate spell."
+  },
+  {
+   "item": "regrowth",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "regenerate"
+   ],
+   "tradition": "primal",
+   "rank": 7,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Regenerate] as a 7th-rank primal innate spell once per day.."
+  },
+  {
+   "item": "resist-ruin",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "false-vitality"
+   ],
+   "tradition": "divine",
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain resistance 5 to void, and once per day, you can cast [False Vitality] as a 5th-rank divine innate spell.."
+  },
+  {
+   "item": "resplendent-spellhorn",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common 3rd-rank arcane spell and one common 4th-rank arcane spell. You can cast each of these spells once per day as arcane innate spells..",
+   "how": "3랭크 arcane + 4랭크 arcane",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "1/day"
+  },
+  {
+   "item": "seer-elf",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [
+    "detect-magic"
+   ],
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Detect Magic] cantrip as an arcane innate spell at will."
+  },
+  {
+   "item": "slip-sideways",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "translocate"
+   ],
+   "tradition": "divine",
+   "rank": 5,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "Once per day, you can cast [Translocate] as a 5th-rank divine innate spell.."
+  },
+  {
+   "item": "spellhorn-kobold",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose one common cantrip from the arcane spell list. You can Cast this Spell as an arcane innate spell at will.",
+   "how": "캔트립 [\"item:tradition:arcane\",\"item:rarity:common\"]",
+   "tradition": "arcane",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "stonegate",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "magic-passage"
+   ],
+   "tradition": "divine",
+   "rank": 7,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You gain [Magic Passage] as a 7th-rank divine innate spell that you can cast once per day."
+  },
+  {
+   "item": "stonewalker",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "one-with-stone"
+   ],
+   "tradition": "divine",
+   "rank": 3,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [One with Stone] as a 3rd-rank divine innate spell once per day.."
+  },
+  {
+   "item": "storms-lash",
+   "kind": "innate",
+   "type": "feat",
+   "level": 1,
+   "spells": [
+    "electric-arc"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Electric Arc] cantrip as a primal innate spell at will."
+  },
+  {
+   "item": "summon-nephilim-kin",
+   "kind": "innate",
+   "type": "feat",
+   "level": 13,
+   "spells": [
+    "summon-celestial",
+    "summon-fiend"
+   ],
+   "pick": 1,
+   "sentence": "Choose either [Summon Celestial], [Summon Fiend], or another 5th-rank spell capable of summoning an extraplanar creature appropriate to your lineage. Once per day, you can cast the chosen spell as a 5th-rank divine innat",
+   "how": "본문 목록",
+   "tradition": "divine",
+   "rank": 5,
+   "uses": "1/day"
+  },
+  {
+   "item": "supernatural-charm",
+   "kind": "innate",
+   "type": "feat",
+   "level": 5,
+   "spells": [
+    "charm"
+   ],
+   "tradition": "arcane",
+   "rank": 1,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast 1st-rank [Charm] as an arcane innate spell once per day.."
+  },
+  {
+   "item": "symphony-of-blood",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "vampiric-exsanguination"
+   ],
+   "tradition": "divine",
+   "rank": 7,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Vampiric Exsanguination] as a 7th-rank divine innate spell once per day.."
+  },
+  {
+   "item": "trickster-tengu",
+   "kind": "innate",
+   "type": "feat",
+   "level": 17,
+   "spells": [
+    "aerial-form",
+    "cursed-metamorphosis"
+   ],
+   "tradition": "primal",
+   "rank": 7,
+   "uses": "1/day",
+   "either": true,
+   "sentence": "Once per day, you can cast either [Aerial Form] or [Cursed Metamorphosis] as a 7th-rank primal innate spell."
+  },
+  {
+   "item": "unhampered-passage",
+   "kind": "innate",
+   "type": "feat",
+   "level": 9,
+   "spells": [
+    "unfettered-movement"
+   ],
+   "tradition": "primal",
+   "rank": null,
+   "uses": "1/day",
+   "either": false,
+   "sentence": "You can cast [Unfettered Movement] on yourself as a primal innate spell once per day.."
+  },
+  {
+   "item": "wellspring-gnome",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [],
+   "pick": 1,
+   "sentence": "Choose arcane, divine, or occult. You gain one cantrip from that magical tradition's spell list. You can cast this spell as an innate spell at will, as a spell of your chosen tradition.",
+   "how": "캔트립 [\"item:tradition:{item|flags.system.rulesSelections.innateTradition}\"]",
+   "tradition": "arcane/divine/occult",
+   "rank": null,
+   "uses": "at-will"
+  },
+  {
+   "item": "witch-kholo",
+   "kind": "innate",
+   "type": "heritage",
+   "level": 0,
+   "spells": [
+    "figment"
+   ],
+   "tradition": "occult",
+   "rank": null,
+   "uses": "at-will",
+   "either": false,
+   "sentence": "You can cast the [Figment] cantrip as an occult innate spell at will."
+  }
+ ],
+ "rules": {
+  "advanced-deitys-domain": [
+   {
+    "key": "FocusSpell",
+    "domainOf": {
+     "item": "deitys-domain",
+     "flag": "deitysDomain"
+    },
+    "tier": "advanced"
+   }
+  ],
+  "advanced-domain": [
+   {
+    "key": "ChoiceSet",
+    "flag": "advancedDomain",
+    "prompt": "고급 영역",
+    "choices": {
+     "ownedDomains": true
+    }
+   },
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.advancedDomain}",
+    "tier": "advanced"
+   }
+  ],
+  "advanced-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.oo7YcRC2gcez81PV"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.Az3PmWnlWSb5ELX9"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "advanced-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.vGEgI8e7AW6FQ3tP"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.8rj45fKzCFcB0fxs"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.GfrKNJ9pNeATiKCc"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.RGBZrVRIEDb2G48h"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "ancestors-rage": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.wp09USMB3GIW1qbp",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 5
+   }
+  ],
+  "arcane-sense": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl",
+    "uses": "at-will",
+    "tradition": "arcane",
+    "rank": 1,
+    "rankBySkill": {
+     "skill": "arcana",
+     "at": {
+      "3": 3,
+      "4": 4
+     }
+    }
+   }
+  ],
+  "avatars-audience": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ",
+    "uses": "1/day",
+    "tradition": "divine"
+   }
+  ],
+  "bark-and-tendril": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.J6vNvrUT3b1hx2iA",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 2
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.YWrfKetOqDwVFut7",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 2
+   }
+  ],
+  "beastmasters-trance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5WM3WjshXgrkVCg6"
+   }
+  ],
+  "blessed-one-dedication": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS"
+   }
+  ],
+  "blessed-sacrifice": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.rQYob0QMJ0I1U2sU"
+   }
+  ],
+  "bone-investiture": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+    "uses": "1/day",
+    "rank": 5
+   }
+  ],
+  "bone-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateTradition",
+    "prompt": "선천 주문 전통",
+    "choices": [
+     {
+      "value": "primal",
+      "label": "원시"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      {
+       "or": [
+        "item:tradition:occult",
+        "item:tradition:primal"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "{item|flags.system.rulesSelections.innateTradition}"
+   }
+  ],
+  "boneyards-call": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ",
+    "uses": "2/week",
+    "tradition": "divine"
+   }
+  ],
+  "breath-like-honey": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.IihxWhRfpsBgQ5jS",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 3
+   }
+  ],
+  "cackle": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.YVK3JUkPVzHIeGXQ"
+   }
+  ],
+  "call-of-the-green-man": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.zCcfPS4y5SrZzU2x",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 5
+   }
+  ],
+  "cautious-curiosity": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.PRrZ7anETWPm90YY",
+    "uses": "1/day",
+    "rank": 2
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gIdDLrbswTV3OBJy",
+    "uses": "1/day",
+    "rank": 2
+   }
+  ],
+  "celestial-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "choices": {
+     "filter": [
+      {
+       "or": [
+        "item:slug:clear-mind",
+        "item:slug:sure-footing",
+        "item:slug:share-life",
+        "item:slug:revealing-light",
+        "item:slug:humanoid-form",
+        "item:slug:everlight"
+       ]
+      }
+     ],
+     "itemType": "spell",
+     "slugsAsValues": true
+    },
+    "flag": "spell2",
+    "key": "ChoiceSet",
+    "prompt": "선천 주문 (둘째)"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell2}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   }
+  ],
+  "celestial-mercy": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.SUKaxVZW2TlM8lu0",
+    "uses": "2/day",
+    "tradition": "divine",
+    "rank": 4
+   }
+  ],
+  "champions-sacrifice": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.USM530HlzZ1RMd99"
+   }
+  ],
+  "clinging-shadows-initiate": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.uJXs4M6IeixfPBLc"
+   }
+  ],
+  "counter-perform": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.WILXkjU5Yq3yw10r"
+   }
+  ],
+  "deitys-domain": [
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.deitysDomain}",
+    "tier": "initial"
+   }
+  ],
+  "devotion-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ZL97DcoJ8us6EwAF"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS",
+      "predicate": [
+       "deity:primary:font:heal"
+      ]
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.jFmWSIpJGGebim6y",
+      "predicate": [
+       "deity:primary:font:harm"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "distant-cackle": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.yV7Ouzaoe7DHLESI",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 1
+   }
+  ],
+  "divine-declaration": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.sX2o0HH4RjJDAZ8C",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 7
+   }
+  ],
+  "domain-initiate": [
+   {
+    "key": "FocusSpell",
+    "domain": "{item|flags.system.rulesSelections.domainInitiate}",
+    "tier": "initial"
+   }
+  ],
+  "draconic-veil": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.2qGqa33E4GPUCbMV",
+    "uses": "1/day",
+    "rank": 5
+   }
+  ],
+  "duskwalker-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.41TZEjhO6D1nWw2X",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.xRgU9rrhmGAgG4Rc",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   }
+  ],
+  "emblazon-energy": [
+   {
+    "key": "RollOption",
+    "option": "emblazon-energy",
+    "label": "에너지 각인 (무기)",
+    "toggleable": true,
+    "suboptions": [
+     {
+      "value": "acid",
+      "label": "PF2E.TraitAcid"
+     },
+     {
+      "value": "cold",
+      "label": "PF2E.TraitCold"
+     },
+     {
+      "value": "electricity",
+      "label": "PF2E.TraitElectricity"
+     },
+     {
+      "value": "fire",
+      "label": "PF2E.TraitFire"
+     },
+     {
+      "value": "sonic",
+      "label": "PF2E.TraitSonic"
+     }
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "acid",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:acid"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "cold",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:cold"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "electricity",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:electricity"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "fire",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:fire"
+    ]
+   },
+   {
+    "key": "DamageDice",
+    "selector": "strike-damage",
+    "diceNumber": 1,
+    "dieSize": "d4",
+    "damageType": "sonic",
+    "label": "에너지 각인",
+    "predicate": [
+     "emblazon-energy:sonic"
+    ]
+   }
+  ],
+  "enthralling-allure": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.vLA0q0WOK2YPuJs6",
+    "uses": "1/day",
+    "tradition": "divine"
+   }
+  ],
+  "evolved-spellhorn": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (1랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:1",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 1
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell2",
+    "prompt": "선천 주문 (2랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:2",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell2}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 2
+   }
+  ],
+  "extraplanar-supplication": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.XSujb7EsSwKl19Uu"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.7ZinJNzxq0XF0oMx"
+     }
+    ]
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 1
+   }
+  ],
+  "favored-prey": [
+   {
+    "key": "ChoiceSet",
+    "flag": "favoredPrey",
+    "prompt": "선호하는 사냥감",
+    "rollOption": "favored-prey",
+    "choices": [
+     {
+      "value": "animal",
+      "label": "PF2E.TraitAnimal"
+     },
+     {
+      "value": "beast",
+      "label": "PF2E.TraitBeast"
+     },
+     {
+      "value": "dragon",
+      "label": "PF2E.TraitDragon"
+     },
+     {
+      "value": "fungus-plant",
+      "label": "펑거스와 플랜트"
+     }
+    ]
+   }
+  ],
+  "favored-terrain": [
+   {
+    "key": "ChoiceSet",
+    "flag": "favoredTerrain",
+    "prompt": "선호 지형",
+    "rollOption": "favored-terrain",
+    "choices": [
+     {
+      "value": "aquatic",
+      "label": "PF2E.Terrain.Aquatic"
+     },
+     {
+      "value": "arctic",
+      "label": "PF2E.Terrain.Arctic"
+     },
+     {
+      "value": "desert",
+      "label": "PF2E.Terrain.Desert"
+     },
+     {
+      "value": "forest",
+      "label": "PF2E.Terrain.Forest"
+     },
+     {
+      "value": "mountain",
+      "label": "PF2E.Terrain.Mountain"
+     },
+     {
+      "value": "plains",
+      "label": "PF2E.Terrain.Plains"
+     },
+     {
+      "value": "sky",
+      "label": "PF2E.Terrain.Sky"
+     },
+     {
+      "value": "swamp",
+      "label": "PF2E.Terrain.Swamp"
+     },
+     {
+      "value": "underground",
+      "label": "PF2E.Terrain.Underground"
+     }
+    ]
+   },
+   {
+    "key": "RollOption",
+    "option": "favored-terrain-active",
+    "label": "선호 지형에 있음",
+    "toggleable": true
+   },
+   {
+    "key": "BaseSpeed",
+    "selector": "swim",
+    "value": "@actor.system.movement.speeds.land.value",
+    "orBonus": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:aquatic"
+    ]
+   },
+   {
+    "key": "BaseSpeed",
+    "selector": "climb",
+    "value": "@actor.system.movement.speeds.land.value",
+    "orBonus": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     {
+      "or": [
+       "favored-terrain:forest",
+       "favored-terrain:mountain",
+       "favored-terrain:underground"
+      ]
+     }
+    ]
+   },
+   {
+    "key": "FlatModifier",
+    "selector": "land-speed",
+    "type": "status",
+    "value": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:plains"
+    ]
+   },
+   {
+    "key": "FlatModifier",
+    "selector": "fly-speed",
+    "type": "status",
+    "value": 10,
+    "label": "선호 지형",
+    "predicate": [
+     "favored-terrain-active",
+     "feature:unimpeded-journey",
+     "favored-terrain:sky"
+    ]
+   }
+  ],
+  "fey-touched-gnome": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:primal"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "fiendish-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "choices": {
+     "filter": [
+      {
+       "or": [
+        "item:slug:paranoia",
+        "item:slug:shatter",
+        "item:slug:disguise-magic",
+        "item:slug:see-the-unseen",
+        "item:slug:false-vitality",
+        "item:slug:invisibility"
+       ]
+      }
+     ],
+     "itemType": "spell",
+     "slugsAsValues": true
+    },
+    "flag": "spell2",
+    "key": "ChoiceSet",
+    "prompt": "선천 주문 (둘째)"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.spell2}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   }
+  ],
+  "first-world-adept": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.XXqE1eY3w3z6xJCB",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 2
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.0qaqksrGGDj74HXE",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 2
+   }
+  ],
+  "first-world-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:primal"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "flourish-and-ruin": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.x5rGOmhDRDVQPrnW",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 6
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.JbAcSLu62TU1OgNF",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 6
+   }
+  ],
+  "form-of-the-dragon": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5c692cCcTDXjSEzk",
+    "uses": "1/day",
+    "rank": 8
+   }
+  ],
+  "fossil-rider": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.O6VQC1Bs4aSYDa6R",
+    "uses": "1/day"
+   }
+  ],
+  "grandmaster-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.mau1Olq58ECF0ZPi"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.YDMOqndvYFu3OjA6"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "grandmothers-wisdom": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.41TZEjhO6D1nWw2X",
+    "uses": "2/day",
+    "tradition": "occult",
+    "rank": 2
+   }
+  ],
+  "greater-magical-scholastics": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.41TZEjhO6D1nWw2X",
+    "uses": "1/day",
+    "tradition": "occult"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.LQzlKbYjZSMFQawP",
+    "uses": "1/day",
+    "tradition": "occult"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.EoKBlgf6Smt8opaU",
+    "uses": "1/day",
+    "tradition": "occult"
+   }
+  ],
+  "greater-than-the-sum": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 6
+   }
+  ],
+  "grown-of-oak": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.YWrfKetOqDwVFut7",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "hag-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "spells:{item|flags.system.rulesSelections.hagMagic}",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 4
+   }
+  ],
+  "harmonize-self": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.qJZZdYBdNaWRJFER"
+   }
+  ],
+  "heros-defiance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.uGXWkR2h8q9MRzEM"
+   }
+  ],
+  "hex-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.aq1yonHeYpbaj3XI"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.rMOI8JFJ0nT2mrCF"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "homeward-bound": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.5bTt2CvYHPvaR7QQ",
+    "uses": "1/day",
+    "tradition": "primal"
+   }
+  ],
+  "impaling-bone": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.oXeEbcUdgJGWHGEJ",
+    "uses": "1/day",
+    "tradition": "occult",
+    "rank": 7
+   }
+  ],
+  "impaling-briars": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.oGV6YdpZLIG4G4gH"
+   }
+  ],
+  "initiate-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.IWUe32Y5k2QFd7YQ"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.KIV2LqzS5KtqOItV"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.u2uSeH6YSbK1ajTy"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "invoke-disaster": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.XYhU3Wi94n1RKxTa"
+   }
+  ],
+  "lesson-of-death": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.nQS4vPm5zprqkzFZ"
+   }
+  ],
+  "lesson-of-dreams": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.NNoKWiWKqJkdD2ln"
+   }
+  ],
+  "lesson-of-elements": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.f9uqHnNBMU0774SF"
+   }
+  ],
+  "lesson-of-life": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.fAlzXtQAASaJx0mY"
+   }
+  ],
+  "lesson-of-mischief": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.FrKPwgFxWIGMGgs4"
+   }
+  ],
+  "lesson-of-protection": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.dFejDNEmVj3CwYLL"
+   }
+  ],
+  "lesson-of-renewal": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.pCvJ4yoZJxDtgUMI"
+   }
+  ],
+  "lesson-of-shadow": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.vhMCd15ZwNJn0zen"
+   }
+  ],
+  "lesson-of-snow": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.g4MAIQodRDVfNp1B"
+   }
+  ],
+  "lesson-of-vengeance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.aEitTTb9PnOyidRf"
+   }
+  ],
+  "liminal-catfolk": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl",
+    "uses": "at-will",
+    "tradition": "occult"
+   }
+  ],
+  "magical-scholastics": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl",
+    "uses": "at-will",
+    "tradition": "occult"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.izcxFQFwf3woCnFs",
+    "uses": "at-will",
+    "tradition": "occult"
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.OhD2Z6rIGGD5ocZA",
+    "uses": "at-will",
+    "tradition": "occult"
+   }
+  ],
+  "mariners-fire": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.6DfLZBl8wKIV03Iq",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "master-qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.wTYxxYJWN348oV15"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.Ovvflf5aFbmBxqq8"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "masterful-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.QpjHqxwTGdILLvjD"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.KktHf7zIAWOr499h"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "mountainkeeper-tengu": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kcelf6IHl3L9VXXg",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "multifarious-muse": [
+   {
+    "key": "ChoiceSetPatch",
+    "flag": "feat",
+    "prereqOf": "muse"
+   }
+  ],
+  "night-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.wp09USMB3GIW1qbp",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.9XHmC2JgTUIQ1CCm",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 2
+   }
+  ],
+  "otherworldly-acumen": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (2랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:2",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 2
+   }
+  ],
+  "otherworldly-magic": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:arcane"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "arcane"
+   }
+  ],
+  "peerless-warden": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.tj86Rnq3QuQnDtG3"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.rtA3HRGoy7PQTOhq"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   }
+  ],
+  "primal-rampage": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.aqRYNoSvxsVfqglH",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 4
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.2BV2yYPfVJ5zirZt",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 4
+   }
+  ],
+  "primal-summons": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kwlKUxEuT8T15YW6"
+   }
+  ],
+  "qi-spells": [
+   {
+    "key": "ChoiceSet",
+    "flag": "focusSpell",
+    "prompt": "집중 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ZL8NTvB22NeEWhVG"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.ps0nmhclT6aIXgd8"
+     }
+    ]
+   },
+   {
+    "key": "FocusSpell",
+    "uuid": "{item|flags.system.rulesSelections.focusSpell}"
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "focusTradition",
+    "prompt": "기 주문 전통",
+    "choices": [
+     {
+      "value": "divine",
+      "label": "신성"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
+   }
+  ],
+  "rat-magic": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.yhz9fF69uwRhnHix",
+    "uses": "1/day",
+    "tradition": "primal"
+   }
+  ],
+  "regrowth": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.2Vkd1IxylPceUAAF",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 7
+   }
+  ],
+  "resist-ruin": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.8ViwItUgwT4lOvvb",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 5
+   }
+  ],
+  "resplendent-spellhorn": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문 (3랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:3",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 3
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell2",
+    "prompt": "선천 주문 (4랭크)",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:rank:4",
+      {
+       "not": "item:trait:cantrip"
+      },
+      {
+       "not": "item:ritual"
+      },
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell2}",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 4
+   }
+  ],
+  "seer-elf": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl",
+    "uses": "at-will",
+    "tradition": "arcane"
+   }
+  ],
+  "shadows-web": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.n8eEXXAtguoErW0y"
+   }
+  ],
+  "slip-sideways": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 5
+   }
+  ],
+  "spectral-advance": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.VNAOHrWhNYX3jKdy"
+   }
+  ],
+  "spellhorn-kobold": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:arcane",
+      "item:rarity:common"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "arcane"
+   }
+  ],
+  "stonegate": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.115Xp9E38CJENhNS",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 7
+   }
+  ],
+  "stonewalker": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 3
+   }
+  ],
+  "storms-lash": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kBhaPuzLUSwS6vVf",
+    "uses": "at-will",
+    "tradition": "primal"
+   }
+  ],
+  "summon-nephilim-kin": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 주문",
+    "choices": [
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.lTDixrrNKaCvLKwX"
+     },
+     {
+      "value": "Compendium.pf2e.spells-srd.Item.29ytKctjg7qSW2ff"
+     }
+    ]
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 5
+   }
+  ],
+  "supernatural-charm": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.vLA0q0WOK2YPuJs6",
+    "uses": "1/day",
+    "tradition": "arcane",
+    "rank": 1
+   }
+  ],
+  "symphony-of-blood": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.fd31tAHSSGXyOxW6",
+    "uses": "1/day",
+    "tradition": "divine",
+    "rank": 7
+   }
+  ],
+  "trickster-tengu": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.NzXpEzcZAjuDTZjK",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 7,
+    "either": true
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.dN8QBNuTiaBHCKUe",
+    "uses": "1/day",
+    "tradition": "primal",
+    "rank": 7,
+    "either": true
+   }
+  ],
+  "unhampered-passage": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.aqRYNoSvxsVfqglH",
+    "uses": "1/day",
+    "tradition": "primal"
+   }
+  ],
+  "untamed-form": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.8RWfKConLYFZpQ9X"
+   }
+  ],
+  "weapon-proficiency": [
+   {
+    "key": "ActiveEffectLike",
+    "mode": "upgrade",
+    "path": "system.proficiencies.attacks.martial.rank",
+    "value": 1
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "advancedWeapon",
+    "prompt": "고급 무기",
+    "requiresAny": [
+     {
+      "classAttack": "martial",
+      "min": 1
+     },
+     {
+      "repeat": true
+     }
+    ],
+    "choices": {
+     "itemType": "weapon",
+     "slugsAsValues": true,
+     "filter": [
+      "item:type:weapon",
+      "item:category:advanced",
+      "item:level:0"
+     ]
+    }
+   },
+   {
+    "key": "MartialProficiency",
+    "slug": "weapon-proficiency-{item|flags.system.rulesSelections.advancedWeapon}",
+    "label": "무기 숙련",
+    "definition": [
+     "item:base:{item|flags.system.rulesSelections.advancedWeapon}"
+    ],
+    "value": 1,
+    "predicate": [
+     {
+      "lt": [
+       "self:level",
+       11
+      ]
+     }
+    ]
+   },
+   {
+    "key": "MartialProficiency",
+    "slug": "weapon-proficiency-{item|flags.system.rulesSelections.advancedWeapon}",
+    "label": "무기 숙련",
+    "definition": [
+     "item:base:{item|flags.system.rulesSelections.advancedWeapon}"
+    ],
+    "value": 2,
+    "predicate": [
+     {
+      "gte": [
+       "self:level",
+       11
+      ]
+     }
+    ]
+   }
+  ],
+  "wellspring-gnome": [
+   {
+    "key": "ChoiceSet",
+    "flag": "innateTradition",
+    "prompt": "선천 주문 전통",
+    "choices": [
+     {
+      "value": "arcane",
+      "label": "비전"
+     },
+     {
+      "value": "divine",
+      "label": "신성"
+     },
+     {
+      "value": "occult",
+      "label": "오컬트"
+     }
+    ]
+   },
+   {
+    "key": "ChoiceSet",
+    "flag": "innateSpell",
+    "prompt": "선천 캔트립",
+    "choices": {
+     "itemType": "spell",
+     "filter": [
+      "item:trait:cantrip",
+      "item:tradition:{item|flags.system.rulesSelections.innateTradition}"
+     ]
+    }
+   },
+   {
+    "key": "InnateSpell",
+    "uuid": "{item|flags.system.rulesSelections.innateSpell}",
+    "uses": "at-will",
+    "tradition": "{item|flags.system.rulesSelections.innateTradition}"
+   }
+  ],
+  "wild-winds-initiate": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.SkarN4VlNxSJSJNw"
+   }
+  ],
+  "wind-caller": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.gSFg9zKwgcNZLMEs"
+   }
+  ],
+  "wind-jump": [
+   {
+    "key": "FocusSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.kRxlkPPe6Gr7Du59"
+   }
+  ],
+  "witch-kholo": [
+   {
+    "key": "InnateSpell",
+    "uuid": "Compendium.pf2e.spells-srd.Item.0zU8CPejjQFnhZFI",
+    "uses": "at-will",
+    "tradition": "occult"
+   }
+  ]
+ },
+ "domains": {
+  "abomination": {
+   "initial": "lift-natures-caul",
+   "advanced": "fearful-feast"
+  },
+  "air": {
+   "initial": "pushing-gust",
+   "advanced": "disperse-into-air"
+  },
+  "ambition": {
+   "initial": "ignite-ambition",
+   "advanced": "competitive-edge"
+  },
+  "change": {
+   "initial": "adapt-self",
+   "advanced": "adaptive-ablation"
+  },
+  "cities": {
+   "initial": "face-in-the-crowd",
+   "advanced": "pulse-of-civilization"
+  },
+  "cold": {
+   "initial": "winter-bolt",
+   "advanced": "diamond-dust"
+  },
+  "confidence": {
+   "initial": "veil-of-confidence",
+   "advanced": "delusional-pride"
+  },
+  "creation": {
+   "initial": "creative-splash",
+   "advanced": "artistic-flourish"
+  },
+  "darkness": {
+   "initial": "cloak-of-shadow",
+   "advanced": "darkened-sight"
+  },
+  "death": {
+   "initial": "deaths-call",
+   "advanced": "eradicate-undeath"
+  },
+  "decay": {
+   "initial": "withering-grasp",
+   "advanced": "fallow-field"
+  },
+  "delirium": {
+   "initial": "clouded-focus",
+   "advanced": "ephemeral-hazards"
+  },
+  "destruction": {
+   "initial": "cry-of-destruction",
+   "advanced": "destructive-aura"
+  },
+  "disorientation": {
+   "initial": "clouded-focus",
+   "advanced": "ephemeral-hazards"
+  },
+  "dragon": {
+   "initial": "draconic-barrage",
+   "advanced": "roar-of-the-dragon"
+  },
+  "dreams": {
+   "initial": "sweet-dream",
+   "advanced": "dreamers-call"
+  },
+  "dust": {
+   "initial": "parch",
+   "advanced": "dust-storm"
+  },
+  "duty": {
+   "initial": "oathkeepers-insignia",
+   "advanced": "dutiful-challenge"
+  },
+  "earth": {
+   "initial": "hurtling-stone",
+   "advanced": "localized-quake"
+  },
+  "family": {
+   "initial": "soothing-words",
+   "advanced": "community-restoration"
+  },
+  "fate": {
+   "initial": "read-fate",
+   "advanced": "tempt-fate"
+  },
+  "fire": {
+   "initial": "fire-ray",
+   "advanced": "flame-barrier"
+  },
+  "freedom": {
+   "initial": "unimpeded-stride",
+   "advanced": "word-of-freedom"
+  },
+  "glyph": {
+   "initial": "redact",
+   "advanced": "ghostly-transcription"
+  },
+  "healing": {
+   "initial": "healers-blessing",
+   "advanced": "rebuke-death"
+  },
+  "indulgence": {
+   "initial": "overstuff",
+   "advanced": "take-its-course"
+  },
+  "introspection": {
+   "initial": "guided-introspection",
+   "advanced": "confront-selves"
+  },
+  "knowledge": {
+   "initial": "scholarly-recollection",
+   "advanced": "know-the-enemy"
+  },
+  "lightning": {
+   "initial": "charged-javelin",
+   "advanced": "bottle-the-storm"
+  },
+  "luck": {
+   "initial": "bit-of-luck",
+   "advanced": "lucky-break"
+  },
+  "magic": {
+   "initial": "magics-vessel",
+   "advanced": "mystic-beacon"
+  },
+  "metal": {
+   "initial": "serrate",
+   "advanced": "repel-metal"
+  },
+  "might": {
+   "initial": "athletic-rush",
+   "advanced": "enduring-might"
+  },
+  "moon": {
+   "initial": "moonbeam",
+   "advanced": "touch-of-the-moon"
+  },
+  "naga": {
+   "initial": "split-the-tongue",
+   "advanced": "ordained-purpose"
+  },
+  "nature": {
+   "initial": "vibrant-thorns",
+   "advanced": "natures-bounty"
+  },
+  "nightmares": {
+   "initial": "waking-nightmare",
+   "advanced": "shared-nightmare"
+  },
+  "nothingness": {
+   "initial": "empty-inside",
+   "advanced": "door-to-beyond"
+  },
+  "pain": {
+   "initial": "savor-the-sting",
+   "advanced": "retributive-pain"
+  },
+  "passion": {
+   "initial": "charming-touch",
+   "advanced": "captivating-adoration"
+  },
+  "perfection": {
+   "initial": "perfected-mind",
+   "advanced": "perfected-body"
+  },
+  "plague": {
+   "initial": "divine-plagues",
+   "advanced": "foul-miasma"
+  },
+  "protection": {
+   "initial": "protectors-sacrifice",
+   "advanced": "protectors-sphere"
+  },
+  "repose": {
+   "initial": "share-burden",
+   "advanced": "font-of-serenity"
+  },
+  "secrecy": {
+   "initial": "whispering-quiet",
+   "advanced": "safeguard-secret"
+  },
+  "sorrow": {
+   "initial": "lament",
+   "advanced": "overflowing-sorrow"
+  },
+  "soul": {
+   "initial": "eject-soul",
+   "advanced": "ectoplasmic-interstice"
+  },
+  "star": {
+   "initial": "zenith-star",
+   "advanced": "asterism"
+  },
+  "sun": {
+   "initial": "dazzling-flash",
+   "advanced": "vital-luminance"
+  },
+  "swarm": {
+   "initial": "swarmsense",
+   "advanced": "swarm-form"
+  },
+  "time": {
+   "initial": "delay-consequence",
+   "advanced": "stasis"
+  },
+  "toil": {
+   "initial": "practice-makes-perfect",
+   "advanced": "tireless-worker"
+  },
+  "travel": {
+   "initial": "agile-feet",
+   "advanced": "travelers-transit"
+  },
+  "trickery": {
+   "initial": "sudden-shift",
+   "advanced": "tricksters-twin"
+  },
+  "truth": {
+   "initial": "word-of-truth",
+   "advanced": "glimpse-the-truth"
+  },
+  "tyranny": {
+   "initial": "touch-of-obedience",
+   "advanced": "commanding-lash"
+  },
+  "undeath": {
+   "initial": "touch-of-undeath",
+   "advanced": "malignant-sustenance"
+  },
+  "vigil": {
+   "initial": "object-memory",
+   "advanced": "remember-the-lost"
+  },
+  "void": {
+   "initial": "scramble-body",
+   "advanced": null
+  },
+  "water": {
+   "initial": "tidal-surge",
+   "advanced": "downpour"
+  },
+  "wealth": {
+   "initial": "appearance-of-wealth",
+   "advanced": "precious-metals"
+  },
+  "wood": {
+   "initial": "arms-of-nature",
+   "advanced": "wood-walk"
+  },
+  "wyrmkin": {
+   "initial": "draconic-barrage",
+   "advanced": null
+  },
+  "zeal": {
+   "initial": "weapon-surge",
+   "advanced": "zeal-for-battle"
+  }
+ }
+}

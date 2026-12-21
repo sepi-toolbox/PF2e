@@ -5,6 +5,8 @@
 
 const DiceRoller = (() => {
   'use strict';
+  // 직접 입력한 지식 이름도 굴림과 기록에 표시한다.
+  const labelText = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
   // ── 상수 ──
   const DICE_TYPES = [4, 6, 8, 10, 12, 20, 100];
@@ -195,7 +197,7 @@ const DiceRoller = (() => {
     card.style.cssText = 'background:var(--bg2);border:1px solid var(--gold);border-radius:8px;width:90vw;max-width:420px;max-height:85vh;display:flex;flex-direction:column;color:var(--text)';
     card.innerHTML = `
       <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0;color:var(--gold);font-size:14px">${opts.label}</h3>
+        <h3 style="margin:0;color:var(--gold);font-size:14px">${labelText(opts.label)}</h3>
         <button id="brm-x" style="background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px">✕</button>
       </div>
       <div style="padding:12px 16px;overflow-y:auto;flex:1">
@@ -269,7 +271,7 @@ const DiceRoller = (() => {
 
     toast.innerHTML = `
       <div class="dice-toast-header">
-        <span class="dice-toast-label">${entry.label}</span>
+        <span class="dice-toast-label">${labelText(entry.label)}</span>
         <span class="dice-toast-total">${entry.total}</span>
       </div>
       <div class="dice-toast-detail">${diceStr}${modStr}</div>
@@ -332,7 +334,7 @@ const DiceRoller = (() => {
     const totalEl = document.createElement('div');
     totalEl.className = 'dice-anim-total' + (entry.isNat20 ? ' nat20' : '') + (entry.isNat1 ? ' nat1' : '');
     const modStr = entry.modifier ? ` (${fmtMod(entry.modifier)})` : '';
-    totalEl.innerHTML = `<span class="dice-anim-total-num">${entry.total}</span><span class="dice-anim-total-label">${entry.label}${modStr}</span>`;
+    totalEl.innerHTML = `<span class="dice-anim-total-num">${entry.total}</span><span class="dice-anim-total-label">${labelText(entry.label)}${modStr}</span>`;
     overlay.appendChild(totalEl);
 
     setTimeout(() => {
@@ -421,7 +423,7 @@ const DiceRoller = (() => {
       const cls = e.isNat20 ? 'nat20' : e.isNat1 ? 'nat1' : '';
       const whoStr = e.who ? `<span class="dice-log-who">${e.who}</span> ` : '';
       html += `<div class="dice-log-entry ${cls}${e._remote ? ' remote' : ''}">
-        <div class="dice-log-top"><span class="dice-log-label">${whoStr}${e.label}</span><span class="dice-log-total">${e.total}</span></div>
+        <div class="dice-log-top"><span class="dice-log-label">${whoStr}${labelText(e.label)}</span><span class="dice-log-total">${e.total}</span></div>
         <div class="dice-log-bottom"><span class="dice-log-detail">[${diceStr}]${modStr}</span><span class="dice-log-time">${timeStr}</span></div>
       </div>`;
     });
@@ -452,6 +454,15 @@ const DiceRoller = (() => {
   function initCheckBindings() {
     // 무기 명중: 이벤트 위임 (weapon-list 컨테이너)
     document.addEventListener('click', (e) => {
+      // 작은 주사위는 바로 판정하고 나머지 영역은 기존 숙련 정보 창으로 연결한다.
+      const quick = e.target.closest('.quick-check');
+      if (quick) {
+        const row = quick.closest('.pbr');
+        const mod = parseInt(row.querySelector('.stat-val,.skill-total').textContent, 10);
+        const label = row.querySelector('.skill-name,.stat-label').firstChild.textContent.trim();
+        if (Number.isFinite(mod)) rollCheck(mod, label);
+        return;
+      }
       // 명중 stat-val 클릭
       const statEl = e.target.closest('.weapon-stat');
       if (statEl) {
@@ -514,8 +525,8 @@ const DiceRoller = (() => {
       }
 
       // 선제 클릭
-      if (e.target.id === 'val-init' || e.target.closest('#val-init')) {
-        const el = e.target.id === 'val-init' ? e.target : e.target.closest('#val-init');
+      if (e.target.closest('#initiative-roll, #val-init')) {
+        const el = document.getElementById('val-init');
         const mod = parseInt(el.textContent) || 0;
         openBonusRollModal({
           category: 'initiative',
@@ -580,7 +591,7 @@ const DiceRoller = (() => {
     toast.innerHTML = `
       <div class="dice-toast-who">🎲 ${data.characterName || '???'}</div>
       <div class="dice-toast-header">
-        <span class="dice-toast-label">${data.label || ''}</span>
+        <span class="dice-toast-label">${labelText(data.label || '')}</span>
         <span class="dice-toast-total">${data.total}</span>
       </div>
       <div class="dice-toast-detail">${diceStr}${modStr}</div>

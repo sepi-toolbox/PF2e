@@ -103,6 +103,11 @@ function autoSaveNow() {
   });
 }
 
+// 등급 칸의 저장 값. 계산 코어가 화면용으로 덮어 둔 칸이면 옛 빌더 코드가 남긴 값을 저장한다(저장본의 뜻 유지).
+function _pv(id) {
+  if (typeof PFBridge !== 'undefined') return PFBridge.savedRank(id);
+  return document.getElementById(id)?.value;
+}
 function collectData() {
   const data = {
     fields: {
@@ -122,21 +127,21 @@ function collectData() {
     heroPoints: document.getElementById('hero-points')?.value,
     shieldHpCur: document.getElementById('shield-hp-cur')?.value,
     profs: {
-      ac: document.getElementById('prof-ac')?.value,
-      fort: document.getElementById('prof-fort')?.value,
-      ref: document.getElementById('prof-ref')?.value,
-      will: document.getElementById('prof-will')?.value,
-      perc: document.getElementById('prof-perc')?.value,
-      classdc: document.getElementById('prof-classdc')?.value,
-      spatk: document.getElementById('prof-spatk')?.value,
-      weaponSimple: document.getElementById('prof-weapon-simple')?.value,
-      weaponMartial: document.getElementById('prof-weapon-martial')?.value,
-      weaponAdvanced: document.getElementById('prof-weapon-advanced')?.value,
-      weaponUnarmed: document.getElementById('prof-weapon-unarmed')?.value,
-      armorLight: document.getElementById('prof-armor-light')?.value,
-      armorMedium: document.getElementById('prof-armor-medium')?.value,
-      armorHeavy: document.getElementById('prof-armor-heavy')?.value,
-      armorUnarmored: document.getElementById('prof-armor-unarmored')?.value,
+      ac: _pv('prof-ac'),
+      fort: _pv('prof-fort'),
+      ref: _pv('prof-ref'),
+      will: _pv('prof-will'),
+      perc: _pv('prof-perc'),
+      classdc: _pv('prof-classdc'),
+      spatk: _pv('prof-spatk'),
+      weaponSimple: _pv('prof-weapon-simple'),
+      weaponMartial: _pv('prof-weapon-martial'),
+      weaponAdvanced: _pv('prof-weapon-advanced'),
+      weaponUnarmed: _pv('prof-weapon-unarmed'),
+      armorLight: _pv('prof-armor-light'),
+      armorMedium: _pv('prof-armor-medium'),
+      armorHeavy: _pv('prof-armor-heavy'),
+      armorUnarmored: _pv('prof-armor-unarmored'),
     },
     skillProfs: {}, loreNames: {},
     armor:  {name:document.getElementById('armor-name')?.value,  ac:document.getElementById('armor-ac')?.value,   dex:document.getElementById('armor-dex')?.value},
@@ -153,6 +158,7 @@ function collectData() {
     spells: state.spells, spellSlots: state.spellSlots, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
     feats: state.feats, conditions: state.conditions,
     customLores: state.customLores || [],
+    rituals: (state.rituals && state.rituals.length) ? state.rituals : undefined,   // 아는 의식(슬러그). 없으면 저장하지 않는다
     classSkillChoices: state.classSkillChoices || [],
     growth: state.growth,
     vision: state.vision || null,
@@ -181,23 +187,30 @@ function collectData() {
     familiarSpells: state.familiarSpells || null,
     preparedSpells: state.preparedSpells || null,
     initialChoices: state.initialChoices || null,
+    extraCasters: state.extraCasters || {},   // 둘째 시전 항목(주문 시전 헌신)에 적은 주문과 사용 표시
+    coreChoices: state.coreChoices || {},   // 앱이 따로 묻지 않던 선택(선택 필요 칸) — 계산 코어가 읽는다
+    coreToggles: state.coreToggles || {},   // 켜고 끄는 효과
     portrait: state.portrait || null,
   };
   SKILLS.forEach(sk => {
-    data.skillProfs[sk.id] = document.getElementById('sk-prof-'+sk.id)?.value;
+    data.skillProfs[sk.id] = _pv('sk-prof-'+sk.id);
     // 지식 이름: 부여(출처 소유) 슬롯은 출처의 choice에서 재파생되므로 저장 안 함(로드 시 수동 오인 방지).
     //   수동 입력 슬롯만 저장.
     if (sk.isLore && !(state._loreSlotSource && state._loreSlotSource[sk.id])) data.loreNames[sk.id] = document.getElementById('lore-name-'+sk.id)?.value;
   });
+  // 주문 슬롯은 새 객체에 담는다. (전에는 data.spellSlots 가 state.spellSlots 와 같은 객체여서, 저장할 때마다
+  //  시전자가 아닌 캐릭터의 슬롯 값이 {max:{max:…}} 로 한 겹씩 깊어졌다 → 저장본이 계속 커짐)
+  const _ssSrc = state.spellSlots || {}; data.spellSlots = {};
+  const _ssNum = v => { let n = 0; while (v && typeof v === 'object' && n++ < 200) v = v.max; return parseInt(v) || 0; };
   for (let r=1; r<=10; r++) {
     // CLASS_SPELL_TABLE 기반 클래스는 state 값 그대로 저장 (숫자)
     const hasAutoSlots = typeof getClassSpellData === 'function' && getClassSpellData();
     if (hasAutoSlots) {
-      data.spellSlots[r] = state.spellSlots?.[r] || 0;
+      data.spellSlots[r] = _ssNum(_ssSrc[r]);
     } else {
       const domMax = document.getElementById(`slots-max-${r}`)?.value;
       data.spellSlots[r] = {
-        max: domMax !== undefined ? domMax : (state.spellSlots?.[r] || 0),
+        max: domMax !== undefined ? domMax : _ssNum(_ssSrc[r]),
         checks: Array.from(document.querySelectorAll(`#slot-checks-${r} input`)).map(c=>c.checked),
       };
     }
@@ -288,6 +301,9 @@ function loadData(d) {
       Object.assign(state.boosts, d.boosts);
     }
     state.portrait = d.portrait || null;
+    state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? d.coreChoices : {};
+    state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};
+    state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
     if (d.fields) {
       ['name','level','xp','notes','languages','speed'].forEach(f => {
@@ -475,6 +491,8 @@ function loadData(d) {
     if (d.pets) { state.pets = d.pets; if (typeof renderPets === 'function') renderPets(); }
     if (d.extraSpeeds) state.extraSpeeds = d.extraSpeeds;
     if (d.shieldRaised) state.shieldRaised = d.shieldRaised;
+    state.rituals = Array.isArray(d.rituals) ? d.rituals.filter(x => typeof x === 'string') : [];
+    if (typeof renderRituals === 'function') renderRituals();
     if (d.spells) {
       state.spells = d.spells;
       // 배열 필드 보장 (이전 저장 호환)
@@ -498,7 +516,7 @@ function loadData(d) {
       for (let r = 1; r <= 10; r++) {
         const v = d.spellSlots[r];
         if (v && typeof v === 'object' && v.max !== undefined) {
-          state.spellSlots[r] = parseInt(v.max) || 0;
+          { let m = v.max, n = 0; while (m && typeof m === 'object' && n++ < 200) m = m.max; state.spellSlots[r] = parseInt(m) || 0; }   // 옛 저장본의 겹겹이 쌓인 값도 풀어 읽는다
         } else {
           state.spellSlots[r] = parseInt(v) || 0;
         }
@@ -643,30 +661,101 @@ function loadData(d) {
   if (_autoSaveDebounce) { clearTimeout(_autoSaveDebounce); _autoSaveDebounce = null; }
 }
 
-// ── PATHBUILDER STYLE: switchTab override ──
-// Override original to handle new panel IDs + mobile sidebar/center
-function switchTab(id, el) {
-  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  if (el) el.classList.add('active');
+// 시트가 넓으면 빌드와 판정 목록은 탭 바깥에서 계속 보인다.
+const sheetNarrow = window.matchMedia('(max-width:900px)');
+function _isNarrowLayout() { return sheetNarrow.matches; }
 
-  // Mobile-only panels that mirror sidebar/center
-  if (id === 'growth') {
-    // 모바일: sidebar만 표시 (panel-growth 미사용 — 중복 방지)
-    document.getElementById('sidebar')?.classList.add('mobile-active');
-    document.getElementById('center-col')?.classList.remove('mobile-active');
-  } else if (id === 'info') {
-    document.getElementById('panel-info')?.classList.add('active');
-    document.getElementById('center-col')?.classList.add('mobile-active');
-    document.getElementById('sidebar')?.classList.remove('mobile-active');
-  } else {
-    document.getElementById('panel-' + id)?.classList.add('active');
-    document.getElementById('sidebar')?.classList.remove('mobile-active');
-    document.getElementById('center-col')?.classList.remove('mobile-active');
+function switchTab(id) {
+  if (id === 'info') id = 'about';
+  if (!_isNarrowLayout() && (id === 'growth' || id === 'skills')) id = 'weapons';
+  const content = document.getElementById('right-content');
+  const tabs = document.getElementById('right-tabs');
+  const prev = tabs.querySelector('.active')?.dataset.tab;
+  tabs.querySelectorAll('.tab').forEach(t => {
+    const active = t.dataset.tab === id;
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-pressed', String(active));
+  });
+  content.querySelectorAll(':scope > .panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  document.getElementById('sidebar').classList.toggle('mobile-active', id === 'growth');
+  if (prev !== id) {
+    content.scrollTop = 0;
+    if (_isNarrowLayout()) window.scrollTo(0, 0);
   }
-
+  const active = tabs.querySelector('.active');
+  if (active && active.offsetWidth) {
+    const dx = active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
+    if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth)
+      tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
+  }
   if (id === 'actions') renderActions();
-  // 지도는 탭이 아니라 상단 바의 전체화면 토글(MapView.toggleFullscreen)로 이동됨 (v545~)
+  if (id === 'feats') renderFeats();
+}
+
+(function initSheetLayout() {
+  const layout = document.getElementById('app-layout');
+  const toggle = document.getElementById('plan-toggle');
+  if (!layout || !toggle) return;
+  // 원래 자리에 표식을 남겨 같은 입력 요소를 이동한다. 저장·계산·이벤트 연결은 그대로 유지한다.
+  const parts = Array.from(layout.querySelectorAll('[data-desktop],[data-mobile]'), node => {
+    const origin = document.createComment(node.id);
+    node.before(origin);
+    return { node, origin };
+  });
+  function arrange(first) {
+    const mobile = sheetNarrow.matches;
+    layout.querySelector('[data-tab="weapons"]').textContent = mobile ? '공격' : '무기';
+    for (const { node, origin } of parts) {
+      const target = mobile ? node.dataset.mobile : node.dataset.desktop;
+      if (target) document.getElementById(target).append(node);
+      else origin.after(node);
+    }
+    const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
+    switchTab(first && mobile ? 'growth' : active || 'weapons');
+  }
+  toggle.addEventListener('click', () => {
+    const hidden = layout.classList.toggle('plan-hidden');
+    toggle.setAttribute('aria-expanded', String(!hidden));
+    toggle.textContent = hidden ? '빌드 열기' : '빌드 접기';
+  });
+  sheetNarrow.addEventListener('change', () => arrange(false));
+  arrange(true);
+})();
+
+function syncSheetCaption() {
+  const caption = document.getElementById('sheet-caption');
+  if (!caption) return;
+  const name = document.getElementById('f-name').value.trim();
+  const cls = state.selectedClass?.name;
+  caption.textContent = [name, cls && (cls + ' ' + getLevel() + '레벨')].filter(Boolean).join('  ·  ');
+}
+
+function showSheetEffects() {
+  switchTab('actions');
+  setActionFilter('toggles', document.getElementById('af-toggles-btn'));
+  document.getElementById('right-content').scrollTop = 0;
+}
+
+function syncSheetTools() {
+  const host = document.getElementById('sheet-toggles');
+  if (!host) return;
+  const switches = _coreToggleList();
+  const situations = _coreSituations();
+  document.getElementById('sheet-effects-button').hidden = !(switches.length || situations.length);
+  host.replaceChildren();
+  function add(label, on, click) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'chip-sel' + (on ? ' active' : '');
+    button.textContent = label;
+    button.setAttribute('aria-pressed', String(on));
+    button.onclick = click;
+    host.append(button);
+  }
+  for (const t of switches) {
+    if (!t.always) add(t.label, t.on, () => _onCoreToggle(t.option));
+  }
+  for (const sit of situations) add(sit.label, sit.on, () => _onCoreSituation(sit.key));
 }
 
 // Fix recalcAll to also update mobile mirror attribute displays + auto-save
@@ -683,12 +772,17 @@ function _checkReady() {
 const _origRecalcAll = recalcAll;
 recalcAll = function() {
   _origRecalcAll();
+  syncSheetCaption();
+  renderActiveConditions();
   // sync mobile mirror
   ['str','dex','con','int','wis','cha'].forEach(a => {
     const src = document.getElementById('mod-' + a);
     const dst = document.getElementById('mod-' + a + '-m');
     if (src && dst) dst.textContent = src.textContent;
   });
+  // 정보 탭의 신격 칸, 방어 탭의 여벌 갑옷·방패
+  if (typeof renderAboutDeity === 'function') renderAboutDeity();
+  if (typeof renderSpareDefense === 'function') renderSpareDefense();
   // UI + 클라우드 모두 준비된 후에만 자동저장
   if (_loadComplete) save();
 };
@@ -707,6 +801,7 @@ window.onload = function() {
   renderContainers();
   renderFormulas();
   renderLanguages();
+  if (typeof renderRituals === 'function') renderRituals();
   renderPets();
   recalcAll();
   renderGrowthPlan();

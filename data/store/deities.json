@@ -31834,7 +31834,6 @@
    "sanctification": {
     "modal": "can",
     "what": [
-     "holy",
      "unholy"
     ]
    },
@@ -31852,7 +31851,7 @@
    ],
    "slug": "ytildos",
    "_migration": {
-    "version": 0.959,
+    "version": 0.961,
     "previous": null
    },
    "spells_slug": {

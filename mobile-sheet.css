@@ -1,0 +1,162 @@
+/* 플레이어 시트 · 좁은 화면. 페이지 대신 현재 탭 안에서 스크롤한다. */
+/* 주소창이 표시될 때 기본 min-height:100vh가 100dvh보다 커지는 것을 막는다. */
+body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+#header {padding:2px 8px 2px 4px;gap:6px;border:0;flex:none}
+#header .hdr-actions {display:contents}
+#hdr-gear {order:-1;background:none;color:#ffedc8;border:none;transform:none;width:38px;height:40px;font-size:0}
+#hdr-gear::before {content:"";width:20px;height:2px;background:currentColor;box-shadow:0 -6px,0 6px}
+#gear-menu {left:6px;right:auto;top:42px;max-height:calc(100dvh - 50px)}
+#gear-menu .btn {min-height:36px;font-size:13px}
+#sheet-caption {font-size:14px;font-weight:600;flex:1}
+#hdr-brand:has(+ #sheet-caption:not(:empty)) {font-size:0;order:1}
+#mobile-dice {height:32px;background:#ffffff0e;color:#fff0d0}
+#header #save-status {color:#ffe2ae!important;white-space:nowrap}
+#app-layout {height:auto;min-height:0;flex:1;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#right-tabs {background:#321515;gap:2px;padding:3px 5px 0;border-bottom:2px solid var(--gold);position:static}
+#right-tabs .tab {color:#f0ddbf;justify-content:center;min-width:clamp(57px,16vw,86px);font-size:14px;padding:7px 12px;border:1px solid transparent;border-radius:7px 7px 0 0}
+#right-tabs .tab.active {color:#ffedcf;background:linear-gradient(#912c28,#651815);border-color:#cf9d66;border-bottom-color:transparent}
+#right-tabs .tab:hover:not(.active) {background:#ffffff10}
+#sidebar.mobile-active,#right-content {grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 9px calc(40px + env(safe-area-inset-bottom));transition:none}
+#right-content .box {padding:8px}
+#right-content .box-title {font-size:12px}
+#right-content :is(input:not([type]),input[type=text],input[type=number]):focus,#modal-search {font-size:16px!important}
+
+/* 빌드 */
+#mobile-build-name>div {display:flex;align-items:center;gap:10px;padding:3px 10px;border-bottom:1px solid var(--border2);margin-bottom:8px}
+#mobile-build-name label {white-space:nowrap;font-size:12px!important;letter-spacing:0!important}
+#mobile-build-name #f-name {background:transparent!important;border:none!important;font-size:17px!important;min-width:0;height:38px;text-align:right}
+.growth-core-header,.growth-level-header span {display:none}
+.growth-slot,.growth-slot.filled {padding:6px 9px;min-height:55px;margin:0 0 6px;background:linear-gradient(105deg,#fff6de,#f3e4c6);border:1px solid #99594a;border-radius:7px;box-shadow:inset 0 0 0 2px #fff5db,0 1px 2px #59321522}
+.growth-slot-icon,.growth-slot.filled .growth-slot-icon {width:36px;height:36px;border:2px solid #792525;background:#efe1c4}
+.growth-slot-label,.growth-slot.filled .growth-slot-label {font-size:11px;color:var(--text2);font-weight:500}
+.growth-slot-value,.growth-slot.filled .growth-slot-value {font-size:14px;color:var(--accent);font-weight:600;line-height:1.4}
+.growth-slot.filled .growth-slot-value {color:var(--text);white-space:normal;overflow-wrap:anywhere}
+.growth-slot .spell-del {display:grid;place-items:center;min-height:38px;min-width:35px}
+.growth-level-header,.sheet-band,#mobile-action-filters legend {display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#581212,#882223,#581212);color:#fff0d7;min-height:32px;font-size:14px;letter-spacing:1px;font-weight:700;padding:4px 8px;margin:8px 0;border-block:1px solid var(--gold);border-radius:3px}
+.growth-gear-row {align-items:stretch;margin:8px 0}
+.growth-gear {flex:1 1 27%;max-width:48%;gap:7px;background:var(--bg2);border-color:var(--border2);padding:7px 2px 10px}
+.growth-gear[onclick^="growthPickSkillTrainingMulti"] {order:2}
+.growth-gear-label {order:-1;font-size:12px;color:var(--text)}
+.growth-gear-label .en {display:none}
+.growth-gear-label .growth-gear-sub {display:inline;font-size:10px;margin-left:3px}
+.growth-gear-circle {width:30px;height:30px;margin-top:auto}
+#growth-plan .cfb-head {min-height:43px}
+#growth-plan .cfb-name {font-size:13px}
+
+/* 정보 */
+#sheet-identity {display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:5px 10px}
+#sheet-identity .sheet-fields {display:contents!important}
+#sheet-identity .sheet-fields>div:not(#char-portrait) {width:auto!important}
+#sheet-identity .sheet-fields>div:not(#char-portrait),#sheet-hero {display:flex;justify-content:space-between;align-items:center;gap:4px;border-bottom:1px solid var(--border);min-height:42px;margin:0!important}
+#sheet-identity .sheet-fields label,#sheet-hero>span:first-child {font-size:13px!important;letter-spacing:0!important;color:var(--text)!important}
+#sheet-hero>span:first-child {margin-right:auto!important}
+#sheet-hero .hero-star {width:26px;height:26px}
+#sheet-identity :is(#f-level,#f-xp) {flex:0 1 48%;font-size:18px!important;height:37px;border:0!important;background:transparent!important;text-align:right!important}
+#sheet-identity #char-portrait {grid-column:2;grid-row:1/4;width:100%;height:100%;border-radius:5px}
+#mobile-dc,.sheet-attributes,#sheet-identity .sheet-movement {grid-column:1/-1}
+#sheet-identity .sheet-movement {order:-1;margin:0!important;padding-block:5px;border-block:1px solid var(--border)}
+#sheet-identity .sheet-attributes {display:flex;flex-direction:column;gap:6px}
+#sheet-identity .attr-box {border:1px solid var(--border);border-radius:5px}
+#sheet-identity .attr-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:3px}
+#sheet-identity .attr-box {display:flex;align-items:center;padding:3px;gap:8px;background:#fff6df90}
+#sheet-identity .attr-name {background:#711d1b;color:#fff3d6;font-size:12px;border-radius:4px;padding:8px 6px;min-width:72px}
+#sheet-identity .attr-score {font-size:19px}
+
+/* 판정 및 전투 */
+#right-content .pbr {min-height:43px;gap:4px;padding:2px 0;line-height:1.25}
+.quick-check {height:39px;width:32px;mask-size:24px 24px;opacity:1;background:var(--accent)}
+.pbr :is(.stat-label,.skill-name) {overflow-wrap:anywhere;white-space:normal}
+.sheet-saves .stat-label span,#sheet-skills>.box-title:first-child,#sheet-perception>.box-title {display:none}
+#sheet-vitals {display:grid;grid-template-columns:minmax(86px,26%) minmax(0,1fr);gap:4px 8px}
+#sheet-vitals>* {grid-column:1/-1;min-width:0}
+#sheet-vitals .ac-wrap {grid-column:1;grid-row:1/3;flex-direction:column;gap:0;text-align:center;margin:0;align-items:center;justify-content:center}
+#sheet-vitals .ac-label,#sheet-vitals hr,#sheet-vitals .box-title span {display:none}
+#sheet-vitals #shield-raise-btn {padding:5px!important}
+#sheet-vitals .sheet-gauges {grid-column:2;grid-row:1;align-self:center}
+#sheet-vitals #shield-info-row {grid-column:2;grid-row:2}
+#sheet-vitals .hp-gauge-bar {height:36px}
+#sheet-vitals .shield-gauge-bar {height:28px}
+#sheet-vitals .sheet-saves {border-block:1px solid var(--border)}
+#sheet-vitals .box-title {order:2;margin:0;padding:0;border:0}
+#sheet-vitals .box-title button,#panel-weapons .weapon-top-btns .wtop-btn,.wtop-btn {flex:1;min-height:39px;font-size:13px;background:var(--bg3);color:var(--text);border:1px solid var(--border2);font-weight:600}
+.weapon-prof-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.wp-pill {padding:5px 0;gap:4px;flex-direction:column-reverse}
+.wp-pill .wp-pill-label {font-size:12px}
+.wp-pill .teml-scale:has(.on) .teml-c:not(.on),.wp-pill .teml-scale:not(:has(.on)) .teml-c {display:none}
+.wp-pill .teml-scale:not(:has(.on))::before {content:'U';border:1px solid var(--border2);border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
+#panel-defense .weapon-top-btns,#panel-weapons .weapon-top-btns .mobile-only {display:none}
+#panel-defense .weapon-top {padding:0;background:transparent}
+:is(#armor-card,#shield-card) {display:flex;flex-direction:column}
+:is(#armor-card,#shield-card) .weapon-card-header {order:2;display:flex;gap:4px}
+:is(#armor-card,#shield-card) .weapon-card-header button {flex:1;min-height:36px;font-size:12px}
+#panel-weapons #weapon-prof-summary {display:none!important}
+.weapon-card-foot {flex-wrap:wrap;gap:3px}
+.weapon-card-foot .weapon-btn,.weapon-card-foot .weapon-reorder {min-height:36px;min-width:29px;padding:3px 6px}
+#panel-weapons .weapon-top {padding:2px 4px 7px}
+#panel-weapons .weapon-top-btns {width:100%}
+@media(max-width:375px) {
+  .stat-break,.sb-teml {gap:2px}
+  .sb-cell {min-width:22px}
+  .sb-teml .teml-c {width:17px;height:17px}
+  #right-content .pbr {gap:3px}
+  .quick-check {width:28px;mask-size:22px}
+}
+
+/* 장비, 주문, 동료 */
+#panel-spells .spell-subtabs.ritual-only {display:none!important}
+.spell-subtabs {flex-wrap:wrap;padding:0}
+.spell-subtab {padding:10px 7px;font-size:12px}
+#panel-spells .spell-subtabs button {font-size:13px!important;min-height:36px;margin-block:4px}
+.spell-header-bar {flex-wrap:wrap;gap:8px;justify-content:space-between}
+#restore-slots {width:100%;margin-bottom:6px}
+.ritual-top {flex-direction:column;align-items:stretch}
+.ritual-top .ritual-note {font-size:13px;flex:auto}
+.ritual-top .add-btn,#panel-pets .add-btn {font-size:14px!important;min-height:42px;width:100%}
+#pet-list .mobile-only {font-size:14px;line-height:1.8}
+
+/* 재주 열람, 행동 및 선택창 */
+#right-content #panel-feats .box {background:none;border:0;box-shadow:none;padding:0;margin:0}
+#panel-feats .box-title,#panel-feats .feat-entry:not(.expanded) .feat-src {display:none}
+#panel-feats .feat-card-header {background:#fff4dc90;min-height:44px;border:none}
+#panel-feats .feat-entry {border:1px solid var(--border2);margin-bottom:5px}
+#panel-feats:not(:has(:is(#feats-special,#feats-subclass,#heritage-display) .feat-entry)) h2:last-of-type,
+#panel-feats:not(:has([id^=feats-]:not(#feats-special,#feats-subclass) .feat-entry)) h2:first-of-type {display:none}
+#sheet-vitals .box-title .btn {justify-content:center;text-align:center;letter-spacing:0;padding-inline:3px}
+#panel-feats .feat-level {flex:none;min-width:24px;padding:3px 5px;text-align:center;border-radius:4px;background:var(--accent);color:#fff3de;font-size:12px;font-weight:600}
+#panel-feats .feat-card-header>span:first-child {font-size:13px!important}
+#panel-feats .feat-card-header::after {margin-left:3px}
+#action-filter-bar button:not([data-filter="all"],[data-filter="conditions"],[data-filter="toggles"]),
+#action-filter-bar:has(:is([data-filter="conditions"],[data-filter="toggles"]).active) + #mobile-action-filters,
+#panel-actions .action-group-title {display:none}
+#action-filter-bar {padding-bottom:0}
+#mobile-action-filters fieldset {border:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0 0 8px}
+#mobile-action-filters legend {width:100%;text-align:center;margin:4px 0}
+#mobile-action-filters label {display:flex;align-items:center;gap:8px;justify-content:flex-start;padding-left:10%;font-size:13px;min-height:36px}
+#mobile-action-filters input {width:18px;height:18px;accent-color:var(--accent)}
+#panel-actions .action-acc .cfb-head {min-height:43px}
+#panel-actions .action-acc .cfb-name {font-size:14px}
+#panel-actions .action-acc-cost {order:1;margin-left:auto;flex:none}
+#panel-actions .cfb-chev {order:2}
+/* 미리보기는 목록 안에서만 스크롤하며 하단 확인·취소는 고정한다. */
+#modal-overlay:has(.picker-apply) .modal-header {background:#661a18;color:#fff0d2}
+#modal-overlay:has(.picker-apply) .modal-header * {color:inherit}
+#modal-overlay:has(.picker-apply) :is(.modal-body,.modal-list) {min-height:0;overflow:hidden}
+#modal-overlay:has(.picker-apply) #modal-options {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#modal-overlay:has(.picker-apply) .opt-row {min-height:44px}
+#modal-overlay .modal-footer {padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#modal-overlay .modal-footer:has(.btn-confirm) .btn {flex:1;width:auto;min-height:42px;font-size:14px;padding:8px 4px}
+#modal-overlay .modal-footer .btn-confirm {background:#731d1d;color:#ffefd1}
+#modal-overlay #modal-body:has([data-pk]).detail-open .modal-list {display:none}
+#modal-overlay #modal-body:has([data-pk]).detail-open :is(.modal-detail,.modal-detail-back) {display:block!important}
+#modal-overlay #modal-body:has([data-pk]) .modal-detail-back {padding:10px 0;color:var(--accent)}
+@media(max-height:480px) {
+  #modal-overlay:has(.picker-apply) .modal-list-header {max-height:28dvh;overflow-y:auto}
+}
+
+/* 굴림 알림이 탭 터치를 가로채지 않게 한다. */
+#dice-toast-container {top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column-reverse}
+#dice-toast-container .dice-toast {pointer-events:none}
+#sheet-perception .stat-label {font-size:12px}
+#mobile-senses {padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+#mobile-senses #sheet-senses {flex:1;gap:10px;margin:0}
+#mobile-senses #initiative-roll {width:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;min-height:37px}

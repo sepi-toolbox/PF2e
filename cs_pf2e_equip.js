@@ -84,7 +84,7 @@
     const base = _slim(doc);
     base.desc_ko = PF.descKo(doc);
     base.usage = s.usage && s.usage.value;
-    if (doc.type === 'weapon') { base.category = WCAT_KO[s.category] || s.category; base.group = (_loadLang().weaponGroup || {})[s.group] || s.group; base.range = s.range; base.reload = s.reload && s.reload.value; base.hands = (s.traits && s.traits.value || []).some(t => t.startsWith('two-hand')) ? 2 : 1; }
+    if (doc.type === 'weapon') { base.category = WCAT_KO[s.category] || s.category; base.group = (_loadLang().weaponGroup || {})[s.group] || s.group; base.range = s.range; base.reload = s.reload && s.reload.value; base.hands = (s.usage && s.usage.value === 'held-in-two-hands') ? 2 : 1; /* 양손 특성(two-hand-dN)은 한 손 무기 — 두 손으로 들면 주사위가 커질 뿐 */ }
     if (doc.type === 'armor') { base.category = ACAT_KO[s.category] || s.category; base.group = (_loadLang().armorGroup || {})[s.group] || s.group; base.dexCap = s.dexCap; base.checkPenalty = s.checkPenalty; base.speedPenalty = s.speedPenalty; base.strength = s.strength; }
     if (doc.type === 'consumable') { base.consumableType = s.category; base.uses = s.uses; }
     return base;
@@ -106,7 +106,7 @@
     const base = { id: s.slug || doc._id, name_ko: doc.name_ko || doc.name, name_en: doc.name_en || doc.name, img: doc.img || null, price: formatPrice(s.price), bulk: _bulkNum(s.bulk), level: (s.level && s.level.value) || 0, desc: PF.descKo(doc) || '' };
     switch (doc.type) {
       case 'weapon':
-        return Object.assign(base, { category: WCAT_LEGACY[s.category] || s.category || '단순', catSlug: s.category || '', rarity: (s.traits && s.traits.rarity) || 'common', damage: _weaponDamageStr(s), hands: ((s.traits && s.traits.value) || []).some(t => t.startsWith('two-hand')) ? 2 : 1, range: (s.range && (s.range.increment || s.range.max)) || (typeof s.range === 'number' ? s.range : null), reload: (s.reload && s.reload.value) != null ? Number(s.reload.value) : null, group: (_loadLang().weaponGroup || {})[s.group] || s.group || '', traits: _traitsKo(s) });
+        return Object.assign(base, { category: WCAT_LEGACY[s.category] || s.category || '단순', catSlug: s.category || '', rarity: (s.traits && s.traits.rarity) || 'common', damage: _weaponDamageStr(s), hands: (s.usage && s.usage.value === 'held-in-two-hands') ? 2 : 1, range: (s.range && (s.range.increment || s.range.max)) || (typeof s.range === 'number' ? s.range : null), reload: (s.reload && s.reload.value) != null ? Number(s.reload.value) : null, group: (_loadLang().weaponGroup || {})[s.group] || s.group || '', traits: _traitsKo(s) });
       case 'armor':
         return Object.assign(base, { ac_bonus: s.acBonus || 0, dex_cap: s.dexCap != null ? s.dexCap : null, check_penalty: s.checkPenalty || 0, speed_penalty: s.speedPenalty || 0, strength: s.strength || 0, category: ACAT_LEGACY[s.category] || s.category || '', catSlug: s.category || '', group: (_loadLang().armorGroup || {})[s.group] || s.group || '', traits: _traitsKo(s) });
       case 'shield':

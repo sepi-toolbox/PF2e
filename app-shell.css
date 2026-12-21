@@ -16,7 +16,7 @@
 }
 #header .btn-ghost, .app-header .btn-ghost{ color:#f3e2c2; }
 /* 헤더 브랜드(타이틀) */
-.app-brand{ color:#ff8c42;font-size:13px;font-weight:700; }
+.app-brand{ color:var(--gold-light, #edc783);font-size:13px;font-weight:700; }
 /* 헤더 우측 액션 영역 */
 .hdr-actions{ display:flex;gap:6px;margin-left:auto;flex-shrink:0;align-items:center; }
 

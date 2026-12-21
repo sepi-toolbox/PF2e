@@ -1,0 +1,97 @@
+/* PC 플레이어 시트의 장비 및 상태이상 */
+#gear-print {display:none}
+@media screen and (min-width:901px) {
+  #panel-equip .equip-topbar {flex-direction:column;gap:6px;padding:3px 0}
+  #panel-equip .currency-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,450px);gap:4px}
+  #panel-equip .currency-chip {display:grid;grid-template-columns:34px minmax(0,1fr);padding:5px 7px;gap:0 6px;background:transparent;border-radius:4px}
+  #panel-equip .currency-chip:focus-within {border-color:var(--accent)}
+  #panel-equip .coin-ic {width:33px!important;height:33px!important;grid-row:1/3;border-radius:50%;background-color:transparent}
+  #panel-equip .currency-chip label {font-size:11px;color:var(--text2);cursor:text}
+  #panel-equip .currency-input {width:100%;min-width:0;border:none;background:none;padding:0;font-size:14px;color:var(--text)!important}
+  #panel-equip .bulk-inline {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 9px;margin:0;font-size:12px}
+  #panel-equip .bulk-inline>span:first-child {color:var(--text);font-weight:600}
+  #panel-equip .bulk-num {font-size:13px;color:inherit}
+  #panel-equip .bulk-inline:has(#bulk-status:not(:empty)) .bulk-ok,#bulk-status:empty {display:none}
+  #panel-equip #bulk-status {order:1;color:var(--accent)!important}
+  #panel-equip .bulk-bounds {order:2}
+  #panel-equip #gear-tools {display:grid;width:min(100%,426px);grid-template-columns:repeat(4,1fr);gap:5px}
+  #gear-tools button,.gear-filter,.cond-controls button,#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {
+    display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border2);background:transparent;
+    color:var(--text);font:inherit;font-size:13px;height:26px;border-radius:4px;cursor:pointer;text-decoration:none;
+  }
+  #gear-tools button:hover,.cond-controls button:hover,#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn:hover,.gear-filter:hover {background:var(--bg3);border-color:var(--accent);color:var(--accent)}
+  #equip-inv-tabs,#container-empty-msg,#equip-inv-content-formula>div:first-child,#equip-list .equip-cat-header,#equip-list .equip-empty {display:none!important}
+  #equip-inv-content-main,#equip-inv-content-container:has(.spell-rank-section),#equip-inv-content-formula:has(.has-formulas) {display:block!important}
+  #equip-inv-content-formula:not(:has(.has-formulas)) {display:none!important}
+  #equip-inv-content-main,#equip-inv-content-formula,#container-list .spell-rank-section {background:var(--bg2);border:1px solid var(--border);border-radius:7px;margin:7px 0;padding:6px 9px}
+  #equip-inv-content-main {min-height:50px}
+  #panel-equip .gear-heading,#container-list .spell-rank-header {display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--accent);padding:2px 0 6px;margin:0}
+  #equip-list .equip-cat-section {display:contents}
+  #equip-list .equip-card {padding:5px 3px;margin:0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0;gap:7px;box-shadow:none}
+  #equip-list .equip-card:hover,#equip-list .equip-open {background:var(--accent-bg)}
+  #equip-list .equip-card-main {display:flex;align-items:center;gap:5px}
+  #equip-list .equip-card-name {font-weight:500;white-space:normal;overflow-wrap:anywhere}
+  #equip-list .equip-card-sub {margin:0 0 0 auto;flex:none}
+  #equip-list .equip-tag.hold {display:none}
+  #equip-list .equip-tag {border:0;background:none;font-size:12px}
+  #equip-list .equip-card-fig,#equip-list .equip-card-fig img {width:26px;height:26px}
+  #panel-equip .qty-btn,#panel-equip .chip-sel {min-height:24px;border-radius:4px}
+  #panel-equip .equip-qty {display:flex;align-items:center;gap:5px}
+  #container-list .spell-slot-row {padding:6px}
+  #formula-list>div {min-height:34px}
+  #active-conditions-list {display:flex;gap:5px;flex-wrap:wrap}
+  #active-conditions-list>div {border:1px solid var(--border2);border-radius:5px}
+  #active-conditions-list>div>span:first-child {gap:4px}
+  #active-conditions-list .cond-controls {display:inline-flex;align-items:center;gap:6px}
+  .cond-controls button {width:25px;height:23px;padding:0}
+  .cond-controls button:disabled {opacity:.4;cursor:default}
+
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal {width:80vw;height:80vh;max-width:none;overflow:hidden}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-list {width:25%;min-width:220px;background:var(--bg2)}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-list-header {padding:6px 10px;background:none}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) #modal-search {height:28px;margin:0}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-header {padding:4px 12px}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) #modal-title {font-size:18px}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) #modal-detail {padding:28px;background:var(--bg2);font-size:14px;line-height:1.65;min-width:0;overflow-wrap:anywhere}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .opt-row {font:inherit;font-size:13px;display:flex;gap:6px;align-items:center;width:100%;min-height:33px;text-align:left;background:transparent;border:0;color:var(--text);padding:6px 12px;cursor:pointer}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .opt-row small {color:var(--text2);font-size:11px}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .opt-row:is(:hover,.selected) {color:var(--accent);background:var(--accent-bg)}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {justify-content:flex-start;align-items:center;gap:6px;padding:10px 12px}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {min-width:82px;padding:0 12px}
+  #modal-overlay:is(.pc-gear-picker,.pc-conditions) :is(.btn:disabled,[aria-disabled=true]) {opacity:.45;cursor:default;pointer-events:none}
+  #modal-overlay.pc-conditions #modal-detail p {margin:14px 0 0 20px}
+  #modal-overlay.pc-conditions #modal-detail h3 {font-size:15px}
+  #modal-overlay.pc-conditions #pc-apply:enabled {background:var(--accent);color:#fff6e4}
+  #modal-overlay.pc-gear-picker .modal-header {display:none}
+  #modal-overlay.pc-gear-picker #gear-cat-tabs,#modal-overlay.pc-gear-picker .equip-subtabs {display:flex;align-items:center;flex-wrap:wrap;padding:5px 12px 0;gap:3px}
+  #modal-overlay.pc-gear-picker .equip-subtabs:empty {display:none}
+  #modal-overlay.pc-gear-picker :is(.equip-tab,.equip-subtab) {font-family:inherit;background:transparent;border:0;border-radius:0;padding:6px 8px;cursor:pointer;color:var(--text2);font-size:15px}
+  #modal-overlay.pc-gear-picker .equip-subtab {font-size:13px}
+  #modal-overlay.pc-gear-picker :is(.equip-tab,.equip-subtab):is(.active,:hover) {color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+  .gear-filter {margin-left:auto;padding:0 10px}
+  #pc-max-level {width:100px;height:28px;margin-left:auto;padding:3px 6px}
+  #pc-max-level:not([hidden])+.gear-filter {margin-left:3px}
+  #modal-overlay.pc-gear-picker .gear-level {margin-left:auto;background:var(--bg4);border-radius:3px;color:var(--accent);min-width:24px;text-align:center;font-size:12px;padding:1px 4px}
+  #modal-overlay.pc-gear-picker .modal-detail-title {display:flex;font-size:16px;align-items:center}
+  #modal-overlay.pc-gear-picker .equip-give-buy {margin:0 0 20px;border:0;padding:0;align-items:center}
+  #modal-overlay.pc-gear-picker .equip-give-buy label {order:2;margin:0!important}
+  #modal-overlay.pc-gear-picker .equip-give-buy button {max-width:132px;padding:5px}
+  #modal-overlay.pc-gear-picker .modal-detail-desc {font-size:14px!important}
+  #modal-overlay.pc-gear-picker .modal-currency {order:3;gap:14px}
+  #modal-overlay.pc-gear-picker .modal-currency-item {font-size:13px}
+}
+@media print {
+  body:has(#gear-print) {display:block;height:auto;overflow:visible;background:white;color:black}
+  body:has(#gear-print)>:not(#gear-print) {display:none!important}
+  #gear-print {display:block;font-size:12pt}
+  #gear-print h1,#gear-print h2 {margin:1em 0 .5em;break-after:avoid}
+  #gear-print div {border-bottom:1px solid #ddd;padding:5pt;break-inside:avoid}
+}
+@media screen and (min-width:901px) {
+  #active-conditions-list .cond-current {cursor:pointer}
+  #active-conditions-list .cond-current:hover {text-decoration:underline}
+  #modal-overlay.pc-gear-picker .modal-currency-item {display:grid;grid-template-columns:auto auto;gap:0 5px}
+  #modal-overlay.pc-gear-picker .modal-currency-item::before {content:attr(data-label);grid-column:2;grid-row:1;color:var(--text2);font-size:11px}
+  #modal-overlay.pc-gear-picker .modal-currency-item img {grid-row:1/3;grid-column:1;width:30px!important;height:30px!important;border-radius:50%}
+  #modal-overlay.pc-gear-picker .coin-val {grid-row:2;grid-column:2}
+}

@@ -24,6 +24,33 @@ function syncProfRankBadge(badgeId, selectId) {
   el.className = 'prof-rank-badge ' + (RANK_CLASSES[v] || '');
 }
 
+// 계산 코어(core/pf_core.js)가 낸 시트. 준비가 안 됐거나 꺼져 있으면 null → 옛 계산으로 표시.
+function _core() { return (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; }
+// 수치 칸에 값 쓰기. 켜진 페널티(능력치 제외)가 있으면 빨갛게.
+function _paintStat(el, st, opt) {
+  if (!el || !st) return;
+  const v = st.value; el.textContent = (opt && opt.plain) ? String(v) : fmtBonus(v);
+  const pen = (st.mods || []).some(m => m.enabled && m.type !== 'ability' && m.value < 0);
+  el.style.color = pen ? 'var(--red-light)' : '';
+  // 줄 오른쪽의 숙련 등급 + 능력치·숙련·장비 분해(Pathbuilder의 줄 구성)
+  const bd = el.id ? document.getElementById(el.id + '-bd') : null;
+  if (bd) { const h = _statBreakHtml(st); if (bd._h !== h) { bd._h = h; bd.innerHTML = h; } }
+}
+const _ABIL_KO = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
+function _statBreakHtml(st) {
+  const on = (st.mods || []).filter(m => m.enabled);
+  const ab = on.find(m => m.type === 'ability');
+  const sum = t => on.filter(m => m.type === t).reduce((a, m) => a + (m.value || 0), 0);
+  const arm = on.find(m => m.slug === 'armor-check-penalty');
+  const cell = (l, v, cls) => `<span class="sb-cell${cls ? ' ' + cls : ''}"><span class="sb-l">${l}</span><span class="sb-v">${fmtBonus(v)}</span></span>`;
+  const teml = [['T', 1], ['E', 2], ['M', 3], ['L', 4]].map(([c, r]) => `<span class="teml-c${st.rank === r ? ' on' : ''}">${c}</span>`).join('');
+  return (arm ? cell('갑옷', arm.value, 'sb-arm') : '')
+    + `<span class="teml-scale sb-teml">${teml}</span>`
+    + cell(ab ? (_ABIL_KO[ab.slug] || ab.slug) : '능력', ab ? ab.value : 0)
+    + cell('숙련', sum('proficiency'))
+    + cell('장비', sum('item'));
+}
+
 function syncAllProfRanks() {
   ['simple','martial','advanced','unarmed'].forEach(c => syncProfRankText('rank-weapon-'+c, 'prof-weapon-'+c));
   if (typeof updateWeaponTeml === 'function') updateWeaponTeml();  // 무기 탭 상단 TEML 스케일 pill
@@ -40,36 +67,26 @@ function syncAllProfRanks() {
   if (typeSel && typeDisp) typeDisp.textContent = typeSel.selectedOptions[0]?.textContent || '—';
   // 크기 + 이동속도 표시
   const sizeEl = document.getElementById('char-size');
-  if (sizeEl) sizeEl.textContent = state.selectedAncestry?.size || state.size || '중형';
+  const _S = _core();
+  const _G = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary) || null;
+  if (sizeEl) sizeEl.textContent = (_S && _G && _G.sizeKo && _G.sizeKo(_S.size)) || state.selectedAncestry?.size || state.size || '중형';
   const speedDisp = document.getElementById('speed-display');
-  const speedVal = document.getElementById('speed');
-  if (speedDisp && speedVal) {
-    const armorPen = getArmorPenalties();
-    // 풀 기반 type별 max 합산 (v530~)
-    const speedExtra = (typeof getStackedBonus === 'function') ? getStackedBonus('speed', null) : {total:0, picks:[]};
-    const baseSpeed = parseInt(speedVal.value || '25') + speedExtra.total + armorPen.speed;
-    speedDisp.textContent = Math.max(5, baseSpeed);
-    speedDisp.dataset.bonusPicks = JSON.stringify(speedExtra.picks);
-  }
+  if (speedDisp) { speedDisp.textContent = _S ? _S.speeds.land.value : '—'; speedDisp.dataset.bonusPicks = '[]'; }
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
-  if (sensesEl) {
-    const ancVision = state.selectedAncestry?.vision || 'none';
-    const stateVision = state.vision || 'none';
-    // 더 좋은 시야를 사용 (상위 암시야 > 암시야 > 저광 시야 > 없음)
-    const vision = (VISION_RANK[stateVision]||0) >= (VISION_RANK[ancVision]||0) ? stateVision : ancVision;
-    const ko = VISION_KO[vision] || '';
-    const en = VISION_EN[vision] || '';
-    let sensesText = (ko && en) ? `${ko} (${en})` : (ko || '—');
-    // 유산 추가 감각
-    const heritageSense = getHeritageEffects(state.selectedHeritage).extraSenses;
-    if (heritageSense) sensesText += (sensesText && sensesText !== '—' ? ', ' : '') + heritageSense;
-    // 재주 추가 감각
-    if (state._fb?.extraSenses?.length) {
-      sensesText += (sensesText && sensesText !== '—' ? ', ' : '') + state._fb.extraSenses.join(', ');
-    }
-    sensesEl.textContent = sensesText || '—';
-  }
+  if (sensesEl && _S) {
+    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저광 시야·암시야), 나머지는 용어집.
+    const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
+    const txt = _S.senses.map(sn => {
+      const v = VK[sn.type];
+      if (v) return VISION_KO[v] + ' (' + VISION_EN[v] + ')';
+      const ko = (_G && _G.senseKo && _G.senseKo(sn.type)) || sn.type;
+      return ko + (sn.acuity && sn.acuity !== 'precise' ? ' (' + ({ imprecise: '부정확', vague: '모호' }[sn.acuity] || sn.acuity) + ')' : '') + (sn.range ? ' ' + sn.range + '피트' : '');
+    }).join(', ');
+    sensesEl.textContent = txt || '—';
+  } else if (sensesEl) sensesEl.textContent = '—';
+  const sensesRow = document.getElementById('sheet-senses');
+  if (sensesRow) sensesRow.hidden = !sensesEl || sensesEl.textContent === '—';
   // 저항 표시
   renderResistances();
   // 추가 속도 표시
@@ -85,6 +102,7 @@ function syncAllProfRanks() {
   // 무기/방어구 숙련 요약
   updateWeaponProfSummary();
   updateArmorProfSummary();
+  if (typeof syncSheetTools === 'function') syncSheetTools();
 }
 
 function _buildProfSummaryHTML(label, items) {
@@ -658,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.323').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.359').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -915,34 +933,22 @@ function renderLores() {
   state._loreOverflow = [];   // 동적 목록 = 초과 없음 (loreSlotFullForFeat/Background 항상 false)
   const host = document.getElementById('lore-list');
   if (!host) return;
-  const level = (typeof getLevel === 'function') ? getLevel() : 1;
-  const intMod = getMod('int');
-  const pen = (typeof getCondPenalty === 'function') ? getCondPenalty() : { all: 0, stupefied: 0 };
-  const penalty = (pen.all || 0) + (pen.stupefied || 0);
-  const granted = (state._loreSources || []).map(s => ({ name: s.name, rank: s.rank || 2, kind: 'granted' }));
-  const custom = (state.customLores || []).map(l => ({ name: l.name, rank: l.rank || 2, kind: 'custom' }));
-  const all = granted.concat(custom);
-  if (!all.length) {
-    host.innerHTML = '<div style="color:var(--text2);font-size:11px;padding:2px 0;">없음 — 「＋ 편집」으로 추가하거나 배경·재주로 획득합니다.</div>';
+  const _S = _core();
+  if (_S) {   // 계산 코어: 지식 기술 목록 전체(배경·재주·규칙이 준 것 + 손으로 넣은 것)
+    const customSet = new Set((state.customLores || []).map(l => String(l.name || '').trim().toLowerCase()));
+    const rows = _S.lores.slice();
+    if (!rows.length) { host.innerHTML = '<div style="color:var(--text2);font-size:11px;padding:2px 0;">없음 — 「＋ 편집」으로 추가하거나 배경·재주로 획득합니다.</div>'; return; }
+    host.innerHTML = rows.map((lo, i) => {
+      const rk = ['U', 'T', 'E', 'M', 'L'][lo.rank] || 'U';
+      const isCustom = lo.source === 'manual' || customSet.has(String(lo.name || '').trim().toLowerCase());
+      const nm = (lo.name || '').trim() ? String(lo.name).replace(/&/g, '&amp;').replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
+      const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>';
+      return `<div class="skill-row pbr"><button class="quick-check" type="button" title="지식 바로 굴리기"></button><span class="prof-rank-badge ${RANK_CLASSES[lo.rank * 2] || ''}">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span><span class="stat-break" id="lore-val-${i}-bd"></span></div>`;
+    }).join('');
+    rows.forEach((lo, i) => _paintStat(document.getElementById('lore-val-' + i), lo));
     return;
   }
-  host.innerHTML = all.map((lo, i) => {
-    const rk = ['U', 'T', 'E', 'M', 'L'][Math.round((lo.rank || 0) / 2)] || 'U';
-    const nm = (lo.name || '').trim() ? String(lo.name).replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
-    const src = lo.kind === 'granted'
-      ? '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>'
-      : '';
-    return `<div class="skill-row">
-      <span class="prof-rank-badge">${rk}</span>
-      <span class="skill-attr">INT</span>
-      <span class="skill-name">${nm}${src}</span>
-      <span class="skill-total" id="lore-val-${i}">+0</span>
-    </div>`;
-  }).join('');
-  all.forEach((lo, i) => {
-    const base = intMod + rankBonus(lo.rank || 0, level);
-    applyPenaltyColor(document.getElementById('lore-val-' + i), base, penalty);
-  });
+  host.innerHTML = '';
 }
 
 // ── 커스텀 지식 편집 모달 (Add/Remove/Finished) — 커스텀 지식만 관리(부여 지식은 목록에만 표시) ──
@@ -1394,7 +1400,7 @@ function showInfo(type, name) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   document.getElementById('modal-title').textContent = titleMap[type] || '정보';
   modalType = 'info';
@@ -1404,7 +1410,7 @@ function showInfo(type, name) {
     const listItems = document.getElementById('modal-options');
     if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true)}</div>`;
   } else {
-    const listEl = document.querySelector('.modal-list');
+    const listEl = document.querySelector('#modal-overlay .modal-list');
     if (listEl) listEl.style.display = 'none';
     showItemDetail(item);
   }
@@ -1432,13 +1438,15 @@ function buildSkills() {
   list.innerHTML = '';
   SKILLS.forEach(sk => {
     const row = document.createElement('div');
-    row.className = 'skill-row';
+    row.className = 'skill-row pbr';
     row.innerHTML = `
+      <button class="quick-check" type="button" title="${sk.name} 바로 굴리기"></button>
       <span class="prof-rank-badge" id="rank-sk-${sk.id}">U</span>
       <select id="sk-prof-${sk.id}" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
       <span class="skill-attr">${sk.attr.toUpperCase()}</span>
       <span class="skill-name">${sk.name}${sk.isLore?` <input class="inline-edit" id="lore-name-${sk.id}" placeholder="주제..." oninput="onLoreSlotNameInput('${sk.id}')" style="width:60px;font-size:11px;">`:''}</span>
-      <span class="skill-total" id="sk-val-${sk.id}">+0</span>`;
+      <span class="skill-total" id="sk-val-${sk.id}">+0</span>
+      <span class="stat-break" id="sk-val-${sk.id}-bd"></span>`;
     list.appendChild(row);
     // 백업값 복원
     if (savedProfs[sk.id]) {
@@ -1452,7 +1460,20 @@ function buildSkills() {
   });
 }
 
+// 상태 이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
+function _normalizeConditionKeys() {
+  if (!state.conditions || typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.length) return;
+  for (const k of Object.keys(state.conditions)) {
+    if (CONDITIONS_DATA.some(c => c.name === k)) continue;
+    const c = CONDITIONS_DATA.find(x => x.id === k || (x.en && String(x.en).toLowerCase() === String(k).toLowerCase()));
+    if (!c) continue;
+    const a = parseInt(state.conditions[k]) || 0, b = parseInt(state.conditions[c.name]) || 0;
+    if (a > b) state.conditions[c.name] = a;
+    delete state.conditions[k];
+  }
+}
 function buildConditions() {
+  _normalizeConditionKeys();
   const grid = document.getElementById('conditions-grid');
   grid.innerHTML = '';
   CONDITIONS_DATA.forEach(c => {
@@ -1505,18 +1526,24 @@ function renderActiveConditions() {
   });
   if (active.length === 0) {
     box.style.display = 'none';
+    list.replaceChildren();
     return;
   }
   box.style.display = '';
   list.innerHTML = active.map(c => {
     const v = state.conditions[c.name];
     const valText = c.valued ? ` ${v}` : '';
+    const steps = c.valued && !c.auto ? `<div class="pc-only cond-controls">
+      <button aria-label="${c.name} 감소" onclick="stepCardCondition('${c.name}',-1)">−</button>
+      <b>${v}</b><button aria-label="${c.name} 증가" onclick="stepCardCondition('${c.name}',1)" ${v >= (c.max || 4) ? 'disabled' : ''}>＋</button>
+    </div>` : '';
     const removeBtn = c.auto
       ? `<span style="color:var(--text2);font-size:10px;opacity:0.3;" title="부피 줄여야 해제">🔒</span>`
-      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="state.conditions['${c.name}']=0;buildConditions();save();">✕</span>`;
+      : `<span style="cursor:pointer;color:var(--text2);font-size:10px;" onclick="toggleCardCondition('${c.name}')">✕</span>`;
     return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;">
-      <span style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}${valText}</span>
-      <span style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
+      <span class="cond-current" data-condition="${c.id}" style="color:var(--red-light);font-weight:600;min-width:60px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('condition',c,'ico-sm'):'⚠ '}${c.name}<span class="mobile-only">${valText}</span></span>
+      <span class="mobile-only" style="color:var(--text2);font-size:10px;flex:1;">${c.desc.substring(0, 80)}...</span>
+      ${steps}
       ${removeBtn}
     </div>`;
   }).join('');
@@ -1580,37 +1607,9 @@ function buildSpellSlots() {
 // - 결함 1개 = -1
 // - 동일 출처 묶음 내: 같은 속성에 2번 배분 불가 (UI에서 강제)
 function calcMod(a) {
-  const lv = getLevel();
-  // 출처별 묶음 (각 묶음 내에서 동일 속성 중복 불가)
-  const batches = [
-    [...state.boosts.ancFixed, ...state.boosts.ancFree], // 혈통은 한 묶음
-    [...state.boosts.bg],
-    state.boosts.cls ? [state.boosts.cls] : [],
-    [...state.boosts.lv1],
-  ];
-  if (lv >= 5)  batches.push([...state.boosts.lv5]);
-  if (lv >= 10) batches.push([...state.boosts.lv10]);
-  if (lv >= 15) batches.push([...state.boosts.lv15]);
-  if (lv >= 20) batches.push([...state.boosts.lv20]);
-
-  let mod = 0;
-  let partial = false;
-  for (const batch of batches) {
-    // 같은 묶음 내 해당 속성 증강 횟수 (정상적으론 최대 1회)
-    const n = batch.filter(b => b === a).length;
-    for (let i = 0; i < n; i++) {
-      if (mod < 4) {
-        mod += 1;
-      } else {
-        if (partial) { mod += 1; partial = false; }
-        else { partial = true; }
-      }
-    }
-  }
-  // 결함 적용 (-1 per flaw)
-  const flaws = state.boosts.ancFlaw.filter(f => f === a).length;
-  mod -= flaws;
-  return { mod, partial };
+  const _S = _core();
+  if (_S && _S.abilities[a]) return { mod: _S.abilities[a].mod, partial: _S.abilities[a].partial };
+  return { mod: 0, partial: false };   // 계산 코어가 아직 준비되지 않았을 때(자료를 불러오는 중)
 }
 function getMod(a) { return calcMod(a).mod; }
 function getAttr(a) { return getMod(a); } // 호환성 유지
@@ -1759,7 +1758,7 @@ function _boostSelectRow(key, idx, opts, cur, excluded) {
   })).join('');
   return `<div class="boost-pb-row">
     <span class="boost-plus"></span>
-    <select class="boost-pb-select" onchange="_onBoostSelect('${key}',${idx},this.value)">${options}</select></div>`;
+    ${_chipSel(`<select class="boost-pb-select" onchange="_onBoostSelect('${key}',${idx},this.value)">${options}</select>`, { block: true })}</div>`;
 }
 // 자유 증강 섹션 (체크박스 그리드 + 남은 개수 카운터)
 function _boostFreeSection(reqLv, key, ATTRS) {
@@ -1926,10 +1925,6 @@ function checkXpLevelUp() {
 }
 // 숙련 보너스 = 숙련이면 rank(contrib 0/2/4/6/8) + 레벨, 미숙련이면 0. 전 계산 공용 단일식.
 function rankBonus(rank, lv) { return rank > 0 ? rank + lv : 0; }
-function getProfBonus(selectId) {
-  const v = parseInt(document.getElementById(selectId)?.value||0);
-  return rankBonus(v, getLevel());
-}
 function fmtBonus(n) { return n >= 0 ? '+'+n : ''+n; }
 
 // ═══════════════════════════════════════════════
@@ -2076,9 +2071,6 @@ function rebuildCoreEffects() {
 
   // ── REBUILD PHASE ──
 
-  // 유산 HP 보너스
-  state._heritageHpBonus = heff.hpBonus || 0;
-
   // 유산 기술 숙련
   if (heff.grantSkills) {
     heff.grantSkills.forEach(sid => {
@@ -2110,28 +2102,6 @@ function rebuildCoreEffects() {
       else if (savedHeritageChoices[featId]) feat.choice = savedHeritageChoices[featId];
       else if (presetChoice) feat.choice = presetChoice;
       state.feats[cat].push(feat);
-    });
-  }
-
-  // 유산 무기
-  if (heff.grantWeapon) {
-    const w = heff.grantWeapon;
-    if (typeof addWeapon === 'function') {
-      addWeapon({name: w.name, dmg: w.dmg, traits: w.traits, category: w.category, _fromHeritage: true});
-    }
-  }
-
-  // 유산 선천 주문 (비선택형만 — 선택형은 _heritageCantrip 재주가 관리)
-  if (heff.innateSpells) {
-    if (!state.spells) state.spells = {cantrip:[], known:[], focus:[], innate:[]};
-    if (!state.spells.innate) state.spells.innate = [];
-    heff.innateSpells.forEach(sp => {
-      // 선택형 마커 = slug 어휘(primal/$other/any). 구 한글('원시'/'선택')은 폴백.
-      const needsChoice = ['primal', '$other', 'any', '원시', '선택'].includes(sp.tradition);
-      if (!needsChoice) {
-        const _sp = getSpell(sp.name);
-        state.spells.innate.push({id: _sp?.id || null, name: sp.name, tradition: sp.tradition, type: sp.type, uses: sp.uses, _heritage: true, _source: heritage.name_ko});
-      }
     });
   }
 
@@ -2359,6 +2329,95 @@ function _resolveChoiceValidity() {
 }
 
 function recalcAll() {
+  // 계산 코어가 화면용으로 덮어 둔 등급 칸을 옛 빌더 코드의 값으로 되돌린 뒤 시작 (core/pf_bridge.js)
+  if (typeof PFBridge !== 'undefined') PFBridge.begin();
+  try { _recalcAllBody(); } finally { if (typeof PFBridge !== 'undefined') PFBridge.end(); }
+  _coreErrorNotice();
+}
+// 계산 코어가 실패했으면 화면 아래에 알린다. 수치 칸은 비어 있거나 마지막 값이다.
+function _coreErrorNotice() {
+  const bad = (typeof PFBridge !== 'undefined') && !!PFBridge.error;
+  let el = document.getElementById('core-error-notice');
+  if (!bad) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'core-error-notice';
+    el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
+    document.body.appendChild(el);
+  }
+  el.textContent = '수치를 계산하지 못했습니다. 화면의 숫자가 비어 있거나 맞지 않을 수 있습니다. 새로고침해도 계속되면 ⚙ 메뉴의 버그 제보로 알려 주세요.';
+}
+// 주문 전통이 서브클래스 자료에 적혀 있으면(위치 후원자·소서러 혈통·오라클 신비) 전통 칸을 거기에 맞춘다.
+//   저장(spell.tradition)·계산 코어·Foundry 내보내기가 모두 이 칸 하나를 읽는다.
+function syncSpellTraditionFromSubclass() {
+  const cls = state.selectedClass, sub = state.selectedSubclass;
+  if (!cls || !cls.casting || !sub || sub.class_id !== cls.id) return false;
+  const t = _subclassTradition(); if (!t) return false;
+  const el = document.getElementById('spell-tradition'); if (!el || el.value === t) return false;
+  el.value = t; return el.value === t;
+}
+// 하루 주문 슬롯을 표(클래스·레벨·서브클래스)와 맞춘다. 학파를 고른 직후나 옛 저장을 연 뒤에도 틀어지지 않게 계산 때마다 확인.
+function _syncSpellSlots(force) {
+  if (typeof _coreSpellSlots !== 'function' || typeof updateSpellSlotsForClass !== 'function') return;
+  const cls = state.selectedClass, pr = castProfile();
+  // 주문 시전 헌신: 전통·준비 방식 칸을 헌신에 맞춘다. 헌신이 사라지면 비운다.
+  if (cls && !cls.casting) {
+    const tEl = document.getElementById('spell-tradition'), yEl = document.getElementById('spell-type');
+    const wantT = pr ? (pr.tradition || '') : '', wantY = pr ? (pr.type || '') : '';
+    if (pr || state._archCast) {
+      if (tEl && tEl.value !== wantT) { tEl.value = wantT; force = true; }
+      if (yEl && yEl.value !== wantY) { yEl.value = wantY; force = true; }
+    }
+    if (!pr && state._archCast) { state._archCast = false; state.spellSlots = {}; state._curriculumSlotRanks = null; if (typeof renderSpells === 'function') renderSpells(); return; }
+    if (pr && !state._archCast) { state._archCast = true; force = true; }
+  }
+  const c = _coreSpellSlots(); if (!c) return;
+  const cur = state.spellSlots || {}; let diff = !!force;
+  for (let r = 1; r <= 10 && !diff; r++) if ((cur[r] || 0) !== (c.slots[r] || 0)) diff = true;
+  if (!diff) { const a = Object.keys(c.bonus).join(','), b = Object.keys(state._curriculumSlotRanks || {}).join(','); if (a !== b) diff = true; }
+  if (!diff && pr && pr.source === 'archetype' && (state.cantripSlots || 0) !== (c.cantrips || 2)) diff = true;
+  if (diff) updateSpellSlotsForClass();
+}
+
+// 재주·특성이 주는 집중 주문(계산 코어의 grantedFocus)을 집중 주문 목록에 맞춘다. 출처가 사라지면 함께 빠진다.
+//   손으로 넣었거나 다른 경로로 이미 있는 주문은 건드리지 않는다.
+function _syncCoreFocusSpells() {
+  const S = _core(); if (!S || !Array.isArray(S.grantedFocus)) return false;
+  if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
+  const cur = state.spells.focus || (state.spells.focus = []);
+  const want = new Map(S.grantedFocus.map(g => [g.slug, g]));
+  const slugOf = x => (x && (x.id || (typeof spellSlug === 'function' ? spellSlug(x) : null))) || null;
+  let changed = false;
+  for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(slugOf(x))) { cur.splice(i, 1); changed = true; } }
+  const have = new Set(cur.map(slugOf));
+  for (const [slug, g] of want) {
+    if (have.has(slug)) { const x = cur.find(y => slugOf(y) === slug); if (x && x._core && x._source !== g.sourceName) x._source = g.sourceName; continue; }
+    cur.push({ id: slug, name: g.name, _auto: true, _core: g.source, _source: g.sourceName }); changed = true;
+  }
+  return changed;
+}
+
+// 혈통 재주·유산이 주는 선천 주문(계산 코어의 grantedInnate)을 선천 주문 목록에 맞춘다. 출처가 사라지면 함께 빠진다.
+function _syncCoreInnateSpells() {
+  const S = _core(); if (!S || !Array.isArray(S.grantedInnate)) return false;
+  if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
+  const cur = state.spells.innate || (state.spells.innate = []);
+  const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
+  const usesKo = u => { if (u === 'at-will') return '자유'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
+  const keyOf = g => g.source + '>' + g.slug;
+  const want = new Map(S.grantedInnate.map(g => [keyOf(g), g]));
+  let changed = false;
+  for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(x._core + '>' + x.id)) { cur.splice(i, 1); changed = true; if (state.innateSpellsUsed) state.innateSpellsUsed = {}; } }
+  const have = new Set(cur.filter(x => x._core).map(x => x._core + '>' + x.id));
+  for (const [k, g] of want) {
+    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
+    if (have.has(k)) { const x = cur.find(y => y._core === g.source && y.id === g.slug); if (x && (x.uses !== rec.uses || x.tradition !== rec.tradition || x.rank !== rec.rank || x._source !== rec._source)) { Object.assign(x, rec); changed = true; } continue; }
+    cur.push(rec); changed = true;
+  }
+  return changed;
+}
+
+function _recalcAllBody() {
+  const _tradChanged = syncSpellTraditionFromSubclass();
   // 성장(빌더) 기술 훈련/향상 기여를 먼저 걷어냄 — heritage/bg/feat가 깨끗한 base에서 prevRank 스냅샷하도록.
   clearGrowthSkills();
   // 선택 유효성 판정(효과 보류·불일치 표시의 단일 소스) — 부여 적용 전에 계산.
@@ -2372,6 +2431,8 @@ function recalcAll() {
   // 성장(빌더) 기술 훈련/향상 재적용 — 모든 트레인드 부여(클래스고정/유산/배경/재주) 확정 후 마지막에.
   //   향상(+2)은 트레인드 base를 요구하므로 최하단. lore도 assignLoreSlots 후라 지식 향상 대상도 커버.
   applyGrowthSkills();
+  // 여기까지가 옛 빌더의 부여 처리. 이제 계산 코어로 시트를 내고, 등급 칸을 코어 등급으로 덮는다.
+  if (typeof PFBridge !== 'undefined') PFBridge.paintRanks();
   ['str','dex','con','int','wis','cha'].forEach(a => {
     const {mod, partial} = calcMod(a);
     const mEl = document.getElementById('mod-'+a);
@@ -2393,79 +2454,22 @@ function recalcAll() {
   updateShieldGauge();
   renderWeapons();
   renderGrowthPlan();
+  if (typeof renderGiftNotice === 'function') renderGiftNotice();   // 재주·클래스가 주는 물건 안내
+  const _focusChanged = _syncCoreFocusSpells() | _syncCoreInnateSpells();   // 재주·특성·유산이 주는 집중 주문과 선천 주문
+  _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
+  if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
   // 주문 탭 렌더링 (선천적 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();
   // 행동 탭이 활성화된 경우에만 재렌더
   if (document.getElementById('panel-actions')?.classList.contains('active')) renderActions();
-  // 재주 탭 갱신 (숙련 변경 → 드롭다운 반영)
+  // 재주 탭이 열려 있으면 빌드 변경을 반영
   if (typeof renderFeats === 'function') renderFeats();
-  // 디버그 박스 갱신
-  _debugShowBonusPool();
   // 세션 중이면 활성 상태이상을 내 맵 토큰에 동기화(변경 시에만 write) → GM 지도에 표시
   if (typeof syncTokenConditions === 'function') syncTokenConditions();
 }
 
-// ── 보너스 확인 모달 (굴림 없는 stat용 — AC, 이속의 추가 정보 등) ──
-function showBonusInfoModal(category, label) {
-  const pool = state._fb?.bonuses || [];
-  const matched = pool.filter(b => b.category === category);
-  const TYPE_LABEL = {circumstance:'상황 보너스 (Circumstance)', status:'상태 보너스 (Status)', item:'아이템 보너스 (Item)', '':'기타 (untyped)'};
-  const TYPES = ['circumstance', 'status', 'item', ''];
-  const grouped = {};
-  for (const t of TYPES) grouped[t] = matched.filter(b => (b.bonus_type || '') === t);
-
-  const overlay = document.createElement('div');
-  overlay.className = 'bonus-info-overlay';
-  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10001;display:flex;align-items:center;justify-content:center';
-
-  let bodyHtml = '';
-  // type별 max 합산은 정본 getStackedBonus(category) 단일 소스 사용(구: 동일 알고리즘 inline 재구현).
-  const { total: totalApplied, picks } = getStackedBonus(category);
-  const pickedSet = new Set(picks);
-  for (const t of TYPES) {
-    const group = grouped[t];
-    if (!group.length && t === '') continue;
-    bodyHtml += `<div style="margin-bottom:10px"><div style="color:var(--gold);font-size:11px;margin-bottom:4px;font-weight:600">${TYPE_LABEL[t] || t}</div>`;
-    if (group.length) {
-      group.forEach(b => {
-        const isApplied = pickedSet.has(b);
-        const sign = (typeof b.value === 'number' && b.value < 0) ? '' : '+';
-        const cond = b.condition ? ` <span style="color:#888;font-size:11px">(조건: ${b.condition})</span>` : '';
-        const mark = isApplied ? '<span style="color:#0c0;font-weight:700">★</span> ' : '<span style="color:#666">·</span> ';
-        bodyHtml += `<div style="padding:3px 0;font-size:12px">${mark}<strong>${sign}${b.value}</strong> <em style="color:#bbb">${b.source||''}</em>${cond}</div>`;
-      });
-    } else {
-      bodyHtml += '<div style="color:#666;font-size:11px;padding:2px 0 2px 20px">(없음)</div>';
-    }
-    bodyHtml += '</div>';
-  }
-
-  const card = document.createElement('div');
-  card.style.cssText = 'background:var(--bg2);border:1px solid var(--gold);border-radius:8px;width:90vw;max-width:420px;max-height:85vh;display:flex;flex-direction:column;color:var(--text)';
-  card.innerHTML = `
-    <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0;color:var(--gold);font-size:14px">${label} — 활성 보너스</h3>
-      <button id="bim-x" style="background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px">✕</button>
-    </div>
-    <div style="padding:12px 16px;overflow-y:auto;flex:1">
-      <div style="color:#aaa;font-size:11px;margin-bottom:10px">★ = 자동 적용 (type별 max). PF2e 규칙상 같은 type끼리는 비합산.</div>
-      ${bodyHtml}
-      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);text-align:right;font-size:13px">
-        <span style="color:#aaa">자동 적용 합계:</span> <strong style="color:var(--gold)">${totalApplied >= 0 ? '+' : ''}${totalApplied}</strong>
-      </div>
-    </div>
-    <div style="padding:10px 16px;border-top:1px solid var(--border);display:flex;justify-content:flex-end">
-      <button id="bim-close" style="padding:8px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);cursor:pointer">닫기</button>
-    </div>
-  `;
-  overlay.appendChild(card);
-  document.body.appendChild(overlay);
-  const close = () => overlay.remove();
-  card.querySelector('#bim-x').onclick = close;
-  card.querySelector('#bim-close').onclick = close;
-  overlay.onclick = e => { if (e.target === overlay) close(); };
-}
+function showBonusInfoModal(category) { if (typeof openProfInfo === 'function') openProfInfo(category); }   // 수치의 계산 내역 창(cs_profinfo.js)
 
 // 조건은 slug(영문 id)로 식별 — state.conditions는 현재 한글명 키라, 하드코딩 한글명은 이름 개명 시 조용히 오작동.
 // (실제로 sickened/clumsy/enfeebled/stupefied/drained 등이 개명돼 페널티 미적용이던 버그 복구.)
@@ -2475,173 +2479,40 @@ function _condName(slug) {
 }
 function _condVal(slug) { return parseInt(state.conditions[_condName(slug)] || 0) || 0; }
 
-function getCondPenalty() {
-  const frightened = _condVal('frightened');
-  const sickened = _condVal('sickened');
-  return {
-    all: Math.max(frightened, sickened), // 공포/구역질 중 큰 값
-    clumsy: _condVal('clumsy'), enfeebled: _condVal('enfeebled'), stupefied: _condVal('stupefied')
-  };
-}
-
-// 활성 보너스 풀에서 category/target에 매칭되는 보너스를 type별 max 1개로 합산 (v530~)
-//   각 type(circumstance/status/item/'')별 최댓값 1개만 적용 — PF2e 보너스 합산 규칙
-//   반환: {total: 합산값, picks: [{value, bonus_type, source, condition}, ...]}
-//   picks는 실제 적용된 보너스 (툴팁용 출처 표시)
-//   value === 'level' 키워드는 현재 레벨로 해석
-function getStackedBonus(category, target) {
-  const pool = state._fb?.bonuses || [];
-  const matched = pool.filter(b => b.category === category && (target == null || b.target == null || b.target === target));
-  if (!matched.length) return { total: 0, picks: [] };
-  const lv = getLevel();
-  const resolveVal = v => (v === 'level' ? lv : (typeof v === 'number' ? v : parseInt(v) || 0));
-  // type별 그룹 → 각 그룹에서 value 최대 1개
-  const byType = {};
-  for (const b of matched) {
-    const t = b.bonus_type || '';
-    const v = resolveVal(b.value);
-    if (!byType[t] || resolveVal(byType[t].value) < v) byType[t] = b;
-  }
-  const picks = Object.values(byType);
-  const total = picks.reduce((sum, b) => sum + resolveVal(b.value), 0);
-  return { total, picks };
-}
 
 
-// ── 디버그 박스 (개발 진단용 — 우상단 textarea, ✕로 닫기) ──
-// ?debug=1 쿼리에서만 활성화 (dev 경로 자동 표시 제거 — 평소엔 안 뜸)
-function _debugShowBonusPool() {
-  if (!location.search.includes('debug=1')) return;
-  let wrap = document.getElementById('debug-bonus-pool');
-  if (!wrap) {
-    wrap = document.createElement('div');
-    wrap.id = 'debug-bonus-pool';
-    wrap.style.cssText = 'position:fixed;top:5px;right:5px;background:#000;border:1px solid #0f0;z-index:99999;border-radius:4px;font-family:monospace;padding:4px';
-    const closeBtn = document.createElement('button');
-    closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'position:absolute;top:2px;right:4px;background:#0f0;color:#000;border:none;width:20px;height:20px;cursor:pointer;font-weight:700;border-radius:2px';
-    closeBtn.onclick = () => wrap.remove();
-    const ta = document.createElement('textarea');
-    ta.id = 'debug-bonus-pool-ta';
-    ta.readOnly = true;
-    ta.style.cssText = 'width:340px;height:200px;background:#000;color:#0f0;border:none;font-size:11px;font-family:monospace;padding:6px;line-height:1.4;resize:both';
-    wrap.appendChild(closeBtn);
-    wrap.appendChild(ta);
-    document.body.appendChild(wrap);
-  }
-  const ta = document.getElementById('debug-bonus-pool-ta');
-  if (!ta) return;
-  const pool = state._fb?.bonuses || [];
-  let lines = [];
-  if (!pool.length) {
-    lines.push('POOL: empty');
-  } else {
-    lines.push('POOL (' + pool.length + ')');
-    pool.forEach(b => lines.push('  [' + b.category + '/' + (b.target||'-') + '] +' + b.value + ' (' + (b.bonus_type||'-') + ') ' + (b.source||'')));
-  }
-  ta.value = lines.join('\n');
-}
 
-function applyPenaltyColor(el, base, penalty) {
-  if (!el) return;
-  const total = base - penalty;
-  el.textContent = (total >= 0 ? '+' : '') + total;
-  el.style.color = penalty > 0 ? 'var(--red-light)' : '';
-}
+
 
 function recalcAC() {
-  const baseAc = parseInt(document.getElementById('armor-ac')?.value||0);
-  const potency = state.armorPotency || 0;
-  // 파손 시 AC 보너스 절반
-  const armorBroken = state.equip?.some(e => e._equipped && e._type === 'armor' && e._broken);
-  const armorBonus = armorBroken ? Math.floor((baseAc + potency) / 2) : (baseAc + potency);
-  const dexCap = document.getElementById('armor-dex')?.value;
-  let dexMod = getMod('dex');
-  if (dexCap && dexCap !== '-' && dexCap !== '') dexMod = Math.min(dexMod, parseInt(dexCap)||99);
-
-  // Use armor-category-specific proficiency
-  const armorProfId = getArmorProfSelectId();
-  const armorProfRank = parseInt(document.getElementById(armorProfId)?.value||0);
-  const lv = getLevel();
-  const profBonus = rankBonus(armorProfRank, lv);
-
-  // Sync prof-ac (sidebar) with current armor category prof
-  const profAc = document.getElementById('prof-ac');
-  if (profAc) profAc.value = armorProfRank;
-  const profAc2 = document.getElementById('prof-ac2');
-  if (profAc2) profAc2.value = armorProfRank;
-
-  const stowed = state.armorStowed || false;
-  const effectiveArmor = stowed ? 0 : armorBonus;
-  const effectiveDex = stowed ? getMod('dex') : dexMod;
-  const effectiveProf = stowed ? rankBonus(parseInt(document.getElementById('prof-armor-unarmored')?.value||0), lv) : profBonus;
-
-  // 방패 들기 보너스 (파손 시 0)
-  const shieldBroken = state.equip?.some(e => e._equipped && e._type === 'shield' && e._broken);
-  const shieldBonus = (state.shieldRaised && !state.shieldStowed && !shieldBroken) ? parseInt(document.getElementById('shield-ac')?.value||0) : 0;
-  const pen = getCondPenalty();
-  const acPenalty = pen.all + pen.clumsy;
-  // 활성 보너스 풀에서 AC 보너스 (type별 1개) — 마법 효과/재주 등 (v530~)
-  const acExtra = getStackedBonus('ac', null);
-  const ac = 10 + effectiveDex + effectiveArmor + effectiveProf + shieldBonus + acExtra.total - acPenalty;
-  const acEl = document.getElementById('val-ac');
-  if (acEl) {
-    acEl.textContent = ac;
-    acEl.style.color = acPenalty > 0 ? 'var(--red-light)' : '';
-    acEl.dataset.bonusPicks = JSON.stringify(acExtra.picks);  // 툴팁용
+  const _S = _core();
+  if (_S) {
+    const st = _S.ac, mv = slug => { const m = st.mods.find(x => x.slug === slug && x.enabled); return m ? m.value : 0; };
+    const acEl = document.getElementById('val-ac');
+    if (acEl) { _paintStat(acEl, st, { plain: true }); acEl.dataset.bonusPicks = '[]'; }
+    ['prof-ac', 'prof-ac2'].forEach(id => { const el = document.getElementById(id); if (el) el.value = String(st.rank * 2); });
+    const set = (id, v, sign) => { const el = document.getElementById(id); if (el) el.textContent = (sign || v >= 0 ? '+' : '') + v; };
+    set('ac-item-display', mv('armor'), true); set('ac-dex-display', mv('dex')); set('ac-prof-display', mv('proficiency'), true);
+    return;
   }
-
-  // Update AC breakdown display
-  const itemDisp = document.getElementById('ac-item-display');
-  if (itemDisp) itemDisp.textContent = '+' + effectiveArmor;
-  const dexDisp = document.getElementById('ac-dex-display');
-  if (dexDisp) dexDisp.textContent = (effectiveDex >= 0 ? '+' : '') + effectiveDex;
-  const profDisp = document.getElementById('ac-prof-display');
-  if (profDisp) profDisp.textContent = '+' + effectiveProf;
 }
 
-function syncArmorProf() {
-  // Legacy: sync from prof-ac2 to prof-ac
-  const v = document.getElementById('prof-ac2')?.value;
-  if (document.getElementById('prof-ac')) document.getElementById('prof-ac').value = v;
-  recalcAC();
-}
 
 function recalcSaves() {
-  const lv = getLevel();
-  const pen = getCondPenalty();
-  const pairs = [
-    ['fort','con','prof-fort','val-fort', 0],
-    ['ref','dex','prof-ref','val-ref', pen.clumsy],
-    ['will','wis','prof-will','val-will', 0],
-  ];
-  pairs.forEach(([key,attr,profId,valId, extraPen]) => {
-    const rank = parseInt(document.getElementById(profId)?.value||0);
-    const base = getMod(attr) + rankBonus(rank, lv);
-    // 풀 자동 합산: target=key 매칭 + target=null(all) 매칭 (v531~)
-    const saveExtra = getStackedBonus('save', key);
-    const totalPen = pen.all + extraPen;
-    const el = document.getElementById(valId);
-    applyPenaltyColor(el, base + saveExtra.total, totalPen);
-    if (el) el.dataset.bonusPicks = JSON.stringify(saveExtra.picks);
-  });
+  const _S = _core();
+  if (_S) {
+    [['fortitude', 'val-fort'], ['reflex', 'val-ref'], ['will', 'val-will']].forEach(([k, id]) => { const el = document.getElementById(id); _paintStat(el, _S.saves[k]); if (el) el.dataset.bonusPicks = '[]'; });
+    return;
+  }
 }
 
 function recalcPerc() {
-  const total = getMod('wis') + getProfBonus('prof-perc');
-  // 지각 풀 보너스 자동 합산 (v531~)
-  const percEl = document.getElementById('val-perc');
-  const percExtra = getStackedBonus('perception', null);
-  if (percEl) {
-    percEl.textContent = fmtBonus(total + percExtra.total);
-    percEl.dataset.bonusPicks = JSON.stringify(percExtra.picks);
-  }
-  // 선제 풀 보너스 자동 합산 (v531~ — 풀 단일 출처)
-  const initEl = document.getElementById('val-init');
-  const initExtra = getStackedBonus('initiative', null);
-  if (initEl) {
-    initEl.textContent = fmtBonus(total + initExtra.total);
-    initEl.dataset.bonusPicks = JSON.stringify(initExtra.picks);
+  const _S = _core();
+  if (_S) {
+    const pe = document.getElementById('val-perc'), ie = document.getElementById('val-init');
+    _paintStat(pe, _S.perception); if (pe) pe.dataset.bonusPicks = '[]';
+    _paintStat(ie, _S.initiative || _S.perception); if (ie) ie.dataset.bonusPicks = '[]';
+    return;
   }
 }
 
@@ -2662,15 +2533,40 @@ function getClassKeyAttr() {
 }
 
 function recalcClassDC() {
-  const total = 10 + getMod(getClassKeyAttr()) + getProfBonus('prof-classdc');
-  document.getElementById('val-classdc').textContent = total;
+  const _S = _core();
+  if (_S && _S.classDC) { _paintStat(document.getElementById('val-classdc'), _S.classDC, { plain: true }); return; }
 }
 
+// 주문 탭의 두 시전 항목(계산 코어가 낸 것): 슬롯으로 시전하는 쪽(클래스·주문 시전 헌신)과 집중 주문 쪽.
+//   집중 주문만 쓰는 클래스(챔피언=매력, 레인저·몽크=지혜)는 클래스 핵심 능력치가 아니라 그 항목의 능력치로 계산한다.
+function castMain() { const S = _core(); return S ? (S.casting.find(c => c.source === 'class' || c.source === 'archetype') || null) : null; }
+function castFocus() { const S = _core(); return S ? (S.casting.find(c => c.source === 'focus') || castMain()) : null; }
+function castInnate() { const S = _core(); return S ? (S.casting.find(c => c.source === 'innate') || null) : null; }
+// 주문 탭이 슬롯으로 다루는 시전: 클래스가 시전자면 클래스, 아니면 주문 시전 헌신(다중 클래스).
+//   { source:'class'|'archetype', id, name, type, tradition, entry }  — 없으면 null
+function castProfile() {
+  const cls = state.selectedClass;
+  if (cls && cls.casting) {
+    let trad = cls.tradition || '';
+    if ((!trad || trad === 'any') && state.selectedSubclass) trad = _subclassTradition() || '';
+    return { source: 'class', id: cls.id, name: cls.name, type: cls.casting, tradition: trad === 'any' ? '' : trad, entry: castMain() };
+  }
+  const c = castMain(); if (!c || c.source !== 'archetype') return null;
+  let nm = c.name; try { const d = PF2eClass.getClassLegacy(c.name); if (d && d.name) nm = d.name; } catch (e) {}
+  return { source: 'archetype', id: c.name, name: nm + ' 헌신', type: c.type, tradition: c.tradition || '', entry: c };
+}
+function _castParts(c) {
+  if (!c) return { key: '', keyMod: 0, prof: 0 };
+  const pm = (c.mods || []).find(m => m.type === 'proficiency'), am = (c.mods || []).find(m => m.type === 'ability');
+  return { key: c.ability, keyMod: am ? am.value : getMod(c.ability), prof: pm ? pm.value : 0 };
+}
 function recalcSpellStats() {
-  const keyAttr = getClassKeyAttr();
-  const prof = getProfBonus('prof-spatk');
-  const atk = getMod(keyAttr) + prof;
-  const dc = 10 + getMod(keyAttr) + prof;
+  const _main = castMain(), _foc = castFocus(), _cst = _main || _foc;
+  const atk = _cst ? _cst.atk : 0;   // 시전 항목이 없으면(시전자가 아님) 주문 탭 자체가 비어 있다
+  const dc = _cst ? _cst.dc : 10;
+  const fAtk = _foc ? _foc.atk : atk, fDc = _foc ? _foc.dc : dc;
+  const mp = _castParts(_cst), fp = _castParts(_foc || _cst);
+  const lab = k => k ? k.substring(0, 3).toUpperCase() : '—';
   const atkEl = document.getElementById('val-spatk');
   if (atkEl) atkEl.textContent = fmtBonus(atk);
   const dcEl = document.getElementById('val-spdc');
@@ -2680,28 +2576,27 @@ function recalcSpellStats() {
   if (spDcVal) spDcVal.textContent = dc;
   const spAtkVal = document.getElementById('spell-atk-val');
   if (spAtkVal) spAtkVal.textContent = fmtBonus(atk);
-  // Focus tab mirrors
+  // 집중 주문 탭
   const focusDcEl = document.getElementById('spell-dc-val-focus');
-  if (focusDcEl) focusDcEl.textContent = dc;
+  if (focusDcEl) focusDcEl.textContent = fDc;
   const focusAtkEl = document.getElementById('spell-atk-val-focus');
-  if (focusAtkEl) focusAtkEl.textContent = fmtBonus(atk);
-  // Focus tab breakdown mirrors
+  if (focusAtkEl) focusAtkEl.textContent = fmtBonus(fAtk);
   const fKeyLabel = document.getElementById('spell-key-label-f');
-  if (fKeyLabel) fKeyLabel.textContent = keyAttr ? keyAttr.substring(0,3).toUpperCase() : '—';
+  if (fKeyLabel) fKeyLabel.textContent = lab(fp.key);
   const fKeyVal = document.getElementById('spell-key-val-f');
-  if (fKeyVal) fKeyVal.textContent = getMod(keyAttr);
+  if (fKeyVal) fKeyVal.textContent = fp.keyMod;
   const fProfVal = document.getElementById('spell-prof-val-f');
-  if (fProfVal) fProfVal.textContent = prof;
+  if (fProfVal) fProfVal.textContent = fp.prof;
   const fItemVal = document.getElementById('spell-item-val-f');
   if (fItemVal) fItemVal.textContent = 0;
   renderFpChecks();
   // Breakdown update
   const keyLabel = document.getElementById('spell-key-label');
-  if (keyLabel) keyLabel.textContent = keyAttr ? keyAttr.substring(0,3).toUpperCase() : '—';
+  if (keyLabel) keyLabel.textContent = lab(mp.key);
   const keyVal = document.getElementById('spell-key-val');
-  if (keyVal) keyVal.textContent = getMod(keyAttr);
+  if (keyVal) keyVal.textContent = mp.keyMod;
   const profVal = document.getElementById('spell-prof-val');
-  if (profVal) profVal.textContent = prof;
+  if (profVal) profVal.textContent = mp.prof;
   // TEML badges update
   if (typeof updateSpellTemlBadges === 'function') updateSpellTemlBadges();
   // 방어 탭 미러 업데이트
@@ -2733,50 +2628,16 @@ function recalcSkills() {
 function recalcSkill(id) {
   const sk = SKILLS.find(s=>s.id===id);
   if (!sk) return;
-  let rank = parseInt(document.getElementById('sk-prof-'+id)?.value||0);
-  // 재주에 의한 기술 숙련 적용
-  const featSkill = state._fb?.skills?.[id];
-  if (featSkill && featSkill.min_rank > rank) {
-    rank = featSkill.min_rank;
-    const sel = document.getElementById('sk-prof-'+id);
-    if (sel) sel.value = rank;
+  const _S = _core();
+  if (_S && _S.skills[id]) {
+    _paintStat(document.getElementById('sk-val-'+id), _S.skills[id]);
     if (typeof syncProfRankBadge === 'function') syncProfRankBadge('rank-sk-'+id, 'sk-prof-'+id);
-  }
-  // 임시 숙련 (조상의 장수) — 실제 등급이 이미 숙련 이상이면 무시
-  let isTemp = false;
-  if (state.tempSkillTrained === id && rank < 2) {
-    rank = 2;
-    isTemp = true;
-  }
-  // 임시 전문가 (전문가의 장수) — 숙련이면 전문가로
-  if (state.tempSkillExpert === id && rank >= 2 && rank < 4) {
-    rank = 4;
-    isTemp = true;
-  }
-  const lv = getLevel();
-  const base = getMod(sk.attr) + rankBonus(rank, lv);
-  const pen = getCondPenalty();
-  let extraPen = 0;
-  if (sk.attr === 'str') extraPen = pen.enfeebled;
-  if (sk.attr === 'dex') extraPen = pen.clumsy;
-  if (['int','wis','cha'].includes(sk.attr)) extraPen = pen.stupefied;
-  // 갑옷 판정 페널티 (STR/DEX 기반 기술에 적용)
-  let armorCheckPen = 0;
-  if (sk.attr === 'str' || sk.attr === 'dex') {
-    armorCheckPen = getArmorPenalties().check;
-  }
-  applyPenaltyColor(document.getElementById('sk-val-'+id), base, pen.all + extraPen + armorCheckPen);
-  // 임시 숙련 표시
-  const nameEl = document.querySelector(`#skills-list .skill-row:nth-child(${SKILLS.indexOf(sk)+1}) .skill-name`);
-  const tempLabel = nameEl?.querySelector('.temp-trained-label');
-  if (isTemp && !tempLabel) {
-    const span = document.createElement('span');
-    span.className = 'temp-trained-label';
-    span.style.cssText = 'font-size:9px;color:var(--accent);margin-left:4px;';
-    span.textContent = '(임시 숙련)';
-    nameEl?.appendChild(span);
-  } else if (!isTemp && tempLabel) {
-    tempLabel.remove();
+    const nameEl0 = document.querySelector(`#skills-list .skill-row:nth-child(${SKILLS.indexOf(sk)+1}) .skill-name`);
+    const tl0 = nameEl0?.querySelector('.temp-trained-label');
+    const isTemp0 = state.tempSkillTrained === id || state.tempSkillExpert === id;
+    if (isTemp0 && !tl0 && nameEl0) { const span = document.createElement('span'); span.className = 'temp-trained-label'; span.style.cssText = 'font-size:9px;color:var(--accent);margin-left:4px;'; span.textContent = '(임시 숙련)'; nameEl0.appendChild(span); }
+    else if (!isTemp0 && tl0) tl0.remove();
+    return;
   }
 }
 
@@ -2883,17 +2744,19 @@ function renderResistances() {
   const halfLv = Math.max(1, Math.floor(lv / 2));
   const collected = [];   // {type, value, source}
 
-  // 1) 유산 저항
-  const heritage = state.selectedHeritage;
-  const heff = getHeritageEffects(heritage);
-  if (heff.resistances) {
-    heff.resistances.forEach(r => {
-      const val = _resolveResistFormula(r.formula, lv, halfLv);
-      if (r.type && val > 0) collected.push({ type: r.type, value: val, source: heritage.name_ko });
-    });
+  const _S = _core();
+  // 계산 코어: 저항·약점·면역 전부(유산·재주·클래스 특성·아이템). 룬 저항(2)만 아래 옛 경로에서 더한다.
+  if (_S) _S.resist.forEach(r => { if (r.type && r.type !== 'custom' && r.value > 0) collected.push({ type: r.type, value: r.value, source: _coreSourceName(r.source) }); });
+  // 종류가 정해진 피해 유형이 아닌 것(예: 「불경한 타격·관통·참격 피해」에 저항)은 규칙의 문구 그대로 보여 준다.
+  const _iwrText = r => { const t = (r.label && typeof PFCore !== 'undefined' && PFCore.label) ? PFCore.label(r.label) : ''; return (t && !/^PF2E\./.test(t)) ? t : '특수'; };
+  const _customTags = [];
+  const _esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  if (_S) {
+    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${_esc(_iwrText(r))} ${r.value}</span>`); });
+    _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
+    _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
   }
-
-  // 2) 착용(_equipped) 방어구에 부착된 속성 룬의 저항 — 출처 기반, 방어구/룬 제거 시 자동 소멸
+  // 착용(_equipped) 방어구에 부착된 속성 룬의 저항 — 출처 기반, 방어구/룬 제거 시 자동 소멸
   if (typeof _getAttachedRunes === 'function' && Array.isArray(state.equip)) {
     state.equip.forEach((e, i) => {
       if (e._type !== 'armor' || !e._equipped) return;
@@ -2905,24 +2768,6 @@ function renderResistances() {
     });
   }
 
-  // 3) 재주·서브클래스·배경 부여 저항 (효과 테이블 단일 소스, 조건행은 getEffectRows가 캐릭터 상태로 이미 필터). v0.165~
-  //    유산·룬과 동일 collected 풀에 합류 → 아래 유형별 최댓값 병합(PF2e: 같은 유형 최댓값, 다른 유형 각각).
-  //    공식 미해소(@armor 룬포텐시·ternary 등)=_resolveResistFormula 0 → 생략. armor:category 조건=조건엔진 미해소→skip.
-  const _resSources = [];
-  try { Object.values(state.feats || {}).forEach(a => (a || []).forEach(f => { if (f) { const s = (typeof featSlug === 'function') ? featSlug(f) : (f && (f.id || f.name)); if (s) _resSources.push({ slug: s, name: (f.name_ko || f.name || s) }); } })); } catch (e) {}
-  if (state.selectedSubclass && state.selectedSubclass.id) _resSources.push({ slug: state.selectedSubclass.id, name: (state.selectedSubclass.name_ko || state.selectedSubclass.name || state.selectedSubclass.id) });
-  if (state.selectedBackground && state.selectedBackground.id) _resSources.push({ slug: state.selectedBackground.id, name: (state.selectedBackground.name_ko || state.selectedBackground.name || state.selectedBackground.id) });
-  _resSources.forEach(src => {
-    (getEffectRows(src.slug) || []).forEach(r => {
-      if (r.type !== 'resistance') return;
-      const val = _resolveResistFormula(r.value, lv, halfLv);
-      if (val <= 0) return;
-      let tgts = r.target;
-      if (typeof tgts === 'string' && tgts.charAt(0) === '[') { try { tgts = JSON.parse(tgts); } catch (e) {} }
-      (Array.isArray(tgts) ? tgts : [tgts]).forEach(tp => { if (tp && tp !== 'custom' && !/[{}]/.test(String(tp))) collected.push({ type: tp, value: val, source: src.name }); });
-    });
-  });
-
   // 유형별 최댓값만 유지 + 출처 병합
   const merged = new Map();   // type -> {value, sources:Set}
   collected.forEach(r => {
@@ -2931,49 +2776,51 @@ function renderResistances() {
     else { cur.value = Math.max(cur.value, r.value); cur.sources.add(r.source); }
   });
 
-  if (merged.size === 0) {
+  // 피해 유형이 아닌 저항 대상(치명타·정밀 피해 등)은 여기서 이름을 붙인다
+  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '튐 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
+  const dtKo = (t) => { if (_IWR_KO[t]) return _IWR_KO[t]; const k = (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; if (k && k !== t) return k; try { const c = PF2eData.ref('conditions', t); if (c) return c.name_ko || c.name; } catch (e) {} const g = (typeof PF2eData !== 'undefined' && PF2eData.traitKo) ? PF2eData.traitKo(t) : null; return g || k; };
+  // 약점·면역 (계산 코어)
+  const extra = [];
+  if (_S) {
+    _S.weak.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${dtKo(r.type)} ${r.value}</span>`); });
+    _S.immune.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${dtKo(r.type)}</span>`); });
+  }
+  _customTags.forEach(t => extra.push(t));
+  if (merged.size === 0 && !extra.length) {
     list.innerHTML = '';   // 잔여 저항 태그 제거 (출처 변경 시 stale 방지)
     wrap.style.display = 'none';
     return;
   }
   wrap.style.display = '';
-  const dtKo = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
   list.innerHTML = Array.from(merged.entries()).map(([type, info]) => {
     const src = Array.from(info.sources).join(', ').replace(/"/g, '');
     return `<span class="tag" title="출처: ${src}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">🛡 ${dtKo(type)} ${info.value}</span>`;
-  }).join('');
+  }).join('') + extra.join('');
+}
+// 코어가 알려 주는 출처 slug → 화면 이름
+function _coreSourceName(slug) {
+  if (!slug) return '';
+  try { for (const c of ['feats', 'heritages', 'ancestries', 'equipment', 'backgrounds', 'classes', 'conditions']) { const d = PF2eData.ref(c, slug); if (d) return String(d.name_ko || d.name).replace(/"/g, ''); } } catch (e) {}
+  return slug;
 }
 
-// 총 부피 = 장비 + 배낭(ignoreBulk 제외) + 동전(100개당 0.1). recalcBulk·isOverloaded 공용 단일 소스.
-function getTotalBulk() {
-  let total = 0;
-  state.equip.forEach(e => {
-    // 착용 갑옷 부피 오버라이드(방어구 옵션 모달) — 설정 시 해당 갑옷 부피를 대체
-    let b;
-    if (e._type === 'armor' && e._equipped && state.armorBulkOverride != null) b = parseFloat(state.armorBulkOverride);
-    else b = parseFloat(e.bulk||0);
-    total += isNaN(b)?0:b;
-  });
-  if (state.containers) state.containers.forEach(c => { if (c.ignoreBulk) return; c.items.forEach(e => { const b = parseFloat(e.bulk||0); total += isNaN(b)?0:b; }); });
-  const totalCoins = ['cur-gp','cur-sp','cur-cp','cur-pp'].reduce((s,id) => s + (parseInt(document.getElementById(id)?.value)||0), 0);
-  total += Math.floor(totalCoins / 100) * 0.1;
-  return total;
-}
-// 소지 한계 = STR수정치 + 10 + 효과보너스. 과적 기준은 한계-5.
-function getBulkLimit() { return getMod('str') + 10 + (state._fb?.bulk || 0); }
-
+// 부피 합계와 한계는 코어가 낸다(한계 = 근력 수정치 + 10 + 효과, 과적 기준은 한계 - 5).
 function recalcBulk() {
-  const total = getTotalBulk();
+  const _S = _core(); if (!_S) return;
+  // 계산 코어: 부피 = 정수 부피 + 가벼움(L) 10개당 1. 과적 기준 = 5 + 근력, 소지 한계 = 10 + 근력 (+효과)
+  const total = _S.bulk.value + _S.bulk.light / 10;
   document.getElementById('bulk-total').textContent = total.toFixed(1).replace('.0','');
-  const maxBulk = getBulkLimit();              // 소지 한계
-  const encThreshold = maxBulk - 5;            // 과적 기준
+  const maxBulk = _S.bulk.max;              // 소지 한계
+  const encThreshold = _S.bulk.enc;            // 과적 기준
   document.getElementById('bulk-max').textContent = encThreshold;
+  const bulkLimit = document.getElementById('bulk-limit');
+  if (bulkLimit) bulkLimit.textContent = maxBulk;
 
   // 과적/초과 상태 판정
   const bulkStatus = document.getElementById('bulk-status');
   const bulkTotal = document.getElementById('bulk-total');
-  const isEncumbered = total > encThreshold;
-  const isOverloaded = total > maxBulk;
+  const isEncumbered = _S.bulk.value > encThreshold;
+  const isOverloaded = _S.bulk.value > maxBulk;
 
   if (isOverloaded) {
     if (bulkStatus) { bulkStatus.textContent = '⛔ 소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = '#ff4444'; }
@@ -3003,41 +2850,24 @@ function recalcBulk() {
   recalcSpeed(isEncumbered);
 }
 
-function isOverloaded() { return getTotalBulk() > getBulkLimit(); }
+function isOverloaded() { const S = _core(); return !!S && S.bulk.value > S.bulk.max; }
 
 function recalcSpeed(isEncumbered) {
-  const speedEl = document.getElementById('speed');
-  const baseSpeed = parseInt(speedEl?.value||25);
-  const hasUI = state._fb?.unburdenedIron || false;
-  const encPenalty = isEncumbered ? (hasUI ? 5 : 10) : 0;
-  // 활성 보너스 풀에서 이속 보너스 (type별 1개) — 재주/주문 효과 (v530~)
-  const speedExtra = getStackedBonus('speed', null);
-  const effSpeed = Math.max(5, baseSpeed + speedExtra.total - encPenalty);
+  const _S = _core();
   const dispEl = document.getElementById('speed-display');
   if (dispEl) {
-    dispEl.textContent = effSpeed;
+    dispEl.textContent = _S ? _S.speeds.land.value : '—';
     dispEl.style.color = isEncumbered ? '#ffaa00' : '';
-    dispEl.dataset.bonusPicks = JSON.stringify(speedExtra.picks);  // 툴팁용
+    dispEl.dataset.bonusPicks = '[]';
   }
   const effLabel = document.getElementById('speed-enc-label');
-  if (effLabel) {
-    if (isEncumbered) {
-      effLabel.textContent = hasUI ? '(과적 -5, 가혹한 근면)' : '(과적 -10)';
-      effLabel.style.display = 'inline';
-    } else {
-      effLabel.textContent = '';
-      effLabel.style.display = 'none';
-    }
-  }
+  if (effLabel) { effLabel.textContent = isEncumbered ? '(과적)' : ''; effLabel.style.display = isEncumbered ? 'inline' : 'none'; }
 }
 
 function updateHP() {
-  const lv = getLevel();
-  if (state.selectedClass && state.selectedAncestry) {
-    const ancHP = state.selectedAncestry.hp;
-    const clsHP = state.selectedClass.hp;
-    const conMod = getMod('con');
-    const max = ancHP + (state._heritageHpBonus || 0) + (clsHP + conMod) * lv + (state._fb?.hp || 0);
+  const _S = _core();
+  if (_S && state.selectedClass && state.selectedAncestry) {   // 계산 코어가 준비되지 않았으면 HP 칸을 건드리지 않는다
+    const max = _S.hp.value;
     const maxEl = document.getElementById('hp-max');
     const curEl = document.getElementById('hp-cur');
     const oldMax = parseInt(maxEl.value || 0);
@@ -3046,7 +2876,7 @@ function updateHP() {
     // 그렇지 않으면 (피해를 입은 상태) 유지하되 새 최대치 초과 방지
     if (curEl) {
       const curHP = parseInt(curEl.value || 0);
-      if (curHP === 0 || curHP === oldMax) {
+      if (oldMax === 0 || curHP === oldMax) {   // 처음 정해지는 HP이거나 가득 찬 상태 → 새 최대치를 따라간다 (0까지 깎인 HP는 그대로 둔다)
         curEl.value = max;
       } else if (curHP > max) {
         curEl.value = max;
@@ -3063,7 +2893,8 @@ function renderExtraSpeeds() {
   const types = [['climb','등반'],['swim','수영'],['fly','비행'],['burrow','굴착']];
   let html = '';
   types.forEach(([key, label]) => {
-    const val = Math.max(state.extraSpeeds[key] || 0, state._fb?.extraSpeeds?.[key] || 0);
+    const _S = _core();
+    const val = _S ? ((_S.speeds[key] && _S.speeds[key].value) || 0) : 0;
     if (val && val > 0) {
       html += `<div style="text-align:center;cursor:pointer;" onclick="openSpeedModal()">
         <div style="font-size:8px;color:var(--text2);text-transform:uppercase;">${label}</div>
@@ -3129,18 +2960,38 @@ function toggleShieldRaise() {
   save();
 }
 
+let _hpCondRecalcQueued = false;
+// 쓰러짐·회복으로 상태 이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
+function _queueRecalcAfterHpCond() {
+  if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
+  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
+}
 function checkHpZero() {
-  const cur = parseInt(document.getElementById('hp-cur')?.value || 0);
+  const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');
+  const max = parseInt(maxEl?.value || 0), cur = parseInt(curEl?.value || 0);
+  if (!(max > 0)) return;   // 아직 HP가 정해지지 않은 캐릭터(혈통·클래스 고르기 전)는 쓰러진 게 아니다
+  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태 이상 목록이 오기 전에는 이름을 알 수 없다
+  const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
   if (cur <= 0) {
     // PF2e: HP 0 → 무의식 + 빈사 1 (부상 수치만큼 빈사 증가). 조건명은 slug로 해소.
-    const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
+    state._hpWasZero = true;
     if (!state.conditions[_unc]) {
       state.conditions[_unc] = 1;
       const wounded = state.conditions[_wnd] || 0;
       state.conditions[_dyi] = Math.max(state.conditions[_dyi] || 0, 1 + wounded);
       buildConditions();
       if (typeof renderActiveConditions === 'function') renderActiveConditions();
+      _queueRecalcAfterHpCond();
     }
-  }
+  } else if (state.conditions[_dyi]) {
+    // HP가 1 이상이 되면 빈사가 풀리고 깨어난다. 쓰러졌다 회복한 것이면 부상이 1 오른다.
+    // (HP가 가득한데 빈사가 남아 있던 옛 저장본은 부상 없이 걷어낸다)
+    state.conditions[_dyi] = 0; state.conditions[_unc] = 0;
+    if (state._hpWasZero) state.conditions[_wnd] = Math.min(4, (parseInt(state.conditions[_wnd]) || 0) + 1);
+    state._hpWasZero = false;
+    buildConditions();
+    if (typeof renderActiveConditions === 'function') renderActiveConditions();
+    _queueRecalcAfterHpCond();
+  } else state._hpWasZero = false;
 }
 

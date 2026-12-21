@@ -3,8 +3,15 @@
 //   "Pathforge (dev)" → "Pathforge",  "Pathforge - GM (dev)" → "Pathforge - GM"
 //   모드선택 타이틀의 (dev) 스팬 제거,  #ff8c42(오렌지) → var(--gold-light)(운영 골드)
 import fs from 'fs';
+import { execFileSync } from 'node:child_process';
 
-for (const f of ['index.html', 'GMSheet.html']) {
+// 기존 rsync --exclude='tools/'가 런타임의 tools 아이콘도 제외하는 경우를 보완한다.
+const iconDir = 'data/icons/icons/tools/';
+if (fs.existsSync('dev/' + iconDir)) {
+  execFileSync('rsync', ['-ac', 'dev/' + iconDir, iconDir]);
+}
+
+for (const f of ['index.html', 'GMSheet.html', 'app-shell.css', 'mobile-sheet.css']) {
   if (!fs.existsSync(f)) continue;
   let s = fs.readFileSync(f, 'utf8');
   // 모드선택 타이틀: "Pathforge <span ...color:#ff8c42;>(dev)</span>" → "Pathforge"
@@ -12,7 +19,12 @@ for (const f of ['index.html', 'GMSheet.html']) {
   // 일반 " (dev)" 텍스트 제거 (title·brand·footer·h1)
   s = s.split(' (dev)').join('');
   // 잔여 오렌지 → 운영 골드
-  s = s.split('#ff8c42').join('var(--gold-light)');
+  s = s.split('#ff8c42').join('var(--gold-light, #edc783)');
+  // 모바일 캐릭터 이름 옆에 CSS로 넣는 개발판 배지만 운영에서 제외한다.
+  if (f === 'mobile-sheet.css') {
+    s = s.replace(/^#hdr-brand:has\(\+ #sheet-caption:not\(:empty\)\)::after \{[^}]*content:'DEV'[^}]*\}\n?/m, '');
+  }
+  if (/\(dev\)|#ff8c42|content:\s*['"]DEV['"]/.test(s)) throw Error('개발판 표시가 남았습니다. ' + f);
   fs.writeFileSync(f, s);
   console.log(`  복원: ${f}`);
 }
