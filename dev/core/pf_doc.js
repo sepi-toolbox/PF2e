@@ -141,6 +141,7 @@
     if (ic.background && ic.background.choiceSkill) B.answers.backgroundSkill = ic.background.choiceSkill;
     if (ic.background && ic.background.choiceLore) B.answers.backgroundLore = ic.background.choiceLore;
     if (s.sanctification) B.answers.sanctification = s.sanctification;
+    if (s.bloodlineExemplar) B.exemplar = String(s.bloodlineExemplar).toLowerCase();   // 소서러 혈통 표본(용 종류·원소·지니) — 서브클래스의 선택지 가운데 같은 것을 답으로 삼는다
     if (s.divineFont) B.answers.divineFont = s.divineFont;
     for (const k in (s.classFeatureChoices || {})) if (s.classFeatureChoices[k]) (B.choices[k] = B.choices[k] || {})._legacy = s.classFeatureChoices[k];
     B.lores = (s.customLores || []).filter(x => x && x.name).map(x => ({ name: x.name, rank: Math.round(int(x.rank) / 2) || 1 }));

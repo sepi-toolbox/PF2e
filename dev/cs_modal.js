@@ -1082,15 +1082,20 @@ function clearDivineFont() { state.divineFont = null; state.divineFontUsed = 0; 
 var _choiceCfg = null;
 function _openChoicePicker(cfg) {
   _choiceCfg = cfg;
-  document.getElementById('modal-overlay').classList.remove('hidden');
+  // ⚠ 화면에 .modal-footer/.btn-confirm 이 여럿이다(지식 창이 먼저 나온다) — 반드시 #modal-overlay 안에서 찾는다.
+  const ov = document.getElementById('modal-overlay');
+  ov.classList.remove('hidden');
   document.getElementById('modal-title').textContent = cfg.title;
-  const searchEl = document.getElementById('modal-search'); if (searchEl) searchEl.style.display = 'none';
+  const val = x => (typeof x === 'function' ? x() : x);
+  cfg.options.forEach(o => { o.nameEn = val(o.nameEn) || ''; });
+  cfg.search = cfg.search != null ? cfg.search : cfg.options.length > 10;   // 긴 목록은 검색 칸을 연다
+  const searchEl = document.getElementById('modal-search'); if (searchEl) { searchEl.style.display = cfg.search ? '' : 'none'; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
+  const confirmBtn = ov.querySelector('.btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
   modalType = cfg.modalType || 'choice-pick';
   const rows = cfg.options.map((o, i) => {
     const sel = cfg.current === o.id;
-    return `<div class="opt-row choice-row${sel ? ' selected' : ''}" onclick="_previewChoice(${i}, this)">
+    return `<div class="opt-row choice-row${sel ? ' selected' : ''}" data-i="${i}" onclick="${cfg.direct ? `_confirmChoice(${i})` : `_previewChoice(${i}, this)`}">
       <span class="opt-row-name">${o.name}${o.nameEn ? ` <span class="choice-en">${o.nameEn}</span>` : ''}</span>
       ${o.tag ? `<span class="choice-tag">${o.tag}</span>` : ''}
       ${sel ? '<span class="choice-cur">현재</span>' : ''}
@@ -1099,18 +1104,30 @@ function _openChoicePicker(cfg) {
   document.getElementById('modal-options').innerHTML = rows;
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = `<div class="modal-detail-empty">${cfg.hint || '항목을 선택하면 설명이 표시됩니다.'}</div>`;
-  const listEl = document.querySelector('.modal-list'); if (listEl) listEl.style.display = '';
-  const footer = document.querySelector('.modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  const listEl = ov.querySelector('.modal-list'); if (listEl) listEl.style.display = '';
+  const footer = ov.querySelector('.modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
   // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
   if (window.innerWidth > 900) {
     const idx = cfg.options.findIndex(o => o.id === cfg.current);
-    if (idx >= 0) _previewChoice(idx, document.querySelectorAll('.choice-row')[idx]);
+    if (idx >= 0) { const row = document.querySelector(`#modal-options .choice-row[data-i="${idx}"]`); if (!cfg.direct) _previewChoice(idx, row); if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' }); }
   }
+}
+// 고르는 창의 검색: 이름(한글·영어)에 글자가 든 줄만 남긴다.
+function _filterChoiceRows() {
+  const cfg = _choiceCfg; if (!cfg) return;
+  const q = ((document.getElementById('modal-search') || {}).value || '').trim().toLowerCase();
+  document.querySelectorAll('#modal-options .choice-row').forEach(row => {
+    const o = cfg.options[+row.getAttribute('data-i')];
+    const hit = !q || (String(o.name) + ' ' + String(o.nameEn || '')).toLowerCase().indexOf(q) !== -1;
+    row.style.display = hit ? '' : 'none';
+    const det = row.nextElementSibling; if (det && det.classList.contains('opt-row-detail') && !hit) det.classList.remove('open');
+  });
 }
 function _previewChoice(i, row) {
   const cfg = _choiceCfg; if (!cfg) return;
   const o = cfg.options[i]; if (!o) return;
   const src = cfg.source ? `<div class="choice-src">${cfg.source}</div>` : '';
+  if (typeof o.desc === 'function') { try { o.desc = o.desc() || ''; } catch (e) { o.desc = ''; } }
   const detailHtml = `
     <div class="modal-detail-title">${o.name}</div>
     ${o.nameEn ? `<div class="modal-detail-en">${o.nameEn}</div>` : ''}
@@ -1126,7 +1143,7 @@ function _previewChoice(i, row) {
       det.innerHTML = detailHtml; det.classList.add('open');
     }
   } else {
-    document.querySelectorAll('.choice-row').forEach(r => r.classList.remove('selected'));
+    document.querySelectorAll('#modal-options .choice-row').forEach(r => r.classList.remove('selected'));
     if (row) row.classList.add('selected');
     const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = detailHtml;
   }
@@ -1346,17 +1363,16 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
   // 하위 선택(kind:'choice' 특성 — 드루이드 레시 패밀리어·자연의 목소리 등): 서브클래스를 빌더에서 고르면
   //   그 특성 박스가 뜨고, 여기서 하위 선택. 미선택이면 헤더에 「선택 필요」 표시(구: 클래스 모달에서만 가능했음).
   const _choiceHtml = (typeof _growthFeatureChoiceHtml === 'function') ? _growthFeatureChoiceHtml(f) : '';
-  const _choiceNeeded = !!(f && f.kind === 'choice' && _choiceHtml && !((state.classFeatureChoices || {})[f.slug || f.id]));
-  const _needBadge = _choiceNeeded ? '<span class="gcf-need">선택 필요</span>' : '';
-  const hasBody = !!(descHtml || kidsHtml || _traitsHtml || _choiceHtml);
+  const _needBadge = '';
+  const hasBody = !!(descHtml || kidsHtml || _traitsHtml);
   return `<div class="growth-slot filled gcf-box">
     <div class="gcf-main${hasBody ? ' gcf-clickable' : ''}"${hasBody ? ' onclick="_toggleGcfInline(this)"' : ''}>
       <span class="gcf-fic">${ic}</span>
       <span class="gcf-fname">${nameKo} <span class="gcf-fen">${nameEn}</span>${(typeof featCostGlyph==='function')?featCostGlyph(featData, slug):''}</span>${badge}${_needBadge}
       ${hasBody ? '<span class="gcf-chev">▾</span>' : ''}
     </div>
-    ${hasBody ? `<div class="gcf-body">${_traitsHtml}${kidsHtml}${descHtml}${_choiceHtml}</div>` : ''}
-  </div>`;
+    ${hasBody ? `<div class="gcf-body">${_traitsHtml}${kidsHtml}${descHtml}</div>` : ''}
+  </div>${_choiceHtml}`;
 }
 
 // 성장 빌더: 시야/감각 박스 — 혈통 base 시야(+유산 상승)를 Pathbuilder처럼 특성 박스로 표시.
@@ -1425,20 +1441,35 @@ function _maybeApplyDefaultBuild() {
 }
 
 // 성장 빌더: kind:'choice' 특성의 하위 선택 렌더(EFFECTS_DB choice 옵션). 값=state.classFeatureChoices[slug].
-function _growthFeatureChoiceHtml(f) {
-  if (!f || f.kind !== 'choice') return '';
-  const slug = f.slug || f.id; if (!slug) return '';
+var _gcfChoiceShown = new Set();   // 이번에 그린 특성 선택 칸(특성 slug) — renderGrowthPlan 이 그릴 때마다 비운다
+function _growthFeatureChoiceDef(f) {
+  if (!f || f.kind !== 'choice') return null;
+  const slug = f.slug || f.id; if (!slug) return null;
   const def = (typeof EFFECTS_DB !== 'undefined') ? EFFECTS_DB[slug] : null;
   const ch = def && def.choice;
-  if (!ch || !Array.isArray(ch.options) || !ch.options.length) return '';
-  const cur = (state.classFeatureChoices && state.classFeatureChoices[slug]) || '';
-  const opts = ch.options.map(o => `<option value="${o.option_id}"${o.option_id === cur ? ' selected' : ''}>${o.option_name || o.name || o.option_id}</option>`).join('');
-  return `<div class="gcf-choice">
-    <div class="gcf-choice-label">${ch.label || '선택'}</div>
-    <select onclick="event.stopPropagation()" onchange="event.stopPropagation();_onGrowthFeatureChoice('${slug}', this.value)" class="gcf-choice-sel">
-      <option value="">— 선택 —</option>${opts}
-    </select>
-  </div>`;
+  if (!ch || !Array.isArray(ch.options) || !ch.options.length) return null;
+  return { slug, ch };
+}
+// 다른 선택 칸과 같은 모양의 줄. 누르면 고르는 창이 열린다(특성 상자 바로 아래에 놓인다).
+function _growthFeatureChoiceHtml(f) {
+  const d = _growthFeatureChoiceDef(f); if (!d) return '';
+  _gcfChoiceShown.add(d.slug);   // 이 특성의 선택 칸이 화면에 있다 — 같은 선택을 아래 목록에 또 내놓지 않는다
+  const cur = (state.classFeatureChoices && state.classFeatureChoices[d.slug]) || '';
+  const o = cur ? d.ch.options.find(x => x.option_id === cur) : null;
+  const fd = o && typeof getFeat === 'function' ? getFeat(o.option_id) : null;
+  return _growthFieldHTML(fd ? _slotCircle('feat', fd, '🧩') : '🧩', d.ch.label || '선택', o ? (o.option_name || o.name || o.option_id) : '', false,
+    `openFeatureChoicePicker('${d.slug}')`, cur ? `_onGrowthFeatureChoice('${d.slug}','')` : null);
+}
+function openFeatureChoicePicker(slug) {
+  const d = _growthFeatureChoiceDef({ kind: 'choice', slug }); if (!d) return;
+  const fdOf = id => (typeof getFeat === 'function' ? getFeat(id) : null);
+  _openChoicePicker({
+    title: /선택$/.test(d.ch.label || '') ? d.ch.label : (d.ch.label || '') + ' 선택', modalType: 'choice-pick',
+    options: d.ch.options.map(o => ({ id: o.option_id, name: o.option_name || o.name || o.option_id,
+      nameEn: (fdOf(o.option_id) || {}).name_en || '', desc: () => { const x = fdOf(o.option_id); return x ? _choiceDescHtml(x.desc || x.summary || '') : (o.desc || ''); } })),
+    current: (state.classFeatureChoices && state.classFeatureChoices[slug]) || null,
+    onSelect: id => { closeModal(); _onGrowthFeatureChoice(slug, id); },
+  });
 }
 function _onGrowthFeatureChoice(slug, val) {
   if (!state.classFeatureChoices) state.classFeatureChoices = {};
@@ -1448,22 +1479,31 @@ function _onGrowthFeatureChoice(slug, val) {
 }
 
 // 소서러 혈통 표본(드라코닉 용 종류·원소·지니) 하위선택 — 값=state.bloodlineExemplar(전통·2번째 기술이 여기서 파생).
+function _bloodlineExemplarLabel(blId) {
+  return ({ 'bloodline-draconic': '드라코닉 표본', 'bloodline-elemental': '원소', 'bloodline-genie': '지니 유형' })[blId] || '표본';
+}
+function _bloodlineExemplarMeta(e) {
+  const skKo = sk => (typeof SKILLS !== 'undefined' ? ((SKILLS.find(s => s.id === sk) || {}).name || sk) : sk);
+  const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
+  const DM = { piercing: '관통', slashing: '참격', bludgeoning: '타격', fire: '화염', cold: '냉기', acid: '산성', electricity: '전기', sonic: '음파', mental: '정신', poison: '독', force: '역장', spirit: '영혼' };
+  return [e.tradition ? '전통 ' + (TR[e.tradition] || e.tradition) : '', e.skill ? '기술 ' + skKo(e.skill) : '', e.damage ? '피해 ' + (DM[e.damage] || e.damage) : ''].filter(Boolean);
+}
 function _growthBloodlineExemplarHTML(blId, bl) {
-  const LABEL = { 'bloodline-draconic': '드라코닉 표본', 'bloodline-elemental': '원소', 'bloodline-genie': '지니 유형' };
-  const label = LABEL[blId] || '표본';
   const cur = state.bloodlineExemplar || '';
-  const _skKo = sk => (typeof SKILLS !== 'undefined' ? (SKILLS.find(s => s.id === sk)?.name || sk) : sk);
-  const opts = bl.exemplars.map(e => {
-    const meta = [e.tradition ? '전통 ' + e.tradition : '', e.skill ? '기술 ' + _skKo(e.skill) : '', e.damage ? '피해 ' + e.damage : ''].filter(Boolean).join(', ');
-    return `<option value="${e.name_en}"${e.name_en === cur ? ' selected' : ''}>${e.name_ko}${meta ? ' — ' + meta : ''}</option>`;
-  }).join('');
-  const need = !cur ? ' <span class="gcf-need">선택 필요</span>' : '';
-  return `<div class="gcf-choice" style="margin:5px 0 0;">
-    <div class="gcf-choice-label">${label} 선택${need}</div>
-    <select onchange="_onGrowthBloodlineExemplar(this.value)" class="gcf-choice-sel">
-      <option value="">— 선택 —</option>${opts}
-    </select>
-  </div>`;
+  const e = cur ? bl.exemplars.find(x => x.name_en === cur) : null;
+  return _growthFieldHTML('🧬', _bloodlineExemplarLabel(blId), e ? e.name_ko + ' (' + e.name_en + ')' : '', false,
+    `openBloodlineExemplarPicker('${blId}')`, cur ? "_onGrowthBloodlineExemplar('')" : null);
+}
+function openBloodlineExemplarPicker(blId) {
+  const bl = (typeof BLOODLINE_DB !== 'undefined') ? BLOODLINE_DB[blId] : null;
+  if (!bl || !Array.isArray(bl.exemplars)) return;
+  _openChoicePicker({
+    title: _bloodlineExemplarLabel(blId) + ' 선택', modalType: 'choice-pick',
+    hint: '고르면 주문 전통과 추가 기술이 정해집니다.',
+    options: bl.exemplars.map(e => { const m = _bloodlineExemplarMeta(e); return { id: e.name_en, name: e.name_ko, nameEn: e.name_en, tag: m[0] || '', desc: m.map(x => '<div>' + x + '</div>').join('') }; }),
+    current: state.bloodlineExemplar || null,
+    onSelect: id => { closeModal(); _onGrowthBloodlineExemplar(id); },
+  });
 }
 function _onGrowthBloodlineExemplar(val) {
   state.bloodlineExemplar = val || null;
@@ -1516,6 +1556,20 @@ function _growthCoreGrantBoxes(list, lv, gm) {
   }).join('');
 }
 
+// 전용 칸(서브클래스·신격)이 답하는 선택인가 — 아직 답이 없어도 그 칸이 화면에 있으므로 여기에 또 내놓지 않는다.
+function _coreChoiceHasOwnSlot(c, opts) {
+  if (!opts || !opts.length) return false;
+  const cls = state.selectedClass;
+  // 소서러 혈통 표본 칸이 있는 혈통의 선택(용 종류·원소·지니)
+  const sub = state.selectedSubclass;
+  if (sub && c.item === sub.id && typeof BLOODLINE_DB !== 'undefined' && BLOODLINE_DB[sub.id] && (BLOODLINE_DB[sub.id].exemplars || []).length) return true;
+  if (cls && typeof SUBCLASS_DB !== 'undefined' && typeof _classSubclassLabel === 'function' && _classSubclassLabel(cls)) {
+    const ids = new Set(SUBCLASS_DB.filter(x => x.class_id === cls.id).map(x => x.id));
+    if (opts.some(o => o.slug && ids.has(o.slug))) return true;
+  }
+  if (typeof _getDeity === 'function' && ((cls && typeof _classHasInlineDeity === 'function' && _classHasInlineDeity(cls)) || (typeof _buildUsesDeity === 'function' && _buildUsesDeity())) && opts.every(o => o.slug && _getDeity(o.slug))) return true;
+  return false;
+}
 function _growthCoreChoicesHtml(lv, gm) {
   if (typeof PFBridge === 'undefined' || typeof PFCore === 'undefined') return '';
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
@@ -1527,27 +1581,85 @@ function _growthCoreChoicesHtml(lv, gm) {
     if (cl !== lv) continue;
     const mine = _coreChoiceAnswered(c);
     if (c.how != null && !mine) continue;
-    const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
-    const need = c.value == null ? ' <span class="gcf-need">선택 필요</span>' : '';
-    const head = `<div class="gcf-choice-label">${esc(c.itemName)} · ${esc(prompt)}${need}</div>`;
     let opts = null; try { opts = PFCore.optionsFor(S, c.index); } catch (e) { opts = null; }
-    let body;
-    if (!opts) {
-      body = `<input type="text" class="gcf-choice-sel" style="cursor:text;" value="${esc(c.value)}" placeholder="직접 입력" onchange="_onCoreChoice(${c.index}, this.value, true)">`;
-    } else if (!opts.length) {
-      body = `<select class="gcf-choice-sel" disabled><option>고를 수 있는 것이 없습니다 (앞선 선택을 먼저 하세요)</option></select>`;
+    if (!mine && (_gcfChoiceShown.has(c.item) || _coreChoiceHasOwnSlot(c, opts))) continue;
+    const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
+    const label = `${esc(c.itemName)} <span class="growth-slot-sub">${esc(prompt)}</span>`;
+    const clear = mine ? `_onCoreChoice(${c.index}, '')` : null;
+    if (opts && !opts.length) {
+      out += _growthSlotSkeleton({ value: '', onclick: '', icon: '🧩', label, bodyExtra: '<div class="growth-slot-note">고를 수 있는 것이 없습니다 — 앞선 선택을 먼저 하세요</div>' }).replace('class="growth-slot ', 'class="growth-slot growth-slot-off ');
     } else {
-      const cur = JSON.stringify(c.value);
-      const o = opts.map((x, i) => `<option value="${i}"${JSON.stringify(x.value) === cur ? ' selected' : ''}>${esc(x.label)}</option>`).join('');
-      body = `<select class="gcf-choice-sel" onchange="_onCoreChoice(${c.index}, this.value)"><option value="">— 선택 —</option>${o}</select>`;
+      const cur = c.value == null ? null : JSON.stringify(c.value);
+      const o = (opts && cur != null) ? opts.find(x => JSON.stringify(x.value) === cur) : null;
+      const icon = (o && o.img) ? _slotCircle('feat', { img: o.img, name: o.label }, '🧩') : '🧩';
+      out += _growthFieldHTML(icon, label, c.value == null ? '' : esc(c.valueLabel != null ? c.valueLabel : c.value), false, `openCoreChoicePicker(${c.index})`, clear);
     }
-    out += `<div class="gcf-choice core-choice">${head}${body}</div>`;
     // 고른 것이 재주·특성이면 그 내용을 바로 아래에서 펼쳐 볼 수 있게 한다
     if (c.valueSlug && c.valueType === 'feat' && gm && typeof getFeat === 'function' && getFeat(c.valueSlug)) {
       try { out += _growthFeatureBoxHtml({ slug: c.valueSlug, id: c.valueSlug, name_ko: c.valueLabel }, lv, gm, { granted: true }); } catch (e) {}
     }
   }
   return out ? `<div class="growth-core-choices">${out}</div>` : '';
+}
+// 선택지 설명: 그 선택지가 가리키는 항목(재주·주문·신격…)의 본문
+function _choiceDescHtml(html) {
+  if (!html) return '';
+  try { return typeof resolveDescRefs === 'function' ? resolveDescRefs(html) : html; } catch (e) { return html; }
+}
+function _coreOptionDoc(o) {
+  if (!o || typeof PF2eData === 'undefined') return null;
+  try {
+    if (typeof o.value === 'string' && o.value.indexOf('Compendium.') === 0) return PF2eData.getByUuid(o.value);
+    if (o.slug) { for (const cat of ['feats', 'spells', 'deities', 'heritages', 'actions', 'equipment']) { const d = PF2eData.ref(cat, o.slug); if (d) return d; } }
+  } catch (e) {}
+  return null;
+}
+// 선택지 하나의 설명(없으면 ''): 가리키는 항목의 본문, 영역이면 영역 설명과 영역 주문.
+function _coreOptionDesc(o) {
+  const d = _coreOptionDoc(o);
+  if (d) return _choiceDescHtml(PF2eData.enrichDesc ? PF2eData.enrichDesc(PF2eData.descKo(d) || '') : (PF2eData.descKo(d) || ''));
+  const dom = (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string') ? DOMAIN_DB[o.value] : null;
+  if (dom) {
+    const sp = id => { const x = id && typeof getSpell === 'function' ? getSpell(id) : null; return x ? (x.name_ko || x.name || id) : ''; };
+    const a = sp(dom.initial || dom.initialSpell), b = sp(dom.advanced || dom.advancedSpell);
+    return `${dom.desc ? `<p>${dom.desc}</p>` : ''}${a ? `<div>영역 주문: ${a}</div>` : ''}${b ? `<div>상급 영역 주문: ${b}</div>` : ''}`;
+  }
+  return '';
+}
+function openCoreChoicePicker(index) {
+  let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
+  const c = S && S.choices[index]; if (!c) return;
+  let opts = null; try { opts = PFCore.optionsFor(S, index); } catch (e) { opts = null; }
+  const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
+  const title = c.itemName + ' · ' + prompt;
+  if (!opts) { _openTextChoice({ title, hint: prompt, current: c.value == null ? '' : String(c.value), onSelect: v => { closeModal(); _onCoreChoice(index, v, true); } }); return; }
+  if (!opts.length) return;
+  const cur = c.value == null ? null : JSON.stringify(c.value);
+  const lvs = new Set(opts.map(o => o.level || 0));
+  const hasDesc = opts.some(o => _coreOptionDoc(o) || (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string' && DOMAIN_DB[o.value]));
+  _openChoicePicker({
+    title, modalType: 'choice-pick', hint: prompt, direct: !hasDesc,   // 설명이 없는 목록(기술·무기 군 등)은 누르면 바로 고른다
+    options: opts.map((o, i) => ({ id: i, name: o.label, tag: (lvs.size > 1 && o.level) ? o.level + '레벨' : '',
+      nameEn: () => { const d = _coreOptionDoc(o); if (d) return d.name && d.name !== o.label ? d.name : ''; const dm = (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string') ? DOMAIN_DB[o.value] : null; return (dm && dm.name_en) || ''; },
+      desc: () => _coreOptionDesc(o) })),
+    current: cur == null ? null : opts.findIndex(o => JSON.stringify(o.value) === cur),
+    onSelect: i => { closeModal(); _onCoreChoice(index, String(i)); },
+  });
+}
+// 글로 적는 선택(지식 이름 등): 같은 창에서 적고 확정한다.
+function _openTextChoice(cfg) {
+  _openChoicePicker({ title: cfg.title, modalType: 'choice-pick', hint: cfg.hint, options: [], current: null, onSelect: cfg.onSelect });
+  const box = document.getElementById('modal-options');
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  if (box) box.innerHTML = `<div class="choice-text"><div class="choice-text-label">${esc(cfg.hint || '')}</div>
+    <input type="text" id="choice-text-input" value="${esc(cfg.current)}" placeholder="직접 입력" onkeydown="if(event.key==='Enter')_confirmTextChoice()">
+    <button class="btn btn-confirm-inline" onclick="_confirmTextChoice()">선택 확정</button></div>`;
+  const inp = document.getElementById('choice-text-input'); if (inp) setTimeout(() => inp.focus(), 30);
+}
+function _confirmTextChoice() {
+  const inp = document.getElementById('choice-text-input'); const cfg = _choiceCfg;
+  if (!inp || !cfg || typeof cfg.onSelect !== 'function') return;
+  cfg.onSelect(inp.value.trim());
 }
 function _onCoreChoice(index, val, isText) {
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
@@ -1574,6 +1686,7 @@ function renderGrowthPlan() {
   if (!container) { console.warn('growth-plan container not found'); return; }
   const curLevel = getLevel();
   let html = '';
+  _gcfChoiceShown = new Set();
   try {
 
   // ── Core Build section (above level progression) ──
@@ -1784,8 +1897,8 @@ function renderGrowthPlan() {
       _ancestryFeatBoxes += _growthCoreGrantBoxes(_coreGrants[lv].anc, lv, gm);
       _featBoxes += _growthCoreGrantBoxes(_coreGrants[lv].other, lv, gm);
     }
-    if (_featBoxes || _ancestryFeatBoxes || _bgFeatBoxes) html += `<div class="growth-feats-section">${_featBoxes}${_ancestryFeatBoxes}${_bgFeatBoxes}</div>`;
-    html += _growthCoreChoicesHtml(lv, gm);   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
+    html += _growthCoreChoicesHtml(lv, gm);
+    if (_featBoxes || _ancestryFeatBoxes || _bgFeatBoxes) html += `<div class="growth-feats-section">${_featBoxes}${_ancestryFeatBoxes}${_bgFeatBoxes}</div>`;   // 재주·특성이 요구하는 나머지 선택(무기 군·기술·영역 등) — 계산 코어가 목록을 낸다
   }
 
   container.innerHTML = html;
@@ -4289,6 +4402,7 @@ function showItemDetail(item) {
 function filterOptions() {
   if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
+  if (_choiceCfg && modalType === (_choiceCfg.modalType || 'choice-pick')) { _filterChoiceRows(); return; }   // 공용 고르는 창
   renderOptions(getOptionsData(modalType));
 }
 

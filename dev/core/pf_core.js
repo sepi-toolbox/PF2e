@@ -250,6 +250,7 @@
     if (v == null && tags.length && B.subclass) { const sd = PF.ref('feats', B.subclass); const ot = (sd && sd.system.traits && sd.system.traits.otherTags) || []; if (tags.some(t => ot.includes(t))) take(B.subclass, 'app'); }
     if (v == null && ch && ch.itemType === 'deity' && B.deity) take(B.deity, 'app');
     const opts = choiceOptions(A, inst, rule, C);
+    if (v == null && B.exemplar && opts && inst.slug === B.subclass) { const o = opts.find(x => (x.value && typeof x.value === 'object' ? x.value.slug : x.value) === B.exemplar); if (o) take(o.value, 'app'); }   // 빌더의 표본 칸
     const skillList = opts && opts.length && opts.every(o => SKILLS[o.value]);
     if (v == null && inst.type === 'class' && skillList && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; take(B.answers.classSkills[A._clsSkillIdx++], 'app'); }
     if (v == null && inst.type === 'background' && skillList && B.answers && opts.some(o => o.value === B.answers.backgroundSkill)) take(B.answers.backgroundSkill, 'app');
