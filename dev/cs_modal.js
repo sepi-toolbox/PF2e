@@ -6044,8 +6044,8 @@ function confirmModal() {
     // 모달 내 언어 선택 반영
     if (_modalChoices.type === 'ancestry') {
       const allLangs = [...(_modalChoices.fixedLangs || []), ...(_modalChoices.bonusLangs || []).filter(v => v)];
-      if (!state.languages) state.languages = [];
       state.languages = allLangs;
+      renderLanguages();
       const langEl = document.getElementById('f-languages');
       if (langEl) {
         const traits = modalSelected.traits ? `특성: ${modalSelected.traits.join(', ')}` : '';
