@@ -798,21 +798,21 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = 'none'; }
   // spell_cantrip: 닫기/취소/선택 전부 숨김 (선택 필수, detail 내 버튼만 사용)
   if (isSpellChoice || choiceDef.type === 'lore' || choiceDef.type === 'custom' || choiceDef.type === 'muse_pick' || choiceDef.type === 'ancestry_pick' || choiceDef.type === 'feat_pick' || choiceDef.type === 'skill_multi' || choiceDef.type === 'weapon_pick') {
-    const closeBtn = document.querySelector('.modal-close');
+    const closeBtn = document.querySelector('#modal-overlay .modal-close');
     const closeBtnM = document.getElementById('modal-close-m');
-    const footer = document.querySelector('.modal-footer');
+    const footer = document.querySelector('#modal-overlay .modal-footer');
     if (closeBtn) closeBtn.style.display = 'none';
     if (closeBtnM) closeBtnM.style.display = 'none';
     if (footer) footer.style.display = 'none';
   }
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
 
   const container = document.getElementById('modal-options');
@@ -840,7 +840,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     modalContext._multiSelected = selected;
 
     // 하단에 확정 버튼 표시
-    const footer = document.querySelector('.modal-footer');
+    const footer = document.querySelector('#modal-overlay .modal-footer');
     if (footer) {
       footer.style.display = '';
       footer.innerHTML = `<button class="btn btn-confirm" id="skill-multi-confirm" disabled style="opacity:.4;cursor:not-allowed;">0/${maxPick}개 선택됨 — 선택 완료</button>`;
@@ -936,17 +936,17 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     const fbar2 = document.getElementById('modal-filterbar');
     if (fbar2) fbar2.innerHTML = '';
     // 목록 + 상세 패널 레이아웃 복원 (서브클래스 모달과 동일)
-    const listEl2 = document.querySelector('.modal-list');
+    const listEl2 = document.querySelector('#modal-overlay .modal-list');
     if (listEl2) { listEl2.style.display = ''; listEl2.style.width = ''; listEl2.style.borderRight = ''; }
     const detail2 = document.getElementById('modal-detail');
     if (detail2) detail2.style.display = '';
-    const confirmBtn2 = document.querySelector('.btn-confirm');
+    const confirmBtn2 = document.querySelector('#modal-overlay .btn-confirm');
     if (confirmBtn2) confirmBtn2.style.display = '';
-    const closeBtn2 = document.querySelector('.modal-close');
+    const closeBtn2 = document.querySelector('#modal-overlay .modal-close');
     if (closeBtn2) closeBtn2.style.display = '';
     const closeBtnM2 = document.getElementById('modal-close-m');
     if (closeBtnM2) closeBtnM2.style.display = '';
-    const footer2 = document.querySelector('.modal-footer');
+    const footer2 = document.querySelector('#modal-overlay .modal-footer');
     if (footer2) footer2.style.display = '';
 
     // 필터링된 뮤즈 목록으로 renderOptions 호출
@@ -999,12 +999,12 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     const isDomain = choiceDef.label && choiceDef.label.includes('영역');
     if (isDomain && typeof DOMAIN_DB !== 'undefined') {
       // 모달 레이아웃 재구성: list+detail 패널 사용
-      const listEl2 = document.querySelector('.modal-list');
+      const listEl2 = document.querySelector('#modal-overlay .modal-list');
       if (listEl2) { listEl2.style.width = '140px'; listEl2.style.borderRight = '1px solid var(--border,#444)'; }
       const detail2 = document.getElementById('modal-detail');
       if (detail2) { detail2.style.display = ''; detail2.innerHTML = '<div style="color:#888;padding:40px 16px;text-align:center;">영역을 선택하세요</div>'; }
       // 확정 버튼 표시
-      const footer2 = document.querySelector('.modal-footer');
+      const footer2 = document.querySelector('#modal-overlay .modal-footer');
       if (footer2) { footer2.style.display = ''; footer2.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">취소</button><button class="btn btn-confirm" id="domain-confirm-btn" disabled style="opacity:0.5;">확정</button>'; }
 
       let selectedDomainId = null;
@@ -1230,9 +1230,9 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
 
     if (candidates.length === 0) {
       container.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text2);">선택 가능한 재주가 없습니다.<br><span style="font-size:11px;">전제조건(능력치 등)을 확인하세요.</span></div>';
-      const closeBtn2 = document.querySelector('.modal-close');
+      const closeBtn2 = document.querySelector('#modal-overlay .modal-close');
       const closeBtnM2 = document.getElementById('modal-close-m');
-      const footer2 = document.querySelector('.modal-footer');
+      const footer2 = document.querySelector('#modal-overlay .modal-footer');
       if (closeBtn2) closeBtn2.style.display = '';
       if (closeBtnM2) closeBtnM2.style.display = '';
       if (footer2) { footer2.style.display = ''; footer2.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>'; }

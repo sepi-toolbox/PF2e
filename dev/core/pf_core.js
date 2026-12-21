@@ -254,7 +254,7 @@
     const skillList = opts && opts.length && opts.every(o => SKILLS[o.value]);
     if (v == null && inst.type === 'class' && skillList && B.answers && Array.isArray(B.answers.classSkills)) { A._clsSkillIdx = A._clsSkillIdx || 0; take(B.answers.classSkills[A._clsSkillIdx++], 'app'); }
     if (v == null && inst.type === 'background' && skillList && B.answers && opts.some(o => o.value === B.answers.backgroundSkill)) take(B.answers.backgroundSkill, 'app');
-    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { const lv = legacyValue(A, inst, rule, inst.legacyChoice); if (lv != null) { inst._legacyUsed = true; take(lv, 'app'); } }
+    if (v == null && inst.legacyChoice != null && !inst._legacyUsed) { const lv = legacyValue(A, inst, rule, inst.legacyChoice); if (lv != null) { inst._legacyUsed = true; take(lv, 'legacy'); } }
     if (v == null && opts && opts.length === 1) take(opts[0].value, 'single');
     A.choices.push({ inst, rule, flag, value: v == null ? null : v, how });
     if (v == null) { A.ledger.unanswered.push({ item: inst.slug, key: choiceKey(inst), flag, prompt: L(rule.prompt) || null, options: opts ? opts.map(o => o.value) : (typeof ch === 'string' ? ch : (tags.length ? 'tag:' + tags.join(',') : 'filter')) }); return; }
@@ -744,7 +744,7 @@
       if (subject) A.lores.push({ slug: sluggify(subject), name: subject, scaling: true, source: inst.slug });
       else if (giver && /-lore$/.test(giver.slug)) A.lores.push({ slug: giver.slug, name: giver.doc.name_ko || giver.doc.name, nameEn: giver.doc.name_en || giver.doc.name, scaling: true, source: giver.slug, dataGap: true });
       else A.ledger.unanswered.push({ item: inst.slug, key: choiceKey(inst), flag: 'lore', prompt: '지식 주제', options: 'text', from: inst.grantedBy || inst.slot || null });
-      if (!(giver && /-lore$/.test(giver.slug) && !subject)) A.choices.push({ inst, rule: { choices: null }, flag: 'lore', value: subject, how: subject ? (inst.given.lore != null || inst.given.additionalLore != null ? 'given' : 'app') : null, text: true, prompt: '지식 주제' });
+      if (!(giver && /-lore$/.test(giver.slug) && !subject)) A.choices.push({ inst, rule: { choices: null }, flag: 'lore', value: subject, how: subject ? (inst.given.lore != null || inst.given.additionalLore != null ? 'given' : 'legacy') : null, text: true, prompt: '지식 주제' });
     }
     for (const l of A.lores) {
       let rank = l.rank || 1; if (l.scaling) rank = L >= 15 ? 4 : (L >= 7 ? 3 : (L >= 3 ? 2 : 1));

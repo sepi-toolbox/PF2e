@@ -13,7 +13,7 @@ function openRestModal() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
 
   const conMod = Math.max(1, getMod('con'));
@@ -47,7 +47,7 @@ function openRestModal() {
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
       <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">📜 조상의 장수 — 임시 기술 숙련</div>
       <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">준비 시 선택한 기술 1개에 임시 숙련됨을 부여합니다. 다음 휴식까지 지속됩니다.</div>
-      <select id="rest-ancestral-skill" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
+${_chipSel(`      <select id="rest-ancestral-skill" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
         <option value="">기술 선택...</option>
         ${SKILLS.filter(s => {
           if (s.isLore) return false;
@@ -55,19 +55,19 @@ function openRestModal() {
           const featRank = state._fb?.skills?.[s.id]?.min_rank || 0;
           return Math.max(baseRank, featRank) < 2;
         }).map(s => `<option value="${s.id}" ${state.tempSkillTrained===s.id?'selected':''}>${s.name}</option>`).join('')}
-      </select>
+      </select>`)}
       ${_hasExpertLongevity() ? `
       <div style="margin-top:8px;border-top:1px solid var(--border);padding-top:8px;">
         <div style="font-size:11px;color:var(--accent);font-weight:600;margin-bottom:4px;">전문가의 장수 — 임시 전문가</div>
         <div style="font-size:10px;color:var(--text2);margin-bottom:4px;">이미 숙련된 기술 1개를 임시 전문가로 올립니다.</div>
-        <select id="rest-expert-skill" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
+${_chipSel(`        <select id="rest-expert-skill" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
           <option value="">기술 선택...</option>
           ${SKILLS.filter(s => {
             if (s.isLore) return false;
             const baseRank = parseInt(document.getElementById('sk-prof-'+s.id)?.value||0);
             return baseRank >= 2 && baseRank < 4;
           }).map(s => `<option value="${s.id}" ${state.tempSkillExpert===s.id?'selected':''}>${s.name}</option>`).join('')}
-        </select>
+        </select>`)}
       </div>` : ''}
     </div>` : '')}
     ${_hasGnomeObsession() ? `
@@ -84,7 +84,7 @@ function openRestModal() {
 
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = '';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
 }
 
@@ -104,10 +104,10 @@ function _restDailyHtml() {
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
       <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:6px;">${esc(t.label)} — 오늘의 기술</div>
       <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">매일 준비 때 기술 하나를 고릅니다. 다음 준비 때까지 이어집니다.</div>
-      <select class="rest-daily" data-opt="${esc(t.option)}" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
+${_chipSel(`      <select class="rest-daily" data-opt="${esc(t.option)}" style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
         <option value="">기술 선택...</option>
         ${(t.suboptions || []).map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}
-      </select>
+      </select>`)}
     </div>`).join('');
 }
 
@@ -157,7 +157,7 @@ function applyRest() {
     state.innateSpellsUsed = {};
   }
   // 매일 준비 때 고르는 효과(계산 코어의 목록)
-  document.querySelectorAll('#modal-options select.rest-daily').forEach(sel => _setCoreToggleSub(sel.dataset.opt, sel.value));
+  document.querySelectorAll('#modal-options .rest-daily').forEach(sel => _setCoreToggleSub(sel.dataset.opt, sel.value));
   // 조상의 장수 임시 숙련 (계산 코어를 끈 경우의 옛 칸)
   const ancestralSel = document.getElementById('rest-ancestral-skill');
   if (ancestralSel) {
@@ -193,12 +193,12 @@ function openConditionModal() {
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   // footer: 닫기만
-  const footer = document.querySelector('.modal-footer');
+  const footer = document.querySelector('#modal-overlay .modal-footer');
   if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   // PC: 리스트+디테일 모두 표시
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">상태이상을 선택하면 상세 정보가 표시됩니다.</div>'; }
@@ -283,9 +283,9 @@ function openResetModal() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = '';
@@ -339,9 +339,9 @@ function openSpeedModal() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = '';
@@ -413,13 +413,13 @@ function openHpModal() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('.modal');
+  const modalEl = document.querySelector('#modal-overlay .modal');
   if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
 
   const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
@@ -518,13 +518,13 @@ function openShieldHpModal() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('.modal');
+  const modalEl = document.querySelector('#modal-overlay .modal');
   if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
 
   const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
@@ -875,7 +875,7 @@ function openDeityPicker() {
   if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름·영역으로 검색'; searchEl.oninput=function(){ _filterDeityRows(this.value); }; }
   document.getElementById('modal-options').innerHTML = items;
   document.getElementById('modal-detail').innerHTML = '<div class="modal-detail-empty">신격을 선택하면 상세 정보가 표시됩니다.</div>';
-  const footer = document.querySelector('.modal-footer');
+  const footer = document.querySelector('#modal-overlay .modal-footer');
   if(footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
   modalType = 'deity-pick';
   _pendingDeityId = null;
@@ -1077,6 +1077,62 @@ function openDivineFontPicker() {
 
 function clearDivineFont() { state.divineFont = null; state.divineFontUsed = 0; renderGrowthPlan(); renderSpells(); save(); }
 
+// ── 드롭다운 대신 쓰는 칩 ── 누르면 그 자리에 메뉴가 열리고, 고르면 원래 onchange 코드가 그대로 돈다.
+//   쓰는 법: _chipSel(`<select …>…</select>`) — select 의 id·class·data-*·값은 숨은 input 이 그대로 이어받는다
+//   (그래서 document.getElementById(id).value 로 읽던 곳, this.value 를 쓰던 onchange 가 그대로 동작한다).
+function _chipSel(selectHtml, o) {
+  o = o || {};
+  const t = document.createElement('template'); t.innerHTML = String(selectHtml).trim();
+  const sel = t.content.querySelector('select'); if (!sel) return selectHtml;
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const opts = [...sel.options].map(op => ({ v: op.value, l: op.textContent.trim(), d: op.disabled }));
+  const cur = sel.options[sel.selectedIndex] || null;
+  const curV = cur ? cur.value : '', curL = cur ? cur.textContent.trim() : '';
+  let keep = '';
+  for (const at of sel.attributes) if (at.name === 'id' || at.name === 'class' || at.name.indexOf('data-') === 0) keep += ` ${at.name}="${esc(at.value)}"`;
+  const cls = ['chip-sel'];
+  if (/\bactive\b/.test(sel.className)) cls.push('active');
+  if (!curV) cls.push('chip-sel-empty');
+  if (o.block || /width:\s*100%/.test(sel.getAttribute('style') || '')) cls.push('chip-sel-block');
+  if (o.cls) cls.push(o.cls);
+  const face = o.icon ? `<span class="chip-sel-label">${o.icon}</span>` : `<span class="chip-sel-label">${esc(curL) || '—'}</span><span class="chip-sel-caret">▾</span>`;
+  return `<span class="chip-sel-wrap${cls.includes('chip-sel-block') ? ' chip-sel-block' : ''}"><input type="hidden"${keep} value="${esc(curV)}"><button type="button" class="${cls.join(' ')}"${sel.disabled ? ' disabled' : ''} onclick="event.stopPropagation();_openChipMenu(this)" data-opts="${esc(JSON.stringify(opts))}" data-onpick="${esc(sel.getAttribute('onchange') || '')}"${o.icon ? ' data-icon="1"' : ''}>${face}</button></span>`;
+}
+function _closeChipMenu() {
+  const m = document.getElementById('chip-menu'); if (m) m.remove();
+  document.removeEventListener('mousedown', _chipMenuOutside, true);
+  document.removeEventListener('touchstart', _chipMenuOutside, true);
+  window.removeEventListener('resize', _closeChipMenu);
+}
+function _chipMenuOutside(ev) { const m = document.getElementById('chip-menu'); if (m && !m.contains(ev.target)) _closeChipMenu(); }
+function _openChipMenu(btn) {
+  const was = document.getElementById('chip-menu'); const same = was && was._btn === btn;
+  _closeChipMenu(); if (same) return;
+  let opts = []; try { opts = JSON.parse(btn.getAttribute('data-opts') || '[]'); } catch (e) { opts = []; }
+  const input = btn.parentNode.querySelector('input[type=hidden]'); if (!input) return;
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const m = document.createElement('div'); m.id = 'chip-menu'; m.className = 'chip-menu'; m._btn = btn;
+  m.innerHTML = opts.map((x, i) => `<div class="chip-menu-item${x.v === input.value ? ' cur' : ''}${x.d ? ' dis' : ''}" data-i="${i}">${esc(x.l) || '—'}</div>`).join('');
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect();
+  m.style.minWidth = Math.max(120, r.width) + 'px';
+  const w = m.offsetWidth, h = m.offsetHeight;
+  let left = Math.min(r.left, window.innerWidth - w - 8); if (left < 8) left = 8;
+  let top = r.bottom + 4; if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
+  m.style.left = left + 'px'; m.style.top = top + 'px';
+  const curEl = m.querySelector('.cur'); if (curEl && curEl.scrollIntoView) curEl.scrollIntoView({ block: 'nearest' });
+  m.addEventListener('click', ev => {
+    const it = ev.target.closest('.chip-menu-item'); if (!it || it.classList.contains('dis')) return;
+    ev.stopPropagation();
+    const x = opts[+it.getAttribute('data-i')]; _closeChipMenu();
+    input.value = x.v;
+    if (!btn.getAttribute('data-icon')) { const lab = btn.querySelector('.chip-sel-label'); if (lab) lab.textContent = x.l || '—'; btn.classList.toggle('chip-sel-empty', !x.v); }
+    const code = btn.getAttribute('data-onpick');
+    if (code) { try { new Function('event', code).call(input, ev); } catch (e) { console.error('chip onpick', e); } }
+  });
+  setTimeout(() => { document.addEventListener('mousedown', _chipMenuOutside, true); document.addEventListener('touchstart', _chipMenuOutside, true); window.addEventListener('resize', _closeChipMenu); }, 0);
+}
+
 // ── 공용 선택 피커(성별화·교리·신성원천 등 소수 옵션 + 설명) ──
 //   데스크톱=우측 상세 패널 / 모바일=인라인 아코디언(신성원천 기존 패턴 일반화). 이모지 없음. Pathbuilder 팝업 미러.
 var _choiceCfg = null;
@@ -1091,7 +1147,7 @@ function _openChoicePicker(cfg) {
   cfg.search = cfg.search != null ? cfg.search : cfg.options.length > 10;   // 긴 목록은 검색 칸을 연다
   const searchEl = document.getElementById('modal-search'); if (searchEl) { searchEl.style.display = cfg.search ? '' : 'none'; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-  const confirmBtn = ov.querySelector('.btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
+  const confirmBtn = ov.querySelector('#modal-overlay .btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
   modalType = cfg.modalType || 'choice-pick';
   const rows = cfg.options.map((o, i) => {
     const sel = cfg.current === o.id;
@@ -1104,8 +1160,8 @@ function _openChoicePicker(cfg) {
   document.getElementById('modal-options').innerHTML = rows;
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = `<div class="modal-detail-empty">${cfg.hint || '항목을 선택하면 설명이 표시됩니다.'}</div>`;
-  const listEl = ov.querySelector('.modal-list'); if (listEl) listEl.style.display = '';
-  const footer = ov.querySelector('.modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  const listEl = ov.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
+  const footer = ov.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
   // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
   if (window.innerWidth > 900) {
     const idx = cfg.options.findIndex(o => o.id === cfg.current);
@@ -1570,36 +1626,127 @@ function _coreChoiceHasOwnSlot(c, opts) {
   if (typeof _getDeity === 'function' && ((cls && typeof _classHasInlineDeity === 'function' && _classHasInlineDeity(cls)) || (typeof _buildUsesDeity === 'function' && _buildUsesDeity())) && opts.every(o => o.slug && _getDeity(o.slug))) return true;
   return false;
 }
+// 선택 하나를 선택 칸 한 줄로 (고른 것이 재주·특성이면 그 상자를 바로 아래에)
+function _coreChoiceRowHtml(S, c, lv, gm, opts, sub) {
+  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
+  const label = sub ? esc(prompt) : `${esc(c.itemName)} <span class="growth-slot-sub">${esc(prompt)}</span>`;   // 재주 칸 아래에서는 재주 이름을 되풀이하지 않는다
+  const clear = c.value != null && c.how !== 'single' && c.how !== 'app' ? `_onCoreChoice(${c.index}, '')` : null;
+  let out;
+  if (opts && !opts.length) {
+    out = _growthSlotSkeleton({ value: '', onclick: '', icon: '🧩', label, bodyExtra: '<div class="growth-slot-note">고를 수 있는 것이 없습니다 — 앞선 선택을 먼저 하세요</div>' }).replace('class="growth-slot ', 'class="growth-slot growth-slot-off ');
+  } else {
+    const cur = c.value == null ? null : JSON.stringify(c.value);
+    const o = (opts && cur != null) ? opts.find(x => JSON.stringify(x.value) === cur) : null;
+    const icon = (o && o.img) ? _slotCircle('feat', { img: o.img, name: o.label }, '🧩') : '🧩';
+    out = _growthFieldHTML(icon, label, c.value == null ? '' : esc(c.valueLabel != null ? c.valueLabel : c.value), false, `openCoreChoicePicker(${c.index})`, clear);
+  }
+  if (sub) out = out.replace('class="growth-slot ', 'class="growth-slot growth-slot-child ');
+  if (c.valueSlug && c.valueType === 'feat' && gm && typeof getFeat === 'function' && getFeat(c.valueSlug)) {
+    try { out += _growthFeatureBoxHtml({ slug: c.valueSlug, id: c.valueSlug, name_ko: c.valueLabel }, lv, gm, { granted: true }); } catch (e) {}
+  }
+  return out;
+}
+// 재주 칸 바로 아래: 그 재주가 묻는 선택(Pathbuilder 처럼 재주를 고르면 그 아래에 칸이 생긴다)
+//   코어가 묻는 것 → 코어 선택 칸. 코어에 없고 옛 효과표에만 있는 것(무기 숙련·선호 지형 등) → 같은 모양의 칸.
+var _gcfSlotShown = new Set();   // 이번에 재주 칸 아래에 그린 선택(slot id) — 레벨 아래 목록에서 뺀다
+function _growthFeatSlotChoicesHtml(lv, key, featType, value, gm) {
+  if (!value) return '';
+  const SLOT = { ancestryFeat: 'ancestry', classFeat: 'class', skillFeat: 'skill', generalFeat: 'general', archetypeFeat: 'archetype' };
+  const slotId = SLOT[key] + '-' + lv;
+  let S = null; try { S = (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; } catch (e) { S = null; }
+  let out = '', n = 0;
+  if (S && Array.isArray(S.choices)) {
+    for (const c of S.choices) {
+      if (c.slot !== slotId) continue;
+      if (c.how === 'single' || c.how === 'app') { n++; continue; }
+      let opts = null; try { opts = PFCore.optionsFor(S, c.index); } catch (e) { opts = null; }
+      out += _coreChoiceRowHtml(S, c, lv, gm, opts, true); n++;
+    }
+    if (n) _gcfSlotShown.add(slotId);
+  }
+  if (!n) out += _legacyFeatChoiceRowHtml(lv, featType, value);
+  return out;
+}
 function _growthCoreChoicesHtml(lv, gm) {
   if (typeof PFBridge === 'undefined' || typeof PFCore === 'undefined') return '';
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
   if (!S || !Array.isArray(S.choices)) return '';
-  const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   let out = '';
   for (const c of S.choices) {
     const cl = Math.max(1, c.level || 0);
     if (cl !== lv) continue;
+    if (c.slot && _gcfSlotShown.has(c.slot)) continue;   // 재주 칸 아래에 이미 나왔다
     const mine = _coreChoiceAnswered(c);
     if (c.how != null && !mine) continue;
     let opts = null; try { opts = PFCore.optionsFor(S, c.index); } catch (e) { opts = null; }
     if (!mine && (_gcfChoiceShown.has(c.item) || _coreChoiceHasOwnSlot(c, opts))) continue;
-    const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
-    const label = `${esc(c.itemName)} <span class="growth-slot-sub">${esc(prompt)}</span>`;
-    const clear = mine ? `_onCoreChoice(${c.index}, '')` : null;
-    if (opts && !opts.length) {
-      out += _growthSlotSkeleton({ value: '', onclick: '', icon: '🧩', label, bodyExtra: '<div class="growth-slot-note">고를 수 있는 것이 없습니다 — 앞선 선택을 먼저 하세요</div>' }).replace('class="growth-slot ', 'class="growth-slot growth-slot-off ');
-    } else {
-      const cur = c.value == null ? null : JSON.stringify(c.value);
-      const o = (opts && cur != null) ? opts.find(x => JSON.stringify(x.value) === cur) : null;
-      const icon = (o && o.img) ? _slotCircle('feat', { img: o.img, name: o.label }, '🧩') : '🧩';
-      out += _growthFieldHTML(icon, label, c.value == null ? '' : esc(c.valueLabel != null ? c.valueLabel : c.value), false, `openCoreChoicePicker(${c.index})`, clear);
-    }
-    // 고른 것이 재주·특성이면 그 내용을 바로 아래에서 펼쳐 볼 수 있게 한다
-    if (c.valueSlug && c.valueType === 'feat' && gm && typeof getFeat === 'function' && getFeat(c.valueSlug)) {
-      try { out += _growthFeatureBoxHtml({ slug: c.valueSlug, id: c.valueSlug, name_ko: c.valueLabel }, lv, gm, { granted: true }); } catch (e) {}
-    }
+    out += _coreChoiceRowHtml(S, c, lv, gm, opts, false);
   }
   return out ? `<div class="growth-core-choices">${out}</div>` : '';
+}
+// ── 옛 효과표에만 있는 재주 선택(코어가 묻지 않는 것) ──
+function _legacyFeatChoiceInfo(featType, lv, value) {
+  if (typeof _getFeatEffectsDef !== 'function' || typeof featSlug !== 'function') return null;
+  const slug = featSlug(value); if (!slug) return null;
+  const def = _getFeatEffectsDef(slug); const ch = def && def.choice; if (!ch) return null;
+  const isDomain = ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain';
+  if (!(ch.type === 'skill' || isDomain || (ch.type === 'custom' && ch.options && ch.options.length))) return null;   // 선택지 없는 목록(무기 숙련·선호 지형 등 아직 자동화하지 않은 것)은 칸을 만들지 않는다
+  const rec = (state.feats[featType] || []).find(f => f && f.level === lv && featSlug(f) === slug); if (!rec) return null;
+  let options = [];
+  if (isDomain) {
+    const deity = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
+    let ds = (deity && Array.isArray(deity.domains)) ? deity.domains.slice() : [];
+    if (ch.id === 'cho-advanced-domain') { const ini = new Set(); Object.values(state.feats).flat().forEach(f => { if (f && featSlug(f) === 'domain-initiate' && f.choice) ini.add(f.choice); }); ds = ds.filter(x => ini.has(x)); }
+    options = ds.map(x => { const d = (typeof DOMAIN_DB !== 'undefined') ? DOMAIN_DB[x] : null; return { id: x, name: (d && d.name) || x, nameEn: (d && d.name_en) || '', desc: () => _coreOptionDesc({ value: x }) }; });
+  } else if (ch.type === 'custom') {
+    options = ch.options.map(o => ({ id: o.id, name: o.name, desc: o.desc || '' }));
+  } else {
+    const minRank = (ch.filter && ch.filter.min_rank) || 0;
+    options = ((typeof SKILLS !== 'undefined') ? SKILLS.filter(x => !x.isLore) : []).filter(x => !minRank || x.id === rec.choice || parseInt((document.getElementById('sk-prof-' + x.id) || {}).value || 0) >= minRank).map(x => ({ id: x.id, name: x.name, nameEn: x.en || '' }));
+  }
+  return { slug, ch, rec, options, name: (typeof getFeat === 'function' && getFeat(slug) ? getFeat(slug).name_ko : null) || String(value).split(' (')[0] };
+}
+function _legacyFeatChoiceRowHtml(lv, featType, value) {
+  const x = _legacyFeatChoiceInfo(featType, lv, value); if (!x) return '';
+  const cur = x.rec.choice ? x.options.find(o => o.id === x.rec.choice) : null;
+  const label = x.ch.label || '선택';
+  const args = `'${featType}',${lv},'${String(value).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;')}'`;
+  if (!x.options.length) return _growthSlotSkeleton({ value: '', onclick: '', icon: '🧩', label, bodyExtra: '<div class="growth-slot-note">고를 수 있는 것이 없습니다 — 앞선 선택을 먼저 하세요</div>' }).replace('class="growth-slot ', 'class="growth-slot growth-slot-off growth-slot-child ');
+  return _growthFieldHTML('🧩', label, cur ? cur.name : (x.rec.choice || ''), false, `openLegacyFeatChoicePicker(${args})`, x.rec.choice ? `_setLegacyFeatChoice(${args},'')` : null).replace('class="growth-slot ', 'class="growth-slot growth-slot-child ');
+}
+function openLegacyFeatChoicePicker(featType, lv, value) {
+  const x = _legacyFeatChoiceInfo(featType, lv, value); if (!x || !x.options.length) return;
+  const hasDesc = x.options.some(o => o.desc);
+  _openChoicePicker({ title: x.name + ' · ' + (x.ch.label || '선택'), modalType: 'choice-pick', hint: x.ch.label || '', direct: !hasDesc,
+    options: x.options, current: x.rec.choice || null, onSelect: id => { closeModal(); _setLegacyFeatChoice(featType, lv, value, id); } });
+}
+function _setLegacyFeatChoice(featType, lv, value, id) {
+  const slug = featSlug(value);
+  const rec = (state.feats[featType] || []).find(f => f && f.level === lv && featSlug(f) === slug); if (!rec) return;
+  if (id) rec.choice = id; else delete rec.choice;
+  if (typeof recalcAll === 'function') recalcAll();
+}
+// 코어 선택 칸에서 고른 값을 옛 효과표가 읽는 재주 기록(choice)에도 적는다 — 기술 훈련 칸·지식 목록 등 옛 경로가 같은 값을 보게.
+function _syncLegacyFeatChoice(S, c, o, text, cleared) {
+  if (!c.slot || typeof featSlug !== 'function' || typeof _getFeatEffectsDef !== 'function') return;
+  if (S.choices.find(x => x.key === c.key) !== c) return;   // 옛 값은 그 재주의 첫 선택 하나에만 대응한다
+  const lv = +String(c.slot).split('-').pop();
+  const rec = Object.values(state.feats || {}).flat().find(f => f && f.level === lv && featSlug(f) === c.item); if (!rec) return;
+  const def = _getFeatEffectsDef(c.item); const ch = def && def.choice; if (!ch) return;
+  if (cleared) { delete rec.choice; return; }
+  if (ch.type === 'lore') { if (text != null) rec.choice = text; return; }
+  if (!o) return;
+  const n = x => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s_-]+/g, '');
+  const keys = [(o.value && typeof o.value === 'object') ? o.value.slug : o.value, o.slug, o.label].filter(x => x != null).map(n);
+  let cands = null;
+  if (ch.id === 'cho-domain-initiate' || ch.id === 'cho-advanced-domain') { if (typeof o.value === 'string') rec.choice = o.value; return; }
+  if (ch.type === 'skill') cands = ((typeof SKILLS !== 'undefined') ? SKILLS.filter(x => !x.isLore) : []).map(x => ({ id: x.id, name: x.name, en: x.en }));
+  else if (ch.type === 'custom' && ch.options) cands = ch.options.map(x => ({ id: x.id, name: x.name }));
+  else if (/^(feat_pick|ancestry_pick|weapon_pick|spell_cantrip|spell_rank)$/.test(ch.type)) { if (o.slug) rec.choice = o.slug; return; }   // 옛 값도 그 항목의 slug
+  else return;   // 여러 개 고르기: 옛 값의 꼴이 달라 건드리지 않는다
+  const hit = cands.find(x => keys.includes(n(x.id))) || cands.find(x => keys.includes(n(x.name)) || (x.en && keys.includes(n(x.en))));
+  if (hit) rec.choice = hit.id; else delete rec.choice;
 }
 // 선택지 설명: 그 선택지가 가리키는 항목(재주·주문·신격…)의 본문
 function _choiceDescHtml(html) {
@@ -1666,9 +1813,9 @@ function _onCoreChoice(index, val, isText) {
   const c = S && S.choices[index]; if (!c) return;
   if (!state.coreChoices) state.coreChoices = {};
   const m = state.coreChoices[c.key] || (state.coreChoices[c.key] = {});
-  if (val === '' || val == null) delete m[c.flag];
-  else if (isText) m[c.flag] = String(val).trim();
-  else { const opts = PFCore.optionsFor(S, index) || []; const o = opts[+val]; if (!o) return; m[c.flag] = o.value; }
+  if (val === '' || val == null) { delete m[c.flag]; _syncLegacyFeatChoice(S, c, null, null, true); }
+  else if (isText) { m[c.flag] = String(val).trim(); _syncLegacyFeatChoice(S, c, null, m[c.flag], false); }
+  else { const opts = PFCore.optionsFor(S, index) || []; const o = opts[+val]; if (!o) return; m[c.flag] = o.value; _syncLegacyFeatChoice(S, c, o, null, false); }
   if (!Object.keys(m).length) delete state.coreChoices[c.key];
   if (typeof recalcAll === 'function') recalcAll();   // 다시 계산 + 성장 계획 다시 그림 + 저장
 }
@@ -1687,6 +1834,7 @@ function renderGrowthPlan() {
   const curLevel = getLevel();
   let html = '';
   _gcfChoiceShown = new Set();
+  _gcfSlotShown = new Set();
   try {
 
   // ── Core Build section (above level progression) ──
@@ -1872,21 +2020,25 @@ function renderGrowthPlan() {
     // Ancestry Feat (혈통 선택 시에만)
     if (plan.ancestryFeat && state.selectedAncestry) {
       html += growthFeatSlotHTML(lv, 'ancestryFeat', '🧬', '혈통 재주 Ancestry Feat', 'ancestry', g.ancestryFeat);
+      html += _growthFeatSlotChoicesHtml(lv, 'ancestryFeat', 'ancestry', g.ancestryFeat, gm);
     }
 
     // Class Feat (클래스 선택 시에만)
     if (plan.classFeat && state.selectedClass) {
       html += growthFeatSlotHTML(lv, 'classFeat', '⚔', '클래스 재주 Class Feat', 'class', g.classFeat);
+      html += _growthFeatSlotChoicesHtml(lv, 'classFeat', 'class', g.classFeat, gm);
     }
 
     // General Feat
     if (plan.generalFeat) {
       html += growthFeatSlotHTML(lv, 'generalFeat', '🔧', '일반 재주 General Feat', 'general', g.generalFeat);
+      html += _growthFeatSlotChoicesHtml(lv, 'generalFeat', 'general', g.generalFeat, gm);
     }
 
     // Skill Feat
     if (plan.skillFeat) {
       html += growthFeatSlotHTML(lv, 'skillFeat', '📚', '기술 재주 Skill Feat', 'skill', g.skillFeat);
+      html += _growthFeatSlotChoicesHtml(lv, 'skillFeat', 'skill', g.skillFeat, gm);
     }
 
     // 주문은 주문 탭에서 준비(전 시전자 클레릭식, v0.299). 빌더 시그니처 카드(즉흥 전용)는 폐지.
@@ -1966,7 +2118,7 @@ function openDeitySkillInfo() {
   document.getElementById('modal-title').textContent = '신격 기술';
   const searchEl = document.getElementById('modal-search'); if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
   modalType = 'info';
   const body = has
     ? `<p>클레릭은 <b>신격이 정한 기술</b>에 자동으로 숙련됩니다 — 직접 고르는 항목이 아닙니다.</p>
@@ -1979,13 +2131,13 @@ function openDeitySkillInfo() {
     <button onclick="closeModal();openDeityPicker();" style="margin-top:14px;width:100%;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">${btnLabel}</button></div>`;
   if (window.innerWidth <= 900) {
     document.getElementById('modal-options').innerHTML = html;
-    const listEl = document.querySelector('.modal-list'); if (listEl) listEl.style.display = '';
+    const listEl = document.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
     const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = '';
   } else {
-    const listEl = document.querySelector('.modal-list'); if (listEl) listEl.style.display = 'none';
+    const listEl = document.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = 'none';
     const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = html;
   }
-  const footer = document.querySelector('.modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  const footer = document.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
 }
 // Pathbuilder식 선택박스(신격/신성원천/교리/성별화) — 유산·재주 슬롯과 동일 골격 공유(원칙#1:
 //   레이블을 박스 안(growth-slot-label)에 넣고 마진도 통일 → 헤더가 박스 밖에 뜨거나 아래 슬롯과 붙던 문제 해소).
@@ -2202,7 +2354,7 @@ function growthPickSkillTrainingMulti() {
   if (searchEl) { searchEl.style.display = 'none'; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
   modalType = 'skill-multi';
   modalSelected = null;
@@ -2248,7 +2400,7 @@ function growthPickSkillTrainingMulti() {
     container.appendChild(row);
   });
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
 }
 
@@ -2282,7 +2434,7 @@ function growthPickSkillIncrease(lv) {
   if (searchEl) { searchEl.style.display = 'none'; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
   modalType = 'skill-multi';   // 완료 버튼=닫기(confirmModal 공용). 검색 숨김이라 타입 재사용 안전.
   modalSelected = null;
@@ -2317,7 +2469,7 @@ function growthPickSkillIncrease(lv) {
     container.appendChild(row);
   });
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
 }
 
@@ -3076,7 +3228,7 @@ function openMemorizeModal() {
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   // 모달 푸터의 확인 버튼으로 스코프 (기어 메뉴의 .btn-confirm을 잘못 잡던 버그 수정)
-  const confirmBtn = document.querySelector('.modal-footer .btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .modal-footer .btn-confirm');
   if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '준비 완료'; }
 
   _memorizeActiveSlot = null;
@@ -3089,7 +3241,7 @@ function openMemorizeModal() {
   _renderMemorizeSlots();
   _renderMemorizeDetail();
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
 }
 
@@ -3420,7 +3572,7 @@ function openModal(type, ctx) {
   }
 
   // 초기 선택 UI가 있는 타입은 footer 숨김 (자체 확인 버튼 사용)
-  const footer = document.querySelector('.modal-footer');
+  const footer = document.querySelector('#modal-overlay .modal-footer');
   if (footer) footer.style.display = ['class','ancestry','background'].includes(type) ? 'none' : '';
 
   // 미준비: 로딩 안내만 표시하고 종료(준비되면 위 게이트가 재오픈해 정상 렌더)
@@ -4479,6 +4631,15 @@ function _buildFeatModalChoiceUI(item) {
   const skills = (typeof SKILLS !== 'undefined') ? SKILLS.filter(s => !s.isLore) : [];
   const existing = _existingFeatChoiceForModal(item);
   _modalChoices = { type: 'feat', featChoiceType: ch.type, featChoice: existing || '' };
+  // 하나를 고르는 선택(기술·영역·지식·목록)은 창 안에서 묻지 않는다 — 재주를 고르면 빌더의 재주 칸 바로 아래에 선택 칸이 생긴다.
+  //   (같은 재주를 다시 고를 때는 이미 고른 값을 그대로 이어 준다)
+  if (ch.type === 'lore' || ch.type === 'skill' || isDomainChoice || (ch.type === 'custom' && ch.options)) {
+    const _slug = item.id || (typeof featSlug === 'function' ? featSlug(item.name_ko || item.name || '') : '');
+    let _core = _slug === 'additional-lore';
+    try { const d = (typeof PF2eData !== 'undefined') ? PF2eData.ref('feats', _slug) : null; if (d && (d.system.rules || []).some(r => r.key === 'ChoiceSet')) _core = true; } catch (e) {}
+    if (!_core && ch.type === 'custom' && !isDomainChoice && !(ch.options || []).length) return '';   // 고를 것이 없는 목록
+    return `<div class="feat-choice-note">📋 ${ch.label || '선택'} — 재주를 고르면 재주 칸 바로 아래에서 고릅니다.</div>`;
+  }
 
   let inner = '', note = '비워 두면 나중에 재주 탭에서 입력할 수 있습니다.';
   if (isDomainChoice) {
@@ -4523,7 +4684,7 @@ function _buildFeatModalChoiceUI(item) {
     const fid = ch.fixedSkill || '';
     _modalChoices.featChoice = fid;
     const fname = (skills.find(s => s.id === fid) || {}).name || fid;
-    inner = `<select disabled style="${_selStyle}opacity:0.6;"><option selected>${fname}</option></select>`;
+    inner = `<div style="font-size:12px;">${fname}</div>`;
     note = '';
   } else if (ch.type === 'skill' || (ch.type === 'custom' && ch.options)) {
     const minRank = (ch.type === 'skill' && ch.filter && ch.filter.min_rank) || 0;
@@ -6294,9 +6455,9 @@ function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
-  const closeBtn = overlay.querySelector('.modal-close');
+  const closeBtn = overlay.querySelector('#modal-overlay .modal-close');
   const closeBtnM = document.getElementById('modal-close-m');
-  const footer = overlay.querySelector('.modal-footer');
+  const footer = overlay.querySelector('#modal-overlay .modal-footer');
   if (closeBtn) closeBtn.style.display = '';
   if (closeBtnM) closeBtnM.style.display = '';
   if (footer) footer.style.display = '';
@@ -6319,13 +6480,13 @@ function closeModal() {
   growthPendingKey = null;
   growthPendingFeatType = null;
   _spellSlotPending = null;
-  const confirmBtn = overlay.querySelector('.btn-confirm');
+  const confirmBtn = overlay.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = '';
   // Restore modal size
-  const modalEl = overlay.querySelector('.modal');
+  const modalEl = overlay.querySelector('#modal-overlay .modal');
   if (modalEl) { modalEl.style.maxWidth = ''; modalEl.style.height = ''; }
   // Restore list/detail to default state
-  const listEl = overlay.querySelector('.modal-list');
+  const listEl = overlay.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detailEl = document.getElementById('modal-detail');
   if (detailEl) { detailEl.style.display = ''; detailEl.innerHTML = '<div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div>'; }
@@ -6341,7 +6502,7 @@ function closeModal() {
 document.getElementById('modal-overlay').addEventListener('click', function(e) {
   if (e.target === this) {
     // 필수 선택 모달이면 닫지 않음 (footer가 숨겨진 상태 = 닫기 불가)
-    const footer = document.querySelector('.modal-footer');
+    const footer = document.querySelector('#modal-overlay .modal-footer');
     if (footer && footer.style.display === 'none') return;
     closeModal();
   }
@@ -6708,9 +6869,9 @@ function _coreTogglesHtml() {
     let sub = '';
     if (picks.length && (t.always || t.on)) {
       if (picks.length === 1 && !t.always) sub = `<div class="action-summary">${esc(picks[0].label)}</div>`;
-      else sub = `<select class="tg-sub" onclick="event.stopPropagation()" onchange="event.stopPropagation();_onCoreToggleSub('${opt}', this.value)">`
+      else sub = _chipSel(`<select class="tg-sub" onchange="_onCoreToggleSub('${opt}', this.value)">`
         + (t.always ? '<option value="">— 선택 —</option>' : '')
-        + picks.map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('') + `</select>`;
+        + picks.map(o => `<option value="${esc(o.value)}"${o.value === t.sub ? ' selected' : ''}>${esc(o.label)}</option>`).join('') + `</select>`, { block: true });
     }
     const second = t.label !== t.itemName ? `<div class="action-name-en">${esc(t.itemName)}</div>` : '';
     const click = t.always ? '' : ` onclick="_onCoreToggle('${opt}')"`;

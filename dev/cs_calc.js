@@ -656,7 +656,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.349').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.350').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1380,7 +1380,7 @@ function showInfo(type, name) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   document.getElementById('modal-title').textContent = titleMap[type] || '정보';
   modalType = 'info';
@@ -1390,7 +1390,7 @@ function showInfo(type, name) {
     const listItems = document.getElementById('modal-options');
     if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true)}</div>`;
   } else {
-    const listEl = document.querySelector('.modal-list');
+    const listEl = document.querySelector('#modal-overlay .modal-list');
     if (listEl) listEl.style.display = 'none';
     showItemDetail(item);
   }
@@ -1730,7 +1730,7 @@ function _boostSelectRow(key, idx, opts, cur, excluded) {
   })).join('');
   return `<div class="boost-pb-row">
     <span class="boost-plus"></span>
-    <select class="boost-pb-select" onchange="_onBoostSelect('${key}',${idx},this.value)">${options}</select></div>`;
+    ${_chipSel(`<select class="boost-pb-select" onchange="_onBoostSelect('${key}',${idx},this.value)">${options}</select>`, { block: true })}</div>`;
 }
 // 자유 증강 섹션 (체크박스 그리드 + 남은 개수 카운터)
 function _boostFreeSection(reqLv, key, ATTRS) {

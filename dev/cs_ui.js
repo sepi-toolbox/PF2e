@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.349').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.350').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -301,7 +301,7 @@ function openArmorBrowse() {
   if (!tabContainer) {
     tabContainer = document.createElement('div');
     tabContainer.id = 'equip-tab-container';
-    // ⚠ document.querySelector('.modal') 금지(다중 .modal) — #modal-body의 실제 부모(메인 모달)에 삽입.
+    // ⚠ document.querySelector('#modal-overlay .modal') 금지(다중 .modal) — #modal-body의 실제 부모(메인 모달)에 삽입.
     const modalBody = document.getElementById('modal-body');
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.349')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.350')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -536,7 +536,7 @@ function _renderArmorOpt() {
         ${field('재질', matLabel, 'material')}
         <div class="aopt-row">
           <span class="aopt-label">부피 오버라이드</span>
-          <select class="aopt-select" onchange="_aoptSetBulk(this.value)">${bulkOpts}</select>
+          ${_chipSel(`<select class="aopt-select" onchange="_aoptSetBulk(this.value)">${bulkOpts}</select>`)}
         </div>
       </div>
       ${desc ? `<div class="aopt-desc">${desc}</div>` : ''}
@@ -1565,19 +1565,18 @@ function _renderEquipRow(list, e, i, hasContainers) {
   const isTwoOnly = e._type === 'weapon' && e._data && e._data.hands === 2;
   const HOLD_LABEL = { carried:'휴대', stowed:'보관', one:'한손', two:'양손', worn:'착용', dropped:'떨어뜨림' };
 
-  let holdSelectHtml = `<select class="equip-hold-select${(hm==='one'||hm==='two'||hm==='worn')?' active':''}" onchange="event.stopPropagation();changeHoldMode(${i},this.value)">
+  let holdSelectHtml = _chipSel(`<select class="equip-hold-select${(hm==='one'||hm==='two'||hm==='worn')?' active':''}" onchange="changeHoldMode(${i},this.value)">
     <option value="carried"${hm==='carried'?' selected':''}>휴대</option>
     <option value="stowed"${hm==='stowed'?' selected':''}>보관</option>
     ${!isTwoOnly ? `<option value="one"${hm==='one'?' selected':''}>한손 들기</option>` : ''}
     <option value="two"${hm==='two'?' selected':''}>두손 들기</option>
     ${isArmor ? `<option value="worn"${hm==='worn'?' selected':''}>장착</option>` : ''}
     <option value="dropped"${hm==='dropped'?' selected':''}>떨구기</option>
-  </select>`;
+  </select>`);
 
-  const moveHtml = hasContainers ? `<span class="move-wrap"><select onchange="event.stopPropagation();if(this.value!=='')moveToContainer(${i},parseInt(this.value));this.value=''">
-      <option value=""></option>
-      ${state.containers.map((c,ci) => `<option value="${ci}">${c.name}</option>`).join('')}
-    </select></span>` : '';
+  const moveHtml = hasContainers ? _chipSel(`<select onchange="if(this.value!=='')moveToContainer(${i},parseInt(this.value));this.value=''">
+      ${state.containers.map((c,ci) => `<option value="${ci}">${c.name}에 넣기</option>`).join('')}
+    </select>`, { icon: '⇥', cls: 'chip-sel-move' }) : '';
 
   const iconHtml = iconImg('equipment', e) || '<span class="equip-fig-ph">▫</span>';
 
@@ -1899,13 +1898,13 @@ function addContainer() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('.modal');
+  const modalEl = document.querySelector('#modal-overlay .modal');
   if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
 
   const container = document.getElementById('modal-options');
@@ -2014,11 +2013,10 @@ function renderContainers() {
           <button class="qty-btn" onclick="event.stopPropagation();changeContainerQty(${ci},${ii},1)">+</button>
         </span>
         <span style="width:28px;text-align:center;">
-          <span class="move-wrap"><select onchange="if(this.value!=='')moveFromContainer(${ci},${ii},this.value);this.value=''">
-            <option value=""></option>
-            <option value="main">\uBA54\uC778</option>
-            ${state.containers.map((cc,cci) => cci !== ci ? `<option value="${cci}">${cc.name}</option>` : '').join('')}
-          </select></span>
+          ${_chipSel(`<select onchange="if(this.value!=='')moveFromContainer(${ci},${ii},this.value);this.value=''">
+            <option value="main">꺼내기 (인벤토리로)</option>
+            ${state.containers.map((cc,cci) => cci !== ci ? `<option value="${cci}">${cc.name}에 넣기</option>` : '').join('')}
+          </select>`, { icon: '⇥', cls: 'chip-sel-move' })}
         </span>
       </div>`;
     });
@@ -2122,12 +2120,12 @@ function addLanguage() {
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
   modalType = 'skill-multi'; // 완료 버튼으로 닫기 위해 skill-multi 사용
   modalSelected = null;
 
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = `<div class="modal-detail-empty">${maxLangs}개의 언어를 선택하세요.</div>`;
@@ -2343,18 +2341,18 @@ function openBonusSpellsModal() {
   document.getElementById('modal-title').textContent = `${clsName} 보너스 주문`.trim();
   const searchEl = document.getElementById('modal-search'); if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
   modalType = 'bonus-spells';
   let rows = '';
   for (let r = 0; r <= maxRank; r++) {
     const cur = state.bonusSpellSlots[r] || 0;
     const label = r === 0 ? '캔트립 (랭크 0)' : `${r}랭크 주문`;
     const opts = [0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === cur ? 'selected' : ''}>+${n}</option>`).join('');
-    rows += `<div class="bonus-spell-row"><div class="bonus-spell-label">${label}</div><select class="bonus-spell-sel" onchange="_onBonusSpellChange(${r},this.value)">${opts}</select></div>`;
+    rows += `<div class="bonus-spell-row"><div class="bonus-spell-label">${label}</div>${_chipSel(`<select class="bonus-spell-sel" onchange="_onBonusSpellChange(${r},this.value)">${opts}</select>`)}</div>`;
   }
   document.getElementById('modal-options').innerHTML = `<div class="bonus-spell-list">${rows}</div>`;
   const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = '<div class="modal-detail-empty">랭크별로 추가 주문 슬롯 수를 정합니다(재주·아이템 등으로 얻은 보너스).</div>';
-  const listEl = document.querySelector('.modal-list'); if (listEl) listEl.style.display = '';
+  const listEl = document.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
   const footer = document.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
 }
 function _onBonusSpellChange(r, val) {
@@ -3406,7 +3404,7 @@ function _renderLearnSpellsModal() {
   // 인라인 아코디언 방식 — 우측 상세 패널 숨기고 목록을 전체폭으로 (closeModal이 초기화)
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
 
   _refreshLearnSpellsList();
@@ -3728,7 +3726,7 @@ function openEquipBrowse() {
   if (!tabContainer) {
     tabContainer = document.createElement('div');
     tabContainer.id = 'equip-tab-container';
-    // ⚠ querySelector('.modal') 금지(다중 .modal) — #modal-body의 실제 부모에 삽입.
+    // ⚠ querySelector('#modal-overlay .modal') 금지(다중 .modal) — #modal-body의 실제 부모에 삽입.
     const modalBody = document.getElementById('modal-body');
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
@@ -3960,7 +3958,7 @@ function openWeaponBrowse() {
   if (!tabContainer) {
     tabContainer = document.createElement('div');
     tabContainer.id = 'equip-tab-container';
-    // ⚠ document.querySelector('.modal')은 페이지에 여러 .modal(지식 모달 등)이 있어 엉뚱한 걸 잡음 →
+    // ⚠ document.querySelector('#modal-overlay .modal')은 페이지에 여러 .modal(지식 모달 등)이 있어 엉뚱한 걸 잡음 →
     //   #modal-body의 실제 부모(메인 모달)에 삽입해야 insertBefore가 안전.
     const modalBody = document.getElementById('modal-body');
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
@@ -4250,7 +4248,7 @@ function _hideCustomEquipForm() {
   if (container) container.style.display = 'none';
   const body = document.getElementById('modal-body');
   if (!body) return;
-  const list = body.querySelector('.modal-list');
+  const list = body.querySelector('#modal-overlay .modal-list');
   const detail = body.querySelector('.modal-detail');
   if (list) list.style.display = '';
   if (detail) detail.style.display = '';
@@ -4336,7 +4334,7 @@ function _renderCustomEquipForm() {
   if (!body) return;
 
   // modal-list, modal-detail 숨기기
-  const list = body.querySelector('.modal-list');
+  const list = body.querySelector('#modal-overlay .modal-list');
   const detail = body.querySelector('.modal-detail');
   if (list) list.style.display = 'none';
   if (detail) detail.style.display = 'none';
@@ -4685,14 +4683,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.349').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.350').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.349').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.350').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -4711,9 +4709,9 @@ function addPet() {
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">동물을 선택하면 상세 정보가 표시됩니다.</div>'; }
@@ -4822,9 +4820,9 @@ function editPet(i) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) listEl.style.display = '';
   const detail = document.getElementById('modal-detail');
   if (detail) detail.innerHTML = '';
@@ -4897,13 +4895,13 @@ function openPetHpModal(i) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('.modal');
+  const modalEl = document.querySelector('#modal-overlay .modal');
   if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
 
   const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
@@ -5102,9 +5100,9 @@ function openPetBarding(i) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">마갑을 선택하면 상세 정보가 표시됩니다.</div>'; }
@@ -5224,15 +5222,15 @@ function openPetSkills(i) {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   modalSelected = null;
   // 리스트만 표시, 디테일 숨김, 모달 축소
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('.modal');
+  const modalEl = document.querySelector('#modal-overlay .modal');
   if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '400px'; modalEl.style.height = '70vh'; }
 
   renderPetSkillList(i);
@@ -5280,10 +5278,10 @@ function openPetConditions(i) {
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
   // PC: 리스트+디테일 모두 표시
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">상태이상을 선택하면 상세 정보가 표시됩니다.</div>'; }
@@ -5440,13 +5438,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.349'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.349'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.350'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.350'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.349'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.350'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
@@ -5484,9 +5482,9 @@ function addFamiliar() {
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
   const detail = document.getElementById('modal-detail');
   if (detail) detail.style.display = 'none';
@@ -5583,10 +5581,10 @@ function openFamiliarAbilities(petIdx) {
   if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('.btn-confirm');
+  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
   if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
   modalSelected = null;
-  const listEl = document.querySelector('.modal-list');
+  const listEl = document.querySelector('#modal-overlay .modal-list');
   if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">능력을 선택하면 상세 정보가 표시됩니다.</div>'; }
