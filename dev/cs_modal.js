@@ -194,93 +194,8 @@ function applyRest() {
   closeModal();
 }
 
-function openConditionModal() {
-  if (window.innerWidth > 900) return DesktopGear.conditions();
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'condition-pick';
-  document.getElementById('modal-title').textContent = '상태이상 추가';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  // footer: 닫기만
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  // PC: 리스트+디테일 모두 표시
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">상태이상을 선택하면 상세 정보가 표시됩니다.</div>'; }
-
-  renderConditionList();
-}
-
-function renderConditionList() {
-  if (document.getElementById('modal-overlay')?.classList.contains('pc-conditions')) return DesktopGear.render();
-  const q = document.getElementById('modal-search')?.value?.toLowerCase() || '';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-
-  CONDITIONS_DATA.forEach(c => {
-    if (c.id === 'broken') return; // 장비 상태이므로 제외
-    if (c.class_only && !(state.selectedClass && state.selectedClass.id === c.class_only)) return;  // 클래스 전용(저주에 묶인=오라클)
-    if (q && !c.name.includes(q) && !c.en.toLowerCase().includes(q)) return;
-    const row = document.createElement('div');
-    row.className = 'opt-row';
-    row.style.cursor = 'pointer';
-    const current = state.conditions[c.name] || 0;
-    const isActive = c.valued ? current > 0 : current;
-    row.innerHTML = `
-      <div class="opt-row-icon" style="${isActive ? 'background:var(--red-bg);color:var(--red-light);' : ''}">${isActive ? '⚠' : '◻'}</div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${c.name} <span style="color:var(--text2);font-size:10px;">${c.en}</span></div>
-        <div style="font-size:10px;color:var(--text2);margin-top:2px;">${c.desc.substring(0, 60)}...</div>
-      </div>
-      ${isActive ? '<span style="color:var(--red-light);font-size:11px;font-weight:600;">' + (c.valued ? current : '활성') + '</span>' : ''}`;
-    row.onclick = () => {
-      const curVal = state.conditions[c.name] || 0;
-      const statusText = c.valued ? `현재 수치: ${curVal}` + (c.max ? ` / ${c.max}` : '') : (curVal ? '활성' : '비활성');
-      const btnHtml = `<div style="display:flex;gap:6px;margin-top:12px;">
-        <button onclick="event.stopPropagation();toggleCondFromModal('${c.name}',1)" style="flex:1;padding:8px;background:var(--red-bg);color:var(--red-light);border:1px solid var(--red);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '+1 증가' : '적용'}</button>
-        <button onclick="event.stopPropagation();toggleCondFromModal('${c.name}',-1)" style="flex:1;padding:8px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '-1 감소' : '해제'}</button>
-      </div>`;
-
-      if (window.innerWidth > 900) {
-        // PC: 디테일 패인에 표시
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        const detail = document.getElementById('modal-detail');
-        if (detail) {
-          detail.innerHTML = `<div class="modal-detail-title">${c.name}</div><div class="modal-detail-en">${c.en}</div>
-            <div style="font-size:11px;color:var(--red-light);margin:8px 0;">${statusText}</div>
-            <div class="modal-detail-desc">${c.desc}</div>${btnHtml}`;
-        }
-      } else {
-        // 모바일: 아코디언
-        const existing = row.nextElementSibling;
-        if (existing && existing.classList.contains('opt-row-detail') && existing.classList.contains('open')) {
-          existing.classList.remove('open'); row.classList.remove('expanded'); return;
-        }
-        document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-        document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
-        row.classList.add('expanded');
-        let detailDiv = row.nextElementSibling;
-        if (!detailDiv || !detailDiv.classList.contains('opt-row-detail')) {
-          detailDiv = document.createElement('div'); detailDiv.className = 'opt-row-detail'; row.after(detailDiv);
-        }
-        detailDiv.innerHTML = `<div style="font-size:12px;line-height:1.6;margin-bottom:8px;">${c.desc}</div>
-          <div style="font-size:11px;color:var(--red-light);margin-bottom:8px;">${statusText}</div>${btnHtml}`;
-        detailDiv.classList.add('open');
-      }
-    };
-    container.appendChild(row);
-  });
-
-
-}
+function openConditionModal() { DesktopGear.conditions(); }
+function renderConditionList() { DesktopGear.render(); }
 
 function openResetModal() {
   const overlay = document.getElementById('modal-overlay');
@@ -593,42 +508,6 @@ function applyShieldSet() {
   const max = parseInt(document.getElementById('shield-hp')?.value)||0;
   document.getElementById('shield-hp-cur').value = Math.min(max, Math.max(0, val));
   updateShieldGauge(); save(); closeModal();
-}
-
-let _lastCondName = null;
-
-function toggleCondFromModal(name, dir) {
-  const cdata = CONDITIONS_DATA.find(c => c.name === name);
-  if (!cdata) return;
-  if (cdata.auto) return; // 자동 관리 상태이상은 수동 변경 불가
-  if (cdata.valued) {
-    let cur = state.conditions[name] || 0;
-    cur = dir > 0 ? Math.min(cur + 1, cdata.max || 99) : Math.max(cur - 1, 0);
-    state.conditions[name] = cur;
-  } else {
-    state.conditions[name] = dir > 0 ? 1 : 0;
-  }
-  _lastCondName = name;
-  buildConditions();
-  recalcAll();
-  save();
-  renderConditionList();
-  // PC: 디테일 패인 즉시 갱신
-  if (window.innerWidth > 900) {
-    const c = cdata;
-    const curVal = state.conditions[c.name] || 0;
-    const statusText = c.valued ? `현재 수치: ${curVal}` + (c.max ? ` / ${c.max}` : '') : (curVal ? '활성' : '비활성');
-    const btnHtml = `<div style="display:flex;gap:6px;margin-top:12px;">
-      <button onclick="event.stopPropagation();toggleCondFromModal('${c.name}',1)" style="flex:1;padding:8px;background:var(--red-bg);color:var(--red-light);border:1px solid var(--red);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '+1 증가' : '적용'}</button>
-      <button onclick="event.stopPropagation();toggleCondFromModal('${c.name}',-1)" style="flex:1;padding:8px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '-1 감소' : '해제'}</button>
-    </div>`;
-    const detail = document.getElementById('modal-detail');
-    if (detail) {
-      detail.innerHTML = `<div class="modal-detail-title">${c.name}</div><div class="modal-detail-en">${c.en}</div>
-        <div style="font-size:11px;color:var(--red-light);margin:8px 0;">${statusText}</div>
-        <div class="modal-detail-desc">${c.desc}</div>${btnHtml}`;
-    }
-  }
 }
 
 // ═══════════════════════════════════════════════
@@ -4379,7 +4258,7 @@ function selectOption(item, row) {
       if (typeof _restoreInitialChoicesUI === 'function') setTimeout(_restoreInitialChoicesUI, 0);
       // Confirm button for non-equip modals (초기 선택 UI가 있으면 자체 버튼 사용)
       const hasInitChoices = document.getElementById('modal-confirm-choice');
-      if (!hasInitChoices && modalType !== 'feat' && modalType !== 'equip-browse' && modalType !== 'deity-pick' && modalType !== 'sanct-pick' && modalType !== 'font-pick') {
+      if (!hasInitChoices && modalType !== 'feat' && modalType !== 'formula-pick' && modalType !== 'equip-browse' && modalType !== 'deity-pick' && modalType !== 'sanct-pick' && modalType !== 'font-pick') {
         const confirmBtn = document.createElement('button');
         confirmBtn.textContent = '선택';
         confirmBtn.style.cssText = 'width:100%;margin-top:8px;padding:10px;background:var(--accent);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;';
@@ -6411,6 +6290,7 @@ function closeModal() {
   //    페이지에 .modal/.modal-footer/.modal-close/.btn-confirm이 여러 개(#lore-modal이 DOM상 #modal-overlay보다 먼저)라
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
+  overlay.querySelector('#pc-max-level')?.remove();
   overlay.classList.remove('feat-picker','pc-gear-picker','pc-conditions');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)

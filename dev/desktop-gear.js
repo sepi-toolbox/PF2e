@@ -1,6 +1,7 @@
-// PC 장비와 상태이상은 공용 모달에서 목록과 설명을 따로 보여 준다.
+// 공용 장비·상태이상 선택창. PC는 좌우 분할, 모바일은 선택한 행 아래에 설명을 펼친다.
 // 목록에서 고르는 동안에는 캐릭터에 쓰지 않는다.
 const DesktopGear = (() => {
+  const mobile = () => window.innerWidth <= 900;
   const el = id => document.getElementById(id);
   const overlay = el('modal-overlay');
   const options = el('modal-options');
@@ -39,18 +40,45 @@ const DesktopGear = (() => {
     a.rel = 'noopener noreferrer';
     footer.append(a);
   }
-  function resetSelection() {
+  function resetSelection(keepScroll = false) {
+    options.querySelector('.mobile-choice')?.remove();
+    const prev = options.querySelector('.selected');
+    prev?.classList.remove('selected');
+    prev?.setAttribute('aria-expanded','false');
+    for (const b of footer.querySelectorAll('.gear-action')) b.disabled = true;
     condition = modalSelected = null;
     detail.replaceChildren();
-    options.scrollTop = detail.scrollTop = 0;
+    if (!keepScroll) options.scrollTop = detail.scrollTop = 0;
     reference(null);
     if (el('pc-apply')) el('pc-apply').disabled = true;
   }
   function select(row, name) {
-    options.querySelector('.selected')?.classList.remove('selected');
+    const collapse = mobile() && row.classList.contains('selected');
+    resetSelection(true);
+    if (collapse) return false;
+    for (const b of footer.querySelectorAll('.gear-action')) b.disabled = false;
+    if (mobile()) {
+      row.setAttribute('aria-expanded','true');
+      overlay.querySelector('input:focus')?.blur();
+    }
     row.classList.add('selected');
     detail.scrollTop = 0;
     reference(name);
+    return true;
+  }
+  function expand(row) {
+    if (!mobile()) return;
+    const preview = document.createElement('div');
+    preview.className = 'mobile-choice';
+    detail.querySelector('.equip-give-buy')?.remove();
+    preview.append(...detail.children);
+    row.after(preview);
+    reveal(row,preview);
+  }
+  function reveal(row,preview) {
+    const top = row.getBoundingClientRect().top - options.getBoundingClientRect().top;
+    if (top < 0 || top + row.offsetHeight + preview.offsetHeight > options.clientHeight)
+      options.scrollTop += top - 3;
   }
   function conditions(id) {
     modalType = 'condition-pick';
@@ -76,7 +104,7 @@ const DesktopGear = (() => {
       selected?.click();
       selected?.scrollIntoView({block:'nearest'});
     }
-    search.focus();
+    if (!mobile()) search.focus();
   }
   function renderConditions(q) {
     const rows = CONDITIONS_DATA.filter(c => c.id !== 'broken' &&
@@ -85,7 +113,7 @@ const DesktopGear = (() => {
     for (const c of rows) {
       const value = Number(state.conditions[c.name] || 0);
       const row = button(c.name, () => {
-        select(row,c.en);
+        if (!select(row,c.en)) return;
         condition = c;
         const heading = document.createElement('h3');
         heading.textContent = c.name + ' · ' + c.en;
@@ -98,7 +126,10 @@ const DesktopGear = (() => {
           if (html) {
             const body = document.createElement('div');
             body.innerHTML = resolveDescRefs(PF2eData.enrichDesc(html));
+            const preview = desc.closest('.mobile-choice');
             desc.replaceWith(body);
+            if (preview && row.getBoundingClientRect().top >= options.getBoundingClientRect().top)
+              reveal(row,preview);
           }
         }).catch(()=>{}); // 전체 문서를 읽지 못하면 이미 표시된 요약을 유지한다.
         const max = c.valued ? c.max || 4 : 1;
@@ -107,9 +138,10 @@ const DesktopGear = (() => {
           const note = document.createElement('p');
           note.textContent = c.auto ? '소지 부피에 따라 자동으로 적용됩니다.' :
             c.valued && value < max ? '현재 ' + value + '단계입니다. 적용하면 한 단계 올라갑니다.' :
-            '이미 적용 중입니다. 시트 상단에서 조정할 수 있습니다.';
+            '이미 적용 중입니다. 시트에서 조정할 수 있습니다.';
           detail.append(note);
         }
+        expand(row);
       }, 'opt-row');
       const en = document.createElement('small');
       en.textContent = c.en;
@@ -153,7 +185,7 @@ const DesktopGear = (() => {
       if (q && !(item.name_ko+' '+item.name_en).toLowerCase().includes(q)) continue;
       if (max !== '' && Number(item.level || 0) > Number(max)) continue;
       const row = button(item.name_ko || item.name_en, () => {
-        select(row,item.name_en || item.name_ko);
+        if (!select(row,item.name_en || item.name_ko)) return;
         const entry = kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.get('equipment',item.slug));
         if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
         modalSelected = entry;
@@ -162,6 +194,7 @@ const DesktopGear = (() => {
         if (item.type === 'kit') detail.querySelector('.equip-give-buy label')?.remove();
         const badge = level.cloneNode(true);
         detail.querySelector('.modal-detail-title').append(badge);
+        expand(row);
       },'opt-row');
       row.dataset.gear = item.slug || item.id;
       const level = document.createElement('span');
@@ -217,19 +250,35 @@ const DesktopGear = (() => {
     const filter = button('필터',()=>{
       const field = el('pc-max-level');
       field.hidden = !field.hidden;
-      if (field.hidden) { field.value=''; render(); } else field.focus();
+      filter.setAttribute('aria-expanded',String(!field.hidden));
+      if (field.hidden) {
+        field.value='';
+        if (mobile()) search.value='';
+        render();
+      } else if (mobile()) search.focus();
+      else field.focus();
     },'gear-filter');
+    if (mobile()) {
+      filter.setAttribute('aria-label','검색 및 레벨 필터');
+      filter.setAttribute('aria-expanded','false');
+      filter.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M2 4h20L14 13v6l-4 2v-8z"/></svg>';
+      tabs.prepend(filter);
+    }
     const limit = document.createElement('input');
     limit.type='number'; limit.min=0; limit.placeholder='최대 레벨'; limit.id='pc-max-level';
     limit.setAttribute('aria-label','최대 아이템 레벨');
     limit.hidden=true;
     limit.oninput=render;
-    tabs.append(limit,filter);
+    if (mobile()) el('modal-filterbar').append(limit);
+    else tabs.append(limit,filter);
     el('equip-subtabs').style.display='';
     const coins=el('modal-currency');
     footer.replaceChildren(button('닫기',closeModal));
     addReference();
-    footer.append(button('사용자 지정',custom),coins);
+    if (mobile()) {
+      footer.firstChild.textContent='완료';
+      footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
+    } else footer.append(button('사용자 지정',custom),coins);
     for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
       const value = el('mc-'+unit);
       value.parentNode.dataset.label = label;
@@ -241,7 +290,7 @@ const DesktopGear = (() => {
       catalog=buildCatalog();
       render();
     });
-    search.focus();
+    if (!mobile()) search.focus();
   }
   // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.
   // 부피는 선택창에서만 미리 보여 주고 소지품 합산은 기존 코어에 맡긴다.
@@ -304,9 +353,10 @@ const DesktopGear = (() => {
   }
   el('active-conditions-list').addEventListener('click',event=>{
     const label = event.target.closest('.cond-current');
-    if (label && window.innerWidth > 900) conditions(label.dataset.condition);
+    if (label) conditions(label.dataset.condition);
   });
   window.matchMedia('(max-width:900px)').addEventListener('change',()=>{
+    if (el('mobile-container')?.open) el('mobile-container').close();
     if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
         (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
   });

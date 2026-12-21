@@ -62,12 +62,12 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.357"></script>
-<script src="class_features_db.js?v=0.357"></script>
-<script src="effects_db.js?v=0.357"></script>
-<script src="prereqs_db.js?v=0.357"></script>
-<script src="changelog.js?v=0.357"></script>
-<script src="gear-shell.js?v=0.357"></script>
+<script src="equipment_db.js?v=0.358"></script>
+<script src="class_features_db.js?v=0.358"></script>
+<script src="effects_db.js?v=0.358"></script>
+<script src="prereqs_db.js?v=0.358"></script>
+<script src="changelog.js?v=0.358"></script>
+<script src="gear-shell.js?v=0.358"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -86,7 +86,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.357">
+<link rel="stylesheet" href="app-shell.css?v=0.358">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -2146,9 +2146,10 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .pet-card > div:last-child{ padding-bottom:10px; }
 .pet-card-header + div{ padding-top:8px; }
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.357">
-<link rel="stylesheet" href="desktop-gear.css?v=0.357">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.357">
+<link rel="stylesheet" href="player-layout.css?v=0.358">
+<link rel="stylesheet" href="desktop-gear.css?v=0.358">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.358">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.358">
 </head>
 <body>
 
@@ -2266,7 +2267,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();">🗑 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.357</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.358</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2710,12 +2711,12 @@ input::placeholder{ color:rgba(80,66,44,.55); }
             <div class="currency-chip" title="동화 CP"><img class="coin-ic" src="data/icons/systems/pf2e/icons/equipment/treasure/currency/copper-pieces.webp" alt="CP" style="width:22px;height:22px;"><label class="pc-only" for="cur-cp">동화</label><input id="cur-cp" aria-label="동화" type="number" value="0" min="0" oninput="_curInput(this)" class="currency-input cc-in" style="color:#cd7f32;"></div>
           </div>
           <div id="mobile-equip-add" class="mobile-only">
-            <button class="wtop-btn" onclick="switchEquipInvTab('main');openEquipBrowse()">＋ 장비 추가</button>
-            <button class="wtop-btn" onclick="switchEquipInvTab('container');addContainer()">＋ 배낭 추가</button>
-            <button class="wtop-btn" onclick="switchEquipInvTab('formula');addFormula()">＋ 제조법 추가</button>
+            <button class="wtop-btn" onclick="openEquipBrowse()">장비 추가</button>
+            <button class="wtop-btn" onclick="addContainer()">수납함</button>
+            <button class="wtop-btn" onclick="addFormula()">제조법</button>
           </div>
           <div class="bulk-inline" title="과적 기준, 한계=근력+10">
-            <span><span class="pc-only">총 </span>부피 <span class="bulk-num" id="bulk-total">0</span></span><span class="mobile-only" style="color:var(--text2);"> / </span><span class="pc-only bulk-ok">과적 없음</span><span class="bulk-bounds"><span class="pc-only">(</span>과적 기준 <span id="bulk-max">5</span> / 한계 <b id="bulk-limit">10</b><span class="pc-only">)</span></span>
+            <span><span class="pc-only">총 </span>부피 <span class="bulk-num" id="bulk-total">0</span></span><span class="mobile-only" style="color:var(--text2);"> / </span><span class="pc-only bulk-ok">과적 없음</span><span class="bulk-bounds"><span class="pc-only">(</span><span>과적 기준 <span id="bulk-max">5</span></span><span class="pc-only"> / </span><span>한계 <b id="bulk-limit">10</b></span><span class="pc-only">)</span></span>
             <span class="bulk-note mobile-only">(한계=근력+10)</span>
             <span id="bulk-status" style="font-size:11px;font-weight:bold;margin-left:4px;"></span>
           </div>
@@ -2756,6 +2757,20 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <h3 class="pc-only gear-heading">제조법</h3>
         <div id="formula-list"></div>
       </div>
+      <button type="button" class="mobile-only" id="mobile-gear-print" aria-label="장비 목록 인쇄" onclick="DesktopGear.print()">
+        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V3h14v4M6 17H2V7h20v10h-4m-12-4h12v8H6zM9 16h6m-6 2h6m2-8h2"/></svg>
+      </button>
+      <dialog id="mobile-container" aria-labelledby="container-title">
+        <form>
+          <h3 id="container-title" class="gear-heading">수납함 설정</h3>
+          <fieldset>
+            <label>이름<input name="bagName" type="text" maxlength="64" required placeholder="수납함 이름"></label>
+            <label>내용물 부피 제외<input name="ignoreBulk" type="checkbox"></label>
+          </fieldset>
+          <fieldset><label>수납함 이름순 표시<input name="sorted" type="checkbox"></label></fieldset>
+          <div><button type="button" id="bag-delete">삭제</button><button type="button" onclick="this.closest('dialog').close()">취소</button><button type="submit">완료</button></div>
+        </form>
+      </dialog>
     </div><!-- /#panel-equip -->
 
     <!-- ── 기술 Skills ── -->
@@ -2812,7 +2827,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button class="af-eco" data-filter="free" onclick="setActionFilter('free',this)" title="자유 행동" aria-label="자유 행동"><span class="action-glyph">F</span></button>
         <button class="af-eco" data-filter="reaction" onclick="setActionFilter('reaction',this)" title="반응" aria-label="반응"><span class="action-glyph">R</span></button>
         <button class="af-eco af-word" data-filter="activity" onclick="setActionFilter('activity',this)" title="탐험·막간 활동" aria-label="활동">활동</button>
-        <button class="af-eco" data-filter="conditions" onclick="setActionFilter('conditions',this)" title="상태이상" aria-label="상태이상"><img src="data/icons/systems/pf2e/icons/conditions/dying.webp?v=0.357" alt="상태이상"></button>
+        <button class="af-eco" data-filter="conditions" onclick="setActionFilter('conditions',this)" title="상태이상" aria-label="상태이상"><img src="data/icons/systems/pf2e/icons/conditions/dying.webp?v=0.358" alt="상태이상"></button>
         <button class="af-eco af-word" data-filter="toggles" id="af-toggles-btn" onclick="setActionFilter('toggles',this)" title="켜고 끄는 효과 (자세·분노·주문형상 등)" aria-label="효과">효과</button>
         <label class="action-extra-filter" id="action-extra-filter" title="사용 가능한 것만 표시">
           <input type="checkbox" id="action-extra-check" onchange="toggleActionExtraFilter(this)">
@@ -2920,40 +2935,40 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.357"></script>
-<script src="cs_calc.js?v=0.357"></script>
+<script src="cs_data.js?v=0.358"></script>
+<script src="cs_calc.js?v=0.358"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.357"></script>
-<script src="cs_pf2e_equip.js?v=0.357"></script>
-<script src="cs_pf2e_anc.js?v=0.357"></script>
-<script src="cs_pf2e_bg.js?v=0.357"></script>
-<script src="cs_pf2e_spell.js?v=0.357"></script>
-<script src="cs_pf2e_deity.js?v=0.357"></script>
-<script src="cs_pf2e_action.js?v=0.357"></script>
-<script src="cs_pf2e_feat.js?v=0.357"></script>
-<script src="cs_pf2e_class.js?v=0.357"></script>
-<script src="core/pf_doc.js?v=0.357"></script>
-<script src="core/pf_core.js?v=0.357"></script>
-<script src="core/pf_bridge.js?v=0.357"></script>
-<script src="cs_ui.js?v=0.357"></script>
-<script src="cs_modal.js?v=0.357"></script>
-<script src="desktop-gear.js?v=0.357"></script>
-<script src="cs_feat_effects.js?v=0.357"></script>
-<script src="cs_save.js?v=0.357"></script>
-<script src="cs_session.js?v=0.357"></script>
-<script src="cs_dice.js?v=0.357"></script>
-<script src="cs_profinfo.js?v=0.357"></script>
-<script src="cs_export.js?v=0.357"></script>
-<script src="cs_import.js?v=0.357"></script>
-<script src="cs_map.js?v=0.357"></script>
+<script src="cs_pf2e.js?v=0.358"></script>
+<script src="cs_pf2e_equip.js?v=0.358"></script>
+<script src="cs_pf2e_anc.js?v=0.358"></script>
+<script src="cs_pf2e_bg.js?v=0.358"></script>
+<script src="cs_pf2e_spell.js?v=0.358"></script>
+<script src="cs_pf2e_deity.js?v=0.358"></script>
+<script src="cs_pf2e_action.js?v=0.358"></script>
+<script src="cs_pf2e_feat.js?v=0.358"></script>
+<script src="cs_pf2e_class.js?v=0.358"></script>
+<script src="core/pf_doc.js?v=0.358"></script>
+<script src="core/pf_core.js?v=0.358"></script>
+<script src="core/pf_bridge.js?v=0.358"></script>
+<script src="cs_ui.js?v=0.358"></script>
+<script src="cs_modal.js?v=0.358"></script>
+<script src="desktop-gear.js?v=0.358"></script>
+<script src="cs_feat_effects.js?v=0.358"></script>
+<script src="cs_save.js?v=0.358"></script>
+<script src="cs_session.js?v=0.358"></script>
+<script src="cs_dice.js?v=0.358"></script>
+<script src="cs_profinfo.js?v=0.358"></script>
+<script src="cs_export.js?v=0.358"></script>
+<script src="cs_import.js?v=0.358"></script>
+<script src="cs_map.js?v=0.358"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.357"></script>
-<script src="cs_i18n.js?v=0.357"></script>
+<script src="cs_locale.js?v=0.358"></script>
+<script src="cs_i18n.js?v=0.358"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.357');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.358');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({

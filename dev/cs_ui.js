@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.357').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.358').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -460,7 +460,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.357')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.358')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -1645,7 +1645,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
   </select>`);
 
   const moveHtml = hasContainers ? _chipSel(`<select onchange="if(this.value!=='')moveToContainer(${i},parseInt(this.value));this.value=''">
-      ${state.containers.map((c,ci) => `<option value="${ci}">${c.name}에 넣기</option>`).join('')}
+      ${state.containers.map((c,ci) => `<option value="${ci}">${containerLabel(c.name)}에 넣기</option>`).join('')}
     </select>`, { icon: '⇥', cls: 'chip-sel-move' }) : '';
 
   const iconHtml = iconImg('equipment', e) || '<span class="equip-fig-ph">▫</span>';
@@ -1962,7 +1962,43 @@ function removeEquip(i) {
 }
 
 // ── 컨테이너 (서브 인벤토리) ──
+function containerLabel(name) {
+  const text = document.createElement('span');
+  text.textContent = name;
+  return text.innerHTML;
+}
+let sortContainersByName = false;
+function editMobileContainer(index) {
+  const dialog = document.getElementById('mobile-container');
+  const form = dialog.querySelector('form');
+  const fields = form.elements;
+  const bag = state.containers?.[index];
+  fields.bagName.value = bag ? bag.name : '이름 없는 수납함';
+  fields.ignoreBulk.checked = !!bag?.ignoreBulk;
+  fields.sorted.checked = sortContainersByName;
+  const del = document.getElementById('bag-delete');
+  del.hidden = !bag;
+  del.onclick = () => {
+    if (bag && removeContainer(index)) dialog.close();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    const name = fields.bagName.value.trim();
+    if (!name) { fields.bagName.focus(); return; }
+    const changes = {name, ignoreBulk:fields.ignoreBulk.checked};
+    if (bag) Object.assign(bag, changes);
+    else (state.containers ||= []).push({...changes,items:[]});
+    sortContainersByName = fields.sorted.checked;
+    dialog.close();
+    renderContainers();
+    renderEquip();
+    recalcAll();
+    save();
+  };
+  dialog.showModal();
+}
 function addContainer() {
+  if (window.innerWidth <= 900) return editMobileContainer();
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'container-add';
@@ -2048,11 +2084,15 @@ function removeContainerItem(ci, ii) {
 }
 
 function removeContainer(ci) {
-  if (!confirm(state.containers[ci].name + ' 배낭을 삭제합니까?')) return;
+  const bag = state.containers[ci];
+  const warning = bag.items.length ? ' 안에 든 물건도 함께 삭제됩니다.' : '';
+  if (!confirm('「' + bag.name + '」 수납함을 삭제할까요?' + warning)) return;
   state.containers.splice(ci, 1);
   renderContainers();
   renderEquip();
+  recalcAll();
   save();
+  return true;
 }
 
 function renderContainers() {
@@ -2064,10 +2104,13 @@ function renderContainers() {
   const emptyMsg = document.getElementById('container-empty-msg');
   if (emptyMsg) emptyMsg.style.display = state.containers.length > 0 ? 'none' : '';
 
-  state.containers.forEach((c, ci) => {
+  const order = state.containers.map((_,i)=>i);
+  if (sortContainersByName) order.sort((i,j)=>state.containers[i].name.localeCompare(state.containers[j].name,'ko'));
+  order.forEach(ci => {
+    const c = state.containers[ci];
     let html = `<div class="spell-rank-section">
       <div class="spell-rank-header" style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
-        <span>\uD83D\uDCE6 ${c.name}${c.ignoreBulk ? ' <span style="font-size:9px;font-weight:400;color:var(--text2);">(부피 미적용)</span>' : ''}</span>
+        <span><span class="pc-only">\uD83D\uDCE6 </span>${containerLabel(c.name)}${c.ignoreBulk ? ' <span style="font-size:9px;font-weight:400;color:var(--text2);">(부피 미적용)</span>' : ''}</span>
         <span class="spell-del" onclick="removeContainer(${ci})" style="cursor:pointer;font-size:12px;">\u2715</span>
       </div>`;
     if (c.items.length === 0) {
@@ -2088,29 +2131,21 @@ function renderContainers() {
         <span style="width:28px;text-align:center;">
           ${_chipSel(`<select onchange="if(this.value!=='')moveFromContainer(${ci},${ii},this.value);this.value=''">
             <option value="main">꺼내기 (인벤토리로)</option>
-            ${state.containers.map((cc,cci) => cci !== ci ? `<option value="${cci}">${cc.name}에 넣기</option>` : '').join('')}
+            ${state.containers.map((cc,cci) => cci !== ci ? `<option value="${cci}">${containerLabel(cc.name)}에 넣기</option>` : '').join('')}
           </select>`, { icon: '⇥', cls: 'chip-sel-move' })}
         </span>
       </div>`;
     });
-    html += `</div>`;
-    el.innerHTML += html;
+    html += `<div class="mobile-only bag-edit"><button onclick="editMobileContainer(${ci})">수납함 편집</button></div></div>`;
+    el.insertAdjacentHTML('beforeend', html);
   });
 }
 
 // ── 제조법 (레시피) ──
 function addFormula() {
-  // 장비 DB 모달과 동일하게 열되, 획득/구매 대신 "제조법 기록" 버튼
-  if (window.innerWidth > 900) {
-    openEquipBrowse('all');
-    modalType = 'formula-pick';
-    document.getElementById('modal-title').textContent = '제조법 추가';
-    return;
-  }
-  modalType = 'formula-pick';
   openEquipBrowse('all');
-  // openEquipBrowse 호출 후 modalType을 덮어씀
-  setTimeout(() => { modalType = 'formula-pick'; }, 50);
+  modalType = 'formula-pick';
+  document.getElementById('modal-title').textContent = '제조법 추가';
 }
 
 function recordFormula(name) {
@@ -2408,7 +2443,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.357').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.358').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3945,7 +3980,7 @@ function openEquipBrowse(kind) {
   equipBrowseSubTab = '';
   if (kind === 'all') { equipBrowseTab = 'weapon'; switchEquipTab('weapon'); return; }
   equipBrowseTab = kind;
-  if (kind === 'gear' && window.innerWidth > 900) return DesktopGear.open();
+  if (kind === 'gear') return DesktopGear.open();
   if (typeof _hideCustomEquipForm === 'function') _hideCustomEquipForm();
   renderEquipBrowseItems();
 }
@@ -4889,14 +4924,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.357').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.358').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.357').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.358').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5644,13 +5679,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.357'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.357'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.358'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.358'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.357'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.358'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

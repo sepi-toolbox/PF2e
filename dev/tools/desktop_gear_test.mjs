@@ -129,10 +129,10 @@ try {
   await click('#custom-create-overlay button[onclick^="_addCustomEquip"]');
   assert.equal(await p.evaluate(()=>state.equip.at(-1).name),'Test item');
   await view(390);
-  await visible('#equip-inv-tabs');
+  await visible('#mobile-gear-print');
   await click('#mobile-equip-add button');
-  await visible('#gear-cat-tabs [data-cat="ammo"]');
-  await click('#modal-overlay .btn-cancel');
+  await visible('#gear-cat-tabs [data-cat="gear"]');
+  await click('.pc-gear-picker .modal-footer button');
   assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
   console.log('인쇄용 목록·901/1024px·모바일 복귀 통과');
 } finally {await browser.close();}
