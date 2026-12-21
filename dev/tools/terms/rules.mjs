@@ -194,6 +194,16 @@ export const RULES = [
   { id: 'trad-primal-all', ko: '원시', from: NB + '프라이멀(한)?', to: (m, h) => h ? '원시적인' : '원시', en: '\\bprimal\\b' },
   { id: 'trad-divine-all', ko: '신성', from: NB + '디바인', to: '신성', en: '\\bdivine\\b' },
   { id: 'trad-derived', ko: '비전/원시/신성', from: NB + '(아케인|프라이멀한|프라이멀|디바인)', to: (m, w) => ({ 아케인: '비전', 프라이멀한: '원시적인', 프라이멀: '원시', 디바인: '신성' })[w], scope: ['derived', 'trait'] },
+  // 특성 이름 — 'X 특성' 자리에서 칩 이름과 맞춘다
+  { id: 'trait-polymorph', ko: '변이', from: NB + '변형(?= 특성)', to: '변이', en: '\\bpolymorph trait', enNot: '\\bmorph trait' },
+  { id: 'trait-visual', ko: '시각', from: NB + '시각적(?= 특성)', to: '시각', en: '\\bvisual trait' },
+  { id: 'trait-nonlethal', ko: '비살상', from: NB + '(?:치명적이지 않음|비치명적?)(?= 특성)', to: '비살상', en: '\\bnonlethal' },
+  { id: 'trait-thrown', ko: '투척', from: NB + '던지기(?= 특성)', to: '투척', en: '\\bthrown' },
+  { id: 'trait-exploration', ko: '탐험', from: NB + '탐색(?= 특성)', to: '탐험', en: '\\bexploration trait' },
+  { id: 'trait-magical', ko: '마법', from: NB + '마법적(?= 특성)', to: '마법', en: '\\bmagical trait' },
+  { id: 'trait-virulent', ko: '악성', from: NB + '바이러스성' + JE, to: '악성', en: '\\bvirulent' },
+  { id: 'trait-aquatic', ko: '수생', from: NB + '아쿠아틱' + JE, to: '수생', en: '\\baquatic' },
+  { id: 'trait-structure', ko: '구조물', from: NB + '구조(?= 특성)', to: '구조물', en: '\\bstructure trait' },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
   { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];
