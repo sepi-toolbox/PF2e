@@ -135,7 +135,7 @@ window.PFUI = (() => {
     }
   });
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '' }) {
-    const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z][^<>()]*\))$/, ' <span class="pf-en">$1</span>');
+    const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z](?:[^<>()]|\([^<>()]*\))*\))$/, ' <span class="pf-en">$1</span>');
     const caption = String(label || '').replace(/ ([A-Z][a-zA-Z ]+)$/, ' <small>$1</small>');
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>

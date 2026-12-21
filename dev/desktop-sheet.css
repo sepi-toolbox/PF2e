@@ -76,7 +76,7 @@
   #app-layout #right-content #gear-tools {margin-top:0}
   #app-layout #right-content .weapon-top-btns button,#app-layout #right-content #gear-tools button,
   #app-layout .sheet-command,#app-layout #right-content #panel-spells :is(.spell-bonus-btn,.ritual-top button),
-  #app-layout #right-content .weapon-card-header .weapon-btn,#app-layout #panel-pets .add-btn {
+  #app-layout #right-content .weapon-card-header .weapon-btn {
     line-height:1.2;font-family:inherit;font-weight:600;font-size:var(--pc-font)!important;
     height:var(--pc-btn);min-height:var(--pc-btn);padding:0 10px!important;min-width:0;box-sizing:border-box;
     border:1px solid #987642;background:linear-gradient(#f9efd5,#e5ce9f);color:#472d18;cursor:pointer;border-radius:2px;
@@ -136,10 +136,6 @@
   #app-layout #panel-equip #container-list .spell-rank-header .spell-del {color:var(--wine)!important}
   #app-layout #panel-equip :is(#equip-inv-content-main,#equip-inv-content-formula,#container-list .spell-rank-section) {border-radius:1px;padding:4px 10px;margin:var(--pc-gap) 0 0}
   #app-layout #panel-equip :is(#equip-list .equip-card,#container-list .spell-slot-row) {margin:0;min-height:40px;padding:4px 0;box-sizing:border-box}
-  #app-layout #right-content #panel-pets .add-btn {max-width:166px}
-  #app-layout #panel-pets.active {display:flex;flex-direction:column;gap:var(--pc-gap)}
-  #app-layout #panel-pets .pet-commands {order:-1;justify-content:center;gap:var(--pc-gap)!important;margin:0!important;padding:8px;background:var(--face);border:1px solid var(--rule)}
-  #app-layout #panel-pets #pet-list>div:only-child:not(.pet-card) {display:none}
   #app-layout #summary-tools .sheet-tools button:disabled {opacity:.55;cursor:default}
   #app-layout #right-content .wp-pill {flex-direction:row}
   #app-layout #summary-tools .sheet-tools button:nth-child(2) {flex:1.3;white-space:nowrap}

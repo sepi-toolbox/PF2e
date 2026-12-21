@@ -312,7 +312,8 @@ function _resetSheetForSwitch() {
   state.selectedAncestry = null; state.selectedBackground = null; state.selectedHeritage = null;
   state.portrait = null; state.plannedFeats = {};
   state.boosts = { ancFixed:[], ancFlaw:[], ancFree:[], bg:[], cls:null, lv1:[], lv5:[], lv10:[], lv15:[], lv20:[] };
-  state.weapons = []; state.equip = []; state.containers = []; state.formulas = []; state.languages = []; state.pets = [];
+  state.weapons = []; state.equip = []; state.containers = []; state.formulas = []; state.languages = []; state.pets = []; state.petSheets = {};
+  if (typeof DesktopPets !== "undefined") DesktopPets.reset();
   state.spells = { cantrip:[], known:[], focus:[], innate:[] };
   state.rituals = []; if (typeof renderRituals === 'function') renderRituals();
   state.cantripSlots = 5; state.spellSlots = {}; state.spellSlotsUsed = {}; state.signatureSpells = {};

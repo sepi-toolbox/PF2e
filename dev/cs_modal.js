@@ -2076,7 +2076,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   let prereqWarn = '';
   if (value && typeof _hasFeatPrereqIssue === 'function') {
     try {
-      if (_hasFeatPrereqIssue({name: value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행 조건 미충족</div>';
+      if (_hasFeatPrereqIssue({id:_fd?.id,name:value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행 조건 미충족</div>';
     } catch(e) { console.warn('prereq check error:', e); }
   }
   // 지식 슬롯 초과 안내 (부여 지식이 2칸을 넘겨 아직 미적용) — 해당 재주 인스턴스로 조회
@@ -3528,11 +3528,12 @@ function openModal(type, ctx) {
     const planned = state.plannedFeats?.[growthPendingLevel]?.[growthPendingKey];
     const _curFeat = state.growth?.[growthPendingLevel]?.[growthPendingKey] || planned?.name;
     if (_curFeat) {
+      const currentId = planned?.id || getFeat(_curFeat)?.id;
       const _matchKo = String(_curFeat).split(' (')[0].trim();
       const rows = document.querySelectorAll('#modal-options .opt-row');
       for (const row of rows) {
         const nameEl = row.querySelector('.opt-row-name');
-        if (planned?.id ? row.dataset.featId === String(planned.id) : nameEl?.firstChild?.textContent.trim() === _matchKo) { row.click(); break; }
+        if (currentId ? row.dataset.featId === String(currentId) : nameEl?.firstChild?.textContent.trim() === _matchKo) { row.click(); break; }
       }
     }
   }

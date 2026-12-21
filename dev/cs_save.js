@@ -157,6 +157,7 @@ function collectData() {
     selectedBackground: state.selectedBackground?.id || null,
     selectedHeritage:   state.selectedHeritage?.id   || null,
     weapons: state.weapons, equip: state.equip, containers: state.containers || [], formulas: state.formulas || [], languages: state.languages || [], pets: state.pets || [],
+    petSheets: state.petSheets || {},
     spells: state.spells, spellSlots: state.spellSlots, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
     feats: state.feats, conditions: state.conditions,
     customLores: state.customLores || [],
@@ -497,7 +498,9 @@ function loadData(d) {
       });
       if (typeof renderLanguages === 'function') renderLanguages();
     }
-    if (d.pets) { state.pets = d.pets; if (typeof renderPets === 'function') renderPets(); }
+    state.petSheets = d.petSheets || {};
+    state.pets = Array.isArray(d.pets) ? d.pets : [];
+    if (typeof renderPets === 'function') renderPets();
     if (d.extraSpeeds) state.extraSpeeds = d.extraSpeeds;
     if (d.shieldRaised) state.shieldRaised = d.shieldRaised;
     state.rituals = Array.isArray(d.rituals) ? d.rituals.filter(x => typeof x === 'string') : [];
@@ -712,6 +715,7 @@ function switchTab(id) {
     if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth)
       tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
   }
+  if (id === 'pets') renderPets();
   if (id === 'actions') renderActions();
   if (id === 'feats') renderFeats();
 }
@@ -740,7 +744,10 @@ function switchTab(id) {
       renderGrowthPlan();
       renderSpells();
     }
-    if (!first) document.getElementById('sheet-effects-dialog')?.close();
+    if (!first) {
+      document.getElementById('sheet-effects-dialog')?.close();
+      if (typeof DesktopPets !== 'undefined') DesktopPets.reset();
+    }
     switchTab(first && mobile ? 'growth' : active || 'weapons');
   }
   toggle.addEventListener('click', () => {
@@ -806,6 +813,7 @@ const _origRecalcAll = recalcAll;
 recalcAll = function() {
   _origRecalcAll();
   syncSheetCaption();
+  if (!_isNarrowLayout() && document.querySelector('#panel-pets.active')) renderPets();
   renderActiveConditions();
   // sync mobile mirror
   ['str','dex','con','int','wis','cha'].forEach(a => {
