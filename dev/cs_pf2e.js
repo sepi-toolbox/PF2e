@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.370`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.371`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -112,8 +112,22 @@
   }
   async function _loadCategoryFetch(cat) {
     await loadAllowed();   // 정본 필터 목록(보유 룰북) 준비 후 로드
-    const rawAll = (await _fetchJSON(`${STORE_DIR}/${cat}.json`)) || [];
+    const path = `${STORE_DIR}/${cat}.json`;
+    let rawAll;
+    if (cat === 'equipment') {
+      // 오류 응답이나 빈 파일을 정상 카탈로그로 캐시하면 이후 검색까지 모두 비게 된다.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          rawAll = await _fetchJSON(attempt ? path + '?retry=' + Date.now() : path);
+          if (Array.isArray(rawAll) && rawAll.length) break;
+          throw new Error('장비 목록이 비어 있습니다.');
+        } catch (error) {
+          if (attempt) throw error;
+        }
+      }
+    } else rawAll = (await _fetchJSON(path)) || [];
     const store = _filterAllowed(cat, rawAll);
+    if (cat === 'equipment' && !store.length) throw new Error('장비 목록을 구성할 수 없습니다.');
     _buildRef(cat, rawAll, store);
     let merged = {};
     // L4 클라우드 override: DataManager에서 라이브 저장한 편집(Firestore) — store 위에 slug 단위로 덮음.

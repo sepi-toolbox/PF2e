@@ -183,8 +183,23 @@ const DesktopGear = (() => {
       collator.compare(a.item.name_ko || '', b.item.name_ko || ''));
     return entries;
   }
+  let catalogFailed = false;
+  async function loadCatalog() {
+    catalogFailed = false;
+    render();
+    const ok = await _ensureEquipData();
+    if (!overlay.classList.contains('pc-gear-picker')) return;
+    if (ok) catalog = buildCatalog();
+    catalogFailed = !catalog?.length;
+    if (catalogFailed) catalog = null;
+    render();
+  }
   function renderGear(q) {
-    if (!catalog) { options.textContent = '장비 목록을 불러오는 중…'; return; }
+    if (!catalog) {
+      if (catalogFailed) options.append('장비 목록을 불러오지 못했습니다.',button('다시 불러오기',loadCatalog,'btn gear-search-reset'));
+      else options.textContent = '장비 목록을 불러오는 중…';
+      return;
+    }
     const max = el('pc-max-level').value;
     const query = PF2eEquip.searchKey(q);
     const rows = document.createDocumentFragment();
@@ -331,12 +346,7 @@ const DesktopGear = (() => {
     // 장비 탭에서 처음 검색할 때는 무기, 갑옷, 방패를 포함한다.
     search.placeholder = '이름 또는 종류 검색';
     choose(combatType ? 'standard' : 'all');
-    if (!catalog) _ensureEquipData().then(ok=>{
-      if (!overlay.classList.contains('pc-gear-picker')) return;
-      if (!ok) {options.textContent='장비 목록을 불러오지 못했습니다.';return;}
-      catalog=buildCatalog();
-      render();
-    });
+    if (!catalog) loadCatalog();
     if (!mobile()) search.focus();
   }
   // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.
