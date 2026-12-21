@@ -1478,12 +1478,19 @@ function applyDefaultBuild() {
   // 혈통
   const anc = PF2eAnc.getAncestryLegacy(DEFAULT_BUILD.ancestry) || (PF2eAnc.ancestryList && PF2eAnc.ancestryList()[0]);
   if (anc) { state.selectedAncestry = anc; if (typeof applyAncestryDefaults === 'function') applyAncestryDefaults(anc); _setCoreBtn('btn-ancestry', anc); }
+  // 혈통이 주는 언어(공용어 등) — 창에서 혈통을 고를 때와 같게.
+  if (anc && !(state.languages || []).length) { state.languages = (anc.languages || ['common']).slice(); if (typeof renderLanguages === 'function') renderLanguages(); }
   // 배경
   const bg = PF2eBg.getBackgroundLegacy(DEFAULT_BUILD.background) || (PF2eBg.backgroundList && PF2eBg.backgroundList()[0]);
   if (bg) { state.selectedBackground = bg; if (typeof applyBackgroundInfo === 'function') applyBackgroundInfo(bg); _setCoreBtn('btn-background', bg); }
   // 클래스 (숙련/특성 파생을 위해 마지막)
   const cls = PF2eClass.getClassLegacy(DEFAULT_BUILD.class) || (PF2eClass.classList && PF2eClass.classList()[0]);
   if (cls) { state.selectedClass = cls; if (typeof applyClassDefaults === 'function') applyClassDefaults(cls); _setCoreBtn('btn-class', cls); if (typeof applyClassFeatures === 'function') applyClassFeatures(); }
+  // 새 캐릭터의 시작 소지금 15 gp(규칙서). 돈도 물건도 없을 때만.
+  try {
+    const coins = ['cur-pp', 'cur-gp', 'cur-sp', 'cur-cp'].map(id => document.getElementById(id));
+    if (coins[1] && coins.every(c => !c || !(parseInt(c.value) || 0)) && !(state.equip || []).length) coins[1].value = 15;
+  } catch (e) {}
   if (typeof recalcAll === 'function') recalcAll();
   if (typeof renderGrowthPlan === 'function') renderGrowthPlan();
   return true;
@@ -4188,6 +4195,16 @@ function renderOptions(data) {
         if (!grouped[key]) grouped[key] = [];
         grouped[key].push(item);
       });
+    } else if (equipBrowseTab === 'gear') {
+      // 장비 창: 종류별 묶음(전체 탭일 때만). 분류 탭을 골랐으면 한 종류라 묶지 않는다.
+      if (!(typeof gearBrowseCat !== 'undefined' && gearBrowseCat)) {
+        grouped = { '장비': [], '소모품': [], '탄환': [], '보물': [], '룬': [] };
+        data.forEach(item => {
+          const key = item.runeType ? '룬' : item._ptype === 'treasure' ? '보물' : item.invCat === 'consumable' ? '소모품' : item.invCat === 'ammo' ? '탄환' : '장비';
+          grouped[key].push(item);
+        });
+        Object.keys(grouped).forEach(k => { if (!grouped[k].length) delete grouped[k]; });
+      }
     } else if (data.length > 0 && data[0].category) {
       grouped = {};
       data.forEach(item => {
@@ -6611,24 +6628,9 @@ function applyHeritageEffects(h) {
 
 function applyBackgroundInfo(bg) {
   const beff = (typeof getBackgroundEffects === 'function') ? getBackgroundEffects(bg) : {};
-  // 노트에 배경 정보 표시 (1회성 UI)
+  // 메모 칸은 쓰는 사람 것이다. 예전에 자동으로 적어 넣던 배경 요약은 넣지 않고, 남아 있으면 지운다(빌드 탭이 보여 준다).
   const notesEl = document.getElementById('f-notes');
-  if (notesEl && !notesEl.value) {
-    const boostKo = [
-      ...(beff.boosts || []).map(k => ATTR_KO[k]),
-      ...(beff.boost_choices || []).map(g => g.map(k => ATTR_KO[k]).join(' 또는 ')),
-      ...Array(beff.free_boosts || 0).fill('자유'),
-    ].join(', ');
-    const skillsKo = [
-      ...(beff.fixed_skills || []).map(id => (typeof SKILLS !== 'undefined' ? (SKILLS.find(s=>s.id===id)?.name || id) : id)),
-      ...(beff.choice_skill_groups || []).map(g => g.map(id => (typeof SKILLS !== 'undefined' ? (SKILLS.find(s=>s.id===id)?.name || id) : id)).join(' 또는 ')),
-      ...(beff.fixed_lores || []).map(l => ((typeof getLoreKo === 'function') ? getLoreKo(l) : l) + ' 지식'),
-      ...(beff.choice_lore ? ['원하는 지식 1개'] : []),
-    ].join(', ');
-    const fd = beff.feat_id ? getFeat(beff.feat_id) : null;
-    const featKo = fd ? fd.name_ko : (beff.feat_id || '—');
-    notesEl.value = `[배경: ${bg.name}]\n속성 증강: ${boostKo}\n기술: ${skillsKo}\n기술 재주: ${featKo}`;
-  }
+  if (notesEl && notesEl.value.startsWith('[배경:') && /\n기술 재주: [^\n]*$/.test(notesEl.value)) notesEl.value = '';
   // growth plan에 배경 재주 저장 (1회성, feat_id 기반)
   if (beff.feat_id) {
     const fd = getFeat(beff.feat_id);

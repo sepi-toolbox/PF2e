@@ -158,6 +158,7 @@ function collectData() {
     spells: state.spells, spellSlots: state.spellSlots, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
     feats: state.feats, conditions: state.conditions,
     customLores: state.customLores || [],
+    rituals: (state.rituals && state.rituals.length) ? state.rituals : undefined,   // 아는 의식(슬러그). 없으면 저장하지 않는다
     classSkillChoices: state.classSkillChoices || [],
     growth: state.growth,
     vision: state.vision || null,
@@ -490,6 +491,8 @@ function loadData(d) {
     if (d.pets) { state.pets = d.pets; if (typeof renderPets === 'function') renderPets(); }
     if (d.extraSpeeds) state.extraSpeeds = d.extraSpeeds;
     if (d.shieldRaised) state.shieldRaised = d.shieldRaised;
+    state.rituals = Array.isArray(d.rituals) ? d.rituals.filter(x => typeof x === 'string') : [];
+    if (typeof renderRituals === 'function') renderRituals();
     if (d.spells) {
       state.spells = d.spells;
       // 배열 필드 보장 (이전 저장 호환)
@@ -660,29 +663,33 @@ function loadData(d) {
 
 // ── PATHBUILDER STYLE: switchTab override ──
 // Override original to handle new panel IDs + mobile sidebar/center
+function _isNarrowLayout() { return !!(window.matchMedia && window.matchMedia('(max-width:900px)').matches); }
 function switchTab(id, el) {
+  if (id === 'info') id = 'about';          // 옛 이름
+  if (id === 'growth' && !_isNarrowLayout()) id = 'about';   // 넓은 화면에서는 빌드가 왼쪽에 늘 보인다
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  if (el) el.classList.add('active');
+  document.querySelectorAll('#right-tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.tab === id));
+  const tabEl = document.querySelector('#right-tabs .tab[data-tab="' + id + '"]');
+  if (tabEl && tabEl.scrollIntoView && tabEl.offsetParent) { try { tabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {} }
 
-  // Mobile-only panels that mirror sidebar/center
+  // 빌드: 넓은 화면에서는 왼쪽에 늘 보이고, 좁은 화면에서는 첫 탭이다.
+  const sb = document.getElementById('sidebar');
   if (id === 'growth') {
-    // 모바일: sidebar만 표시 (panel-growth 미사용 — 중복 방지)
-    document.getElementById('sidebar')?.classList.add('mobile-active');
-    document.getElementById('center-col')?.classList.remove('mobile-active');
-  } else if (id === 'info') {
-    document.getElementById('panel-info')?.classList.add('active');
-    document.getElementById('center-col')?.classList.add('mobile-active');
-    document.getElementById('sidebar')?.classList.remove('mobile-active');
+    sb?.classList.add('mobile-active');
   } else {
     document.getElementById('panel-' + id)?.classList.add('active');
-    document.getElementById('sidebar')?.classList.remove('mobile-active');
-    document.getElementById('center-col')?.classList.remove('mobile-active');
+    sb?.classList.remove('mobile-active');
   }
 
   if (id === 'actions') renderActions();
   // 지도는 탭이 아니라 상단 바의 전체화면 토글(MapView.toggleFullscreen)로 이동됨 (v545~)
 }
+// 창 폭이 바뀌어 빌드 탭이 사라지면(좁은 → 넓은) 빈 화면이 되지 않게 정보 탭으로.
+try {
+  window.matchMedia('(max-width:900px)').addEventListener('change', function (e) {
+    if (!e.matches && !document.querySelector('#right-content > .panel.active')) switchTab('about');
+  });
+} catch (e) {}
 
 // Fix recalcAll to also update mobile mirror attribute displays + auto-save
 let _loadComplete = false;   // true = UI 초기화 + 클라우드 로드 모두 완료
@@ -704,6 +711,9 @@ recalcAll = function() {
     const dst = document.getElementById('mod-' + a + '-m');
     if (src && dst) dst.textContent = src.textContent;
   });
+  // 정보 탭의 신격 칸, 방어 탭의 여벌 갑옷·방패
+  if (typeof renderAboutDeity === 'function') renderAboutDeity();
+  if (typeof renderSpareDefense === 'function') renderSpareDefense();
   // UI + 클라우드 모두 준비된 후에만 자동저장
   if (_loadComplete) save();
 };
@@ -722,6 +732,7 @@ window.onload = function() {
   renderContainers();
   renderFormulas();
   renderLanguages();
+  if (typeof renderRituals === 'function') renderRituals();
   renderPets();
   recalcAll();
   renderGrowthPlan();

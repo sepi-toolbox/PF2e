@@ -115,7 +115,7 @@
     });
     const spells = items.filter(i => i.type === 'spell').map(s => {
       const loc = s.sys.location || {}, cantrip = vals(s.sys.traits && s.sys.traits.value).includes('cantrip');
-      return { id: s.id, slug: s.slug, name: s.name, entry: loc.value || null, cantrip, rank: cantrip ? 0 : (int(loc.heightenedLevel) || int(s.sys.level && s.sys.level.value) || 1), signature: loc.signature === true };
+      return { id: s.id, slug: s.slug, name: s.name, entry: loc.value || null, ritual: !!s.sys.ritual, cantrip, rank: cantrip ? 0 : (int(loc.heightenedLevel) || int(s.sys.level && s.sys.level.value) || 1), signature: loc.signature === true };
     });
 
     const res = sys.resources || {}, hp = (sys.attributes && sys.attributes.hp) || {};
@@ -406,7 +406,7 @@
     const S = core(), casting = (S && Array.isArray(S.casting)) ? S.casting : [];
     const main = (typeof castMain === 'function') ? castMain() : null;
     const spellOf = (sp) => { let d = null; try { d = PF2eSpell.getSpellLegacy(sp.slug); } catch (e) {} if (!d) miss('주문', sp.name, 'Pathforge에 없는 주문'); return d; };
-    const byEntry = (id) => spec.spells.filter(s => s.entry === id);
+    const byEntry = (id) => spec.spells.filter(s => s.entry === id && !s.ritual);
     const slotMax = (v) => { let n = 0; while (v && typeof v === 'object' && n++ < 20) v = v.max; return int(v); };
     const pool = spec.entries.filter(e => e.kind === 'prepared' || e.kind === 'spontaneous');
     const take = (c) => {
@@ -459,6 +459,13 @@
       if (e.kind === 'focus') { const mine = has('focus'); byEntry(e.id).forEach(sp => { if (mine.has(sp.slug)) return; const d = spellOf(sp); if (!d) return; state.spells.focus.push({ id: d.id || sp.slug, name: d.name_ko || d.name }); n++; rep.notes.push('집중 주문 「' + koName(d) + '」은(는) 재주에서 나오지 않아 직접 적은 주문으로 넣었습니다.'); }); }
       else if (e.kind === 'innate') { const mine = has('innate'); byEntry(e.id).forEach(sp => { if (!mine.has(sp.slug)) miss('선천 주문', sp.name, '주는 재주·유산의 선택 칸에서 골라 주세요'); }); }
       else if (e.kind !== 'prepared' && e.kind !== 'spontaneous') byEntry(e.id).forEach(sp => miss('주문', sp.name, '의식·물건 주문은 옮기지 않습니다'));
+    });
+    // 의식: 슬롯과 상관없이 아는 의식 목록으로 옮긴다(주문 탭 「의식」).
+    state.rituals = [];
+    spec.spells.filter(sp => sp.ritual).forEach(sp => {
+      let d = null; try { d = PF2eSpell.getSpellLegacy(sp.slug); } catch (e) {}
+      if (!d || !(d._doc && d._doc.system && d._doc.system.ritual)) { miss('의식', sp.name, 'Pathforge에 없는 의식'); return; }
+      if (!state.rituals.includes(d.id)) { state.rituals.push(d.id); n++; }
     });
     rep.counts.spells = n;
   }

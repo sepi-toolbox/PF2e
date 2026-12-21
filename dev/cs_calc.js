@@ -32,6 +32,23 @@ function _paintStat(el, st, opt) {
   const v = st.value; el.textContent = (opt && opt.plain) ? String(v) : fmtBonus(v);
   const pen = (st.mods || []).some(m => m.enabled && m.type !== 'ability' && m.value < 0);
   el.style.color = pen ? 'var(--red-light)' : '';
+  // 줄 오른쪽의 숙련 등급 + 능력치·숙련·장비 분해(Pathbuilder의 줄 구성)
+  const bd = el.id ? document.getElementById(el.id + '-bd') : null;
+  if (bd) { const h = _statBreakHtml(st); if (bd._h !== h) { bd._h = h; bd.innerHTML = h; } }
+}
+const _ABIL_KO = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
+function _statBreakHtml(st) {
+  const on = (st.mods || []).filter(m => m.enabled);
+  const ab = on.find(m => m.type === 'ability');
+  const sum = t => on.filter(m => m.type === t).reduce((a, m) => a + (m.value || 0), 0);
+  const arm = on.find(m => m.slug === 'armor-check-penalty');
+  const cell = (l, v, cls) => `<span class="sb-cell${cls ? ' ' + cls : ''}"><span class="sb-l">${l}</span><span class="sb-v">${fmtBonus(v)}</span></span>`;
+  const teml = [['T', 1], ['E', 2], ['M', 3], ['L', 4]].map(([c, r]) => `<span class="teml-c${st.rank === r ? ' on' : ''}">${c}</span>`).join('');
+  return (arm ? cell('갑옷', arm.value, 'sb-arm') : '')
+    + `<span class="teml-scale sb-teml">${teml}</span>`
+    + cell(ab ? (_ABIL_KO[ab.slug] || ab.slug) : '능력', ab ? ab.value : 0)
+    + cell('숙련', sum('proficiency'))
+    + cell('장비', sum('item'));
 }
 
 function syncAllProfRanks() {
@@ -656,7 +673,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.352').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.353').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -923,7 +940,7 @@ function renderLores() {
       const isCustom = lo.source === 'manual' || customSet.has(String(lo.name || '').trim().toLowerCase());
       const nm = (lo.name || '').trim() ? String(lo.name).replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
       const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>';
-      return `<div class="skill-row"><span class="prof-rank-badge">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span></div>`;
+      return `<div class="skill-row pbr"><span class="prof-rank-badge">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span><span class="stat-break" id="lore-val-${i}-bd"></span></div>`;
     }).join('');
     rows.forEach((lo, i) => _paintStat(document.getElementById('lore-val-' + i), lo));
     return;
@@ -1418,13 +1435,14 @@ function buildSkills() {
   list.innerHTML = '';
   SKILLS.forEach(sk => {
     const row = document.createElement('div');
-    row.className = 'skill-row';
+    row.className = 'skill-row pbr';
     row.innerHTML = `
       <span class="prof-rank-badge" id="rank-sk-${sk.id}">U</span>
       <select id="sk-prof-${sk.id}" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
       <span class="skill-attr">${sk.attr.toUpperCase()}</span>
       <span class="skill-name">${sk.name}${sk.isLore?` <input class="inline-edit" id="lore-name-${sk.id}" placeholder="주제..." oninput="onLoreSlotNameInput('${sk.id}')" style="width:60px;font-size:11px;">`:''}</span>
-      <span class="skill-total" id="sk-val-${sk.id}">+0</span>`;
+      <span class="skill-total" id="sk-val-${sk.id}">+0</span>
+      <span class="stat-break" id="sk-val-${sk.id}-bd"></span>`;
     list.appendChild(row);
     // 백업값 복원
     if (savedProfs[sk.id]) {

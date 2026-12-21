@@ -381,7 +381,7 @@
       ancestry: s.ancestry ? s.ancestry.en : '', heritage: s.heritage ? s.heritage.en : '', background: s.background ? s.background.en : '',
       alignment: 'N', gender: 'Not set', age: 'Not set', deity: s.deity ? s.deity.en : 'Not set',
       size, sizeName: SIZE_NAME[size], keyability: s.keyAbility,
-      languages: s.languages.map(cap), rituals: [], resistances: [], inventorMods: [],
+      languages: s.languages.map(cap), rituals: ((typeof state !== 'undefined' && state.rituals) || []).map(spellEn).filter(Boolean), resistances: [], inventorMods: [],
       abilities: ab,
       attributes: { ancestryhp: s.ancestry ? s.ancestry.hp : 0, classhp: s.cls ? s.cls.hp : 0, bonushp: Math.max(0, s.hpMax - baseHp), bonushpPerLevel: 0, speed: s.speed, speedBonus: 0 },
       proficiencies: prof, mods: {},

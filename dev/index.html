@@ -62,12 +62,12 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.352"></script>
-<script src="class_features_db.js?v=0.352"></script>
-<script src="effects_db.js?v=0.352"></script>
-<script src="prereqs_db.js?v=0.352"></script>
-<script src="changelog.js?v=0.352"></script>
-<script src="gear-shell.js?v=0.352"></script>
+<script src="equipment_db.js?v=0.353"></script>
+<script src="class_features_db.js?v=0.353"></script>
+<script src="effects_db.js?v=0.353"></script>
+<script src="prereqs_db.js?v=0.353"></script>
+<script src="changelog.js?v=0.353"></script>
+<script src="gear-shell.js?v=0.353"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -86,7 +86,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.352">
+<link rel="stylesheet" href="app-shell.css?v=0.353">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -261,7 +261,7 @@ body{
    ══════════════════════════════════ */
 #app-layout{
   display:grid;
-  grid-template-columns:270px 340px 1fr;
+  grid-template-columns:minmax(300px,380px) 1fr;
   grid-template-rows:auto 1fr;
   height:calc(100vh - 100px);
   overflow:hidden;
@@ -275,25 +275,16 @@ body{
   overflow-y:auto;
   padding:10px;
 }
-/* center column: stats + skills */
-#center-col{
-  grid-column:2;
-  grid-row:1/3;
-  background:var(--bg);
-  border-right:1px solid var(--border);
-  overflow-y:auto;
-  padding:10px;
-}
 /* right: tabs header */
 #right-tabs{
-  grid-column:3;
+  grid-column:2;
   grid-row:1;
   background:var(--bg2);
   border-bottom:1px solid var(--border);
 }
 /* right: tab panels */
 #right-content{
-  grid-column:3;
+  grid-column:2;
   grid-row:2;
   overflow-y:auto;
   background:var(--bg);
@@ -311,18 +302,64 @@ body{
 }
 #right-tabs::-webkit-scrollbar{display:none;}
 .tab{
-  padding:9px 14px;
+  padding:10px 16px;
   cursor:pointer;
   color:var(--text2);
-  font-size:12px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.3px;
   border-bottom:2px solid transparent;
   transition:all .15s;
   flex-shrink:0;
 }
 .tab:hover{color:var(--text);background:var(--bg3);}
 .tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+/* Pathbuilder식 수치 줄: 이름 + 합계 … (갑옷) T·E·M·L 능력치·숙련·장비 */
+.pbr{padding:6px 6px;border-bottom:1px solid var(--border);margin-bottom:0;gap:8px;min-height:34px;cursor:pointer;}
+.pbr:last-child{border-bottom:none;}
+.pbr > .prof-rank-badge,.pbr > .skill-attr{display:none;}
+.pbr > .skill-name,.pbr > .stat-label{flex:0 1 auto;font-size:14px;color:var(--text);min-width:0;}
+.pbr > .skill-total,.pbr > .stat-val{width:auto;min-width:30px;text-align:left;font-size:15px;font-weight:700;color:var(--accent);}
+.stat-break{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.sb-teml{gap:3px;}
+.sb-teml .teml-c{width:22px;height:22px;font-size:11px;}
+.sb-cell{display:flex;flex-direction:column;align-items:center;min-width:30px;line-height:1.15;}
+.sb-l{font-size:9px;color:var(--text2);}
+.sb-v{font-size:12px;font-weight:700;color:var(--text);}
+.sb-arm .sb-v{color:var(--red-light);}
+@media (max-width:900px){
+  .pbr{gap:5px;padding:6px 2px;}
+  .pbr > .skill-name,.pbr > .stat-label{font-size:13px;}
+  .stat-break{gap:4px;}
+  .sb-teml .teml-c{width:19px;height:19px;font-size:10px;}
+  .sb-cell{min-width:26px;}
+}
+/* 주문 탭: 의식 */
+.ritual-top{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);}
+.ritual-note{flex:1 1 0;min-width:0;font-size:11px;color:var(--text2);line-height:1.5;}
+.ritual-top .add-btn{flex:0 0 auto;width:auto;white-space:nowrap;}
+.ritual-row{padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;}
+.ritual-row:hover{background:var(--bg3);}
+.ritual-head{display:flex;align-items:center;gap:8px;}
+.ritual-head img{width:26px;height:26px;border-radius:4px;flex-shrink:0;}
+.ritual-name{flex:1;font-size:14px;font-weight:700;color:var(--text);min-width:0;}
+.ritual-rank{font-size:11px;color:var(--bg);background:var(--accent);border-radius:3px;padding:1px 6px;font-weight:700;flex-shrink:0;}
+.ritual-meta{font-size:11.5px;color:var(--text2);line-height:1.6;margin-top:3px;}
+.ritual-meta b{color:var(--text);font-weight:600;}
+.ritual-detail{padding:8px 10px 12px;border-bottom:1px solid var(--border);background:var(--bg3);font-size:13px;line-height:1.65;}
+.ritual-empty{padding:22px 12px;text-align:center;color:var(--text2);font-size:12px;}
+/* 방어 탭: 여벌 갑옷·방패 */
+.spare-def-title{font-size:11px;color:var(--text2);letter-spacing:.5px;margin:14px 2px 4px;border-bottom:1px solid var(--border);padding-bottom:3px;}
+.spare-def-row{display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--border);}
+.spare-def-row img{width:26px;height:26px;border-radius:4px;flex-shrink:0;}
+.spare-def-name{flex:1;font-size:13px;color:var(--text);cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.spare-def-kind{font-size:10px;color:var(--text2);}
+/* 정보 탭 신격 칸은 빌드 칸과 같은 모양 */
+#about-deity .growth-slot{margin:0;}
 /* mobile-only tabs hidden on desktop */
 .tab-mobile-only{display:none;}
+/* 넓은 화면: 탭 내용이 한없이 늘어지지 않게 폭을 잡는다 */
+@media (min-width:901px){ #right-content > .panel{max-width:820px;margin:0 auto;} }
 
 /* ══════════════════════════════════
    PANELS (right content area)
@@ -1699,50 +1736,24 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 @media (max-width:900px){
   #app-layout{
     grid-template-columns:1fr;
-    grid-template-rows:auto 1fr;
+    grid-template-rows:auto auto 1fr;
     height:auto;
     overflow:visible;
-    padding-bottom:56px; /* space for bottom nav */
   }
   #sidebar{
-    grid-column:1;grid-row:auto;
+    grid-column:1;grid-row:2;
     border-right:none;border-bottom:1px solid var(--border);
     display:none;
     height:auto;
     overflow-y:visible;
   }
   #sidebar.mobile-active{display:block;}
-  #center-col{
-    grid-column:1;grid-row:auto;
-    border-right:none;border-bottom:1px solid var(--border);
-    height:auto;overflow-y:visible;
-    display:none;
-  }
-  #center-col.mobile-active{display:block;}
-  #right-tabs{display:none !important;} /* 상단 탭 바 숨기고 하단 내비로 대체 */
-  #right-content{grid-column:1;grid-row:2;padding:8px 4px;}
+  /* 좁은 화면: Pathbuilder처럼 위쪽 탭 한 줄(옆으로 밀어 넘김) */
+  #right-tabs{display:flex !important;grid-column:1;grid-row:1;position:sticky;top:0;z-index:900;}
+  #right-tabs .tab{padding:11px 14px;font-size:13px;}
+  #right-content{grid-column:1;grid-row:3;padding:8px 4px;}
   .tab-mobile-only{display:flex !important;}
   .panel-grid-2{grid-template-columns:1fr;}
-
-  /* ── 하단 고정 탭 바 ── */
-  #mobile-bottom-nav{
-    display:flex !important;
-    position:fixed;bottom:0;left:0;right:0;z-index:9998;
-    background:#161616;border-top:1px solid var(--border);
-    height:56px;align-items:stretch;
-    justify-content:space-around;
-    padding:0 2px;
-    padding-bottom:env(safe-area-inset-bottom, 0);
-  }
-  .bnav-btn{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    flex:1;background:none;border:none;color:var(--text2);
-    font-size:9px;gap:2px;cursor:pointer;padding:4px 0;
-    transition:color .15s;min-width:0;
-  }
-  .bnav-btn .bnav-icon{font-size:20px;line-height:1;}
-  .bnav-btn.active{color:var(--accent);}
-  .bnav-btn:active{background:var(--bg4);}
 
   /* ── 모달 아코디언 (모바일) ── */
   .modal-body{flex-direction:column;}
@@ -1755,8 +1766,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
   .opt-row-detail.open{display:block;}
   .opt-row.expanded{background:var(--accent-bg);border-left:3px solid var(--accent);}
 }
-/* desktop: 하단 내비 숨김 */
-#mobile-bottom-nav{display:none;}
 
 /* ══ 주사위 시스템 ══ */
 /* 3D 주사위 캔버스 — 전체화면, 클릭 통과 */
@@ -1919,7 +1928,7 @@ body{
   background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat !important;
   color:var(--text);
 }
-#center-col,#right-content{ background:transparent; }
+#right-content{ background:transparent; }
 #app-layout{ background:rgba(255,250,240,.25); }
 
 /* 박스/패널: 살짝 더 진한 양피지 + 골드 테두리 */
@@ -1950,9 +1959,6 @@ input,select,textarea{ color:var(--text); }
 input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* 모바일 하단 네비: 붉은 배너 + 밝은 글자 */
-#mobile-bottom-nav{ background:#5e0000 url("data/fvtt-assets/sheet/red_bg.webp") repeat !important; border-top:1px solid var(--gold); }
-.bnav-btn{ color:#e7c98f; }
-.bnav-btn.active{ color:#fff; }
 
 /* 다크 잔재 위젯(주사위 트레이/GM 팝업/세션 모달)도 양피지로 */
 #dice-tray,.dice-toast,#gm-switch-popup{ background:#ece1c7 !important; color:var(--text) !important; border-color:var(--border2) !important; }
@@ -2252,7 +2258,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();">🗑 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.352</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.353</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2265,9 +2271,29 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div id="growth-plan"></div>
   </div><!-- /#sidebar -->
 
-  <!-- ═══ CENTER: Stats + Skills (always visible on desktop) ═══ -->
-  <div id="center-col">
 
+
+  <!-- ═══ RIGHT: Tab bar + content ═══ -->
+
+  <!-- Tab bar -->
+  <div id="right-tabs">
+    <!-- Pathbuilder와 같은 탭 줄: 빌드 · 정보 · 방어 · 공격 · 장비 · 기술 · 주문 · 동료 · 행동. 넓은 화면에서는 빌드가 왼쪽에 늘 보이므로 빌드 탭을 숨긴다. -->
+    <div class="tab tab-mobile-only" data-tab="growth" onclick="switchTab('growth',this)">빌드</div>
+    <div class="tab active" data-tab="about" onclick="switchTab('about',this)">정보</div>
+    <div class="tab" data-tab="defense" onclick="switchTab('defense',this)">방어</div>
+    <div class="tab" data-tab="weapons" onclick="switchTab('weapons',this)">공격</div>
+    <div class="tab" data-tab="equip" onclick="switchTab('equip',this)">장비</div>
+    <div class="tab" data-tab="skills" onclick="switchTab('skills',this)">기술</div>
+    <div class="tab" data-tab="spells" onclick="switchTab('spells',this)">주문</div>
+    <div class="tab" data-tab="pets" onclick="switchTab('pets',this)">동료</div>
+    <div class="tab" data-tab="actions" onclick="switchTab('actions',this)">행동</div>
+  </div>
+
+  <!-- Tab content panels -->
+  <div id="right-content">
+
+    <!-- ── 정보 About ── -->
+    <div id="panel-about" class="panel active">
     <!-- 캐릭터 정보 (이름/레벨/XP + 능력치 + 이동/크기) -->
     <div class="box" style="padding:8px 10px;">
       <div style="display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;">
@@ -2316,6 +2342,88 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         </div>
       </div>
     </div>
+
+    <!-- 신격: 어떤 캐릭터든 고를 수 있다(Pathbuilder의 ABOUT). 클레릭·챔피언은 빌드 탭 칸과 같은 값. -->
+    <div class="box">
+      <div class="box-title">신격 Deity</div>
+      <div id="about-deity"></div>
+    </div>
+    <div class="box">
+      <div class="box-title" style="display:flex;align-items:center;">
+        <span style="flex:1;">언어 Languages</span>
+        <button class="btn" onclick="addLanguage()" style="font-size:11px;padding:2px 10px;">＋ 편집</button>
+      </div>
+      <div id="language-list"></div>
+    </div>
+    <div class="box">
+      <div class="box-title">메모 Notes</div>
+      <textarea id="f-notes" oninput="save()" placeholder="외모, 성격, 믿는 것, 기억해 둘 일…" style="width:100%;min-height:96px;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px;font-size:13px;line-height:1.5;resize:vertical;font-family:inherit;"></textarea>
+    </div>
+    </div><!-- /#panel-about -->
+
+    <!-- ── 공격 Offense (지각·클래스 DC + 무기) ── -->
+    <div id="panel-weapons" class="panel">
+    <!-- 감각 능력 -->
+    <div class="box">
+      <div class="box-title">지각 · 클래스 DC</div>
+      <div class="stat-row pbr">
+        <span class="stat-label">지각 Perception</span>
+        <span class="prof-rank-badge" id="rank-perc">U</span>
+        <select id="prof-perc" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+        <span class="stat-val" id="val-perc">+0</span>
+        <span class="stat-break" id="val-perc-bd"></span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">감각</span>
+        <span style="font-size:12px;color:var(--text);" id="char-senses">—</span>
+      </div>
+      <div class="stat-row pbr">
+          <span class="stat-label">클래스 DC</span>
+          <span class="prof-rank-badge" id="rank-classdc">U</span>
+          <select id="prof-classdc" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+          <span class="stat-val" id="val-classdc">10</span>
+        <span class="stat-break" id="val-classdc-bd"></span>
+        </div>
+    </div>
+
+      <div class="weapon-top">
+        <div class="weapon-prof-row">
+          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','simple')" title="단순 무기 숙련"><span class="wp-pill-label">단순 무기</span><span class="teml-scale" id="teml-weapon-simple"></span></div>
+          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','martial')" title="군용 무기 숙련"><span class="wp-pill-label">군용 무기</span><span class="teml-scale" id="teml-weapon-martial"></span></div>
+          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','advanced')" title="고급 무기 숙련"><span class="wp-pill-label">고급 무기</span><span class="teml-scale" id="teml-weapon-advanced"></span></div>
+          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','unarmed')" title="비무장 공격 숙련"><span class="wp-pill-label">비무장 공격</span><span class="teml-scale" id="teml-weapon-unarmed"></span></div>
+        </div>
+        <div class="weapon-top-btns">
+          <button class="wtop-btn" onclick="openWeaponBrowse()">＋ 무기 추가</button>
+          <button class="wtop-btn" onclick="switchTab('actions')">행동 보기</button>
+        </div>
+        <select id="prof-weapon-simple" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+        <select id="prof-weapon-martial" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+        <select id="prof-weapon-advanced" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+        <select id="prof-weapon-unarmed" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
+      </div>
+      <div id="weapon-prof-summary" class="ac-breakdown" style="min-height:0;border-top:1px solid var(--border);display:none;"></div>
+      <div id="weapons-list"></div>
+    </div><!-- /#panel-weapons -->
+
+    <!-- ── 방어 Defense ── -->
+    <div id="panel-defense" class="panel" style="padding:0;">
+      <!-- Hidden inputs for backward compatibility -->
+      <input type="hidden" id="armor-name" value="">
+      <input type="hidden" id="armor-ac" value="0">
+      <input type="hidden" id="armor-dex" value="">
+      <input type="hidden" id="armor-check-pen" value="0">
+      <input type="hidden" id="armor-speed-pen" value="0">
+      <input type="hidden" id="armor-str-req" value="0">
+      <input type="hidden" id="armor-category" value="">
+      <input type="hidden" id="shield-name" value="">
+      <input type="hidden" id="shield-ac" value="0">
+      <input type="hidden" id="shield-hard" value="0">
+      <input type="hidden" id="shield-hp" value="0">
+      <select class="prof-sel" id="prof-ac2" style="display:none;">
+        <option value="0">미숙련</option><option value="2">숙련</option>
+        <option value="4">전문가</option><option value="6">달인</option><option value="8">전설</option>
+      </select>
 
     <!-- 방어 능력 -->
     <div class="box">
@@ -2374,140 +2482,28 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </div>
       <hr class="divider">
       <!-- 내성 굴림 -->
-      <div class="stat-row">
+      <div class="stat-row pbr">
         <span class="stat-label">인내 Fortitude</span>
         <span class="prof-rank-badge" id="rank-fort">U</span>
         <select id="prof-fort" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-fort">+0</span>
+        <span class="stat-break" id="val-fort-bd"></span>
       </div>
-      <div class="stat-row">
+      <div class="stat-row pbr">
         <span class="stat-label">반사 Reflex</span>
         <span class="prof-rank-badge" id="rank-ref">U</span>
         <select id="prof-ref" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-ref">+0</span>
+        <span class="stat-break" id="val-ref-bd"></span>
       </div>
-      <div class="stat-row">
+      <div class="stat-row pbr">
         <span class="stat-label">의지 Will</span>
         <span class="prof-rank-badge" id="rank-will">U</span>
         <select id="prof-will" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-will">+0</span>
+        <span class="stat-break" id="val-will-bd"></span>
       </div>
     </div>
-
-    <!-- 감각 능력 -->
-    <div class="box">
-      <div class="box-title">감각 능력 Senses</div>
-      <div class="stat-row">
-        <span class="stat-label">지각 Perception</span>
-        <span class="prof-rank-badge" id="rank-perc">U</span>
-        <select id="prof-perc" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-        <span class="stat-val" id="val-perc">+0</span>
-      </div>
-      <div class="stat-row">
-        <span class="stat-label">감각</span>
-        <span style="font-size:12px;color:var(--text);" id="char-senses">—</span>
-      </div>
-    </div>
-
-    <!-- Skills -->
-    <div class="box">
-      <div class="box-title">기술 Skills</div>
-      <div style="border-bottom:2px solid var(--accent);margin-bottom:6px;padding-bottom:6px;">
-        <div class="stat-row" style="background:var(--accent-bg);border-radius:4px;padding:4px 6px;">
-          <span class="stat-label" style="color:var(--accent);font-weight:700;">클래스 DC</span>
-          <span class="prof-rank-badge" id="rank-classdc">U</span>
-          <select id="prof-classdc" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-          <span class="stat-val" style="color:var(--accent);" id="val-classdc">10</span>
-        </div>
-      </div>
-      <div id="skills-list"></div>
-      <!-- 지식(Lore) — 동적 목록: 부여 지식(배경·재주, 출처추적·읽기전용) + 커스텀 지식(모달에서 추가). 인라인 편집 없음. -->
-      <div id="lore-section" style="margin-top:8px;border-top:2px solid var(--accent);padding-top:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <span class="box-title" style="margin:0;padding:0;border:0;">지식 Lore</span>
-          <button class="btn" onclick="openLoreModal()" style="font-size:11px;padding:2px 10px;">＋ 편집</button>
-        </div>
-        <div id="lore-list"></div>
-      </div>
-    </div>
-
-    <!-- 지식 편집 모달 — 커스텀 지식만 Add/Remove (부여 지식은 목록에만 표시). -->
-    <div class="modal-overlay hidden" id="lore-modal">
-      <div class="modal" style="max-width:440px;">
-        <div class="modal-header"><h2 id="lore-modal-title" style="flex:1;">지식 Lore</h2><button class="modal-close" onclick="closeLoreModal()">✕</button></div>
-        <div class="modal-body" style="display:block;padding:16px;">
-          <div style="display:flex;gap:8px;margin-bottom:14px;">
-            <button class="btn" onclick="addCustomLore()">추가 Add</button>
-            <input id="lore-add-name" class="cur-input" placeholder="지식 이름 (예: 검술 지식)" style="flex:1;padding:6px 8px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomLore();}">
-          </div>
-          <div id="lore-modal-list"></div>
-          <div id="lore-modal-empty" style="color:var(--text2);font-size:12px;padding:8px 0;">추가한 지식이 없습니다. 위에 이름을 입력하고 「추가」를 누르세요.</div>
-        </div>
-        <div class="modal-footer"><button class="btn btn-confirm" onclick="closeLoreModal()">완료 Finished</button></div>
-      </div>
-    </div>
-
-    <!-- Active Conditions: 정보탭 표시 제거 (관리는 행동→상태이상 탭에서). renderActiveConditions는 요소 없으면 no-op. -->
-
-  </div><!-- /#center-col -->
-
-  <!-- ═══ RIGHT: Tab bar + content ═══ -->
-
-  <!-- Tab bar -->
-  <div id="right-tabs">
-    <!-- mobile-only: 성장/정보 탭을 앞에 배치 -->
-    <div class="tab tab-mobile-only" onclick="switchTab('growth',this)">성장</div>
-    <div class="tab tab-mobile-only" onclick="switchTab('info',this)">정보</div>
-    <div class="tab active" onclick="switchTab('weapons',this)">무기</div>
-    <div class="tab" onclick="switchTab('defense',this)">방어</div>
-    <div class="tab" onclick="switchTab('spells',this)">주문</div>
-    <div class="tab" onclick="switchTab('equip',this)">장비</div>
-    <div class="tab" onclick="switchTab('pets',this)">동료</div>
-    <div class="tab" onclick="switchTab('actions',this)">행동</div>
-  </div>
-
-  <!-- Tab content panels -->
-  <div id="right-content">
-
-    <!-- ── 무기 Weapons ── -->
-    <div id="panel-weapons" class="panel active">
-      <div class="weapon-top">
-        <div class="weapon-prof-row">
-          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','simple')" title="단순 무기 숙련"><span class="wp-pill-label">단순 무기</span><span class="teml-scale" id="teml-weapon-simple"></span></div>
-          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','martial')" title="군용 무기 숙련"><span class="wp-pill-label">군용 무기</span><span class="teml-scale" id="teml-weapon-martial"></span></div>
-          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','advanced')" title="고급 무기 숙련"><span class="wp-pill-label">고급 무기</span><span class="teml-scale" id="teml-weapon-advanced"></span></div>
-          <div class="wp-pill" onclick="openProfInfo&&openProfInfo('weapon','unarmed')" title="비무장 공격 숙련"><span class="wp-pill-label">비무장 공격</span><span class="teml-scale" id="teml-weapon-unarmed"></span></div>
-        </div>
-        <div class="weapon-top-btns">
-          <button class="wtop-btn" onclick="openWeaponBrowse()">＋ 무기 추가</button>
-        </div>
-        <select id="prof-weapon-simple" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-        <select id="prof-weapon-martial" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-        <select id="prof-weapon-advanced" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-        <select id="prof-weapon-unarmed" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
-      </div>
-      <div id="weapon-prof-summary" class="ac-breakdown" style="min-height:0;border-top:1px solid var(--border);display:none;"></div>
-      <div id="weapons-list"></div>
-    </div><!-- /#panel-weapons -->
-
-    <!-- ── 방어 Defense ── -->
-    <div id="panel-defense" class="panel" style="padding:0;">
-      <!-- Hidden inputs for backward compatibility -->
-      <input type="hidden" id="armor-name" value="">
-      <input type="hidden" id="armor-ac" value="0">
-      <input type="hidden" id="armor-dex" value="">
-      <input type="hidden" id="armor-check-pen" value="0">
-      <input type="hidden" id="armor-speed-pen" value="0">
-      <input type="hidden" id="armor-str-req" value="0">
-      <input type="hidden" id="armor-category" value="">
-      <input type="hidden" id="shield-name" value="">
-      <input type="hidden" id="shield-ac" value="0">
-      <input type="hidden" id="shield-hard" value="0">
-      <input type="hidden" id="shield-hp" value="0">
-      <select class="prof-sel" id="prof-ac2" style="display:none;">
-        <option value="0">미숙련</option><option value="2">숙련</option>
-        <option value="4">전문가</option><option value="6">달인</option><option value="8">전설</option>
-      </select>
 
       <!-- Armor Proficiency Bar (TEML pill, Pathbuilder식) + AC 분해 + 변경 버튼 -->
       <div class="weapon-top">
@@ -2540,6 +2536,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="defense-card" id="armor-card"></div>
       <!-- Shield Card -->
       <div class="defense-card" id="shield-card"></div>
+      <!-- 입지 않은 갑옷·들지 않은 방패 -->
+      <div id="spare-defense"></div>
       <!-- conditions-grid hidden but kept for buildConditions() -->
       <div id="conditions-grid" style="display:none;"></div>
     </div><!-- /#panel-defense -->
@@ -2645,9 +2643,11 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
       <!-- Rituals content (hidden by default) -->
       <div id="spell-content-ritual" style="display:none;">
-        <div style="padding:20px;text-align:center;color:var(--text2);">
-          <p style="font-size:13px;">의식 주문은 추후 지원 예정입니다.</p>
+        <div class="ritual-top">
+          <span class="ritual-note">의식은 주문 슬롯을 쓰지 않습니다. 아는 의식을 적어 두고, 시전할 때 주 판정과 보조 판정을 굴립니다.</span>
+          <button class="add-btn" onclick="openRitualPicker()" style="font-size:11px;padding:5px 12px;">＋ 의식 추가</button>
         </div>
+        <div id="ritual-list"></div>
       </div>
     </div><!-- /#panel-spells -->
 
@@ -2698,6 +2698,25 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </div>
     </div><!-- /#panel-equip -->
 
+    <!-- ── 기술 Skills ── -->
+    <div id="panel-skills" class="panel">
+    <!-- Skills -->
+    <div class="box">
+      <div class="box-title">기술 Skills</div>
+      <div id="skills-list"></div>
+      <!-- 지식(Lore) — 동적 목록: 부여 지식(배경·재주, 출처추적·읽기전용) + 커스텀 지식(모달에서 추가). 인라인 편집 없음. -->
+      <div id="lore-section" style="margin-top:8px;border-top:2px solid var(--accent);padding-top:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <span class="box-title" style="margin:0;padding:0;border:0;">지식 Lore</span>
+          <button class="btn" onclick="openLoreModal()" style="font-size:11px;padding:2px 10px;">＋ 편집</button>
+        </div>
+        <div id="lore-list"></div>
+      </div>
+    </div>
+
+    </div><!-- /#panel-skills -->
+
+
     <!-- ── 동료 Pets ── -->
     <div id="panel-pets" class="panel">
       <div id="pet-list"></div>
@@ -2719,7 +2738,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button class="af-eco" data-filter="free" onclick="setActionFilter('free',this)" title="자유 행동" aria-label="자유 행동"><span class="action-glyph">F</span></button>
         <button class="af-eco" data-filter="reaction" onclick="setActionFilter('reaction',this)" title="반응" aria-label="반응"><span class="action-glyph">R</span></button>
         <button class="af-eco af-word" data-filter="activity" onclick="setActionFilter('activity',this)" title="탐험·막간 활동" aria-label="활동">활동</button>
-        <button class="af-eco" data-filter="conditions" onclick="setActionFilter('conditions',this)" title="상태이상" aria-label="상태이상"><img src="data/icons/systems/pf2e/icons/conditions/dying.webp?v=0.352" alt="상태이상"></button>
+        <button class="af-eco" data-filter="conditions" onclick="setActionFilter('conditions',this)" title="상태이상" aria-label="상태이상"><img src="data/icons/systems/pf2e/icons/conditions/dying.webp?v=0.353" alt="상태이상"></button>
         <button class="af-eco af-word" data-filter="toggles" id="af-toggles-btn" onclick="setActionFilter('toggles',this)" title="켜고 끄는 효과 (자세·분노·주문형상 등)" aria-label="효과">효과</button>
         <label class="action-extra-filter" id="action-extra-filter" title="사용 가능한 것만 표시">
           <input type="checkbox" id="action-extra-check" onchange="toggleActionExtraFilter(this)">
@@ -2734,13 +2753,28 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div id="growth-plan-mobile"></div>
     </div><!-- /#panel-growth -->
 
-    <!-- ── 정보 Info (mobile: center col content) ── -->
-    <div id="panel-info" class="panel">
-    </div><!-- /#panel-info -->
 
   </div><!-- /#right-content -->
 
 </div><!-- /#app-layout -->
+
+    <!-- 지식 편집 모달 — 커스텀 지식만 Add/Remove (부여 지식은 목록에만 표시). -->
+<div class="modal-overlay hidden" id="lore-modal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header"><h2 id="lore-modal-title" style="flex:1;">지식 Lore</h2><button class="modal-close" onclick="closeLoreModal()">✕</button></div>
+    <div class="modal-body" style="display:block;padding:16px;">
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn" onclick="addCustomLore()">추가 Add</button>
+        <input id="lore-add-name" class="cur-input" placeholder="지식 이름 (예: 검술 지식)" style="flex:1;padding:6px 8px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomLore();}">
+      </div>
+      <div id="lore-modal-list"></div>
+      <div id="lore-modal-empty" style="color:var(--text2);font-size:12px;padding:8px 0;">추가한 지식이 없습니다. 위에 이름을 입력하고 「추가」를 누르세요.</div>
+    </div>
+    <div class="modal-footer"><button class="btn btn-confirm" onclick="closeLoreModal()">완료 Finished</button></div>
+  </div>
+</div>
+
+
 
 <!-- ═══════════════ 전체화면 지도 (상단 바 제외 전체 토글) ═══════════════ -->
 <div id="map-fullscreen">
@@ -2794,39 +2828,39 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.352"></script>
-<script src="cs_calc.js?v=0.352"></script>
+<script src="cs_data.js?v=0.353"></script>
+<script src="cs_calc.js?v=0.353"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.352"></script>
-<script src="cs_pf2e_equip.js?v=0.352"></script>
-<script src="cs_pf2e_anc.js?v=0.352"></script>
-<script src="cs_pf2e_bg.js?v=0.352"></script>
-<script src="cs_pf2e_spell.js?v=0.352"></script>
-<script src="cs_pf2e_deity.js?v=0.352"></script>
-<script src="cs_pf2e_action.js?v=0.352"></script>
-<script src="cs_pf2e_feat.js?v=0.352"></script>
-<script src="cs_pf2e_class.js?v=0.352"></script>
-<script src="core/pf_doc.js?v=0.352"></script>
-<script src="core/pf_core.js?v=0.352"></script>
-<script src="core/pf_bridge.js?v=0.352"></script>
-<script src="cs_ui.js?v=0.352"></script>
-<script src="cs_modal.js?v=0.352"></script>
-<script src="cs_feat_effects.js?v=0.352"></script>
-<script src="cs_save.js?v=0.352"></script>
-<script src="cs_session.js?v=0.352"></script>
-<script src="cs_dice.js?v=0.352"></script>
-<script src="cs_profinfo.js?v=0.352"></script>
-<script src="cs_export.js?v=0.352"></script>
-<script src="cs_import.js?v=0.352"></script>
-<script src="cs_map.js?v=0.352"></script>
+<script src="cs_pf2e.js?v=0.353"></script>
+<script src="cs_pf2e_equip.js?v=0.353"></script>
+<script src="cs_pf2e_anc.js?v=0.353"></script>
+<script src="cs_pf2e_bg.js?v=0.353"></script>
+<script src="cs_pf2e_spell.js?v=0.353"></script>
+<script src="cs_pf2e_deity.js?v=0.353"></script>
+<script src="cs_pf2e_action.js?v=0.353"></script>
+<script src="cs_pf2e_feat.js?v=0.353"></script>
+<script src="cs_pf2e_class.js?v=0.353"></script>
+<script src="core/pf_doc.js?v=0.353"></script>
+<script src="core/pf_core.js?v=0.353"></script>
+<script src="core/pf_bridge.js?v=0.353"></script>
+<script src="cs_ui.js?v=0.353"></script>
+<script src="cs_modal.js?v=0.353"></script>
+<script src="cs_feat_effects.js?v=0.353"></script>
+<script src="cs_save.js?v=0.353"></script>
+<script src="cs_session.js?v=0.353"></script>
+<script src="cs_dice.js?v=0.353"></script>
+<script src="cs_profinfo.js?v=0.353"></script>
+<script src="cs_export.js?v=0.353"></script>
+<script src="cs_import.js?v=0.353"></script>
+<script src="cs_map.js?v=0.353"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.352"></script>
-<script src="cs_i18n.js?v=0.352"></script>
+<script src="cs_locale.js?v=0.353"></script>
+<script src="cs_i18n.js?v=0.353"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.352');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.353');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({
@@ -3405,12 +3439,7 @@ window.addEventListener('beforeunload', function() {
 
 // ── Mobile bottom nav tab switching ──
 function mobileNavSwitch(id) {
-  // Close any open modal
   if (!document.getElementById('modal-overlay')?.classList.contains('hidden')) closeModal();
-  // Update bottom nav active
-  document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`.bnav-btn[data-tab="${id}"]`)?.classList.add('active');
-  // Delegate to switchTab
   switchTab(id, null);
   window.scrollTo(0, 0);
 }
@@ -3419,17 +3448,6 @@ function mobileNavSwitch(id) {
 <!-- 지도 FAB (주사위 위젯 옆 · 세션 모드에서만) — 시트 내 '지도 보기' 토글 -->
 <button id="map-fab" onclick="MapView.toggleFullscreen()" title="지도 보기" aria-label="지도 보기">🗺</button>
 
-<!-- ═══ MOBILE BOTTOM NAVIGATION ═══ -->
-<nav id="mobile-bottom-nav">
-  <button class="bnav-btn" data-tab="growth" onclick="mobileNavSwitch('growth')"><span class="bnav-icon">📋</span>성장</button>
-  <button class="bnav-btn" data-tab="info" onclick="mobileNavSwitch('info')"><span class="bnav-icon">📊</span>정보</button>
-  <button class="bnav-btn active" data-tab="weapons" onclick="mobileNavSwitch('weapons')"><span class="bnav-icon">⚔️</span>무기</button>
-  <button class="bnav-btn" data-tab="defense" onclick="mobileNavSwitch('defense')"><span class="bnav-icon">🛡️</span>방어</button>
-  <button class="bnav-btn" data-tab="spells" onclick="mobileNavSwitch('spells')"><span class="bnav-icon">✨</span>주문</button>
-  <button class="bnav-btn" data-tab="equip" onclick="mobileNavSwitch('equip')"><span class="bnav-icon">🎒</span>장비</button>
-  <button class="bnav-btn" data-tab="pets" onclick="mobileNavSwitch('pets')"><span class="bnav-icon">🐾</span>펫</button>
-  <button class="bnav-btn" data-tab="actions" onclick="mobileNavSwitch('actions')"><span class="bnav-icon">▶️</span>행동</button>
-</nav>
 
 </body>
 </html>

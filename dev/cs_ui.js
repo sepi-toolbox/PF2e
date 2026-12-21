@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.352').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.353').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -257,6 +257,67 @@ function renderShieldCard() {
     </div>`;
 }
 
+// ── 방어 탭: 입지 않은 갑옷·들지 않은 방패 ──
+//   「갑옷 변경」「방패 변경」으로 바꾸기 전 것이나, 가져온 여벌이 여기 모인다. 눌러서 갈아입는다.
+function renderSpareDefense() {
+  const el = document.getElementById('spare-defense');
+  if (!el) return;
+  const rows = [];
+  (state.equip || []).forEach((e, i) => {
+    if ((e._type !== 'armor' && e._type !== 'shield') || e._equipped) return;
+    rows.push({ e, i });
+  });
+  if (!rows.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="spare-def-title">여벌 갑옷 · 방패</div>' + rows.map(({ e, i }) => {
+    const isArmor = e._type === 'armor';
+    const can = !!e._data;
+    return `<div class="spare-def-row">
+      ${(typeof iconImg === 'function' && iconImg('equipment', e)) || ''}
+      <span class="spare-def-name" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}')"` : ''}>${e.name}</span>
+      <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
+      ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
+      <button class="weapon-btn danger" onclick="removeSpareDefense(${i})">삭제</button>
+    </div>`;
+  }).join('');
+}
+function wearSpareArmor(i) {
+  const e = state.equip[i];
+  if (!e || e._type !== 'armor' || !e._data) return;
+  const cur = _wornArmorEquipIdx();
+  if (cur >= 0) { state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
+  e._equipped = true; e._holdMode = 'worn';
+  _wearArmor(e._data);
+  if (typeof applyAttachedRunes === 'function') { try { applyAttachedRunes(); } catch (err) {} }
+  recalcAll(); save();
+}
+function equipSpareShield(i) {
+  const e = state.equip[i];
+  if (!e || e._type !== 'shield' || !e._data) return;
+  const cur = _wornShieldEquipIdx();
+  if (cur >= 0) { state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
+  e._equipped = true; e._holdMode = 'held';
+  _equipShield(e._data);
+  recalcAll(); save();
+}
+function removeSpareDefense(i) {
+  const e = state.equip[i];
+  if (!e || e._equipped || (e._type !== 'armor' && e._type !== 'shield')) return;
+  removeEquip(i);
+  recalcAll(); save();
+}
+
+// ── 정보 탭: 신격 ── 어떤 캐릭터든 고를 수 있다(클레릭·챔피언은 빌드 탭 칸과 같은 값).
+function renderAboutDeity() {
+  const el = document.getElementById('about-deity');
+  if (!el || typeof _growthFieldHTML !== 'function') return;
+  const d = (state.deity && typeof _getDeity === 'function') ? _getDeity(state.deity) : null;
+  const key = (state.deity || '') + '|' + (d ? d.name_ko : '');
+  if (el.dataset.k === key && el.innerHTML) return;
+  el.dataset.k = key;
+  el.innerHTML = _growthFieldHTML('🙏', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
+    "openDeityPicker()", state.deity ? "clearDeity()" : null);
+}
+
 function clearShield() {
   document.getElementById('shield-name').value = '';
   document.getElementById('shield-ac').value = 0;
@@ -367,8 +428,7 @@ function renderArmorBrowseItems() {
   renderOptions(items);
 }
 function openShieldBrowse() {
-  openEquipBrowse();
-  if (typeof switchEquipTab === 'function') switchEquipTab('shield');
+  openEquipBrowse('shield');
   _equipGiveMode = 'equip-shield';
   const t = document.getElementById('modal-title'); if (t) t.textContent = '방패 변경';
 }
@@ -400,7 +460,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.352')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.353')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2029,7 +2089,7 @@ function renderContainers() {
 function addFormula() {
   // 장비 DB 모달과 동일하게 열되, 획득/구매 대신 "제조법 기록" 버튼
   modalType = 'formula-pick';
-  openEquipBrowse();
+  openEquipBrowse('all');
   // openEquipBrowse 호출 후 modalType을 덮어씀
   setTimeout(() => { modalType = 'formula-pick'; }, 50);
 }
@@ -2319,6 +2379,101 @@ function switchSpellSubtab(tab) {
   });
 }
 
+
+// ═══════════════════════════════════════════════
+//  의식 (Rituals) — 주문 탭 「의식」. 슬롯·전통과 상관없이 누구나 배울 수 있다.
+//   state.rituals = [슬러그…]. 한글 시전 시간·비용·판정은 data/derived/rituals.json.
+// ═══════════════════════════════════════════════
+let _ritualKo = null, _ritualKoLoading = null;
+function _loadRitualKo() {
+  if (_ritualKo) return Promise.resolve(_ritualKo);
+  if (_ritualKoLoading) return _ritualKoLoading;
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.353').then(r => r.json()).then(j => {
+    _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
+  }).catch(() => { _ritualKo = {}; return _ritualKo; });
+  return _ritualKoLoading;
+}
+function _allRituals() {
+  return _allSpells().filter(sp => sp._doc && sp._doc.system && sp._doc.system.ritual)
+    .sort((a, b) => (a.rank - b.rank) || String(a.name_ko).localeCompare(String(b.name_ko), 'ko'));
+}
+// 의식 한 개의 시전 시간·비용·판정(한글 표가 없으면 원문).
+function _ritualInfo(sp) {
+  const sy = (sp._doc && sp._doc.system) || {}, r = sy.ritual || {}, ko = (_ritualKo && _ritualKo[sp.id]) || null;
+  return {
+    cast: ko ? ko.cast : ((sy.time && sy.time.value) || ''),
+    cost: ko ? ko.cost : ((sy.cost && sy.cost.value) || ''),
+    primary: ko ? ko.primary : ((r.primary && r.primary.check) || ''),
+    casters: (r.secondary && r.secondary.casters) || 0,
+    secondary: ko ? ko.secondary : ((r.secondary && r.secondary.checks) || ''),
+  };
+}
+function _ritualMetaHtml(sp) {
+  const i = _ritualInfo(sp), out = [];
+  if (i.cast) out.push(`<b>시전</b> ${i.cast}`);
+  if (i.cost) out.push(`<b>비용</b> ${i.cost}`);
+  if (i.primary) out.push(`<b>주 판정</b> ${i.primary}`);
+  if (i.casters || i.secondary) out.push(`<b>보조 시전자</b> ${i.casters || 0}명${i.secondary ? ` · <b>보조 판정</b> ${i.secondary}` : ''}`);
+  return out.join('<br>');
+}
+function renderRituals() {
+  const el = document.getElementById('ritual-list');
+  if (!el) return;
+  if (!state.rituals) state.rituals = [];
+  if (!state.rituals.length) { el.innerHTML = '<div class="ritual-empty">아는 의식이 없습니다. 「＋ 의식 추가」로 넣으세요.</div>'; return; }
+  if (!_ritualKo) { _loadRitualKo().then(renderRituals); }
+  el.innerHTML = state.rituals.map((slug, i) => {
+    const sp = (typeof getSpell === 'function') ? getSpell(slug) : null;
+    if (!sp) return `<div class="ritual-row"><div class="ritual-head"><span class="ritual-name">${slug}</span><span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;">✕</span></div></div>`;
+    return `<div class="ritual-row" onclick="toggleRitualDetail(${i}, this)">
+      <div class="ritual-head">
+        ${(typeof iconImg === 'function' && iconImg('spell', sp)) || ''}
+        <span class="ritual-name">${sp.name_ko}</span>
+        <span class="ritual-rank">랭크 ${sp.rank}</span>
+        <span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;" title="지우기">✕</span>
+      </div>
+      <div class="ritual-meta">${_ritualMetaHtml(sp)}</div>
+    </div>`;
+  }).join('');
+}
+function toggleRitualDetail(i, row) {
+  const sib = row.nextElementSibling;
+  if (sib && sib.classList.contains('ritual-detail')) { sib.remove(); return; }
+  const sp = getSpell(state.rituals[i]); if (!sp) return;
+  const d = document.createElement('div');
+  d.className = 'ritual-detail';
+  const tt = t => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
+  d.innerHTML = `${(sp.traits || []).length ? '<div style="margin-bottom:6px;">' + sp.traits.map(tt).join('') + '</div>' : ''}${sp.desc || ''}`;
+  row.after(d);
+  if (typeof _rehydrateRefLinks === 'function') { try { _rehydrateRefLinks(d); } catch (e) {} }
+}
+function removeRitual(i) {
+  if (!state.rituals) return;
+  state.rituals.splice(i, 1);
+  renderRituals(); save();
+}
+function addRitual(slug) {
+  if (!state.rituals) state.rituals = [];
+  if (slug && !state.rituals.includes(slug)) state.rituals.push(slug);
+  renderRituals(); save();
+}
+function openRitualPicker() {
+  _loadRitualKo().then(() => {
+    const have = new Set(state.rituals || []);
+    const list = _allRituals().filter(sp => !have.has(sp.id));
+    if (typeof _openChoicePicker !== 'function') return;
+    _openChoicePicker({
+      title: '의식 추가',
+      search: true,
+      hint: '의식을 고르면 시전 시간·비용·판정과 설명이 표시됩니다.',
+      options: list.map(sp => ({
+        id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: '랭크 ' + sp.rank,
+        desc: () => `<div class="ritual-meta" style="margin-bottom:10px;">${_ritualMetaHtml(sp)}</div>${sp.desc || ''}`,
+      })),
+      onSelect: id => { closeModal(); addRitual(id); },
+    });
+  });
+}
 
 function updateSpellTemlBadges() {
   if (typeof syncAllProfRanks === 'function') syncAllProfRanks();
@@ -3704,7 +3859,17 @@ let equipBrowseMode = 'equip';          // 'equip'(장비 전체) | 'weapon'(무
 let weaponBrowseCat = '';               // '' | simple | martial | advanced | unarmed | proficient
 let weaponBrowseKind = 'standard';      // standard(레벨0) | magic(레벨1+)
 
-function openEquipBrowse() {
+// kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 무기는 공격 탭, 갑옷·방패는 방어 탭에서 넣는다)
+//       'shield'(방어 탭 「방패 변경」) | 'all'(제조법 — 무기·방어구·방패·장비 전부)
+let gearBrowseCat = '';   // '' | gear | consumable | ammo | treasure | rune
+const GEAR_BROWSE_CATS = [['', '전체'], ['gear', '장비'], ['consumable', '소모품'], ['ammo', '탄환'], ['treasure', '보물'], ['rune', '룬']];
+function switchGearCat(cat) {
+  gearBrowseCat = cat;
+  document.querySelectorAll('#gear-cat-tabs .equip-tab').forEach(t => t.classList.toggle('active', (t.dataset.cat || '') === cat));
+  renderEquipBrowseItems();
+}
+function openEquipBrowse(kind) {
+  kind = (kind === 'shield' || kind === 'all') ? kind : 'gear';
   equipBrowseMode = 'equip';
   _equipGiveMode = null;   // 방어 「변경」 자동착용 플래그 초기화(일반 장비추가는 착용 안 함)
   modalType = 'equip-browse';
@@ -3730,15 +3895,20 @@ function openEquipBrowse() {
     const modalBody = document.getElementById('modal-body');
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
-  tabContainer.style.display = '';
-  tabContainer.innerHTML = `
+  tabContainer.style.display = kind === 'shield' ? 'none' : '';
+  gearBrowseCat = '';
+  tabContainer.innerHTML = kind === 'all' ? `
     <div class="equip-tabs" id="equip-tabs">
       <div class="equip-tab active" onclick="switchEquipTab('weapon')">무기</div>
       <div class="equip-tab" onclick="switchEquipTab('armor')">방어구</div>
       <div class="equip-tab" onclick="switchEquipTab('shield')">방패</div>
       <div class="equip-tab" onclick="switchEquipTab('gear')">장비</div>
     </div>
-    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>`;
+    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : (kind === 'gear' ? `
+    <div class="equip-tabs" id="gear-cat-tabs">
+      ${GEAR_BROWSE_CATS.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" data-cat="${id}" onclick="switchGearCat('${id}')">${ko}</div>`).join('')}
+    </div>
+    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : '<div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>');
 
   // Replace footer with currency
   const footer = document.querySelector('#modal-overlay .modal-footer');
@@ -3750,9 +3920,11 @@ function openEquipBrowse() {
   </div>
   <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
 
-  equipBrowseTab = 'weapon';
   equipBrowseSubTab = '';
-  switchEquipTab('weapon');
+  if (kind === 'all') { equipBrowseTab = 'weapon'; switchEquipTab('weapon'); return; }
+  equipBrowseTab = kind;
+  if (typeof _hideCustomEquipForm === 'function') _hideCustomEquipForm();
+  renderEquipBrowseItems();
 }
 
 function switchEquipTab(tab) {
@@ -3932,6 +4104,15 @@ function renderEquipBrowseItems() {
       let runes = (typeof getRuneCatalog === 'function' ? getRuneCatalog() : []);
       if (q) runes = runes.filter(i => (i.name_ko || '').toLowerCase().includes(q) || (i.name_en || '').toLowerCase().includes(q));
       items = [...runes, ...items];
+    }
+    // 「장비 추가」 창의 분류 탭
+    if (gearBrowseCat && document.getElementById('gear-cat-tabs')) {
+      const c = gearBrowseCat;
+      items = items.filter(i => c === 'rune' ? !!i.runeType
+        : i.runeType ? false
+        : c === 'treasure' ? i._ptype === 'treasure'
+        : c === 'gear' ? (i.invCat === 'gear' && i._ptype !== 'treasure')
+        : i.invCat === c);
     }
   }
   if (equipBrowseSubTab) items = items.filter(i => i.category === equipBrowseSubTab);
@@ -4128,7 +4309,9 @@ function getCurrencyTotalCp() {
 function deductCurrency(costCp) {
   let total = getCurrencyTotalCp() - costCp;
   if (total < 0) return false;
-  const pp = Math.floor(total/1000); total %= 1000;
+  // 백금화는 가진 만큼만 둔다 — 금화를 백금화로 바꿔 버리지 않는다(15 gp에서 1 cp를 쓰면 14 gp 9 sp 9 cp).
+  const havePp = parseInt(document.getElementById('cur-pp').value) || 0;
+  const pp = Math.min(havePp, Math.floor(total/1000)); total -= pp * 1000;
   const gp = Math.floor(total/100); total %= 100;
   const sp = Math.floor(total/10); total %= 10;
   document.getElementById('cur-pp').value = pp;
@@ -4676,14 +4859,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.352').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.353').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.352').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.353').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5431,13 +5614,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.352'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.352'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.353'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.353'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.352'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.353'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '🔒 ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
