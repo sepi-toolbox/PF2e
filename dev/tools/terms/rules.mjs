@@ -5,6 +5,10 @@
 //   josa:false 면 뒤 조사를 고치지 않는다(받침이 안 바뀌는 경우 등).
 const NB = '(?<![가-힣])';     // 앞이 한글이 아님(낱말 시작)
 const JE = '(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|으로|로|의|에|에게|도|만|이나|나|이며|며|이고|고|처럼|보다|에서|입니다|이다|이라|이란|까지|부터|마다|으로써|로써|이라면|라면)(?![가-힣]))';  // 뒤가 끝·조사
+import _fs from 'fs';
+const TRAIT_KO = (() => { try { const g = JSON.parse(_fs.readFileSync(new URL('../../data/store/_glossary.json', import.meta.url), 'utf8')).traits || {}; const o = {}; for (const [k, v] of Object.entries(g)) o[k] = typeof v === 'string' ? v : (v && (v.ko || v.name_ko)); return o; } catch (e) { return {}; } })();
+const GLOSS_FIX = { "강도|hardness": "경도", "탐사|exploration": "탐험", "비범|uncommon": "특이", "암시|darkvision": "암흑 시야", "생기|vitality": "활력", "이동|stride": "보폭", "조작|interact": "상호작용", "손기술|thievery": "도둑질", "자연|nature": "자연학", "핀드|fiend": "악마", "이상현상|aberration": "기형체", "이형체|aberration": "기형체", "감시자|monitor": "주시자", "짐승|beast": "야수", "정교|finesse": "기교", "정교함|finesse": "기교", "민첩|agile": "기민한", "기민|agile": "기민한", "민활|agile": "기민한", "추진|propulsive": "추진력", "주입됨|infused": "주입된", "변형|polymorph": "변이", "변신|polymorph": "변이", "마법 무효화|dispel magic": "마법 해제", "비집기|squeeze": "비집고 들어가기", "지속|sustain": "유지", "저주|hex": "헥스", "흉계|hex": "헥스", "초자연|occult": "오컬트", "신비|occult": "오컬트", "강철|adamantine": "아다만틴", "신성|holy": "신성한", "불경|unholy": "불경한", "부정|unholy": "불경한", "부정한|unholy": "불경한", "사악|unholy": "불경한", "무효화|dismiss": "해제", "종료|dismiss": "해제", "취소|dismiss": "해제", "소멸|dismiss": "해제", "간격|reach": "도달", "유령 접촉|ghost touch": "고스트 터치", "원귀|wraith": "레이쓰", "명멸|flicker": "깜빡임", "마법|arcane": "비전", "방패 들기|raise a shield": "방패 올리기", "교섭|diplomacy": "외교", "외교술|diplomacy": "외교", "공예|crafting": "제작", "세공|crafting": "제작", "제작술|crafting": "제작", "종교|religion": "종교학", "비학|arcana": "주문학", "곡예술|acrobatics": "곡예", "공연술|performance": "공연", "운동술|athletics": "운동", "생존술|survival": "생존", "위협술|intimidation": "위협", "감각|perception": "지각", "마법 통로|magic passage": "마법의 통로", "타격|striking": "강타", "운명|fortune": "행운", "설득|influence": "영향력", "지역 지도화|map the area": "지역 지도 작성", "부하|minion": "하수인", "수하|minion": "하수인", "동기 파악|sense motive": "의도 감지", "속임수|feint": "기만 동작", "기만|feint": "기만 동작", "지목|point out": "가리키기", "현란함|flourish": "과시", "학식|lore": "지식", "지식학|lore": "지식", "원조|aid": "지원", "돕기|aid": "지원", "성별|consecrate": "성역화", "문서 해독|decipher writing": "글 해독", "연금술 감정|identify alchemy": "연금술 식별", "마법 감정|identify magic": "마법 식별", "주문 학습|learn a spell": "주문 습득", "교묘한 변장|cunning disguise": "재치 있는 변장", "데몬|daemon": "데이몬", "형상 변경|change shape": "형태 변신", "비물질|incorporeal": "무형", "장치 해제|disable a device": "장치 무력화", "안개로 변신|turn to mist": "안개로 변하기", "휴머노이드 형태|humanoid form": "인간형 형태", "손 재주|manual dexterity": "손 놀림", "손재주|manual dexterity": "손 놀림", "꿈 전언|dream message": "꿈 속 메시지", "전장 의학|battle medicine": "전투 의학", "전문 공예|specialty crafting": "전문 제작", "잔치꾼|hobnobber": "소문 수집가", "정통함|streetwise": "거리 감각", "이름 언급|name drop": "이름 팔기", "인상 주기|make an impression": "인상 남기기", "정령혈족|geniekin": "지니킨", "야수혈족|beastkin": "비스트킨", "함정 제작|snare crafting": "올가미 제작", "다용도 유리병|versatile vial": "다용도 약병", "괴물체 형태|monstrosity form": "괴물 형태", "영상 투사|project image": "이미지 투사", "탐지 마법|detect magic": "마법 탐지", "변장 간파|dispel a disguise": "변장 해제", "바리케이드 세우기|erect barricades": "바리케이드 설치", "야생동물 모집|recruit wildlife": "야생 동물 모집", "양서|amphibious": "수륙양용", "휴면 분출|dormant eruption": "잠복 분출", "안전 원소|safe elements": "안전한 원소", "맹독성|virulent": "악성", "수입 벌기|earn income": "수입 창출", "균형|balance": "균형 잡기", "균형잡기|balance": "균형 잡기", "마녀단|coven": "마녀회", "붙잡기|grab": "움켜잡기", "축복|benediction": "축원", "세계간 순간이동|interplanar teleport": "차원 간 순간이동", "물체 활성화|animate object": "움직이는 사물", "물체 축소|shrink item": "소형화", "환영 물체|illusory object": "환상적 사물", "전언|sending": "송신", "전언|message": "메시지", "상태 해소|cleanse affliction": "질병 정화", "탐색|search": "수색", "조종당함|controlled": "지배됨", "천상|celestial": "천상체", "유물|artifact": "아티팩트" };
+const GLOSS_KO = [...new Set(Object.keys(GLOSS_FIX).map(k => k.split('|')[0]))].sort((a, b) => b.length - a.length).join('|');
 export const RULES = [
   // ── 기술·감각
   { id: 'darkvision', ko: '암흑 시야', from: NB + '암시야', to: '암흑 시야' },
@@ -204,6 +208,35 @@ export const RULES = [
   { id: 'trait-virulent', ko: '악성', from: NB + '바이러스성' + JE, to: '악성', en: '\\bvirulent' },
   { id: 'trait-aquatic', ko: '수생', from: NB + '아쿠아틱' + JE, to: '수생', en: '\\baquatic' },
   { id: 'trait-structure', ko: '구조물', from: NB + '구조(?= 특성)', to: '구조물', en: '\\bstructure trait' },
+  // 괄호 원어 — "해제(Dismiss)"처럼 한글 뒤에 붙은 영어 원어. 원어를 근거로 틀린 한글을 먼저 고치고, 원어는 지운다.
+  { id: 'gloss-fix', ko: '(원어로 정정)', scope: ['desc'], josa: false,
+    from: '(?<![가-힣])(' + GLOSS_KO + ')(\\s?)\\(([A-Za-z][A-Za-z ]*)\\)',
+    to: (m, ko, sp, en) => { const r = GLOSS_FIX[ko + '|' + en.toLowerCase()]; return r ? r + sp + '(' + en + ')' : m; } },
+  { id: 'gloss-trait', ko: '특성', scope: ['desc'], josa: false,
+    from: '([가-힣])\\(([a-z][a-z -]*)\\)(\\s?)속성', to: (m, k, en, sp) => TRAIT_KO[en.replace(/ /g, '-')] ? k + '(' + en + ')' + sp + '특성' : m },
+  { id: 'gloss-drop', ko: '(원어 삭제)', scope: ['desc'],
+    from: '([가-힣])\\s?\\(([A-Za-z][A-Za-z\'’ -]*(?:,\\s*[A-Za-z][A-Za-z\'’ -]*)*)\\)', to: (m, k, en) => /\b[A-Z]{2,4}\b/.test(en) || /^[A-Z]$/.test(en) ? m : k },
+  { id: 'trait-paren', ko: '(특성 괄호)', scope: ['desc'], josa: false,
+    from: '(?<![가-힣A-Za-z])\\(([a-z][a-z-]*(?:,\\s*[a-z][a-z-]*)*)\\)', to: (m, list) => { const ks = list.split(/,\s*/).map(t => TRAIT_KO[t]); return ks.every(Boolean) ? '(' + ks.join(', ') + ')' : m; } },
+  { id: 'trait-bracket', ko: '(특성 대괄호)', scope: ['desc'], josa: false,
+    from: '(?<=[(,]\\s?|\\s)\\[(sonic|vitality|void|force|spirit|mental|poison)\\]', to: (m, t) => TRAIT_KO[t] || m },
+  { id: 'gloss-drop-link', ko: '(링크 뒤 원어 삭제)', scope: ['desc'], josa: false,
+    from: '(@(?:link|UUID)\\[[^\\]]+\\](?:\\{[^}]*\\})?)\\s?\\(([A-Z][A-Za-z\' -]*)\\)', to: '$1' },
+  // 영어 서수 — 주문 목록·주문 앞이면 랭크, 능력 이름·재주 링크 뒤 괄호면 레벨 (순서 중요: 고양 → 레벨 괄호 → 랭크)
+  { id: 'ord-heighten', ko: '(N랭크)', scope: ['desc'], josa: false,
+    from: '(강화|고도화|고양) \\((\\d+)(?:st|nd|rd|th)\\)', to: '$1 ($2랭크)' },
+  { id: 'ord-rank-list', ko: 'N랭크', scope: ['desc'], josa: false, koNot: '냉담한 창공',
+    from: '\\(?(\\d+)(?:st|nd|rd|th)\\)?(?=:?(?:</strong>)?:?\\s*@link\\[spells\\.)', to: '$1랭크' },
+  { id: 'ord-level-paren', ko: '(N레벨)', scope: ['desc'], josa: false,
+    from: '(?<=[가-힣\\]\\}.] ?|\\), |, )\\((\\d+)(?:st|nd|rd|th)\\)(?!\\s?(?:주문|슬롯|@link\\[spells|으로|로(?![가-힣])|비전|신성|원시|오컬트|선천|이하 (?:[가-힣]+ )?주문))', to: '($1레벨)' },
+  { id: 'ord-rank-strong', ko: 'N랭크', scope: ['desc'], josa: false,
+    from: '(<(?:strong|th)>)\\(?(\\d+)(?:st|nd|rd|th)\\)?(:?</(?:strong|th)>)', to: '$1$2랭크$3' },
+  { id: 'ord-cantrip-strong', ko: '캔트립', scope: ['desc'], josa: false,
+    from: '(<(?:strong|th)>)Cantrips?(:?</(?:strong|th)>)', to: '$1캔트립$2' },
+  { id: 'ord-rank-spell', ko: 'N랭크', scope: ['desc'],
+    from: '\\(?(\\d+)(?:st|nd|rd|th)\\)?(?:[ -]?rank\\)?)?(?=\\s?(?:주문|슬롯|으로|로|이며|의|이하)(?![가-힣]))', to: (m, n) => (m[0] === '(' && m[m.length - 1] !== ')' ? '(' : '') + n + '랭크', en: '\\b(?:rank|spell)' },
+  { id: 'ord-level-span', ko: 'N레벨', scope: ['desc'], josa: false,
+    from: '(float:right">|\\] )(\\d+)(?:st|nd|rd|th)(</span>| )', to: '$1$2레벨$3' },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
   { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];

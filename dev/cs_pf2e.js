@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.382`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.383`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -306,7 +306,7 @@
     // @link[cat.slug]{label}: 프로젝트 네이티브 엔티티 링크 → 항상 정본 name_ko로 렌더(라벨은 참조마다 제각각이라 불일치 원인).
     // 라벨의 뒤 숫자(조건 값 등, 예 "기절 2")만 정본명에 보존. 미해소 엔티티일 때만 라벨/슬러그 폴백.
     s = s.replace(new RegExp('@link\\[([a-z]+)\\.([a-z0-9._-]+)\\](?:\\{([^}]*)\\})?' + JP, 'g'), (m, cat, slug, label, jp) => {
-      let name = ''; try { const t = get(cat, slug); if (t) name = t.name_ko || t.name; } catch (e) {}
+      let name = ''; try { const t = ref(cat, slug); if (t) name = t.name_ko || t.name; } catch (e) {}   // 필터 밖 항목도 이름은 한글로(ref)
       if (name) {
         const numM = label && label.match(/([0-9]+)\s*$/);
         if (numM && !/[0-9]\s*$/.test(name)) name += ' ' + numM[1];
