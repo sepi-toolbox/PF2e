@@ -6,30 +6,6 @@
   window.firebase = { firestore: function(){ var f=function(){return f;}; f.collection=f; f.doc=f; f.get=function(){return Promise.resolve({exists:false});}; f.FieldValue={serverTimestamp:function(){return 0;},delete:function(){return 0;}}; f.Timestamp={now:function(){return {toMillis:function(){return 0;}};}}; return f; }, auth: function(){ return { onAuthStateChanged:function(){}, }; } };
   window.db = null; window.currentUser = null;
 </script>
-<!-- 앱 스크립트 (Firebase SDK·auth 제외) -->
-<script src="equipment_db.js"></script>
-<script src="class_features_db.js"></script>
-<script src="effects_db.js"></script>
-<script src="prereqs_db.js"></script>
-<script src="cs_data.js"></script>
-<script src="cs_calc.js"></script>
-<script src="cs_pf2e.js"></script>
-<script src="cs_pf2e_equip.js"></script>
-<script src="cs_pf2e_anc.js"></script>
-<script src="cs_pf2e_bg.js"></script>
-<script src="cs_pf2e_spell.js"></script>
-<script src="cs_pf2e_deity.js"></script>
-<script src="cs_pf2e_action.js"></script>
-<script src="cs_pf2e_feat.js"></script>
-<script src="cs_pf2e_class.js"></script>
-<script src="cs_ui.js"></script>
-<script src="cs_modal.js"></script>
-<script src="cs_feat_effects.js"></script>
-<script src="cs_profinfo.js"></script>
-<script src="cs_save.js"></script>
-<script src="core/pf_doc.js"></script>
-<script src="core/pf_core.js"></script>
-<script src="core/pf_bridge.js"></script>
 <style>body{margin:0;background:#1a1512;}#growth-plan{max-width:380px;padding:8px;}</style>
 </head>
 <body>
@@ -81,7 +57,34 @@
 <div class="modal-overlay hidden" id="lore-modal"><div class="modal"><div class="modal-header"><h2 style="flex:1;">지식 Lore</h2></div><div class="modal-body" style="display:block;"><input id="lore-add-name"><div id="lore-modal-list"></div><div id="lore-modal-empty"></div></div></div></div>
 
 <div id="boot-status" style="color:#fff;font:12px monospace;padding:8px;"></div>
+<!-- 앱 스크립트 (Firebase SDK·auth 제외) -->
+<script src="equipment_db.js"></script>
+<script src="class_features_db.js"></script>
+<script src="effects_db.js"></script>
+<script src="prereqs_db.js"></script>
+<script src="cs_data.js"></script>
+<script src="cs_calc.js"></script>
+<script src="cs_pf2e.js"></script>
+<script src="cs_pf2e_equip.js"></script>
+<script src="cs_pf2e_anc.js"></script>
+<script src="cs_pf2e_bg.js"></script>
+<script src="cs_pf2e_spell.js"></script>
+<script src="cs_pf2e_deity.js"></script>
+<script src="cs_pf2e_action.js"></script>
+<script src="cs_pf2e_feat.js"></script>
+<script src="cs_pf2e_class.js"></script>
+<script src="cs_ui.js"></script>
+<script src="cs_modal.js"></script>
+<script src="cs_feat_effects.js"></script>
+<script src="cs_profinfo.js"></script>
+<script src="cs_save.js"></script>
+<script src="core/pf_doc.js"></script>
+<script src="core/pf_core.js"></script>
+<script src="core/pf_bridge.js"></script>
 <script>
+// 최소 DOM은 이 하니스가 초기화한다. 전체 시트용 cs_save.js 초기화와 자동 저장은 실행하지 않는다.
+window.onload = null;
+window.save = window.autoSaveNow = function(){};
 (async function(){
   var log = function(m){ var el=document.getElementById('boot-status'); if(el) el.textContent += m+' | '; };
   try {
@@ -438,9 +441,6 @@ async function runFlow(flow, Q){
   // native 대화상자 스텁(headless에서 confirm=false로 흐름이 중단되는 것 방지)
   window.confirm = function(){ return true; };
   window.alert = function(){};
-  // 저장/세션 계층(cs_save.js·cs_session.js) 스텁 — 하니스는 이 파일들을 로드하지 않음
-  if (typeof window.save !== 'function') window.save = function(){};
-  if (typeof window.autoSaveNow !== 'function') window.autoSaveNow = function(){};
   try {
     var clsId   = Q.get('class') || 'cleric';
     var subId   = Q.get('sub')   || '';
@@ -600,7 +600,7 @@ async function runFlow(flow, Q){
       var fSlug = Q.get('feat') || 'vicious-swing';   // 리마스터: 구 power-attack
       var fType = Q.get('featType') || 'class';
       var fLv = parseInt(Q.get('featLevel') || '1') || 1;
-      var fKey = Q.get('featkey') || (fType + fLv);
+      var fKey = Q.get('featkey') || (fType + 'Feat');
       commitClass(fCls); setLevel(fLv);
       assert('1.class-committed', state.selectedClass && state.selectedClass.id === fCls, 'selectedClass='+(state.selectedClass&&state.selectedClass.id));
       growthPickFeat(fLv, fKey, fType);
@@ -654,15 +654,22 @@ async function runFlow(flow, Q){
 
     } else if (flow === 'lore-build') {
       // R3: 엘프 지식 재주 → '엘프 지식' 부여 지식 자동 수집·렌더. R2: 커스텀 지식 add/remove·렌더.
+      state.selectedAncestry = PF2eAnc.getAncestryLegacy('elf');
       commitClass('wizard'); setLevel(1);
-      // 엘프 지식 재주 부여(성장 빌더 없이 직접 state에 주입)
-      state.feats = state.feats || {}; state.feats.ancestry = state.feats.ancestry || [];
-      state.feats.ancestry.push({ id: 'elven-lore', name: '엘프 지식 (Elven Lore)', level: 1 });
+      growthPickFeat(1, 'ancestryFeat', 'ancestry');
+      var loreOption = Array.from(document.querySelectorAll('#modal-options .opt-row-name'))
+        .find(el => el.textContent.trim() === '엘프 지식');
+      assert('R3.available', !!loreOption, '엘프 혈통 재주 목록');
+      if (loreOption) {
+        loreOption.click();
+        document.querySelector('#modal-overlay .picker-apply').click();
+      }
+      assert('R3.committed', (state.growth[1]?.ancestryFeat || '').includes('엘프 지식'), state.growth[1]?.ancestryFeat);
       recalcAll();
       var _src = (state._loreSources || []).map(function(s){ return s.name; });
       assert('R3.granted-collected', _src.indexOf('엘프 지식') >= 0, '_loreSources=' + JSON.stringify(_src));
       var _ll = function(){ return (document.getElementById('lore-list')||{}).innerHTML || ''; };
-      assert('R3.granted-rendered', _ll().indexOf('엘프 지식') >= 0 && _ll().indexOf('부여') >= 0, '지식 목록에 엘프 지식+부여 배지');
+      assert('R3.granted-rendered', Array.from(document.querySelectorAll('#lore-list .skill-row')).some(row => row.textContent.includes('엘프 지식') && row.textContent.includes('부여')), '지식 목록에 엘프 지식+부여 배지');
       // R1 확인: 엘프 지식 효과에 skill_defaults choice 없음(픽커 제거)
       var _eff = (typeof EFFECTS_DB !== 'undefined') ? EFFECTS_DB['elven-lore'] : null;
       assert('R1.no-picker', _eff && !_eff.choice, 'elven-lore.choice=' + (_eff && JSON.stringify(_eff.choice)));
@@ -694,11 +701,17 @@ async function runFlow(flow, Q){
       recalcAll();
       var _rank = parseInt((document.getElementById('sk-prof-athletics')||{}).value || '0');
       assert('3.skill-trained', _rank >= 2, 'sk-prof-athletics=' + _rank + ' (택1 클래스 스킬 훈련)');
-      // 그룹 밖 값은 무시(운동만 유효) — 잘못된 값 주입 시 미적용
+      // 그룹 밖 값은 무시(곡예·운동만 유효) — 잘못된 값 주입 시 미적용
       state.classSkillChoices[0] = 'stealth';   // 파이터 그룹(곡예/운동) 밖
       recalcAll();
       var _rankBad = parseInt((document.getElementById('sk-prof-stealth')||{}).value || '0');
       assert('4.invalid-ignored', _rankBad < 2, 'sk-prof-stealth=' + _rankBad + ' (그룹 밖 값 미적용)');
+      assert('4.previous-cleared', document.getElementById('sk-prof-athletics').value === '0', '이전 운동 훈련 해제');
+      state.growth[1] = state.growth[1] || {};
+      state.growth[1].skillTraining = ['stealth'];
+      recalcAll();
+      assert('4.free-training', +document.getElementById('sk-prof-stealth').value >= 2, '일반 훈련으로 고른 은신은 유지');
+      state.growth[1].skillTraining = [];
       // 재렌더 후에도 게이지 유지 + athletics 복원
       state.classSkillChoices[0] = 'athletics'; recalcAll(); renderGrowthPlan();
       assert('5.persists', _gp().indexOf('클래스 스킬') >= 0 && parseInt((document.getElementById('sk-prof-athletics')||{}).value||'0') >= 2, 'ok');

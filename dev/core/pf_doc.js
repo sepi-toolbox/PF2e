@@ -136,8 +136,8 @@
     const ic = s.initialChoices || {};
     for (const k of ((ic.class && ic.class.trainableSkills) || [])) if (k && !B.skills.training.includes(k)) B.skills.training.push(k);
     // 클래스가 묻는 택1 기술(파이터 곡예/운동)과 배경이 묻는 기술
-    const csc = (s.classSkillChoices || []).filter(Boolean);
-    if (csc.length) B.answers.classSkills = csc;
+    const csc = s.classSkillChoices;
+    if (Array.isArray(csc) && csc.some(Boolean)) B.answers.classSkills = csc.slice();  // 미선택 그룹의 위치 보존
     if (ic.background && ic.background.choiceSkill) B.answers.backgroundSkill = ic.background.choiceSkill;
     if (ic.background && ic.background.choiceLore) B.answers.backgroundLore = ic.background.choiceLore;
     if (s.sanctification) B.answers.sanctification = s.sanctification;

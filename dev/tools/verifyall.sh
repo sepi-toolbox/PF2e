@@ -23,8 +23,9 @@ echo "════════════════════ PF2e 빌드 �
 for F in $FLOWS; do
   [ -z "$F" ] && continue
   N=$((N+1))
-  LINE="$(sh tools/verifyflow.sh "$F" 2>/dev/null | tail -1)"
+  OUT="$(sh tools/verifyflow.sh "$F" 2>&1)"
   RC=$?
+  LINE="$(printf '%s\n' "$OUT" | tail -1)"
   NAME="$(printf '%s' "$F" | sed -n 's/^flow=\([a-z-]*\).*/\1/p')"
   ARGS="$(printf '%s' "$F" | sed 's/^flow=[a-z-]*&*//')"
   if [ "$RC" -eq 0 ]; then printf '  \033[32m✔ PASS\033[0m  %-16s %s\n' "$NAME" "$ARGS"

@@ -9,23 +9,33 @@
 set -e
 DIR="$(cd "$(dirname "$0")/.." && pwd)"          # dev/
 QUERY="${1:-flow=class-build&class=cleric}"
-PORT=8899
 cd "$DIR"
-lsof -ti tcp:$PORT 2>/dev/null | xargs kill 2>/dev/null || true
-python3 -m http.server $PORT >/tmp/vf_server.log 2>&1 &
-SRV=$!
-sleep 1.5
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DOM="$(mktemp /tmp/vf_dom.XXXXXX)"
-"$CHROME" --headless=new --disable-gpu --no-sandbox --virtual-time-budget=20000 \
-  --dump-dom "http://localhost:$PORT/_rendertest.html?$QUERY" > "$DOM" 2>/tmp/vf_chrome.log || true
-kill $SRV 2>/dev/null || true
-python3 - "$DOM" <<'PY'
-import sys, re, json, html
-dom = open(sys.argv[1], encoding='utf-8', errors='replace').read()
+python3 - "$QUERY" <<'PYTHON'
+import sys, re, json, html, subprocess, tempfile, threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+# 임시 포트와 독립 프로필만 사용한다. 이미 실행 중인 서버·브라우저는 건드리지 않는다.
+with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server, tempfile.TemporaryDirectory() as profile:
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/_rendertest.html?{sys.argv[1]}'
+    try:
+        result = subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-first-run',
+                                 '--user-data-dir=' + profile, '--virtual-time-budget=20000',
+                                 '--dump-dom', url], capture_output=True, timeout=60, check=True)
+    except (OSError, subprocess.SubprocessError) as error:
+        print(error, file=sys.stderr)
+        sys.exit(2)
+    finally:
+        server.shutdown()
+dom = result.stdout.decode('utf-8', errors='replace')
 m = re.search(r'<div id="assert-out"[^>]*>(.*?)</div>', dom, re.S)
 if not m:
-    sys.stderr.write("NO_ASSERT_OUTPUT — 러너가 완주하지 못함. /tmp/vf_chrome.log 확인\n")
+    sys.stderr.write("NO_ASSERT_OUTPUT — 러너가 완주하지 못함\n")
     sys.exit(2)
 data = json.loads(html.unescape(m.group(1)))
 mark = lambda ok: '\033[32m✔\033[0m' if ok else '\033[31m✘\033[0m'
@@ -34,4 +44,4 @@ for a in data['asserts']:
 ok = data['ok']
 print(("\033[32mPASS\033[0m " if ok else "\033[31mFAIL\033[0m ") + f"{data['pass']}/{data['total']}  [{data['flow']}]")
 sys.exit(0 if ok else 1)
-PY
+PYTHON

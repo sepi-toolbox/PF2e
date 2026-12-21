@@ -1552,6 +1552,7 @@ function _growthCoreGrantBoxes(list, lv, gm) {
 function _coreChoiceHasOwnSlot(c, opts) {
   if (!opts || !opts.length) return false;
   const cls = state.selectedClass;
+  if (c.itemType === 'class' && c.item === cls?.id && cls.choice_skill_flags?.includes(c.flag)) return true;
   // 소서러 혈통 표본 칸이 있는 혈통의 선택(용 종류·원소·지니)
   const sub = state.selectedSubclass;
   if (sub && c.item === sub.id && typeof BLOODLINE_DB !== 'undefined' && BLOODLINE_DB[sub.id] && (BLOODLINE_DB[sub.id].exemplars || []).length) return true;
@@ -1825,7 +1826,8 @@ function renderGrowthPlan() {
         // 택1 클래스 스킬(파이터 곡예/운동 등) — Pathbuilder식 별도 게이지. 그룹마다 하나씩.
         (state.selectedClass && state.selectedClass.choice_skill_groups || []).forEach((grp, gi) => {
           if (!grp || !grp.length) return;
-          const _sel = (state.classSkillChoices || [])[gi];
+          const choice = (state.classSkillChoices || [])[gi];
+          const _sel = grp.includes(choice) ? choice : null;
           const _sk = _sel && typeof SKILLS !== 'undefined' ? SKILLS.find(s => s.id === _sel) : null;
           _gears += _growthGearHTML(_sel ? 0 : 1, '클래스 스킬', 'Class Skill', `growthPickClassSkill(${gi})`, !!_sel, _sk ? _sk.name : null);
         });

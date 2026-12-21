@@ -301,7 +301,7 @@ function loadData(d) {
       Object.assign(state.boosts, d.boosts);
     }
     state.portrait = d.portrait || null;
-    state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? d.coreChoices : {};
+    state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? { ...d.coreChoices } : {};
     state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};
     state.coreToggles = (d.coreToggles && typeof d.coreToggles === 'object') ? d.coreToggles : {};
     if (typeof renderPortrait === 'function') renderPortrait();
@@ -526,7 +526,21 @@ function loadData(d) {
     if (d.cantripSlots) state.cantripSlots = d.cantripSlots;
     state.bonusSpellSlots = d.bonusSpellSlots || {};
     state.customLores = Array.isArray(d.customLores) ? d.customLores : [];   // 커스텀 지식(부여 지식은 출처에서 재파생)
-    state.classSkillChoices = Array.isArray(d.classSkillChoices) ? d.classSkillChoices : [];   // 택1 클래스 스킬
+    // 구버전의 일반 선택 칸과 전용 칸이 겹쳤을 때는 계산에 실제 쓰이던 유효한 답을 유지한다.
+    const cls = state.selectedClass;
+    const savedSkills = Array.isArray(d.classSkillChoices) ? d.classSkillChoices : [];
+    const oldAnswers = { ...state.coreChoices[cls?.id] };
+    state.classSkillChoices = (cls?.choice_skill_groups || []).map((group, i) => {
+      const flag = cls.choice_skill_flags?.[i];
+      const prior = flag && oldAnswers[flag];
+      if (flag) delete oldAnswers[flag];
+      if (group.includes(prior)) return prior;
+      return group.includes(savedSkills[i]) ? savedSkills[i] : null;
+    });
+    if (cls?.choice_skill_groups?.length && state.coreChoices[cls.id]) {
+      if (Object.keys(oldAnswers).length) state.coreChoices[cls.id] = oldAnswers;
+      else delete state.coreChoices[cls.id];
+    }
     renderSpells();
     if (d.feats) {
       state.feats = d.feats;
