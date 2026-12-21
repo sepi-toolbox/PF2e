@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.375`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.376`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -69,7 +69,19 @@
   //   → PF 단일 로더+캐시로 통합(fetch 1회). traitKo도 단일 소스. 각 어댑터는 이 API로 위임.
   let _glossary = null;
   function _ensureGlossarySync() { if (_glossary) return _glossary; if (isNode) _glossary = _readJSON(`${STORE_DIR}/_glossary.json`) || { traits: {} }; return _glossary || { traits: {} }; }
-  async function loadGlossary() { if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); _glossary = (await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }; return _glossary; }
+  async function loadGlossary() { if (!_rules && !isNode) loadRules(); if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); _glossary = (await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }; return _glossary; }
+  // 규칙 퀵레퍼런스 사전(data/derived/rules_glossary.json) — 설명문의 규칙 용어 링크(data-rule)와 툴팁이 쓴다
+  let _rules = null, _rulesRe = null;
+  function _setRules(j) {
+    _rules = new Map(); const terms = [];
+    for (const r of ((j && j.rows) || [])) { _rules.set(r.slug, r); for (const t of (r.terms || [])) terms.push([t, r.slug]); }
+    terms.sort((a, b) => b[0].length - a[0].length);
+    _rulesRe = terms.length ? { re: new RegExp('(?<![가-힣])(' + terms.map(t => t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|의|에|에서|으로|로|도|만|이나|나|이라|라|에는|에도)(?![가-힣]))', 'g'), map: new Map(terms) } : null;
+    return _rules;
+  }
+  function _ensureRulesSync() { if (_rules) return _rules; if (isNode) return _setRules(_readJSON(`${_dataRoot}/derived/rules_glossary.json`)); return null; }
+  async function loadRules() { if (_rules) return _rules; if (isNode) return _ensureRulesSync(); try { return _setRules(await _fetchJSON(`${_dataRoot}/derived/rules_glossary.json`)); } catch (e) { return null; } }
+  function rule(slug) { const m = _rules || (isNode ? _ensureRulesSync() : null); return m ? (m.get(slug) || null) : null; }
   function glossary() { return _glossary || (isNode ? _ensureGlossarySync() : { traits: {} }); }  // 동기 접근자(항상 객체 반환)
   function traitKo(slug) { const g = glossary(); return (g.traits && g.traits[slug]) || slug; }
 
@@ -225,6 +237,7 @@
   const _SAVE_TYPES = new Set(['fortitude', 'reflex', 'will']);
   function _checkPhrase(t) { const ko = _checkTypeKo(t); if (!t || t === 'spell') return ko; return ko + (_SAVE_TYPES.has(t) ? ' 내성' : ' 판정'); }
   function _escDesc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+  const _JOURNAL_RULE = { DOc3Pf8wmVxanTIv: 'spellcasting-benefits', '8gcp880pEWZ9VPnF': 'summon' };
   function enrichDesc(html) {
     if (!html) return '';
     let s = String(html);
@@ -274,7 +287,7 @@
       });
       return `<span class="ref-dmg">${parts.join(' + ')}</span>`;
     });
-    s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
+    s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; const rl = basic ? 'basic-save' : type === 'flat' ? 'flat-check' : ''; return rl && rule(rl) ? `<span class="ref-check ref-link rule-link" data-rule="${rl}">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>` : `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
     // @link[cat.slug]{label}: 프로젝트 네이티브 엔티티 링크 → 항상 정본 name_ko로 렌더(라벨은 참조마다 제각각이라 불일치 원인).
     // 라벨의 뒤 숫자(조건 값 등, 예 "기절 2")만 정본명에 보존. 미해소 엔티티일 때만 라벨/슬러그 폴백.
     s = s.replace(/@link\[([a-z]+)\.([a-z0-9._-]+)\](?:\{([^}]*)\})?/g, (m, cat, slug, label) => {
@@ -285,6 +298,15 @@
       } else name = label || slug.replace(/-/g, ' ');
       return `<span class="ref-link" data-ref="${cat}.${slug}">${_escDesc(name)}</span>`;
     });
+    // 저널(규칙 문서) 링크 → 규칙 사전 / 아키타입이면 그 헌신 재주 / 혈통 문서면 그 혈통
+    s = s.replace(/@UUID\[Compendium\.pf2e\.journals\.JournalEntry\.(\w+)(?:\.JournalEntryPage\.(\w+))?[^\]]*\](?:\{([^}]*)\})?/g, (m, jid, pid, label) => {
+      const rs = _JOURNAL_RULE[pid || ''];
+      if (rs && rule(rs)) return `<span class="ref-link rule-link" data-rule="${rs}">${_escDesc(label || rule(rs).name_ko)}</span>`;
+      try {
+        if (jid === 'vx5FGEG34AxI2dow' && label) { const f = get('feats', label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-dedication'); if (f) return `<span class="ref-link" data-ref="feats.${f.system && f.system.slug || ''}">${_escDesc(label)}</span>`; }
+      } catch (e) {}
+      return label ? `<span class="ref-link">${_escDesc(label)}</span>` : '';
+    });
     // @UUID: 참조 엔티티 정본 한글명으로 해소(로드된 카테고리 한정, 미해소 시 라벨 폴백)
     s = s.replace(/@UUID\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, uuid, label) => { let name = ''; try { const t = getByUuid((uuid || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = name || label; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
     // @Embed: 인라인 임베드 → 참조 엔티티 정본명(전체 임베드 대신 명칭 링크)
@@ -292,7 +314,27 @@
     s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m, l) => l || '');
     s = humanizeFormulasInText(s);
+    s = linkRuleTerms(s);
     return s;
+  }
+  // 설명문 속 규칙 용어에 사전 링크를 단다: 항목마다 처음 한 번만, 태그·기존 링크·머리말(<strong>, <h*>) 안은 건드리지 않는다
+  function linkRuleTerms(html) {
+    if (!_rulesRe && isNode) _ensureRulesSync();
+    if (!_rulesRe || !html) return html;
+    const done = new Set([...String(html).matchAll(/data-rule="([a-z0-9-]+)"/g)].map(m => m[1])); let skip = 0; const stack = [];
+    return String(html).split(/(<[^>]+>)/).map(part => {
+      if (part[0] === '<') {
+        const m = /^<(\/)?([a-zA-Z0-9]+)/.exec(part); if (!m) return part;
+        const tag = m[2].toLowerCase(), close = !!m[1];
+        const skipper = tag === 'strong' || tag === 'b' || /^h\d$/.test(tag) || tag === 'a' || (tag === 'span' && /class="[^"]*\b(ref-|rule-)/.test(part));
+        if (!close && !/\/>$/.test(part) && (tag === 'span' || tag === 'strong' || tag === 'b' || tag === 'a' || /^h\d$/.test(tag))) { stack.push(skipper); if (skipper) skip++; }
+        else if (close && (tag === 'span' || tag === 'strong' || tag === 'b' || tag === 'a' || /^h\d$/.test(tag))) { const w = stack.pop(); if (w) skip--; }
+        return part;
+      }
+      if (skip > 0 || !part) return part;
+      _rulesRe.re.lastIndex = 0;
+      return part.replace(_rulesRe.re, (t) => { const slug = _rulesRe.map.get(t); if (!slug || done.has(slug)) return t; done.add(slug); return `<span class="ref-link rule-link" data-rule="${slug}">${t}</span>`; });
+    }).join('');
   }
   // 최상위 쉼표로만 나눈다(괄호·대괄호 안의 쉼표는 그대로)
   function _splitTop(str) { const out = []; let d = 0, cur = ''; for (const c of str) { if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; if (c === ',' && d === 0) { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; }
@@ -587,7 +629,7 @@
 
   const API = {
     CATEGORIES, loadCategory, loadCategorySync, get, ref, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize,
-    loadGlossary, glossary, traitKo,
+    loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
   };

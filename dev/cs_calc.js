@@ -286,9 +286,15 @@ document.addEventListener('click', () => {
     return balloon;
   }
   const cache = {};
+  const _PUB_KO = { PC: '플레이어 코어', PC2: '플레이어 코어 2', GMC: 'GM 코어' };
   function body(ref) {
     if (cache[ref] !== undefined) return cache[ref];
     if (typeof PF2eData === 'undefined') return null;   // 카탈로그 미로드 → 다음 시도 때 재조회(캐시 안 함)
+    if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
+      const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
+      const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
+      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span style="color:#9a8a6a;font-weight:400;font-size:11px">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div style="color:#8a7d66;font-size:11px;margin-top:6px">출처: ' + src + '</div>' : '') });
+    }
     const dot = ref.indexOf('.'); if (dot < 0) return (cache[ref] = null);
     const cat = ref.slice(0, dot), slug = ref.slice(dot + 1);
     let t; try { t = PF2eData.get(cat, slug); } catch (e) {}
@@ -315,19 +321,21 @@ document.addEventListener('click', () => {
   }
   function preview(el) {
     if (pinned) return;
-    const html = render(el.dataset.ref, false); if (!html) return;
+    const html = render(_refOf(el), false); if (!html) return;
     const b = getBalloon(); b.style.pointerEvents = 'none'; b.innerHTML = html; b.style.display = 'block'; place(el);
   }
   function pin(el) {
-    const html = render(el.dataset.ref, true); if (!html) return;
+    const html = render(_refOf(el), true); if (!html) return;
     const b = getBalloon(); b.style.pointerEvents = 'auto'; b.innerHTML = html; b.style.display = 'block'; pinned = true; place(el);
   }
   function hide() { pinned = false; if (balloon) balloon.style.display = 'none'; }
-  document.addEventListener('mouseover', e => { const el = e.target.closest('.ref-link[data-ref]'); if (el) preview(el); });
-  document.addEventListener('mouseout', e => { if (!pinned && e.target.closest('.ref-link[data-ref]')) hide(); });
+  function _refOf(el) { return el.dataset.rule ? 'rule:' + el.dataset.rule : el.dataset.ref; }
+  const SEL = '.ref-link[data-ref], .ref-link[data-rule]';
+  document.addEventListener('mouseover', e => { const el = e.target.closest(SEL); if (el) preview(el); });
+  document.addEventListener('mouseout', e => { if (!pinned && e.target.closest(SEL)) hide(); });
   document.addEventListener('click', e => {
     if (e.target.closest('.reflink-close')) { hide(); return; }
-    const el = e.target.closest('.ref-link[data-ref]');
+    const el = e.target.closest(SEL);
     if (el) { pin(el); e.preventDefault(); e.stopPropagation(); return; }   // 클릭·탭 → 고정
     if (pinned && !e.target.closest('.reflink-balloon')) hide();            // 바깥 클릭 → 닫기
   });
@@ -676,7 +684,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.375').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.376').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
