@@ -652,7 +652,7 @@ function loadData(d) {
     // Restore extra state fields
     if (d.vision) {
       // v526~: 한글 → enum 마이그레이션
-      const _vMig = {'없음':'none','저광 시야':'low-light','암시야':'darkvision','상위 암시야':'greater-darkvision'};
+      const _vMig = {'없음':'none','저조도 시야':'low-light','암흑 시야':'darkvision','상위 암흑 시야':'greater-darkvision','저광 시야':'low-light','암시야':'darkvision','상위 암시야':'greater-darkvision'};  // 옛 표기도 읽는다
       state.vision = _vMig[d.vision] || d.vision;
     }
     if (d.size) state.size = d.size;

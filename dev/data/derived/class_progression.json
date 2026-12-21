@@ -3709,7 +3709,7 @@
     },
     {
      "slug": "familiar-witch",
-     "name_ko": "패밀리어 (마녀)",
+     "name_ko": "사역마 (마녀)",
      "name_en": "Familiar (Witch)",
      "kind": "feature",
      "rules_n": 2,
@@ -9912,7 +9912,7 @@
     },
     {
      "slug": "arcane-spellcasting-magus",
-     "name_ko": "아케인 주문 시전 (메이거스)",
+     "name_ko": "비전 주문 시전 (메이거스)",
      "name_en": "Arcane Spellcasting (Magus)",
      "kind": "feature",
      "rules_n": 0,

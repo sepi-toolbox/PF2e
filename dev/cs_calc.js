@@ -75,7 +75,7 @@ function syncAllProfRanks() {
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
   if (sensesEl && _S) {
-    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저광 시야·암시야), 나머지는 용어집.
+    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저조도 시야·암흑 시야), 나머지는 용어집.
     const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
     const txt = _S.senses.map(sn => {
       const v = VK[sn.type];
@@ -676,7 +676,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.372').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.373').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1460,7 +1460,7 @@ function buildSkills() {
   });
 }
 
-// 상태 이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
+// 상태이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
 function _normalizeConditionKeys() {
   if (!state.conditions || typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.length) return;
   for (const k of Object.keys(state.conditions)) {
@@ -2965,7 +2965,7 @@ function toggleShieldRaise() {
 }
 
 let _hpCondRecalcQueued = false;
-// 쓰러짐·회복으로 상태 이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
+// 쓰러짐·회복으로 상태이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
 function _queueRecalcAfterHpCond() {
   if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
   setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
@@ -2974,7 +2974,7 @@ function checkHpZero() {
   const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');
   const max = parseInt(maxEl?.value || 0), cur = parseInt(curEl?.value || 0);
   if (!(max > 0)) return;   // 아직 HP가 정해지지 않은 캐릭터(혈통·클래스 고르기 전)는 쓰러진 게 아니다
-  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태 이상 목록이 오기 전에는 이름을 알 수 없다
+  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태이상 목록이 오기 전에는 이름을 알 수 없다
   const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
   if (cur <= 0) {
     // PF2e: HP 0 → 무의식 + 빈사 1 (부상 수치만큼 빈사 증가). 조건명은 slug로 해소.

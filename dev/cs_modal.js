@@ -134,7 +134,7 @@ function resetUsedSpellSlots() {
 }
 
 function restoreSpellSlots() {
-  if (!confirm('모든 주문 슬롯을 회복할까요? 집중점과 선천 주문 사용 횟수는 유지됩니다.')) return;
+  if (!confirm('모든 주문 슬롯을 회복할까요? 집중 점수와 선천 주문 사용 횟수는 유지됩니다.')) return;
   resetUsedSpellSlots();
   renderSpells();
   save();
@@ -1359,7 +1359,7 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
 }
 
 // 성장 빌더: 시야/감각 박스 — 혈통 base 시야(+유산 상승)를 Pathbuilder처럼 특성 박스로 표시.
-//   아이콘 = FVTT 매칭(암시야=darkvision 주문 아이콘 등). 설명 = VISION_DEFS.desc(정본).
+//   아이콘 = FVTT 매칭(암흑 시야=darkvision 주문 아이콘 등). 설명 = VISION_DEFS.desc(정본).
 const VISION_ICON_REL = {
   'low-light':          'systems/pf2e/icons/spells/light.webp',
   'darkvision':         'systems/pf2e/icons/spells/darkvision.webp',
@@ -3830,9 +3830,9 @@ function _checkPrereqsText(prereqStr) {
     // 시야 — prereq 텍스트는 한글 또는 enum 양쪽 허용 (v526~)
     {
       // c 토큰을 enum으로 정규화
-      const visionId = (c === '암시야' || c === 'darkvision') ? 'darkvision'
-                     : (c === '저광 시야' || c === 'low-light') ? 'low-light'
-                     : (c === '상위 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
+      const visionId = (c === '암흑 시야' || c === '암시야' || c === 'darkvision') ? 'darkvision'
+                     : (c === '저조도 시야' || c === '저광 시야' || c === 'low-light') ? 'low-light'
+                     : (c === '상위 암흑 시야' || c === '상위 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
                      : null;
       if (visionId) {
         const curVision = state.vision || state.selectedAncestry?.vision || 'none';
@@ -4441,10 +4441,10 @@ function showItemDetail(item) {
       const shortDesc = modalType === 'background'
         ? (item.desc || '').replace(/\s*속성 증강:.*$/, '')
         : (item.desc || '').split('<br><strong>')[0]; // 첫 단락만
-      // 혈통: 스크린샷식 구조화 스탯블록(생명점/크기/이동/보너스·결함/언어/특수/출처) — flavor 아래.
+      // 혈통: 스크린샷식 구조화 스탯블록(HP/크기/이동/보너스·결함/언어/특수/출처) — flavor 아래.
       const ancStatBlock = (modalType === 'ancestry' && typeof _ancestryStatBlockHtml === 'function')
         ? _ancestryStatBlockHtml(item) : '';
-      // 클래스: 룰북식 스탯블록(핵심능력치/생명점/지각/내성/기술/공격/방어/클래스DC/주문) — flavor 아래, 진행표 위.
+      // 클래스: 룰북식 스탯블록(핵심능력치/HP/지각/내성/기술/공격/방어/클래스DC/주문) — flavor 아래, 진행표 위.
       const clsStatBlock = (modalType === 'class' && typeof _classStatBlockHtml === 'function')
         ? _classStatBlockHtml(item) : '';
       detail.innerHTML = `
@@ -5586,7 +5586,7 @@ function _buildAncestryChoicesUI(anc) {
   return '';   // 선택 UI 없음 — 상세 패널은 스탯블록 + 확정 버튼만
 }
 
-// ── 혈통 구조화 스탯블록 (생명점/크기/이동/능력치 보너스·결함/언어/특수/출처) ──
+// ── 혈통 구조화 스탯블록 (HP/크기/이동/능력치 보너스·결함/언어/특수/출처) ──
 //   룰북 스탯블록 형식. 데이터는 혈통 네이티브 필드에서 조립(하드코딩 없음).
 function _pubTitleKo(t) {
   if (!t) return '';
@@ -5636,7 +5636,7 @@ function _ancestryStatBlockHtml(anc) {
 
   // 콜아웃(박스) 없이 평문 섹션 나열(룰북 스탯블록 형식).
   let out = `<div style="margin-bottom:8px;">`;
-  out += _ancStatSection('생명점 Hit Points', String(anc.hp || 0));
+  out += _ancStatSection('HP Hit Points', String(anc.hp || 0));
   out += _ancStatSection('크기 Size', anc.size || '중형');
   out += _ancStatSection('이동 속도 Speed', `${anc.speed || 25}피트`);
   out += _ancStatSection('능력치 보너스와 결함 Ability Boosts &amp; Flaws',
@@ -5649,7 +5649,7 @@ function _ancestryStatBlockHtml(anc) {
   return out;
 }
 
-// ── 클래스 구조화 스탯블록 (핵심능력치/생명점/지각/내성/기술/공격/방어/클래스DC/주문) ──
+// ── 클래스 구조화 스탯블록 (핵심능력치/HP/지각/내성/기술/공격/방어/클래스DC/주문) ──
 //   룰북 클래스 스탯블록 형식. 데이터는 레거시 필드(hp/key_attrs/saves/perc/skills) + 진행표 레벨1 숙련
 //   (PF2eClass.classProfTable — 무기/갑옷/클래스DC/주문)에서 조립(하드코딩 없음).
 const _PROF_RANK_KO = { 0: '미숙련', 2: '숙련', 4: '전문가', 6: '달인', 8: '전설' };
@@ -5698,7 +5698,7 @@ function _classStatBlockHtml(cls) {
 
   let out = `<div style="margin-bottom:8px;">`;
   out += _ancStatSection('핵심 능력치 Key Ability', keyKo);
-  out += _ancStatSection('생명점 Hit Points', `${cls.hp || 8} + 건강 수정치`);
+  out += _ancStatSection('HP Hit Points', `${cls.hp || 8} + 건강 수정치`);
   out += _ancStatSection('지각 Perception', perc);
   out += _ancStatSection('내성 Saving Throws', `강인 ${fort} · 반사 ${ref} · 의지 ${will}`);
   out += _ancStatSection('기술 Skills', skillText);

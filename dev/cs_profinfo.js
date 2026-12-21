@@ -155,7 +155,7 @@
       return {
         title: '방어도', label: '방어도 (AC)', mod: st.value, plain: true, rank: (st.rank || 0) * 2,
         cols: [{ h: ATTR_KO.dex, v: 0 }, { h: '숙련', v: 0 }, { h: '장비', v: 0 }],
-        desc: '공격이 나를 맞히려면 넘어야 하는 값입니다. 10 + 민첩(갑옷의 민첩 상한까지) + 입은 갑옷 범주의 숙련 + 갑옷의 보너스에, 켜져 있는 효과와 상태 이상이 더해집니다.' + (st.dexCap != null ? `\n\n지금 입은 갑옷의 민첩 상한: +${st.dexCap}` : ''),
+        desc: '공격이 나를 맞히려면 넘어야 하는 값입니다. 10 + 민첩(갑옷의 민첩 상한까지) + 입은 갑옷 범주의 숙련 + 갑옷의 보너스에, 켜져 있는 효과와 상태이상이 더해집니다.' + (st.dexCap != null ? `\n\n지금 입은 갑옷의 민첩 상한: +${st.dexCap}` : ''),
         actions: null, roll: null,
       };
     }

@@ -13,7 +13,7 @@
 // save_bonus:     내성 보너스 (save: 'fort'|'ref'|'will'|'all', value, bonus_type, condition)
 // ac_bonus:       AC 보너스 (value, bonus_type, condition)
 // initiative_bonus: 이니셔티브 보너스 (value, bonus_type)
-// bulk_bonus:     벌크 한계 추가 (value)
+// bulk_bonus:     부피 한계 추가 (value)
 // dying_threshold: 빈사 임계값 변경 (value)
 // recovery_dc:    회복 DC 수정 (value: 음수=감소)
 // resistance:     저항 (damage_type, value: 숫자 또는 'half_level')
