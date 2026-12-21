@@ -51,7 +51,9 @@ for (const x of feats) {
     // 얻는 문장이면 "얻는다" 뒤에 나온 링크만
     if (!choice) { const at = s.search(GRANT); ids = [...s.slice(at).matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => isFocus(sById[id])); if (!ids.length) continue; ids = ids.slice(0, 1); }
     ids = [...new Set(ids)];
-    got = { ids, choice: choice && ids.length > 1, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + (sById[id] ? sById[id].name : id) + ']').trim().slice(0, 200) };
+    // "…(A if your deity allows heal, B if your deity allows harm)": 그 주문은 신격의 신성한 원천이 맞을 때만 고를 수 있다
+    const cond = {}; for (const m of s.matchAll(/§([A-Za-z0-9]+)§\s*if your deity allows\s*(heal|harm)\b/g)) cond[m[1]] = ['deity:primary:font:' + m[2]];
+    got = { ids, cond, choice: choice && ids.length > 1, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + (sById[id] ? sById[id].name : id) + ']').trim().slice(0, 200) };
   }
   if (!got) continue;
   const has = ((EDB[slug] && EDB[slug].rows) || []).some(r => r.type === 'grant_focus_spell');
@@ -60,7 +62,7 @@ for (const x of feats) {
   rows.push(row);
   const U = id => 'Compendium.pf2e.spells-srd.Item.' + id;
   rules[slug] = got.choice
-    ? [{ key: 'ChoiceSet', flag: 'focusSpell', prompt: '집중 주문', choices: got.ids.map(id => ({ value: U(id) })) }, { key: 'FocusSpell', uuid: '{item|flags.system.rulesSelections.focusSpell}' }]
+    ? [{ key: 'ChoiceSet', flag: 'focusSpell', prompt: '집중 주문', choices: got.ids.map(id => got.cond[id] ? { value: U(id), predicate: got.cond[id] } : { value: U(id) }) }, { key: 'FocusSpell', uuid: '{item|flags.system.rulesSelections.focusSpell}' }]
     : [{ key: 'FocusSpell', uuid: U(got.ids[0]) }];
 }
 // ── 선천 주문
@@ -87,7 +89,11 @@ for (const x of feats.concat(heritages)) {
     irows.push({ item: slug, kind: 'innate', type: x.type, level: (x.system.level || {}).value || 0, spells: ids.map(id => sById[id].system.slug), tradition, rank, uses, either, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + sById[id].name + ']').trim().slice(0, 200) });
   }
   if (!out.length) continue;
-  rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (o.either) r.either = true; return r; }));
+  // "If you're a master in Arcana, the spell is heightened to 3rd rank; if you're legendary, it is heightened to 4th rank."
+  let rankBySkill = null; const RANKW = { expert: 2, master: 3, legendary: 4 };
+  const hm = text.match(/If you(?:'|’)re an? (expert|master|legendary) in ([A-Z][a-z]+), the spell is heightened to (\d+)(?:st|nd|rd|th) rank(?:; if you(?:'|’)re (expert|master|legendary), it(?: i|')s heightened to (\d+)(?:st|nd|rd|th) rank)?/);
+  if (hm) { rankBySkill = { skill: hm[2].toLowerCase(), at: { [RANKW[hm[1]]]: +hm[3] } }; if (hm[4]) rankBySkill.at[RANKW[hm[4]]] = +hm[5]; }
+  rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (rankBySkill) r.rankBySkill = rankBySkill; if (o.either) r.either = true; return r; }));
 }
 // ── 고르는 선천 주문
 //   본문이 주문을 정해 주지 않고 고르게 하는 것: "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will."

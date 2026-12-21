@@ -39,7 +39,7 @@ const sheetOf = (id, swap, choices) => {
   const g = JSON.parse(fs.readFileSync(path.join(G, id + '.json'), 'utf8')); const save = JSON.parse(JSON.stringify(g.save));
   for (const k in (swap || {})) { const anc = k[0] === 'a', lv = anc ? k.slice(1) : k; (save.growth[lv] = save.growth[lv] || {})[anc ? 'ancestryFeat' : 'classFeat'] = 'x (' + swap[k] + ')'; }   // 'a9' = 9레벨 혈통 재주 자리
   const doc = PFDoc.fromLegacy(save); doc.play.conditions = {};
-  for (const k in (choices || {})) doc.build.choices[k] = Object.assign(doc.build.choices[k] || {}, choices[k]);
+  for (const k in (choices || {})) { if (k === '$increases') { doc.build.skills.increases = choices[k]; continue; } doc.build.choices[k] = Object.assign(doc.build.choices[k] || {}, choices[k]); }   // '$increases' = 레벨별 기술 향상을 갈아 끼운다
   return C.derive(doc);
 };
 const ent = c => c ? [c.source, c.name, c.ability, c.tradition || '-', 'r' + c.rank, JSON.stringify(c.slots || {}), 'c' + (c.cantrips == null ? '-' : c.cantrips)].join(' ') : 'none';
@@ -60,6 +60,9 @@ const cases = [
   ['champion-20', null, null, S => S.grantedFocus.map(x => x.slug).join(','), 'heros-defiance'],
   // 선천 주문: 재주 본문이 주는 주문·횟수·랭크 (Arcane Sense: 탐지 마법 자유 시전 / Bark and Tendril: 2랭크 둘, 하루 1회씩)
   ['fighter-10', { a1: 'Arcane Sense', a9: 'Bark and Tendril' }, null, S => S.grantedInnate.map(x => [x.slug, x.uses, x.rank || '-', x.tradition || '-'].join(':')).join(' '), 'detect-magic:at-will:1:arcane entangling-flora:1/day:2:primal oaken-resilience:1/day:2:primal'],
+  // 비전 감지는 주문학 달인이면 3랭크, 전설이면 4랭크로 고양된다 (Player Core 「Arcane Sense」)
+  ['fighter-10', { a1: 'Arcane Sense' }, { $increases: { 3: 'arcana', 5: 'arcana', 7: 'arcana' } }, S => S.grantedInnate.filter(x => x.source === 'arcane-sense').map(x => x.slug + ':' + x.rank).join(), 'detect-magic:3'],
+  ['fighter-15', { a1: 'Arcane Sense' }, { $increases: { 3: 'arcana', 5: 'arcana', 7: 'arcana', 15: 'arcana' } }, S => S.grantedInnate.filter(x => x.source === 'arcane-sense').map(x => x.slug + ':' + x.rank).join(), 'detect-magic:4'],
   // 선천 주문 DC는 매력·최소 숙련: 10 + 레벨 10 + 숙련 2 + 매력 0
   ['fighter-10', { a9: 'Bark and Tendril' }, null, S => { const c = S.casting.find(x => x.source === 'innate'); return c ? [c.ability, 'r' + c.rank, c.dc].join(' ') : 'none'; }, 'cha r1 22'],
   // 고르는 선천 주문: 본문 목록에서(초월적 간구 = 축복/베인, 1랭크 신성, 하루 1회) — 고르기 전에는 없다

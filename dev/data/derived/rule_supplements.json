@@ -1376,7 +1376,14 @@
     "uuid": "Compendium.pf2e.spells-srd.Item.gpzpAAAJ1Lza2JVl",
     "uses": "at-will",
     "tradition": "arcane",
-    "rank": 1
+    "rank": 1,
+    "rankBySkill": {
+     "skill": "arcana",
+     "at": {
+      "3": 3,
+      "4": 4
+     }
+    }
    }
   ],
   "avatars-audience": [
@@ -1589,10 +1596,16 @@
       "value": "Compendium.pf2e.spells-srd.Item.ZL97DcoJ8us6EwAF"
      },
      {
-      "value": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS"
+      "value": "Compendium.pf2e.spells-srd.Item.zNN9212H2FGfM7VS",
+      "predicate": [
+       "deity:primary:font:heal"
+      ]
      },
      {
-      "value": "Compendium.pf2e.spells-srd.Item.jFmWSIpJGGebim6y"
+      "value": "Compendium.pf2e.spells-srd.Item.jFmWSIpJGGebim6y",
+      "predicate": [
+       "deity:primary:font:harm"
+      ]
      }
     ]
    },

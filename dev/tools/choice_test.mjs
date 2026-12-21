@@ -1,4 +1,4 @@
-// 재주가 묻는 「재주 고르기」가 그 캐릭터의 혈통·클래스에 맞는 후보를 내는지.
+// 재주·특성이 묻는 선택이 그 캐릭터의 혈통·클래스·신격에 맞는 후보를 내는지.
 //   규칙서: Player Core 인간 혈통 재주 「타고난 야망」(자기 클래스의 1레벨 클래스 재주), 일반 재주 「조상의 파라곤」(1레벨 혈통 재주),
 //           「문화적 적응력」(채택된 혈통 + 그 혈통의 1레벨 혈통 재주), 「채택된 혈통」(자기 혈통이 아닌 혈통).
 // 사용: node tools/choice_test.mjs
@@ -57,7 +57,13 @@ const has = (S, slug, by) => S.items.some(i => i.slug === slug && (!by || i.gran
   check('문화적 적응력: 채택한 혈통의 1레벨 재주가 후보', o.length >= 3 && o.every(x => x.level === 1 && traits(x.slug).includes('dwarf')), '후보 ' + o.length);
   const r2 = run('fighter-05', 'cultural-adaptability', ['dwarf', 'dwarven-lore']);
   check('문화적 적응력: 고른 재주를 받는다', !r2.miss && has(r2.S, 'dwarven-lore', 'cultural-adaptability'), r2.miss || ''); }
+// 챔피언의 헌신 주문: 영혼의 방패, 또는 신격의 신성한 원천에 따른 주문(치유 → 안수치료, 위해 → 공허의 손길). Player Core 2 「Devotion Spells」
+for (const [deity, yes, no] of [['sarenrae', 'lay-on-hands', 'touch-of-the-void'], ['urgathoa', 'touch-of-the-void', 'lay-on-hands']]) {
+  const doc = load('champion-05'); doc.build.deity = deity; for (const k in doc.build.choices) if (/devotion-spells/.test(k)) delete doc.build.choices[k].focusSpell;
+  const S = C.derive(doc); const o = optsOf(S, 'devotion-spells').map(x => x.slug);
+  check('헌신 주문(' + deity + '): 원천에 맞는 주문만', o.includes('shields-of-the-spirit') && o.includes(yes) && !o.includes(no), o.join(','));
+}
 
-console.log(`재주가 묻는 재주 고르기: ${ok}/${ok + bad.length}`);
+console.log(`재주·특성이 묻는 선택의 후보: ${ok}/${ok + bad.length}`);
 for (const b of bad) console.log('  ✘ ' + b);
 process.exit(bad.length ? 1 : 0);

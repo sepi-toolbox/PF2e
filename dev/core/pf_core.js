@@ -788,7 +788,9 @@
         const d = refItem(u); if (!d || d.type !== 'spell') { A.ledger.unresolved.push({ item: inst.slug, key: 'InnateSpell', ref: u }); continue; }
         if (R.grantedInnate.some(x => x.source === inst.slug && x.slug === d.system.slug)) continue;   // 둘을 고르는 칸에서 같은 주문을 두 번 고른 경우
         let tr = rule.tradition ? inject(rule.tradition, C) : null; if (typeof tr === 'string' && tr.indexOf('{') !== -1) tr = null;
-        R.grantedInnate.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, tradition: tr || null, rank: rule.rank || null, uses: rule.uses || '1/day',
+        // 기술 숙련에 따라 고양되는 것(「비전 감지」: 주문학 달인이면 3랭크, 전설이면 4랭크)
+        let rk = rule.rank || null; if (rule.rankBySkill && S.skills[rule.rankBySkill.skill]) { const sr = S.skills[rule.rankBySkill.skill].rank || 0; for (const k in (rule.rankBySkill.at || {})) if (sr >= +k) rk = Math.max(rk || 0, rule.rankBySkill.at[k]); }
+        R.grantedInnate.push({ slug: d.system.slug, name: d.name_ko || d.name, source: inst.slug, sourceName: inst.doc.name_ko || inst.doc.name, tradition: tr || null, rank: rk, uses: rule.uses || '1/day',
           cantrip: ((d.system.traits && d.system.traits.value) || []).includes('cantrip'), either: !!rule.either });
         A.ledger.applied++;
       }
