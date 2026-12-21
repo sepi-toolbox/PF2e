@@ -35,6 +35,8 @@ try {
     await p.waitForFunction(()=>catalogsReady() && _loadComplete,{timeout:120000});
     await p.waitForSelector('#growth-plan .growth-slot',{visible:true});
     await inspect('new');
+    assert.ok(await p.$$eval('#right-tabs .tab',tabs=>tabs.length>0 &&
+      tabs.every(tab=>tab.querySelectorAll('pf-icon svg path').length===2)), '탭 아이콘 두 색상 경로 누락');
     if(!mobile) {
       await p.focus('#growth-plan .growth-slot-body');
       await p.keyboard.press('Enter');

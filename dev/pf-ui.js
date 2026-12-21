@@ -50,6 +50,30 @@ window.PFUI = (() => {
     ruler:'M2 17 17 2l5 5L7 22Zm4-4 3 3m1-7 2 2m2-6 3 3',
     sync:'M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6'
   };
+  // 두 면으로 나눈 문장. 크기가 작아도 외곽선 대신 실루엣으로 종류를 읽는다.
+  const seals = {
+    drop: ['M12 1C10 5 4 12 4 15a8 8 0 0 0 16 0c0-3-6-10-8-14Z','M8 12q-1 6 5 8-8 0-5-8Z'],
+    chest: ['M2 10V8q0-5 5-5h10q5 0 5 5v2ZM2 12h20v9H2Z','M9 9h6v6H9ZM5 4h2v6H5Zm12 0h2v6h-2ZM5 12h2v9H5Zm12 0h2v9h-2Z'],
+    sword: ['M2 2l5 1 10 10-4 4L3 7ZM10 18l8-8 2 2-8 8ZM15 18l3-3 5 5-3 3ZM2 20l5-5 3 3-5 5ZM2 12l2-2 8 8-2 2ZM13 8l5-5 5-1-1 5-5 5Z','M3 3l11 11 1-1-9-9Zm11 6 8-6-6 8Z'],
+    shield: ['M12 1 22 5v6q-1 7-10 12Q3 18 2 11V5Z','M12 4v15q6-4 7-9V7ZM5 7l7-3v6H5Z'],
+    pack: ['M8 5V2h8v3h3l2 4-2 3H5L3 9l2-4Zm2 0h4V4h-4ZM4 12l8 3 8-3v9q-8 3-16 0ZM1 13h2v7H1Zm20 0h2v7h-2Z','M5 7h14l-2 3H7Zm5 4h4v5h-4Z'],
+    book: ['M1 4Q6 3 11 6v15Q6 18 1 19Zm22 0q-5-1-10 2v15q5-3 10-2Z','M3 6l6 2v8l-6-1Zm12 2 6-2v9l-6 1Z'],
+    paw: ['M4 18q0-3 6-8 2-2 4 0 6 5 6 8c0 5-5 2-8 2s-8 3-8-2ZM1 9c0-4 4-3 5 1s-4 6-5-1ZM6 5c0-5 5-4 5 1S6 10 6 5Zm7 1c0-5 5-6 5-1s-5 6-5 1Zm5 4c1-4 5-5 5-1-1 7-6 5-5 1Z','M12 12l4 5-4-1-4 1Z'],
+    person: ['M6 6 12 1l6 5-1 6-5 4-5-4ZM1 22l2-5 4-2 5 4 5-4 4 2 2 5Z','M12 4 9 7l1 4 2 2 3-5Z'],
+    medal: ['M5 13 3 21l4-1 2 3 3-7 3 7 2-3 4 1-2-8ZM12 1l3 2 4 1 1 4-1 4-3 3-4 1-4-1-3-3-1-4 1-4 4-1Z','M12 3l1.6 3.5L17 8l-3.4 1.5L12 13l-1.6-3.5L7 8l3.4-1.5Z'],
+    action: ['M16 1 3 14h8L8 23 22 9h-9Z','M14 6l-6 6h6l-2 5 6-6h-6Z'],
+    branch: ['M12 1Q4 7 12 13q8-6 0-12ZM2 7q9 1 9 9-9 0-9-9Zm20 0q-9 1-9 9 9 0 9-9ZM2 15q7 0 10 4 3-4 10-4-1 6-9 6v2h-2v-2q-8 0-9-6Z','M12 4l2 4-2 3-2-3Z'],
+    scroll: ['M3 2h17q3 0 2 6h-4v10H8v4H2q-2 0-1-6h4V6H1q-1-4 2-4ZM9 19h12q0 3-3 3H9Z','M8 6h7v2H8Zm0 4h6v2H8Zm0 4h4v1H8Z'],
+    crown: ['M1 5l6 5 5-8 5 8 6-5-3 12H4ZM4 19h16v3H4Z','M12 8l3 5-3 2-3-2ZM4 10l3 3-2 1Zm16 0-3 3 2 1Z'],
+    die: ['M12 1 22 7v11l-10 5-10-5V7Z','M12 7l5 9H7Zm0-4 6 4-6-2-6 2Zm-8 6 6-2-5 8Zm16 0-6-2 5 8ZM8 18h8l-4 3Z'],
+    star: ['M12 0l3 8 8 4-8 3-3 9-3-9-8-3 8-4Z','M12 6l2 6-2 5-2-5Z'],
+    alert: ['M12 1 24 22H0Z','M10.5 8h3l-.5 7h-2Zm0 9h3v3h-3Z'],
+    moon: ['M15 1A11 11 0 1 0 23 16 10 10 0 0 1 15 1Z','M17 4l1.5 3.5L22 9l-3.5 1.5L17 14l-1.5-3.5L12 9l3.5-1.5Z'],
+    sun: ['M12 0l3 5 6-2-2 6 5 3-5 3 2 6-6-2-3 5-3-5-6 2 2-6-5-3 5-3-2-6 6 2Z','M12 6l6 6-6 6-6-6Z'],
+    settings: ['M9 1h6l1 4 4-1 3 5-3 3 3 3-3 5-4-1-1 4H9l-1-4-4 1-3-5 3-3-3-3 3-5 4 1Z','M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0Z'],
+    compass: ['M12 0l3 8 8-1-5 6 4 8-10-4-10 4 4-8-5-6 8 1Z','M12 5v10l-6 3Z'],
+    tool: ['M3 4 9 1l11 8 3 5-5 3-5-5-9 11-3-3 10-10Z','M6 4l3-1 9 6-4-1Z']
+  };
   class ForgeIcon extends HTMLElement {
     static get observedAttributes() { return ['name']; }
     attributeChangedCallback() {
@@ -60,6 +84,11 @@ window.PFUI = (() => {
       const name = this.getAttribute('name');
       if (!Object.hasOwn(paths, name)) return this.replaceChildren();
       this.setAttribute('aria-hidden','true');
+      const seal = seals[name];
+      if (seal) {
+        this.innerHTML = `<svg width="100%" height="100%" viewBox="0 0 24 24" fill="currentColor"><path d="${seal[0]}"/><path fill="var(--inlay,#e4c382)" d="${seal[1]}"/></svg>`;
+        return;
+      }
       this.innerHTML = '<svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + paths[name] + '"/></svg>';
     }
   }
@@ -106,14 +135,24 @@ window.PFUI = (() => {
     }
   });
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '' }) {
+    const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z][^<>()]*\))$/, ' <span class="pf-en">$1</span>');
     const caption = String(label || '').replace(/ ([A-Z][a-zA-Z ]+)$/, ' <small>$1</small>');
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>
         <div class="growth-slot-label">${caption}</div>
-        <div class="growth-slot-value">${value || '선택 안 됨'}${valueGlyph}</div>${bodyExtra}
+        <div class="growth-slot-value">${display}${valueGlyph}</div>${bodyExtra}
       </div>${trailing || (onclick ? icon('next') : '')}
     </div>`;
+  }
+  // 코어 등급 0..4. 시트에 저장된 0/2/4/6/8은 호출부에서 2로 나눈다.
+  function rankScale(rank) {
+    return ['T','E','M','L'].map((letter, i) =>
+      `<span class="teml-c${rank === i+1 ? ' on' : ''}">${letter}</span>`).join('');
+  }
+  function quantity(amount, action) {
+    const step = (n, label) => `<button type="button" class="qty-btn" aria-label="수량 ${label}" onclick="event.stopPropagation();${action(n)}">${n > 0 ? '+' : '−'}</button>`;
+    return `<span class="equip-qty">${step(-1,'줄이기')}<b>${Number(amount) || 1}</b>${step(1,'늘리기')}</span>`;
   }
   function counter(num, labelKo, labelEn, onclickStr, filled, sub) {
     const subHtml = sub ? `<span class="growth-gear-sub">${sub}</span>` : '';
@@ -124,5 +163,5 @@ window.PFUI = (() => {
     </button>`;
   }
 
-  return Object.freeze({ icon, iconNode, drawIcon, button, picker, slot, counter, clearButton });
+  return Object.freeze({ icon, iconNode, drawIcon, button, picker, slot, counter, rankScale, quantity, clearButton });
 })();

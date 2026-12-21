@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.361').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.362').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -460,7 +460,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.361')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.362')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -575,7 +575,7 @@ function _renderArmorOpt() {
   const field = (label, val, view) => `
     <div class="aopt-row" onclick="_aoptGo('${view}')">
       <span class="aopt-label">${label}</span>
-      <button class="aopt-pick">${val}</button>
+      <button class="aopt-pick" data-view="${view}">${val}</button>
     </div>`;
   const bulkOpts = _ARMOR_BULK_OPTS.map(([v, ko]) => `<option value="${v === null ? '' : v}"${state.armorBulkOverride === v ? ' selected' : ''}>${ko}</option>`).join('');
 
@@ -601,6 +601,13 @@ function _renderArmorOpt() {
       </div>
       ${desc ? `<div class="aopt-desc">${desc}</div>` : ''}
     </div>`;
+  // 재질명이 늦게 로드돼도 사용자가 누르는 버튼과 포커스를 유지한다.
+  if (!_armorMatData) {
+    const label = body.querySelector('[data-view="material"]');
+    _ensureArmorMatData().then(() => {
+      if (label?.isConnected) label.textContent = _matKo(state.armorMaterial) || '재질 없음';
+    });
+  }
   foot.innerHTML = `
     <button class="btn btn-cancel" onclick="closeArmorOptions(true)">취소</button>
     <button class="btn btn-confirm" onclick="acceptArmorOptions()">확인</button>`;
@@ -1045,10 +1052,8 @@ function _ensureWeaponCards() {
   return added;
 }
 
-// TEML 등급 스케일 HTML(T/E/M/L 4원, 현재 rank만 강조). rank = 0/2/4/6/8.
 function _temlScaleHtml(rank) {
-  const ranks = [['T', 2], ['E', 4], ['M', 6], ['L', 8]];
-  return ranks.map(([c, rv]) => `<span class="teml-c${rank === rv ? ' on' : ''}">${c}</span>`).join('');
+  return PFUI.rankScale(rank / 2);
 }
 // 무기 탭 상단 4범주 숙련 스케일 갱신 (syncAllProfRanks에서 호출)
 function updateWeaponTeml() {
@@ -1540,12 +1545,12 @@ function _getInvCat(e) {
 }
 
 const INV_CATEGORIES = [
-  {id:'weapon-shield', label:'무기 및 방패', icon:'\u2694',     createType:'weapon'},
-  {id:'armor',         label:'갑옷',         icon:'\uD83D\uDEE1', createType:'armor'},
-  {id:'gear',          label:'장비',         icon:'\uD83C\uDFD2', createType:'gear'},
-  {id:'consumable',    label:'소모품',       icon:'\uD83E\uDDEA', createType:'gear'},
-  {id:'ammo',          label:'탄환',         icon:'\u27B3',      createType:'gear'},
-  {id:'treasure',      label:'보물',         icon:'\uD83D\uDC8E', createType:'gear'},
+  {id:'weapon-shield', label:'무기 및 방패', icon:'sword',     createType:'weapon'},
+  {id:'armor',         label:'갑옷',         icon:'shield', createType:'armor'},
+  {id:'gear',          label:'장비',         icon:'pack', createType:'gear'},
+  {id:'consumable',    label:'소모품',       icon:'drop', createType:'gear'},
+  {id:'ammo',          label:'탄환',         icon:'arrow',      createType:'gear'},
+  {id:'treasure',      label:'보물',         icon:'chest', createType:'gear'},
 ];
 
 function renderEquip() {
@@ -1576,7 +1581,7 @@ function renderEquip() {
 
     const hdr = document.createElement('div');
     hdr.className = 'equip-cat-header';
-    hdr.innerHTML = `${cat.icon} ${cat.label} <span style="font-size:10px;font-weight:400;color:var(--text2);">${idxs.length}</span>`;
+    hdr.innerHTML = `${PFUI.icon(cat.icon)} ${cat.label} <span style="font-size:10px;font-weight:400;color:var(--text2);">${idxs.length}</span>`;
     // + 생성 버튼
     const addBtn = document.createElement('span');
     addBtn.className = 'equip-cat-add';
@@ -1658,7 +1663,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
     </div>
     <div class="equip-card-ctrls">
       ${holdSelectHtml}
-      <span class="equip-qty"><button class="qty-btn" onclick="event.stopPropagation();changeQty(${i},-1)">−</button><b>${e.qty||1}</b><button class="qty-btn" onclick="event.stopPropagation();changeQty(${i},1)">+</button></span>
+      ${PFUI.quantity(e.qty, n => `changeQty(${i},${n})`)}
       ${moveHtml}
     </div>`;
   list.appendChild(row);
@@ -2110,8 +2115,8 @@ function renderContainers() {
     const c = state.containers[ci];
     let html = `<div class="spell-rank-section">
       <div class="spell-rank-header" style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
-        <span><span class="pc-only">\uD83D\uDCE6 </span>${containerLabel(c.name)}${c.ignoreBulk ? ' <span style="font-size:9px;font-weight:400;color:var(--text2);">(부피 미적용)</span>' : ''}</span>
-        <span class="spell-del" onclick="removeContainer(${ci})" style="cursor:pointer;font-size:12px;">\u2715</span>
+        <span><span class="pc-only"><pf-icon name=pack></pf-icon> </span>${containerLabel(c.name)}${c.ignoreBulk ? ' <span style="font-size:9px;font-weight:400;color:var(--text2);">(부피 미적용)</span>' : ''}</span>
+        <span class="spell-del" onclick="removeContainer(${ci})" style="cursor:pointer;font-size:12px;">×</span>
       </div>`;
     if (c.items.length === 0) {
       html += `<div class="spell-slot-row"><span class="spell-slot-name empty">\u2014</span></div>`;
@@ -2123,11 +2128,7 @@ function renderContainers() {
       html += `<div class="spell-slot-row">
         <span class="spell-slot-name" style="color:${item._broken?'var(--red-light)':'var(--text)'}" onclick="showInfo('${eqType}','${eqEscName}')">${item._broken?'\uD30C\uC190\uB41C ':''}${item.name}</span>
         <span style="width:30px;text-align:center;font-size:10px;color:var(--text2);">${bulkDisplay}</span>
-        <span style="width:70px;display:flex;align-items:center;justify-content:center;gap:2px;">
-          <button class="qty-btn" onclick="event.stopPropagation();changeContainerQty(${ci},${ii},-1)">\u2212</button>
-          <span style="min-width:16px;text-align:center;font-size:13px;font-weight:600;color:var(--text);">${item.qty||1}</span>
-          <button class="qty-btn" onclick="event.stopPropagation();changeContainerQty(${ci},${ii},1)">+</button>
-        </span>
+        ${PFUI.quantity(item.qty, n => `changeContainerQty(${ci},${ii},${n})`)}
         <span style="width:28px;text-align:center;">
           ${_chipSel(`<select onchange="if(this.value!=='')moveFromContainer(${ci},${ii},this.value);this.value=''">
             <option value="main">꺼내기 (인벤토리로)</option>
@@ -2443,7 +2444,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.361').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.362').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2701,7 +2702,7 @@ function renderSpells() {
           let checks = '';
           for (let u = 0; u < maxUses; u++) {
             const isUsed = u >= (maxUses - used);
-            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;font-size:14px;margin:0 1px;"><pf-icon name=flame></pf-icon></span>`;
+            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;" aria-label="${isUsed?'사용한 슬롯':'남은 슬롯'}"></span>`;
           }
           usesHtml = `<span style="margin-left:6px;">${checks}</span>`;
         }
@@ -2948,7 +2949,7 @@ function renderSpells() {
         const isUsed = c >= (slotMax - usedCount);
         const fire = document.createElement('span');
         fire.className = 'spell-slot-fire' + (isUsed ? ' used' : '');
-        fire.textContent = '\uD83D\uDD25';
+        fire.setAttribute('aria-label',isUsed?'사용한 슬롯':'남은 슬롯');
         fire.style.cursor = 'pointer';
         fire.onclick = (function(rank, idx, total) {
           return function() { toggleSpellSlotStar(rank, idx, total); };
@@ -4924,14 +4925,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.361').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.362').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.361').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.362').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5679,13 +5680,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.361'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.361'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.362'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.362'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.361'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.362'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
