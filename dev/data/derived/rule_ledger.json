@@ -3,31 +3,29 @@
  "summary": {
   "items": 2277,
   "withRules": 1185,
-  "clean": 1175,
+  "clean": 1177,
   "unsupported": 0,
-  "unresolved": 10,
-  "unanswered": 5,
+  "unresolved": 8,
+  "unanswered": 3,
   "error": 0,
   "rules": 2659,
-  "applied": 785,
+  "applied": 779,
   "conditional": 885,
   "rollTime": 511,
-  "notSheet": 3759,
+  "notSheet": 3761,
   "unsupportedRules": 0,
-  "unresolvedRules": 14
+  "unresolvedRules": 12
  },
  "kinds": [],
  "unresolved": [
   {
    "key": "GrantItem",
-   "count": 8,
+   "count": 6,
    "items": [
     "deity-cleric",
     "deity-champion",
     "instinct-ability",
-    "natural-ambition",
-    "cultural-adaptability",
-    "ancestral-paragon"
+    "cultural-adaptability"
    ]
   },
   {
@@ -55,22 +53,6 @@
     "ActiveEffectLike → system.skills.{item|flags.system.rulesSelections.ancestralLongevity}.rank"
    ]
   },
-  "ancestral-paragon": {
-   "name": "Ancestral Paragon",
-   "type": "general",
-   "level": 3,
-   "rules": 2,
-   "applied": 0,
-   "notSheet": 1,
-   "conditional": 0,
-   "rollTime": 0,
-   "unresolved": [
-    "GrantItem → {item|flags.system.rulesSelections.ancestralParagon}"
-   ],
-   "unanswered": [
-    "ancestralParagon"
-   ]
-  },
   "bloodline-mutation": {
    "name": "Bloodline Mutation",
    "type": "class",
@@ -89,7 +71,7 @@
    "type": "ancestry",
    "level": 5,
    "rules": 3,
-   "applied": 2,
+   "applied": 0,
    "notSheet": 2,
    "conditional": 0,
    "rollTime": 0,
@@ -166,22 +148,6 @@
    "rollTime": 0,
    "unresolved": [
     "GrantItem → {item|flags.system.rulesSelections.furyInstinct}"
-   ]
-  },
-  "natural-ambition": {
-   "name": "Natural Ambition",
-   "type": "ancestry",
-   "level": 1,
-   "rules": 2,
-   "applied": 0,
-   "notSheet": 1,
-   "conditional": 0,
-   "rollTime": 0,
-   "unresolved": [
-    "GrantItem → {item|flags.system.rulesSelections.naturalAmbition}"
-   ],
-   "unanswered": [
-    "naturalAmbition"
    ]
   },
   "third-path-to-perfection": {

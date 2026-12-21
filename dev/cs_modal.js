@@ -6722,6 +6722,11 @@ function getLearnedFeatSlugs() {
   Object.values(state.feats).forEach(arr => {
     arr.forEach(f => { const s = (typeof featSlug === 'function') ? featSlug(f) : (f && f.id); if (s) { slugs.add(s); const fd = (typeof getFeat === 'function') ? getFeat(s) : null; if (fd && fd.aliasSlug) slugs.add('alias:' + fd.aliasSlug); } });
   });
+  // 규칙으로 받은 재주(「타고난 야망」이 주는 클래스 재주, 헌신이 주는 재주 등)도 가진 재주다 — 계산 코어의 항목 목록에서 읽는다
+  try {
+    const S = (typeof PFBridge !== 'undefined' && PFBridge.enabled !== false && PFBridge.current) ? PFBridge.current() : null;
+    if (S && Array.isArray(S.items)) for (const it of S.items) { if (it.type !== 'feat' || !it.slug) continue; slugs.add(it.slug); if (it.alias) slugs.add('alias:' + it.alias); }
+  } catch (e) {}
   return slugs;
 }
 

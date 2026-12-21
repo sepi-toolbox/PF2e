@@ -174,7 +174,9 @@
         abilities: Object.fromEntries(ABILS.map(a => [a, { mod: 0 }])),
         attributes: { ancestryhp: 0, classhp: 0, hp: { max: 0 }, dying: { max: 4, recoveryDC: 10 }, familiarAbilities: { value: 0 }, reach: { base: 5, manipulate: 5 },
           flanking: { canFlank: true, canGangUp: [], flankable: true, offGuardable: true }, handsFree: 2 },
-        details: { level: { value: L }, languages: { value: [] }, deities: { primary: null }, keyability: { value: null } },
+        details: { level: { value: L }, languages: { value: [] }, deities: { primary: null }, keyability: { value: null },
+          // 재주가 "내 혈통·클래스의 재주"를 고르게 할 때 보는 값. 입양 혈통·다재다능 유산은 그 재주·유산의 규칙이 채운다
+          ancestry: { trait: null, adopted: null, versatile: null, countsAs: [] }, heritage: { trait: null }, class: { trait: null } },
         skills: Object.fromEntries(Object.keys(SKILLS).map(k => [k, rk()])),
         saves: { fortitude: rk(), reflex: rk(), will: rk() },
         perception: { rank: 0 },
@@ -285,6 +287,10 @@
     const B = A.B; const ch = B.choices || {};
     const top = (cat, slug, extra) => { if (!slug) return null; const d = PF.ref(cat, slug); if (!d) { A.ledger.unresolved.push({ key: cat, ref: slug }); return null; } return addItem(A, d, Object.assign({ given: ch[slug] || {} }, extra)); };
     A.ancestry = top('ancestries', B.ancestry); A.heritage = top('heritages', B.heritage); A.background = top('backgrounds', B.background);
+    { const dt = A.system.details;
+      if (A.ancestry) { dt.ancestry.trait = A.ancestry.slug; dt.ancestry.countsAs = [A.ancestry.slug]; }
+      if (A.heritage) { const hs = A.heritage.slug, ht = (A.heritage.doc.system.traits && A.heritage.doc.system.traits.value) || []; dt.heritage.trait = ht.includes(hs) ? hs : null; }
+      const cd = B.class && PF.ref('classes', B.class); if (cd) dt.class.trait = cd.system.slug; }
     A.deity = top('deities', B.deity);   // 신격을 먼저: 클래스 특성의 "신격 고르기"가 이미 있음을 보게
     A.class = top('classes', B.class);
     const sub = (owner) => {
@@ -453,6 +459,7 @@
     const t = aelTarget(A, path); if (!t) { if (!quiet) A.ledger.unsupported.push({ item: inst.slug, key: 'ActiveEffectLike', why: '경로 ' + path }); return false; }
     let v = rule.value;
     if (typeof v === 'string') { const n = evalNum(v, C); v = isNaN(n) ? inject(v, C) : n; }
+    if (typeof v === 'string' && /\{(item|actor)\|/.test(v)) return false;   // 아직 고르지 않은 선택을 가리키는 값: 글자 그대로 넣지 않는다 (고르지 않은 선택은 따로 적힌다)
     else if (v && typeof v === 'object' && Array.isArray(v.brackets)) v = evalNum(v, C);
     else if (v && typeof v === 'object') v = evalDeep(injectDeep(v, C), C);
     if (typeof v === 'number' && isNaN(v)) return false;
