@@ -366,6 +366,7 @@
 
     if (anc) {
       S.attributes.ancestryhp = anc.hp || 0; S.traits.size.value = anc.size || 'med'; S.movement.speeds.land.value = anc.speed || 25; S.attributes.reach.base = anc.reach || 5;
+      { const ml = A.doc.manual && A.doc.manual.speeds && parseInt(A.doc.manual.speeds.land, 10); if (ml > 0) S.movement.speeds.land.value = ml; }   // 손으로 고친 기본 속도
       S.details.languages.value = ((anc.languages && anc.languages.value) || []).slice();
       S.traits.value = ((anc.traits && anc.traits.value) || []).slice();
       if (anc.vision === 'darkvision') A.synth.senses.push({ type: 'darkvision', source: A.ancestry.slug, ancestry: true });

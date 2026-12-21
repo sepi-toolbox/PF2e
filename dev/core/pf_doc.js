@@ -193,6 +193,8 @@
     for (const k in (s.coreChoices || {})) B.choices[k] = Object.assign({}, B.choices[k], s.coreChoices[k]);
     // 손으로 넣는 값: 추가 이동 속도
     const xs = s.extraSpeeds || {}; for (const k in xs) if (int(xs[k]) > 0) (d.manual.speeds = d.manual.speeds || {})[k] = int(xs[k]);
+    // 기본 이동 속도를 혈통의 값과 다르게 고쳐 적었으면 그 값을 쓴다(「이동 속도 관리」 창)
+    { const fs = int((s.fields || {}).speed), as = anc && anc.system ? int(anc.system.speed) : 0; if (fs > 0 && as > 0 && fs !== as) (d.manual.speeds = d.manual.speeds || {}).land = fs; }
     if (warn.length) d.warnings = warn;
     return d;
   }

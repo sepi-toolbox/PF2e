@@ -1,8 +1,7 @@
 // 화면에 나온 수치 ⇔ 정답지(Foundry 수치). 실제 index.html 을 창 없는 크롬으로 열어 표본 저장본을 불러오고, 화면 칸을 읽는다.
 //   계산 코어 대조(core_test.mjs)는 코어만 본다. 이 시험은 "화면이 코어 값을 그대로 보여 주는지"를 본다.
 // 사용(dev 폴더에서): sh tools/oracle/serve.zsh 로 서빙한 뒤
-//   node tools/app_screen_test.mjs [--id fighter-05] [--legacy] [--rows] [--answers]
-//   --legacy   계산 코어를 끄고(?core=0) 옛 계산으로 표시한 화면을 잰다 (비교용)
+//   node tools/app_screen_test.mjs [--id fighter-05] [--rows] [--answers]
 //   --answers  앱이 묻지 않는 선택에 Foundry 쪽 답을 넣는다 (state.coreChoices)
 //   --build    저장본을 불러오지 않고, 같은 설정으로 빈 화면에서 캐릭터를 새로 만든다(계산 코어를 켠 채 빌더가 제대로 도는지). 만든 저장본이 표본과 같은지도 본다
 //   --ui       같은 답을 빌더의 선택 칸(_onCoreChoice)으로 하나씩 고른다 — 화면에서 고를 수 있는지까지 확인
@@ -10,12 +9,12 @@ import fs from 'fs'; import path from 'path';
 import { launch, openPage, HERE } from './oracle/lib.mjs';
 import { compare, summarize, printSummary, applyExceptions } from './oracle/compare.mjs';
 const arg = k => { const i = process.argv.indexOf(k); return i < 0 ? null : (process.argv[i + 1] || true); };
-const only = arg('--id'), legacy = process.argv.includes('--legacy'), viaUi = process.argv.includes('--ui'), doBuild = process.argv.includes('--build'), withAnswers = viaUi || process.argv.includes('--answers');
+const only = arg('--id'), viaUi = process.argv.includes('--ui'), doBuild = process.argv.includes('--build'), withAnswers = viaUi || process.argv.includes('--answers');
 const G = path.join(HERE, 'golden');
 const EXC = JSON.parse(fs.readFileSync(path.join(HERE, 'exceptions.json'), 'utf8')).exceptions;
 const files = fs.readdirSync(G).filter(x => x.endsWith('.json') && (!only || only === true || x.startsWith(only))).sort();
 
-const b = await launch(); let { p, log } = await openPage(b, legacy ? '?core=0' : '');
+const b = await launch(); let { p, log } = await openPage(b);
 const AB_SRC = doBuild ? fs.readFileSync(path.join(HERE, 'ab.js'), 'utf8') : null;
 const SAVE_KEYS = ['boosts', 'profs', 'skillProfs', 'feats', 'growth', 'selectedClass', 'selectedSubclass', 'selectedAncestry', 'selectedBackground', 'selectedHeritage', 'classSkillChoices', 'initialChoices', 'deity', 'divineFont', 'sanctification', 'languages', 'spellSlots', 'trainableSkillSlots', 'vision', 'size'];
 const read = async (save, answers, cfg) => p.evaluate(async (save, answers, viaUi, cfg) => {
@@ -93,7 +92,7 @@ for (const f of files) {
   const g = JSON.parse(fs.readFileSync(path.join(G, f), 'utf8'));
   let answers = null;
   if (withAnswers) { answers = {}; for (const c of (g.foundry.choices || [])) { const i = c.indexOf('='); try { answers[c.slice(0, i)] = JSON.parse(c.slice(i + 1)); } catch (e) {} } }
-  if (doBuild) { await p.close().catch(() => {}); ({ p, log } = await openPage(b, legacy ? '?core=0' : '')); await p.evaluate(AB_SRC); }
+  if (doBuild) { await p.close().catch(() => {}); ({ p, log } = await openPage(b)); await p.evaluate(AB_SRC); }
   let s; try { s = await read(g.save, answers, doBuild ? g.cfg : null); } catch (e) { console.log('오류', g.id, String(e.message).slice(0, 300)); all.push({ id: g.id, rows: compare({}, g.foundry.stats) }); continue; }
   if (!s || s.serr) { console.log('읽기 실패', g.id, s && s.serr); continue; }
   if (s.core && s.core.uiMiss && s.core.uiMiss.length) console.log('  ⚠', g.id, '화면에서 고를 수 없던 선택:', s.core.uiMiss.join(', '));
@@ -109,13 +108,13 @@ for (const f of files) {
       continue;
     }
   }
-  if (!legacy && !(s.core && s.core.has)) { coreOff++; console.log('  ⚠', g.id, '계산 코어가 돌지 않음', s.core && s.core.err ? String(s.core.err).slice(0, 300) : ''); }
+  if (!(s.core && s.core.has)) { coreOff++; console.log('  ⚠', g.id, '계산 코어가 돌지 않음', s.core && s.core.err ? String(s.core.err).slice(0, 300) : ''); }
   // 감각·언어 등은 코어 대조가 본다. 여기서는 화면 칸으로 읽을 수 있는 항목만(주문 슬롯은 주문 탭 값).
   let rows = compare(s, g.foundry.stats);
   // 지식: 등급:수정치 묶음
   const want = Object.values(g.foundry.stats.lores || {}).map(x => x.rank + ':' + x.mod).sort().join(','), got = s.lores.map(x => x.rank + ':' + x.mod).sort().join(',');
   rows.push({ group: '지식', key: 'lores', got, want, ok: got === want });
-  if (!legacy && s.screen) {
+  if (s.screen) {
     const e = g.foundry.stats, sc = s.screen, add = (key, got, want) => rows.push({ group: '화면 표시', key, got, want, ok: JSON.stringify(got) === JSON.stringify(want) });
     if (e.bulk) { add('bulk', [sc.bulk, sc.enc], [Math.round((e.bulk.value + e.bulk.light / 10) * 10) / 10, e.bulk.enc]); }
     add('screen.size', sc.size, sc.sizeKo[e.size] || e.size);
@@ -129,7 +128,7 @@ for (const f of files) {
   if (only && only !== true) console.log(JSON.stringify(s.core), s.sensesText, '| 부피', s.bulk, '| 크기', s.size, '| 지식', JSON.stringify(s.lores));
 }
 await b.close();
-const sum = summarize(all); printSummary(sum, (legacy ? '옛 계산 화면' : '화면(계산 코어)') + ' ⇔ Foundry' + (withAnswers ? ' · 선택 답 넣음' : '') + (doBuild ? ' · 새로 만들기' : ''));
+const sum = summarize(all); printSummary(sum, '화면(계산 코어)' + ' ⇔ Foundry' + (withAnswers ? ' · 선택 답 넣음' : '') + (doBuild ? ' · 새로 만들기' : ''));
 if (doBuild) console.log('  표본과 똑같이 만들어진 캐릭터', files.length - saveDiff.length + '/' + files.length + (saveDiff.length ? ' · 다르게 만들어져 대조에서 뺀 것: ' + saveDiff.join(' ') : ''));
 console.log('  걸린 시간', Math.round((Date.now() - t0) / 1000) + 's ·', files.length, '개' + (coreOff ? ' · 코어 미동작 ' + coreOff : ''));
 for (const [k, v] of Object.entries(keyCount).sort((a, c) => c[1].length - a[1].length)) console.log(' ', k, v.length, [...new Set(v)].slice(0, 8).join(' '));

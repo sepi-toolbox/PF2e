@@ -375,32 +375,19 @@ function openSpeedModal() {
   const inputStyle = 'width:60px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;font-size:14px;text-align:center;';
   const types = [['climb','등반 🧗'],['swim','수영 🏊'],['fly','비행 🕊'],['burrow','굴착 ⛏']];
 
-  // 활성 보너스 섹션 (풀에서 category='speed') — 우측 detail 패널에 표시
-  const speedBonuses = (state._fb?.bonuses || []).filter(b => b.category === 'speed');
-  const TYPES = ['circumstance','status','item',''];
-  const TYPE_KO = {circumstance:'상황', status:'상태', item:'아이템', '':'기타'};
-  // type별 max 합산 = 정본 getStackedBonus('speed') 단일 소스(구: 동일 알고리즘 inline 재구현).
-  const { total: totalApplied, picks } = (typeof getStackedBonus === 'function') ? getStackedBonus('speed') : { total: 0, picks: [] };
-  const pickedSet = new Set(picks);
+  // 이동 속도의 계산 내역(계산 코어) — 우측 detail 패널에 표시
   const detailEl = document.getElementById('modal-detail');
-  if (detailEl) {
-    detailEl.innerHTML = `
-      <div style="padding:16px;">
-        <div style="color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px">⚡ 활성 보너스</div>
-        <div style="color:#888;font-size:11px;margin-bottom:12px">★ = 자동 적용 (type별 max 1개). PF2e 규칙상 같은 type 비합산.</div>
-        ${speedBonuses.length ? speedBonuses.map(b => {
-          const t = b.bonus_type || '';
-          const isApplied = pickedSet.has(b);
-          const sign = (typeof b.value==='number' && b.value<0) ? '' : '+';
-          const cond = b.condition ? ` <span style="color:#888;font-size:11px">(조건: ${b.condition})</span>` : '';
-          const mark = isApplied ? '<span style="color:#0c0;font-weight:700">★</span> ' : '<span style="color:#666">·</span> ';
-          return `<div style="padding:4px 0;font-size:13px">${mark}<strong>${sign}${b.value}</strong> [${TYPE_KO[t]}] <em style="color:#bbb">${b.source||''}</em>${cond}</div>`;
-        }).join('') : '<div style="color:#666;font-size:12px">활성 보너스 없음</div>'}
-        <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);text-align:right;font-size:14px">
-          <span style="color:#aaa">자동 적용 합계:</span> <strong style="color:var(--accent)">${totalApplied>=0?'+':''}${totalApplied}</strong>
-        </div>
-      </div>
-    `;
+  let _spS = null; try { _spS = (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; } catch (e) { _spS = null; }
+  if (detailEl && _spS) {
+    const land = _spS.speeds.land || { value: 0, mods: [] };
+    const mods = (land.mods || []).filter(m => m.enabled !== false && m.value);
+    const TYPE_KO = { circumstance: '상황', status: '상태', item: '아이템', untyped: '', ability: '' };
+    const row = (l, v) => `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span>${l}</span><strong>${v}</strong></div>`;
+    detailEl.innerHTML = `<div style="padding:16px;">
+        <div style="color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px">⚡ 이동 속도 계산</div>
+        ${mods.map(m => row(String(m.label || m.slug || '').replace(/</g, '&lt;') + (TYPE_KO[m.type] ? ' <span style="color:#888;font-size:11px">' + TYPE_KO[m.type] + '</span>' : ''), (m.value > 0 ? '+' : '') + m.value)).join('')}
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">${row('합계', land.value + '피트')}</div>
+      </div>`;
   }
 
   const container = document.getElementById('modal-options');
@@ -6433,28 +6420,7 @@ function applyAncestryDefaults(anc) {
 function applyHeritageEffects(h) {
   if (!h) return;
   try {
-  // 캔트립 선택이 필요한 유산만 인터랙티브 모달 열기
-  const _heff = getHeritageEffects(h);
-  if (_heff.innateSpells) {
-    const _isChoose = (t) => t === '$other' || t === 'any' || t === '선택';
-    const needsChoice = _heff.innateSpells.some(sp => _isChoose(sp.tradition) || sp.tradition === 'primal' || sp.tradition === '원시');
-    if (needsChoice) {
-      const sp = _heff.innateSpells[0];
-      const trad = _isChoose(sp.tradition) ? 'any' : 'primal';
-      const label = _isChoose(sp.tradition) ? '전통 캔트립 선택 (비전/신성/오컬트 중)' : '원시(Primal) 캔트립 선택';
-      if (!state.feats.other) state.feats.other = [];
-      const tempFeatName = h.name_ko + ' 캔트립';
-      // 중복 방지
-      if (!state.feats.other.some(f => f._heritageCantrip)) {
-        state.feats.other.push({name: tempFeatName, level:1, _auto:true, _heritageCantrip:true});
-        const fi = state.feats.other.length - 1;
-        if (typeof openFeatChoiceModal === 'function') {
-          setTimeout(() => openFeatChoiceModal('other', fi, {type:'spell_cantrip', tradition: trad, label}), 0);
-        }
-      }
-    }
-  }
-  // 나머지 효과(시야, 기술, 재주, 무기, 주문, HP)는 rebuildCoreEffects()가 매 recalcAll마다 재파생
+  // 유산이 주는 것(시야·기술·재주)은 매 recalcAll 에서 다시 계산한다. 선천 주문과 그 선택은 코어 몫이다.
   recalcAll();
   renderFeats();
   if (typeof renderSpells === 'function') renderSpells();

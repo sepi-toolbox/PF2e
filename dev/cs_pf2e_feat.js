@@ -2,13 +2,12 @@
  * FVTT feats.base(7398) ⊕ 한글 OVERLAY → 빌더 재주풀 단일 소스 + RE 자동화.
  * 정책: 재주 카탈로그는 FVTT 단일 소스, 효과는 effects_db(getEffectRows), 선행조건은 prereqs_db.
  * 교차참조 핵심: GrantItem(재주→재주/주문) RE 해소(getByUuid) + 선행조건 feat-name 매칭(getFeat 병합).
- * 의존: cs_pf2e.js(PF2eData), cs_re_engine.js(REEngine). DOM 무관.
+ * 의존: cs_pf2e.js(PF2eData). DOM 무관.
  */
 (function (root) {
   'use strict';
   const isNode = typeof window === 'undefined';
   const PF = root.PF2eData || (isNode ? require('/tmp/PF2e-publish/dev/cs_pf2e.js') : null);
-  const RE = root.REEngine || (isNode ? require('/tmp/PF2e-publish/dev/cs_re_engine.js') : null);
 
   let _ready = false, _index = null, _list = null;
 
@@ -80,49 +79,6 @@
     };
   }
 
-  // ── 재주 효과: system.rules → 레거시 effects 배열 (cs_feat_effects _getFeatEffectsDef가 {effects}로 래핑) ──
-  // ctx = { level, abilities, ancestrySlug, ancestryTraits, classSlug, choices }
-  function featEffects(doc, ctx) {
-    ctx = ctx || {};
-    if (!RE || !doc) return [];
-    const a = RE.build({
-      level: ctx.level || 1, abilities: ctx.abilities || {},
-      ancestry: ctx.ancestrySlug || null, class: ctx.classSlug || null,
-      traits: ctx.ancestryTraits || [],
-      items: [{ doc, choices: ctx.choices || {} }],
-    });
-    const effects = [];
-    // 부여(GrantItem) — 교차참조 핵심: 재주→재주 / 재주→주문
-    for (const g of (a.grantedDocs || [])) {
-      if (!g) continue;
-      const gs = (g.system && g.system.slug) || g._id;
-      const nameKo = PF.nameKo(g), nameEn = g.name_en || g.name;
-      if (g.type === 'feat') {
-        effects.push({ type: 'grant_feat', feat: `${nameKo} (${nameEn})` });
-      } else if (g.type === 'spell') {
-        const traits = (g.system && g.system.traits && g.system.traits.value) || [];
-        const trads = (g.system && g.system.traits && g.system.traits.traditions) || [];
-        if (traits.includes('focus')) effects.push({ type: 'grant_focus_spell', spell: nameKo });
-        else effects.push({ type: 'grant_innate_spell', spell: nameKo, tradition: (trads[0] || ''), spellType: traits.includes('cantrip') ? 'cantrip' : 'spell' });
-      }
-    }
-    // HP / 보너스 (FlatModifier 풀)
-    const hp = RE.getStatistic(a, 'hp').total; if (hp) effects.push({ type: 'hp_bonus', value: hp });
-    // 감각
-    for (const raw of a.senses) {
-      const sl = String(raw).split(':')[0];
-      if (VISION_MAP[sl]) effects.push({ type: 'vision_upgrade', vision: VISION_MAP[sl] });
-      else effects.push({ type: 'extra_sense', sense: _senseKo(sl) });
-    }
-    // 저항
-    for (const r of a.iwr.resistances) effects.push({ type: 'resistance', target: _dmgKo(r.type), value: (typeof r.value === 'number' ? r.value : r.value) });
-    // 숙련 훈련 (ActiveEffectLike skill rank)
-    for (const path of Object.keys(a.dataChanges || {})) {
-      const m = path.match(/^system\.skills\.([a-z-]+)\.rank$/);
-      if (m && a.dataChanges[path] >= 1) effects.push({ type: 'skill_trained', skill: m[1] });
-    }
-    return effects;
-  }
 
   // 전 FVTT 재주(카테고리 필터 통과분). 재주풀 단일 소스.
   function featList() { return _list ? _list.slice() : []; }
@@ -138,7 +94,7 @@
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성
   function rebuild() { if (_ready) _build(); }
-const API = { init, ready, rebuild, featList, getFeatLegacy, featToLegacy, featEffects };
+const API = { init, ready, rebuild, featList, getFeatLegacy, featToLegacy };
   root.PF2eFeat = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

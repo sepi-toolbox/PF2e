@@ -9,14 +9,14 @@
  *   옛 코드의 되돌리기가 어긋난다. 그래서 다시 계산을 시작할 때 옛 코드가 남겨 둔 값으로 돌려놓고(begin),
  *   옛 코드가 끝난 뒤 코어 등급을 덮는다(paintRanks). 빌더가 코어를 직접 읽게 되면 이 부분은 없어진다.
  *
- * 끄기: 주소에 ?core=0 (옛 계산으로 표시). 비교: 콘솔에서 PFBridge.diff()
+ * 계산에 실패하면 수치 칸을 비워 두고 화면 아래에 알림을 띄운다(cs_calc.js 의 _coreErrorNotice). 옛 계산으로 돌아가지 않는다.
  */
 (function (root) {
   'use strict';
   const SAVE_KEY = { fort: 'fortitude', ref: 'reflex', will: 'will' };
   const SKILL_IDS = ['acrobatics', 'arcana', 'athletics', 'crafting', 'deception', 'diplomacy', 'intimidation', 'medicine', 'nature', 'occultism', 'performance', 'religion', 'society', 'stealth', 'survival', 'thievery'];
   const WEAPON_CATS = ['simple', 'martial', 'advanced', 'unarmed'], ARMOR_CATS = ['unarmored', 'light', 'medium', 'heavy'];
-  let enabled = !/[?&]core=0(&|$)/.test((root.location && root.location.search) || '');
+  const enabled = true;   // 옛 계산(?core=0)은 v0.345에서 없앴다
   let sheet = null, doc = null, key = null, lastErr = null, inPass = false, busy = false;
   const painted = {}, legacyVal = {};
   const VER = (function () { try { const m = /[?&]v=([^&]+)/.exec(document.currentScript.src); return m ? m[1] : ''; } catch (e) { return ''; } })();
@@ -49,7 +49,7 @@
       if (k !== key || !sheet) { sheet = PFCore.derive(d); doc = d; key = k; root.PFSheet = sheet; }
       lastErr = null;
     } catch (e) {
-      const m = String(e && e.stack || e); if (m !== lastErr) console.error('[PFBridge] 계산 실패 — 옛 계산으로 표시합니다', e); lastErr = m; sheet = null; key = null;
+      const m = String(e && e.stack || e); if (m !== lastErr) console.error('[PFBridge] 계산 실패 — 수치를 표시하지 못합니다', e); lastErr = m; sheet = null; key = null;
     } finally { busy = false; }
     return sheet;
   }
@@ -132,29 +132,14 @@
   // 소지품이 아닌 공격(주먹, 규칙이 준 발톱·턱 등) — 무기 탭이 카드로 그린다
   function naturalStrikes() { const S = current(); return S ? S.strikes.filter(s => s.inv == null) : []; }
 
-  // ── 옛 계산과 나란히 비교 (개발용). 화면 값을 건드리지 않는다.
-  function diff() {
-    const S = refresh(); if (!S) return null; const out = [];
-    const was = enabled; enabled = false; sheet = null;
-    try {
-      const L = (typeof getLevel === 'function') ? getLevel() : 1;
-      const lg = id => parseInt((legacyVal[id] != null && painted[id] != null) ? legacyVal[id] : (($(id) || {}).value || 0), 10) || 0;
-      const push = (k, a, b) => { if (a !== b) out.push({ key: k, legacy: a, core: b }); };
-      for (const a of ['str', 'dex', 'con', 'int', 'wis', 'cha']) push('ability.' + a, calcMod(a).mod, S.abilities[a].mod);
-      for (const id of rankIds()) { const r = coreRank(id, S); if (r != null) push('rank.' + id.replace(/^(sk-)?prof-/, ''), lg(id) / 2, r); }
-      for (const k of SKILL_IDS) { const sk = (typeof SKILLS !== 'undefined') && SKILLS.find(x => x.id === k); if (sk) push('skill.' + k, getMod(sk.attr) + rankBonus(lg('sk-prof-' + k), L), S.skills[k].value); }
-    } finally { enabled = was; key = null; refresh(); }
-    return out;
-  }
-
   // 매일 고르는 임시 숙련 가운데 옛 휴식 창이 이미 다루는 것: 같은 칸(state.tempSkill…)에 적어 두 곳이 어긋나지 않게 한다.
   const LEGACY_DAILY = { 'ancestral-longevity': 'tempSkillTrained', 'expert-longevity': 'tempSkillExpert' };
   const legacyDaily = option => LEGACY_DAILY[option] || null;
 
   root.PFBridge = {
     legacyDaily,
-    refresh, current, begin, paintRanks, end, savedRank, stat, strikeFor, naturalStrikes, diff, coreRank,
-    get enabled() { return enabled; }, set enabled(v) { enabled = !!v; if (!enabled) { begin(); sheet = null; key = null; } },
+    refresh, current, begin, paintRanks, end, savedRank, stat, strikeFor, naturalStrikes, coreRank,
+    get enabled() { return enabled; },
     get sheet() { return sheet; }, get doc() { return doc; }, get error() { return lastErr; },
   };
 })(typeof window !== 'undefined' ? window : this);
