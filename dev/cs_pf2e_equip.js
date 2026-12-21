@@ -52,11 +52,25 @@
     };
   }
 
+  // 모바일 한글 조합 및 띄어쓰기 차이를 동일하게 처리한다.
+  function searchKey(value) {
+    return String(value || '').normalize('NFC').toLowerCase().replace(/\s+/g, '');
+  }
+  function matchesSearch(item, q) {
+    if (!q) return true;
+    if (searchKey(item.name_ko || item.name).includes(q) || searchKey(item.name_en || item.name).includes(q)) return true;
+    if (q === item.type || q === ITEMTYPE_KO[item.type]) return true;
+    if (q === '갑옷') return item.type === 'armor';
+    if (q === '소모품') return item.type === 'consumable';
+    if (q === '장비') return item.type === 'equipment' || item.type === 'kit' || item.type === 'backpack';
+    return false;
+  }
+
   // 검색·필터. opts: {type, search, minLevel, maxLevel, rarity, traits:[]}
   function list(opts) {
     opts = opts || {};
     const arr = PF.all('equipment');
-    const q = (opts.search || '').trim().toLowerCase();
+    const q = searchKey(opts.search);
     const out = [];
     for (const doc of arr) {
       const s = doc.system || {};
@@ -66,11 +80,7 @@
       if (opts.maxLevel != null && lv > opts.maxLevel) continue;
       if (opts.rarity && (s.traits && s.traits.rarity) !== opts.rarity) continue;
       if (opts.traits && opts.traits.length) { const tv = (s.traits && s.traits.value) || []; if (!opts.traits.every(t => tv.includes(t))) continue; }
-      if (q) {
-        const nk = (doc.name_ko || doc.name || '').toLowerCase();
-        const ne = (doc.name_en || doc.name || '').toLowerCase();
-        if (nk.indexOf(q) === -1 && ne.indexOf(q) === -1) continue;
-      }
+      if (!matchesSearch(doc, q)) continue;
       out.push(_slim(doc));
     }
     out.sort((a, b) => a.level - b.level || a.name_ko.localeCompare(b.name_ko, 'ko'));
@@ -159,7 +169,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, card, legacyList, toLegacy, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, searchKey, matchesSearch, card, legacyList, toLegacy, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

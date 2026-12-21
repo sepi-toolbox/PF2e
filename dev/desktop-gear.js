@@ -13,10 +13,10 @@ const DesktopGear = (() => {
   }
   const footer = overlay.querySelector('.modal-footer');
   const groups = {
+    all: ['전체', {all:'전체', weapon:'무기', armor:'갑옷', shield:'방패'}],
     gear: ['장비', {adventure:'모험 장비', ammo:'탄약', misc:'기타', attachment:'무기 부착물'}],
     consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'마법봉'}],
     magic: ['마법 아이템', {all:'전체', invested:'투자', wand:'마법봉', rune:'룬'}],
-    all: ['전체', {}],
   };
   let category, sub, catalog, condition;
   const button = PFUI.button;
@@ -158,7 +158,11 @@ const DesktopGear = (() => {
     const runeIds = new Set(runes.map(r=>r.id));
     const entries = [];
     for (const item of PF2eEquip.list()) {
-      if (['weapon','armor','shield'].includes(item.type) || runeIds.has(item.slug)) continue;
+      if (runeIds.has(item.slug)) continue;
+      if (['weapon','armor','shield'].includes(item.type)) {
+        entries.push({item,group:'combat',kind:item.type});
+        continue;
+      }
       const traits = item.traits;
       let group = 'gear', kind = 'adventure';
       if (item.type === 'ammo') kind = 'ammo';
@@ -177,13 +181,14 @@ const DesktopGear = (() => {
   function renderGear(q) {
     if (!catalog) { options.textContent = '장비 목록을 불러오는 중…'; return; }
     const max = el('pc-max-level').value;
+    const query = PF2eEquip.searchKey(q);
     const rows = document.createDocumentFragment();
     for (const {item,group,kind} of catalog) {
       // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
       const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
       if (!weaponRune && category !== 'all' && group !== category) continue;
       if (!weaponRune && sub && sub !== 'all' && kind !== sub && !item.traits?.includes(sub)) continue;
-      if (q && !(item.name_ko+' '+item.name_en).toLowerCase().includes(q)) continue;
+      if (!PF2eEquip.matchesSearch(item,query)) continue;
       if (max !== '' && Number(item.level || 0) > Number(max)) continue;
       const row = button(item.name_ko || item.name_en, () => {
         if (!select(row,item.name_en || item.name_ko)) return;
@@ -191,6 +196,14 @@ const DesktopGear = (() => {
         if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
         modalSelected = entry;
         showEquipDetail(entry);
+        if (group === 'combat') {
+          const note = document.createElement('p');
+          note.className = 'gear-destination';
+          note.textContent = kind === 'weapon'
+            ? '획득 후 '+(mobile()?'공격':'무기')+' 탭에 표시됩니다.'
+            : '획득 후 방어 탭의 여벌 갑옷 · 방패에서 장착할 수 있습니다.';
+          detail.querySelector('.modal-detail-title').after(note);
+        }
         detail.prepend(detail.querySelector('.equip-give-buy'));
         if (item.type === 'kit') detail.querySelector('.equip-give-buy label')?.remove();
         const badge = level.cloneNode(true);
@@ -206,6 +219,13 @@ const DesktopGear = (() => {
       rows.append(row);
     }
     options.append(rows);
+    if (!options.childElementCount && query && (category !== 'all' || sub !== 'all' || max !== '')) {
+      const reset = button('전체에서 다시 검색',()=>{
+        el('pc-max-level').value = '';
+        choose('all');
+      },'btn gear-search-reset');
+      options.append('현재 필터에 맞는 항목이 없습니다.',reset);
+    }
   }
   function render() {
     resetSelection();
@@ -228,6 +248,7 @@ const DesktopGear = (() => {
         for (const b of subs.children) b.classList.toggle('active', b === tab);
         render();
       }, 'equip-subtab');
+      tab.dataset.sub = id;
       tab.classList.toggle('active',id === sub);
       subs.append(tab);
     }
@@ -285,7 +306,9 @@ const DesktopGear = (() => {
       const value = el('mc-'+unit);
       value.parentNode.dataset.label = label;
     }
-    choose('gear');
+    // 장비 탭에서 처음 검색할 때는 무기, 갑옷, 방패를 포함한다.
+    search.placeholder = '이름 또는 종류 검색';
+    choose('all');
     if (!catalog) _ensureEquipData().then(ok=>{
       if (!overlay.classList.contains('pc-gear-picker')) return;
       if (!ok) {options.textContent='장비 목록을 불러오지 못했습니다.';return;}

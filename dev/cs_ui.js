@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.363').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.364').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -462,7 +462,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.363')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.364')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2444,7 +2444,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.363').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.364').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3917,7 +3917,7 @@ let equipBrowseMode = 'equip';          // 'equip'(장비 전체) | 'weapon'(무
 let weaponBrowseCat = '';               // '' | simple | martial | advanced | unarmed | proficient
 let weaponBrowseKind = 'standard';      // standard(레벨0) | magic(레벨1+)
 
-// kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 무기는 공격 탭, 갑옷·방패는 방어 탭에서 넣는다)
+// kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 전체 검색 후 무기는 공격 탭, 갑옷·방패는 방어 탭에서 관리)
 //       'shield'(방어 탭 「방패 변경」) | 'all'(제조법 — 무기·방어구·방패·장비 전부)
 let gearBrowseCat = '';   // '' | gear | consumable | ammo | treasure | rune
 const GEAR_BROWSE_CATS = [['', '전체'], ['gear', '장비'], ['consumable', '소모품'], ['ammo', '탄환'], ['treasure', '보물'], ['rune', '룬']];
@@ -4446,24 +4446,18 @@ function equipBrowseGive() {
     const invCat = item.invCat || null;
     // _data는 무기/갑옷/방패뿐 아니라 일반 장비(포션·소비품·보물 등)에도 저장 — 추가 후 정보 카드(_infoResolveItem)가 BASE 항목 설명을 해소하도록(미저장 시 "DB에 정보 없음").
     addEquip({name: item.name_ko, qty:1, bulk, _type: type, _data: item, _invCat: invCat, _broken: isBroken});
-    // 방어 탭 「변경」에서 온 경우: 추가 즉시 착용/장착(단일 갑옷·방패 모델)
-    // ⚠ 변경 = 교체. 기존 갑옷/방패를 removeEquip으로 제거해 누적 방지(부착 룬·인덱스도 removeEquip이 정리).
-    if (_equipGiveMode === 'wear-armor' && type === 'armor') {
-      const added = state.equip[state.equip.length - 1];
-      for (let k = state.equip.length - 1; k >= 0; k--) {
-        if (state.equip[k] !== added && state.equip[k]._type === 'armor') removeEquip(k);
+    // 방어 탭에서 교체할 때 장비 검색으로 획득한 여벌은 보존한다.
+    if ((_equipGiveMode === 'wear-armor' && type === 'armor') ||
+        (_equipGiveMode === 'equip-shield' && type === 'shield')) {
+      const added = state.equip.at(-1);
+      if (added?._data !== item) return;
+      for (const e of state.equip) {
+        if (e._type === type && e._equipped) { e._holdMode = null; e._equipped = false; }
       }
-      const nidx = state.equip.indexOf(added);
-      if (nidx >= 0) { state.equip[nidx]._holdMode = 'worn'; state.equip[nidx]._equipped = true; }
-      if (typeof _wearArmor === 'function') _wearArmor(item);
-    } else if (_equipGiveMode === 'equip-shield' && type === 'shield') {
-      const added = state.equip[state.equip.length - 1];
-      for (let k = state.equip.length - 1; k >= 0; k--) {
-        if (state.equip[k] !== added && state.equip[k]._type === 'shield') removeEquip(k);
-      }
-      const nidx = state.equip.indexOf(added);
-      if (nidx >= 0) { state.equip[nidx]._holdMode = 'held'; state.equip[nidx]._equipped = true; }
-      if (typeof _equipShield === 'function') _equipShield(item);
+      added._equipped = true;
+      added._holdMode = type === 'armor' ? 'worn' : 'held';
+      if (type === 'armor') _wearArmor(item);
+      else _equipShield(item);
     }
   }
   _equipGiveMode = null;
@@ -4927,14 +4921,14 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.363').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.364').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) COMPANION_DB = j.rows;
   }).catch(() => {});
 }
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.363').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.364').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5680,13 +5674,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.363'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.363'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.364'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.364'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.363'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.364'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
