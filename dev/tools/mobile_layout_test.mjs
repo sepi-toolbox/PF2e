@@ -27,7 +27,7 @@ try {
   await tap('#hdr-gear');
   await visible('#gear-menu.open');
   await tap('#hdr-gear');
-  await tap('#mobile-dice');
+  await tap('#dice-fab');
   await tap('#dice-tray.open .dice-tray-close');
   await load('P-fighter-gear');
   await tab('growth');

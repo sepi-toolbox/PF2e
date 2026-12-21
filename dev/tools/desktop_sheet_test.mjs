@@ -117,7 +117,7 @@ try{
   console.log('탭별 인쇄 분리, 미래 재주 계획 저장·현재 시트 격리·레벨 도달 후 확정 통과');
   for(const w of [901,1024,1304,1600]) {
     await size(w);
-    assert.ok(await p.$eval('.pc-dice pf-icon',n=>n.offsetWidth>0 && n.offsetHeight>0),'주사위 표시');
+    assert.ok(await p.$eval('#dice-fab pf-icon',n=>n.offsetWidth>0 && n.offsetHeight>0),'주사위 표시');
     assert.equal(await p.$eval('#sheet-caption',n=>n.offsetWidth),0,'상단 이름 중복 제거');
     const overs=await p.$$eval('.sheet-tools button,.attr-name',els=>els.filter(n=>n.offsetWidth && (n.scrollWidth>n.clientWidth+1||n.scrollHeight>n.clientHeight+1)).map(n=>[n.className,n.innerText,n.scrollWidth,n.clientWidth,n.scrollHeight,n.clientHeight]));
     assert.deepEqual(overs,[],w+' 상단 글자 '+JSON.stringify(overs));

@@ -42,7 +42,7 @@ try {
   }
   await click('.hp-gauge-bar');
   await click('#modal-overlay .modal-close');
-  await click('.sheet-tools button:last-child');
+  await click('#dice-fab');
   await click('#dice-tray.open .dice-tray-close');
   await click('.sheet-tools button:nth-child(2)');
   await p.type('#modal-search', 'frightened');

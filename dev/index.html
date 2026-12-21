@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.371"></script>
-<script src="class_features_db.js?v=0.371"></script>
-<script src="effects_db.js?v=0.371"></script>
-<script src="prereqs_db.js?v=0.371"></script>
-<script src="changelog.js?v=0.371"></script>
-<script src="pf-ui.js?v=0.371"></script>
-<script src="gear-shell.js?v=0.371"></script>
+<script src="equipment_db.js?v=0.372"></script>
+<script src="class_features_db.js?v=0.372"></script>
+<script src="effects_db.js?v=0.372"></script>
+<script src="prereqs_db.js?v=0.372"></script>
+<script src="changelog.js?v=0.372"></script>
+<script src="pf-ui.js?v=0.372"></script>
+<script src="gear-shell.js?v=0.372"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.371">
+<link rel="stylesheet" href="app-shell.css?v=0.372">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -395,7 +395,7 @@ body{
 }
 #map-fab:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,.5);}
 #map-fab.on{background:var(--accent);color:#1a1a1a;}
-body.in-session #map-fab{display:block;}
+body.in-session:not(:has(#dice-tray.open)) #map-fab{display:block;}
 @media(max-width:900px){ #map-fab{bottom:122px;right:10px;width:42px;height:42px;font-size:20px;} }
 
 /* ══════════════════════════════════
@@ -1748,13 +1748,15 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .dice-log-who{color:#3498db;font-weight:700;font-size:11px;margin-right:3px;}
 .dice-log-entry.remote{border-left:3px solid #3498db;}
 #pf-dice-box canvas{width:100%;height:100%;}
-#dice-fab{position:fixed;bottom:80px;right:16px;z-index:10010;width:48px;height:48px;border-radius:50%;border:none;background:var(--accent,#d4a04a);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;}
-#dice-fab:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,.5);}
-#dice-tray{position:fixed;bottom:80px;right:16px;z-index:10012;width:280px;background:var(--bg2,#1e1e1e);border:1px solid var(--border,#444);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.6);transform:translateY(20px) scale(.95);opacity:0;pointer-events:none;transition:all .25s ease;}
-#dice-tray.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
-#dice-tray.open+#dice-fab{opacity:0;pointer-events:none;}
-.dice-tray-header{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;font-weight:700;color:var(--accent,#d4a04a);border-bottom:1px solid var(--border,#444);}
-.dice-tray-close{background:none;border:none;color:var(--text2,#999);font-size:16px;cursor:pointer;}
+#dice-fab,#dice-tray{position:fixed;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:900;}
+#dice-fab{touch-action:none;user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--gilt);background:var(--leather);color:var(--vellum);--inlay:var(--wine);font-size:23px;cursor:pointer;box-shadow:0 2px 6px #32150f66,inset 0 0 0 2px var(--dark-wine);}
+#dice-fab.left,#dice-fab.left + #dice-tray{left:max(10px,env(safe-area-inset-left));right:auto}
+#dice-fab:hover{color:var(--gilt)}
+#dice-fab[aria-expanded=true],body:has(#mode-select:not(.hidden),#gm-lobby-view:not(.hidden),.modal-overlay:not(.hidden),#gear-menu.open) :is(#dice-fab,#dice-tray){display:none}
+#dice-tray{width:280px;max-height:calc(100dvh - 30px - env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:var(--bg2);border:1px solid var(--border);border-radius:8px;box-shadow:0 6px 20px #32150f55;}
+#dice-tray:not(.open){display:none}
+.dice-tray-header{position:sticky;top:0;z-index:1;background:var(--vellum);display:flex;justify-content:space-between;align-items:center;padding:2px 4px 2px 14px;font-size:14px;font-weight:700;color:var(--accent,#d4a04a);border-bottom:1px solid var(--border,#444);}
+.dice-tray-close{width:40px;height:40px;background:none;border:none;color:var(--text2,#999);font-size:16px;cursor:pointer;}
 #dice-tray-body{padding:10px 12px;}
 .dice-buttons{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px;}
 .dice-btn-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:center;}
@@ -1763,10 +1765,10 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .dice-btn.active{border-color:var(--dice-color);box-shadow:0 0 8px color-mix(in srgb,var(--dice-color) 50%,transparent);}
 .dice-icon{width:22px;height:22px;color:var(--dice-color);}
 .dice-btn-label{font-size:9px;font-weight:700;color:var(--text2,#999);}
-.dice-count{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;background:var(--accent,#d4a04a);color:#000;font-size:10px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.dice-count{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;background:var(--wine);color:var(--vellum);font-size:10px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .dice-pool-info{display:flex;align-items:center;gap:6px;margin:8px 0;padding:6px 8px;background:var(--bg3,#2a2a2a);border-radius:6px;}
 .dice-pool-label{flex:1;font-size:13px;font-weight:700;color:var(--accent,#d4a04a);}
-.dice-roll-btn{padding:6px 14px;background:var(--accent,#d4a04a);color:#000;border:none;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s;}
+.dice-roll-btn{padding:6px 14px;background:var(--wine);color:var(--vellum);border:none;border-radius:6px;font-size:12px;font-weight:800;cursor:pointer;transition:background .15s;}
 .dice-roll-btn:hover{filter:brightness(1.15);}
 .dice-clear-btn{width:24px;height:24px;background:none;border:1px solid var(--border,#444);color:var(--text2,#999);border-radius:4px;font-size:12px;cursor:pointer;}
 .dice-quick{display:flex;gap:4px;margin-top:6px;}
@@ -1861,8 +1863,9 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 
 /* 모바일 대응 */
 @media(max-width:900px){
-  #dice-fab{bottom:70px;right:10px;width:42px;height:42px;font-size:20px;}
-  #dice-tray{bottom:70px;right:8px;width:calc(100vw - 16px);max-width:320px;}
+  #dice-fab,#dice-tray{right:10px;bottom:calc(10px + env(safe-area-inset-bottom));}
+  #dice-fab{width:44px;height:44px;font-size:22px;}
+  #dice-tray{width:min(320px,100vw - 20px);}
   #dice-toast-container{top:8px;right:8px;left:8px;}
   .dice-toast{max-width:none;}
   .dice-3d{width:52px;height:52px;}
@@ -2095,16 +2098,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.371">
-<link rel="stylesheet" href="desktop-gear.css?v=0.371">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.371">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.371">
-<link rel="stylesheet" href="pf-ui.css?v=0.371">
-<link rel="stylesheet" href="sheet-components.css?v=0.371">
-<link rel="stylesheet" href="desktop-spells.css?v=0.371">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.371">
-<link rel="stylesheet" href="desktop-pets.css?v=0.371">
-<link rel="stylesheet" href="mobile-panels.css?v=0.371" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.372">
+<link rel="stylesheet" href="desktop-gear.css?v=0.372">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.372">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.372">
+<link rel="stylesheet" href="pf-ui.css?v=0.372">
+<link rel="stylesheet" href="sheet-components.css?v=0.372">
+<link rel="stylesheet" href="desktop-spells.css?v=0.372">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.372">
+<link rel="stylesheet" href="desktop-pets.css?v=0.372">
+<link rel="stylesheet" href="mobile-panels.css?v=0.372" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2179,7 +2182,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <span id="hdr-brand" class="app-brand">Pathforge (dev)</span>
   <span id="sheet-caption"></span>
   <div class="hdr-actions">
-    <button class="mobile-only" id="mobile-dice" onclick="DiceRoller.toggleTray()">주사위</button>
     <span id="save-status" style="font-size:11px;"></span>
     <button id="hdr-gear" onclick="toggleGearMenu(event)" title="계정 · 세션 · 저장 슬롯 · 초기화" aria-label="설정"><pf-icon name=settings></pf-icon></button>
   </div>
@@ -2222,7 +2224,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.371</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.372</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2249,7 +2251,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button type="button" onclick="openRestModal()"><pf-icon name=moon></pf-icon>휴식</button>
         <button type="button" onclick="openConditionModal()"><pf-icon name=alert></pf-icon>상태이상 추가</button>
         <button type="button" id="sheet-effects-button" onclick="showSheetEffects()"><pf-icon name=star></pf-icon>효과</button>
-        <button type="button" class="pc-dice" aria-label="주사위 굴리기" title="주사위 굴리기" onclick="DiceRoller.toggleTray()"><pf-icon name=die></pf-icon></button>
       </div>
       <div id="summary-effects"><div id="sheet-toggles"></div></div>
     </section>
@@ -2877,43 +2878,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.371"></script>
-<script src="cs_calc.js?v=0.371"></script>
+<script src="cs_data.js?v=0.372"></script>
+<script src="cs_calc.js?v=0.372"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.371"></script>
-<script src="cs_pf2e_equip.js?v=0.371"></script>
-<script src="cs_pf2e_anc.js?v=0.371"></script>
-<script src="cs_pf2e_bg.js?v=0.371"></script>
-<script src="cs_pf2e_spell.js?v=0.371"></script>
-<script src="cs_pf2e_deity.js?v=0.371"></script>
-<script src="cs_pf2e_action.js?v=0.371"></script>
-<script src="cs_pf2e_feat.js?v=0.371"></script>
-<script src="cs_pf2e_class.js?v=0.371"></script>
-<script src="core/pf_doc.js?v=0.371"></script>
-<script src="core/pf_core.js?v=0.371"></script>
-<script src="core/pf_bridge.js?v=0.371"></script>
-<script src="cs_ui.js?v=0.371"></script>
-<script src="cs_modal.js?v=0.371"></script>
-<script src="desktop-gear.js?v=0.371"></script>
-<script src="desktop-spells.js?v=0.371"></script>
-<script src="desktop-sheet.js?v=0.371"></script>
-<script src="desktop-pets.js?v=0.371"></script>
-<script src="cs_feat_effects.js?v=0.371"></script>
-<script src="cs_save.js?v=0.371"></script>
-<script src="cs_session.js?v=0.371"></script>
-<script src="cs_dice.js?v=0.371"></script>
-<script src="cs_profinfo.js?v=0.371"></script>
-<script src="cs_export.js?v=0.371"></script>
-<script src="cs_import.js?v=0.371"></script>
-<script src="cs_map.js?v=0.371"></script>
+<script src="cs_pf2e.js?v=0.372"></script>
+<script src="cs_pf2e_equip.js?v=0.372"></script>
+<script src="cs_pf2e_anc.js?v=0.372"></script>
+<script src="cs_pf2e_bg.js?v=0.372"></script>
+<script src="cs_pf2e_spell.js?v=0.372"></script>
+<script src="cs_pf2e_deity.js?v=0.372"></script>
+<script src="cs_pf2e_action.js?v=0.372"></script>
+<script src="cs_pf2e_feat.js?v=0.372"></script>
+<script src="cs_pf2e_class.js?v=0.372"></script>
+<script src="core/pf_doc.js?v=0.372"></script>
+<script src="core/pf_core.js?v=0.372"></script>
+<script src="core/pf_bridge.js?v=0.372"></script>
+<script src="cs_ui.js?v=0.372"></script>
+<script src="cs_modal.js?v=0.372"></script>
+<script src="desktop-gear.js?v=0.372"></script>
+<script src="desktop-spells.js?v=0.372"></script>
+<script src="desktop-sheet.js?v=0.372"></script>
+<script src="desktop-pets.js?v=0.372"></script>
+<script src="cs_feat_effects.js?v=0.372"></script>
+<script src="cs_save.js?v=0.372"></script>
+<script src="cs_session.js?v=0.372"></script>
+<script src="cs_dice.js?v=0.372"></script>
+<script src="cs_profinfo.js?v=0.372"></script>
+<script src="cs_export.js?v=0.372"></script>
+<script src="cs_import.js?v=0.372"></script>
+<script src="cs_map.js?v=0.372"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.371"></script>
-<script src="cs_i18n.js?v=0.371"></script>
+<script src="cs_locale.js?v=0.372"></script>
+<script src="cs_i18n.js?v=0.372"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.371');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.372');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({
