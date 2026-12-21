@@ -276,7 +276,7 @@
   // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
   function _damageCard(st, line) {
     const d = st.damage || {}; const dt = t => { try { return (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; } catch (e) { return t; } };
-    const CAT = { precision: '정밀', splash: '튐', persistent: '지속' };
+    const CAT = { precision: '정밀', splash: '방사', persistent: '지속' };
     let html = `<div class="pi-card"><div class="pi-sec-h">피해</div><div class="pi-mod"><span class="pi-mod-n">${_esc(line.replace(/^피해\s*/, ''))}</span></div>`;
     html += `<div class="pi-mod"><span class="pi-mod-n">무기 주사위</span><span class="pi-mod-v">${d.dice || 0}${_esc(d.die || '')}</span></div>`;
     for (const m of (d.mods || [])) if (m.enabled && m.value) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(_modLabel(m))}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;

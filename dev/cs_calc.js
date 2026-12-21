@@ -684,7 +684,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.378').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.379').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2788,7 +2788,7 @@ function renderResistances() {
   });
 
   // 피해 유형이 아닌 저항 대상(치명타·정밀 피해 등)은 여기서 이름을 붙인다
-  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '튐 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
+  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '방사 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
   const dtKo = (t) => { if (_IWR_KO[t]) return _IWR_KO[t]; const k = (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; if (k && k !== t) return k; try { const c = PF2eData.ref('conditions', t); if (c) return c.name_ko || c.name; } catch (e) {} const g = (typeof PF2eData !== 'undefined' && PF2eData.traitKo) ? PF2eData.traitKo(t) : null; return g || k; };
   // 약점·면역 (계산 코어)
   const extra = [];

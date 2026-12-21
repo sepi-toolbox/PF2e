@@ -1266,7 +1266,7 @@
   "force": "역장",
   "mental": "정신",
   "metal": "금속",
-  "persistent": "지속적 {damageType}",
+  "persistent": "지속 {damageType}",
   "piercing": "관통",
   "poison": "독",
   "precision": "정밀",
@@ -1320,12 +1320,12 @@
   "wood": "목재"
  },
  "size": {
-  "gargantuan": "매우 거대한",
-  "huge": "거대한",
-  "large": "큰",
-  "medium": "중간",
-  "small": "작은",
-  "tiny": "매우 작은"
+  "gargantuan": "초대형",
+  "huge": "거대형",
+  "large": "대형",
+  "medium": "중형",
+  "small": "소형",
+  "tiny": "초소형"
  },
  "actionType": {}
 }
