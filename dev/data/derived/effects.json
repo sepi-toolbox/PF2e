@@ -3181,7 +3181,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "plummeting-roll",
-   "name": "낙법",
+   "name": "구르며 착지",
    "condition": "",
    "cond_value": ""
   },
