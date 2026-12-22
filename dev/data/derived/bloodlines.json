@@ -80,9 +80,9 @@
    ],
    "blood_magic": {
     "name_en": "Eerie Veil",
-    "name_ko": "섬뜩한 베일",
+    "name_ko": "기괴한 장막",
     "text": "An ominous pall spills from your mind. Either one target takes a –1 status penalty to Will saving throws for 1 round or you gain a +2 status bonus to Will saving throws for 1 round.",
-    "text_ko": "불길한 장막이 당신의 정신에서 흘러나온다. 하나의 대상이 1라운드 동안 의지 내성 굴림에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻는다."
+    "text_ko": "불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -168,7 +168,7 @@
     "name_en": "Call the Storm",
     "name_ko": "폭풍을 불러내다",
     "text": "You bring down a bolt of lightning to damage a foe or energize yourself. Either you gain a +2 status bonus to Reflex saving throws for 1 round, or a target takes 1 electricity damage per spell rank (if the spell already deals initial electricity damage, combine this with the spell's initial damage before determining weaknesses and resistances).",
-    "text_ko": "당신은 적에게 피해를 입히거나 자신을 강화하기 위해 번개를 내리친다. 1라운드 동안 반사 내성에 +2 상태 보너스를 얻거나, 대상이 주문 랭크당 1의 전기 피해를 받습니다(주문이 이미 초기 전기 피해를 주는 경우, 약점과 저항을 결정하기 전에 이 피해를 주문의 초기 피해와 합산합니다)."
+    "text_ko": "번개를 내리쳐 적에게 피해를 주거나 자신에게 힘을 불어넣습니다. 1라운드 동안 반사 내성에 +2 상태 보너스를 얻거나, 대상 하나가 주문 랭크당 전기 피해 1을 받습니다(주문이 처음부터 전기 피해를 준다면, 약점과 저항을 적용하기 전에 그 피해와 합칩니다)."
    },
    "exemplars": null
   },
@@ -254,7 +254,7 @@
     "name_en": "Divine Aura",
     "name_ko": "신성한 오라",
     "text": "You project a warming aura that protects you or one target, granting a +1 status bonus to saving throws for 1 round",
-    "text_ko": "자신 또는 한 명의 대상에게 보호하는 온기 오라를 투사하여 1라운드 동안 내성 굴림 +1 상태 보너스를 부여합니다"
+    "text_ko": "따뜻한 오라를 내뿜어 자신이나 대상 하나를 보호합니다. 보호받는 이는 1라운드 동안 내성 굴림에 +1 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -338,9 +338,9 @@
    ],
    "blood_magic": {
     "name_en": "Corruption of Sin",
-    "name_ko": "죄악의 타락",
+    "name_ko": "죄의 타락",
     "text": "You mentally broadcast brief glimpses into the darkest desires of the mind. Either a target takes a –1 status penalty to AC for 1 round, or you gain a +2 status bonus to Intimidation checks for 1 round.",
-    "text_ko": "당신은 정신적으로 대상의 가장 어두운 욕망을 잠깐 엿보게 합니다. 대상은 1라운드 동안 AC에 -1 상태 페널티를 받거나, 당신은 1라운드 동안 협박 판정에서 +2 상태 보너스를 얻습니다."
+    "text_ko": "마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -424,9 +424,9 @@
    ],
    "blood_magic": {
     "name_en": "Tongue of Flame",
-    "name_ko": "불의 혀",
+    "name_ko": "불꽃의 혀",
     "text": "Your tongue becomes laced with the fires of Hell, and you can either lash out at a foe with it or swallow it to make your lies more palatable. Either a target takes 1 fire damage per spell rank (if the spell already deals initial fire damage, combine this with the spell's initial damage before determining weaknesses and resistances), or you gain a +2 status bonus to Deception checks for 1 round.",
-    "text_ko": "당신의 혀는 지옥의 불길로 뒤덮여, 적을 향해 휘둘러 공격하거나 삼켜 거짓말을 더 설득력 있게 만들 수 있습니다. 대상은 주문 랭크당 1점의 화염 피해를 받거나(주문이 이미 초기 화염 피해를 주는 경우, 약점과 저항을 결정하기 전에 이 피해를 주문의 초기 피해와 합산), 1라운드 동안 기만 판정에서 +2 상태 보너스를 얻습니다."
+    "text_ko": "혀에 지옥의 불길이 서립니다. 그 불로 적을 후려치거나, 불을 삼켜 거짓말을 그럴듯하게 만들 수 있습니다. 대상이 주문 랭크당 화염 피해 1을 받거나(주문이 원래 첫 화염 피해를 준다면, 약점과 저항을 따지기 전에 이 피해를 주문의 첫 피해와 합칩니다), 당신이 1라운드 동안 기만 판정에 +2 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -491,9 +491,9 @@
    ],
    "blood_magic": {
     "name_en": "Scaly Hide",
-    "name_ko": "비늘 피부",
+    "name_ko": "비늘 가죽",
     "text": "Draconic scales grow briefly on you or one target, granting a +1 status bonus to AC for 1 round.",
-    "text_ko": "당신이나 한 대상에게 잠시 드라코닉 비늘이 자라나며, 1라운드 동안 AC에 +1 상태 보너스를 부여합니다."
+    "text_ko": "당신이나 대상 하나의 몸에 잠시 용의 비늘이 돋아, 1라운드 동안 AC에 +1 상태 보너스를 얻습니다."
    },
    "exemplars": [
     {
@@ -662,9 +662,9 @@
    ],
    "blood_magic": {
     "name_en": "Elemental Fury",
-    "name_ko": "",
+    "name_ko": "원소의 격정",
     "text": "Elemental energy wreathes your form and infuses your magic. Either you gain a +2 status bonus to Intimidation checks for 1 round, or a target takes 1 damage per spell rank; this damage type is listed under your elemental influence. If the spell already deals that type of damage, combine it with the spell's initial damage before determining weaknesses and resistances.",
-    "text_ko": ""
+    "text_ko": "원소의 기운이 몸을 감싸고 마법에 스며듭니다. 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻거나, 대상이 주문 랭크당 피해 1을 받습니다. 피해 유형은 당신의 원소 항목에 나와 있습니다. 주문이 이미 그 유형의 피해를 준다면, 약점과 저항을 따지기 전에 주문의 첫 피해와 합칩니다."
    },
    "exemplars": [
     {
@@ -949,7 +949,7 @@
     "name_en": "Cloak of Ribbons",
     "name_ko": "리본 망토",
     "text": "Colorful fey ribbons dance around you. Either you gain a +2 status bonus to Performance checks for 1 round, or you can become @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} for 1 round. Such obvious concealment can't be used to @UUID[Compendium.pf2e.actionspf2e.Item.XMcnh4cSI32tljXa]{Hide}",
-    "text_ko": "다채로운 페이 리본이 당신 주위를 춤추듯 휘감습니다. 1라운드 동안 공연 능력 판정에서 +2 상태 보너스를 얻거나, 1라운드 동안 @link[conditions.concealed] 상태가 될 수 있다. 이러한 명백한 은폐 상태는 @link[actions.hide]"
+    "text_ko": "색색의 페이 리본이 주위에서 춤춥니다. 1라운드 동안 공연 판정에 +2 상태 보너스를 얻거나, 1라운드 동안 @link[conditions.concealed] 상태가 될 수 있습니다. 이렇게 뻔히 드러나는 가려짐으로는 @link[actions.hide]를 할 수 없습니다."
    },
    "exemplars": null
   },
@@ -1017,7 +1017,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Your spellcasting warps reality and distracts your foes. Either you gain a +1 status bonus to Deception checks for 1 round, or a target takes a -1 status penalty to Perception for 1 round.",
-    "text_ko": "당신의 주문 시전은 현실을 왜곡하고 적의 주의를 분산시킵니다. 1라운드 동안 기만 판정에서 +1 상태 보너스를 얻거나, 대상이 1라운드 동안 지각 판정에서 -1 상태 페널티를 받습니다."
+    "text_ko": "주문시전이 현실을 뒤틀어 적의 주의를 흩뜨립니다. 1라운드 동안 기만 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 지각에 -1 상태 페널티를 받습니다."
    },
    "exemplars": [
     {
@@ -1237,9 +1237,9 @@
    ],
    "blood_magic": {
     "name_en": "Retributive Spite",
-    "name_ko": "보복의 악의",
+    "name_ko": "응보의 앙심",
     "text": "Malice and acrimony take physical form around you. You deal 4 mental damage per spell rank (basic Will save) to the first creature that deals damage to you before the end of your next turn; if no creature damages you in that time, you consume that spite to gain temporary Hit Points at the beginning of your next turn equal to the spell's rank. These temporary Hit Points last until the beginning of your following turn.",
-    "text_ko": "악의와 증오가 주변에 물리적 형태로 나타난다. 다음 턴이 끝나기 전에 당신에게 피해를 입힌 첫 번째 생물에게 주문 랭크당 4의 정신 피해를 입힌다(기본 의지 내성). 해당 시간 내에 피해를 입히지 않은 생물이 있다면, 그 원한을 흡수하여 다음 턴 시작 시 주문 랭크와 동일한 임시 HP를 얻는다. 이 임시 HP는 다음 턴 시작까지 지속된다."
+    "text_ko": "악의와 원한이 형체를 띠고 주위에 맴돕니다. 당신의 다음 턴이 끝나기 전에 처음으로 당신에게 피해를 준 크리처에게 주문 랭크당 정신 피해 4를 줍니다(기본 의지 내성). 그동안 아무도 피해를 주지 않으면 앙심을 삼켜, 다음 턴이 시작될 때 주문의 랭크만큼 임시 HP를 얻습니다. 이 임시 HP는 그다음 턴이 시작될 때까지 유지됩니다."
    },
    "exemplars": null
   },
@@ -1325,7 +1325,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "You become enveloped in possibility, represented as multiple versions of yourself from your possible futures overlaid on each other. You gain @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealment} for 1 round, but can't use the concealment to @UUID[Compendium.pf2e.actionspf2e.Item.XMcnh4cSI32tljXa]{Hide}.",
-    "text_ko": "당신은 가능성에 둘러싸이게 되며, 이는 가능한 미래의 여러 버전의 자신이 서로 겹쳐진 형태로 나타납니다. 1라운드 동안 @link[conditions.concealed]를 얻지만, 이 은폐를 이용해 @link[actions.hide]를 사용할 수 없다."
+    "text_ko": "가능성에 휩싸여, 있을 수 있는 여러 미래의 자신이 겹쳐 보입니다. 1라운드 동안 @link[conditions.concealed] 상태가 되지만, 이 은폐를 이용해 @link[actions.hide] 행동을 할 수는 없습니다."
    },
    "exemplars": null
   },
@@ -1409,9 +1409,9 @@
    ],
    "blood_magic": {
     "name_en": "Imperious Defense",
-    "name_ko": "",
+    "name_ko": "위풍당당한 방어",
     "text": "Raw magic emanates from every cell in your body, protecting you. Until the start of your next turn, you gain your choice of either a +1 status bonus to AC or a +1 status bonus to saving throws.",
-    "text_ko": "초급: @link[spells.ancestral-memories], 중급: @link[spells.extend-blood-magic], 고급: @link[spells.arcane-countermeasure]"
+    "text_ko": "온몸의 세포에서 순수한 마법이 뿜어져 나와 당신을 보호합니다. 당신의 다음 턴이 시작될 때까지 AC나 내성 굴림 가운데 하나를 골라 +1 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -1497,7 +1497,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Nymph grace accentuates your movements and distracts your foes, either granting you a +1 status bonus to Diplomacy checks for 1 round or imposing a -1 status penalty on one target's Will saves for 1 round.",
-    "text_ko": "요정의 우아함이 당신의 움직임을 강조하고 적을 혼란스럽게 하여, 1라운드 동안 외교 판정에서 +1 상태 보너스를 부여하거나, 1라운드 동안 한 대상의 의지 내성에 -1 상태 페널티를 부과합니다."
+    "text_ko": "님프의 우아함이 움직임에 깃들어 적의 주의를 흩뜨립니다. 1라운드 동안 외교 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 -1 상태 페널티를 받습니다."
    },
    "exemplars": null
   },
@@ -1583,7 +1583,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "The primal fire of life and death flows through you or one target. Choose to have either you or a target of the spell gain temporary Hit Points equal to the spell's rank for 1 round, or to have a target of the spell take fire damage equal to the spell's rank (if the spell already deals initial fire damage, combine this with the spell's initial damage before determining weaknesses and resistances).",
-    "text_ko": "생명과 죽음의 원시적인 불꽃이 당신 또는 하나의 대상에게 흐릅니다. 당신이나 대상 중 하나가 1라운드 동안 주문 랭크에 해당하는 임시 HP를 얻거나, 대상이 주문 랭크에 해당하는 화염 피해를 입도록 선택합니다(주문이 이미 초기 화염 피해를 입히는 경우, 약점과 저항을 결정하기 전에 이 피해를 주문의 초기 피해와 합산합니다)."
+    "text_ko": "삶과 죽음의 원시적인 불꽃이 당신이나 대상 하나에게 흐릅니다. 당신이나 주문의 대상 하나가 1라운드 동안 주문 랭크만큼 임시 HP를 얻거나, 주문의 대상 하나가 주문 랭크만큼 화염 피해를 받습니다(주문이 처음부터 화염 피해를 준다면, 약점과 저항을 적용하기 전에 그 피해와 합칩니다)."
    },
    "exemplars": null
   },
@@ -1669,7 +1669,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "The border between life and death becomes blurred to you. Either you gain a +2 status bonus to Fortitude saving throws for 1 round, or a target takes 1 damage per spell rank. The damage is void if the target is living or vitality if the target is undead. If the spell already deals that type of damage, combine it with the spell's initial damage before determining weaknesses and resistances.",
-    "text_ko": "생과 사의 경계가 흐려집니다. 1라운드 동안 인내 내성에 +2 상태 보너스를 얻거나, 대상이 주문 랭크당 1의 피해를 입는다. 대상이 생물일 경우 피해는 무효화되며, 언데드일 경우 활력 피해로 처리된다. 해당 유형의 피해를 이미 입히는 주문인 경우, 약점과 저항을 판단하기 전에 주문의 초기 피해와 합산한다."
+    "text_ko": "삶과 죽음의 경계가 흐릿해집니다. 1라운드 동안 인내 내성에 +2 상태 보너스를 얻거나, 대상 하나가 주문 랭크당 피해 1을 받습니다. 대상이 살아 있다면 공허 피해, 언데드라면 활력 피해입니다. 주문이 처음부터 그 종류의 피해를 준다면, 약점과 저항을 적용하기 전에 그 피해와 합칩니다."
    },
    "exemplars": null
   },
@@ -1755,7 +1755,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Shadows grow deeper around you or one target, either granting a +1 status bonus to Stealth or imposing a -1 status penalty to Perception for 1 round.",
-    "text_ko": "주변 또는 한 대상의 그림자가 짙어져, 1라운드 동안 은신 능력에 +1 상태 보너스를 부여하거나 지각 능력에 -1 상태 페널티를 부과합니다."
+    "text_ko": "당신이나 대상 하나를 둘러싼 그림자가 짙어집니다. 1라운드 동안 은신에 +1 상태 보너스를 주거나, 지각에 -1 상태 페널티를 줍니다."
    },
    "exemplars": null
   },
@@ -1839,9 +1839,9 @@
    ],
    "blood_magic": {
     "name_en": "Stolen Life",
-    "name_ko": "도둑맞은 생명",
+    "name_ko": "훔친 생명",
     "text": "You can channel the necromantic energy in your blood. Either you gain temporary Hit Points equal to the spell's rank that last until the start of your next turn, or a target takes 1 void damage per spell rank (if the spell already deals initial void damage, combine this with the spell's initial damage before determining weaknesses and resistances).",
-    "text_ko": "당신은 피 속에 흐르는 네크로맨틱 에너지를 집중시킬 수 있습니다. 다음 중 하나를 선택한다: 주문 랭크만큼의 임시 HP를 얻어 다음 턴 시작까지 유지하거나, 대상이 주문 랭크당 1의 공허 피해를 입는다(해당 주문이 이미 초기 공허 피해를 입히는 경우, 이 피해를 주문 초기 피해와 합산한 후 약점과 저항을 적용한다)."
+    "text_ko": "피에 깃든 사령의 기운을 끌어냅니다. 당신이 주문의 랭크만큼 임시 HP를 얻어 다음 턴이 시작될 때까지 유지하거나, 대상이 주문 랭크당 공허 피해 1을 받습니다(주문이 원래 첫 공허 피해를 준다면, 약점과 저항을 따지기 전에 이 피해를 주문의 첫 피해와 합칩니다)."
    },
    "exemplars": null
   },
@@ -1927,7 +1927,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Draconic might carries in your voice. Either you gain a +1 status bonus to Intimidation checks for 1 round, or a target takes a -1 status penalty to Will saves for 1 round.",
-    "text_ko": "드라코닉 위엄이 네 목소리에 실린다. 당신은 1라운드 동안 협박 판정에서 +1 상태 보너스를 얻거나, 대상은 1라운드 동안 의지 내성에 -1 상태 페널티를 받는다."
+    "text_ko": "목소리에 용의 위엄이 실립니다. 1라운드 동안 위협 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 -1 상태 페널티를 받습니다."
    },
    "exemplars": null
   }
