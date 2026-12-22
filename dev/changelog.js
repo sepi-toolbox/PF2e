@@ -1,6 +1,6 @@
 // 업데이트 로그 데이터 — index.html·GMSheet.html 공유(gear-shell.js가 렌더). 최신 항목이 [0].
 window.CHANGELOG = [
-  { v: '0.397', date: '2026-12-23', items: [
+  { v: '0.398', date: '2026-12-23', items: [
     '장비 설명에서 활성화 이름이 중간에 잘려 보이던 것과 일부 문단 간격이 사라지던 것을 고쳤습니다.',
   ] },
   { v: '0.396', date: '2026-12-23', items: [
