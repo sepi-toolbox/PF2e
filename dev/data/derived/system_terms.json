@@ -1332,8 +1332,8 @@
    "type": "rarity",
    "slug": "uncommon",
    "name_en": "Uncommon",
-   "name_ko": "특이",
-   "desc": "특이 희귀도는 특별한 훈련이 필요하거나 특정 문화권 또는 세계의 일부에서 유래한 것입니다. 일부 캐릭터 선택에 따라 희귀 옵션에 접근할 수 있으며, GM은 누구나 접근할 수 있도록 허용할 수 있습니다. 특이 크리처는 일반 크리처에 비해 알려진 정보가 적습니다. 일반적으로 소환할 수 없습니다. 이 크리처에 관한 지식 회상 판정의 DC는 2만큼 증가합니다.",
+   "name_ko": "고급",
+   "desc": "고급 희귀도는 특별한 훈련이 필요하거나 특정 문화권 또는 세계의 일부에서 유래한 것입니다. 일부 캐릭터 선택에 따라 희귀 옵션에 접근할 수 있으며, GM은 누구나 접근할 수 있도록 허용할 수 있습니다. 고급 크리처는 일반 크리처에 비해 알려진 정보가 적습니다. 일반적으로 소환할 수 없습니다. 이 크리처에 관한 지식 회상 판정의 DC는 2만큼 증가합니다.",
    "ref": ""
   },
   {
@@ -1380,8 +1380,8 @@
    "type": "sense",
    "slug": "darkvision",
    "name_en": "Darkvision",
-   "name_ko": "암흑 시야",
-   "desc": "암흑 시야",
+   "name_ko": "암시야",
+   "desc": "암시야",
    "ref": ""
   },
   {
@@ -1396,8 +1396,8 @@
    "type": "sense",
    "slug": "greater-darkvision",
    "name_en": "Greater Darkvision",
-   "name_ko": "상위 암흑 시야",
-   "desc": "향상된 암흑 시야",
+   "name_ko": "상급 암시야",
+   "desc": "향상된 암시야",
    "ref": ""
   },
   {
@@ -1492,7 +1492,7 @@
    "type": "sense",
    "slug": "truesight",
    "name_en": "Truesight",
-   "name_ko": "진시야",
+   "name_ko": "진실 시야",
    "desc": "진시야",
    "ref": ""
   },
@@ -1844,7 +1844,7 @@
    "type": "weapon_group",
    "slug": "sling",
    "name_en": "Sling",
-   "name_ko": "슬링",
+   "name_ko": "투석구",
    "desc": "",
    "ref": ""
   },

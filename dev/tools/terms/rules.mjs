@@ -7,11 +7,12 @@ const NB = '(?<![가-힣])';     // 앞이 한글이 아님(낱말 시작)
 const JE = '(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|으로|로|의|에|에게|도|만|이나|나|이며|며|이고|고|처럼|보다|에서|입니다|이다|이라|이란|까지|부터|마다|으로써|로써|이라면|라면)(?![가-힣]))';  // 뒤가 끝·조사
 import _fs from 'fs';
 const TRAIT_KO = (() => { try { const g = JSON.parse(_fs.readFileSync(new URL('../../data/store/_glossary.json', import.meta.url), 'utf8')).traits || {}; const o = {}; for (const [k, v] of Object.entries(g)) o[k] = typeof v === 'string' ? v : (v && (v.ko || v.name_ko)); return o; } catch (e) { return {}; } })();
-const GLOSS_FIX = { "강도|hardness": "경도", "탐사|exploration": "탐험", "비범|uncommon": "특이", "암시|darkvision": "암흑 시야", "생기|vitality": "활력", "이동|stride": "보폭", "조작|interact": "상호작용", "손기술|thievery": "도둑질", "자연|nature": "자연학", "핀드|fiend": "악마", "이상현상|aberration": "기형체", "이형체|aberration": "기형체", "감시자|monitor": "주시자", "짐승|beast": "야수", "정교|finesse": "기교", "정교함|finesse": "기교", "민첩|agile": "기민한", "기민|agile": "기민한", "민활|agile": "기민한", "추진|propulsive": "추진력", "주입됨|infused": "주입된", "변형|polymorph": "변이", "변신|polymorph": "변이", "마법 무효화|dispel magic": "마법 해제", "비집기|squeeze": "비집고 들어가기", "지속|sustain": "유지", "저주|hex": "헥스", "흉계|hex": "헥스", "초자연|occult": "오컬트", "신비|occult": "오컬트", "강철|adamantine": "아다만틴", "신성|holy": "신성한", "불경|unholy": "불경한", "부정|unholy": "불경한", "부정한|unholy": "불경한", "사악|unholy": "불경한", "무효화|dismiss": "해제", "종료|dismiss": "해제", "취소|dismiss": "해제", "소멸|dismiss": "해제", "간격|reach": "도달", "유령 접촉|ghost touch": "고스트 터치", "원귀|wraith": "레이쓰", "명멸|flicker": "깜빡임", "마법|arcane": "비전", "방패 들기|raise a shield": "방패 올리기", "교섭|diplomacy": "외교", "외교술|diplomacy": "외교", "공예|crafting": "제작", "세공|crafting": "제작", "제작술|crafting": "제작", "종교|religion": "종교학", "비학|arcana": "주문학", "곡예술|acrobatics": "곡예", "공연술|performance": "공연", "운동술|athletics": "운동", "생존술|survival": "생존", "위협술|intimidation": "위협", "감각|perception": "지각", "마법 통로|magic passage": "마법의 통로", "타격|striking": "강타", "운명|fortune": "행운", "설득|influence": "영향력", "지역 지도화|map the area": "지역 지도 작성", "부하|minion": "하수인", "수하|minion": "하수인", "동기 파악|sense motive": "의도 감지", "속임수|feint": "기만 동작", "기만|feint": "기만 동작", "지목|point out": "가리키기", "현란함|flourish": "과시", "학식|lore": "지식", "지식학|lore": "지식", "원조|aid": "지원", "돕기|aid": "지원", "성별|consecrate": "성역화", "문서 해독|decipher writing": "글 해독", "연금술 감정|identify alchemy": "연금술 식별", "마법 감정|identify magic": "마법 식별", "주문 학습|learn a spell": "주문 습득", "교묘한 변장|cunning disguise": "재치 있는 변장", "데몬|daemon": "데이몬", "형상 변경|change shape": "형태 변신", "비물질|incorporeal": "무형", "장치 해제|disable a device": "장치 무력화", "안개로 변신|turn to mist": "안개로 변하기", "휴머노이드 형태|humanoid form": "인간형 형태", "손 재주|manual dexterity": "손 놀림", "손재주|manual dexterity": "손 놀림", "꿈 전언|dream message": "꿈 속 메시지", "전장 의학|battle medicine": "전투 의학", "전문 공예|specialty crafting": "전문 제작", "잔치꾼|hobnobber": "소문 수집가", "정통함|streetwise": "거리 감각", "이름 언급|name drop": "이름 팔기", "인상 주기|make an impression": "인상 남기기", "정령혈족|geniekin": "지니킨", "야수혈족|beastkin": "비스트킨", "함정 제작|snare crafting": "올가미 제작", "다용도 유리병|versatile vial": "다용도 약병", "괴물체 형태|monstrosity form": "괴물 형태", "영상 투사|project image": "이미지 투사", "탐지 마법|detect magic": "마법 탐지", "변장 간파|dispel a disguise": "변장 해제", "바리케이드 세우기|erect barricades": "바리케이드 설치", "야생동물 모집|recruit wildlife": "야생 동물 모집", "양서|amphibious": "수륙양용", "휴면 분출|dormant eruption": "잠복 분출", "안전 원소|safe elements": "안전한 원소", "맹독성|virulent": "악성", "수입 벌기|earn income": "수입 창출", "균형|balance": "균형 잡기", "균형잡기|balance": "균형 잡기", "마녀단|coven": "마녀회", "붙잡기|grab": "움켜잡기", "축복|benediction": "축원", "세계간 순간이동|interplanar teleport": "차원 간 순간이동", "물체 활성화|animate object": "움직이는 사물", "물체 축소|shrink item": "소형화", "환영 물체|illusory object": "환상적 사물", "전언|sending": "송신", "전언|message": "메시지", "상태 해소|cleanse affliction": "질병 정화", "탐색|search": "수색", "조종당함|controlled": "지배됨", "천상|celestial": "천상체", "유물|artifact": "아티팩트" };
+const GLOSS_FIX = { "강도|hardness": "경도", "탐사|exploration": "탐험", "비범|uncommon": "고급", "암시|darkvision": "암시야", "생기|vitality": "활력", "이동|stride": "보폭", "조작|interact": "상호작용", "손기술|thievery": "도둑질", "자연|nature": "자연학", "핀드|fiend": "악마", "이상현상|aberration": "기형체", "이형체|aberration": "기형체", "감시자|monitor": "주시자", "짐승|beast": "야수", "정교|finesse": "기교", "정교함|finesse": "기교", "민첩|agile": "기민", "기민한|agile": "기민", "민활|agile": "기민", "추진|propulsive": "추진력", "주입됨|infused": "주입된", "변형|polymorph": "변이", "변신|polymorph": "변이", "마법 무효화|dispel magic": "마법 해제", "비집고 들어가기|squeeze": "비집기", "지속|sustain": "유지", "저주|hex": "주술", "흉계|hex": "주술", "헥스|hex": "주술", "초자연|occult": "오컬트", "신비|occult": "오컬트", "강철|adamantine": "아다만틴", "신성|holy": "신성한", "불경|unholy": "불경한", "부정|unholy": "불경한", "부정한|unholy": "불경한", "사악|unholy": "불경한", "무효화|dismiss": "해제", "종료|dismiss": "해제", "취소|dismiss": "해제", "소멸|dismiss": "해제", "간격|reach": "도달", "유령 접촉|ghost touch": "고스트 터치", "원귀|wraith": "레이쓰", "명멸|flicker": "깜빡임", "마법|arcane": "비전", "방패 올리기|raise a shield": "방패 들기", "교섭|diplomacy": "외교", "외교술|diplomacy": "외교", "공예|crafting": "제작", "세공|crafting": "제작", "제작술|crafting": "제작", "종교|religion": "종교학", "비학|arcana": "주문학", "곡예술|acrobatics": "곡예", "공연술|performance": "공연", "운동술|athletics": "운동", "생존술|survival": "생존", "위협술|intimidation": "위협", "감각|perception": "지각", "마법 통로|magic passage": "마법의 통로", "타격|striking": "강타", "운명|fortune": "행운", "설득|influence": "영향력", "지역 지도화|map the area": "지역 지도 작성", "부하|minion": "하수인", "수하|minion": "하수인", "동기 파악|sense motive": "의도 파악", "의도 감지|sense motive": "의도 파악", "속임수|feint": "페인트", "기만|feint": "페인트", "기만 동작|feint": "페인트", "속임|feint": "페인트", "지목|point out": "가리키기", "현란함|flourish": "화려함", "과시|flourish": "화려함", "학식|lore": "지식", "지식학|lore": "지식", "원조|aid": "지원", "돕기|aid": "지원", "성별|consecrate": "성역화", "글 해독|decipher writing": "문서 해독", "연금술 감정|identify alchemy": "연금술 식별", "마법 감정|identify magic": "마법 식별", "주문 습득|learn a spell": "주문 학습", "교묘한 변장|cunning disguise": "재치 있는 변장", "데몬|daemon": "데이몬", "형상 변경|change shape": "형태 변신", "비물질|incorporeal": "무형", "장치 해제|disable a device": "장치 해체", "장치 무력화|disable a device": "장치 해체", "안개로 변신|turn to mist": "안개로 변하기", "휴머노이드 형태|humanoid form": "인간형 형태", "손 재주|manual dexterity": "손 놀림", "손재주|manual dexterity": "손 놀림", "꿈 전언|dream message": "꿈 속 메시지", "전장 의학|battle medicine": "전투 의학", "전문 공예|specialty crafting": "전문 제작", "잔치꾼|hobnobber": "소문 수집가", "정통함|streetwise": "거리 감각", "이름 언급|name drop": "이름 팔기", "인상 주기|make an impression": "인상 남기기", "정령혈족|geniekin": "지니킨", "야수혈족|beastkin": "비스트킨", "함정 제작|snare crafting": "올가미 제작", "다용도 유리병|versatile vial": "다용도 약병", "괴물체 형태|monstrosity form": "괴물 형태", "영상 투사|project image": "이미지 투사", "탐지 마법|detect magic": "마법 탐지", "변장 간파|dispel a disguise": "변장 해제", "바리케이드 세우기|erect barricades": "바리케이드 설치", "야생동물 모집|recruit wildlife": "야생 동물 모집", "양서|amphibious": "수륙양용", "휴면 분출|dormant eruption": "잠복 분출", "안전 원소|safe elements": "안전한 원소", "맹독성|virulent": "악성", "수입 벌기|earn income": "수입 창출", "균형|balance": "균형 잡기", "균형잡기|balance": "균형 잡기", "마녀단|coven": "마녀회", "붙잡기|grab": "움켜잡기", "축복|benediction": "축원", "세계간 순간이동|interplanar teleport": "차원 간 순간이동", "물체 활성화|animate object": "움직이는 사물", "물체 축소|shrink item": "소형화", "환영 물체|illusory object": "환상적 사물", "전언|sending": "송신", "전언|message": "메시지", "상태 해소|cleanse affliction": "질병 정화", "탐색|search": "수색", "조종당함|controlled": "지배", "지배됨|controlled": "지배", "천상|celestial": "천상체", "아티팩트|artifact": "유물" };
 const GLOSS_KO = [...new Set(Object.keys(GLOSS_FIX).map(k => k.split('|')[0]))].sort((a, b) => b.length - a.length).join('|');
+const T_RENAME = { 음유시인: '바드', 구성: '작곡', 스태프: '지팡이', 스크롤: '두루마리', 오일: '기름', 리벨리온: '계시', 동반자: '동료', 클라이밍: '등반', 타투: '문신', 고스트: '유령', 자이언트: '거인', 인베스팅: '투자', 전략: '전술', 교육: '훈련', 성화: '성별화', 소셜: '사회적', 기민한: '기민', 패리: '튕겨내기', 스윕: '휩쓸기', 트윈: '쌍수', 백스윙: '반동', '프리 핸드': '빈손', 테더링: '밧줄', 레이징: '파괴', '원거리 트립': '원거리 넘어뜨리기', 부착됨: '부착', 소환됨: '소환', 백스태버: '배후 공격', 면적: '범위', 소유: '빙의', 스웜: '떼', 무심한: '무지성', 아티팩트: '유물', 오토매틱: '연사' };
 export const RULES = [
   // ── 기술·감각
-  { id: 'darkvision', ko: '암흑 시야', from: NB + '암시야', to: '암흑 시야' },
+  { id: 'darkvision', ko: '암시야', from: NB + '암흑 ?시야', to: '암시야' },
   { id: 'lowlight', ko: '저조도 시야', from: NB + '(?:저광 ?시야|저광(?![가-힣 ]))', to: '저조도 시야' },
   { id: 'lowlight-migwang', ko: '저조도 시야', from: NB + '미광 ?시야', to: '저조도 시야', en: '\\blow-light vision' },
   { id: 'imprecise', ko: '부정확', from: NB + '비정밀', to: '부정확', en: '\\bimprecise' },
@@ -28,7 +29,8 @@ export const RULES = [
   { id: 'arcana-bisul', ko: '주문학', from: NB + '비술(?=( ?(기술|판정|DC|숙련))|[,·]| 또는| 혹은)', to: '주문학', en: '\\bArcana\\b', enFlags: '' },
   { id: 'intimidation', ko: '위협', from: NB + '협박(?= ?(기술|판정|DC|숙련))', to: '위협', en: '\\bIntimidation\\b', enFlags: '' },
   // ── 규칙 용어
-  { id: 'flat-check', ko: '플랫 판정', from: NB + '(?:단순|평|평면|평탄|고정|운) ?판정', to: '플랫 판정', en: '\\bflat\\b' },
+  { id: 'flat-check', ko: '단순 판정', from: NB + '(?:평|평면|평탄|고정|운) ?판정', to: '단순 판정', en: '\\bflat\\b' },
+  { id: 'flat-check-pl', ko: '단순 판정', from: NB + '플랫 ?판정', to: '단순 판정' },
   { id: 'class-dc', ko: '클래스 DC', from: NB + '직업 ?DC', to: '클래스 DC' },
   { id: 'bulk', ko: '부피', from: NB + '벌크', to: '부피', enNot: '\\bbulky\\b' },
   { id: 'focus-point', ko: '집중 점수', from: NB + '(?:포커스 ?(?:포인트|점수)|집중점' + JE + ')', to: '집중 점수' },
@@ -43,7 +45,7 @@ export const RULES = [
   { id: 'sustain', ko: '유지', from: NB + '주문 지속(?=(하기|행동|을|를|해|하))', to: '주문 유지', en: '\\bSustain' },
   { id: 'dismiss', ko: '해제', from: NB + '해산(?=(하기|행동|할|합니다|하면|하여|해|을|를|이|하는|된|됩니다|되|\\)|$|[\\s.,]))', to: '해제', en: '\\bDismiss', enNot: '\\bdisband' },
   { id: 'speed', ko: '속도', from: NB + '이동력', to: '속도', en: '\\bSpeed' },
-  { id: 'initiative', ko: '이니셔티브', from: NB + '우선권', to: '이니셔티브', en: '\\binitiative' },
+  { id: 'initiative', ko: '우선권', from: NB + '이니셔티브', to: '우선권' },
   { id: 'hardness', ko: '경도', from: NB + '강도(?=( ?\\d|[이가을를은는의에 ]|$))', to: '경도', en: '\\bHardness', enNot: '\\b(strength|intensity|potency)\\b' },
   { id: 'modifier', ko: '수정치', from: NB + '수정자', to: '수정치', en: '\\bmodifier' },
   { id: 'spell-attack', ko: '주문 명중', from: NB + '주문 공격(?= ?(굴림|수정치|수정자|보너스|판정))', to: '주문 명중', en: '\\bspell attack' },
@@ -103,15 +105,15 @@ export const RULES = [
   { id: 'skill-list-a', ko: '자연학/종교학', from: NB + '(자연|종교)(?!학)(?=(?:, ?| 또는 | 혹은 |이나 |와 |과 )(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작|자연|종교|오컬트)(?![가-힣]{2}))', to: '$1학', en: '\\b(?:Nature|Religion)\\b', enFlags: '' },
   { id: 'skill-list-b', ko: '자연학/종교학', from: '(?<=(?:주문학|자연학|종교학|오컬티즘|사회|의학|생존|운동|곡예|외교|기만|위협|공연|은신|도둑질|제작)(?:, ?| 또는 | 혹은 |이나 |와 |과 ))(자연|종교)(?!학)(?![가-힣]{2})', to: '$1학', en: '\\b(?:Nature|Religion)\\b', enFlags: '' },
   { id: 'dc-nanido', ko: '클래스 DC/주문 DC', from: NB + '(직업|클래스|주문) 난이도(?:\\(DC\\))?', to: m => (m.startsWith('주문') ? '주문' : '클래스') + ' DC', en: '\\b(?:class|spell) DC\\b' },
-  { id: 'controlled2', ko: '지배됨', from: NB + '(?:통제|제어)(?:됨|된|당한|당함)(?= ?상태)', to: '지배됨', en: '\\bcontrolled\\b' },
-  { id: 'flourish-trait', ko: '과시', from: NB + '화려(?:한)? ?(?=특성)', to: '과시 ', en: '\\b[Ff]lourish\\b', josa: false },
+  { id: 'controlled2', ko: '지배', from: NB + '(?:통제|제어)(?:됨|된|당한|당함)(?= ?상태)', to: '지배', en: '\\bcontrolled\\b' },
+  { id: 'flourish-trait', ko: '화려함', from: NB + '(?:화려(?:한)?|과시) ?(?=특성)', to: '화려함 ', en: '\\b[Ff]lourish\\b', josa: false },
   { id: 'ac-bangeoryeok', ko: 'AC', from: NB + '방어력(?=에 [+–-] ?\\d)', to: 'AC', en: '\\bAC\\b', enFlags: '', koNot: '이동 효과에 대한 방어력' },
   { id: 'broken-threshold', ko: 'BT', from: '(HP \\d+, ?)방어력 (\\d+)', to: '$1BT $2', en: '\\bBT\\b', enFlags: '' },
   { id: 'class-feature', ko: '클래스 특성', from: NB + '클래스 특징', to: '클래스 특성', en: '\\bclass features?\\b' },
   { id: 'recall-knowledge', ko: '지식 회상', from: NB + '지식 상기', to: '지식 회상', en: '\\bRecall Knowledge\\b' },
   { id: 'sonic', ko: '음파', from: NB + '소닉(?= ?피해| ?저항| ?약점| ?특성)', to: '음파', en: '\\bsonic\\b' },
   { id: 'unholy-trait', ko: '불경', from: NB + '부정(?= ?(?:특성|피해|크리처|존재))', to: '불경', en: '\\bunholy\\b', enNot: '\\bnegative\\b' },
-  { id: 'uncommon', ko: '특이', from: NB + '비일상', to: '특이' },
+  { id: 'uncommon', ko: '고급', from: NB + '비일[상반]', to: '고급' },
   { id: 'difficult-terrain', ko: '어려운 지형', from: NB + '(?:(?:상급|극한|고급) )?험지', to: m => (/^(상급|극한|고급)/.test(m) ? '상급 ' : '') + '어려운 지형', en: '\\bdifficult terrain\\b' },
   { id: 'reach', ko: '도달', from: NB + '리치(?= 특성| 없음|가 없는)', to: '도달', en: '\\breach\\b' },
   // 기술 이름 — "X 기능" → "X 기술", 변형(공예·의술·외교술…) → 정본. 기술 문맥에서만.
@@ -122,7 +124,7 @@ export const RULES = [
   { id: 'pangjeong-na', ko: '판정이나', from: '판정나(?= )', to: '판정이나', josa: false, scope: ['desc'] },
   { id: 'free-boost', ko: '자유 능력치 증강', from: NB + '자유 상승', to: '자유 능력치 증강', en: '\\bfree\\b' },
   // 직역어 — 액션·리액션·인터랙트·트리거·속성 수정자·번성 (PF2e-KR에서 온 특성 설명·효과 설명에 많다)
-  { id: 'flourish-w', ko: '과시', from: NB + '번성(?= ?(?:액션|행동|특성))', to: '과시', en: '\\bflourish' },
+  { id: 'flourish-w', ko: '화려함', from: NB + '번성(?= ?(?:액션|행동|특성))', to: '화려함', en: '\\bflourish' },
   { id: 'interact-action', ko: '상호작용 행동', from: NB + '(?:인터랙트|상호 ?작용) (?:액션|행동)', to: '상호작용 행동', en: '\\bInteract' },
   { id: 'reaction-w', ko: '반응', from: NB + '리액션' + JE, to: '반응', en: '\\breactions?\\b' },
   { id: 'action-digit', ko: 'N행동', from: '(?<![가-힣\\d])([123])-?액션', to: '$1행동', en: '\\bactions?\\b' },
@@ -136,34 +138,34 @@ export const RULES = [
   { id: 'pangjeong-yeot', ko: '판정이었', from: '판정였', to: '판정이었', josa: false, scope: ['desc'] },
   // 특성 설명표 전용 — 규칙 문장이라 '생물'은 거의 항상 creature (해양·수중 생물 같은 일반어는 뺀다)
   { id: 'creature-trait', ko: '크리처', from: '(?<![가-힣]|해양 |수중 |바다 )생물(?![가-힣]{2}|학|체|군)', to: '크리처', scope: ['trait'] },
-  { id: 'darkvision-trait', ko: '암흑 시야', from: NB + '어둠 ?시야', to: '암흑 시야', scope: ['trait', 'desc'] },
+  { id: 'darkvision-trait', ko: '암시야', from: NB + '어둠 ?시야', to: '암시야', scope: ['trait', 'desc'] },
   { id: 'lowlight-yakgwang', ko: '저조도 시야', from: NB + '약광 ?시야', to: '저조도 시야', scope: ['trait', 'desc'] },
   { id: 'cold-iron', ko: '냉철', from: NB + '(?:차가운 철|콜드 ?아이언)', to: '냉철', en: '\\bcold[- ]iron' },
   // 상태 이름 — 값(숫자)이나 '상태'가 붙은 자리에서만, 영어 상태 이름이 있을 때만
-  { id: 'cond-enfeebled', ko: '약화됨', from: NB + '(?:쇠약(?:해짐|함)?|약화)(?=\\s?\\d| 상태)', to: '약화됨', en: '\\benfeebled\\b' },
-  { id: 'cond-clumsy', ko: '둔함', from: NB + '(?:서투름|어설픔|둔해짐)(?=\\s?\\d| 상태)', to: '둔함', en: '\\bclumsy\\b' },
-  { id: 'cond-drained', ko: '생명력 고갈', from: '(?<![가-힣]|생명력 |기력 |마력 |체력 )(?:고갈|탈진|소진)(?=\\s?\\d| 상태)', to: '생명력 고갈', en: '\\bdrained\\b' },
+  { id: 'cond-enfeebled', ko: '약화', from: NB + '(?:쇠약(?:해짐|함)?|약화됨)(?=\\s?\\d| 상태)', to: '약화', en: '\\benfeebled\\b' },
+  { id: 'cond-clumsy', ko: '서투름', from: NB + '(?:둔함|어설픔|둔해짐)(?=\\s?\\d| 상태)', to: '서투름', en: '\\bclumsy\\b' },
+  { id: 'cond-drained', ko: '탈력', from: '(?<![가-힣]|기력 |마력 |체력 )(?:생명력 고갈|고갈|탈진|소진)(?=\\s?\\d| 상태)', to: '탈력', en: '\\bdrained\\b' },
   { id: 'cond-frightened', ko: '공포', from: NB + '겁먹음' + JE, to: '공포', en: '\\bfrightened\\b' },
-  { id: 'cond-sickened', ko: '구역질', from: NB + '메스꺼움' + JE, to: '구역질', en: '\\bsickened\\b' },
-  { id: 'cond-stupefied', ko: '멍함', from: NB + '어리둥절(?:함)?(?=\\s?\\d| 상태)', to: '멍함', en: '\\bstupefied\\b' },
+  { id: 'cond-sickened', ko: '메스꺼움', from: NB + '구역질' + JE, to: '메스꺼움', en: '\\bsickened\\b' },
+  { id: 'cond-stupefied', ko: '현기증', from: NB + '(?:멍함|어리둥절(?:함)?)(?=\\s?\\d| 상태|' + JE.slice(3), to: '현기증', en: '\\bstupefied\\b' },
   { id: 'cond-slowed', ko: '둔화', from: NB + '느려짐(?=\\s?\\d| 상태)', to: '둔화', en: '\\bslowed\\b' },
   { id: 'cond-dazzled', ko: '눈부심', from: NB + '현혹(?:됨)?(?= 상태)', to: '눈부심', en: '\\bdazzled\\b' },
-  { id: 'cond-blinded', ko: '눈멈', from: NB + '실명(?= 상태)', to: '눈멈', en: '\\bblinded\\b' },
-  { id: 'cond-deafened', ko: '귀먹음', from: NB + '(?:귀머거리|청각 상실)(?= 상태)', to: '귀먹음', en: '\\bdeafened\\b' },
+  { id: 'cond-blinded', ko: '실명', from: NB + '눈멈' + JE, to: '실명' },
+  { id: 'cond-deafened', ko: '실청', from: NB + '(?:귀먹음|귀머거리|청각 상실)(?=\\s?\\d| 상태|' + JE.slice(3), to: '실청', en: '\\bdeafened\\b' },
   { id: 'cond-fascinated', ko: '매혹', from: NB + '매료(?:됨)?(?= 상태)', to: '매혹', en: '\\bfascinated\\b' },
   { id: 'cond-dying', ko: '빈사', from: NB + '죽어감(?=\\s?\\d| 상태|' + JE.slice(3), to: '빈사', en: '\\bdying\\b' },
   { id: 'cond-grabbed', ko: '붙잡힘', from: NB + '잡힘(?= 상태)', to: '붙잡힘', en: '\\bgrabbed\\b' },
   { id: 'cond-offguard', ko: '무방비', from: NB + '(?:허점|방심)(?= 상태)', to: '무방비', en: '\\boff-guard\\b|\\bflat-footed\\b' },
   { id: 'cond-fleeing', ko: '도주', from: NB + '도망(?= 상태)', to: '도주', en: '\\bfleeing\\b' },
   { id: 'cond-confused', ko: '혼란', from: NB + '혼동(?= 상태)', to: '혼란', en: '\\bconfused\\b' },
-  { id: 'cond-controlled', ko: '지배됨', from: NB + '조종됨', to: '지배됨', en: '\\bcontrolled\\b' },
+  { id: 'cond-controlled', ko: '지배', from: NB + '(?:조종됨|지배됨)' + JE, to: '지배', en: '\\bcontrolled\\b' },
   { id: 'persistent-dmg', ko: '지속 피해', from: NB + '지속(?:적|성) ((?:[가-힣]+ )?)피해', to: '지속 $1피해', en: '\\bpersistent\\b' },
   { id: 'persistent-dmg2', ko: '지속 X 피해', from: NB + '지속적인 ([가-힣]+) 피해', to: '지속 $1 피해', en: '\\bpersistent\\b' },
-  { id: 'cond-space', ko: '(상태 값 띄어쓰기)', from: NB + '(약화됨|둔함|생명력 고갈|공포|구역질|멍함|둔화|기절|빈사|부상|파멸|가속|지속 피해)(\\d)', to: '$1 $2', josa: false },
+  { id: 'cond-space', ko: '(상태 값 띄어쓰기)', from: NB + '(약화|서투름|탈력|공포|메스꺼움|현기증|둔화|기절|빈사|부상|파멸|가속|지속 피해)(\\d)', to: '$1 $2', josa: false },
   { id: 'splash-w', ko: '방사', from: NB + '스플래시' + JE, to: '방사', en: '\\bsplash\\b' },
   { id: 'force-dmg', ko: '역장 피해', from: NB + '힘 피해', to: '역장 피해', en: '\\bforce\\b' },
   // 감각 이름
-  { id: 'greater-darkvision', ko: '상위 암흑 시야', from: NB + '(?:향상된|고급|강화된) 암흑 시야', to: '상위 암흑 시야', en: '\\bgreater darkvision' },
+  { id: 'greater-darkvision', ko: '상급 암시야', from: NB + '(?:향상된|고급|강화된|상위) (?:암흑 시야|암시야)', to: '상급 암시야', en: '\\bgreater darkvision' },
   { id: 'truesight', ko: '진시야', from: NB + '진실의 시야', to: '진시야', en: '\\btruesight' },
   { id: 'sense-space', ko: '(감각 띄어쓰기)', from: NB + '(진동|생명|마법|생각|동작|파동|혈액)감지', to: '$1 감지', josa: false },
   // 굴림·점수 표기
@@ -173,7 +175,7 @@ export const RULES = [
   { id: 'boost-sangseung', ko: '능력치 증강', from: NB + '능력치 상승', to: '능력치 증강', en: '\\bboosts?\\b' },
   { id: 'penalty-spell', ko: '페널티', from: NB + '패널티', to: '페널티' },
   { id: 'roll-gulim', ko: '굴림', from: NB + '(명중|피해|내성|주사위|d20) 롤' + JE, to: '$1 굴림', en: '\\brolls?\\b' },
-  { id: 'flat-geomsa', ko: '플랫 판정', from: NB + '(?:평탄화|평면|플랫) 검사', to: '플랫 판정', en: '\\bflat\\b' },
+  { id: 'flat-geomsa', ko: '단순 판정', from: NB + '(?:평탄화|평면|플랫|단순) 검사', to: '단순 판정', en: '\\bflat\\b' },
   // '검사' = check 직역 → 판정 / 내성 굴림
   { id: 'save-geomsa', ko: '내성 굴림', from: NB + '(?:(인내|반사|의지|Fortitude|Reflex|Will) )?(?:저항|내성) 검사', to: (m, a) => (a ? ({ Fortitude: '인내', Reflex: '반사', Will: '의지' }[a] || a) + ' ' : '') + '내성 굴림', en: '\\bsav(?:e|es|ing throws?)\\b' },
   { id: 'check-geomsa', ko: '판정', from: NB + '(기술|지각|운동 능력|능력치|능력|곡예|주문학|운동|제작|기만|외교|위협|의학|자연학|오컬티즘|공연|종교학|사회|은신|생존|도둑질|지식|회복|[가-힣]+ 지식) 검사', to: (m, a) => (a === '운동 능력' ? '운동' : a) + ' 판정', en: '\\bchecks?\\b' },
@@ -184,14 +186,62 @@ export const RULES = [
   { id: 'ordinal-bare', ko: '(서수)', from: '(랭크|레벨)(은|는) (\\d+)(?:st|nd|rd|th)(?=이다|입니다)', to: '$1$2 $3', josa: false, scope: ['desc'] },
   // 행동 이름 — 다툼 없는 변형만 (밀치기/페인트/사기 저하/방패 들기는 결정 대기)
   { id: 'act-grapple', ko: '붙잡기', from: NB + '(?:그래플|움켜잡기)' + JE, to: '붙잡기', en: '\\bGrapple\\b' },
-  { id: 'act-sneak', ko: '은밀 이동', from: NB + '잠행' + JE, to: '은밀 이동', en: '\\bSneak\\b' },
+  { id: 'act-sneak', ko: '잠행', from: NB + '은밀 이동' + JE, to: '잠행' },
   { id: 'act-tumble', ko: '회피 돌파', from: NB + '(?:굴러 통과|텀블)' + JE, to: '회피 돌파', en: '\\bTumble Through\\b' },
   { id: 'act-diversion', ko: '주의 분산', from: NB + '주의 (?:돌리기|끌기)' + JE, to: '주의 분산', en: '\\bCreate a Diversion\\b' },
   { id: 'act-treat-wounds', ko: '상처 치료', from: NB + '부상 치료' + JE, to: '상처 치료', en: '\\bTreat Wounds\\b' },
   { id: 'act-take-cover', ko: '엄폐하기', from: NB + '엄폐 취하기' + JE, to: '엄폐하기', en: '\\bTake Cover\\b' },
-  { id: 'act-sense-motive', ko: '의도 감지', from: NB + '(?:동기 파악|의도 파악|동기 감지)' + JE, to: '의도 감지', en: '\\bSense Motive\\b' },
+  { id: 'act-sense-motive', ko: '의도 파악', from: NB + '(?:동기 파악|의도 감지|동기 감지)' + JE, to: '의도 파악' },
   { id: 'act-disarm', ko: '무장 해제', from: NB + '무장해제' + JE, to: '무장 해제', scope: ['desc', 'trait'] },
   { id: 'act-hide', ko: '숨기', from: NB + '은신(?=\\(Hide\\))', to: '숨기', en: '\\bHide\\b' },
+  // ── 2026-12-22 사용자와 하나씩 정한 용어 (docs/용어집.md 「확정 용어」) ──
+  { id: 'n-wizard', ko: '위저드', from: NB + '위자드', to: '위저드' },
+  { id: 'n-witch', ko: '위치', from: NB + '마녀' + JE, to: '위치', en: '\\b[Ww]itch', enNot: '\\b[Hh]ags?\\b|\\bcoven' },
+  { id: 'n-cloister', ko: '수도원 클레릭', from: NB + '수도원 성직자', to: '수도원 클레릭' },
+  { id: 'n-hunt-prey', ko: '사냥감 추적', from: NB + '사냥감 사냥' + JE, to: '사냥감 추적' },
+  { id: 'n-leshy', ko: '레시', from: NB + '레쉬', to: '레시' },
+  { id: 'n-spellshape', ko: '주문변형', from: NB + '주문 ?형상', to: '주문변형' },
+  { id: 'n-flourish', ko: '화려함', from: NB + '과시(?= 특성| 행동| 액션| 활동)', to: '화려함', en: '\\b[Ff]lourish' },
+  { id: 'n-adv-weapon', ko: '특수', from: NB + '고급(?= (?:근접 |원거리 |전투 )?무기)', to: '특수', en: '\\b[Aa]dvanced', josa: false },
+  { id: 'n-uncommon', ko: '고급', from: NB + '특이' + JE, to: '고급', en: '\\b[Uu]ncommon' },
+  { id: 'n-uncommon-t', ko: '고급', from: NB + '특이(?= (?:특성|등급|희귀도))', to: '고급' },
+  { id: 'n-hex', ko: '주술', from: NB + '헥스', to: '주술' },
+  { id: 'n-downtime', ko: '막간', from: NB + '다운타임', to: '막간' },
+  { id: 'n-elemental', ko: '원소', from: NB + '정령' + JE, to: '원소', en: '\\b[Ee]lemental' },
+  { id: 'n-elemental-t', ko: '원소', from: NB + '정령(?= (?:특성|크리처|형태|주문))', to: '원소', en: '\\b[Ee]lemental' },
+  { id: 'n-vers-heritage', ko: '다재다능한 유산', from: NB + '다목적 유산', to: '다재다능한 유산' },
+  { id: 'act-feint', ko: '페인트', from: NB + '기만 동작' + JE, to: '페인트' },
+  { id: 'act-raise-shield', ko: '방패 들기', from: NB + '방패 올리기' + JE, to: '방패 들기' },
+  { id: 'act-impersonate', ko: '변장', from: NB + '사칭(?= 판정| 행동| 활동)', to: '변장', en: '\\bImpersonate\\b' },
+  { id: 'act-avoid-notice', ko: '주의 회피', from: NB + '감지 회피' + JE, to: '주의 회피' },
+  { id: 'act-learn-spell', ko: '주문 학습', from: NB + '주문 습득' + JE, to: '주문 학습', en: '\\bLearn a Spell\\b' },
+  { id: 'act-decipher', ko: '문서 해독', from: NB + '글 해독' + JE, to: '문서 해독' },
+  { id: 'act-disable', ko: '장치 해체', from: NB + '장치 무력화' + JE, to: '장치 해체' },
+  { id: 'act-disable2', ko: '장치 해체', from: NB + '장치 해제' + JE, to: '장치 해체', en: '\\bDisable a Device\\b' },
+  { id: 'act-palm', ko: '물건 빼돌리기', from: NB + '물건 숨겨 쥐기' + JE, to: '물건 빼돌리기' },
+  { id: 'act-squeeze', ko: '비집기', from: NB + '비집고 들어가기' + JE, to: '비집기', en: '\\b[Ss]queeze\\b' },
+  { id: 'act-first-aid', ko: '응급 처치', from: NB + '응급 ?처치(?: 시행)?' + JE, to: '응급 처치' },
+  { id: 'act-borrow', ko: '비전 주문 빌리기', from: NB + '(?:비전 주문을 차용하다|비전 주문 차용(?:하기)?)' + JE, to: '비전 주문 빌리기' },
+  { id: 'n-master-strike', ko: '달인 타격', from: NB + '마스터 스트라이크', to: '달인 타격' },
+  { id: 'n-nimble-dodge', ko: '날렵한 회피', from: NB + '민첩 회피' + JE, to: '날렵한 회피', en: '\\bNimble Dodge\\b' },
+  { id: 'act-demoralize', ko: '사기 꺾기', from: NB + '사기 저하' + JE, to: '사기 꺾기', en: '\\bdemoraliz' },
+  { id: 'act-shove', ko: '밀기', from: NB + '(?:밀치기|밀어내기)' + JE, to: '밀기', en: '\\bshov' },
+  { id: 'act-sneak-v', ko: '잠행', from: NB + '은밀 이동(?=하|할|한|해)', to: '잠행', en: '\\bsneak', josa: false },
+  { id: 'n-greater-wspec', ko: '상급 무기 특화', from: NB + '(?:고급|높은|상위) 무기 (?:특화|전문화)', to: '상급 무기 특화', en: '\\bgreater weapon specialization' },
+  { id: 'n-bard', ko: '바드', from: NB + '음유시인', to: '바드', en: '\\bbards?\\b' },
+  { id: 'n-sneak-attack', ko: '암습', from: NB + '은밀 공격' + JE, to: '암습', en: '\\b[Ss]neak [Aa]ttack' },
+  { id: 'n-doctrine', ko: '교리', from: NB + '교의' + JE, to: '교리', en: '\\b[Dd]octrine' },
+  { id: 'n-spellcaster', ko: '주문시전자', from: NB + '주문 시전자', to: '주문시전자' },
+  { id: 'n-spellcasting', ko: '주문시전', from: NB + '주문 시전(?= 능력| 클래스| 전통| 특성| 숙련| 기능)', to: '주문시전', josa: false },
+  { id: 'cond-broken', ko: '파손', from: NB + '파손됨' + JE, to: '파손' },
+  { id: 'cond-names', ko: '(상태 이름)', from: NB + '(약화됨|생명력 고갈|구역질|멍함|지배됨|귀먹음)(?! 나)' + JE, to: (m, w) => ({ 약화됨: '약화', '생명력 고갈': '탈력', 구역질: '메스꺼움', 멍함: '현기증', 지배됨: '지배', 귀먹음: '실청' })[w] },
+  { id: 'cond-clumsy-n', ko: '서투름', from: NB + '둔함' + JE, to: '서투름', en: '\\b[Cc]lumsy' },
+  { id: 'att-helpful', ko: '협조적', from: NB + '도움(?=(?:, | 또는 | 태도|으로 (?:바뀝|개선|향상|변))|\\)| 상태)', to: '협조적', en: '\\b[Hh]elpful\\b', josa: false },
+  // 무기 특성 — 필살(fatal)을 먼저, 그다음 치명(deadly)
+  { id: 't-fatal', ko: '필살', from: NB + '치명적(?= ?d\\d| 특성| 조준)', to: '필살', en: '\\b[Ff]atal' },
+  { id: 't-deadly', ko: '치명', from: NB + '위험한(?= ?d\\d| 특성)', to: '치명', en: '\\b[Dd]eadly' },
+  { id: 't-volley', ko: '곡사', from: NB + '발리(?= \\d+ ?피트| 특성)', to: '곡사', en: '\\b[Vv]olley' },
+  { id: 't-renamed', ko: '(특성 이름)', from: NB + '(음유시인|구성|스태프|스크롤|오일|리벨리온|동반자|클라이밍|타투|고스트|자이언트|인베스팅|전략|교육|성화|소셜|기민한|패리|스윕|트윈|백스윙|프리 핸드|테더링|레이징|원거리 트립|부착됨|소환됨|백스태버|면적|소유|스웜|무심한|아티팩트|오토매틱)(?= 특성)', to: (m, w) => T_RENAME[w], josa: false },
   { id: 'athletics-neungryeok', ko: '운동 판정', from: NB + '운동 능력(?= 판정)', to: '운동', en: '\\bAthletics\\b' },
   // 전통 이름 — 비전/신성/원시 (용어집). 고유 이름의 '아케인 X'·'프라이멀 X'도 같이 (오컬트↔비학은 결정 대기)
   { id: 'trad-arcane-all', ko: '비전', from: NB + '아케인', to: '비전', en: '\\barcane\\b' },
@@ -238,7 +288,7 @@ export const RULES = [
   { id: 'ord-level-span', ko: 'N레벨', scope: ['desc'], josa: false,
     from: '(float:right">|\\] )(\\d+)(?:st|nd|rd|th)(</span>| )', to: '$1$2레벨$3' },
   // 조사 바로잡기 — 정본 용어 뒤 조사를 받침에 맞춘다 (랭크으로→랭크로, 달인라면→달인이라면 …)
-  { id: 'josa', ko: '(조사)', force: true, from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|이니셔티브|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배됨|어려운 지형|도달 거리|특이)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
+  { id: 'josa', ko: '(조사)', force: true, koNot: '잠행가', from: NB + '(?:랭크|달인|전문가|전설|숙련|미숙련|크리처|캔트립|오컬티즘|주문학|사역마|재주|보폭|걸음|둔화|빈사|부피|경도|집중 점수|클래스 DC|주문 DC|우선권|상쇄|레벨|평갑|중갑|경갑|헌신|원형|고양|타격|유지|아군|위협|자연학|종교학|지배|어려운 지형|도달 거리|고급|암시야|단순 판정|잠행|실명|실청|탈력|현기증|서투름|메스꺼움|위저드|주술|막간|원소|페인트|화려함|주문변형)(?=(?:이라면|라면|이라는|라는|이라고|라고|으로|로|이|가|을|를|은|는|과|와)(?![가-힣]))', to: m => m },
 ];
 
 // 머리말 — en: 영어 머리말,  ko: 정본,  from: 바꿀 변형 (여러 정본에 걸친 변형은 영어와 짝이 맞을 때만 바뀐다)
@@ -303,8 +353,13 @@ export const NAME_FIX = {
   'actions/dismiss': '해제',            // 해산 → 해제
   'actions/perform': '공연',            // 수행 → 공연 (Perform)
   'actions/mount': '탑승',              // 탈것(명사) → 탑승
-  'actions/squeeze': '비집고 들어가기',  // 동사형 → 명사형
-  'actions/palm-an-object': '물건 숨겨 쥐기',  // 훔치기(Steal)와 겹침
+  'actions/squeeze': '비집기',          // 사용자 확정 2026-12-22
+  'actions/palm-an-object': '물건 빼돌리기',  // 사용자 확정 2026-12-22
+  'equipment/madcap-top': '미친 팽이',     // 사용자 확정 2026-12-22
+  'spells/planar-seal': '차원 봉인',       // 사용자 확정 2026-12-22
+  'feats/greater-weapon-specialization': '상급 무기 특화',
+  'feats/greater-weapon-specialization-barbarian': '상급 무기 특화 (바바리안)',
+  'conditions/helpful': '협조적',         // 사용자 확정 2026-12-22 (태도)
   'actions/point-out': '가리키기',      // 지적 → 가리키기
   'actions/balance': '균형 잡기',
   'feats/battle-medicine': '전투 의학', // 기술 이름(의학)과 맞춤

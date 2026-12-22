@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.384`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.385`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -288,7 +288,7 @@
       return `<span class="ref-dmg">${parts.join(' + ')}</span>`;
     });
     s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; const rl = basic ? 'basic-save' : type === 'flat' ? 'flat-check' : ''; return rl && rule(rl) ? `<span class="ref-check ref-link rule-link" data-rule="${rl}">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>` : `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
-    // 링크가 정본 이름으로 바뀌므로 뒤 조사를 그 이름의 받침에 맞춘다(라벨 기준으로 적힌 조사 → 의도 감지을 같은 어긋남 방지)
+    // 링크가 정본 이름으로 바뀌므로 뒤 조사를 그 이름의 받침에 맞춘다(라벨 기준으로 적힌 조사 → 의도 파악을 같은 어긋남 방지)
     const JP = '((?:이라면|라면|이라는|라는|이라고|라고|으로|로|이나|나|이며|며|이|가|을|를|은|는|과|와)(?![가-힣]))?';
     const josa = (name, p) => {
       if (!p) return '';

@@ -36,7 +36,7 @@
     society: '사회학은 사람·역사·법·언어 등 문명 사회에 대한 지식을 다룹니다.',
     stealth: '은신은 들키지 않고 숨거나 이동하고 물건을 감추는 능력입니다.',
     survival: '생존은 야생에서 방향을 찾고 흔적을 추적하며 자급하는 능력입니다.',
-    thievery: '손기술은 소매치기·자물쇠 따기·장치 해제 등 섬세한 손재주가 필요한 행동입니다.',
+    thievery: '도둑질은 소매치기·자물쇠 따기·장치 해체 등 섬세한 손재주가 필요한 행동입니다.',
   };
   const LORE_DESC = '지식은 특정 주제나 분야에 대한 전문 지식을 나타냅니다. 해당 주제와 관련된 사실을 회상할 때 사용합니다.';
 
@@ -115,7 +115,7 @@
       };
     }
     if (kind === 'weapon') {
-      const catKo = { simple: '단순 무기', martial: '군용 무기', advanced: '고급 무기', unarmed: '비무장 공격' }[id] || id;
+      const catKo = { simple: '단순 무기', martial: '군용 무기', advanced: '특수 무기', unarmed: '비무장 공격' }[id] || id;
       const rank = _rankOf('prof-weapon-' + id);
       const profB = rankBonus(rank, lv);
       return {

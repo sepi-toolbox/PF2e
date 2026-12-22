@@ -637,7 +637,10 @@ function loadData(d) {
         '혼미':'stupefied', '현기증':'stupefied', '쇠약':'drained', '탈진':'drained',
         '의식불명':'unconscious', '행동감소':'slowed', '고정됨':'immobilized', '고정':'immobilized',
         '방어불가':'off-guard', '발묶임':'off-guard', '속박됨':'restrained', '구속':'restrained',
-        '매혹됨':'charmed', '은폐됨':'concealed'
+        '매혹됨':'charmed', '은폐됨':'concealed',
+        // 2026-12-22 용어 확정 전 이름
+        '눈멈':'blinded', '둔함':'clumsy', '구역질':'sickened', '멍함':'stupefied', '생명력 고갈':'drained',
+        '약화됨':'enfeebled', '지배됨':'controlled', '귀먹음':'deafened', '파손됨':'broken', '도움':'helpful'
       };
       const _cName = (typeof _condName === 'function') ? _condName : (s => s);
       for (const [old, slug] of Object.entries(_condAlias)) {
@@ -652,7 +655,7 @@ function loadData(d) {
     // Restore extra state fields
     if (d.vision) {
       // v526~: 한글 → enum 마이그레이션
-      const _vMig = {'없음':'none','저조도 시야':'low-light','암흑 시야':'darkvision','상위 암흑 시야':'greater-darkvision','저광 시야':'low-light','암시야':'darkvision','상위 암시야':'greater-darkvision'};  // 옛 표기도 읽는다
+      const _vMig = {'없음':'none','저조도 시야':'low-light','암흑 시야':'darkvision','상위 암흑 시야':'greater-darkvision','저광 시야':'low-light','암시야':'darkvision','상위 암시야':'greater-darkvision','상급 암시야':'greater-darkvision'};  // 옛 표기도 읽는다
       state.vision = _vMig[d.vision] || d.vision;
     }
     if (d.size) state.size = d.size;

@@ -12,7 +12,7 @@
 // skill_bonus:    기술 보너스 (skill: id, value: 숫자, bonus_type)
 // save_bonus:     내성 보너스 (save: 'fort'|'ref'|'will'|'all', value, bonus_type, condition)
 // ac_bonus:       AC 보너스 (value, bonus_type, condition)
-// initiative_bonus: 이니셔티브 보너스 (value, bonus_type)
+// initiative_bonus: 우선권 보너스 (value, bonus_type)
 // bulk_bonus:     부피 한계 추가 (value)
 // dying_threshold: 빈사 임계값 변경 (value)
 // recovery_dc:    회복 DC 수정 (value: 음수=감소)
@@ -1098,15 +1098,15 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       container.appendChild(row);
     });
   } else if (choiceDef.type === 'weapon_pick' && typeof PF2eEquip !== 'undefined' && PF2eEquip.legacyList) {
-    // ── 비일반(uncommon) 무기 선택 모달 (FVTT 카탈로그 단일 소스) ──
+    // ── 고급(uncommon) 무기 선택 모달 (FVTT 카탈로그 단일 소스) ──
     // 군용 무기 전체 숙련 여부 확인
     const martialProf = parseInt(document.getElementById('prof-weapon-martial')?.value || 0);
     const allMartialTrained = martialProf >= 2;
 
     const candidates = PF2eEquip.legacyList({type:'weapon'}).filter(w => {
-      if (w.rarity !== 'uncommon') return false;           // 비일반 희귀도만
-      if (allMartialTrained) return true;                  // 고급 비일반도 허용
-      return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 비일반만 (원본 slug)
+      if (w.rarity !== 'uncommon') return false;           // 고급 희귀도만
+      if (allMartialTrained) return true;                  // 고급 고급도 허용
+      return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 고급만 (원본 slug)
     });
 
     prepareFollowup(candidates.length);
@@ -1114,7 +1114,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
     candidates.forEach(w => {
-      const catLabel = w.category.replace('(비일반)','').trim();
+      const catLabel = w.category.replace('(고급)','').trim();
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';

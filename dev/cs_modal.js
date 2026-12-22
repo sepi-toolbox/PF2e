@@ -1359,7 +1359,7 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
 }
 
 // 성장 빌더: 시야/감각 박스 — 혈통 base 시야(+유산 상승)를 Pathbuilder처럼 특성 박스로 표시.
-//   아이콘 = FVTT 매칭(암흑 시야=darkvision 주문 아이콘 등). 설명 = VISION_DEFS.desc(정본).
+//   아이콘 = FVTT 매칭(암시야=darkvision 주문 아이콘 등). 설명 = VISION_DEFS.desc(정본).
 const VISION_ICON_REL = {
   'low-light':          'systems/pf2e/icons/spells/light.webp',
   'darkvision':         'systems/pf2e/icons/spells/darkvision.webp',
@@ -3556,7 +3556,7 @@ function getOptionsData(type) {
   if (type==='heritage') {
     if (!_ancReady) return [];   // 미준비 시 openModal 게이트가 로드 후 재오픈
     const ancId = state.selectedAncestry && state.selectedAncestry.id;
-    // ancestry==null = 다목적 유산(네피림/체인질링/댐피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
+    // ancestry==null = 다재다능한 유산(네피림/체인질링/댐피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
     return PF2eAnc.heritageList().filter(h => h.ancestry == null || !ancId || h.ancestry === ancId);
   }
   if (type==='subclass') return state.selectedClass ? SUBCLASS_DB.filter(s => s.class_id === state.selectedClass.id) : [];
@@ -3832,7 +3832,7 @@ function _checkPrereqsText(prereqStr) {
       // c 토큰을 enum으로 정규화
       const visionId = (c === '암흑 시야' || c === '암시야' || c === 'darkvision') ? 'darkvision'
                      : (c === '저조도 시야' || c === '저광 시야' || c === 'low-light') ? 'low-light'
-                     : (c === '상위 암흑 시야' || c === '상위 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
+                     : (c === '상위 암흑 시야' || c === '상위 암시야' || c === '상급 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
                      : null;
       if (visionId) {
         const curVision = state.vision || state.selectedAncestry?.vision || 'none';
@@ -5671,7 +5671,7 @@ function _classStatBlockHtml(cls) {
   const ref = sv.ref || rkKo(L1('ref'));
   const will = sv.will || rkKo(L1('will'));
   // 공격(무기) — 훈련 이상만
-  const WPN = { 'weapon-unarmed': '비무장 공격', 'weapon-simple': '단순 무기', 'weapon-martial': '군용 무기', 'weapon-advanced': '고급 무기' };
+  const WPN = { 'weapon-unarmed': '비무장 공격', 'weapon-simple': '단순 무기', 'weapon-martial': '군용 무기', 'weapon-advanced': '특수 무기' };
   const atk = [];
   ['weapon-unarmed', 'weapon-simple', 'weapon-martial', 'weapon-advanced'].forEach(k => { const n = L1(k); if (n > 0) atk.push(`${WPN[k]} ${rkKo(n)}`); });
   // 방어(갑옷) — 훈련 이상만
@@ -5683,7 +5683,7 @@ function _classStatBlockHtml(cls) {
   const skillParts = [];
   if (cls.deity_skill) skillParts.push('신격이 정하는 기술 1개');
   else if (typeof SUBCLASS_DB !== 'undefined') {
-    // 서브클래스가 기술을 정하는 클래스(마녀 후원자·소서러 혈통·오라클 신비 등) — granted_skills 존재로 판별.
+    // 서브클래스가 기술을 정하는 클래스(위치 후원자·소서러 혈통·오라클 신비 등) — granted_skills 존재로 판별.
     const subs = SUBCLASS_DB.filter(s => s.class_id === cls.id);
     if (subs.some(s => (s.granted_skills || []).length)) {
       const lbl = (typeof _classSubclassLabel === 'function') ? (_classSubclassLabel(cls) || '서브클래스') : '서브클래스';

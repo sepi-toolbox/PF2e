@@ -2,14 +2,14 @@
  "rows": [
   {
    "id": "blinded",
-   "name": "눈멈",
+   "name": "실명",
    "en": "Blinded",
    "valued": false,
-   "desc": "시각 완전 상실. 시각 기반 판정 자동 대실패. 대상 지정 시 DC 11 플랫 판정 필요."
+   "desc": "시각 완전 상실. 시각 기반 판정 자동 대실패. 대상 지정 시 DC 11 단순 판정 필요."
   },
   {
    "id": "broken",
-   "name": "파손됨",
+   "name": "파손",
    "en": "Broken",
    "valued": false,
    "desc": "아이템 HP가 파손 한계치 이하. 본래 용도로 쓸 수 없고 보너스를 주지 않습니다. 갑옷은 아이템 보너스를 그대로 주지만 AC에 상태 페널티를 받습니다(경갑 -1, 평갑 -2, 중갑 -3)."
@@ -27,7 +27,7 @@
    "name": "은폐",
    "en": "Concealed",
    "valued": false,
-   "desc": "잘 보이지 않음. 공격 시 DC 5 플랫 판정 필요."
+   "desc": "잘 보이지 않음. 공격 시 DC 5 단순 판정 필요."
   },
   {
    "id": "confused",
@@ -38,7 +38,7 @@
   },
   {
    "id": "controlled",
-   "name": "지배됨",
+   "name": "지배",
    "en": "Controlled",
    "valued": false,
    "desc": "다른 생물이 당신의 행동을 완전히 지배함."
@@ -61,7 +61,7 @@
   },
   {
    "id": "deafened",
-   "name": "귀먹음",
+   "name": "실청",
    "en": "Deafened",
    "valued": false,
    "desc": "청각 상실. 청각 기반 판정 자동 대실패. 음성 주문 시전 불가."
@@ -76,7 +76,7 @@
   },
   {
    "id": "drained",
-   "name": "생명력 고갈",
+   "name": "탈력",
    "en": "Drained",
    "valued": true,
    "desc": "건강 기반 판정에 상태 페널티 = 탈진 수치. 최대 HP도 감소.",
@@ -92,7 +92,7 @@
   },
   {
    "id": "enfeebled",
-   "name": "약화됨",
+   "name": "약화",
    "en": "Enfeebled",
    "valued": true,
    "desc": "근력 기반 판정/피해에 상태 페널티 = 약화 수치.",
@@ -160,7 +160,7 @@
    "name": "숨겨짐",
    "en": "Hidden",
    "valued": false,
-   "desc": "존재는 알려졌지만 위치 모름. 발견하려면 DC 9 플랫 판정 필요."
+   "desc": "존재는 알려졌지만 위치 모름. 발견하려면 DC 9 단순 판정 필요."
   },
   {
    "id": "immobilized",
@@ -181,7 +181,7 @@
    "name": "투명",
    "en": "Invisible",
    "valued": false,
-   "desc": "보이지 않음. 대상 지정 불가(위치 알면 DC 11 플랫 판정)."
+   "desc": "보이지 않음. 대상 지정 불가(위치 알면 DC 11 단순 판정)."
   },
   {
    "id": "observed",
@@ -227,7 +227,7 @@
   },
   {
    "id": "sickened",
-   "name": "구역질",
+   "name": "메스꺼움",
    "en": "Sickened",
    "valued": true,
    "desc": "모든 판정/공격에 상태 페널티 = 메스꺼움 수치. 음식 섭취 불가.",
@@ -251,7 +251,7 @@
   },
   {
    "id": "stupefied",
-   "name": "멍함",
+   "name": "현기증",
    "en": "Stupefied",
    "valued": true,
    "desc": "지능/지혜/매력 기반 판정과 주문 DC에 상태 페널티 = 현기증 수치.",

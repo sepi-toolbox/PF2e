@@ -382,7 +382,7 @@
    "wis": 1,
    "cha": 2,
    "skill": "위협",
-   "senses": "암흑 시야",
+   "senses": "암시야",
    "speed": 45,
    "speeds": {},
    "mount": true,
@@ -416,7 +416,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "은신",
-   "senses": "암흑 시야",
+   "senses": "암시야",
    "speed": 30,
    "speeds": {},
    "attacks": [

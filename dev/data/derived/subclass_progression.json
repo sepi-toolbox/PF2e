@@ -11432,7 +11432,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 1,
    "features": [
     "first-doctrine-cloistered-cleric"
@@ -11463,7 +11463,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -11490,7 +11490,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 3,
    "features": [
     "second-doctrine-cloistered-cleric",
@@ -11520,7 +11520,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -11547,7 +11547,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -11574,7 +11574,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -11601,7 +11601,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 7,
    "features": [
     "third-doctrine-cloistered-cleric"
@@ -11630,7 +11630,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -11657,7 +11657,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -11684,7 +11684,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -11711,7 +11711,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 11,
    "features": [
     "fourth-doctrine-cloistered-cleric"
@@ -11740,7 +11740,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -11767,7 +11767,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -11794,7 +11794,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -11821,7 +11821,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 15,
    "features": [
     "fifth-doctrine-cloistered-cleric",
@@ -11851,7 +11851,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -11878,7 +11878,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -11905,7 +11905,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -11932,7 +11932,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 19,
    "features": [
     "final-doctrine-cloistered-cleric",
@@ -11962,7 +11962,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 20,
    "features": [],
    "grant_feats": [],

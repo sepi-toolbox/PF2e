@@ -362,7 +362,7 @@
       casters.push({ name: x.name, magicTradition: x.tradition, spellcastingType: x.type, ability: x.ability, proficiency: x.rank * 2,
         focusPoints: 0, innate: false, perDay: x.perDay.slice(), spells: lists(x.spells), prepared: lists(x.prepared), blendedSpells: [] });
     });
-    // 선천 주문: 전통마다 선천 시전 항목 하나. 능력치는 매력, 숙련은 코어가 계산한 값(주문 시전 숙련이 없으면 숙련)
+    // 선천 주문: 전통마다 선천 시전 항목 하나. 능력치는 매력, 숙련은 코어가 계산한 값(주문시전 숙련이 없으면 숙련)
     const innByTrad = {};
     (s.casting.innate || []).forEach(x => { const t = x.tradition || s.casting.tradition || 'arcane'; (innByTrad[t] = innByTrad[t] || {}); (innByTrad[t][x.rank] = innByTrad[t][x.rank] || []).push(x.name); });
     Object.keys(innByTrad).forEach(t => {

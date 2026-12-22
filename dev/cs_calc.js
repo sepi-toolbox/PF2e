@@ -75,7 +75,7 @@ function syncAllProfRanks() {
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
   if (sensesEl && _S) {
-    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저조도 시야·암흑 시야), 나머지는 용어집.
+    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저조도 시야·암시야), 나머지는 용어집.
     const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
     const txt = _S.senses.map(sn => {
       const v = VK[sn.type];
@@ -120,7 +120,7 @@ function updateWeaponProfSummary() {
   const cats = [
     {id:'simple', name:'단순 무기'},
     {id:'martial', name:'군용 무기'},
-    {id:'advanced', name:'고급 무기'},
+    {id:'advanced', name:'특수 무기'},
     {id:'unarmed', name:'비무장'}
   ];
   const items = [];
@@ -684,7 +684,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.384').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.385').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1272,13 +1272,13 @@ function _infoResolveItem(type, name) {
   if (item && brokenEquip) {
     item = {...item}; // 원본 보존을 위해 복사
     item.name_ko = '파손된 ' + item.name_ko;
-    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 명중 굴림 -2 페널티.';
+    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 -2 페널티.';
     if (item.ac_bonus !== undefined) {
       const original = item.ac_bonus;
       item.ac_bonus = Math.floor(original / 2);
-      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
+      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
     }
-    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 방패 올리기로 AC 보너스를 받을 수 없습니다.';
+    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 방패 들기로 AC 보너스를 받을 수 없습니다.';
   }
 
   // DB에 없으면 커스텀 장비 데이터 확인 후 임시 카드
@@ -2233,7 +2233,7 @@ function rebuildCoreEffects() {
           const wcat = (wpn.category || '').toLowerCase();
           let profKey = null;
           if (wslug === 'martial' || wcat.includes('군용') || wcat.includes('martial')) profKey = 'prof-weapon-martial';
-          else if (wslug === 'advanced' || wcat.includes('고급') || wcat.includes('advanced')) profKey = 'prof-weapon-advanced';
+          else if (wslug === 'advanced' || wcat.includes('특수') || wcat.includes('고급') || wcat.includes('advanced')) profKey = 'prof-weapon-advanced';
           if (profKey) {
             const el = document.getElementById(profKey);
             if (el) {

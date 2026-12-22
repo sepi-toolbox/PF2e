@@ -1,11 +1,11 @@
 {
- "note": "클레릭 교의(Doctrine) 정본 — 레벨별 숙련성장(prof_changes)+주문시전 발전(features)+부여재주. FVTT 컴펜디움에 없는 기계효과(수작업 정본, PC1/PC2). DataManager 단일소스, 런타임 SUBCLASS_DB에 주입.",
+ "note": "클레릭 교리(Doctrine) 정본 — 레벨별 숙련성장(prof_changes)+주문시전 발전(features)+부여재주. FVTT 컴펜디움에 없는 기계효과(수작업 정본, PC1/PC2). DataManager 단일소스, 런타임 SUBCLASS_DB에 주입.",
  "rows": [
   {
    "id": "doctrine-cloistered",
    "class_id": "cleric",
    "subclass_type": "교리",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "name_en": "Cloistered Cleric",
    "desc": "신성 마법과 신격의 영역에 집중하는 성직자입니다.<br><strong>1차 교의(1레벨):</strong> 영역 입문 클레릭 재주를 얻습니다.<br><strong>2차 교의(3레벨):</strong> 인내 내성 → 전문가.<br><strong>3차 교의(7레벨):</strong> 주문 명중/DC → 전문가.<br><strong>4차 교의(11레벨):</strong> 신격 선호 무기, 단순 무기, 비무장 → 전문가. 선호 무기 치명 성공 시 치명 특수 효과 적용; 클래스 DC 대신 주문 DC 사용 가능.<br><strong>5차 교의(15레벨):</strong> 주문 명중/DC → 달인.<br><strong>최종 교의(19레벨):</strong> 주문 명중/DC → 전설.",
    "granted_skills": [],
@@ -18,7 +18,7 @@
      "lv": 3,
      "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
      "slug": "expert-spellcaster"
     },
     {
@@ -115,7 +115,7 @@
      "lv": 11,
      "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
      "slug": "expert-spellcaster"
     },
     {

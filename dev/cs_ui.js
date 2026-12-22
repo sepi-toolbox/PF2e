@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.384').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.385').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -464,7 +464,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.384')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.385')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -774,7 +774,7 @@ function getWeaponCategory(w) {
   // 폴백: 구 저장/레거시 한글·영문 표기
   const cat = (w._dbData?.category || w.category || '').toLowerCase();
   if (cat.includes('비무장') || cat.includes('unarmed')) return 'unarmed';
-  if (cat.includes('고급') || cat.includes('advanced') || cat.includes('상급')) return 'advanced';
+  if (cat.includes('특수') || cat.includes('고급') || cat.includes('advanced') || cat.includes('상급')) return 'advanced';
   if (cat.includes('군용') || cat.includes('martial')) return 'martial';
   if (cat.includes('단순') || cat.includes('simple')) return 'simple';
   // Fallback: check traits
@@ -1125,7 +1125,7 @@ function renderWeapons() {
     { const _cs = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null; if (_cs && _cs.rank != null) wpProfVal = _cs.rank * 2; }   // 이 무기의 실제 등급(무기 군 숙련 등 반영)
     const wpTemlMap = {0:['U','미숙련',''],2:['T','숙련','trained'],4:['E','전문가','expert'],6:['M','달인','master'],8:['L','전설','legendary']};
     const [wpTemlLetter, wpProfName, wpProfCls] = wpTemlMap[wpProfVal]||['U','미숙련',''];
-    const wpCatLabel = {simple:'단순',martial:'군용',advanced:'고급',unarmed:'비무장'}[wpCat]||wpCat;
+    const wpCatLabel = {simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장'}[wpCat]||wpCat;
 
     // 순서 이동 가능 여부
     const isFirst = i === 0, isLast = i === state.weapons.length - 1;
@@ -2305,7 +2305,7 @@ function renderLanguagePickList(selected) {
     });
   };
   addSection('일반 언어', COMMON_LANGUAGES);
-  addSection('비일반 언어', UNCOMMON_LANGUAGES);
+  addSection('고급 언어', UNCOMMON_LANGUAGES);
   addSection('희귀 언어', RARE_LANGUAGES);
 
   if (!container.childElementCount) container.textContent = '검색 결과가 없습니다.';
@@ -2447,7 +2447,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.384').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.385').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2877,7 +2877,7 @@ function renderFeats() {
       div.className = 'feat-entry';
       div.style.cursor = 'pointer';
       const desc = h.summary || h.desc || '';
-      const hAncestry = h.ancestry === '*' ? '다목적 유산' : h.ancestry || '';
+      const hAncestry = h.ancestry === '*' ? '다재다능한 유산' : h.ancestry || '';
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
           <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${h.name_ko} (${h.name_en||''})</span>
@@ -3855,7 +3855,7 @@ function openWeaponBrowse() {
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
   tabContainer.style.display = '';
-  const cats = [['', '전체'], ['simple', '단순'], ['martial', '군용'], ['advanced', '고급'], ['unarmed', '비무장'], ['proficient', '숙련 보유']];
+  const cats = [['', '전체'], ['simple', '단순'], ['martial', '군용'], ['advanced', '특수'], ['unarmed', '비무장'], ['proficient', '숙련 보유']];
   tabContainer.innerHTML = `
     <div class="equip-tabs" id="weapon-cat-tabs">
       ${cats.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" onclick="switchWeaponCat('${id}')">${ko}</div>`).join('')}
@@ -4586,7 +4586,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.384').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.385').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4596,7 +4596,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.384').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.385').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5213,7 +5213,7 @@ const FAMILIAR_ABILITIES = [
   {id:'amphibious',name:'수륙양생',en:'Amphibious',desc:'육지와 수중 모두 호흡 가능. 가장 높은 육상/수영 속도와 같은 육상 속도와 수영 속도를 얻습니다.'},
   {id:'burrower',name:'굴착',en:'Burrower',desc:'5피트 굴착 속도를 얻어 작은 구멍을 팝니다.'},
   {id:'climber',name:'등반',en:'Climber',desc:'25피트 등반 속도를 얻습니다.'},
-  {id:'darkvision',name:'암흑 시야',en:'Darkvision',desc:'암흑 시야를 얻습니다.'},
+  {id:'darkvision',name:'암시야',en:'Darkvision',desc:'암시야를 얻습니다.'},
   {id:'echolocation',name:'반향정위',en:'Echolocation',desc:'20피트 이내 청각을 정밀 감각으로 사용할 수 있습니다.'},
   {id:'fast',name:'빠른 이동',en:'Fast Movement',desc:'속도 중 하나가 25피트에서 40피트로 증가합니다.'},
   {id:'flier',name:'비행',en:'Flier',desc:'25피트 비행 속도를 얻습니다.'},
@@ -5236,7 +5236,7 @@ const FAMILIAR_ABILITIES = [
   {id:'plant',name:'식물',en:'Plant',desc:'동물 특성 대신 식물 특성을 얻습니다.'},
   {id:'plant-form',name:'식물 형태',en:'Plant Form',desc:'1행동으로 작은 식물로 변신. 식물 특성 필요.'},
   {id:'resistance',name:'저항',en:'Resistance',desc:'산, 냉기, 전기, 불, 독, 음파 중 2개 선택. 레벨 절반 저항 (최소 1).'},
-  {id:'skilled',name:'숙련',en:'Skilled',desc:'곡예/은신 외 기술 1개 선택. 해당 기술 수정치 = 레벨 + 주문 시전 능력치 수정치.'},
+  {id:'skilled',name:'숙련',en:'Skilled',desc:'곡예/은신 외 기술 1개 선택. 해당 기술 수정치 = 레벨 + 주문시전 능력치 수정치.'},
   {id:'speech',name:'말하기',en:'Speech',desc:'주인이 아는 언어 1개를 이해하고 말할 수 있습니다.'},
   {id:'spellcasting',name:'주문시전',en:'Spellcasting',desc:'하루 1회 주문 시전 가능 (최고 랭크보다 5 낮은 주문). 6랭크 이상 필요.'},
   {id:'toolbearer',name:'도구 운반',en:'Toolbearer',desc:'가벼운 부피의 도구를 운반. 인접 시 도구 사용 가능. 손재주 필요.'},
@@ -5267,13 +5267,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.384'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.384'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.385'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.385'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.384'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.385'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
