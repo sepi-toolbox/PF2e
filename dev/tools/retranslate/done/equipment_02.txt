@@ -1,0 +1,431 @@
+#xwiZBOjispKVZzGA 정신술사의 지팡이
+뇌의 주름을 떠올리게 하는 소용돌이 무늬가 새겨진 매끈한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안 정신 마법을 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:mindlink}, {s:phantom-pain}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#0RCC0fOg1Lp7f79I 정신술사의 지팡이 (중급)
+뇌의 주름을 떠올리게 하는 소용돌이 무늬가 새겨진 매끈한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안 정신 마법을 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:mindlink}, {s:phantom-pain}</li>
+<li>*2랭크* {s:paranoia}</li>
+<li>*3랭크* {s:hypercognition}, {s:phantom-pain}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#DTIBj6Yhy73G5P6j 정신술사의 지팡이 (상급)
+뇌의 주름을 떠올리게 하는 소용돌이 무늬가 새겨진 매끈한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안 정신 마법을 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:mindlink}, {s:phantom-pain}</li>
+<li>*2랭크* {s:paranoia}</li>
+<li>*3랭크* {s:hypercognition}, {s:phantom-pain}</li>
+<li>*4랭크* {s:rewrite-memory}, {s:telepathy}</li>
+<li>*5랭크* {s:hallucination}, {s:phantom-pain}, {s:synaptic-pulse}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#mfYwthsSMkDS8djw 역장의 머스킷 지팡이
+마법이 깃든 나무를 깎아 개머리판으로 삼은 <em>머스킷 지팡이</em>는 총마녀가 강력한 화기이자 마법 지팡이로 쓰는 마법 무기입니다. 이 밖에도 다른 주문이 담긴 변형이 많습니다. 이 <em>+1 플린트락 머스킷</em>에는 강화 개머리판이 영구적으로 붙어 있으며, 머스킷의 <em>무기 위력</em> 룬을 비롯한 모든 룬은 개머리판으로 하는 타격에도 적용됩니다. <em>머스킷 지팡이</em>에는 주문도 담겨 있어, 지팡이와 같은 규칙으로 준비할 수 있습니다.
+<ul>
+<li>*캔트립* {s:shield}</li>
+<li>*1랭크* {s:force-barrage}</li>
+</ul>
+#lsTTJ9GlHOu5o3bt 공허의 머스킷 지팡이
+마법이 깃든 나무를 깎아 개머리판으로 삼은 <em>머스킷 지팡이</em>는 총마녀가 강력한 화기이자 마법 지팡이로 쓰는 마법 무기입니다. 이 밖에도 다른 주문이 담긴 변형이 많습니다. 이 <em>+1 플린트락 머스킷</em>에는 강화 개머리판이 영구적으로 붙어 있으며, 머스킷의 <em>무기 위력</em> 룬을 비롯한 모든 룬은 개머리판으로 하는 타격에도 적용됩니다. <em>머스킷 지팡이</em>에는 주문도 담겨 있어, 지팡이와 같은 규칙으로 준비할 수 있습니다.
+<ul>
+<li>*캔트립* {s:void-warp}</li>
+<li>*1랭크* {s:grim-tendrils}</li>
+</ul>
+#3OkOKxCee9WruGU5
+양 끝에 루비 카보숑을 박은 황금 십자가를 씌운 하얀 나무 지팡이입니다. 자신의 주문 슬롯이나 이 지팡이의 충전으로 {s:heal} 주문을 시전할 때마다, 회복시키는 HP에 +1 아이템 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:stabilize}</li>
+<li>*1랭크* {s:heal}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#XSwEE8wjHr6UXzpw
+양 끝에 루비 카보숑을 박은 황금 십자가를 씌운 하얀 나무 지팡이입니다. 자신의 주문 슬롯이나 이 지팡이의 충전으로 {s:heal} 주문을 시전할 때마다, 회복시키는 HP에 +2 아이템 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:stabilize}</li>
+<li>*1랭크* {s:heal}</li>
+<li>*2랭크* {s:clear-mind}, {s:heal}, {s:sound-body}</li>
+<li>*3랭크* {s:cleanse-affliction}, {s:heal}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#FTVap8IjoKgCexH7
+양 끝에 루비 카보숑을 박은 황금 십자가를 씌운 하얀 나무 지팡이입니다. 자신의 주문 슬롯이나 이 지팡이의 충전으로 {s:heal} 주문을 시전할 때마다, 회복시키는 HP에 +3 아이템 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:stabilize}</li>
+<li>*1랭크* {s:heal}</li>
+<li>*2랭크* {s:clear-mind}, {s:heal}, {s:sound-body}</li>
+<li>*3랭크* {s:cleanse-affliction}, {s:heal}</li>
+<li>*4랭크* {s:cleanse-affliction}, {s:clear-mind}, {s:sound-body}</li>
+<li>*5랭크* {s:breath-of-life}, {s:heal}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#WbcQqXrUytXkCMK3
+양 끝에 루비 카보숑을 박은 황금 십자가를 씌운 하얀 나무 지팡이입니다. 자신의 주문 슬롯이나 이 지팡이의 충전으로 {s:heal} 주문을 시전할 때마다, 회복시키는 HP에 +4 아이템 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:stabilize}</li>
+<li>*1랭크* {s:heal}</li>
+<li>*2랭크* {s:clear-mind}, {s:heal}, {s:sound-body}</li>
+<li>*3랭크* {s:cleanse-affliction}, {s:heal}</li>
+<li>*4랭크* {s:cleanse-affliction}, {s:clear-mind}, {s:sound-body}</li>
+<li>*5랭크* {s:breath-of-life}, {s:heal}</li>
+<li>*6랭크* {s:clear-mind}, {s:field-of-life}, {s:heal}</li>
+<li>*7랭크* {s:heal}, {s:regenerate}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#2KNAip9W6IoBrfIU 고양이 울음 투석구
+윤이 나는 갈색 가죽으로 만든 <em>+1 강타 투석구</em>로, 끈에 하얀 실 한 가닥이 섞여 있습니다.
+*활성화—포효* <span class="action-glyph">2</span> (해방 조작, 음파)
+*빈도* 하루에 한 번
+---
+*효과* 하얀 실을 뽑아낸 뒤 투석구를 빠르게 빙빙 돌립니다. 그러면 귀를 찢는 듯한 음파가 터져 나옵니다. 30피트 원뿔 안의 각 크리처는 음파 피해 4d6을 입습니다(DC 21 기본 인내 내성). 실패한 크리처는 1라운드 동안 {c:deafened} 상태가 되고, 대실패한 크리처는 1시간 동안 그 상태가 됩니다.
+#AYdpUABAZeZnSA7s 잠입자의 장신구
+이 우아한 <em>+1 강타 검 숨긴 지팡이</em>는 세련된 장신구이면서, 보통 무기를 들일 수 없는 상류층 행사에도 가지고 들어갈 수 있는 숨긴 무기입니다.
+*활성화—마법* <span class="action-glyph">1</span> (숨기기 조작)
+---
+*효과* 지팡이 손잡이를 비틀어 칼날을 지팡이와 마법으로 하나가 되게 합니다. 하나가 된 동안에는 칼을 뽑을 수 없으며, 3랭크 {s:disguise-magic} 주문의 효과를 받아 마법이 깃들지 않은 것처럼 보입니다. 무심코 보는 이들은 이것이 훌륭하지만 평범한 장신구가 아니라는 것을 알아차리는 판정조차 할 수 없습니다. 꼼꼼히 살펴보는 이는 겉보기와 다르다는 것을 알아낼 수 있지만 매우 어렵습니다(DC 30 지각). 다시 활성화하면 칼날이 풀려나 평소처럼 뽑을 수 있습니다.
+#ZvIEJCY60fHqzl6r
+<em>+1 강타 대거</em>로, 톱니 모양 날에는 초록빛이 돌고 손잡이는 막 물려는 뱀의 머리 모양으로 조각되어 있습니다.
+<em>뱀 단검</em>으로 한 명중 굴림이 대성공하면, 대상은 DC 19 인내 내성 굴림에 성공하지 못하는 한 {c:sickened|1} 상태가 됩니다. 이것은 독 효과입니다.
+또한 단검을 활성화해 더 강한 독으로 크리처를 중독시킬 수도 있습니다.
+---
+*활성화—독* <span class="action-glyph">F</span> (떨구기 조작)
+*빈도* 하루에 한 번
+*발동 조건* <em>뱀 단검</em>으로 크리처에게 피해를 주었습니다.
+*효과* 명중시킨 크리처를 단검 독에 중독시킵니다.
+---
+*단검 독* (독)
+*내성 굴림* DC 21 인내
+*최대 지속 시간* 4라운드
+*1단계* 독 피해 1d8, {c:enfeebled|1}
+#OKAR7GIyJac8dmsi
+*지각* +11; 정밀 시각 30피트, 부정확한 청각 30피트
+*소통* 말하기(공용어와 다른 흔한 언어 4개)
+*기술* 공연 +15
+*지능* +2, *지혜* +2, *매력* +4
+*의지* +13(노래를 조용히 시키려는 시도에 대해서는 +17)
+---
+<em>노래하는 검</em>은 떠들썩한 바드의 의식이 깃든 <em>+1 강타</em> 롱소드로, 언제나 쉬지 않고 노래합니다. 노래를 멈추지 못하며, 노래 말고는 다른 방법으로 의사소통하지 않습니다. 검의 의지 DC에 외교나 위협 판정을 해서 성공하면 10분 동안, 대성공하면 20분 동안 속삭이듯 노래하도록 설득할 수 있습니다. 다만 이런 부탁을 되풀이하면 금세 기분이 상합니다. <em>노래하는 검</em>은 자신의 행동을 써서 스스로 공격할 수 있습니다. 이때는 <em>살아 움직이는</em> 룬을 활성화한 무기와 같은 효과를 내지만, 명중 수정치는 +12입니다. 또한 다음 활성화들을 쓸 수 있습니다. 각각 작곡 주문을 시전하며, 작곡의 일반 규칙을 모두 따릅니다.
+*활성화—용기의* <span class="action-glyph">1</span> (찬가 집중)
+*빈도* 1분에 한 번
+---
+*효과* <em>노래하는 검</em>이 {s:courageous-anthem} 주문을 시전합니다.
+*활성화—결집의* <span class="action-glyph">1</span> (찬가 집중)
+*빈도* 1분에 한 번
+---
+*효과* <em>노래하는 검</em>이 {s:rallying-anthem} 주문을 시전합니다.
+*활성화—대항* <span class="action-glyph">R</span> (공연 집중)
+*빈도* 1시간에 한 번
+*발동 조건* 자신이나 60피트 이내의 아군이 청각 효과에 대한 내성 굴림을 합니다.
+---
+*효과* <em>노래하는 검</em>이 {s:counter-performance} 주문을 시전합니다.
+#uGu3NWhpPowH0zkR 호랑이 포크
+무장 해제와 붙잡기 특성이 있는 <em>+1 삼지창</em>입니다. 넓게 벌어진 갈래로 위험한 맹수를 막아 내거나 전투 중에 상대를 가둘 수 있습니다. <em>호랑이 포크</em>로 다른 크리처를 붙잡고 있는 동안, 강제 이동 효과에 대한 내성 굴림에 +1 상황 보너스를 받습니다.
+*활성화—포크로* <span class="action-glyph">1</span> (붙들기 조작)
+*요구 사항* 바로 전 행동이 크리처에게 성공한 타격이었습니다.
+---
+*효과* <em>호랑이 포크</em>를 활성화해 그 크리처에게 {a:grapple} 행동을 시도합니다. 이 시도에는 앞선 타격과 똑같은 다중 공격 페널티가 적용됩니다.
+#tNue4PqJe85ZEE5v 피를 부르는 쿠크리
+이 <em>+1 강타 쿠크리</em>의 진홍빛 날은 밝은 빛 아래에서 으스스하게 일렁입니다. 치명타를 내면 지속 출혈 피해 1d8을 줍니다. 치명타를 냈을 때 대상이 지속 출혈 피해를 입고 있지 않았다면, 자신도 1분 동안 임시 HP 1d8을 얻습니다.
+#B71BgdfFApkYmAjc 유동하는 형상의 지팡이
+꼭대기의 유리구슬에 고운 모래가 들어 있는 금속 지팡이입니다. 이 지팡이를 들고 있는 동안 변형과 변신 마법을 식별하는 지각 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*1랭크* {s:pest-form}</li>
+<li>*2랭크* {s:animal-form}, {s:enlarge}, {s:shrink}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#bQynfb23iexSu8zU 유동하는 형상의 지팡이 (중급)
+꼭대기의 유리구슬에 고운 모래가 들어 있는 금속 지팡이입니다. 이 지팡이를 들고 있는 동안 변형과 변신 마법을 식별하는 지각 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*1랭크* {s:pest-form}</li>
+<li>*2랭크* {s:animal-form}, {s:enlarge}, {s:shrink}</li>
+<li>*3랭크* {s:feet-to-fins}, {s:insect-form}</li>
+<li>*4랭크* {s:aerial-form}, {s:animal-form}, {s:dinosaur-form}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#smrNvKVL976JNEab 유동하는 형상의 지팡이 (상급)
+꼭대기의 유리구슬에 고운 모래가 들어 있는 금속 지팡이입니다. 이 지팡이를 들고 있는 동안 변형과 변신 마법을 식별하는 지각 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*1랭크* {s:pest-form}</li>
+<li>*2랭크* {s:animal-form}, {s:enlarge}, {s:shrink}</li>
+<li>*3랭크* {s:feet-to-fins}, {s:insect-form}</li>
+<li>*4랭크* {s:aerial-form}, {s:animal-form}, {s:dinosaur-form}</li>
+<li>*5랭크* {s:animal-form}, {s:insect-form}</li>
+<li>*6랭크* {s:cursed-metamorphosis}, {s:dragon-form}, {a:plant-form}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#wUFQ8cqkwn2xTCma
+황금 지팡이의 비틀린 머리를 따라 눈부신 보석들이 줄지어 박혀 있습니다. 이 지팡이를 들고 있는 동안 {a:request} 행동을 하는 외교 판정에 +1 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:charm}, {s:command}</li>
+<li>*2랭크* {s:laughing-fit}, {s:stupefy}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#d5dnhOf5RHFFnsiB
+황금 지팡이의 비틀린 머리를 따라 눈부신 보석들이 줄지어 박혀 있습니다. 이 지팡이를 들고 있는 동안 {a:request} 행동을 하는 외교 판정에 +1 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:charm}, {s:command}</li>
+<li>*2랭크* {s:laughing-fit}, {s:stupefy}</li>
+<li>*3랭크* {s:enthrall}</li>
+<li>*4랭크* {s:charm}, {s:confusion}, {s:suggestion}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#ndF4yxyM5ci1DcrO
+황금 지팡이의 비틀린 머리를 따라 눈부신 보석들이 줄지어 박혀 있습니다. 이 지팡이를 들고 있는 동안 {a:request} 행동을 하는 외교 판정에 +1 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:charm}, {s:command}</li>
+<li>*2랭크* {s:laughing-fit}, {s:stupefy}</li>
+<li>*3랭크* {s:enthrall}</li>
+<li>*4랭크* {s:charm}, {s:confusion}, {s:suggestion}</li>
+<li>*5랭크* {s:command}, {s:subconscious-suggestion}</li>
+<li>*6랭크* {s:dominate}, {s:never-mind}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#0Vw44XmzVS4knsa8 원소의 힘의 지팡이
+아래로 갈수록 가늘어지고, 꼭대기는 보석을 박은 나선 모양으로 조각된 지팡이입니다. 이 지팡이를 들고 있는 동안 원소 크리처를 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:frostbite}</li>
+<li>*1랭크* {s:breathe-fire}, {s:pummeling-rubble}, {s:thunderstrike}</li>
+<li>*2랭크* {s:blazing-bolt}, {s:resist-energy}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#nvSZioRW4J1sMtO7 원소의 힘의 지팡이 (중급)
+아래로 갈수록 가늘어지고, 꼭대기는 보석을 박은 나선 모양으로 조각된 지팡이입니다. 이 지팡이를 들고 있는 동안 원소 크리처를 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:frostbite}</li>
+<li>*1랭크* {s:breathe-fire}, {s:pummeling-rubble}, {s:thunderstrike}</li>
+<li>*2랭크* {s:blazing-bolt}, {s:resist-energy}</li>
+<li>*3랭크* {s:fireball}, {s:lightning-bolt}</li>
+<li>*4랭크* {s:resist-energy}, {s:wall-of-fire}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#9UfuJHNdyBBNfCsO 원소의 힘의 지팡이 (상급)
+아래로 갈수록 가늘어지고, 꼭대기는 보석을 박은 나선 모양으로 조각된 지팡이입니다. 이 지팡이를 들고 있는 동안 원소 크리처를 식별하는 판정에 +2 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:frostbite}</li>
+<li>*1랭크* {s:breathe-fire}, {s:pummeling-rubble}, {s:thunderstrike}</li>
+<li>*2랭크* {s:blazing-bolt}, {s:resist-energy}</li>
+<li>*3랭크* {s:fireball}, {s:lightning-bolt}</li>
+<li>*4랭크* {s:resist-energy}, {s:wall-of-fire}</li>
+<li>*5랭크* {s:howling-blizzard}, {s:wall-of-ice}</li>
+<li>*6랭크* {s:chain-lightning}, {s:fireball}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#WA5eoFFuAsyx7A2t 불가능한 환시의 지팡이
+떡갈나무로 만든 기이한 지팡이로, 끝에 달린 눈 모양 보석 뭉치는 시야 가장자리에서 꿈틀거리는 것처럼 보입니다. 이 지팡이를 들고 있는 동안 자신의 눈 대신 지팡이의 눈으로 볼 수 있으며, 이때 평소의 시각을 그대로 씁니다({s:see-the-unseen} 같은 주문의 효과도 포함됩니다). 지팡이를 움직여 모퉁이 너머나 더 높은 곳, 머리는 못 넣어도 지팡이는 들어가는 곳을 살필 수 있습니다. 그렇다고 모퉁이 너머의 크리처를 대상으로 삼을 만큼 효과선이 생기지는 않습니다. 지팡이의 눈은 진짜 눈만큼 약해서, 눈부신 섬광처럼 시각에 영향을 주는 것은 모두 똑같이 영향을 줍니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:fear}, {s:phantom-pain}</li>
+<li>*2랭크* {s:augury}, {s:paranoia}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#KxSyomQx7rpwqemP 불가능한 환시의 지팡이 (중급)
+떡갈나무로 만든 기이한 지팡이로, 끝에 달린 눈 모양 보석 뭉치는 시야 가장자리에서 꿈틀거리는 것처럼 보입니다. 이 지팡이를 들고 있는 동안 자신의 눈 대신 지팡이의 눈으로 볼 수 있으며, 이때 평소의 시각을 그대로 씁니다({s:see-the-unseen} 같은 주문의 효과도 포함됩니다). 지팡이를 움직여 모퉁이 너머나 더 높은 곳, 머리는 못 넣어도 지팡이는 들어가는 곳을 살필 수 있습니다. 그렇다고 모퉁이 너머의 크리처를 대상으로 삼을 만큼 효과선이 생기지는 않습니다. 지팡이의 눈은 진짜 눈만큼 약해서, 눈부신 섬광처럼 시각에 영향을 주는 것은 모두 똑같이 영향을 줍니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:fear}, {s:phantom-pain}</li>
+<li>*2랭크* {s:augury}, {s:paranoia}</li>
+<li>*3랭크* {s:hypnotize}, {s:paralyze}</li>
+<li>*4랭크* {s:countless-eyes}, {s:vision-of-death}</li>
+<li>*5랭크* {s:strange-geometry}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#oT4pyqLKpJVXDb46 불가능한 환시의 지팡이 (상급)
+떡갈나무로 만든 기이한 지팡이로, 끝에 달린 눈 모양 보석 뭉치는 시야 가장자리에서 꿈틀거리는 것처럼 보입니다. 이 지팡이를 들고 있는 동안 자신의 눈 대신 지팡이의 눈으로 볼 수 있으며, 이때 평소의 시각을 그대로 씁니다({s:see-the-unseen} 같은 주문의 효과도 포함됩니다). 지팡이를 움직여 모퉁이 너머나 더 높은 곳, 머리는 못 넣어도 지팡이는 들어가는 곳을 살필 수 있습니다. 그렇다고 모퉁이 너머의 크리처를 대상으로 삼을 만큼 효과선이 생기지는 않습니다. 지팡이의 눈은 진짜 눈만큼 약해서, 눈부신 섬광처럼 시각에 영향을 주는 것은 모두 똑같이 영향을 줍니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:fear}, {s:phantom-pain}</li>
+<li>*2랭크* {s:augury}, {s:paranoia}</li>
+<li>*3랭크* {s:hypnotize}, {s:paralyze}</li>
+<li>*4랭크* {s:countless-eyes}, {s:vision-of-death}</li>
+<li>*5랭크* {s:strange-geometry}</li>
+<li>*6랭크* {s:blinding-fury}, {s:phantasmal-calamity}</li>
+<li>*7랭크* {s:visions-of-danger}, {s:warp-mind}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#1glQQ63AeQOfQNvc 불가능한 환시의 지팡이 (최상급)
+떡갈나무로 만든 기이한 지팡이로, 끝에 달린 눈 모양 보석 뭉치는 시야 가장자리에서 꿈틀거리는 것처럼 보입니다. 이 지팡이를 들고 있는 동안 자신의 눈 대신 지팡이의 눈으로 볼 수 있으며, 이때 평소의 시각을 그대로 씁니다({s:see-the-unseen} 같은 주문의 효과도 포함됩니다). 지팡이를 움직여 모퉁이 너머나 더 높은 곳, 머리는 못 넣어도 지팡이는 들어가는 곳을 살필 수 있습니다. 그렇다고 모퉁이 너머의 크리처를 대상으로 삼을 만큼 효과선이 생기지는 않습니다. 지팡이의 눈은 진짜 눈만큼 약해서, 눈부신 섬광처럼 시각에 영향을 주는 것은 모두 똑같이 영향을 줍니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:daze}</li>
+<li>*1랭크* {s:fear}, {s:phantom-pain}</li>
+<li>*2랭크* {s:augury}, {s:paranoia}</li>
+<li>*3랭크* {s:hypnotize}, {s:paralyze}</li>
+<li>*4랭크* {s:countless-eyes}, {s:vision-of-death}</li>
+<li>*5랭크* {s:strange-geometry}</li>
+<li>*6랭크* {s:blinding-fury}, {s:phantasmal-calamity}</li>
+<li>*7랭크* {s:visions-of-danger}, {s:warp-mind}</li>
+<li>*8랭크* {s:spirit-song}, {s:uncontrollable-dance}</li>
+<li>*9랭크* {s:unfathomable-song}, {s:phantasmagoria}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#HVgolLqbXUeRHXVN 환영의 지팡이
+화려한 금속 지팡이로, 귀한 금 상감이 반짝입니다. 이 지팡이로 주문을 시전하면 자신이 바라는 무언가의 환영이 표면을 스쳐 지나갑니다. 이 지팡이를 들고 있는 동안 환영임을 알아차리는 판정에 +2 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:figment}</li>
+<li>*1랭크* {s:illusory-disguise}, {s:illusory-object}</li>
+<li>*2랭크* {s:illusory-creature}, {s:illusory-object}, {s:item-facade}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#Svq02kCaFadVPOSq 환영의 지팡이 (중급)
+화려한 금속 지팡이로, 귀한 금 상감이 반짝입니다. 이 지팡이로 주문을 시전하면 자신이 바라는 무언가의 환영이 표면을 스쳐 지나갑니다. 이 지팡이를 들고 있는 동안 환영임을 알아차리는 판정에 +2 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:figment}</li>
+<li>*1랭크* {s:illusory-disguise}, {s:illusory-object}</li>
+<li>*2랭크* {s:illusory-creature}, {s:illusory-object}, {s:item-facade}</li>
+<li>*3랭크* {s:illusory-disguise}, {s:item-facade}</li>
+<li>*4랭크* {s:illusory-creature}, {s:illusory-scene}, {s:illusory-disguise}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#7RBY90RmMtZjvnGW 환영의 지팡이 (상급)
+화려한 금속 지팡이로, 귀한 금 상감이 반짝입니다. 이 지팡이로 주문을 시전하면 자신이 바라는 무언가의 환영이 표면을 스쳐 지나갑니다. 이 지팡이를 들고 있는 동안 환영임을 알아차리는 판정에 +2 상태 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:figment}</li>
+<li>*1랭크* {s:illusory-disguise}, {s:illusory-object}</li>
+<li>*2랭크* {s:illusory-creature}, {s:illusory-object}, {s:item-facade}</li>
+<li>*3랭크* {s:illusory-disguise}, {s:item-facade}</li>
+<li>*4랭크* {s:illusory-creature}, {s:illusory-scene}, {s:illusory-disguise}</li>
+<li>*5랭크* {s:illusory-creature}, {s:illusory-scene}</li>
+<li>*6랭크* {s:hallucination}, {s:mislead}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#4O00N0HoPz5ywNyz
+놀랄 만큼 튼튼하고 꿋꿋한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안, 밀리거나 넘어뜨려지는 것을 피하는 DC에 +1 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:shield}</li>
+<li>*1랭크* {s:alarm}, {s:mystic-armor}</li>
+<li>*2랭크* {s:dispel-magic}, {s:environmental-endurance}, {s:resist-energy}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#XE8AxkahYPVzeLCW
+놀랄 만큼 튼튼하고 꿋꿋한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안, 밀리거나 넘어뜨려지는 것을 피하는 DC에 +1 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:shield}</li>
+<li>*1랭크* {s:alarm}, {s:mystic-armor}</li>
+<li>*2랭크* {s:dispel-magic}, {s:environmental-endurance}, {s:resist-energy}</li>
+<li>*3랭크* {s:alarm}, {s:safe-passage}</li>
+<li>*4랭크* {s:dispel-magic}, {s:mystic-armor}, {s:resist-energy}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.
+#TLLZIFIPbhW8kjyL
+놀랄 만큼 튼튼하고 꿋꿋한 나무 지팡이입니다. 이 지팡이를 들고 있는 동안, 밀리거나 넘어뜨려지는 것을 피하는 DC에 +1 상황 보너스를 받습니다.
+*활성화* {a:cast-a-spell} 활동
+*효과* 지팡이의 충전을 소모해 목록에 있는 주문을 시전합니다.
+---
+<ul>
+<li>*캔트립* {s:shield}</li>
+<li>*1랭크* {s:alarm}, {s:mystic-armor}</li>
+<li>*2랭크* {s:dispel-magic}, {s:environmental-endurance}, {s:resist-energy}</li>
+<li>*3랭크* {s:alarm}, {s:safe-passage}</li>
+<li>*4랭크* {s:dispel-magic}, {s:mystic-armor}, {s:resist-energy}</li>
+<li>*5랭크* {s:environmental-endurance}, {s:safe-passage}</li>
+<li>*6랭크* {s:dispel-magic}, {s:mystic-armor}, {s:repulsion}</li>
+</ul>
+---
+*제작 요구 사항* 목록에 있는 모든 주문을 표시된 랭크마다 한 번씩 시전해 넣어야 합니다.

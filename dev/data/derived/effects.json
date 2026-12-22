@@ -716,7 +716,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "formula-book-blank",
-   "name": "공식집 (빈 페이지)",
+   "name": "제조법 책 (빈 책)",
    "condition": "",
    "cond_value": ""
   },
@@ -1099,7 +1099,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "formula-book-blank",
-   "name": "공식집 (빈 페이지)",
+   "name": "제조법 책 (빈 책)",
    "condition": "",
    "cond_value": ""
   },
