@@ -5,8 +5,9 @@ const [cat, KO] = process.argv.slice(2), w = process.argv.includes('--write'), f
 const CATS = ['conditions', 'actions', 'spells', 'feats', 'equipment', 'heritages', 'ancestries', 'backgrounds', 'deities', 'classes', 'effects'];
 for (const c of CATS) { try { await PF.loadCategory(c); } catch (e) {} }
 const C = { a: 'actions', c: 'conditions', f: 'feats', s: 'spells', e: 'equipment', h: 'heritages', n: 'ancestries', x: 'effects', d: 'deities', k: 'classes', b: 'backgrounds' };
-const bold = l => l.startsWith('<') ? l.replace(/(<(?:li|td|th|p)[^>]*>)\*([^*<]+)\*/g, '$1<strong>$2</strong>') : l.replace(/\*([^*\n<]+)\*/g, '<strong>$1</strong>');
-const html = t => t.split('\n').map(l => l.trim()).filter(Boolean).map(l => l === '---' ? '<hr />' : l.startsWith('<') ? bold(l) : `<p>${bold(l)}</p>`).join('\n');
+const raw = l => /^<\/?(?:table|thead|tbody|tr|td|th|ul|ol|li|h\d|p|hr|div|section|blockquote)\b/i.test(l);
+const bold = l => raw(l) ? l.replace(/(<(?:li|td|th|p)[^>]*>)\*([^*<]+)\*/g, '$1<strong>$2</strong>') : l.replace(/\*([^*\n<]+)\*/g, '<strong>$1</strong>');
+const html = t => t.split('\n').map(l => l.trim()).filter(Boolean).map(l => l === '---' ? '<hr />' : raw(l) ? bold(l) : `<p>${bold(l)}</p>`).join('\n');
 const link = t => t.replace(/\{([a-z]):([a-z0-9-]+)(?:\|(\d+))?\}/g, (m, c, s, n) => `@link[${C[c]}.${s}]` + (n ? `{${n}}` : ''));
 const L = s => [...new Set([...s.matchAll(/@link\[([^\]]+)\]/g)].map(m => m[1]))].sort();
 const WN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, once: 1, twice: 2, half: 2, quarter: 4, first: 1, second: 2, third: 3, single: 1, both: 2, a: 1, an: 1, double: 2, each: 1 };
