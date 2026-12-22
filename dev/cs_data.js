@@ -2219,7 +2219,7 @@ const TRAIT_DB = [
   },
   {
     "id": "cobbled",
-    "name_ko": "코볼드",
+    "name_ko": "코볼트",
     "name_en": "cobbled",
     "type": "mechanic",
     "desc": "이 화기는 급조되어 오발하기 쉽습니다. 아무리 잘 손질해도 명중 굴림에 실패하면 공격이 빗나가고 DC 5 단순 판정을 굴려야 합니다. 이 판정에 실패하면 무기가 오발합니다."

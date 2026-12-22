@@ -3556,7 +3556,7 @@ function getOptionsData(type) {
   if (type==='heritage') {
     if (!_ancReady) return [];   // 미준비 시 openModal 게이트가 로드 후 재오픈
     const ancId = state.selectedAncestry && state.selectedAncestry.id;
-    // ancestry==null = 다재다능한 유산(네피림/체인질링/댐피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
+    // ancestry==null = 다재다능한 유산(네피림/체인질링/담피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
     return PF2eAnc.heritageList().filter(h => h.ancestry == null || !ancId || h.ancestry === ancId);
   }
   if (type==='subclass') return state.selectedClass ? SUBCLASS_DB.filter(s => s.class_id === state.selectedClass.id) : [];

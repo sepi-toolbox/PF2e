@@ -3542,7 +3542,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -3557,7 +3557,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -3572,7 +3572,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -7051,7 +7051,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "dhampir",
-   "owner_name": "댐피르",
+   "owner_name": "담피르",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7064,7 +7064,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "dhampir",
-   "owner_name": "댐피르",
+   "owner_name": "담피르",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7105,7 +7105,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "tunnelflood-kobold",
-   "owner_name": "수몰터널 코볼드",
+   "owner_name": "수몰터널 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
@@ -7119,7 +7119,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "duskwalker",
-   "owner_name": "황혼보행자",
+   "owner_name": "더스크워커",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7132,7 +7132,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "duskwalker",
-   "owner_name": "황혼보행자",
+   "owner_name": "더스크워커",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7213,7 +7213,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "elementheart-kobold",
-   "owner_name": "원소심장 코볼드",
+   "owner_name": "원소심장 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
@@ -7339,7 +7339,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "venomtail-kobold",
-   "owner_name": "독꼬리 코볼드",
+   "owner_name": "독꼬리 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
