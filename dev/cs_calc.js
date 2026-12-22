@@ -166,7 +166,9 @@ function syncAllTeml() { syncAllProfRanks(); }
 
 function traitTag(name) {
   // v526~ TRAIT_DB array 형식. id 또는 name_ko로 lookup, 끝의 dice 표기 제거 후 재시도
-  let t = getTrait(name) || getTrait(name.replace(/\s*\d+.*$/, ''));
+  // 수치가 붙은 슬러그(deadly-d8·fatal-d10·volley-30)는 바탕 특성(deadly·fatal·volley)의 설명을 쓴다
+  const _base = /^[a-z][a-z-]*-(?:d?\d+)$/.test(name) ? name.replace(/-(?:d?\d+)$/, '') : null;
+  let t = getTrait(name) || (_base && getTrait(_base)) || getTrait(name.replace(/\s*\d+.*$/, ''));
   // FVTT-네이티브 데이터는 트레잇/시전전통이 슬러그(arcane 등)로 들어올 수 있음.
   // 글로서리(PF2eAnc._glossary.traitKo: slug→한글)로 한글화 후 재조회하여 설명을 해소.
   const gloss = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary && PF2eAnc._glossary.traitKo) ? PF2eAnc._glossary.traitKo : null;
@@ -176,6 +178,7 @@ function traitTag(name) {
   const _hangul = s => /[가-힣]/.test(s || '');
   let label = (t && _hangul(t.name_ko)) ? t.name_ko : name;
   if (!_hangul(label) && gloss) { const ko = gloss(label); if (ko && ko !== label) label = ko; }
+  if (_base && gloss) { const ko = gloss(name); if (ko && ko !== name) label = ko; }   // 칩 이름은 수치까지 (치명 d8)
   if (desc) {
     return `<span class="trait-tag" onmouseenter="posTraitTip(this)" onmouseleave="hideTraitTip(this)" ontouchstart="toggleTraitTip(event,this)">${label}<span class="trait-balloon">${desc}</span></span>`;
   }
@@ -684,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.385').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.386').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
