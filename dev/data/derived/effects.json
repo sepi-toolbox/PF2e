@@ -519,7 +519,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-flurry",
-   "name": "마스터 사냥꾼 (연타)",
+   "name": "달인 사냥꾼 (연타)",
    "condition": "feature",
    "cond_value": "flurry"
   },
@@ -533,7 +533,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-outwit",
-   "name": "마스터 사냥꾼 (기만)",
+   "name": "달인 사냥꾼 (계략)",
    "condition": "feature",
    "cond_value": "outwit"
   },
@@ -547,7 +547,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-precision",
-   "name": "마스터 사냥꾼 (정밀)",
+   "name": "달인 사냥꾼 (정밀)",
    "condition": "feature",
    "cond_value": "precision"
   },
@@ -916,7 +916,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deific-weapon",
-   "name": "신성 무기",
+   "name": "신격의 무기",
    "condition": "",
    "cond_value": ""
   },
@@ -930,7 +930,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "champions-aura",
-   "name": "챔피언의 오라",
+   "name": "챔피언 오라",
    "condition": "",
    "cond_value": ""
   },
@@ -1141,7 +1141,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "confident-finisher",
-   "name": "자신감 넘치는 마무리",
+   "name": "자신만만한 마무리",
    "condition": "",
    "cond_value": ""
   },
@@ -1297,7 +1297,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "formula-book",
-   "name": "공식서",
+   "name": "제조법 책",
    "condition": "",
    "cond_value": ""
   },
@@ -1650,7 +1650,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deity-champion",
-   "name": "신성(챔피언)",
+   "name": "신격 (챔피언)",
    "condition": "",
    "cond_value": ""
   },
@@ -3195,7 +3195,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "greater-field-discovery-toxicologist",
-   "name": "중급 현장 발견 (독물학자)",
+   "name": "상급 분야 발견 (독물학자)",
    "condition": "",
    "cond_value": ""
   },
@@ -3636,7 +3636,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "oracular-curse",
-   "name": "예언의 저주",
+   "name": "오라클의 저주",
    "condition": "",
    "cond_value": ""
   },
@@ -6117,7 +6117,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deity-cleric",
-   "name": "신성(클레릭)",
+   "name": "신격 (클레릭)",
    "condition": "",
    "cond_value": ""
   },

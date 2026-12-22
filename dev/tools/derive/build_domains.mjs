@@ -49,6 +49,7 @@ for (const d of darr) {
   (dm.alternate || []).forEach(s => domSet.add(s));
 }
 
+const KO = load(new URL('./domains_ko.json', import.meta.url)) || {};   // 새 번역(이름·설명) 정본
 const rows = [];
 const missingSpell = [];
 for (const slug of [...domSet].sort()) {
@@ -63,12 +64,12 @@ for (const slug of [...domSet].sort()) {
   rows.push({
     slug,
     name_en: enE.Label || seed.name_en || pascal(slug),
-    name_ko: krE.Label || seed.name_ko || seed.name || slug,
+    name_ko: KO[slug]?.name_ko || krE.Label || seed.name_ko || seed.name || slug,
     initialSpell: initial,
     initialSpell_ko: initial ? (SPELL_KO[initial] || initial) : '',
     advancedSpell: advanced,
     advancedSpell_ko: advanced ? (SPELL_KO[advanced] || advanced) : '',
-    desc_ko: krE.Description || seed.desc_ko || '',
+    desc_ko: KO[slug]?.desc_ko || krE.Description || seed.desc_ko || '',
     desc_en: enE.Description || seed.desc_en || '',
   });
 }

@@ -270,6 +270,34 @@ const SD = globalThis.SUBCLASS_DB;
   console.log(`  바바리안 본능 desc 영문 서수→레벨: ${barbOrdFixed}종`);
 }
 
+// 설명 정본화(v0.392~): 위에서 조립한 desc 대신 새로 번역한 store 클래스 특성 설명을 그대로 씀(사본이 따로 놀지 않게).
+//   클래스마다 store에 없는 것만 덧붙임 — 챔피언=성별화 요구, 레인저=17레벨 달인 사냥꾼.
+{
+  const PF = (await import(path.join(DEV, 'cs_pf2e.js'))).default;
+  const by = {};
+  for (const f of PF.all('feats')) if (f.category === 'classfeature' || (f.system && f.system.category === 'classfeature')) by[f.system.slug] = f;
+  const ALIAS = { 'order-animal': 'animal-order', 'order-leaf': 'leaf-order', 'order-storm': 'storm-order', 'order-wild': 'untamed-order', 'doctrine-cloistered': 'cloistered-cleric', 'doctrine-warpriest': 'warpriest' };
+  const SANCT = { grandeur: '신성한 성별화가 필요합니다.', redemption: '신성한 성별화가 필요합니다.', desecration: '불경한 성별화가 필요합니다.', iniquity: '불경한 성별화가 필요합니다.' };
+  const miss = [];
+  for (const s of SD) {
+    const f = [ALIAS[s.id], s.id, String(s.id).replace(/^\w+-/, '')].map(k => k && by[k]).find(Boolean);
+    if (!f) { miss.push(s.id); continue; }
+    let d = PF.descKo(f) || '';
+    if (s.class_id === 'champion' && by[s.id]) d = `<p><strong>성별화</strong> ${SANCT[s.id] || '성별화와 상관없이 고를 수 있습니다.'}</p>\n` + d;
+    if (s.class_id === 'ranger') {
+      const m = by['masterful-hunter-' + String(s.id).replace(/^edge-/, '')];
+      if (m) d += '\n<p><strong>달인 사냥꾼(17레벨)</strong></p>\n' + PF.descKo(m);
+    }
+    if (s.class_id === 'witch') {
+      s.name_ko = PF.nameKo(f);
+      const m = d.match(/<p><strong>([^<]*사역마)<\/strong>\s*([\s\S]*?)<\/p>/);
+      if (m && s.granted_familiar && s.granted_familiar.slug) s.granted_familiar = { slug: s.granted_familiar.slug, name: m[1], desc: PF.enrichDesc(m[2]) };
+    }
+    s.desc = PF.enrichDesc(d);
+  }
+  console.log(`  store 정본 설명 적용: ${SD.length - miss.length}종, 없음: ${miss.join(', ') || '-'}`);
+}
+
 // 챔피언 「축복받은 X」(Blessing of the Devoted, 3레벨 택1 특성)는 서브클래스 아님 → 원인 드롭다운에서 제외.
 //   정본 = 챔피언 서브클래스 축 = 원인(Cause) 하나. 축복은 cs_modal 헌신자의 축복 카드(state.championBlessing)가 담당.
 const _NOT_SUBCLASS = new Set(['blessed-armament', 'blessed-shield', 'blessed-swiftness']);

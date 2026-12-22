@@ -5265,7 +5265,7 @@ function _championDeityControlHtml(savedSanct) {
     .map(d => `<option value="${d.id}"${d.id === savedDeity ? ' selected' : ''}>${d.name_ko} (${d.name_en})</option>`).join('');
   const curD = savedDeity ? _getDeity(savedDeity) : null;
   _champSetSanct(savedSanct);
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련·신격 주문·신성 무기·성별화가 정해집니다. (성별화는 신격과 원인이 함께 제약)</div>
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련·신격 주문·신성 무기·성별화가 정해집니다. (성별화는 신격과 대의가 함께 제약)</div>
     <select id="cls-deity" onchange="_onChampionDeityChange(this.value)" style="${_selStyle}">
       <option value="">— 신격 선택 —</option>${opts}
     </select>
@@ -5303,10 +5303,10 @@ function _champSanctHtml() {
   const { d, allowed, deityOpts, causeReq, cause, hasCause } = _champSanctOptions();
   if (!d) return `<div style="font-size:10px;color:var(--text2);">성별화: 신격을 먼저 선택하세요.</div>`;
   const conflict = hasCause && causeReq.length && (!deityOpts.length || !causeReq.some(x => deityOpts.includes(x)));
-  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — 「${cause.name_ko}」 원인은 ${causeReq.map(lbl).join('·')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 원인을 고르세요.</div>`;
+  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — 「${cause.name_ko}」 대의는 ${causeReq.map(lbl).join('·')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 대의를 고르세요.</div>`;
   if (!deityOpts.length) return `<div style="font-size:10px;"><b>성별화:</b> 없음 (neither) <span style="color:var(--text2);">— 이 신격은 신성/불경이 없습니다</span></div>`;
   if (allowed.length === 1) {
-    const src = (hasCause && causeReq.length === 1) ? '원인이 요구' : '신격이 요구';
+    const src = (hasCause && causeReq.length === 1) ? '대의가 요구' : '신격이 요구';
     return `<div style="font-size:10px;"><b>성별화:</b> ${lbl(allowed[0])} <span style="color:var(--text2);">— ${src}(고정)</span></div>`;
   }
   const cur = _modalChoices.sanctification || '';
@@ -5383,7 +5383,7 @@ function _championBlessingControlHtml(saved) {
       <option value="">— 선택 —</option>
       ${_CHAMP_BLESSINGS.map(o => `<option value="${o.v}"${o.v === cur ? ' selected' : ''}>${o.label}</option>`).join('')}
     </select>`;
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:4px;">3레벨에 얻는 특성 — 축복 하나를 선택합니다(원인과 별개).</div>${sel}<div id="cls-blessing-info" style="margin-top:6px;">${cur ? _champBlessingBox(cur) : ''}</div>`;
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:4px;">3레벨에 얻는 특성 — 축복 하나를 선택합니다(대의와 별개).</div>${sel}<div id="cls-blessing-info" style="margin-top:6px;">${cur ? _champBlessingBox(cur) : ''}</div>`;
 }
 function _champBlessingBox(slug) {
   const b = _CHAMP_BLESSINGS.find(o => o.v === slug); if (!b) return '';

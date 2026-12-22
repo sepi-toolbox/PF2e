@@ -3,7 +3,7 @@
   {
    "slug": "bloodline-aberrant",
    "name_en": "Bloodline: Aberrant",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "tradition": "occult",
    "skills": [
     "intimidation",
@@ -433,7 +433,7 @@
   {
    "slug": "bloodline-draconic",
    "name_en": "Bloodline: Draconic",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "tradition": "variable",
    "skills": [
     "intimidation"
@@ -1160,7 +1160,7 @@
   {
    "slug": "bloodline-hag",
    "name_en": "Bloodline: Hag",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "tradition": "occult",
    "skills": [
     "deception",

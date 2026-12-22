@@ -1,0 +1,258 @@
+{
+ "abomination": {
+  "name_ko": "혐오",
+  "desc_ko": "주변 사람들에게 혐오와 공포를 심습니다."
+ },
+ "air": {
+  "name_ko": "공기",
+  "desc_ko": "바람과 날씨를 다룹니다."
+ },
+ "ambition": {
+  "name_ko": "야망",
+  "desc_ko": "경쟁자를 따라잡고 앞지르려 애씁니다."
+ },
+ "change": {
+  "name_ko": "변화",
+  "desc_ko": "물질과 형이상학적인 것을 다시 빚어냅니다."
+ },
+ "cities": {
+  "name_ko": "도시",
+  "desc_ko": "도시와 그곳에 사는 이들에게 힘을 미칩니다."
+ },
+ "cold": {
+  "name_ko": "추위",
+  "desc_ko": "얼음과 눈, 혹한을 다룹니다."
+ },
+ "confidence": {
+  "name_ko": "자신감",
+  "desc_ko": "두려움을 이겨 내고 당당함을 내보입니다."
+ },
+ "creation": {
+  "name_ko": "창조",
+  "desc_ko": "제작과 예술에 관한 신성한 힘을 지녔습니다."
+ },
+ "darkness": {
+  "name_ko": "어둠",
+  "desc_ko": "어둠 속에서 움직이며 빛을 앗아 갑니다."
+ },
+ "death": {
+  "name_ko": "죽음",
+  "desc_ko": "생명을 끝내고 언데드를 파괴합니다."
+ },
+ "decay": {
+  "name_ko": "부패",
+  "desc_ko": "물질을 상하게 하고 썩게 합니다."
+ },
+ "delirium": {
+  "name_ko": "섬망",
+  "desc_ko": "환각과 불안을 일으킵니다."
+ },
+ "destruction": {
+  "name_ko": "파괴",
+  "desc_ko": "신성한 파괴의 힘이 당신을 통해 흐릅니다."
+ },
+ "disorientation": {
+  "name_ko": "방향 상실",
+  "desc_ko": "적을 어리둥절하고 혼란스럽게 합니다."
+ },
+ "dragon": {
+  "name_ko": "용",
+  "desc_ko": "드래곤과 린놈을 비롯한 강력한 파충류 크리처의 힘을 끌어냅니다."
+ },
+ "dreams": {
+  "name_ko": "꿈",
+  "desc_ko": "꿈속으로 들어가 꿈을 조종합니다."
+ },
+ "dust": {
+  "name_ko": "먼지",
+  "desc_ko": "앞을 막는 것을 말리고 바스러뜨립니다."
+ },
+ "duty": {
+  "name_ko": "의무",
+  "desc_ko": "맹세를 지키고, 신이 맡긴 임무를 헌신적으로 수행합니다."
+ },
+ "earth": {
+  "name_ko": "대지",
+  "desc_ko": "흙과 돌을 다룹니다."
+ },
+ "family": {
+  "name_ko": "가족",
+  "desc_ko": "가족과 공동체를 더 잘 돕고 지킵니다."
+ },
+ "fate": {
+  "name_ko": "운명",
+  "desc_ko": "숨겨진 필연을 보고 이해합니다."
+ },
+ "fire": {
+  "name_ko": "화염",
+  "desc_ko": "불꽃을 다룹니다."
+ },
+ "freedom": {
+  "name_ko": "자유",
+  "desc_ko": "자신과 남을 족쇄와 속박에서 풀어 줍니다."
+ },
+ "glyph": {
+  "name_ko": "글리프",
+  "desc_ko": "글과 기호를 힘으로 부립니다."
+ },
+ "healing": {
+  "name_ko": "치유",
+  "desc_ko": "당신의 치유 마법은 특히 강력합니다."
+ },
+ "indulgence": {
+  "name_ko": "탐닉",
+  "desc_ko": "실컷 먹고 마시며, 지나치게 즐긴 뒤탈도 떨쳐 냅니다."
+ },
+ "introspection": {
+  "name_ko": "자기 성찰",
+  "desc_ko": "다른 이가 자신의 삶과 감정, 동기를 돌아보고 더 참된 자신이 되도록 이끕니다. 어렵고 때로는 고통스러운 과정입니다."
+ },
+ "knowledge": {
+  "name_ko": "지식",
+  "desc_ko": "신성한 통찰을 얻습니다."
+ },
+ "lightning": {
+  "name_ko": "번개",
+  "desc_ko": "전기와 천둥, 폭풍을 다룹니다."
+ },
+ "luck": {
+  "name_ko": "행운",
+  "desc_ko": "이상하리만치 운이 좋아 위험을 피해 갑니다."
+ },
+ "magic": {
+  "name_ko": "마법",
+  "desc_ko": "뜻밖의 일, 설명할 수 없는 일을 해냅니다."
+ },
+ "metal": {
+  "name_ko": "금속",
+  "desc_ko": "유연하게 변하는 금속을 다룹니다."
+ },
+ "might": {
+  "name_ko": "괴력",
+  "desc_ko": "신성한 힘이 육체의 힘을 북돋습니다."
+ },
+ "moon": {
+  "name_ko": "달",
+  "desc_ko": "달과 관련된 힘을 부립니다."
+ },
+ "naga": {
+  "name_ko": "나가",
+  "desc_ko": "뱀을 닮은 나가처럼, 한때 라비트라가 다스렸던 우주의 힘과 조화를 이룹니다."
+ },
+ "nature": {
+  "name_ko": "자연",
+  "desc_ko": "동물과 식물에게 힘을 미칩니다."
+ },
+ "nightmares": {
+  "name_ko": "악몽",
+  "desc_ko": "정신을 공포와 두려움으로 채웁니다."
+ },
+ "nothingness": {
+  "name_ko": "허무",
+  "desc_ko": "텅 빈 허무에서 힘을 끌어냅니다."
+ },
+ "pain": {
+  "name_ko": "고통",
+  "desc_ko": "거슬리는 자를 날카로운 고통으로 벌합니다."
+ },
+ "passion": {
+  "name_ko": "열정",
+  "desc_ko": "사랑이든 욕망이든 열정을 불러일으킵니다."
+ },
+ "perfection": {
+  "name_ko": "완벽함",
+  "desc_ko": "정신과 몸, 영혼을 완벽하게 갈고닦습니다."
+ },
+ "plague": {
+  "name_ko": "전염병",
+  "desc_ko": "질병과 역병을 무기처럼 휘두릅니다."
+ },
+ "protection": {
+  "name_ko": "보호",
+  "desc_ko": "자신과 남을 지킵니다."
+ },
+ "repose": {
+  "name_ko": "안식",
+  "desc_ko": "마음의 짐을 덜어 줍니다."
+ },
+ "secrecy": {
+  "name_ko": "비밀",
+  "desc_ko": "비밀을 지키고 드러나지 않게 합니다."
+ },
+ "sorrow": {
+  "name_ko": "슬픔",
+  "desc_ko": "우울과 슬픔에 고통스럽게 이어져 있습니다."
+ },
+ "soul": {
+  "name_ko": "영혼",
+  "desc_ko": "영적인 것을 힘으로 부립니다."
+ },
+ "star": {
+  "name_ko": "별",
+  "desc_ko": "별의 힘을 부립니다."
+ },
+ "sun": {
+  "name_ko": "태양",
+  "desc_ko": "태양과 다른 광원의 힘을 끌어내고 언데드를 벌합니다."
+ },
+ "swarm": {
+  "name_ko": "무리",
+  "desc_ko": "떼 지은 크리처를 다스립니다."
+ },
+ "time": {
+  "name_ko": "시간",
+  "desc_ko": "시간의 흐름을 다스립니다."
+ },
+ "toil": {
+  "name_ko": "근면",
+  "desc_ko": "쉬지 않고 일하며 무엇에도 가로막히지 않습니다."
+ },
+ "travel": {
+  "name_ko": "여행",
+  "desc_ko": "이동과 여정에 힘을 미칩니다."
+ },
+ "trickery": {
+  "name_ko": "속임수",
+  "desc_ko": "남을 속이고 장난을 칩니다."
+ },
+ "truth": {
+  "name_ko": "진실",
+  "desc_ko": "거짓을 꿰뚫고 진실을 찾아냅니다."
+ },
+ "tyranny": {
+  "name_ko": "폭정",
+  "desc_ko": "남을 지배하고 노예로 부리는 힘을 휘두릅니다."
+ },
+ "undeath": {
+  "name_ko": "언데드",
+  "desc_ko": "당신의 마법은 언데드와 밀접하게 이어져 있습니다."
+ },
+ "vigil": {
+  "name_ko": "철야",
+  "desc_ko": "오래전에 떠난 이들을 지켜보며 그들의 비밀을 지킵니다."
+ },
+ "void": {
+  "name_ko": "공허",
+  "desc_ko": "텅 빈 공허에서 힘을 끌어냅니다."
+ },
+ "water": {
+  "name_ko": "물",
+  "desc_ko": "물과 물이 고인 곳을 다룹니다."
+ },
+ "wealth": {
+  "name_ko": "부",
+  "desc_ko": "부와 교역, 보물에 힘을 미칩니다."
+ },
+ "wood": {
+  "name_ko": "나무",
+  "desc_ko": "굽힐 줄 모르는 나무의 힘을 부립니다."
+ },
+ "wyrmkin": {
+  "name_ko": "용족",
+  "desc_ko": "드래곤과 린놈을 비롯한 강력한 파충류 크리처의 힘을 끌어냅니다."
+ },
+ "zeal": {
+  "name_ko": "열성",
+  "desc_ko": "마음속의 불길이 전투 솜씨를 끌어올립니다."
+ }
+}

@@ -33,7 +33,7 @@
     },
     {
      "slug": "occult-spellcasting",
-     "name_ko": "오컬트 주문 시전",
+     "name_ko": "오컬트 주문시전",
      "name_en": "Occult Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -503,7 +503,7 @@
    "features": [
     {
      "slug": "greater-performers-heart",
-     "name_ko": "큰 연주자의 심장",
+     "name_ko": "상급 연주자의 심장",
      "name_en": "Greater Performer's Heart",
      "kind": "feature",
      "rules_n": 2,
@@ -557,7 +557,7 @@
    "features": [
     {
      "slug": "magnum-opus",
-     "name_ko": "마기스터리 주문",
+     "name_ko": "필생의 역작",
      "name_en": "Magnum Opus",
      "kind": "feature",
      "rules_n": 0,
@@ -630,7 +630,7 @@
     },
     {
      "slug": "deity-cleric",
-     "name_ko": "신성(클레릭)",
+     "name_ko": "신격 (클레릭)",
      "name_en": "Deity (Cleric)",
      "kind": "choice",
      "rules_n": 7,
@@ -666,7 +666,7 @@
     },
     {
      "slug": "cleric-spellcasting",
-     "name_ko": "클레릭 주문 시전",
+     "name_ko": "클레릭 주문시전",
      "name_en": "Cleric Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -821,7 +821,7 @@
    "features": [
     {
      "slug": "third-doctrine",
-     "name_ko": "제3 교리",
+     "name_ko": "세 번째 교리",
      "name_en": "Third Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -935,7 +935,7 @@
     },
     {
      "slug": "fourth-doctrine",
-     "name_ko": "제4 교리",
+     "name_ko": "네 번째 교리",
      "name_en": "Fourth Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -1051,7 +1051,7 @@
    "features": [
     {
      "slug": "fifth-doctrine",
-     "name_ko": "제5 교리",
+     "name_ko": "다섯 번째 교리",
      "name_en": "Fifth Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -1229,7 +1229,7 @@
     },
     {
      "slug": "druid-spellcasting",
-     "name_ko": "드루이드 주문 시전",
+     "name_ko": "드루이드 주문시전",
      "name_en": "Druid Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -1255,7 +1255,7 @@
     },
     {
      "slug": "anathema-druid",
-     "name_ko": "저주 (드루이드)",
+     "name_ko": "금기 (드루이드)",
      "name_en": "Anathema (Druid)",
      "kind": "feature",
      "rules_n": 0,
@@ -1528,7 +1528,7 @@
     },
     {
      "slug": "wild-willpower",
-     "name_ko": "야생 의지력",
+     "name_ko": "야생의 의지력",
      "name_en": "Wild Willpower",
      "kind": "feature",
      "rules_n": 1,
@@ -1986,7 +1986,7 @@
     },
     {
      "slug": "battlefield-surveyor",
-     "name_ko": "전장 측량",
+     "name_ko": "전장을 살피는 눈",
      "name_en": "Battlefield Surveyor",
      "kind": "feature",
      "rules_n": 1,
@@ -2235,7 +2235,7 @@
     },
     {
      "slug": "tempered-reflexes",
-     "name_ko": "번뜩이는 반사",
+     "name_ko": "단련된 반사",
      "name_en": "Tempered Reflexes",
      "kind": "feature",
      "rules_n": 1,
@@ -2600,7 +2600,7 @@
     },
     {
      "slug": "natural-reflexes",
-     "name_ko": "타고난 반사 신경",
+     "name_ko": "타고난 반사",
      "name_en": "Natural Reflexes",
      "kind": "feature",
      "rules_n": 2,
@@ -2664,7 +2664,7 @@
     },
     {
      "slug": "natures-edge",
-     "name_ko": "자연의 끝",
+     "name_ko": "자연의 이점",
      "name_en": "Nature's Edge",
      "kind": "feature",
      "rules_n": 0,
@@ -2847,7 +2847,7 @@
     },
     {
      "slug": "greater-natural-reflexes",
-     "name_ko": "고급 자연 반사 신경",
+     "name_ko": "상급 타고난 반사",
      "name_en": "Greater Natural Reflexes",
      "kind": "feature",
      "rules_n": 2,
@@ -3157,7 +3157,7 @@
    "features": [
     {
      "slug": "weapon-tricks",
-     "name_ko": "무기 속임수",
+     "name_ko": "무기 재간",
      "name_en": "Weapon Tricks",
      "kind": "feature",
      "rules_n": 1,
@@ -3433,7 +3433,7 @@
     },
     {
      "slug": "master-tricks",
-     "name_ko": "달인 속임수",
+     "name_ko": "달인의 재간",
      "name_en": "Master Tricks",
      "kind": "feature",
      "rules_n": 0,
@@ -4918,7 +4918,7 @@
    "features": [
     {
      "slug": "furious-footfalls",
-     "name_ko": "격노의 발걸음",
+     "name_ko": "격분한 발걸음",
      "name_en": "Furious Footfalls",
      "kind": "feature",
      "rules_n": 2,
@@ -5205,7 +5205,7 @@
    "features": [
     {
      "slug": "greater-juggernaut",
-     "name_ko": "그레이터 저거너트",
+     "name_ko": "상급 저거너트",
      "name_en": "Greater Juggernaut",
      "kind": "feature",
      "rules_n": 2,
@@ -5462,7 +5462,7 @@
    "features": [
     {
      "slug": "cause",
-     "name_ko": "원인",
+     "name_ko": "대의",
      "name_en": "Cause",
      "kind": "subclass",
      "rules_n": 2,
@@ -5473,7 +5473,7 @@
     },
     {
      "slug": "deity-champion",
-     "name_ko": "신성(챔피언)",
+     "name_ko": "신격 (챔피언)",
      "name_en": "Deity (Champion)",
      "kind": "choice",
      "rules_n": 7,
@@ -5734,7 +5734,7 @@
    "features": [
     {
      "slug": "relentless-reaction",
-     "name_ko": "끈질긴 반격",
+     "name_ko": "끈질긴 반응",
      "name_en": "Relentless Reaction",
      "kind": "feature",
      "rules_n": 5,
@@ -5766,7 +5766,7 @@
     },
     {
      "slug": "champion-expertise",
-     "name_ko": "챔피언 전문성",
+     "name_ko": "챔피언 전문가",
      "name_en": "Champion Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -6016,7 +6016,7 @@
     },
     {
      "slug": "champion-mastery",
-     "name_ko": "챔피언 숙련",
+     "name_ko": "챔피언 달인",
      "name_en": "Champion Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -6180,7 +6180,7 @@
    "features": [
     {
      "slug": "incredible-movement",
-     "name_ko": "놀라운 이동력",
+     "name_ko": "놀라운 이동 속도",
      "name_en": "Incredible Movement",
      "kind": "feature",
      "rules_n": 1,
@@ -6244,7 +6244,7 @@
    "features": [
     {
      "slug": "expert-strikes",
-     "name_ko": "전문적인 공격",
+     "name_ko": "전문가의 공격",
      "name_en": "Expert Strikes",
      "kind": "feature",
      "rules_n": 1,
@@ -6373,7 +6373,7 @@
    "features": [
     {
      "slug": "metal-strikes",
-     "name_ko": "금속의 타격",
+     "name_ko": "금속 타격",
      "name_en": "Metal Strikes",
      "kind": "feature",
      "rules_n": 4,
@@ -6386,7 +6386,7 @@
     },
     {
      "slug": "monk-expertise",
-     "name_ko": "몽크 숙련도",
+     "name_ko": "몽크 전문가",
      "name_en": "Monk Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -6439,7 +6439,7 @@
    "features": [
     {
      "slug": "second-path-to-perfection",
-     "name_ko": "두 번째 완벽의 길",
+     "name_ko": "완벽을 향한 두 번째 길",
      "name_en": "Second Path to Perfection",
      "kind": "choice",
      "rules_n": 4,
@@ -6503,7 +6503,7 @@
     },
     {
      "slug": "graceful-mastery",
-     "name_ko": "우아한 숙련",
+     "name_ko": "우아한 달인",
      "name_en": "Graceful Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -6554,7 +6554,7 @@
    "features": [
     {
      "slug": "third-path-to-perfection",
-     "name_ko": "제3의 완성의 길",
+     "name_ko": "완벽을 향한 세 번째 길",
      "name_en": "Third Path to Perfection",
      "kind": "choice",
      "rules_n": 6,
@@ -6622,7 +6622,7 @@
    "features": [
     {
      "slug": "adamantine-strikes",
-     "name_ko": "강철 같은 공격",
+     "name_ko": "아다만틴 타격",
      "name_en": "Adamantine Strikes",
      "kind": "feature",
      "rules_n": 2,
@@ -6911,7 +6911,7 @@
    "features": [
     {
      "slug": "alchemical-weapon-expertise",
-     "name_ko": "연금술 무기 숙련",
+     "name_ko": "연금술 무기 전문가",
      "name_en": "Alchemical Weapon Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -6972,7 +6972,7 @@
    "features": [
     {
      "slug": "alchemical-expertise",
-     "name_ko": "연금술 전문성",
+     "name_ko": "연금술 전문가",
      "name_en": "Alchemical Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -7102,7 +7102,7 @@
    "features": [
     {
      "slug": "greater-field-discovery",
-     "name_ko": "고급 분야 발견",
+     "name_ko": "상급 분야 발견",
      "name_en": "Greater Field Discovery",
      "kind": "feature",
      "rules_n": 1,
@@ -7175,7 +7175,7 @@
    "features": [
     {
      "slug": "alchemical-weapon-mastery",
-     "name_ko": "연금술 무기 숙련",
+     "name_ko": "연금술 무기 달인",
      "name_en": "Alchemical Weapon Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -7185,7 +7185,7 @@
     },
     {
      "slug": "explosion-dodger",
-     "name_ko": "폭발 회피자",
+     "name_ko": "폭발 피하기",
      "name_en": "Explosion Dodger",
      "kind": "feature",
      "rules_n": 1,
@@ -7238,7 +7238,7 @@
    "features": [
     {
      "slug": "alchemical-mastery",
-     "name_ko": "연금술 숙련",
+     "name_ko": "연금술 달인",
      "name_en": "Alchemical Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -7362,7 +7362,7 @@
     },
     {
      "slug": "sorcerer-spellcasting",
-     "name_ko": "소서러 주문 시전",
+     "name_ko": "소서러 주문시전",
      "name_en": "Sorcerer Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -7370,7 +7370,7 @@
     },
     {
      "slug": "sorcerous-potency",
-     "name_ko": "소서러적 잠재력",
+     "name_ko": "소서러의 위력",
      "name_en": "Sorcerous Potency",
      "kind": "feature",
      "rules_n": 2,
@@ -7834,7 +7834,7 @@
    "features": [
     {
      "slug": "majestic-will",
-     "name_ko": "위엄의 의지",
+     "name_ko": "위엄 있는 의지",
      "name_en": "Majestic Will",
      "kind": "feature",
      "rules_n": 1,
@@ -7968,7 +7968,7 @@
     },
     {
      "slug": "oracular-curse",
-     "name_ko": "예언의 저주",
+     "name_ko": "오라클의 저주",
      "name_en": "Oracular Curse",
      "kind": "feature",
      "rules_n": 1,
@@ -7978,7 +7978,7 @@
     },
     {
      "slug": "oracle-spellcasting",
-     "name_ko": "오라클의 주문 시전",
+     "name_ko": "오라클 주문시전",
      "name_en": "Oracle Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -8272,7 +8272,7 @@
     },
     {
      "slug": "oracular-senses",
-     "name_ko": "예언자의 감각",
+     "name_ko": "오라클의 감각",
      "name_en": "Oracular Senses",
      "kind": "feature",
      "rules_n": 0,
@@ -8280,7 +8280,7 @@
     },
     {
      "slug": "major-curse",
-     "name_ko": "주요 저주",
+     "name_ko": "깊어진 저주",
      "name_en": "Major Curse",
      "kind": "feature",
      "rules_n": 0,
@@ -8351,7 +8351,7 @@
     },
     {
      "slug": "premonition-reflexes",
-     "name_ko": "예감 반사 신경",
+     "name_ko": "예감 반사",
      "name_en": "Premonition Reflexes",
      "kind": "feature",
      "rules_n": 0,
@@ -8456,7 +8456,7 @@
    "features": [
     {
      "slug": "greater-mysterious-resolve",
-     "name_ko": "고급 신비한 결의",
+     "name_ko": "상급 신비한 결의",
      "name_en": "Greater Mysterious Resolve",
      "kind": "feature",
      "rules_n": 2,
@@ -8518,7 +8518,7 @@
    "features": [
     {
      "slug": "oracular-clarity",
-     "name_ko": "예언적 명료함",
+     "name_ko": "오라클의 통찰",
      "name_en": "Oracular Clarity",
      "kind": "feature",
      "rules_n": 0,
@@ -8580,7 +8580,7 @@
    "features": [
     {
      "slug": "swashbucklers-style",
-     "name_ko": "스워시버클러 스타일",
+     "name_ko": "스워시버클러의 스타일",
      "name_en": "Swashbuckler's Style",
      "kind": "subclass",
      "rules_n": 2,
@@ -8602,7 +8602,7 @@
     },
     {
      "slug": "confident-finisher",
-     "name_ko": "자신감 넘치는 마무리",
+     "name_ko": "자신만만한 마무리",
      "name_en": "Confident Finisher",
      "kind": "feature",
      "rules_n": 1,
@@ -8831,7 +8831,7 @@
     },
     {
      "slug": "confident-evasion",
-     "name_ko": "자신감 있는 회피",
+     "name_ko": "자신만만한 회피",
      "name_en": "Confident Evasion",
      "kind": "feature",
      "rules_n": 1,
@@ -8884,7 +8884,7 @@
    "features": [
     {
      "slug": "exemplary-finisher",
-     "name_ko": "모범적인 마무리",
+     "name_ko": "본때 있는 마무리",
      "name_en": "Exemplary Finisher",
      "kind": "feature",
      "rules_n": 0,
@@ -8956,7 +8956,7 @@
     },
     {
      "slug": "continuous-flair",
-     "name_ko": "지속적 기품",
+     "name_ko": "끊이지 않는 멋",
      "name_en": "Continuous Flair",
      "kind": "feature",
      "rules_n": 0,
@@ -9087,7 +9087,7 @@
     },
     {
      "slug": "keen-flair",
-     "name_ko": "예리한 감각",
+     "name_ko": "날카로운 멋",
      "name_en": "Keen Flair",
      "kind": "feature",
      "rules_n": 1,
@@ -9339,7 +9339,7 @@
    "features": [
     {
      "slug": "skillful-lessons",
-     "name_ko": "숙련된 교훈",
+     "name_ko": "솜씨를 키우는 배움",
      "name_en": "Skillful Lessons",
      "kind": "feature",
      "rules_n": 0,
@@ -9522,7 +9522,7 @@
    "features": [
     {
      "slug": "investigator-expertise",
-     "name_ko": "수사 전문가",
+     "name_ko": "조사자 전문가",
      "name_en": "Investigator Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -9597,7 +9597,7 @@
     },
     {
      "slug": "deductive-improvisation",
-     "name_ko": "추리적 즉흥성",
+     "name_ko": "추리로 메우는 솜씨",
      "name_en": "Deductive Improvisation",
      "kind": "feature",
      "rules_n": 0,
@@ -9725,7 +9725,7 @@
     },
     {
      "slug": "savvy-reflexes",
-     "name_ko": "날카로운 반사 신경",
+     "name_ko": "노련한 반사",
      "name_en": "Savvy Reflexes",
      "kind": "feature",
      "rules_n": 1,
@@ -9778,7 +9778,7 @@
    "features": [
     {
      "slug": "greater-dogged-will",
-     "name_ko": "위대한 끈질긴 의지",
+     "name_ko": "상급 끈질긴 의지",
      "name_en": "Greater Dogged Will",
      "kind": "feature",
      "rules_n": 2,
@@ -9840,7 +9840,7 @@
     },
     {
      "slug": "master-detective",
-     "name_ko": "마스터 탐정",
+     "name_ko": "명탐정",
      "name_en": "Master Detective",
      "kind": "feature",
      "rules_n": 0,
