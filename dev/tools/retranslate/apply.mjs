@@ -11,7 +11,7 @@ const link = t => t.replace(/\{([a-z]):([a-z0-9-]+)(?:\|(\d+))?\}/g, (m, c, s, n
 const L = s => [...new Set([...s.matchAll(/@link\[([^\]]+)\]/g)].map(m => m[1]))].sort();
 const WN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, once: 1, twice: 2, half: 2, quarter: 4, first: 1, second: 2, third: 3, single: 1, both: 2, a: 1, an: 1, double: 2, each: 1 };
 const num = s => new Set((s.replace(/@UUID\[[^\]]*\]|@link\[[^\]]*\]|<[^>]+>/g, '').match(/\d+/g) || []));
-const raw = fs.readFileSync(fp, 'utf8'), nl = raw.endsWith('\n') ? '\n' : '', j = JSON.parse(raw); if (JSON.stringify(j) + nl !== raw) throw 'format';
+const raw = fs.readFileSync(fp, 'utf8'), nl = raw.endsWith('\n') ? '\n' : '', j = JSON.parse(raw), ind = [undefined, 1, 2].find(k => JSON.stringify(j, null, k) + nl === raw); if (ind === undefined && JSON.stringify(j) + nl !== raw) throw 'format';
 const by = Object.fromEntries(j.map(d => [d._id, d])), same = {}; for (const d of j) (same[d._desc_en] ||= []).push(d);
 let n = 0, m = 0, ren = [];
 for (const s of fs.readFileSync(KO, 'utf8').split(/^#(?=\w{16}\b)/m).slice(1)) {
@@ -24,4 +24,4 @@ for (const s of fs.readFileSync(KO, 'utf8').split(/^#(?=\w{16}\b)/m).slice(1)) {
   for (const t of same[d._desc_en]) { t._desc_ko = h; m++; } n++;
   if (nm && nm !== d.name_ko) { ren.push(`${d.name_en}: ${d.name_ko} → ${nm}`); const old = d.name_ko; for (const t of same[d._desc_en]) if (t.name_en === d.name_en) t.name_ko = nm; }
 }
-console.log(`적용 ${n} (같은 원문 포함 ${m})`); if (ren.length) console.log(ren.join('\n')); if (w) fs.writeFileSync(fp, JSON.stringify(j) + nl);
+console.log(`적용 ${n} (같은 원문 포함 ${m})`); if (ren.length) console.log(ren.join('\n')); if (w) fs.writeFileSync(fp, JSON.stringify(j, null, ind) + nl);

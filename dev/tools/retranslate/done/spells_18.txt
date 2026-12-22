@@ -1,0 +1,123 @@
+#ckUOoqOM7Kg7VqxB
+자신이 섬기는 신의 화신으로 변신해 거대형 전투 형태가 됩니다. 이 전투 형태에는 손이 있어 조작 행동을 할 수 있습니다. 주문을 해제할 수 있습니다. 어느 신의 전투 형태든 다음 수치와 능력을 얻습니다.
+<ul>
+<li>AC = 25 + 자신의 레벨. 갑옷의 판정 페널티와 이동 속도 감소는 무시합니다.</li>
+<li>임시 HP 30.</li>
+<li>암시야.</li>
+<li>신의 전투 형태에 나온 공격 하나 이상. {a:strike} 행동은 이 공격으로만 할 수 있습니다. 이 공격에 숙련된 것으로 치며, 명중 수정치는 +33이고 피해는 아래에 나온 대로입니다. 근접 공격은 교묘함 특성이 없는 한 근력 기반이고({c:enfeebled} 상태 등에 적용됩니다), 원거리 공격은 모두 민첩 기반입니다.</li>
+<li>운동 수정치 +35. 자신의 수정치가 더 높으면 그것을 씁니다.</li>
+</ul>
+---
+섬기는 신에 따라 다음 능력도 얻습니다. 이동 속도 뒤에 「비행」만 적힌 것은 비행 속도가 그와 같다는 뜻입니다.
+<ul>
+<li><strong>아바다르</strong><ul><li>이동 속도 50피트, 굴착 속도 30피트, {c:immobilized} 상태에 면역</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 크로스보우(거리 증가 120피트, 재장전 1), <strong>피해</strong> 6d10+3 관통</li></ul></li>
+<li><strong>아차에케크</strong><ul><li>이동 속도 70피트, 등반 속도 50피트, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 사마귀 발톱(기민, 역회전, 교묘함, 도달 거리 15피트, 다용도 관통), <strong>피해</strong> 6d8+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 가시 세례(사거리 60피트), <strong>피해</strong> 6d6+3 관통</li></ul></li>
+<li><strong>아스모데우스</strong><ul><li>이동 속도 70피트, 비행</li><li><strong>근접</strong> <span class="action-glyph">a</span> 메이스(도달 거리 15피트), <strong>피해</strong> 6d10+6 타격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 지옥불(사거리 120피트), <strong>피해</strong> 6d6+3 화염</li></ul></li>
+<li><strong>칼리스트리아</strong><ul><li>이동 속도 30피트, 비행 속도 70피트</li><li><strong>근접</strong> <span class="action-glyph">a</span> 채찍(무장 해제, 교묘함, 비살상, 도달 거리 20피트), <strong>피해</strong> 6d4+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 음미하는 독침(사거리 60피트), <strong>피해</strong> 6d6+3 독</li></ul></li>
+<li><strong>케이든 케일런</strong><ul><li>이동 속도 70피트, 비행, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 레이피어(치명적 3d8, 도달 거리 15피트), <strong>피해</strong> 6d6+6 관통</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 에일 끼얹기(사거리 120피트), <strong>피해</strong> 6d6+3 독</li></ul></li>
+<li><strong>데스나</strong><ul><li>이동 속도 30피트, 비행 속도 70피트</li><li><strong>근접</strong> <span class="action-glyph">a</span> 스타나이프(기민, 치명적 3d4, 교묘함, 도달 거리 15피트, 은, 투척 60피트), <strong>피해</strong> 6d4+6 관통</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 달빛 줄기(사거리 120피트, 은), <strong>피해</strong> 6d6+3 화염</li></ul></li>
+<li><strong>에라스틸</strong><ul><li>이동 속도 70피트, 비행, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 롱보우(치명적 3d8, 거리 증가 150피트), <strong>피해</strong> 6d8+3 관통</li></ul></li>
+<li><strong>고룸</strong><ul><li>이동 속도 70피트, {c:immobilized} 상태에 면역</li><li><strong>근접</strong> <span class="action-glyph">a</span> 그레이트소드(다용도 관통, 도달 거리 15피트), <strong>피해</strong> 6d12+6 참격</li></ul></li>
+<li><strong>고즈레</strong><ul><li>지상 이동 속도 없음, 비행 속도 70피트, 수영 속도 70피트, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 파도(도달 거리 15피트, 밀기, 투척 20피트), <strong>피해</strong> 6d8+6 타격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 바람(다용도 전기, 사거리 120피트), <strong>피해</strong> 6d6+3 타격</li></ul></li>
+<li><strong>이오메데</strong><ul><li>이동 속도 70피트, 비행, 방패(경도 15, 피해를 받지 않음)</li><li><strong>근접</strong> <span class="action-glyph">a</span> 롱소드(다용도 관통, 도달 거리 15피트), <strong>피해</strong> 6d8+6 참격</li></ul></li>
+<li><strong>이로리</strong><ul><li>이동 속도 80피트, 비행</li><li><strong>근접</strong> <span class="action-glyph">a</span> 거침없는 일격(기민, 다용도 관통 또는 참격, 교묘함, 도달 거리 15피트), <strong>피해</strong> 6d8+6 타격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 바람 치기(사거리 60피트), <strong>피해</strong> 6d4+6 타격</li></ul></li>
+<li><strong>라마슈투</strong><ul><li>이동 속도 30피트, 비행 속도 70피트</li><li><strong>근접</strong> <span class="action-glyph">a</span> 펄션(강압, 도달 거리 15피트), <strong>피해</strong> 6d10+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 라마슈투의 물(사거리 120피트), <strong>피해</strong> 6d6+3 독</li></ul></li>
+<li><strong>네티스</strong><ul><li>이동 속도 70피트, 비행</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 날것의 마법(사거리 120피트, 다용도 한랭, 전기 또는 화염), <strong>피해</strong> 6d6 역장</li></ul></li>
+<li><strong>노르고르버</strong><ul><li>이동 속도 70피트, 비행, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 쇼트소드(기민, 교묘함, 다용도 참격, 도달 거리 15피트), <strong>피해</strong> 6d6+6 관통</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 검은 손가락 던지기(사거리 120피트), <strong>피해</strong> 6d6+3 독</li></ul></li>
+<li><strong>파라스마</strong><ul><li>이동 속도 70피트, 비행</li><li><strong>근접</strong> <span class="action-glyph">a</span> 대거(기민, 교묘함, 도달 거리 15피트, 투척 40피트), <strong>피해</strong> 6d6+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 나선의 폭발(사거리 120피트, 언데드에게만 피해), <strong>피해</strong> 6d8+3 활력</li></ul></li>
+<li><strong>로바구그</strong><ul><li>이동 속도 50피트, 굴착 속도 30피트, {c:immobilized} 상태에 면역</li><li><strong>근접</strong> <span class="action-glyph">a</span> 턱(도달 거리 15피트), <strong>피해</strong> 6d12+6 관통</li><li><strong>근접</strong> <span class="action-glyph">a</span> 다리(기민, 다용도 관통, 도달 거리 15피트), <strong>피해</strong> 6d8+6 타격</li></ul></li>
+<li><strong>사렌래</strong><ul><li>이동 속도 30피트, 비행 속도 70피트</li><li><strong>근접</strong> <span class="action-glyph">a</span> 시미터(강압, 비살상, 도달 거리 15피트), <strong>피해</strong> 6d6+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 꺼지지 않는 불(비살상, 사거리 120피트), <strong>피해</strong> 6d6+3 화염</li></ul></li>
+<li><strong>셸린</strong><ul><li>이동 속도 70피트, 비행, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 글레이브(치명적 3d8, 비살상, 도달 거리 20피트), <strong>피해</strong> 6d8+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 내면의 아름다움의 선율(비살상, 사거리 120피트), <strong>피해</strong> 6d6+3 음파</li></ul></li>
+<li><strong>토라그</strong><ul><li>이동 속도 50피트, 굴착 속도 30피트, {c:immobilized} 상태에 면역, 방패(경도 15, 피해를 받지 않음)</li><li><strong>근접</strong> <span class="action-glyph">a</span> 워해머(도달 거리 15피트, 밀기), <strong>피해</strong> 6d8+6 타격</li></ul></li>
+<li><strong>우르가토아</strong><ul><li>이동 속도 70피트, 비행</li><li><strong>근접</strong> <span class="action-glyph">a</span> 사이드(치명적 3d10, 넘어뜨리기, 도달 거리 15피트), <strong>피해</strong> 6d10+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 창백한 역병(사거리 120피트), <strong>피해</strong> 6d6+3 공허</li></ul></li>
+<li><strong>존-쿠톤</strong><ul><li>이동 속도 70피트, 비행, 어려운 지형과 매우 어려운 지형 무시</li><li><strong>근접</strong> <span class="action-glyph">a</span> 스파이크 체인(무장 해제, 넘어뜨리기, 도달 거리 15피트), <strong>피해</strong> 6d8+6 참격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 한밤의 고통(정신, 비살상, 사거리 120피트), <strong>피해</strong> 6d6+3 정신</li></ul></li>
+</ul>
+#wLIvH0AT1u7oa64N
+세상을 끝내는 대재앙들의 상상도 못 할 힘을 불러, 그 조각을 하나씩 떼어 내 끔찍하게 강력한 공격으로 합칩니다. 범위 안의 모든 크리처에게 다음 효과가 쏟아집니다. 피해를 정할 때 크리처들의 저항을 10 낮게 칩니다. 크리처는 각자 기본 반사 내성을 한 번만 하고, 그 결과를 모든 피해에 적용합니다.
+<ul>
+<li>살을 녹이는 산성비가 산성 피해 3d10을 줍니다.</li>
+<li>포효하는 지진이 땅 위의 크리처를 뒤흔들고 두들겨 타격 피해 3d10을 줍니다.</li>
+<li>얼어붙는 돌풍이 한랭 피해 3d10을 줍니다.</li>
+<li>엄청난 번개가 범위를 후려쳐 전기 피해 3d10을 줍니다.</li>
+<li>몰아치는 바람이 하늘을 휘저어, 범위 안에서 비행 중인 크리처에게 타격 피해 3d10을 줍니다.</li>
+<li>순식간에 밀려온 해일이 범위 안의 크리처를 휩쓸어, 물 특성이 있는 타격 피해 3d10을 줍니다(범위 안에서 수영 중인 크리처에게는 두 배).</li>
+<li>거대한 들불이 갑자기 타올라 화염 피해 3d10을 줍니다.</li>
+</ul>
+#6s0UW4bujggma9TC
+대상들이 믿게 할 문장을 하나 고릅니다. 「용이 머리 위를 맴돌며 나를 죽이려 한다」처럼 좁은 것이어도, 「모든 인간형 크리처는 변장한 괴물이다」처럼 넓은 것이어도, 「더 착하게 살지 않으면 사후에 벌을 받을 것이다」처럼 관념적인 것이어도 됩니다. 이 「진실」에 어떻게 반응하고 어떻게 행동이 바뀌는지는 대상들이 겪어 온 일에 따라 달라집니다. 문장 때문에 지각하는 것이 바뀌면, 대상들은 갑자기 깨달은 것으로 여깁니다. 효과는 대상의 의지 내성에 따라 달라집니다. 대상이 이미 이 주문의 영향을 받고 있다면, 당신의 주문은 그것을 상쇄하려 합니다. 상쇄 판정에 실패하면 대상의 내성 결과는 성공보다 나빠지지 않습니다.
+---
+*대성공* 대상은 문장을 믿지 않고, 당신이 속이려 했다는 것을 압니다.
+*성공* 대상은 문장을 믿지 않지만, 당신이 속이려 했다는 것은 알아차리지 못합니다.
+*실패* 대상은 1주일 동안 문장을 믿습니다.
+*대실패* 대상은 지속 시간 제한 없이 문장을 믿습니다.
+#lyJDBD9OFW11vLyT
+기쁨이나 슬픔으로 대상이 죽을 만큼 완벽한 음악을 연주합니다. 대상이 된 크리처는 1분 동안 일시적으로 면역이 됩니다. 효과는 대상의 레벨과 현재 HP에 따라 달라집니다.
+*16레벨 이하* 대상은 즉시 죽습니다.
+*17레벨* 대상의 HP가 50 이하라면 즉시 죽습니다. 아니라면 HP가 0이 되고 {c:dying|1} 상태가 됩니다.
+*18레벨 이상* 대상은 피해를 50 받습니다. 이 피해로 HP가 0이 되면 즉시 죽습니다.
+#1dsahW4g1ggXtypx
+자신을 뺀 모든 것의 시간을 잠시 멈춥니다. 다른 이들에게는 한순간도 지나지 않은 사이에 여러 행동을 할 수 있습니다. 시전한 직후, 최대 3개씩 묶은 행동을 3묶음, 모두 9개까지 할 수 있습니다.
+행동 한 묶음이 끝날 때마다 1라운드가 지나지만, 당신과, 당신을 대상으로 하거나 당신에게 영향을 주는 효과, 시간이 멈춘 동안 당신이 만든 효과에게만 그렇습니다. 다른 모든 크리처와 물체는 당신의 공격에 해를 입지 않으며, 무엇으로도 이들을 대상으로 삼거나 영향을 줄 수 없습니다.
+행동을 마치면 나머지 세상의 시간이 다시 흐르기 시작합니다. {s:wall-of-fire} 주문처럼 이 주문이 끝난 뒤에도 이어지는 효과를 만들었다면 그때부터 다른 이들에게 영향을 주지만, 주문을 처음 시전할 때만 일어나는 효과는 일어나지 않습니다.
+#U13bC0tNgrlHoeTK
+다른 세계로 통하는 틈을 찢어, 크리처가 어느 방향으로든 지나다닐 수 있는 차원문을 만듭니다. 차원문은 수직으로 선 원 모양이고 반경은 40피트입니다. 목적지가 그 세계의 어디에 있고 어떻게 생겼는지 분명히 안다면, 차원문은 목적지 세계에서 당신이 고른 곳에 나타납니다. 신이나 그만큼 강력한 존재의 영역 안팎으로 차원문을 만들려 하면, 그 존재가 차원문이 생기지 못하게 막을 수 있습니다.
+#uGXWkR2h8q9MRzEM 영웅의 항거
+*발동 조건* 공격 때문에 당신의 HP가 0이 되려 합니다.
+---
+항거의 외침과 함께 치유의 힘이 솟구칩니다. 공격의 피해를 적용하기 직전에 HP를 6d8+20 회복합니다. 이 회복으로 HP가 0이 되지 않는다면 {c:unconscious}이나 {c:dying} 상태가 되지 않습니다. 어느 쪽이든 죽음을 속이는 것은 어려운 일이라, {a:refocus} 활동을 하거나 일일 준비를 할 때까지 이 주문을 다시 쓸 수 없습니다. 죽음 특성이 있는 효과나, {s:disintegrate} 주문처럼 유해를 남기지 않는 효과에는 쓸 수 없습니다.
+#UG0SmRYSdbrx2rTA
+자신을 인과에서 끊어 냅니다. 지속 시간 동안 당신을 해치는 모든 효과와 피해에 면역이 됩니다. 단, 아티팩트나 신의 힘, 그만큼 강력한 원천에서 나온 효과는 예외입니다. 받아들이고 싶은 효과는 골라서 받을 수 있습니다.
+#AuIiqc7jjiy1GZ75 구현
+마법의 근본에서 비밀을 자아내, 거의 한계가 없는 힘으로 빚습니다. 이 주문을 시전한 전통의 9랭크 이하 주문 하나나, 아무 전통의 7랭크 이하 주문 하나를 그대로 재현합니다. 보통 희귀도가 일반이거나 접근할 수 있는 주문만 고를 수 있지만, GM이 더 넓게 허락할 수도 있습니다.
+#ZXwxs5tRjEGrjAJT
+세계의 원시적인 힘이 몸을 타고 흐릅니다. 자연의 화신인 녹색 인간이나 카이주로 변신합니다. 전투 형태는 녹색 인간이라면 중형, 카이주라면 초대형(30피트×30피트 공간)입니다. 이 형태인 동안 녹색 인간이라면 식물 특성을, 카이주라면 야수 특성을 얻습니다. 주문을 해제할 수 있습니다. 어떤 전투 형태를 고르든 다음 수치와 능력을 얻습니다.
+<ul>
+<li>AC = 25 + 자신의 레벨. 갑옷의 판정 페널티와 이동 속도 감소는 무시합니다.</li>
+<li>임시 HP 30.</li>
+<li>암시야.</li>
+<li>고른 전투 형태의 공격 하나 이상. 타격은 이 공격으로만 할 수 있습니다. 이 공격에 숙련된 것으로 치며, 명중 수정치는 +34이고 피해는 아래에 나온 대로입니다. 이 공격은 근력 기반입니다({c:enfeebled} 상태 등에 적용됩니다). 자신의 비무장 공격 명중 수정치가 더 높다면 그것을 쓸 수 있습니다.</li>
+<li>운동 수정치 +36. 자신의 수정치가 더 높으면 그것을 씁니다.</li>
+</ul>
+고른 화신에 따라 다음 능력을 얻습니다.
+<ul>
+<li><strong>녹색 인간</strong><ul><li>이동 속도 40피트, 등반 속도 40피트</li><li><strong>근접</strong> <span class="action-glyph">a</span> 덩굴(도달 거리 30피트, 다용도 관통), <strong>피해</strong> 6d8+12 타격</li><li><strong>원거리</strong> <span class="action-glyph">a</span> 가시(사거리 100피트), <strong>피해</strong> 6d6+6 관통</li><li><strong>녹색 손길</strong> (오라, 원시) 60피트. 식물이 아닌 적은 당신의 주문 DC에 대한 인내 내성에 성공해야 하며, 실패하면 1라운드 동안 {c:clumsy|1} 상태(대실패하면 {c:clumsy|2} 상태)가 됩니다.</li></ul></li>
+<li><strong>카이주</strong><ul><li>이동 속도 50피트, 물리 피해에 대한 저항 5</li><li><strong>근접</strong> <span class="action-glyph">a</span> 턱(도달 거리 30피트), <strong>피해</strong> 6d10+10 관통</li><li><strong>근접</strong> <span class="action-glyph">a</span> 발톱(기민, 도달 거리 30피트), <strong>피해</strong> 6d8+8 참격</li><li><strong>근접</strong> <span class="action-glyph">a</span> 발(기민, 도달 거리 15피트), <strong>피해</strong> 6d6+10 타격</li><li><strong>막을 수 없는 자</strong> {c:immobilized} 상태에 면역이고, 어려운 지형과 매우 어려운 지형을 무시합니다.</li><li><strong>짓밟기</strong> <span class="action-glyph">3</span> 이동 속도의 두 배까지 이동하며 거대형 이하 크리처의 공간을 지나가고, 공간에 들어간 크리처를 각각 짓밟습니다. 짓밟힌 크리처는 발 공격의 피해를 받습니다(당신의 주문 DC에 대한 기본 반사 내성).</li></ul></li>
+</ul>
+#Um0aaJotqMKGmAlR
+공연으로 듣는 이를 황홀하게 해 따라오게 합니다. 시전할 때 발산 범위 안에 있거나 처음으로 범위에 들어온 크리처는 의지 내성을 하고, 그 뒤 1일 동안 일시적으로 면역이 됩니다. 턴마다 한 번 작곡을 유지해 발산 범위의 반경을 5피트 늘릴 수 있습니다. 주문을 해제할 수 있습니다.
+---
+*대성공* 크리처는 영향을 받지 않습니다.
+*성공* 크리처는 당신에게 {c:fascinated} 상태가 됩니다.
+*실패* 크리처는 당신에게 매혹 상태가 되고, 모든 행동을 당신에게 다가가 공연을 칭찬하는 데 씁니다. 누군가 이 크리처에게 적대 행동을 하면 이 효과는 끝납니다.
+*대실패* 대상은 하수인 특성을 얻고 당신에게 지배됩니다. 누군가 이 크리처에게 적대 행동을 하거나, 당신이 크리처에게 스스로 해를 입는 행동을 시키면 이 효과는 끝납니다.
+#pmP8HhXvvEKP3LqU
+자연의 힘을 불러 대상들을 매머드 떼로 바꾸며, 대상은 각자 거대형 전투 형태가 됩니다. 몸이 커질 공간이 없는 대상에게는 주문이 실패합니다. 대상은 각자 동물 특성을 얻고, 자신에게 걸린 주문의 효과를 해제할 수 있습니다. 변신한 동안 대상은 각자 다음을 얻습니다.
+<ul>
+<li>AC = 22 + 대상의 레벨. 갑옷의 판정 페널티와 이동 속도 감소는 무시합니다.</li>
+<li>임시 HP 20.</li>
+<li>이동 속도 40피트.</li>
+<li>저조도 시야.</li>
+<li>다음의 근접 비무장 공격. 타격은 이 공격으로만 할 수 있습니다. 이 공격으로 타격할 때 대상은 가장 유리한 자신의 무기나 비무장 타격의 숙련 보너스와 아이템 보너스를 넣은 명중 수정치를 쓰고, 피해는 공격마다 나온 대로입니다. 이 공격은 근력 기반입니다({c:enfeebled} 상태 등에 적용됩니다).
+<ul>
+<li>*근접* <span class="action-glyph">1</span> 엄니(도달 거리 15피트), <strong>피해</strong> 4d8+19 관통</li>
+<li>*근접* <span class="action-glyph">1</span> 코(기민, 도달 거리 15피트), <strong>피해</strong> 4d6+16 타격</li>
+<li>*근접* <span class="action-glyph">1</span> 발(기민, 도달 거리 15피트), <strong>피해</strong> 4d6+13 타격</li>
+</ul>
+</li>
+<li>운동 수정치 +30. 대상 자신의 수정치가 더 높으면 그것을 씁니다.</li>
+<li>*짓밟기* <span class="action-glyph">3</span> 이동 속도의 두 배까지 이동하며 대형 이하 크리처의 공간을 지나가고, 공간에 들어간 크리처를 각각 짓밟습니다. 짓밟힌 크리처는 발 타격의 피해를 받습니다(기본 반사 내성, DC = 19 + 자신의 레벨).</li>
+</ul>
+#dMKP4fkWx8V2cqAy
+파괴된 물체라도 무에서 완전히 다시 만들어 냅니다. 그러려면 물체를 마음속에 떠올릴 수 있어야 합니다. 또한 물질 구성 요소로 그 물체의 잔해가 있어야 하며, 아무리 작고 하찮아도 됩니다({s:disintegrate} 주문이 남긴 먼지 한 톨이면 충분합니다). 떠올린 모습이 지나치게 짐작에 기댄 것이거나, 물체가 한 변이 5피트인 정육면체에 들어가지 않을 만큼 크거나, 물체가 아직 존재하는데 당신이 몰랐을 뿐이거나, 물체가 아티팩트이거나 20레벨보다 높거나 그만큼 강대한 마법의 힘을 지녔다면 주문은 실패합니다.
+물체는 완벽한 상태로 다시 맞추어집니다. 상하거나 낡은 모습을 떠올렸더라도 새 물체는 완벽한 모습입니다. 마법이 있는 물체였다면 보통 늘 작용하는 마법 성질은 되돌아오지만, 충전이나 일회용 능력 같은 일시적인 것은 돌아오지 않습니다. 충전이나 하루 사용 횟수가 있는 아이템은 모두 써 버린 상태로 만들어지지만, 그 뒤에는 평소처럼 다시 채워집니다.
+#HpIJTVqgXorH9X0L 소생
+치유의 기운이 터져 나와 산 자를 어루만지고, 갓 죽은 이를 잠시 일으킵니다. 살아 있는 모든 대상은 HP를 10d8+40 회복합니다.
+또한 죽은 대상을 몇 명이든 잠시 되살립니다. 효과와 제한은 {s:raise-dead} 주문과 같습니다. 되살아난 크리처는 산 크리처가 회복한 HP와 같은 양의 임시 HP를 얻지만 보통 HP는 없습니다. 다른 방법으로 HP를 회복하거나 임시 HP를 얻을 수 없고, 주문의 지속 시간이 끝나면 임시 HP를 모두 잃고 죽습니다.
+{s:disintegrate} 주문이나 죽음 효과로 죽은 크리처는 되살릴 수 없습니다. 언데드에게는 효과가 없습니다.
+#6dDtGIUerazSHIOu
+현실의 결을 엮어 대상의 가장 큰 소망을 이루어 줍니다. 대상은 의식을 시작할 때와 끝날 때 큰 소리로 소원을 말합니다. 소원은 무엇이든 됩니다. 막대한 재물이나 특정한 주문이나 의식의 시전 같은 소박한 것부터, 한 왕국의 파멸이나 신이 되는 것 같은 거대한 것까지 가능합니다. GM은 소원이 신이나 다른 강력한 크리처의 눈길을 끌어, 의식이 방해받거나 소원을 되돌리려는 시도가 일어난다고 정할 수 있습니다. 이 의식은 현실을 크게 바꾸므로 신이라도 소원을 통째로 되돌릴 수는 없지만, 예를 들어 종복을 보내 새로 얻은 재물을 빼앗아 가는 식으로 대응할 수 있습니다.
+---
+*대성공* 아무 문제나 대가 없이 소원이 이루어집니다.
+*성공* 소원이 이루어지지만 뜻하지 않은 결과나 부작용이 따릅니다. 악명 높은 범죄자의 재물을 빼앗아 오거나, 상처 입은 왕국이 전쟁에 나서게 하거나, 맞서는 신들을 노하게 하는 식입니다.
+*실패* 소원이 실패하고 아무 일도 일어나지 않습니다. 대신 GM은 소원을 일부만, 대상이 영원히 만족하지 못할 만큼 보잘것없이 이루어 줄 수도 있습니다.
+*대실패* 소원이 뒤틀려 잔인하게 이루어집니다. 정확한 결과는 GM이 정하며, 대개 얄궂은 결말이 됩니다. 재물로 가득한 지하 금고에 갇히거나, 멸망하는 순간의 왕국으로 보내지거나, 아무도 닿을 수 없는 반차원에서 신이 되는 식입니다.

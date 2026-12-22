@@ -1269,7 +1269,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "untamed-form",
-   "name": "길들여지지 않은 형태",
+   "name": "야생 형태",
    "condition": "",
    "cond_value": ""
   },
@@ -4121,7 +4121,7 @@
    "rule": "",
    "type": "grant_focus_spell",
    "target": "loremasters-etude",
-   "name": "로어마스터의 에튀드",
+   "name": "지식 달인의 에튀드",
    "condition": "",
    "cond_value": ""
   },

@@ -28,5 +28,5 @@ for c in CATS + ['effects', 'conditions']:
             for _, sl, en, o, n in R:
                 if o in v and n not in v and en in e and (key != 'name_ko' or en != e): v = v.replace(o, n); k += 1; print('인용', c, x['name_en'], ':', o, '→', n)
             if v != (x.get(key) or ''): x[key] = v
-    if k: open(p, 'w').write(json.dumps(j, ensure_ascii=False, separators=(',', ':')) + ('\n' if raw.endswith('\n') else ''))
+    if k: open(p, 'w').write((json.dumps(j, ensure_ascii=False, indent=1) if raw[1] == '\n' else json.dumps(j, ensure_ascii=False, separators=(',', ':'))) + ('\n' if raw.endswith('\n') else ''))
 print('이름', len(ren), '파일', tot)
