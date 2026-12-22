@@ -1256,7 +1256,7 @@ const TRAIT_DB = [
     "name_ko": "곡예 <span class=\"en\">Acrobatics</span>",
     "name_en": "",
     "type": "weapon",
-    "desc": "균형 잡기, 덤블 통과기동 비행, 빠른 비집기"
+    "desc": "균형 잡기, 회피 돌파, 기동 비행, 빠른 비집기"
   },
   {
     "id": "주문학 <span class=\"en\">Arcana</span>",
@@ -1347,7 +1347,7 @@ const TRAIT_DB = [
     "name_ko": "사회 <span class=\"en\">Society</span>",
     "name_en": "",
     "type": "weapon",
-    "desc": "지식 회상, 생존문서 해독, 위조 생성"
+    "desc": "지식 회상, 생존, 문서 해독, 위조품 제작"
   },
   {
     "id": "은신 <span class=\"en\">Stealth</span>",
@@ -1361,7 +1361,7 @@ const TRAIT_DB = [
     "name_ko": "생존 <span class=\"en\">Survival</span>",
     "name_en": "",
     "type": "weapon",
-    "desc": "방향 감각, 생존추적, 은폐 흔적"
+    "desc": "방향 감지, 생존, 추적, 흔적 지우기"
   },
   {
     "id": "도둑질 <span class=\"en\">Thievery</span>",

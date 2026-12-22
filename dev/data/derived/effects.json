@@ -151,7 +151,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "clue-in",
-   "name": "단서",
+   "name": "단서 귀띔",
    "condition": "",
    "cond_value": ""
   },
@@ -959,7 +959,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "expeditious-inspection",
-   "name": "신속한 검사",
+   "name": "신속한 살피기",
    "condition": "",
    "cond_value": ""
   },
@@ -1778,7 +1778,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "anchor",
-   "name": "앵커",
+   "name": "뿌리내리기",
    "condition": "",
    "cond_value": ""
   },
@@ -1950,7 +1950,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "influence-rumor",
-   "name": "영향력 루머",
+   "name": "소문 조종",
    "condition": "",
    "cond_value": ""
   },
@@ -3465,7 +3465,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "upstage",
-   "name": "업스테이지",
+   "name": "한 수 위",
    "condition": "",
    "cond_value": ""
   },
@@ -4293,7 +4293,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "basic-finisher",
-   "name": "기본 피니셔",
+   "name": "기본 마무리",
    "condition": "",
    "cond_value": ""
   },
@@ -4845,7 +4845,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "once-bitten",
-   "name": "한번 물린 자",
+   "name": "한 번 물리면",
    "condition": "",
    "cond_value": ""
   },
@@ -5701,7 +5701,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "verdant-rest",
-   "name": "푸르름의 휴식",
+   "name": "신록의 휴식",
    "condition": "",
    "cond_value": ""
   },
@@ -6287,7 +6287,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "transform-ammunition",
-   "name": "변형 탄약",
+   "name": "탄약 변형",
    "condition": "",
    "cond_value": ""
   },
@@ -7516,7 +7516,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "call-on-ancient-blood",
-   "name": "고대의 피를 부르다",
+   "name": "고대의 피 부르기",
    "condition": "",
    "cond_value": ""
   },
@@ -8871,7 +8871,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "warding-sign",
-   "name": "수호부의 표식",
+   "name": "수호의 표식",
    "condition": "",
    "cond_value": ""
   },

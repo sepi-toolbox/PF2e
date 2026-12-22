@@ -8961,7 +8961,7 @@
    "slug": "debilitating-strike",
    "class": "rogue",
    "name_en": "Debilitating Strike",
-   "name_ko": "쇠약 타격",
+   "name_ko": "쇠약화 타격",
    "level": 9,
    "desc": "<p>상대의 빈틈을 이용할 때, 당신은 적을 방해하고 동시에 피해를 입힙니다. 당신은 @link[actions.debilitating-strike] 자유 행동을 얻습니다.</p>",
    "is_subclass": "",

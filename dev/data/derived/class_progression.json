@@ -3296,7 +3296,7 @@
     },
     {
      "slug": "debilitating-strike",
-     "name_ko": "쇠약 타격",
+     "name_ko": "쇠약화 타격",
      "name_en": "Debilitating Strike",
      "kind": "feature",
      "rules_n": 15,

@@ -790,7 +790,7 @@
    "subclass_type": "방법론",
    "name_ko": "경험주의 방법론",
    "name_en": "Empiricism Methodology",
-   "desc": "<p><em>모든 것은 데이터로 귀결됩니다. 통계와 수치 분석, 귀납적 추론으로 어떤 상황에서든 가장 그럴듯한 결과를 가려내며, 어긋난 것은 당신의 예리한 주의를 끕니다.</em></p><p><strong>방법론 기술</strong> 선택한 지능 기반 기술 하나에 훈련됩니다.</p><p><strong>방법론 재주</strong> <span class=\"ref-link\" data-ref=\"feats.thats-odd\">이상한 점</span> 재주를 얻습니다.</p><p><strong>방법론 행동</strong> <span class=\"ref-link\" data-ref=\"actions.expeditious-inspection\">신속한 검사</span></p>",
+   "desc": "<p><em>모든 것은 데이터로 귀결됩니다. 통계와 수치 분석, 귀납적 추론으로 어떤 상황에서든 가장 그럴듯한 결과를 가려내며, 어긋난 것은 당신의 예리한 주의를 끕니다.</em></p><p><strong>방법론 기술</strong> 선택한 지능 기반 기술 하나에 훈련됩니다.</p><p><strong>방법론 재주</strong> <span class=\"ref-link\" data-ref=\"feats.thats-odd\">이상한 점</span> 재주를 얻습니다.</p><p><strong>방법론 행동</strong> <span class=\"ref-link\" data-ref=\"actions.expeditious-inspection\">신속한 살피기</span></p>",
    "granted_skills": [],
    "granted_feats": [
     "thats-odd"
