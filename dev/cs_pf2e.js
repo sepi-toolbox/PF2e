@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.387`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.388`)); return _allowed; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -76,7 +76,7 @@
     _rules = new Map(); const terms = [];
     for (const r of ((j && j.rows) || [])) { _rules.set(r.slug, r); for (const t of (r.terms || [])) terms.push([t, r.slug]); }
     terms.sort((a, b) => b[0].length - a[0].length);
-    _rulesRe = terms.length ? { re: new RegExp('(?<![가-힣])(' + terms.map(t => t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|의|에|에서|으로|로|도|만|이나|나|이라|라|에는|에도)(?![가-힣]))', 'g'), map: new Map(terms) } : null;
+    _rulesRe = terms.length ? { re: new RegExp('(?<![가-힣])(?!고양이)(' + terms.map(t => t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?=$|[^가-힣]|(?:이|가|을|를|은|는|과|와|의|에|에서|으로|로|도|만|이나|나|이라|라|에는|에도)(?![가-힣]))', 'g'), map: new Map(terms) } : null;
     return _rules;
   }
   function _ensureRulesSync() { if (_rules) return _rules; if (isNode) return _setRules(_readJSON(`${_dataRoot}/derived/rules_glossary.json`)); return null; }
