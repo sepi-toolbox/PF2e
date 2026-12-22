@@ -1007,7 +1007,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
             } else if (spellName) {
               detail2.innerHTML = `<div style="padding:16px;"><div style="font-size:16px;font-weight:bold;color:var(--accent);">${spellName}</div><div style="color:#888;margin-top:8px;">주문 상세 정보가 DB에 없습니다.</div></div>`;
             } else {
-              detail2.innerHTML = `<div style="color:#888;padding:40px 16px;text-align:center;">${opt.name} 영역의 ${isAdvanced?'고급':'초기'} 주문이 아직 번역되지 않았습니다.</div>`;
+              detail2.innerHTML = `<div style="color:#888;padding:40px 16px;text-align:center;">${opt.name} 영역의 ${isAdvanced?'상급':'초기'} 주문이 아직 번역되지 않았습니다.</div>`;
             }
           }
           const cBtn = document.getElementById('domain-confirm-btn');

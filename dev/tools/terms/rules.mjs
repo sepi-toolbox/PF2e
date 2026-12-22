@@ -358,6 +358,7 @@ export const NAME_FIX = {
   'equipment/madcap-top': '미친 팽이',     // 사용자 확정 2026-12-22
   'spells/planar-seal': '차원 봉인',       // 사용자 확정 2026-12-22
   'feats/greater-weapon-specialization': '상급 무기 특화',
+  'feats/advanced-first-aid': '상급 응급 처치',
   'feats/greater-weapon-specialization-barbarian': '상급 무기 특화 (바바리안)',
   'conditions/helpful': '협조적',         // 사용자 확정 2026-12-22 (태도)
   'actions/point-out': '가리키기',      // 지적 → 가리키기
