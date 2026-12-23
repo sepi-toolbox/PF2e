@@ -78,18 +78,19 @@ try {
     };
     await drag(true);
     assert.equal(await bottom(fab),gap);
-    await p.evaluate(()=>document.body.classList.add('in-session'));
-    await p.waitForSelector('#map-fab',{visible:true,timeout:4000});
+    // GM 시트 관리: 주사위 바로 위에 플레이어 전환 버튼이 선다
+    await p.evaluate(()=>{document.body.classList.add('gm-sheet');_isGM=true;_currentSession={name:'시험',players:{}};_ensureGMSwitchFab()});
+    await p.waitForSelector('#gm-switch-fab',{visible:true,timeout:4000});
     assert.ok(await p.evaluate(()=>{
       const area=document.querySelector('#right-content');
       area.scrollTop=area.scrollHeight;
       const last=Array.from(document.querySelectorAll('#panel-defense button')).filter(b=>b.offsetHeight).at(-1);
-      return last.getBoundingClientRect().bottom+10<=document.querySelector('#map-fab').getBoundingClientRect().top;
-    }),'세션 지도 버튼 위로 방어 마지막 행을 올릴 수 있어야 함');
+      return last.getBoundingClientRect().bottom+10<=document.querySelector('#gm-switch-fab').getBoundingClientRect().top;
+    }),'플레이어 전환 버튼 위로 방어 마지막 행을 올릴 수 있어야 함');
     await act(fab);
     assert.ok(await inside(close));
-    assert.equal(await p.$eval('#map-fab',b=>b.offsetWidth),0);
-    await p.evaluate(()=>document.body.classList.remove('in-session'));
+    assert.equal(await p.$eval('#gm-switch-fab',b=>getComputedStyle(b).visibility),'hidden');
+    await p.evaluate(()=>{document.body.classList.remove('gm-sheet');_isGM=false;_currentSession=null;document.querySelector('#gm-switch-fab').remove()});
     await p.keyboard.press('Escape');
     await drag(false);
     await act(fab);

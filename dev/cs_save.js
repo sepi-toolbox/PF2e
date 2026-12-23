@@ -1,19 +1,12 @@
 // ═══════════════════════════════════════════════
-//  SAVE / LOAD  (Firebase 슬롯 자동저장)
+//  SAVE / LOAD  — 저장과 불러오기는 연동 엔진(cs_sync.js) 하나를 거친다
 // ═══════════════════════════════════════════════
+// 개인 슬롯, 세션 플레이어, GM 시트 관리가 모두 같은 길을 쓴다:
+//   openCharacterDoc(uid, slot)  문서를 열어 화면에 올리고 실시간으로 맞춘다
+//   save()                       "뭔가 바뀌었을 수 있다" — 실제로 바뀐 항목이 있을 때만 엔진이 쓴다
+//   autoSaveNow()                지금 바로 저장      forceSaveNow()  사용자가 시킨 초기화·삭제(내용이 크게 줄어도 저장)
 
-let _autoSaveDebounce = null;
-let _lastSavedJson = null; // 직전 저장 JSON — 동일 데이터 중복 write 방지
-
-// ── 동시편집 보호 (stale/파괴적 덮어쓰기 방지) ──────────────────────
-// 현재 편집 중인 캐릭터 슬롯의 마지막으로 본 클라우드 버전(서버 updatedAt millis)
-let _baseUpdatedAt = 0;
-let _lastWrittenJson = null;      // 내가 마지막으로 성공 저장한 json (내 쓰기 에코 식별용)
-function _docUpdatedMillis(d) { try { var t = d && d.updatedAt; return (t && t.toMillis) ? t.toMillis() : 0; } catch (e) { return 0; } }
-function noteCloudVersion(doc) { try { if (doc && doc.exists) { var m = _docUpdatedMillis(doc.data()); if (m > _baseUpdatedAt) _baseUpdatedAt = m; } } catch (e) {} }
-function resetCloudVersion(doc) { try { _baseUpdatedAt = (doc && doc.exists) ? _docUpdatedMillis(doc.data()) : 0; if (doc && doc.exists && doc.data().data) _lastWrittenJson = doc.data().data; } catch (e) { _baseUpdatedAt = 0; } }
-
-// 캐릭터 데이터 풍부도 — 파괴적(전체 손실급) 덮어쓰기 감지용
+// 캐릭터 데이터 풍부도 — 내용이 통째로 사라지는 저장·불러오기를 알아채는 데 쓴다
 function _charRichness(data) {
   if (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) { return 0; } }
   if (!data || typeof data !== 'object') return 0;
@@ -29,79 +22,308 @@ function _charRichness(data) {
   return s;
 }
 
-// 트랜잭션 안전 저장: (1)클라우드가 내가 본 버전보다 최신이면 stale → 덮어쓰지 않음(들어오는 onSnapshot이 동기화)
-//                    (2)기존이 풍부한데 새 데이터가 절반 미만으로 급감하면 파괴적 → 차단.
-// resolve → {skipped:false|'stale'|'destructive', oldR, newR}
-function safeSaveCharacter(ref, payload, allowDestructive) {
-  return firebase.firestore().runTransaction(function (tx) {
-    return tx.get(ref).then(function (snap) {
-      var cloudMs = snap.exists ? _docUpdatedMillis(snap.data()) : 0;
-      var cloudData = snap.exists ? snap.data().data : null;
-      if (snap.exists && cloudMs > _baseUpdatedAt + 200 && cloudData !== _lastWrittenJson) {
-        return { skipped: 'stale' };
+// ── 사용자가 손댄 흔적 ──
+// 엔진은 이것으로 "받은 뒤 아무것도 하지 않았으면 쓰지 않는다", "입력 중이면 받은 변경을 미룬다"를 가린다.
+var _userActs = 0, _userActAt = 0, _userTypeAt = 0;
+['pointerdown', 'keydown', 'input', 'change'].forEach(function (ev) {
+  document.addEventListener(ev, function () {
+    _userActs++; _userActAt = Date.now();
+    if (ev === 'keydown' || ev === 'input') _userTypeAt = _userActAt;
+  }, true);
+});
+
+// 받은 변경을 지금 화면에 올려도 되는가 — 고르는 창이 열려 있거나 방금 누른 것이 처리 중이면 미룬다
+var _SYNC_BUSY_UI = '.modal-overlay:not(.hidden), .session-overlay:not(.hidden), dialog[open], .pi-overlay, .bonus-roll-overlay, #gear-menu.open, #bugreport-modal.open';
+function _syncCanApply() {
+  if (document.querySelector(_SYNC_BUSY_UI)) return false;
+  var t = Date.now();
+  if (t - _userActAt < 800) return false;
+  var ae = document.activeElement;
+  if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && t - _userTypeAt < 2500) return false;   // 글자를 치는 중
+  return true;
+}
+
+// 화면에 올리는 동안 입력을 잠깐 막는다(보이지 않는 막) — 반쯤 올라간 화면을 누르지 못하게
+function _syncFreeze(on) {
+  var el = document.getElementById('sync-freeze');
+  if (!el) { el = document.createElement('div'); el.id = 'sync-freeze'; document.body.appendChild(el); }
+  el.classList.toggle('on', !!on);
+}
+
+// 모든 UI 재구축
+function _rebuildAllUI() {
+  if (typeof buildSkills === 'function') buildSkills();
+  if (typeof buildConditions === 'function') buildConditions();
+  if (typeof renderEquip === 'function') renderEquip();
+  if (typeof renderContainers === 'function') renderContainers();
+  if (typeof renderFormulas === 'function') renderFormulas();
+  if (typeof renderLanguages === 'function') renderLanguages();
+  if (typeof renderPets === 'function') renderPets();
+  if (typeof renderFeats === 'function') renderFeats();
+  if (typeof updateSpellSlotsForClass === 'function') updateSpellSlotsForClass();
+  if (typeof renderSpells === 'function') renderSpells();
+  if (typeof renderWeapons === 'function') renderWeapons();
+  if (typeof renderArmorCard === 'function') renderArmorCard();
+  if (typeof renderShieldCard === 'function') renderShieldCard();
+}
+
+// 받은 판을 올릴 때는 다시 계산하되, 저장본의 HP·빈사·부상·영웅 점수는 그대로 둔다(계산이 덮어쓰지 않게)
+function _preserveAndRecalc() {
+  var ids = ['hp-cur', 'dying', 'wounded', 'hero-points'], kept = {};
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el) kept[id] = el.value; });
+  recalcAll();
+  ids.forEach(function (id) { var el = document.getElementById(id); if (el && id in kept) el.value = kept[id]; });
+}
+
+// 다른 캐릭터(또는 같은 캐릭터의 새 판)를 올리기 전에 이전 내용을 비운다.
+// ⚠ loadData는 저장본에 있는 칸만 덮어쓴다(if(d.X)). 비우지 않으면 새 판에 없는 칸이 이전 값으로 남는다.
+function _resetSheetForSwitch() {
+  // ── state 초기 템플릿으로 리셋 ──
+  state.selectedClass = null; state.selectedSubclass = null;
+  state.selectedAncestry = null; state.selectedBackground = null; state.selectedHeritage = null;
+  state.portrait = null; state.plannedFeats = {};
+  state.boosts = { ancFixed:[], ancFlaw:[], ancFree:[], bg:[], cls:null, lv1:[], lv5:[], lv10:[], lv15:[], lv20:[] };
+  state.weapons = []; state.equip = []; state.containers = []; state.formulas = []; state.languages = []; state.pets = []; state.petSheets = {};
+  if (typeof DesktopPets !== "undefined") DesktopPets.reset();
+  state.spells = { cantrip:[], known:[], focus:[], innate:[] };
+  state.rituals = []; if (typeof renderRituals === 'function') renderRituals();
+  state.cantripSlots = 5; state.spellSlots = {}; state.spellSlotsUsed = {}; state.signatureSpells = {};
+  state.spellbookMarks = {}; state.familiarSpells = null; state.preparedSpells = null;
+  state.feats = { special:[], ancestry:[], class:[], general:[], skill:[], archetype:[], other:[] };
+  state.conditions = {}; state.growth = {}; state.extraSpeeds = {};
+  state.deity = null; state.divineFont = null; state.sanctification = null; state.divineFontUsed = 0;
+  state.bloodlineExemplar = null; state.classFeatureChoices = {};
+  state.coreChoices = {}; state.coreToggles = {}; state.extraCasters = {}; state.customLores = []; state.tempSkillTrained = null; state.tempSkillExpert = null; state.classSkillChoices = []; state.initialChoices = null;
+  state.shieldRaised = false; state.trainableSkillSlots = 0;
+  delete state.armorPotency; delete state.armorResilient; delete state.armorStowed; delete state.shieldStowed;
+
+  // ── DOM 입력/버튼 리셋(loadData가 '존재 시에만' 세팅하는 값들) ──
+  var g = function(id){ return document.getElementById(id); };
+  var setv = function(id, v){ var el = g(id); if (el) el.value = v; };
+  ['f-name','name','f-xp','xp','f-age','f-gender','f-notes','notes','combat-notes','equip-notes','hp-cur','hp-max','hp-temp','shield-hp-cur'].forEach(function(id){ setv(id, ''); });
+  setv('f-level','1'); setv('level','1'); setv('speed','25');
+  setv('dying','0'); setv('wounded','0'); setv('fp-cur','0'); setv('fp-max','0');
+  setv('hero-points','1'); if (typeof loadHeroPoints === 'function') { try { loadHeroPoints(1); } catch(e){} }
+  ['ac','fort','ref','will','perc','classdc','spatk'].forEach(function(p){ setv('prof-'+p, '0'); });
+  ['simple','martial','advanced','unarmed'].forEach(function(c){ setv('prof-weapon-'+c, '0'); });
+  if (typeof SKILLS !== 'undefined') SKILLS.forEach(function(sk){ setv('sk-prof-'+sk.id, '0'); setv('lore-name-'+sk.id, ''); });
+  ['name','ac','dex'].forEach(function(k){ setv('armor-'+k, k==='name' ? '' : '0'); });
+  ['name','ac','hard','hp'].forEach(function(k){ setv('shield-'+k, k==='name' ? '' : '0'); });
+  for (var r=1; r<=10; r++) { setv('slots-max-'+r, '0'); }
+  ['gp','sp','cp','pp'].forEach(function(c){ setv('cur-'+c, ''); });
+  [['btn-class','클래스 선택...'],['btn-subclass','서브클래스...'],['btn-ancestry','혈통 선택...'],['btn-background','배경 선택...'],['btn-heritage','유산...']].forEach(function(p){ var b = g(p[0]); if (b) { b.textContent = p[1]; b.classList.remove('filled'); } });
+  var subBtn = g('btn-subclass'); if (subBtn) subBtn.style.display = 'none';
+}
+
+// 서버본 하나를 화면에 올린다. obj 가 없으면 빈 시트.
+//   o.first  문서를 처음 여는 것(슬롯·플레이어 전환 포함). 아니면 같은 문서의 새 판을 받은 것.
+// 불러오기를 마치면 o.onLoaded() 를 부르고, 뒤늦게 채워지는 칸(loadData의 지연 복원)까지 끝나면 풀린다.
+function _syncApply(obj, o) {
+  var ready = _uiReady ? Promise.resolve() : new Promise(function (res) { var t = setInterval(function () { if (_uiReady) { clearInterval(t); res(); } }, 30); });
+  return ready.then(function () {
+    // 카탈로그가 덜 왔으면 loadData가 스스로 나중으로 미룬다 → 그러면 빈 화면이 기준이 되므로 먼저 기다린다
+    if (typeof catalogsReady === 'function' && !catalogsReady() && typeof _ensureAllCatalogs === 'function') return _ensureAllCatalogs();
+  }).then(function () {
+    var ae = document.activeElement, focusId = (!o.first && ae && ae.id) ? ae.id : null, sel = null;
+    if (focusId) { try { sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {} }
+    var sy = window.scrollY;
+    _syncFreeze(true);
+    try {
+      var prev = _loadComplete;
+      _loadComplete = false;
+      _resetSheetForSwitch();
+      if (obj) loadData(obj);
+      _rebuildAllUI();
+      if (o.first) { _cloudResolved = true; _loadComplete = false; _checkReady(); recalcAll(); }
+      else { _preserveAndRecalc(); _loadComplete = prev; }
+      // 저장본이 화면에 제대로 올라갔는지 확인 — 반쯤만 올라간 화면을 기준으로 삼으면 그 뒤 저장이 내용을 지운다
+      if (obj) {
+        var want = _charRichness(obj), got = _charRichness(collectData());
+        if (want >= 8 && got < Math.ceil(want * 0.5)) throw new Error('저장본이 화면에 다 올라가지 않음 (' + got + '/' + want + ')');
       }
-      // 파괴적 저장 차단 = 버그로 인한 우발적 데이터 손실 방지. 단, 사용자가 명시적으로 초기화·코어 삭제한 경우(allowDestructive)는 우회
-      //   — 안 그러면 클래스 삭제·슬롯 초기화가 클라우드에 반영 안 돼 리로드 시 옛 캐릭터가 되살아남(회귀 수정).
-      if (!allowDestructive && cloudData) {
-        var oldR = _charRichness(cloudData), newR = _charRichness(payload.data);
-        if (oldR >= 8 && newR < Math.ceil(oldR * 0.5)) return { skipped: 'destructive', oldR: oldR, newR: newR };
+    } catch (e) { _syncFreeze(false); throw e; }
+    if (o.onLoaded) o.onLoaded();
+    return new Promise(function (res) { setTimeout(res, 90); }).then(function () {
+      _syncFreeze(false);
+      if (focusId) {
+        var el = document.getElementById(focusId);
+        if (el && document.activeElement !== el) { try { el.focus({ preventScroll: true }); if (sel && sel[0] != null) el.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
       }
-      tx.set(ref, payload);
-      return { skipped: false };
+      if (!o.first && Math.abs(window.scrollY - sy) > 2) window.scrollTo(0, sy);
     });
   });
 }
 
-// 명시적 초기화/코어 삭제 시 다음 저장 1회에 한해 파괴적 가드 우회(사용자 의도). autoSaveNow가 읽고 소비.
-let _forceSaveDestructive = false;
-// 즉시 강제 저장(디바운스 없이) — clearCoreSelection·executeReset 등 사용자 명시 행동용.
-function forceSaveNow() {
-  _forceSaveDestructive = true;
-  if (typeof _autoSaveDebounce !== 'undefined' && _autoSaveDebounce) clearTimeout(_autoSaveDebounce);
-  if (typeof autoSaveNow === 'function') autoSaveNow();
+// ── 상태 표시(저장 상태 글자) ──
+var _SYNC_STATUS = {
+  loading:  ['불러오는 중...', 'var(--accent)'],
+  synced:   ['저장완료', 'var(--green)'],
+  dirty:    ['미저장', '#f5c518'],
+  saving:   ['저장 중...', 'var(--accent)'],
+  retry:    ['저장 실패 — 다시 시도 중', 'var(--red-light)'],
+  incoming: ['받은 변경 대기 중', 'var(--accent)'],
+  applying: ['동기화 중...', 'var(--accent)'],
+  offline:  ['연결 끊김 — 연결되면 맞춥니다', 'var(--red-light)'],
+  held:     ['데이터 손실 방지 — 저장 보류', 'var(--red-light)'],
+  error:    ['동기화 오류 — 다시 맞추는 중', 'var(--red-light)'],
+  'load-failed': ['불러오기 실패', 'var(--red-light)']
+};
+function _syncStatus(code) {
+  var st = document.getElementById('save-status'), t = _SYNC_STATUS[code];
+  if (st && t) { st.textContent = t[0]; st.style.color = t[1]; st.dataset.sync = code; }
+}
+function _syncFlash(text) {
+  var st = document.getElementById('save-status'); if (!st) return;
+  st.textContent = text; st.style.color = '#3498db';
+  setTimeout(function () { if (st.textContent === text) _syncStatus(CharSync.state().status || 'synced'); }, 2000);
+}
+
+// ── 화면을 붙잡는 창 ──
+// 저장이 오래 확인되지 않을 때, 문서를 불러오지 못했을 때, 전환 전에 저장을 마치는 동안.
+function _syncBlock(info) {
+  var el = document.getElementById('sync-block');
+  // 붙잡는 동안에는 뒤의 시트를 키보드로도 건드릴 수 없게 한다
+  ['header', 'app-layout'].forEach(function (id) { var n = document.getElementById(id); if (n) n.inert = !!info; });
+  if (!info) { if (el) el.classList.add('hidden'); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'sync-block'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'sync-block-title');
+    el.innerHTML = '<div class="sync-block-card">' + (document.querySelector('#mini-loader .boot-dice-spin') ? document.querySelector('#mini-loader .boot-dice-spin').outerHTML : '') +
+      '<strong id="sync-block-title"></strong><p id="sync-block-msg"></p><div class="sync-block-actions"></div></div>';
+    document.body.appendChild(el);
+  }
+  var title = el.querySelector('#sync-block-title'), msg = el.querySelector('#sync-block-msg'), acts = el.querySelector('.sync-block-actions');
+  var btns = [];
+  if (info.kind === 'saving') {
+    title.textContent = '서버에 저장하는 중';
+    msg.textContent = '서버 응답이 늦어 저장을 아직 확인하지 못했습니다. 확인될 때까지 화면을 잠시 붙잡아 둡니다. (' + Math.round(info.elapsed / 1000) + '초)' +
+      (info.canEscape ? ' 기다리지 않고 계속 써도, 연결되면 그동안 고친 내용을 서버본과 합칩니다.' : '');
+    btns.push(['지금 다시 시도', function () { CharSync.retryNow(); }]);
+    if (info.canEscape) btns.push(['연결 없이 계속 쓰기', function () { CharSync.escape(); }]);
+  } else if (info.kind === 'flush') {
+    title.textContent = '저장을 마치는 중';
+    msg.textContent = '바꾼 내용을 서버에 올린 뒤 넘어갑니다.';
+  } else if (info.kind === 'open-failed') {
+    title.textContent = '캐릭터를 불러오지 못했습니다';
+    msg.textContent = '서버에서 저장본을 받지 못했습니다. 저장본을 받기 전에는 고칠 수 없습니다(빈 화면이 저장본을 덮지 않게).';
+    btns.push(['다시 시도', info.retry]);
+  } else if (info.kind === 'apply-failed') {
+    title.textContent = '받은 변경을 화면에 올리지 못했습니다';
+    msg.textContent = '화면이 서버본과 다를 수 있습니다. 새로고침하면 서버본으로 다시 엽니다.';
+    btns.push(['새로고침', function () { location.reload(); }]);
+  }
+  var sig = info.kind + '|' + btns.map(function (b) { return b[0]; }).join('|');
+  if (acts.dataset.sig !== sig) {
+    acts.dataset.sig = sig; acts.innerHTML = '';
+    btns.forEach(function (b) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn btn-ghost'; bt.textContent = b[0]; bt.onclick = b[1]; acts.appendChild(bt); });
+  }
+  if (el.classList.contains('hidden') && document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  el.classList.remove('hidden');
+}
+
+const CharSync = CharSyncCore.create({
+  collect: function () { return collectData(); },
+  apply: _syncApply,
+  canApply: _syncCanApply,
+  activity: function () { return _userActs; },
+  visible: function () { return document.visibilityState === 'visible'; },
+  debounce: function (shared) { return shared ? 500 : 2000; },
+  runTransaction: function (fn) { return firebase.firestore().runTransaction(fn); },
+  serverTimestamp: function () { return firebase.firestore.FieldValue.serverTimestamp(); },
+  richness: _charRichness,
+  name: function (obj) { return (obj && obj.fields && obj.fields.name) || '이름 없음'; },
+  onStatus: function (code) { _syncStatus(code); },
+  onBlock: _syncBlock,
+  onSaved: function (local) {
+    // 내 슬롯을 저장한 것이면 슬롯 표시(이름·시간)를 바로 고친다
+    if (local && typeof _refreshCurrentSlotMeta === 'function' && !(typeof _isGM !== 'undefined' && _isGM)) _refreshCurrentSlotMeta(local);
+  },
+  onNotice: function (code, info) {
+    if (code === 'applied') _syncFlash(info.deleted ? '다른 곳에서 초기화됨' : '동기화됨');
+    else if (code === 'healed') _syncFlash('어긋남을 찾아 다시 맞춤');
+    else if (code === 'conflict') _syncFlash('같은 항목을 상대가 먼저 고쳐 내 변경 ' + info.count + '건은 빠졌습니다');
+    else if (code === 'apply-failed') _syncBlock({ kind: 'apply-failed' });
+    else if (code === 'denied' && typeof _onCharAccessDenied === 'function') _onCharAccessDenied();
+  }
+});
+
+// 캐릭터 문서를 연다. 열려 있던 문서는 저장을 마친 뒤 닫는다(저장하지 못하면 물어본다).
+//   o.shared  같이 쓰는 문서(세션)   o.extra  저장할 때 함께 적을 칸({sessionId})
+//   o.before  이전 문서를 닫은 직후, 새 문서를 읽기 전에 부를 일   o.loader  'boot'(화면을 덮음) | 'mini'
+// → Promise<boolean>  열렸으면 true
+var _openSeq = 0;
+function openCharacterDoc(uid, slotId, o) {
+  o = o || {};
+  var my = ++_openSeq;
+  var show = o.loader === 'boot' ? _showBootLoading : showMiniLoader, hide = o.loader === 'boot' ? _hideBootLoading : hideMiniLoader;
+  var closing = Promise.resolve(true);
+  if (CharSync.isOpen()) {
+    // 저장이 금방 끝나면 창을 띄우지 않는다. 늦어질 때만 "저장을 마치는 중"으로 붙잡는다
+    var slow = setTimeout(function () { _syncBlock({ kind: 'flush' }); }, 350);
+    closing = CharSync.close({ flush: true, strict: true }).then(function (ok) {
+      clearTimeout(slow); _syncBlock(null);
+      if (ok) return true;
+      if (!confirm('바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 넘어갈까요? (취소하면 지금 캐릭터에 머뭅니다)')) return false;
+      return CharSync.close().then(function () { return true; });
+    });
+  }
+  return closing.then(function (ok) {
+    if (!ok || my !== _openSeq) return false;
+    if (o.before) o.before();
+    var ref = firebase.firestore().collection('users').doc(uid).collection(PF_COL.characters).doc(slotId);
+    function attempt() {
+      _syncBlock(null);
+      show();
+      return CharSync.open({ ref: ref, shared: !!o.shared, extra: o.extra || null }).then(function (r) {
+        hide();
+        return !(r && r.superseded);
+      }, function (e) {
+        hide();
+        console.error('[openCharacterDoc]', e);
+        if (my !== _openSeq) return false;
+        return new Promise(function (res) { _syncBlock({ kind: 'open-failed', retry: function () { res(attempt()); } }); });
+      });
+    }
+    return attempt();
+  });
+}
+
+// 지금 열린 캐릭터를 비운다(사용자가 시킨 초기화). 밀린 저장은 버리고 문서를 닫은 뒤에 지운다
+// — 열어 둔 채 지우면 밀려 있던 저장이 지운 문서를 되살릴 수 있다.
+// 세션에 묶인 문서는 지우지 않고 내용만 비운다: 문서째 지우면 세션 연결(sessionId)도 사라져
+// 플레이어가 세션에서 떨어지고 GM은 그 문서를 더 열 수 없게 된다.
+// → Promise<boolean>  서버에서 비웠으면 true
+function resetOpenCharacter() {
+  var t = CharSync.target();
+  if (!t) return Promise.resolve(false);
+  var FV = firebase.firestore.FieldValue;
+  return CharSync.close().then(function () {
+    if (t.sessionId) return t.ref.update({ data: FV.delete(), name: FV.delete(), acks: FV.delete(), writer: 'reset', updatedAt: FV.serverTimestamp() });
+    return t.ref.delete();
+  }).then(function () { return true; });
 }
 
 function save() {
-  const st = document.getElementById('save-status');
-  if (st) { st.textContent = '미저장'; st.style.color = '#f5c518'; }
-  if (_autoSaveDebounce) clearTimeout(_autoSaveDebounce);
-  var delay = (typeof _sessionMode !== 'undefined' && _sessionMode) ? 500 : 2000;
-  _autoSaveDebounce = setTimeout(() => { autoSaveNow(); }, delay);
-}
-
-function autoSaveNow() {
   if (typeof currentUser === 'undefined' || !currentUser) {
     const st = document.getElementById('save-status');
     if (st) { st.textContent = '로그인 필요'; st.style.color = '#e74c3c'; }
     return;
   }
-  const st = document.getElementById('save-status');
-  const data = collectData();
-  const json = JSON.stringify(data);
-  // 변경 없음 — write 스킵
-  if (json === _lastSavedJson) {
-    if (st) { st.textContent = '저장완료'; st.style.color = '#27ae60'; }
-    return;
-  }
-  if (st) { st.textContent = '저장 중...'; st.style.color = '#f5c518'; }
-  const db2 = firebase.firestore();
-  const ref = db2.collection('users').doc(currentUser.uid).collection(PF_COL.characters).doc(currentSlot);
-  const _allowDestructive = _forceSaveDestructive; _forceSaveDestructive = false;   // 이번 저장 1회만 우회
-  safeSaveCharacter(ref, {
-    data: json,
-    name: (data.fields && data.fields.name) || '이름 없음',   // 실제 캐릭터 이름은 fields.name (이전엔 data.name=undefined라 항상 '이름 없음' 저장되던 버그)
-    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-  }, _allowDestructive).then((res) => {
-    if (res.skipped === 'stale') { if (st) { st.textContent = '다른 기기 변경 감지 — 동기화 중'; st.style.color = '#f5c518'; } return; }
-    if (res.skipped === 'destructive') { console.warn('[autoSave] 파괴적 저장 차단', res); if (st) { st.textContent = '빈 데이터 저장 차단됨'; st.style.color = '#e74c3c'; } return; }
-    _lastSavedJson = json; _lastWrittenJson = json;
-    if (typeof _refreshCurrentSlotMeta === 'function') _refreshCurrentSlotMeta(data);  // 슬롯 표시(이름·시간) 즉시 갱신
-    if (st) { st.textContent = '저장완료'; st.style.color = '#27ae60'; }
-  }).catch((e) => {
-    if (st) { st.textContent = '저장 실패'; st.style.color = '#e74c3c'; }
-    console.error('[autoSave] error:', e);
-  });
+  CharSync.touch();
 }
+// 지금 바로 저장(기다리던 저장을 당겨서). → Promise<boolean>
+function autoSaveNow() {
+  if (typeof currentUser === 'undefined' || !currentUser) { save(); return Promise.resolve(false); }
+  return CharSync.flush();
+}
+// 사용자가 시킨 초기화·코어 삭제 — 내용이 크게 줄어도 저장한다(안 그러면 리로드 때 옛 캐릭터가 되살아난다).
+function forceSaveNow() { return CharSync.flush({ allowDestructive: true }); }
+
+// 화면을 떠날 때 밀린 저장을 바로 내보내고, 돌아오거나 연결이 돌아오면 서버본과 다시 대조한다
+document.addEventListener('visibilitychange', function () {
+  if (document.visibilityState === 'hidden') CharSync.flush(); else CharSync.wake();
+});
+window.addEventListener('pagehide', function () { CharSync.flush(); });
+window.addEventListener('online', function () { CharSync.wake(); });
 
 // 등급 칸의 저장 값. 계산 코어가 화면용으로 덮어 둔 칸이면 옛 빌더 코드가 남긴 값을 저장한다(저장본의 뜻 유지).
 function _pv(id) {
@@ -686,9 +908,8 @@ function loadData(d) {
     _migrateDerivedSpellStoresToSlug();
     // initialChoices는 위(growth strip 직전)에서 이미 복원됨.
   } catch(e) { console.warn('Load failed',e); }
-  // 로드 완료 — 자동저장 복원 + 진행 중인 debounce 취소
+  // 로드 완료 — 자동저장 복원
   _loadComplete = wasLoadComplete;
-  if (_autoSaveDebounce) { clearTimeout(_autoSaveDebounce); _autoSaveDebounce = null; }
 }
 
 // 시트가 넓으면 빌드와 판정 목록은 탭 바깥에서 계속 보인다.
@@ -850,7 +1071,6 @@ window.onload = function() {
   recalcAll();
   renderGrowthPlan();
   renderPortrait();
-  if (typeof MapView !== 'undefined') MapView.init();  // 지도 onChange/프로비저닝 구독 (세션 입장 시 동작)
   // 전 카탈로그 로딩 게이트 선제 워밍 — catalogsReady를 미리 세워 loadData 복원이 지연 없이 진행되게(레거시 폴백 없음).
   if (typeof _ensureAllCatalogs === 'function') _ensureAllCatalogs();
   if (typeof _ensureEquipData === 'function') _ensureEquipData();  // FVTT 장비 카탈로그 사전 로드 (첫 브라우즈 즉시 표시)

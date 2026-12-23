@@ -164,16 +164,15 @@
   .sheet-attributes .attr-name {font-size:10px;letter-spacing:0}
 }
 
-/* 주사위 위쪽 한 줄은 지도와 GM 전환에 사용한다. 목록은 위젯 위까지 스크롤된다. */
+/* 주사위 위쪽 한 줄은 GM의 플레이어 전환 버튼이 쓴다. 목록은 위젯 위까지 스크롤된다. */
 :root {
   --dice-size:48px;
   --widget-row:calc(var(--float-bottom) + var(--dice-size) + 12px);
-  --widget-column:calc(var(--edge-right) + var(--dice-size) + 12px);
   --switch-bottom:calc(var(--widget-row) + var(--dice-size) + 8px);
 }
 @media(max-width:900px) { :root {--dice-size:44px} }
 body {--sheet-bottom:var(--widget-row)}
-body.in-session {--sheet-bottom:calc(var(--widget-row) + var(--dice-size) + 12px)}
+body.gm-sheet {--sheet-bottom:calc(var(--widget-row) + var(--dice-size) + 12px)}
 @media(min-width:901px) {
   body:has(#dice-fab.left) #app-layout.plan-hidden #sheet-checks #sheet-skills {padding-bottom:var(--widget-row)}
 }

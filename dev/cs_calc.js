@@ -687,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.406').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.407').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2476,8 +2476,6 @@ function _recalcAllBody() {
   if (document.getElementById('panel-actions')?.classList.contains('active')) renderActions();
   // 재주 탭이 열려 있으면 빌드 변경을 반영
   if (typeof renderFeats === 'function') renderFeats();
-  // 세션 중이면 활성 상태이상을 내 맵 토큰에 동기화(변경 시에만 write) → GM 지도에 표시
-  if (typeof syncTokenConditions === 'function') syncTokenConditions();
 }
 
 function showBonusInfoModal(category) { if (typeof openProfInfo === 'function') openProfInfo(category); }   // 수치의 계산 내역 창(cs_profinfo.js)

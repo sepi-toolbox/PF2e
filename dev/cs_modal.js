@@ -245,11 +245,12 @@ function openResetModal() {
 function executeReset() {
   // ⚠ 클라우드 슬롯을 먼저 삭제한 뒤 리로드해야 함. (구버전은 location.reload()를 먼저 호출해 삭제가 리로드에
   //   중단됨 → 저장본이 안 지워지고 리로드 시 그대로 되살아나던 버그. "초기화해도 캐릭터가 남는" 원인.)
-  if (typeof currentUser !== 'undefined' && currentUser && typeof currentSlot !== 'undefined' && currentSlot) {
-    firebase.firestore().collection('users').doc(currentUser.uid).collection(PF_COL.characters).doc(currentSlot)
-      .delete().then(() => location.reload()).catch(() => location.reload());
+  // 지우는 대상은 "지금 열려 있는 문서"다(GM이 플레이어 시트를 보고 있으면 그 플레이어의 것 — 내 슬롯이 아니다).
+  const reload = () => location.reload();
+  if (typeof currentUser !== 'undefined' && currentUser && typeof resetOpenCharacter === 'function') {
+    resetOpenCharacter().then(reload, function (e) { console.error('[executeReset]', e); alert('서버에서 초기화하지 못했습니다. 연결을 확인한 뒤 다시 해 주세요.\n' + (e && e.message || '')); reload(); });
   } else {
-    location.reload();
+    reload();
   }
 }
 
