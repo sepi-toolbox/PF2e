@@ -670,7 +670,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.408').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.409').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2504,7 +2504,10 @@ function recalcPerc() {
     const pe = document.getElementById('val-perc'), ie = document.getElementById('val-init');
     _paintStat(document.getElementById('mobile-perception'), _S.perception);
     _paintStat(pe, _S.perception); if (pe) pe.dataset.bonusPicks = '[]';
-    _paintStat(ie, _S.initiative || _S.perception); if (ie) ie.dataset.bonusPicks = '[]';
+    // 우선권 줄에는 우선권 굴림에만 붙는 보너스(우선권 합계 − 지각)만 보여 주고, 없으면 줄을 숨긴다
+    const ini = _S.initiative || _S.perception, extra = (ini.value || 0) - (_S.perception.value || 0);
+    if (ie) { ie.textContent = fmtBonus(extra); ie.dataset.total = String(ini.value || 0); ie.dataset.bonusPicks = '[]'; ie.style.color = extra < 0 ? 'var(--red-light)' : ''; }
+    const iRow = document.getElementById('initiative-roll'); if (iRow) iRow.hidden = !extra;
     return;
   }
 }

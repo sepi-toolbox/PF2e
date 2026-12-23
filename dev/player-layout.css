@@ -9,6 +9,7 @@
 #right-tabs .tab:hover, #initiative-roll:hover {background:var(--bg3)}
 #right-tabs .tab:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
 #initiative-roll {width:100%;color:var(--text);cursor:pointer}
+#initiative-roll[hidden] {display:none !important}
 #sheet-summary, #sheet-checks, .pc-only, #panel-feats:has(.feat-entry) .feat-empty {display:none}
 .feat-empty {color:var(--text2);font-size:12px;padding:8px 0}
 #sheet-identity .sheet-fields > div, #sheet-identity input {min-width:0}

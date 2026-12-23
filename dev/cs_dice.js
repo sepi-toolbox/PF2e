@@ -533,14 +533,14 @@ const DiceRoller = (() => {
         }
       }
 
-      // 선제 클릭
+      // 우선권 보너스 클릭 — 지각에 보너스를 더해 굴린다
       if (e.target.closest('#initiative-roll, #val-init')) {
         const el = document.getElementById('val-init');
-        const mod = parseInt(el.textContent) || 0;
+        const mod = parseInt(el.dataset.total) || 0;      // 지각 + 우선권 보너스(줄에는 보너스만 보인다)
         openBonusRollModal({
           category: 'initiative',
-          label: '선제',
-          onConfirm: extra => rollCheck(mod + extra, '선제'),
+          label: '우선권 (지각)',
+          onConfirm: extra => rollCheck(mod + extra, '우선권 (지각)'),
         });
         return;
       }

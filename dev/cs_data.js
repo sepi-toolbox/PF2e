@@ -1438,7 +1438,7 @@ const TRAIT_DB = [
     "name_ko": "지연",
     "name_en": "",
     "type": "weapon",
-    "desc": "선제 순서를 늦춤"
+    "desc": "우선권 순서를 늦춤"
   },
   {
     "id": "준비(Ready)",
