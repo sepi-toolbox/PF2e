@@ -13,7 +13,10 @@
    "Abadar", "Asmodeus", "Calistria", "Cayden Cailean", "Desna", "Erastil",
    "Gozreh", "Gorum", "Iomedae", "Irori", "Lamashtu", "Nethys", "Norgorber",
    "Pharasma", "Rovagug", "Sarenrae", "Shelyn", "Torag", "Urgathoa", "Zon-Kuthon"
+  ],
+  "equipment": [
+   "Smoking Sword"
   ]
  },
- "rescue_note": "deities: Player Core '신앙' 섹션 수록 20위(FVTT는 전량 Lost Omens Divine Mysteries로 오태깅) — 이름 대조로 유지. 보유 다른 룰북(GM/Monster/NPC Core·PC2)에 추가 신격 확인되면 확장."
+ "rescue_note": "deities: Player Core '신앙' 섹션 수록 20위(FVTT는 전량 Lost Omens Divine Mysteries로 오태깅) — 이름 대조로 유지. 보유 다른 룰북(GM/Monster/NPC Core·PC2)에 추가 신격 확인되면 확장. / equipment: 룰북 6권 밖이지만 사용자가 지정해 쓰는 장비(이름). Smoking Sword = 비기너 박스(Secrets of the Unlit Star), 2026-12-23 사용자 요청."
 }

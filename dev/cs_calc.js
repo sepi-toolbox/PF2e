@@ -257,7 +257,7 @@ document.addEventListener('click', () => {
     if (balloon) return balloon;
     balloon = document.createElement('div');
     balloon.className = 'reflink-balloon';
-    balloon.style.cssText = 'position:fixed;display:none;background:#1c1712;color:#eee;border:1px solid var(--gold,#c9a44a);padding:10px 12px;border-radius:8px;font-size:12px;z-index:99999;max-width:min(360px,92vw);max-height:56vh;overflow:auto;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,0.55);-webkit-overflow-scrolling:touch;';
+    balloon.style.cssText = 'position:fixed;display:none;z-index:99999;';   // 모양은 sheet-components.css의 .reflink-balloon
     document.body.appendChild(balloon);
     return balloon;
   }
@@ -273,7 +273,7 @@ document.addEventListener('click', () => {
     if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
       const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
       const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
-      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span style="color:#9a8a6a;font-weight:400;font-size:11px">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div style="color:#8a7d66;font-size:11px;margin-top:6px">출처: ' + src + '</div>' : '') });
+      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span class="reflink-sub">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div class="reflink-sub" style="margin-top:6px">출처: ' + src + '</div>' : '') });
     }
     const dot = ref.indexOf('.'); if (dot < 0) return (cache[ref] = null);
     const cat = ref.slice(0, dot), slug = ref.slice(dot + 1);
@@ -286,8 +286,8 @@ document.addEventListener('click', () => {
   }
   function render(ref, withClose) {
     const b = body(ref); if (!b) return null;
-    const close = withClose ? '<span class="reflink-close" style="float:right;cursor:pointer;color:var(--gold,#c9a44a);font-weight:700;margin:-2px -4px 0 8px;font-size:15px;line-height:1">×</span>' : '';
-    return close + '<div style="color:var(--gold,#c9a44a);font-weight:700;margin-bottom:4px">' + b.name + '</div>' + (b.desc ? '<div style="color:#ddd">' + b.desc + '</div>' : '<div style="color:#999">(설명 없음)</div>');
+    const close = withClose ? '<span class="reflink-close">×</span>' : '';
+    return close + '<div class="reflink-name">' + b.name + '</div>' + (b.desc ? '<div>' + b.desc + '</div>' : '<div class="reflink-sub">(설명 없음)</div>');
   }
   function place(el) {
     const b = balloon, rect = el.getBoundingClientRect(), bRect = b.getBoundingClientRect();
@@ -670,7 +670,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.411').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.412').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화

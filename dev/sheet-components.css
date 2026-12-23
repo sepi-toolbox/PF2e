@@ -383,3 +383,11 @@ body:has(#dice-tray.open,.modal-overlay:not(.hidden),.pf-veil:not(.hidden),#gear
 #sync-block .pf-dialog-body {align-items:center;text-align:center}
 #sync-block .pf-dialog-body svg {width:46px;height:46px}
 #sync-block .pf-dialog-foot {justify-content:center}
+
+/* 밑줄 참조·특성 칩의 설명 풍선 */
+.reflink-balloon {max-width:min(360px,92vw);max-height:56vh;overflow:auto;padding:10px 12px;border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face);color:var(--text);font-size:12.5px;line-height:1.6;-webkit-overflow-scrolling:touch}
+.reflink-balloon .reflink-name {margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--fine);color:var(--wine);font-size:14px;font-weight:700}
+.reflink-balloon .reflink-sub {color:var(--text2);font-size:11px;font-weight:400}
+.reflink-balloon .reflink-close {float:right;margin:-2px -4px 0 8px;color:var(--wine);font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.reflink-balloon :is(p,ul) {margin:5px 0}
+.reflink-balloon hr {border:0;border-top:1px solid var(--fine);margin:6px 0}
