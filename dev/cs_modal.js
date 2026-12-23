@@ -2232,7 +2232,7 @@ function growthPickClassSkill(gi) {
   _openChoicePicker({
     title: '클래스 기술 선택',
     modalType: 'class-skill-pick',
-    hint: '이 클래스가 훈련시키는 기술을 하나 고르세요(택1).',
+    hint: '이 클래스로 숙련되는 기술 가운데 하나를 고르세요.',
     options: grp.map(id => {
       const sk = (typeof SKILLS !== 'undefined') ? SKILLS.find(s => s.id === id) : null;
       return { id, name: sk ? sk.name : id, nameEn: sk ? sk.en : '' };
@@ -2284,7 +2284,7 @@ function growthPickSkillTrainingMulti() {
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
-  if (detail) detail.innerHTML = `<div class="modal-detail-empty">훈련할 기술을 선택하세요.<br>이미 다른 곳에서 훈련된 기술은 선택할 수 없습니다.</div>`;
+  if (detail) detail.innerHTML = `<div class="modal-detail-empty">숙련될 기술을 고르세요.<br>이미 다른 곳에서 숙련된 기술은 고를 수 없습니다.</div>`;
 
   const available = getAvailableSkillsForTraining(-1, []);
 
@@ -2414,7 +2414,7 @@ function openSkillPickModal(title, availableIds) {
     const curLab = _RANK_KO[cur] || '미숙련';
     let desc;
     if (!isInc) {
-      desc = '이 기술에 <b>훈련됨(Trained)</b> 숙련을 얻습니다.';
+      desc = '이 기술에 <b>숙련</b>됩니다.';
     } else if (sk.id === current) {
       // 이미 이 레벨의 기술 증가 대상 — 표시 숙련도는 이 증가가 반영된 결과값이라 상승 화살표 대신 결과만 표기.
       desc = `이 레벨의 기술 증가로 선택된 기술입니다 — 현재 <b style="color:var(--accent);">${curLab}</b>.`;
@@ -2837,7 +2837,7 @@ function growthFullTraditionCardHTML() {
   return `<div class="growth-slot filled" style="flex-wrap:wrap;cursor:default;">
     <div class="growth-slot-icon"><pf-icon name=book></pf-icon></div>
     <div class="growth-slot-body">
-      <div class="growth-slot-label">준비형 주문 시전 Prepared Casting</div>
+      <div class="growth-slot-label">준비형 주문시전 Prepared Casting</div>
       <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 일일 준비하세요.</div>
     </div>
   </div>`;
@@ -3917,7 +3917,7 @@ function _checkPrereqsText(prereqStr) {
       const found = getFeat(c);
       if (found && (learnedFeats.has(found.name_ko) || learnedFeats.has(found.name_en))) continue;
     }
-    if (c === '주문 시전 클래스 특성') { if (!state.selectedClass?.tradition) return false; continue; }
+    if (c === '주문시전 클래스 특성') { if (!state.selectedClass?.tradition) return false; continue; }
     if (c.includes('원천') || c.includes('동물') || c.includes('사역마')) continue;
     if (c.includes('주문')) { if (!state.selectedClass?.tradition) return false; continue; }
     return false;

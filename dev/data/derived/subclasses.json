@@ -103,7 +103,7 @@
    "subclass_type": "본능",
    "name_ko": "용 본능",
    "name_en": "Dragon Instinct",
-   "desc": "<p>강대한 용의 격정을 불러내 놀라운 능력을 발휘합니다. 용의 위엄을 섬기는 문화에서 자랐을 수도 있고, 용의 피를 마시거나 용의 피로 목욕해 통찰을 얻었을 수도 있고, 약탈하는 용이 마을을 불태우는 광경을 보았을 수도 있습니다. 「용 본능」 표에서 용의 종류를 하나 골라 본능의 용으로 삼습니다. 표에는 Monster Core의 용이 실려 있지만, GM은 다른 책의 용을 고르도록 허락하고 그 전통과 숨결 유형을 정할 수 있습니다.</p>\n<p><strong>본능 능력—용의 분노</strong> 분노할 때, 분노가 주는 추가 피해를 2에서 4로 늘리고 그 피해 유형을 무기나 비무장 공격의 유형 대신 본능의 용의 숨결 유형으로 바꿀 수 있습니다. 그러면 분노 행동에 본능의 전통에 해당하는 특성이 붙고, 피해 유형에 해당하는 특성이 있다면 그것도 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 용의 분노를 쓸 때 분노가 주는 추가 피해가 4에서 8로 늘어납니다. 상급 무기 특화가 있다면 대신 8에서 16으로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 관통 피해와 본능의 용의 숨결 피해 유형에 저항합니다.</p>\n<h2>용 본능</h2>\n<table class=\"pf2e remaster\"><thead><tr><th>용</th><th>전통</th><th>용의 숨결</th></tr></thead><tbody><tr><td>아다만틴</td><td>원시</td><td>타격</td></tr><tr><td>탄막</td><td>비전</td><td>역장</td></tr><tr><td>늪</td><td>원시</td><td>산성</td></tr><tr><td>염수</td><td>원시</td><td>타격</td></tr><tr><td>잿불</td><td>원시</td><td>화염</td></tr><tr><td>구름</td><td>원시</td><td>전기</td></tr><tr><td>모의자</td><td>오컬트</td><td>독</td></tr><tr><td>산호</td><td>원시</td><td>타격</td></tr><tr><td>수정</td><td>원시</td><td>관통</td></tr><tr><td>환희</td><td>신성</td><td>영혼</td></tr><tr><td>절망</td><td>오컬트</td><td>음파</td></tr><tr><td>악마</td><td>신성</td><td>화염</td></tr><tr><td>천상</td><td>신성</td><td>영혼</td></tr><tr><td>집행자</td><td>신성</td><td>음파</td></tr><tr><td>숲</td><td>원시</td><td>관통</td></tr><tr><td>행운</td><td>비전</td><td>역장</td></tr><tr><td>뿔</td><td>원시</td><td>독</td></tr><tr><td>용암</td><td>원시</td><td>화염</td></tr><tr><td>신기루</td><td>비전</td><td>정신</td></tr><tr><td>조롱</td><td>오컬트</td><td>타격</td></tr><tr><td>맹세</td><td>신성</td><td>영혼</td></tr><tr><td>전조</td><td>오컬트</td><td>정신</td></tr><tr><td>위상</td><td>비전</td><td>역장</td></tr><tr><td>진혼</td><td>신성</td><td>영혼</td></tr><tr><td>부활</td><td>신성</td><td>공허</td></tr><tr><td>서리</td><td>원시</td><td>냉기</td></tr><tr><td>룬</td><td>비전</td><td>화염</td></tr><tr><td>현자</td><td>오컬트</td><td>정신</td></tr><tr><td>바다</td><td>원시</td><td>타격</td></tr><tr><td>하늘</td><td>신성</td><td>전기</td></tr><tr><td>군주</td><td>오컬트</td><td>정신</td></tr><tr><td>폭풍왕관</td><td>원시</td><td>전기</td></tr><tr><td>시간</td><td>비전</td><td>역장</td></tr><tr><td>그림자</td><td>오컬트</td><td>공허</td></tr><tr><td>지하 세계</td><td>비전</td><td>화염</td></tr><tr><td>재상</td><td>오컬트</td><td>화염</td></tr><tr><td>보팔</td><td>비전</td><td>공허</td></tr><tr><td>통곡</td><td>비전</td><td>음파</td></tr><tr><td>속삭임</td><td>오컬트</td><td>정신</td></tr><tr><td>소원</td><td>비전</td><td>정신</td></tr><tr><td>블랙</td><td>비전</td><td>산성 직선</td></tr><tr><td>블루</td><td>비전</td><td>전기 직선</td></tr><tr><td>그린</td><td>비전</td><td>독 원뿔</td></tr><tr><td>레드</td><td>비전</td><td>화염 원뿔</td></tr><tr><td>화이트</td><td>비전</td><td>냉기 원뿔</td></tr><tr><td>브라스</td><td>비전</td><td>화염 직선</td></tr><tr><td>브론즈</td><td>비전</td><td>전기 직선</td></tr><tr><td>코퍼</td><td>비전</td><td>산성 직선</td></tr><tr><td>골드</td><td>비전</td><td>화염 원뿔</td></tr><tr><td>실버</td><td>비전</td><td>냉기 원뿔</td></tr></tbody></table>",
+   "desc": "<p>강대한 용의 격정을 불러내 놀라운 능력을 발휘합니다. 용의 위엄을 섬기는 문화에서 자랐을 수도 있고, 용의 피를 마시거나 용의 피로 목욕해 통찰을 얻었을 수도 있고, 약탈하는 용이 마을을 불태우는 광경을 보았을 수도 있습니다. 「용 본능」 표에서 용의 종류를 하나 골라 본능의 용으로 삼습니다. 표에는 몬스터 코어의 용이 실려 있지만, GM은 다른 책의 용을 고르도록 허락하고 그 전통과 숨결 유형을 정할 수 있습니다.</p>\n<p><strong>본능 능력—용의 분노</strong> 분노할 때, 분노가 주는 추가 피해를 2에서 4로 늘리고 그 피해 유형을 무기나 비무장 공격의 유형 대신 본능의 용의 숨결 유형으로 바꿀 수 있습니다. 그러면 분노 행동에 본능의 전통에 해당하는 특성이 붙고, 피해 유형에 해당하는 특성이 있다면 그것도 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 용의 분노를 쓸 때 분노가 주는 추가 피해가 4에서 8로 늘어납니다. 상급 무기 특화가 있다면 대신 8에서 16으로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 관통 피해와 본능의 용의 숨결 피해 유형에 저항합니다.</p>\n<h2>용 본능</h2>\n<table class=\"pf2e remaster\"><thead><tr><th>용</th><th>전통</th><th>용의 숨결</th></tr></thead><tbody><tr><td>아다만틴</td><td>원시</td><td>타격</td></tr><tr><td>탄막</td><td>비전</td><td>역장</td></tr><tr><td>늪</td><td>원시</td><td>산성</td></tr><tr><td>염수</td><td>원시</td><td>타격</td></tr><tr><td>잿불</td><td>원시</td><td>화염</td></tr><tr><td>구름</td><td>원시</td><td>전기</td></tr><tr><td>모의자</td><td>오컬트</td><td>독</td></tr><tr><td>산호</td><td>원시</td><td>타격</td></tr><tr><td>수정</td><td>원시</td><td>관통</td></tr><tr><td>환희</td><td>신성</td><td>영혼</td></tr><tr><td>절망</td><td>오컬트</td><td>음파</td></tr><tr><td>악마</td><td>신성</td><td>화염</td></tr><tr><td>천상</td><td>신성</td><td>영혼</td></tr><tr><td>집행자</td><td>신성</td><td>음파</td></tr><tr><td>숲</td><td>원시</td><td>관통</td></tr><tr><td>행운</td><td>비전</td><td>역장</td></tr><tr><td>뿔</td><td>원시</td><td>독</td></tr><tr><td>용암</td><td>원시</td><td>화염</td></tr><tr><td>신기루</td><td>비전</td><td>정신</td></tr><tr><td>조롱</td><td>오컬트</td><td>타격</td></tr><tr><td>맹세</td><td>신성</td><td>영혼</td></tr><tr><td>전조</td><td>오컬트</td><td>정신</td></tr><tr><td>위상</td><td>비전</td><td>역장</td></tr><tr><td>진혼</td><td>신성</td><td>영혼</td></tr><tr><td>부활</td><td>신성</td><td>공허</td></tr><tr><td>서리</td><td>원시</td><td>냉기</td></tr><tr><td>룬</td><td>비전</td><td>화염</td></tr><tr><td>현자</td><td>오컬트</td><td>정신</td></tr><tr><td>바다</td><td>원시</td><td>타격</td></tr><tr><td>하늘</td><td>신성</td><td>전기</td></tr><tr><td>군주</td><td>오컬트</td><td>정신</td></tr><tr><td>폭풍왕관</td><td>원시</td><td>전기</td></tr><tr><td>시간</td><td>비전</td><td>역장</td></tr><tr><td>그림자</td><td>오컬트</td><td>공허</td></tr><tr><td>지하 세계</td><td>비전</td><td>화염</td></tr><tr><td>재상</td><td>오컬트</td><td>화염</td></tr><tr><td>보팔</td><td>비전</td><td>공허</td></tr><tr><td>통곡</td><td>비전</td><td>음파</td></tr><tr><td>속삭임</td><td>오컬트</td><td>정신</td></tr><tr><td>소원</td><td>비전</td><td>정신</td></tr><tr><td>블랙</td><td>비전</td><td>산성 직선</td></tr><tr><td>블루</td><td>비전</td><td>전기 직선</td></tr><tr><td>그린</td><td>비전</td><td>독 원뿔</td></tr><tr><td>레드</td><td>비전</td><td>화염 원뿔</td></tr><tr><td>화이트</td><td>비전</td><td>냉기 원뿔</td></tr><tr><td>브라스</td><td>비전</td><td>화염 직선</td></tr><tr><td>브론즈</td><td>비전</td><td>전기 직선</td></tr><tr><td>코퍼</td><td>비전</td><td>산성 직선</td></tr><tr><td>골드</td><td>비전</td><td>화염 원뿔</td></tr><tr><td>실버</td><td>비전</td><td>냉기 원뿔</td></tr></tbody></table>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -179,7 +179,7 @@
    "subclass_type": "본능",
    "name_ko": "미신 본능",
    "name_en": "Superstition Instinct",
-   "desc": "<p>마법에 대한 깊은 불신 때문에, 주문 시전자의 터무니없는 형이상학을 멀리하고 그에 맞섭니다. 마법을 믿지 않는 미신 깊은 가문이나 문화에서 자랐든, 위저드나 위치와 끊임없이 싸우는 전사든, 마법 사고에서 살아남아 몸과 마음에 혐오가 새겨졌든, 마법 저항으로 이름난 혈통의 후예든, 당신의 분노는 마법과 상극입니다. 마법사 사냥꾼으로는 뛰어나지만 마법을 쓰는 이를 쉽게 믿지 못합니다.</p>\n<p><strong>본능 능력—미신의 저항력</strong> 미신이 워낙 깊어, 주문을 배우거나 <span class=\"ref-link\" data-ref=\"actions.cast-a-spell\">주문 시전</span>을 하는 것, 활성화해 주문을 시전하는 아이템을 들거나 쓰는 것이 모두 금기입니다. 이 금기를 어기면 <span class=\"ref-link rule-link\" data-rule=\"modes-of-play\">막간</span> 1일을 들여 마음을 다잡을 때까지 본능의 능력과 이 본능이 선행 조건인 재주를 모두 잃습니다. 다른 바바리안 능력은 그대로 유지합니다. 분노하는 동안 마법에 대한 모든 내성에 +2 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>를 얻습니다. 분노가 주는 추가 피해가 2에서 3으로 늘어나고, 최근 1시간 안에 주문을 시전하는 모습을 본 크리처에게는 4가 됩니다. 분노하면 분노 행동으로 얻은 임시 HP만큼 HP를 회복하며, 그 뒤 10분 동안은 이렇게 HP를 회복할 수 없습니다. 분노하는 동안 마법 주문이나 효과를 스스로 받아들이면 <span class=\"ref-link\" data-ref=\"conditions.frightened\">공포 1</span> 상태가 되고, 그 주문이나 효과를 받는 동안에는 공포 수치를 1 아래로 낮출 수 없습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 분노가 주는 추가 피해가 3에서 7로 늘어나고, 최근 1시간 안에 주문을 시전하는 모습을 본 크리처에게는 8이 됩니다. 상급 무기 특화가 있다면 대신 13으로 늘어나고, 그런 크리처에게는 16이 됩니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 비전과 오컬트, 비전과 원시, 신성과 오컬트, 신성과 원시 가운데 관련된 마법 전통 한 쌍을 고릅니다. 분노 저항 클래스 특성의 저항이, 피해 유형과 상관없이 이 두 전통으로 시전한 주문에서 받는 모든 피해에 적용됩니다.</p>",
+   "desc": "<p>마법에 대한 깊은 불신 때문에, 주문시전자의 터무니없는 형이상학을 멀리하고 그에 맞섭니다. 마법을 믿지 않는 미신 깊은 가문이나 문화에서 자랐든, 위저드나 위치와 끊임없이 싸우는 전사든, 마법 사고에서 살아남아 몸과 마음에 혐오가 새겨졌든, 마법 저항으로 이름난 혈통의 후예든, 당신의 분노는 마법과 상극입니다. 마법사 사냥꾼으로는 뛰어나지만 마법을 쓰는 이를 쉽게 믿지 못합니다.</p>\n<p><strong>본능 능력—미신의 저항력</strong> 미신이 워낙 깊어, 주문을 배우거나 <span class=\"ref-link\" data-ref=\"actions.cast-a-spell\">주문 시전</span>을 하는 것, 활성화해 주문을 시전하는 아이템을 들거나 쓰는 것이 모두 금기입니다. 이 금기를 어기면 <span class=\"ref-link rule-link\" data-rule=\"modes-of-play\">막간</span> 1일을 들여 마음을 다잡을 때까지 본능의 능력과 이 본능이 선행 조건인 재주를 모두 잃습니다. 다른 바바리안 능력은 그대로 유지합니다. 분노하는 동안 마법에 대한 모든 내성에 +2 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>를 얻습니다. 분노가 주는 추가 피해가 2에서 3으로 늘어나고, 최근 1시간 안에 주문을 시전하는 모습을 본 크리처에게는 4가 됩니다. 분노하면 분노 행동으로 얻은 임시 HP만큼 HP를 회복하며, 그 뒤 10분 동안은 이렇게 HP를 회복할 수 없습니다. 분노하는 동안 마법 주문이나 효과를 스스로 받아들이면 <span class=\"ref-link\" data-ref=\"conditions.frightened\">공포 1</span> 상태가 되고, 그 주문이나 효과를 받는 동안에는 공포 수치를 1 아래로 낮출 수 없습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 분노가 주는 추가 피해가 3에서 7로 늘어나고, 최근 1시간 안에 주문을 시전하는 모습을 본 크리처에게는 8이 됩니다. 상급 무기 특화가 있다면 대신 13으로 늘어나고, 그런 크리처에게는 16이 됩니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 비전과 오컬트, 비전과 원시, 신성과 오컬트, 신성과 원시 가운데 관련된 마법 전통 한 쌍을 고릅니다. 분노 저항 클래스 특성의 저항이, 피해 유형과 상관없이 이 두 전통으로 시전한 주문에서 받는 모든 피해에 적용됩니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -470,23 +470,23 @@
    "features": [
     {
      "lv": 3,
-     "name_ko": "전문가 주문 시전자자",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문을 다루는 솜씨가 한층 깊어졌습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전문가가 됩니다.",
      "slug": "expert-spellcaster"
     },
     {
      "lv": 15,
-     "name_ko": "달인 주문 시전자자",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
-     "desc": "주문 시전에 대한 달인급 숙달을 달성했습니다. 주문 명중과 주문 DC의 숙련도가 달인으로 증가합니다.",
+     "desc": "주문시전이 달인의 경지에 올랐습니다. 주문 명중 수정치와 주문 DC의 숙련도가 달인이 됩니다.",
      "slug": "master-spellcaster"
     },
     {
      "lv": 19,
-     "name_ko": "전설 주문 시전자자",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
-     "desc": "마법의 완벽한 숙달을 이루었습니다. 주문 명중과 주문 DC의 숙련도가 전설로 증가합니다.",
+     "desc": "마법을 더할 나위 없이 다루게 되었습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전설이 됩니다.",
      "slug": "legendary-spellcaster"
     }
    ],
@@ -543,14 +543,14 @@
    "features": [
     {
      "lv": 1,
-     "name_ko": "경갑·평갑 훈련 + 인내 전문가",
+     "name_ko": "경갑·평갑 숙련, 인내 전문가",
      "name_en": "First Doctrine",
      "desc": "전쟁사제 교리를 따르는 전투 훈련을 받습니다. 경갑과 평갑(중갑)에 훈련되고, 인내 내성 숙련도가 전문가로 증가하며, 방패 막기 재주를 얻습니다. 신격 선호 무기가 단순 무기나 비무장이면 치명적 소박함 재주도 얻습니다.",
      "slug": "warpriest-martial-armor-training"
     },
     {
      "lv": 3,
-     "name_ko": "군용 무기 훈련",
+     "name_ko": "군용 무기 숙련",
      "name_en": "Second Doctrine",
      "desc": "2차 교의로 군용 무기에 훈련됩니다.",
      "slug": "warpriest-second-doctrine"
@@ -559,7 +559,7 @@
      "lv": 3,
      "name_ko": "반사 전문가",
      "name_en": "Expert Reflex",
-     "desc": "전투 경험을 통해 반사신경이 향상됩니다. 반사 내성 숙련도가 전문가로 증가합니다.",
+     "desc": "싸움을 거듭하며 몸놀림이 빨라졌습니다. 반사 내성의 숙련도가 전문가가 됩니다.",
      "slug": "warpriest-expert-reflex"
     },
     {
@@ -571,23 +571,23 @@
     },
     {
      "lv": 11,
-     "name_ko": "전문가 주문 시전자자",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문을 다루는 솜씨가 한층 깊어졌습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전문가가 됩니다.",
      "slug": "expert-spellcaster"
     },
     {
      "lv": 15,
      "name_ko": "인내 달인",
      "name_en": "Fifth Doctrine",
-     "desc": "인내 내성 숙련도가 달인으로 증가합니다. 인내 내성에서 성공을 굴리면 대성공으로 취급됩니다.",
+     "desc": "인내 내성의 숙련도가 달인이 됩니다. 인내 내성에서 성공을 굴리면 대신 대성공이 됩니다.",
      "slug": "warpriest-fifth-doctrine"
     },
     {
      "lv": 19,
-     "name_ko": "달인 주문 시전자자",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
-     "desc": "신격 선호 무기, 주문 명중, 주문 DC의 숙련도가 달인으로 증가합니다.",
+     "desc": "신의 선호 무기, 주문 명중 수정치, 주문 DC의 숙련도가 달인이 됩니다.",
      "slug": "master-spellcaster"
     }
    ],

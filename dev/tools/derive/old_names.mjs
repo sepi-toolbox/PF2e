@@ -4,7 +4,7 @@
 //   node tools/derive/old_names.mjs      (git 기록에서 읽는다 — 기준 커밋은 아래 BEFORE)
 import fs from 'fs'; import path from 'path'; import { execSync } from 'child_process'; import { fileURLToPath } from 'url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const BEFORE = ['8cbd592', '2127620', 'ffe43db'];   // v0.383(용어 확정판 앞) · v0.385(재번역 앞) · v0.415(12-24 이름 다시 보기 앞)
+const BEFORE = ['8cbd592', '2127620', 'ffe43db', 'd2d1eef'];   // v0.383(용어 확정판 앞) · v0.385(재번역 앞) · v0.415(12-24 이름 다시 보기 앞) · v0.416(주문시전 복원 앞)
 const CATS = ['spells', 'feats', 'equipment', 'actions', 'heritages', 'backgrounds', 'conditions'];
 const A = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/derived/allowed_content.json'), 'utf8')); const books = new Set(A.allowed_books);
 const allowed = (cat, r) => books.has(r.system?.publication?.title) || (A.rescue?.[cat] || []).includes(r.name_en);

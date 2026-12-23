@@ -20,7 +20,7 @@
   // tools/rebase/build_glossary.mjs 로 생성. 미로드 시 slug 폴백(graceful).
   let _gloss = { skill: {}, sense: {}, condition: {}, ability: {}, save: {}, trait: {}, attackEffect: {} };
   let _traitDesc = {};                     // PascalKey→한글 특성 설명(_trait_desc.ko.json). 칩 클릭 팝오버용.
-  const RARITY_KO = { uncommon: '비범', rare: '희귀', unique: '고유', common: '일반' };
+  const RARITY_KO = { uncommon: '고급', rare: '희귀', unique: '고유', common: '일반' };
   function _g(cat, slug) { const m = _gloss[cat]; const v = m && m[slug]; return v != null ? v : slug; }
   // 특성 설명 조회: slug→PascalCase 키. 미스 시 값접미사를 한 단계씩 떼며 베이스 특성으로 폴백
   //   (reach-10→Reach, two-hand-d8→TwoHand, range-increment-20→RangeIncrement→Range).
@@ -59,7 +59,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.416';
+  const _IIMG_VER = '0.417';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',

@@ -12,7 +12,7 @@
   // 브라우저용 async 초기화 — 공용 글로서리 선로드(노드는 PF.glossary()가 동기 지연로드).
   async function init() { if (!isNode) await PF.loadGlossary(); }
 
-  const RARITY_KO = { common: '일반', uncommon: '비범', rare: '희귀', unique: '고유' };
+  const RARITY_KO = { common: '일반', uncommon: '고급', rare: '희귀', unique: '고유' };
   const WCAT_KO = { simple: '단순', martial: '군용', advanced: '특수', unarmed: '비무장' };
   const ACAT_KO = { unarmored: '비무장', light: '경장', medium: '중장', heavy: '중량' };
   const ITEMTYPE_KO = { weapon: '무기', armor: '방어구', shield: '방패', consumable: '소비품', equipment: '장비', treasure: '보물', backpack: '용기', ammo: '탄약', kit: '키트' };
