@@ -5,18 +5,17 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 #header .hdr-actions {display:contents}
 #hdr-gear {order:-1;background:none;color:#ffedc8;border:none;transform:none;width:38px;height:40px;font-size:0}
 #hdr-gear::before {content:"";width:20px;height:2px;background:currentColor;box-shadow:0 -6px,0 6px}
-#gear-menu {left:6px;right:auto;top:42px;max-height:calc(100dvh - 50px)}
+#gear-menu {left:6px;right:auto;top:42px;max-height:calc(100dvh - 42px - var(--action-bottom))}
 #gear-menu .btn {min-height:36px;font-size:13px}
 #sheet-caption {font-size:14px;font-weight:600;flex:1}
 #hdr-brand:has(+ #sheet-caption:not(:empty)) {font-size:0;order:1}
-#mobile-dice {height:32px;background:#ffffff0e;color:#fff0d0}
 #header #save-status {color:#ffe2ae!important;white-space:nowrap}
 #app-layout {height:auto;min-height:0;flex:1;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
 #right-tabs {background:#321515;gap:2px;padding:3px 5px 0;border-bottom:2px solid var(--gold);position:static}
 #right-tabs .tab {color:#f0ddbf;justify-content:center;min-width:clamp(57px,16vw,86px);font-size:14px;padding:7px 12px;border:1px solid transparent;border-radius:7px 7px 0 0}
 #right-tabs .tab.active {color:#ffedcf;background:linear-gradient(#912c28,#651815);border-color:#cf9d66;border-bottom-color:transparent}
 #right-tabs .tab:hover:not(.active) {background:#ffffff10}
-#sidebar.mobile-active,#right-content {grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:9px 9px calc(40px + env(safe-area-inset-bottom));transition:none}
+#sidebar.mobile-active,#right-content {grid-row:2;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 6px var(--sheet-bottom);transition:none}
 #right-content .box {padding:8px}
 #right-content .box-title {font-size:12px}
 #right-content :is(input:not([type]),input[type=text],input[type=number]):focus,#modal-search {font-size:16px!important}
@@ -118,7 +117,8 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 #modal-overlay:has(.picker-apply) :is(.modal-body,.modal-list) {min-height:0;overflow:hidden}
 #modal-overlay:has(.picker-apply) #modal-options {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 #modal-overlay:has(.picker-apply) .opt-row {min-height:44px}
-#modal-overlay .modal-footer {padding-bottom:max(10px,env(safe-area-inset-bottom))}
+/* 94dvh 선택 창은 창 밖의 3dvh도 하단 여백에 포함한다. */
+:root {--picker-bottom:max(12px, var(--action-bottom) - 3dvh)}
 #modal-overlay .modal-footer:has(.btn-confirm) .btn {flex:1;width:auto;min-height:42px;font-size:14px;padding:8px 4px}
 #modal-overlay .modal-footer .btn-confirm {background:#731d1d;color:#ffefd1}
 #modal-overlay #modal-body:has([data-pk]).detail-open .modal-list {display:none}
@@ -129,7 +129,7 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 }
 
 /* 굴림 알림이 탭 터치를 가로채지 않게 한다. */
-#dice-toast-container {top:auto;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column-reverse}
+#dice-toast-container {top:auto;bottom:var(--sheet-bottom);flex-direction:column-reverse}
 #dice-toast-container .dice-toast {pointer-events:none}
 #sheet-perception .stat-label {font-size:12px}
 #mobile-senses {padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}

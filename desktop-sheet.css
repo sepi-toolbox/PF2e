@@ -15,7 +15,7 @@
   }
   body:has(#app-layout:not(.plan-hidden)) #header #sheet-caption {display:none}
   #app-layout:not(.plan-hidden) {--plan-width:clamp(252px,24.5vw,392px)}
-  #app-layout #sidebar {padding:6px 9px}
+  #app-layout #sidebar {padding:6px 9px var(--widget-row)}
   #app-layout #sidebar .growth-slot {min-height:50px;padding:5px 8px}
   #app-layout #sidebar .growth-slot :is(.pf-en,.growth-slot-label small) {display:none}
   #app-layout #sidebar .growth-slot-label {font-size:11px}
@@ -40,11 +40,9 @@
   #summary-no-shield {display:grid;place-items:center;font-size:12px;background:#d3c29c;color:#564528}
   #summary-no-shield[hidden] {display:none}
   #app-layout #summary-tools .sheet-tools {display:flex;gap:4px}
-  #app-layout #summary-tools .sheet-tools button:not(.pc-dice) {flex:1;min-width:0;padding:2px;height:var(--pc-btn);font-size:var(--pc-font)}
+  #app-layout #summary-tools .sheet-tools button {flex:1;min-width:0;padding:2px;height:var(--pc-btn);font-size:var(--pc-font)}
   #app-layout #summary-tools .sheet-tools button[hidden],#app-layout #shield-info-row {display:none!important}
-  #app-layout #summary-tools .sheet-tools button:not(.pc-dice) pf-icon {display:none}
-  #app-layout #summary-tools .sheet-tools .pc-dice {display:grid;place-items:center;line-height:1;position:fixed;bottom:14px;right:10px;width:30px;z-index:4;padding:0;border:none;box-shadow:none;background:none}
-  #app-layout #summary-tools .pc-dice pf-icon {display:block;margin:0;width:30px;height:30px;filter:drop-shadow(0 0 2px #ffedc4)}
+  #app-layout #summary-tools .sheet-tools button pf-icon {display:none}
   #sheet-effects-dialog {padding:0;border:1px solid var(--rule);width:min(680px,75vw);max-height:80vh;background:var(--vellum);color:var(--text)}
   #sheet-effects-dialog::backdrop {background:#27160880}
   #sheet-effects-dialog header {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;color:var(--vellum);background:var(--leather);z-index:1}
@@ -53,7 +51,7 @@
   #app-layout #sheet-checks {display:flex;flex-direction:column;gap:4px;padding:4px 6px;overflow:hidden}
   #app-layout #sheet-checks>div {flex-shrink:0}
   #app-layout #sheet-checks #sheet-hero {min-height:36px;margin:0!important}
-  #app-layout #sheet-checks #sheet-skills {flex:1;min-height:0;overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+  #app-layout #sheet-checks #sheet-skills {flex:1;min-height:0;overflow:auto;padding-bottom:var(--action-bottom);scrollbar-width:thin;overscroll-behavior:contain}
   #app-layout #sheet-checks #sheet-skills>.box-title {display:none}
   #app-layout #sheet-checks .pbr {min-height:24px;border:0;gap:4px;padding:2px}
   #app-layout #sheet-checks .pbr :is(.skill-total,.stat-val) {width:30px;font-size:var(--pc-font)}
@@ -62,7 +60,7 @@
   #app-layout #right-tabs .tab:not(.tab-mobile-only) {flex:0 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(10px,1.25vw,22px);font-size:14px;transition:none}
   #app-layout #right-tabs .tab pf-icon {display:none}
   #app-layout #right-tabs .tab.active {box-shadow:inset 0 -3px var(--wine)}
-  #app-layout #right-content {padding:var(--pc-gap) 38px 50px 8px;scrollbar-gutter:stable}
+  #app-layout #right-content {padding:var(--pc-gap) 8px var(--sheet-bottom);scrollbar-gutter:stable}
   #app-layout #right-content :is(.weapon-top,.equip-topbar,.spell-header-bar,.ritual-top),#action-tools {
     margin:0;padding:8px 10px;box-sizing:border-box;background:var(--face);border:1px solid var(--rule);box-shadow:var(--bead);border-radius:1px
   }
@@ -217,7 +215,7 @@
 @media screen and (min-width:901px) and (max-width:1120px) {
   #app-layout #right-tabs .tab:not(.tab-mobile-only) {flex:1;padding-inline:3px;font-size:13px}
   #app-layout #sheet-summary {padding-inline:5px}
-  #app-layout #summary-tools .sheet-tools button:not(.pc-dice) {font-size:12px}
+  #app-layout #summary-tools .sheet-tools button {font-size:12px}
   #app-layout #profile-grid {grid-template-columns:90px repeat(2,minmax(0,1fr))}
   #app-layout #panel-feats .feat-column {padding:6px}
   #app-layout #right-content .weapon-card-header .weapon-btn {padding-inline:7px!important}

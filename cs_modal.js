@@ -134,7 +134,7 @@ function resetUsedSpellSlots() {
 }
 
 function restoreSpellSlots() {
-  if (!confirm('모든 주문 슬롯을 회복할까요? 집중점과 선천 주문 사용 횟수는 유지됩니다.')) return;
+  if (!confirm('모든 주문 슬롯을 회복할까요? 집중 점수와 선천 주문 사용 횟수는 유지됩니다.')) return;
   resetUsedSpellSlots();
   renderSpells();
   save();
@@ -1827,7 +1827,7 @@ function renderGrowthPlan() {
           const choice = (state.classSkillChoices || [])[gi];
           const _sel = grp.includes(choice) ? choice : null;
           const _sk = _sel && typeof SKILLS !== 'undefined' ? SKILLS.find(s => s.id === _sel) : null;
-          _gears += PFUI.counter(_sel ? 0 : 1, '클래스 스킬', 'Class Skill', `growthPickClassSkill(${gi})`, !!_sel, _sk ? _sk.name : null);
+          _gears += PFUI.counter(_sel ? 0 : 1, '클래스 기술', 'Class Skill', `growthPickClassSkill(${gi})`, !!_sel, _sk ? _sk.name : null);
         });
         if (state.selectedClass && state.selectedClass.deity_skill) {
           // 신격 기술은 선택 항목이 아니라 신격이 자동으로 정함 → 부여 기술을 캡션으로 표시, 클릭=안내.
@@ -2229,7 +2229,7 @@ function growthPickClassSkill(gi) {
   const grp = (cls.choice_skill_groups || [])[gi]; if (!grp || !grp.length) return;
   const cur = (state.classSkillChoices || [])[gi] || '';
   _openChoicePicker({
-    title: '클래스 스킬 선택',
+    title: '클래스 기술 선택',
     modalType: 'class-skill-pick',
     hint: '이 클래스가 훈련시키는 기술을 하나 고르세요(택1).',
     options: grp.map(id => {
@@ -3556,7 +3556,7 @@ function getOptionsData(type) {
   if (type==='heritage') {
     if (!_ancReady) return [];   // 미준비 시 openModal 게이트가 로드 후 재오픈
     const ancId = state.selectedAncestry && state.selectedAncestry.id;
-    // ancestry==null = 다목적 유산(네피림/체인질링/댐피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
+    // ancestry==null = 다재다능한 유산(네피림/체인질링/담피르 등) → 항상 노출. 연결형은 선택 혈통 매칭
     return PF2eAnc.heritageList().filter(h => h.ancestry == null || !ancId || h.ancestry === ancId);
   }
   if (type==='subclass') return state.selectedClass ? SUBCLASS_DB.filter(s => s.class_id === state.selectedClass.id) : [];
@@ -3830,9 +3830,9 @@ function _checkPrereqsText(prereqStr) {
     // 시야 — prereq 텍스트는 한글 또는 enum 양쪽 허용 (v526~)
     {
       // c 토큰을 enum으로 정규화
-      const visionId = (c === '암시야' || c === 'darkvision') ? 'darkvision'
-                     : (c === '저광 시야' || c === 'low-light') ? 'low-light'
-                     : (c === '상위 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
+      const visionId = (c === '암흑 시야' || c === '암시야' || c === 'darkvision') ? 'darkvision'
+                     : (c === '저조도 시야' || c === '저광 시야' || c === 'low-light') ? 'low-light'
+                     : (c === '상위 암흑 시야' || c === '상위 암시야' || c === '상급 암시야' || c === 'greater-darkvision') ? 'greater-darkvision'
                      : null;
       if (visionId) {
         const curVision = state.vision || state.selectedAncestry?.vision || 'none';
@@ -4441,10 +4441,10 @@ function showItemDetail(item) {
       const shortDesc = modalType === 'background'
         ? (item.desc || '').replace(/\s*속성 증강:.*$/, '')
         : (item.desc || '').split('<br><strong>')[0]; // 첫 단락만
-      // 혈통: 스크린샷식 구조화 스탯블록(생명점/크기/이동/보너스·결함/언어/특수/출처) — flavor 아래.
+      // 혈통: 스크린샷식 구조화 스탯블록(HP/크기/이동/보너스·결함/언어/특수/출처) — flavor 아래.
       const ancStatBlock = (modalType === 'ancestry' && typeof _ancestryStatBlockHtml === 'function')
         ? _ancestryStatBlockHtml(item) : '';
-      // 클래스: 룰북식 스탯블록(핵심능력치/생명점/지각/내성/기술/공격/방어/클래스DC/주문) — flavor 아래, 진행표 위.
+      // 클래스: 룰북식 스탯블록(핵심능력치/HP/지각/내성/기술/공격/방어/클래스DC/주문) — flavor 아래, 진행표 위.
       const clsStatBlock = (modalType === 'class' && typeof _classStatBlockHtml === 'function')
         ? _classStatBlockHtml(item) : '';
       detail.innerHTML = `
@@ -5265,7 +5265,7 @@ function _championDeityControlHtml(savedSanct) {
     .map(d => `<option value="${d.id}"${d.id === savedDeity ? ' selected' : ''}>${d.name_ko} (${d.name_en})</option>`).join('');
   const curD = savedDeity ? _getDeity(savedDeity) : null;
   _champSetSanct(savedSanct);
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련·신격 주문·신성 무기·성별화가 정해집니다. (성별화는 신격과 원인이 함께 제약)</div>
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련·신격 주문·신성 무기·성별화가 정해집니다. (성별화는 신격과 대의가 함께 제약)</div>
     <select id="cls-deity" onchange="_onChampionDeityChange(this.value)" style="${_selStyle}">
       <option value="">— 신격 선택 —</option>${opts}
     </select>
@@ -5303,10 +5303,10 @@ function _champSanctHtml() {
   const { d, allowed, deityOpts, causeReq, cause, hasCause } = _champSanctOptions();
   if (!d) return `<div style="font-size:10px;color:var(--text2);">성별화: 신격을 먼저 선택하세요.</div>`;
   const conflict = hasCause && causeReq.length && (!deityOpts.length || !causeReq.some(x => deityOpts.includes(x)));
-  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — 「${cause.name_ko}」 원인은 ${causeReq.map(lbl).join('·')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 원인을 고르세요.</div>`;
+  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — 「${cause.name_ko}」 대의는 ${causeReq.map(lbl).join('·')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 대의를 고르세요.</div>`;
   if (!deityOpts.length) return `<div style="font-size:10px;"><b>성별화:</b> 없음 (neither) <span style="color:var(--text2);">— 이 신격은 신성/불경이 없습니다</span></div>`;
   if (allowed.length === 1) {
-    const src = (hasCause && causeReq.length === 1) ? '원인이 요구' : '신격이 요구';
+    const src = (hasCause && causeReq.length === 1) ? '대의가 요구' : '신격이 요구';
     return `<div style="font-size:10px;"><b>성별화:</b> ${lbl(allowed[0])} <span style="color:var(--text2);">— ${src}(고정)</span></div>`;
   }
   const cur = _modalChoices.sanctification || '';
@@ -5383,7 +5383,7 @@ function _championBlessingControlHtml(saved) {
       <option value="">— 선택 —</option>
       ${_CHAMP_BLESSINGS.map(o => `<option value="${o.v}"${o.v === cur ? ' selected' : ''}>${o.label}</option>`).join('')}
     </select>`;
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:4px;">3레벨에 얻는 특성 — 축복 하나를 선택합니다(원인과 별개).</div>${sel}<div id="cls-blessing-info" style="margin-top:6px;">${cur ? _champBlessingBox(cur) : ''}</div>`;
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:4px;">3레벨에 얻는 특성 — 축복 하나를 선택합니다(대의와 별개).</div>${sel}<div id="cls-blessing-info" style="margin-top:6px;">${cur ? _champBlessingBox(cur) : ''}</div>`;
 }
 function _champBlessingBox(slug) {
   const b = _CHAMP_BLESSINGS.find(o => o.v === slug); if (!b) return '';
@@ -5586,7 +5586,7 @@ function _buildAncestryChoicesUI(anc) {
   return '';   // 선택 UI 없음 — 상세 패널은 스탯블록 + 확정 버튼만
 }
 
-// ── 혈통 구조화 스탯블록 (생명점/크기/이동/능력치 보너스·결함/언어/특수/출처) ──
+// ── 혈통 구조화 스탯블록 (HP/크기/이동/능력치 보너스·결함/언어/특수/출처) ──
 //   룰북 스탯블록 형식. 데이터는 혈통 네이티브 필드에서 조립(하드코딩 없음).
 function _pubTitleKo(t) {
   if (!t) return '';
@@ -5636,7 +5636,7 @@ function _ancestryStatBlockHtml(anc) {
 
   // 콜아웃(박스) 없이 평문 섹션 나열(룰북 스탯블록 형식).
   let out = `<div style="margin-bottom:8px;">`;
-  out += _ancStatSection('생명점 Hit Points', String(anc.hp || 0));
+  out += _ancStatSection('HP Hit Points', String(anc.hp || 0));
   out += _ancStatSection('크기 Size', anc.size || '중형');
   out += _ancStatSection('이동 속도 Speed', `${anc.speed || 25}피트`);
   out += _ancStatSection('능력치 보너스와 결함 Ability Boosts &amp; Flaws',
@@ -5649,7 +5649,7 @@ function _ancestryStatBlockHtml(anc) {
   return out;
 }
 
-// ── 클래스 구조화 스탯블록 (핵심능력치/생명점/지각/내성/기술/공격/방어/클래스DC/주문) ──
+// ── 클래스 구조화 스탯블록 (핵심능력치/HP/지각/내성/기술/공격/방어/클래스DC/주문) ──
 //   룰북 클래스 스탯블록 형식. 데이터는 레거시 필드(hp/key_attrs/saves/perc/skills) + 진행표 레벨1 숙련
 //   (PF2eClass.classProfTable — 무기/갑옷/클래스DC/주문)에서 조립(하드코딩 없음).
 const _PROF_RANK_KO = { 0: '미숙련', 2: '숙련', 4: '전문가', 6: '달인', 8: '전설' };
@@ -5671,7 +5671,7 @@ function _classStatBlockHtml(cls) {
   const ref = sv.ref || rkKo(L1('ref'));
   const will = sv.will || rkKo(L1('will'));
   // 공격(무기) — 훈련 이상만
-  const WPN = { 'weapon-unarmed': '비무장 공격', 'weapon-simple': '단순 무기', 'weapon-martial': '군용 무기', 'weapon-advanced': '고급 무기' };
+  const WPN = { 'weapon-unarmed': '비무장 공격', 'weapon-simple': '단순 무기', 'weapon-martial': '군용 무기', 'weapon-advanced': '특수 무기' };
   const atk = [];
   ['weapon-unarmed', 'weapon-simple', 'weapon-martial', 'weapon-advanced'].forEach(k => { const n = L1(k); if (n > 0) atk.push(`${WPN[k]} ${rkKo(n)}`); });
   // 방어(갑옷) — 훈련 이상만
@@ -5683,7 +5683,7 @@ function _classStatBlockHtml(cls) {
   const skillParts = [];
   if (cls.deity_skill) skillParts.push('신격이 정하는 기술 1개');
   else if (typeof SUBCLASS_DB !== 'undefined') {
-    // 서브클래스가 기술을 정하는 클래스(마녀 후원자·소서러 혈통·오라클 신비 등) — granted_skills 존재로 판별.
+    // 서브클래스가 기술을 정하는 클래스(위치 후원자·소서러 혈통·오라클 신비 등) — granted_skills 존재로 판별.
     const subs = SUBCLASS_DB.filter(s => s.class_id === cls.id);
     if (subs.some(s => (s.granted_skills || []).length)) {
       const lbl = (typeof _classSubclassLabel === 'function') ? (_classSubclassLabel(cls) || '서브클래스') : '서브클래스';
@@ -5698,7 +5698,7 @@ function _classStatBlockHtml(cls) {
 
   let out = `<div style="margin-bottom:8px;">`;
   out += _ancStatSection('핵심 능력치 Key Ability', keyKo);
-  out += _ancStatSection('생명점 Hit Points', `${cls.hp || 8} + 건강 수정치`);
+  out += _ancStatSection('HP Hit Points', `${cls.hp || 8} + 건강 수정치`);
   out += _ancStatSection('지각 Perception', perc);
   out += _ancStatSection('내성 Saving Throws', `강인 ${fort} · 반사 ${ref} · 의지 ${will}`);
   out += _ancStatSection('기술 Skills', skillText);
@@ -5709,7 +5709,7 @@ function _classStatBlockHtml(cls) {
   const spatk = L1('spatk');
   if (spatk > 0) {
     const trad = cls.tradition ? (_TRADITION_KO[cls.tradition] || '') : '';   // 알려진 4전통만(witch 'any' 등은 생략)
-    out += _ancStatSection('주문 Spells', `주문 공격 수정치 · 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
+    out += _ancStatSection('주문 Spells', `주문 명중 수정치 · 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
   }
   // 출처 = store publication.title(모든 클래스 보유) → 한글(_pubTitleKo). 종족과 동일 패턴.
   const srcKo = _pubTitleKo(cls._doc && cls._doc.system && cls._doc.system.publication && cls._doc.system.publication.title);

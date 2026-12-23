@@ -423,8 +423,8 @@
     "src": "spell"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "cloak-of-colors": {
@@ -579,7 +579,7 @@
    },
    "disintegrate": {
     "name": "분해",
-    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(힘의 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
+    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(역장 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
     "src": "spell"
    },
    "divine-innate-spells": {
@@ -1198,7 +1198,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1788,7 +1788,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 (접촉)",
+    "name": "정신감응 (접촉)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1878,7 +1878,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2653,7 +2653,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3283,7 +3283,7 @@
     "src": "equip"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3568,7 +3568,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3939,7 +3939,7 @@
   "items": {
    "shark-commune-150-feet": {
     "name": "상어 공동체 150피트",
-    "description": "<p>해귀는 범위 내의 상어와 텔레파시로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
+    "description": "<p>해귀는 범위 내의 상어와 정신감응으로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
     "src": "L1"
    },
    "jaws": {
@@ -4153,7 +4153,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5298,7 +5298,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5699,7 +5699,7 @@
    },
    "shark-commune-150-feet": {
     "name": "상어 공동체 150피트",
-    "description": "<p>해귀는 범위 내의 상어와 텔레파시로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
+    "description": "<p>해귀는 범위 내의 상어와 정신감응으로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
     "src": "L1"
    },
    "blood-frenzy": {
@@ -6068,7 +6068,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 1 마일",
+    "name": "정신감응 1 마일",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -6569,7 +6569,7 @@
    },
    "shark-commune-150-feet": {
     "name": "상어 공동체 150피트",
-    "description": "<p>해마귀는 범위 내의 상어와 텔레파시로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
+    "description": "<p>해마귀는 범위 내의 상어와 정신감응으로 소통할 수 있습니다. “오라”, ‘지키라’, “공격하라”와 같은 간단한 개념만 전달할 수 있습니다.</p>",
     "src": "L1"
    },
    "trident": {
@@ -9314,7 +9314,7 @@
    },
    "disturbing-vision": {
     "name": "불안한 비전",
-    "description": "<p>라자 라크사사의 눈이 녹색으로 번쩍이며 @Template[emanation|distance:30] 범위 내에 텔레파시 파동을 투사합니다. 해당 범위 내의 모든 생물은 라크사사의 과거 생애 중 하나에서 비롯된 악의적인 쇠퇴의 비전에 공격을 받습니다. 이 영역에 있는 악하지 않은 모든 생물은 @Check[will|dc:29] 내성 판정에 성공하지 않으면 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}(대실패 시 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1}이 적용됩니다). 환상은 [[/gmr 1d4 #Disturbing Visions Duration]]{1d4 라운드} 동안 지속되며, 그 동안 라자 라크사사와 그 지역에 있는 모든 악한 생물들은 모든 판정에 +1의 상태 보너스를 받습니다. 라자 라크샤사는 이전 환각이 끝난 후에만 이 능력을 다시 사용할 수 있습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.AThOnEYzPO9ssYTB]{효과: 혼란스러운 환각}</p>",
+    "description": "<p>라자 라크사사의 눈이 녹색으로 번쩍이며 @Template[emanation|distance:30] 범위 내에 정신감응 파동을 투사합니다. 해당 범위 내의 모든 생물은 라크사사의 과거 생애 중 하나에서 비롯된 악의적인 쇠퇴의 비전에 공격을 받습니다. 이 영역에 있는 악하지 않은 모든 생물은 @Check[will|dc:29] 내성 판정에 성공하지 않으면 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}(대실패 시 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1}이 적용됩니다). 환상은 [[/gmr 1d4 #Disturbing Visions Duration]]{1d4 라운드} 동안 지속되며, 그 동안 라자 라크사사와 그 지역에 있는 모든 악한 생물들은 모든 판정에 +1의 상태 보너스를 받습니다. 라자 라크샤사는 이전 환각이 끝난 후에만 이 능력을 다시 사용할 수 있습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.AThOnEYzPO9ssYTB]{효과: 혼란스러운 환각}</p>",
     "src": "L1"
    },
    "illusory-object": {
@@ -10109,7 +10109,7 @@
    },
    "tactician-of-cocytus": {
     "name": "코키투스의 전술가",
-    "description": "<p>얼음 악마의 논리적인 마음은 완벽한 기억력에서 천재적인 전술을 구상합니다. 그것은 텔레파시로 동맹군에게 전술적 재배치를 전송할 수 있으며, 텔레파시 범위 내의 모든 명령받은 또는 동맹 악마는 즉시 Stride(또는 해당 속도를 가진 경우 Burrow, Climb, Fly, Swim)를 사용할 수 있습니다.</p>",
+    "description": "<p>얼음 악마의 논리적인 마음은 완벽한 기억력에서 천재적인 전술을 구상합니다. 그것은 정신감응으로 동맹군에게 전술적 재배치를 전송할 수 있으며, 정신감응 범위 내의 모든 명령받은 또는 동맹 악마는 즉시 Stride(또는 해당 속도를 가진 경우 Burrow, Climb, Fly, Swim)를 사용할 수 있습니다.</p>",
     "src": "L1"
    },
    "wall-of-ice": {
@@ -10143,7 +10143,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -11493,8 +11493,8 @@
     "src": "cast"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "grease": {
@@ -11623,8 +11623,8 @@
     "src": "strike"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "arcane-innate-spells": {
@@ -12618,7 +12618,7 @@
     "src": "equip"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -13353,7 +13353,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },

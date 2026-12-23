@@ -2052,7 +2052,7 @@ var MapView = (function() {
     { cat: 'small',      ko: '소형 (Small)',        cells: 1 },
     { cat: 'medium',     ko: '중형 (Medium)',       cells: 1 },
     { cat: 'large',      ko: '대형 (Large)',        cells: 2 },
-    { cat: 'huge',       ko: '거대 (Huge)',         cells: 3 },
+    { cat: 'huge',       ko: '거대형 (Huge)',         cells: 3 },
     { cat: 'gargantuan', ko: '초대형 (Gargantuan)', cells: 4 }
   ];
   function _cellsForCat(cat) {

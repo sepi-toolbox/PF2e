@@ -74,6 +74,7 @@ const DiceRoller = (() => {
   function rollPool(label, modifier) {
     if (pool.length === 0 && modifier === undefined) return;
     const mod = modifier || 0;
+    label = label || poolLabel();
     const poolCopy = pool.map(d => ({ sides: d.sides, count: d.count }));
     clearPool();
 
@@ -349,8 +350,16 @@ const DiceRoller = (() => {
   function toggleTray() {
     trayOpen = !trayOpen;
     const tray = document.getElementById('dice-tray');
-    if (tray) tray.classList.toggle('open', trayOpen);
-    if (trayOpen) renderTray();
+    tray.classList.toggle('open', trayOpen);
+    const fab = document.getElementById('dice-fab');
+    fab.setAttribute('aria-expanded', String(trayOpen));
+    if (trayOpen) {
+      renderTray();
+      tray.scrollTop = 0;
+      tray.querySelector('.dice-tray-close').focus({preventScroll:true});
+    } else if (tray.contains(document.activeElement) || document.activeElement === document.body) {
+      fab.focus({preventScroll:true});
+    }
   }
 
   function renderTray() {
@@ -544,22 +553,49 @@ const DiceRoller = (() => {
     const fab = document.createElement('button');
     fab.id = 'dice-fab';
     fab.innerHTML = '<pf-icon name=die></pf-icon>';
+    fab.type = 'button';
     fab.title = '주사위 굴리기';
-    fab.onclick = toggleTray;
+    fab.setAttribute('aria-label',fab.title);
+    fab.setAttribute('aria-controls','dice-tray');
+    fab.setAttribute('aria-expanded','false');
+    // 시트의 조작을 가릴 때는 버튼을 반대편으로 끌어 옮긴다.
+    let startX = null;
+    let moved = false;
+    fab.onpointerdown = e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      startX = e.clientX;
+      moved = false;
+      fab.setPointerCapture(e.pointerId);
+    };
+    fab.onpointermove = e => {
+      if (!e.isPrimary || startX === null || Math.abs(e.clientX - startX) < 10) return;
+      moved = true;
+      fab.classList.toggle('left', e.clientX < innerWidth / 2);
+    };
+    fab.onlostpointercapture = () => { startX = null; };
+    fab.onclick = e => { if (!moved || !e.detail) toggleTray(); };
     document.body.appendChild(fab);
 
     // 트레이
     const tray = document.createElement('div');
     tray.id = 'dice-tray';
+    tray.setAttribute('role','region');
+    tray.setAttribute('aria-label','주사위');
     tray.innerHTML = `
       <div class="dice-tray-header">
         <span><pf-icon name=die></pf-icon> 주사위</span>
-        <button class="dice-tray-close" onclick="DiceRoller.toggleTray()">×</button>
+        <button type="button" class="dice-tray-close" aria-label="주사위 닫기" onclick="DiceRoller.toggleTray()">×</button>
       </div>
       <div id="dice-tray-body"></div>
       <div id="dice-log-panel"></div>
     `;
     document.body.appendChild(tray);
+    document.addEventListener('pointerdown', e => {
+      if (trayOpen && !tray.contains(e.target) && !fab.contains(e.target)) toggleTray();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if (trayOpen && e.key === 'Escape') toggleTray();
+    });
 
     // 판정 바인딩
     initCheckBindings();

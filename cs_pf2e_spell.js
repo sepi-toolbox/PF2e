@@ -27,7 +27,7 @@
   function _defenseKo(def) {
     if (!def) return '';
     if (def.save && def.save.statistic) return (def.save.basic ? '기본 ' : '') + (SAVE_KO[def.save.statistic] || def.save.statistic);
-    if (def.passive && def.passive.statistic) return def.passive.statistic;
+    if (def.passive && def.passive.statistic) return ({ac:'AC','fortitude-dc':'인내 DC','reflex-dc':'반사 DC','will-dc':'의지 DC'})[def.passive.statistic] || def.passive.statistic;
     return '';
   }
   function _actionsOf(time) {
@@ -74,6 +74,7 @@
       range: _rangeKo(s.range && s.range.value),
       area: _areaKo(s.area),
       defense: _defenseKo(s.defense),
+      target: doc._target_ko || (s.target && s.target.value) || '',
       isAttack,
       damageParts,
       damageFormula: damageParts.map(d => d.formula).join('+'),   // 굴림용 합산 공식

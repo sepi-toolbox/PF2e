@@ -4,7 +4,6 @@
 #app-layout #right-tabs .tab {min-width:0;flex:0 0 max(10% - 3px, min(16.6667% - 2.5px,75px));border:1px solid transparent;padding:0 4px;min-height:42px;transition:none;border-radius:4px}
 #app-layout #right-tabs .tab.active {color:#fff6df!important;background:#6b1616!important;box-shadow:none;border-color:#f1d7ab}
 #app-layout #right-tabs .tab:not(.active):hover {background:transparent}
-#sidebar.mobile-active,#right-content {padding:6px 6px calc(24px + env(safe-area-inset-bottom))}
 #app-layout .sheet-command,#panel-spells .spell-bonus-btn,#sheet-effects-dialog .sheet-command {
   min-height:var(--tap);border:1px solid var(--rule);background:var(--face);font:inherit;color:var(--wine);padding:4px 10px;border-radius:3px
 }
@@ -92,14 +91,14 @@
 #app-layout #panel-equip .currency-row {justify-content:space-around}
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */
 #app-layout #panel-spells.active {display:flex;flex-direction:column}
-#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-blank),#spell-content-focus .spell-rank-header {display:none!important}
+#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-save,.ps-target,.ps-blank) {display:none!important}
 #panel-spells #restore-slots {order:-2;margin:0}
 #spell-content-focus {order:-1}
 #panel-spells .ps-extra {order:1}
 #spell-content-innate {order:2}
 #spell-content-ritual {order:3}
 #panel-spells:has(#spell-content-class .ps-band) #spell-content-focus .spell-header-bar:has(#spell-teml-focus) {display:none}
-#app-layout #panel-spells :is(.spell-header-bar,.ps-rank,#spell-content-focus .spell-slot-row,#divine-font-body) {
+#app-layout #panel-spells :is(.spell-header-bar,.ps-rank,#divine-font-body) {
   margin:6px 0;background:var(--face);border:1px solid var(--rule);padding:5px;border-radius:4px
 }
 #app-layout #panel-spells .spell-header-bar {justify-content:space-between!important;gap:6px!important;font-size:13px}
@@ -113,7 +112,7 @@
 #app-layout #panel-spells :is(.ps-cast,.ps-pick,.ps-sig) {background:#fffaf0;border:1px solid #9b6756;border-radius:3px;font-size:14px}
 #app-layout #panel-spells .ps-line.spent :is(.ps-cast,.ps-pick) {background:transparent}
 #panel-spells .ps-pick {display:flex;align-items:center}
-#panel-spells .ps-pick .ps-action {order:-1;margin-left:6px;flex:none}
+#panel-spells .ps-pick .ps-action {order:-1;margin-left:6px;flex:none;border:0;align-self:center;display:inline-block}
 #panel-spells .ps-pick .ps-name {padding:5px 6px;font-size:14px}
 #panel-spells .ps-pick.empty .ps-name {color:#9c2c20}
 #panel-spells .ps-sig {position:static;width:auto}
@@ -131,6 +130,7 @@
 .ps-preview {background:var(--face);line-height:1.6;padding:8px 10px;border:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
 .ps-preview .modal-detail-title {display:none}
 .ps-preview .modal-detail-en {font-size:13px;color:var(--text2)}
+#modal-overlay.pc-spell-picker .modal-footer {padding-bottom:var(--picker-bottom)}
 #modal-overlay.pc-spell-picker .modal-footer .btn {margin:0}
 #modal-overlay .modal-footer {flex-shrink:0}
 #modal-overlay .modal-list-header {max-height:30dvh;overflow:auto}
@@ -144,7 +144,7 @@
 #pet-window {width:calc(100vw - 16px);max-width:96vw;max-height:91dvh}
 #pet-window .pet-field {grid-template-columns:minmax(0,36%) minmax(0,1fr)}
 #pet-window .pet-field input,.pet-notes textarea {font-size:16px;min-width:0}
-#pet-window footer {padding:8px 10px max(8px,env(safe-area-inset-bottom))}
+#pet-window footer {padding:8px 10px max(12px, var(--action-bottom) - 4.5dvh)}
 #pet-window footer button {flex:1;padding:3px 6px}
 #pet-window .pet-species {grid-template-columns:32% minmax(0,1fr)}
 #pet-window .pet-listing {max-height:45dvh}
@@ -190,13 +190,8 @@
 #app-layout #language-list .spell-del {display:grid;place-items:center;border:0;background:none;min-width:38px;min-height:36px;color:var(--wine);font:inherit;font-size:18px}
 #language-list>div {font-size:14px!important}
 #app-layout #sheet-skills .stat-row.pbr {display:flex}
-#app-layout #panel-spells #fp-checks>span {display:grid;place-items:center;min-height:38px;min-width:34px}
-#app-layout #panel-spells #spell-content-focus .spell-slot-row {min-height:43px;font-size:14px}
-#app-layout #panel-spells #spell-content-focus .spell-slot-name {font-size:14px}
 #app-layout #panel-spells .ps-band {text-align:center}
 #app-layout #panel-spells #spell-content-focus {display:flex;flex-direction:column}
-#spell-content-focus .spell-rank-section:has(#spells-focus-cantrips) {order:1}
-#app-layout #panel-spells .ps-line.spell-slot-row {display:grid}
 #app-layout #panel-spells .spell-slot-row .spell-slot-name {white-space:normal;overflow-wrap:anywhere}
 #app-layout #panel-spells .spell-header-bar .spell-teml {display:flex;gap:1px}
 #app-layout #panel-spells .spell-teml .teml {border-radius:50%;font-size:12px}

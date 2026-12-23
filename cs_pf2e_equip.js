@@ -13,7 +13,7 @@
   async function init() { if (!isNode) await PF.loadGlossary(); }
 
   const RARITY_KO = { common: '일반', uncommon: '비범', rare: '희귀', unique: '고유' };
-  const WCAT_KO = { simple: '단순', martial: '군용', advanced: '고급', unarmed: '비무장' };
+  const WCAT_KO = { simple: '단순', martial: '군용', advanced: '특수', unarmed: '비무장' };
   const ACAT_KO = { unarmored: '비무장', light: '경장', medium: '중장', heavy: '중량' };
   const ITEMTYPE_KO = { weapon: '무기', armor: '방어구', shield: '방패', consumable: '소비품', equipment: '장비', treasure: '보물', backpack: '용기', ammo: '탄약', kit: '키트' };
 
@@ -102,7 +102,7 @@
 
   // ===== 레거시 shape 변환 (기존 cs_ui.js 장비 파이프라인 호환) =====
   // 무기/방어구/방패/장비 공통 레거시 필드 shape → _data/_dbData로 그대로 사용.
-  const WCAT_LEGACY = { simple: '단순', martial: '군용', advanced: '고급', unarmed: '비무장' }; // getWeaponCategory 인식 형태
+  const WCAT_LEGACY = { simple: '단순', martial: '군용', advanced: '특수', unarmed: '비무장' }; // getWeaponCategory 인식 형태
   const ACAT_LEGACY = { unarmored: '비무장', light: '경장', medium: '중장', heavy: '중량' };
   const DMG_LETTER = { slashing: 'S', piercing: 'P', bludgeoning: 'B' };
   function _bulkNum(bulk) { const v = bulk && bulk.value; if (v === 0.1) return 'L'; return v || 0; }

@@ -33,7 +33,7 @@
     },
     {
      "slug": "occult-spellcasting",
-     "name_ko": "오컬트 주문 시전",
+     "name_ko": "오컬트 주문시전",
      "name_en": "Occult Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -49,7 +49,7 @@
     },
     {
      "slug": "spell-repertoire",
-     "name_ko": "주문 목록",
+     "name_ko": "주문 레퍼토리",
      "name_en": "Spell Repertoire",
      "kind": "feature",
      "rules_n": 2,
@@ -103,7 +103,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -204,7 +204,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -258,7 +258,7 @@
    "features": [
     {
      "slug": "performers-heart",
-     "name_ko": "연기자 정신",
+     "name_ko": "연주자의 심장",
      "name_en": "Performer's Heart",
      "kind": "feature",
      "rules_n": 1,
@@ -268,7 +268,7 @@
     },
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -322,7 +322,7 @@
    "features": [
     {
      "slug": "bard-weapon-expertise",
-     "name_ko": "바드 무기 숙련",
+     "name_ko": "바드 무기 전문가",
      "name_en": "Bard Weapon Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -332,7 +332,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -449,7 +449,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -503,7 +503,7 @@
    "features": [
     {
      "slug": "greater-performers-heart",
-     "name_ko": "위대한 연기자 심장",
+     "name_ko": "상급 연주자의 심장",
      "name_en": "Greater Performer's Heart",
      "kind": "feature",
      "rules_n": 2,
@@ -557,7 +557,7 @@
    "features": [
     {
      "slug": "magnum-opus",
-     "name_ko": "대작",
+     "name_ko": "필생의 역작",
      "name_en": "Magnum Opus",
      "kind": "feature",
      "rules_n": 0,
@@ -565,7 +565,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -630,7 +630,7 @@
     },
     {
      "slug": "deity-cleric",
-     "name_ko": "신성(클레릭)",
+     "name_ko": "신격 (클레릭)",
      "name_en": "Deity (Cleric)",
      "kind": "choice",
      "rules_n": 7,
@@ -646,7 +646,7 @@
     },
     {
      "slug": "divine-font",
-     "name_ko": "신성한 샘",
+     "name_ko": "신성 원천",
      "name_en": "Divine Font",
      "kind": "choice",
      "rules_n": 1,
@@ -666,7 +666,7 @@
     },
     {
      "slug": "cleric-spellcasting",
-     "name_ko": "클레릭 주문 시전",
+     "name_ko": "클레릭 주문시전",
      "name_en": "Cleric Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -770,7 +770,7 @@
    "features": [
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -821,7 +821,7 @@
    "features": [
     {
      "slug": "third-doctrine",
-     "name_ko": "제3 교리",
+     "name_ko": "세 번째 교리",
      "name_en": "Third Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -874,7 +874,7 @@
    "features": [
     {
      "slug": "resolute-faith",
-     "name_ko": "확고한 신념",
+     "name_ko": "확고한 신앙",
      "name_en": "Resolute Faith",
      "kind": "feature",
      "rules_n": 1,
@@ -927,7 +927,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -935,7 +935,7 @@
     },
     {
      "slug": "fourth-doctrine",
-     "name_ko": "제4 교리",
+     "name_ko": "네 번째 교리",
      "name_en": "Fourth Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -1000,7 +1000,7 @@
     },
     {
      "slug": "divine-defense",
-     "name_ko": "신성한 방어",
+     "name_ko": "신성 방어",
      "name_en": "Divine Defense",
      "kind": "feature",
      "rules_n": 0,
@@ -1051,7 +1051,7 @@
    "features": [
     {
      "slug": "fifth-doctrine",
-     "name_ko": "제5 교리",
+     "name_ko": "다섯 번째 교리",
      "name_en": "Fifth Doctrine",
      "kind": "feature",
      "rules_n": 1,
@@ -1229,7 +1229,7 @@
     },
     {
      "slug": "druid-spellcasting",
-     "name_ko": "드루이드 주문 시전",
+     "name_ko": "드루이드 주문시전",
      "name_en": "Druid Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -1247,7 +1247,7 @@
     },
     {
      "slug": "wildsong",
-     "name_ko": "야성의 노래",
+     "name_ko": "야생노래",
      "name_en": "Wildsong",
      "kind": "feature",
      "rules_n": 0,
@@ -1255,7 +1255,7 @@
     },
     {
      "slug": "anathema-druid",
-     "name_ko": "저주 (드루이드)",
+     "name_ko": "금기 (드루이드)",
      "name_en": "Anathema (Druid)",
      "kind": "feature",
      "rules_n": 0,
@@ -1306,7 +1306,7 @@
    "features": [
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -1317,7 +1317,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -1368,7 +1368,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -1419,7 +1419,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1528,7 +1528,7 @@
     },
     {
      "slug": "wild-willpower",
-     "name_ko": "야성의 의지",
+     "name_ko": "야생의 의지력",
      "name_en": "Wild Willpower",
      "kind": "feature",
      "rules_n": 1,
@@ -1593,7 +1593,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -1644,7 +1644,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1740,7 +1740,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1751,7 +1751,7 @@
     },
     {
      "slug": "primal-hierophant",
-     "name_ko": "프라이멀 계시자",
+     "name_ko": "원시 대사제",
      "name_en": "Primal Hierophant",
      "kind": "feature",
      "rules_n": 0,
@@ -1918,7 +1918,7 @@
    "features": [
     {
      "slug": "fighter-weapon-mastery",
-     "name_ko": "파이터 무기 숙련",
+     "name_ko": "파이터 무기 달인",
      "name_en": "Fighter Weapon Mastery",
      "kind": "choice",
      "rules_n": 4,
@@ -1986,7 +1986,7 @@
     },
     {
      "slug": "battlefield-surveyor",
-     "name_ko": "전장 관측자",
+     "name_ko": "전장을 살피는 눈",
      "name_en": "Battlefield Surveyor",
      "kind": "feature",
      "rules_n": 1,
@@ -2119,7 +2119,7 @@
     },
     {
      "slug": "fighter-expertise",
-     "name_ko": "파이터 숙련",
+     "name_ko": "파이터 전문가",
      "name_en": "Fighter Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -2235,7 +2235,7 @@
     },
     {
      "slug": "tempered-reflexes",
-     "name_ko": "단련된 반사신경",
+     "name_ko": "단련된 반사",
      "name_en": "Tempered Reflexes",
      "kind": "feature",
      "rules_n": 1,
@@ -2296,7 +2296,7 @@
    "features": [
     {
      "slug": "armor-mastery",
-     "name_ko": "방어구 숙련",
+     "name_ko": "갑옷 달인",
      "name_en": "Armor Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -2400,7 +2400,7 @@
    "features": [
     {
      "slug": "hunters-edge",
-     "name_ko": "헌터스 엣지",
+     "name_ko": "사냥꾼의 기질",
      "name_en": "Hunter's Edge",
      "kind": "subclass",
      "rules_n": 2,
@@ -2465,7 +2465,7 @@
    "features": [
     {
      "slug": "will-expertise",
-     "name_ko": "의지 숙련",
+     "name_ko": "의지 전문가",
      "name_en": "Will Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -2516,7 +2516,7 @@
    "features": [
     {
      "slug": "ranger-weapon-expertise",
-     "name_ko": "레인저 무기 숙련도",
+     "name_ko": "레인저 무기 전문가",
      "name_en": "Ranger Weapon Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -2589,7 +2589,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -2600,7 +2600,7 @@
     },
     {
      "slug": "natural-reflexes",
-     "name_ko": "타고난 반사 신경",
+     "name_ko": "타고난 반사",
      "name_en": "Natural Reflexes",
      "kind": "feature",
      "rules_n": 2,
@@ -2654,7 +2654,7 @@
    "features": [
     {
      "slug": "ranger-expertise",
-     "name_ko": "레인저 전문성",
+     "name_ko": "레인저 전문가",
      "name_en": "Ranger Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -2664,7 +2664,7 @@
     },
     {
      "slug": "natures-edge",
-     "name_ko": "자연의 날카로움",
+     "name_ko": "자연의 이점",
      "name_en": "Nature's Edge",
      "kind": "feature",
      "rules_n": 0,
@@ -2725,7 +2725,7 @@
     },
     {
      "slug": "wardens-endurance",
-     "name_ko": "수호자의 인내력",
+     "name_ko": "관리인의 인내",
      "name_en": "Warden's Endurance",
      "kind": "feature",
      "rules_n": 1,
@@ -2735,7 +2735,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -2847,7 +2847,7 @@
     },
     {
      "slug": "greater-natural-reflexes",
-     "name_ko": "고급 자연 반사 신경",
+     "name_ko": "상급 타고난 반사",
      "name_en": "Greater Natural Reflexes",
      "kind": "feature",
      "rules_n": 2,
@@ -2858,7 +2858,7 @@
     },
     {
      "slug": "perception-legend",
-     "name_ko": "지각의 전설",
+     "name_ko": "지각 전설",
      "name_en": "Perception Legend",
      "kind": "feature",
      "rules_n": 0,
@@ -2909,7 +2909,7 @@
    "features": [
     {
      "slug": "masterful-hunter",
-     "name_ko": "마스터 사냥꾼",
+     "name_ko": "달인 사냥꾼",
      "name_en": "Masterful Hunter",
      "kind": "feature",
      "rules_n": 6,
@@ -2967,7 +2967,7 @@
    "features": [
     {
      "slug": "swift-prey",
-     "name_ko": "재빠른 사냥감",
+     "name_ko": "신속 사냥감",
      "name_en": "Swift Prey",
      "kind": "feature",
      "rules_n": 0,
@@ -2975,7 +2975,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -3037,7 +3037,7 @@
     },
     {
      "slug": "surprise-attack",
-     "name_ko": "기습 공격",
+     "name_ko": "기습",
      "name_en": "Surprise Attack",
      "kind": "feature",
      "rules_n": 1,
@@ -3104,7 +3104,7 @@
    "features": [
     {
      "slug": "deny-advantage",
-     "name_ko": "이점 거부",
+     "name_ko": "이점 부정",
      "name_en": "Deny Advantage",
      "kind": "feature",
      "rules_n": 1,
@@ -3157,7 +3157,7 @@
    "features": [
     {
      "slug": "weapon-tricks",
-     "name_ko": "무기 기술",
+     "name_ko": "무기 재간",
      "name_en": "Weapon Tricks",
      "kind": "feature",
      "rules_n": 1,
@@ -3222,7 +3222,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -3233,7 +3233,7 @@
     },
     {
      "slug": "evasive-reflexes",
-     "name_ko": "회피 반사 신경",
+     "name_ko": "회피 반사",
      "name_en": "Evasive Reflexes",
      "kind": "feature",
      "rules_n": 1,
@@ -3286,7 +3286,7 @@
    "features": [
     {
      "slug": "rogue-resilience",
-     "name_ko": "로그의 회복력",
+     "name_ko": "로그 회복력",
      "name_en": "Rogue Resilience",
      "kind": "feature",
      "rules_n": 1,
@@ -3363,7 +3363,7 @@
    "features": [
     {
      "slug": "rogue-expertise",
-     "name_ko": "로그 숙련도",
+     "name_ko": "로그 전문가",
      "name_en": "Rogue Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -3422,7 +3422,7 @@
     },
     {
      "slug": "greater-rogue-reflexes",
-     "name_ko": "고급 로그의 반사 신경",
+     "name_ko": "상급 로그 반사",
      "name_en": "Greater Rogue Reflexes",
      "kind": "feature",
      "rules_n": 2,
@@ -3433,7 +3433,7 @@
     },
     {
      "slug": "master-tricks",
-     "name_ko": "마스터 술책",
+     "name_ko": "달인의 재간",
      "name_en": "Master Tricks",
      "kind": "feature",
      "rules_n": 0,
@@ -3441,7 +3441,7 @@
     },
     {
      "slug": "perception-legend",
-     "name_ko": "지각의 전설",
+     "name_ko": "지각 전설",
      "name_en": "Perception Legend",
      "kind": "feature",
      "rules_n": 0,
@@ -3502,7 +3502,7 @@
     },
     {
      "slug": "double-debilitation",
-     "name_ko": "이중 약화",
+     "name_ko": "이중 쇠약",
      "name_en": "Double Debilitation",
      "kind": "feature",
      "rules_n": 14,
@@ -3621,7 +3621,7 @@
    "features": [
     {
      "slug": "light-armor-mastery",
-     "name_ko": "경갑 마스터",
+     "name_ko": "경갑 달인",
      "name_en": "Light Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -3629,7 +3629,7 @@
     },
     {
      "slug": "master-strike",
-     "name_ko": "마스터 스트라이크",
+     "name_ko": "달인 타격",
      "name_en": "Master Strike",
      "kind": "feature",
      "rules_n": 1,
@@ -3693,7 +3693,7 @@
     },
     {
      "slug": "witch-spellcasting",
-     "name_ko": "마녀의 주문 시전",
+     "name_ko": "위치 주문시전",
      "name_en": "Witch Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -3701,7 +3701,7 @@
     },
     {
      "slug": "hex-spells",
-     "name_ko": "저주 주문",
+     "name_ko": "주술",
      "name_en": "Hex Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -3709,7 +3709,7 @@
     },
     {
      "slug": "familiar-witch",
-     "name_ko": "패밀리어 (마녀)",
+     "name_ko": "사역마 (위치)",
      "name_en": "Familiar (Witch)",
      "kind": "feature",
      "rules_n": 2,
@@ -3805,7 +3805,7 @@
    "features": [
     {
      "slug": "magical-fortitude",
-     "name_ko": "마법의 인내",
+     "name_ko": "마법 인내",
      "name_en": "Magical Fortitude",
      "kind": "feature",
      "rules_n": 2,
@@ -3859,7 +3859,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -3913,7 +3913,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -3977,7 +3977,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -4091,7 +4091,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4198,7 +4198,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4240,7 +4240,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 1,
    "perception": "T",
    "fortitude": "T",
@@ -4260,7 +4260,7 @@
    "features": [
     {
      "slug": "arcane-thesis",
-     "name_ko": "아케인 논문",
+     "name_ko": "비전 논문",
      "name_en": "Arcane Thesis",
      "kind": "subclass",
      "rules_n": 2,
@@ -4271,7 +4271,7 @@
     },
     {
      "slug": "arcane-school",
-     "name_ko": "아케인 학파",
+     "name_ko": "비전 학파",
      "name_en": "Arcane School",
      "kind": "subclass",
      "rules_n": 2,
@@ -4282,7 +4282,7 @@
     },
     {
      "slug": "arcane-bond",
-     "name_ko": "아케인 결속",
+     "name_ko": "비전 유대",
      "name_en": "Arcane Bond",
      "kind": "feature",
      "rules_n": 1,
@@ -4292,7 +4292,7 @@
     },
     {
      "slug": "wizard-spellcasting",
-     "name_ko": "위자드의 주문 시전",
+     "name_ko": "위저드 주문시전",
      "name_en": "Wizard Spellcasting",
      "kind": "feature",
      "rules_n": 1,
@@ -4304,7 +4304,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 2,
    "perception": "T",
    "fortitude": "T",
@@ -4325,7 +4325,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 3,
    "perception": "T",
    "fortitude": "T",
@@ -4346,7 +4346,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 4,
    "perception": "T",
    "fortitude": "T",
@@ -4367,7 +4367,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 5,
    "perception": "E",
    "fortitude": "T",
@@ -4387,7 +4387,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -4397,7 +4397,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 6,
    "perception": "E",
    "fortitude": "T",
@@ -4418,7 +4418,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 7,
    "perception": "E",
    "fortitude": "T",
@@ -4438,7 +4438,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4451,7 +4451,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 8,
    "perception": "E",
    "fortitude": "T",
@@ -4472,7 +4472,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 9,
    "perception": "E",
    "fortitude": "E",
@@ -4492,7 +4492,7 @@
    "features": [
     {
      "slug": "magical-fortitude",
-     "name_ko": "마법의 인내",
+     "name_ko": "마법 인내",
      "name_en": "Magical Fortitude",
      "kind": "feature",
      "rules_n": 2,
@@ -4505,7 +4505,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 10,
    "perception": "E",
    "fortitude": "E",
@@ -4526,7 +4526,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 11,
    "perception": "M",
    "fortitude": "E",
@@ -4559,7 +4559,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -4569,7 +4569,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 12,
    "perception": "M",
    "fortitude": "E",
@@ -4590,7 +4590,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 13,
    "perception": "M",
    "fortitude": "E",
@@ -4632,7 +4632,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 14,
    "perception": "M",
    "fortitude": "E",
@@ -4653,7 +4653,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 15,
    "perception": "M",
    "fortitude": "E",
@@ -4673,7 +4673,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4686,7 +4686,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 16,
    "perception": "M",
    "fortitude": "E",
@@ -4707,7 +4707,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 17,
    "perception": "M",
    "fortitude": "E",
@@ -4727,7 +4727,7 @@
    "features": [
     {
      "slug": "prodigious-will",
-     "name_ko": "탁월한 의지",
+     "name_ko": "놀라운 의지",
      "name_en": "Prodigious Will",
      "kind": "feature",
      "rules_n": 1,
@@ -4739,7 +4739,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 18,
    "perception": "M",
    "fortitude": "E",
@@ -4760,7 +4760,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 19,
    "perception": "M",
    "fortitude": "E",
@@ -4780,7 +4780,7 @@
    "features": [
     {
      "slug": "archwizards-spellcraft",
-     "name_ko": "아크위자드의 주문술",
+     "name_ko": "대위저드의 주문학",
      "name_en": "Archwizard's Spellcraft",
      "kind": "feature",
      "rules_n": 0,
@@ -4788,7 +4788,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4801,7 +4801,7 @@
   },
   {
    "class": "wizard",
-   "name_ko": "위자드",
+   "name_ko": "위저드",
    "level": 20,
    "perception": "M",
    "fortitude": "E",
@@ -4918,7 +4918,7 @@
    "features": [
     {
      "slug": "furious-footfalls",
-     "name_ko": "격노의 발걸음",
+     "name_ko": "격분한 발걸음",
      "name_en": "Furious Footfalls",
      "kind": "feature",
      "rules_n": 2,
@@ -5092,7 +5092,7 @@
    "features": [
     {
      "slug": "raging-resistance",
-     "name_ko": "격노 저항",
+     "name_ko": "분노 저항",
      "name_en": "Raging Resistance",
      "kind": "feature",
      "rules_n": 0,
@@ -5100,7 +5100,7 @@
     },
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -5205,7 +5205,7 @@
    "features": [
     {
      "slug": "greater-juggernaut",
-     "name_ko": "그레이터 저거너트",
+     "name_ko": "상급 저거너트",
      "name_en": "Greater Juggernaut",
      "kind": "feature",
      "rules_n": 2,
@@ -5224,7 +5224,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -5285,7 +5285,7 @@
     },
     {
      "slug": "greater-weapon-specialization-barbarian",
-     "name_ko": "상위 무기 특화 (바바리안)",
+     "name_ko": "상급 무기 특화 (바바리안)",
      "name_en": "Greater Weapon Specialization (Barbarian)",
      "kind": "feature",
      "rules_n": 2,
@@ -5339,7 +5339,7 @@
    "features": [
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -5401,7 +5401,7 @@
    "features": [
     {
      "slug": "armor-mastery",
-     "name_ko": "방어구 숙련",
+     "name_ko": "갑옷 달인",
      "name_en": "Armor Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -5462,7 +5462,7 @@
    "features": [
     {
      "slug": "cause",
-     "name_ko": "원인",
+     "name_ko": "대의",
      "name_en": "Cause",
      "kind": "subclass",
      "rules_n": 2,
@@ -5473,7 +5473,7 @@
     },
     {
      "slug": "deity-champion",
-     "name_ko": "신성(챔피언)",
+     "name_ko": "신격 (챔피언)",
      "name_en": "Deity (Champion)",
      "kind": "choice",
      "rules_n": 7,
@@ -5734,7 +5734,7 @@
    "features": [
     {
      "slug": "relentless-reaction",
-     "name_ko": "끈질긴 반격",
+     "name_ko": "끈질긴 반응",
      "name_en": "Relentless Reaction",
      "kind": "feature",
      "rules_n": 5,
@@ -5748,7 +5748,7 @@
     },
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -5766,7 +5766,7 @@
     },
     {
      "slug": "champion-expertise",
-     "name_ko": "챔피언 전문성",
+     "name_ko": "챔피언 전문가",
      "name_en": "Champion Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -5843,7 +5843,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -5902,7 +5902,7 @@
     },
     {
      "slug": "armor-mastery",
-     "name_ko": "방어구 숙련",
+     "name_ko": "갑옷 달인",
      "name_en": "Armor Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -6016,7 +6016,7 @@
     },
     {
      "slug": "champion-mastery",
-     "name_ko": "챔피언 숙련",
+     "name_ko": "챔피언 달인",
      "name_en": "Champion Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -6067,7 +6067,7 @@
    "features": [
     {
      "slug": "heros-defiance",
-     "name_ko": "영웅의 저항",
+     "name_ko": "영웅의 항거",
      "name_en": "Hero's Defiance",
      "kind": "feature",
      "rules_n": 0,
@@ -6180,7 +6180,7 @@
    "features": [
     {
      "slug": "incredible-movement",
-     "name_ko": "놀라운 이동력",
+     "name_ko": "놀라운 이동 속도",
      "name_en": "Incredible Movement",
      "kind": "feature",
      "rules_n": 1,
@@ -6244,7 +6244,7 @@
    "features": [
     {
      "slug": "expert-strikes",
-     "name_ko": "전문적인 공격",
+     "name_ko": "전문가의 공격",
      "name_en": "Expert Strikes",
      "kind": "feature",
      "rules_n": 1,
@@ -6254,7 +6254,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -6373,7 +6373,7 @@
    "features": [
     {
      "slug": "metal-strikes",
-     "name_ko": "금속의 타격",
+     "name_ko": "금속 타격",
      "name_en": "Metal Strikes",
      "kind": "feature",
      "rules_n": 4,
@@ -6386,7 +6386,7 @@
     },
     {
      "slug": "monk-expertise",
-     "name_ko": "몽크 숙련도",
+     "name_ko": "몽크 전문가",
      "name_en": "Monk Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -6439,7 +6439,7 @@
    "features": [
     {
      "slug": "second-path-to-perfection",
-     "name_ko": "두 번째 완벽의 길",
+     "name_ko": "완벽을 향한 두 번째 길",
      "name_en": "Second Path to Perfection",
      "kind": "choice",
      "rules_n": 4,
@@ -6495,7 +6495,7 @@
    "features": [
     {
      "slug": "master-strikes",
-     "name_ko": "마스터 스트라이크",
+     "name_ko": "달인 타격",
      "name_en": "Master Strikes",
      "kind": "feature",
      "rules_n": 0,
@@ -6503,7 +6503,7 @@
     },
     {
      "slug": "graceful-mastery",
-     "name_ko": "우아한 숙련",
+     "name_ko": "우아한 달인",
      "name_en": "Graceful Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -6554,7 +6554,7 @@
    "features": [
     {
      "slug": "third-path-to-perfection",
-     "name_ko": "제3의 완성의 길",
+     "name_ko": "완벽을 향한 세 번째 길",
      "name_en": "Third Path to Perfection",
      "kind": "choice",
      "rules_n": 6,
@@ -6622,7 +6622,7 @@
    "features": [
     {
      "slug": "adamantine-strikes",
-     "name_ko": "강철 같은 공격",
+     "name_ko": "아다만틴 타격",
      "name_en": "Adamantine Strikes",
      "kind": "feature",
      "rules_n": 2,
@@ -6911,7 +6911,7 @@
    "features": [
     {
      "slug": "alchemical-weapon-expertise",
-     "name_ko": "연금술 무기 숙련",
+     "name_ko": "연금술 무기 전문가",
      "name_en": "Alchemical Weapon Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -6921,7 +6921,7 @@
     },
     {
      "slug": "will-expertise",
-     "name_ko": "의지 숙련",
+     "name_ko": "의지 전문가",
      "name_en": "Will Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -6972,7 +6972,7 @@
    "features": [
     {
      "slug": "alchemical-expertise",
-     "name_ko": "연금술 전문성",
+     "name_ko": "연금술 전문가",
      "name_en": "Alchemical Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -6988,7 +6988,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -7102,7 +7102,7 @@
    "features": [
     {
      "slug": "greater-field-discovery",
-     "name_ko": "고급 분야 발견",
+     "name_ko": "상급 분야 발견",
      "name_en": "Greater Field Discovery",
      "kind": "feature",
      "rules_n": 1,
@@ -7124,7 +7124,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -7175,7 +7175,7 @@
    "features": [
     {
      "slug": "alchemical-weapon-mastery",
-     "name_ko": "연금술 무기 숙련",
+     "name_ko": "연금술 무기 달인",
      "name_en": "Alchemical Weapon Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -7185,7 +7185,7 @@
     },
     {
      "slug": "explosion-dodger",
-     "name_ko": "폭발 회피자",
+     "name_ko": "폭발 피하기",
      "name_en": "Explosion Dodger",
      "kind": "feature",
      "rules_n": 1,
@@ -7238,7 +7238,7 @@
    "features": [
     {
      "slug": "alchemical-mastery",
-     "name_ko": "연금술 숙련",
+     "name_ko": "연금술 달인",
      "name_en": "Alchemical Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -7300,7 +7300,7 @@
    "features": [
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -7362,7 +7362,7 @@
     },
     {
      "slug": "sorcerer-spellcasting",
-     "name_ko": "소서러 주문 시전",
+     "name_ko": "소서러 주문시전",
      "name_en": "Sorcerer Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -7370,7 +7370,7 @@
     },
     {
      "slug": "sorcerous-potency",
-     "name_ko": "소서러적 잠재력",
+     "name_ko": "소서러의 위력",
      "name_en": "Sorcerous Potency",
      "kind": "feature",
      "rules_n": 2,
@@ -7381,7 +7381,7 @@
     },
     {
      "slug": "spell-repertoire",
-     "name_ko": "주문 목록",
+     "name_ko": "주문 레퍼토리",
      "name_en": "Spell Repertoire",
      "kind": "feature",
      "rules_n": 2,
@@ -7494,7 +7494,7 @@
    "features": [
     {
      "slug": "magical-fortitude",
-     "name_ko": "마법의 인내",
+     "name_ko": "마법 인내",
      "name_en": "Magical Fortitude",
      "kind": "feature",
      "rules_n": 2,
@@ -7548,7 +7548,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7602,7 +7602,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -7666,7 +7666,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -7780,7 +7780,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7834,7 +7834,7 @@
    "features": [
     {
      "slug": "majestic-will",
-     "name_ko": "위엄의 의지",
+     "name_ko": "위엄 있는 의지",
      "name_en": "Majestic Will",
      "kind": "feature",
      "rules_n": 1,
@@ -7887,7 +7887,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7968,7 +7968,7 @@
     },
     {
      "slug": "oracular-curse",
-     "name_ko": "예언의 저주",
+     "name_ko": "오라클의 저주",
      "name_en": "Oracular Curse",
      "kind": "feature",
      "rules_n": 1,
@@ -7978,7 +7978,7 @@
     },
     {
      "slug": "oracle-spellcasting",
-     "name_ko": "오라클의 주문 시전",
+     "name_ko": "오라클 주문시전",
      "name_en": "Oracle Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -7986,7 +7986,7 @@
     },
     {
      "slug": "spell-repertoire",
-     "name_ko": "주문 목록",
+     "name_ko": "주문 레퍼토리",
      "name_en": "Spell Repertoire",
      "kind": "feature",
      "rules_n": 2,
@@ -8143,7 +8143,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8197,7 +8197,7 @@
    "features": [
     {
      "slug": "magical-fortitude",
-     "name_ko": "마법의 인내",
+     "name_ko": "마법 인내",
      "name_en": "Magical Fortitude",
      "kind": "feature",
      "rules_n": 2,
@@ -8272,7 +8272,7 @@
     },
     {
      "slug": "oracular-senses",
-     "name_ko": "예언자의 감각",
+     "name_ko": "오라클의 감각",
      "name_en": "Oracular Senses",
      "kind": "feature",
      "rules_n": 0,
@@ -8280,7 +8280,7 @@
     },
     {
      "slug": "major-curse",
-     "name_ko": "주요 저주",
+     "name_ko": "깊어진 저주",
      "name_en": "Major Curse",
      "kind": "feature",
      "rules_n": 0,
@@ -8351,7 +8351,7 @@
     },
     {
      "slug": "premonition-reflexes",
-     "name_ko": "예감 반사 신경",
+     "name_ko": "예감 반사",
      "name_en": "Premonition Reflexes",
      "kind": "feature",
      "rules_n": 0,
@@ -8402,7 +8402,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8456,7 +8456,7 @@
    "features": [
     {
      "slug": "greater-mysterious-resolve",
-     "name_ko": "고급 신비한 결의",
+     "name_ko": "상급 신비한 결의",
      "name_en": "Greater Mysterious Resolve",
      "kind": "feature",
      "rules_n": 2,
@@ -8518,7 +8518,7 @@
    "features": [
     {
      "slug": "oracular-clarity",
-     "name_ko": "예언적 명료함",
+     "name_ko": "오라클의 통찰",
      "name_en": "Oracular Clarity",
      "kind": "feature",
      "rules_n": 0,
@@ -8526,7 +8526,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8580,7 +8580,7 @@
    "features": [
     {
      "slug": "swashbucklers-style",
-     "name_ko": "스워시버클러 스타일",
+     "name_ko": "스워시버클러의 스타일",
      "name_en": "Swashbuckler's Style",
      "kind": "subclass",
      "rules_n": 2,
@@ -8602,7 +8602,7 @@
     },
     {
      "slug": "confident-finisher",
-     "name_ko": "자신감 넘치는 마무리",
+     "name_ko": "자신만만한 마무리",
      "name_en": "Confident Finisher",
      "kind": "feature",
      "rules_n": 1,
@@ -8688,7 +8688,7 @@
     },
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -8831,7 +8831,7 @@
     },
     {
      "slug": "confident-evasion",
-     "name_ko": "자신감 있는 회피",
+     "name_ko": "자신만만한 회피",
      "name_en": "Confident Evasion",
      "kind": "feature",
      "rules_n": 1,
@@ -8884,7 +8884,7 @@
    "features": [
     {
      "slug": "exemplary-finisher",
-     "name_ko": "모범적인 마무리",
+     "name_ko": "본때 있는 마무리",
      "name_en": "Exemplary Finisher",
      "kind": "feature",
      "rules_n": 0,
@@ -8945,7 +8945,7 @@
    "features": [
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -8956,7 +8956,7 @@
     },
     {
      "slug": "continuous-flair",
-     "name_ko": "지속적 기품",
+     "name_ko": "끊이지 않는 멋",
      "name_en": "Continuous Flair",
      "kind": "feature",
      "rules_n": 0,
@@ -9087,7 +9087,7 @@
     },
     {
      "slug": "keen-flair",
-     "name_ko": "예리한 감각",
+     "name_ko": "날카로운 멋",
      "name_en": "Keen Flair",
      "kind": "feature",
      "rules_n": 1,
@@ -9193,7 +9193,7 @@
    "features": [
     {
      "slug": "light-armor-mastery",
-     "name_ko": "경갑 마스터",
+     "name_ko": "경갑 달인",
      "name_en": "Light Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -9339,7 +9339,7 @@
    "features": [
     {
      "slug": "skillful-lessons",
-     "name_ko": "숙련된 교훈",
+     "name_ko": "솜씨를 키우는 배움",
      "name_en": "Skillful Lessons",
      "kind": "feature",
      "rules_n": 0,
@@ -9468,7 +9468,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -9522,7 +9522,7 @@
    "features": [
     {
      "slug": "investigator-expertise",
-     "name_ko": "수사 전문가",
+     "name_ko": "조사자 전문가",
      "name_en": "Investigator Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -9533,7 +9533,7 @@
     },
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -9597,7 +9597,7 @@
     },
     {
      "slug": "deductive-improvisation",
-     "name_ko": "추리적 즉흥성",
+     "name_ko": "추리로 메우는 솜씨",
      "name_en": "Deductive Improvisation",
      "kind": "feature",
      "rules_n": 0,
@@ -9664,7 +9664,7 @@
     },
     {
      "slug": "perception-legend",
-     "name_ko": "지각의 전설",
+     "name_ko": "지각 전설",
      "name_en": "Perception Legend",
      "kind": "feature",
      "rules_n": 0,
@@ -9725,7 +9725,7 @@
     },
     {
      "slug": "savvy-reflexes",
-     "name_ko": "날카로운 반사 신경",
+     "name_ko": "노련한 반사",
      "name_en": "Savvy Reflexes",
      "kind": "feature",
      "rules_n": 1,
@@ -9778,7 +9778,7 @@
    "features": [
     {
      "slug": "greater-dogged-will",
-     "name_ko": "위대한 끈질긴 의지",
+     "name_ko": "상급 끈질긴 의지",
      "name_en": "Greater Dogged Will",
      "kind": "feature",
      "rules_n": 2,
@@ -9832,7 +9832,7 @@
    "features": [
     {
      "slug": "light-armor-mastery",
-     "name_ko": "경갑 마스터",
+     "name_ko": "경갑 달인",
      "name_en": "Light Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -9840,7 +9840,7 @@
     },
     {
      "slug": "master-detective",
-     "name_ko": "마스터 탐정",
+     "name_ko": "명탐정",
      "name_en": "Master Detective",
      "kind": "feature",
      "rules_n": 0,
@@ -9912,7 +9912,7 @@
     },
     {
      "slug": "arcane-spellcasting-magus",
-     "name_ko": "아케인 주문 시전 (메이거스)",
+     "name_ko": "비전 주문 시전 (메이거스)",
      "name_en": "Arcane Spellcasting (Magus)",
      "kind": "feature",
      "rules_n": 0,
@@ -9920,7 +9920,7 @@
     },
     {
      "slug": "arcane-cascade",
-     "name_ko": "아케인 캐스케이드",
+     "name_ko": "비전 캐스케이드",
      "name_en": "Arcane Cascade",
      "kind": "feature",
      "rules_n": 2,
@@ -10037,7 +10037,7 @@
     },
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -10161,7 +10161,7 @@
     },
     {
      "slug": "alertness",
-     "name_ko": "경계력",
+     "name_ko": "경계 감각",
      "name_en": "Alertness",
      "kind": "feature",
      "rules_n": 0,
@@ -10169,7 +10169,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -10223,7 +10223,7 @@
    "features": [
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -10390,7 +10390,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -10401,7 +10401,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -10517,7 +10517,7 @@
     },
     {
      "slug": "evolution-feat",
-     "name_ko": "진화 피트",
+     "name_ko": "진화 재주",
      "name_en": "Evolution Feat",
      "kind": "choice",
      "rules_n": 2,
@@ -10544,7 +10544,7 @@
     },
     {
      "slug": "spell-repertoire",
-     "name_ko": "주문 목록",
+     "name_ko": "주문 레퍼토리",
      "name_en": "Spell Repertoire",
      "kind": "feature",
      "rules_n": 2,
@@ -10775,7 +10775,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -11033,7 +11033,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -11343,7 +11343,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -11528,7 +11528,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -11710,7 +11710,7 @@
    "features": [
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -11718,7 +11718,7 @@
     },
     {
      "slug": "perception-legend",
-     "name_ko": "지각의 전설",
+     "name_ko": "지각 전설",
      "name_en": "Perception Legend",
      "kind": "feature",
      "rules_n": 0,
@@ -11856,7 +11856,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -12069,7 +12069,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -12134,7 +12134,7 @@
     },
     {
      "slug": "medium-armor-expertise",
-     "name_ko": "평갑 숙련",
+     "name_ko": "평갑 전문가",
      "name_en": "Medium Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -12193,7 +12193,7 @@
     },
     {
      "slug": "perfected-mind",
-     "name_ko": "완성된 정신",
+     "name_ko": "완벽한 정신",
      "name_en": "Perfected Mind",
      "kind": "feature",
      "rules_n": 2,
@@ -12391,7 +12391,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12534,7 +12534,7 @@
     },
     {
      "slug": "will-expertise",
-     "name_ko": "의지 숙련",
+     "name_ko": "의지 전문가",
      "name_en": "Will Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -12721,7 +12721,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -13054,7 +13054,7 @@
    "features": [
     {
      "slug": "light-armor-mastery",
-     "name_ko": "경갑 마스터",
+     "name_ko": "경갑 달인",
      "name_en": "Light Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -13175,7 +13175,7 @@
     },
     {
      "slug": "spell-repertoire",
-     "name_ko": "주문 목록",
+     "name_ko": "주문 레퍼토리",
      "name_en": "Spell Repertoire",
      "kind": "feature",
      "rules_n": 2,
@@ -13341,7 +13341,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -13395,7 +13395,7 @@
    "features": [
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -13587,7 +13587,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -13703,7 +13703,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14000,7 +14000,7 @@
     },
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -14191,7 +14191,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -14385,7 +14385,7 @@
     },
     {
      "slug": "medium-armor-mastery",
-     "name_ko": "중갑 숙련",
+     "name_ko": "평갑 달인",
      "name_en": "Medium Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -14506,7 +14506,7 @@
    "features": [
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -14602,7 +14602,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문 마법사",
+     "name_ko": "전문가 주문시전",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14666,7 +14666,7 @@
    "features": [
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -14854,7 +14854,7 @@
     },
     {
      "slug": "master-spellcaster",
-     "name_ko": "마스터 스펠캐스터",
+     "name_ko": "달인 주문시전",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14950,7 +14950,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설의 마법사",
+     "name_ko": "전설 주문시전",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -15212,7 +15212,7 @@
    "features": [
     {
      "slug": "reflex-expertise",
-     "name_ko": "반사 신경 숙련",
+     "name_ko": "반사 전문가",
      "name_en": "Reflex Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -15880,7 +15880,7 @@
    "features": [
     {
      "slug": "fortitude-expertise",
-     "name_ko": "인내 전문성",
+     "name_ko": "인내 전문가",
      "name_en": "Fortitude Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -16014,7 +16014,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,
@@ -16144,7 +16144,7 @@
    "features": [
     {
      "slug": "armor-mastery",
-     "name_ko": "방어구 숙련",
+     "name_ko": "갑옷 달인",
      "name_en": "Armor Mastery",
      "kind": "feature",
      "rules_n": 1,
@@ -16535,7 +16535,7 @@
     },
     {
      "slug": "perception-expertise",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 전문가",
      "name_en": "Perception Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -16636,7 +16636,7 @@
     },
     {
      "slug": "divine-weapon-mastery",
-     "name_ko": "신성 무기 숙련",
+     "name_ko": "신성한 무기 숙련",
      "name_en": "Divine Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16779,7 +16779,7 @@
     },
     {
      "slug": "perception-mastery",
-     "name_ko": "지각 숙련",
+     "name_ko": "지각 달인",
      "name_en": "Perception Mastery",
      "kind": "feature",
      "rules_n": 2,

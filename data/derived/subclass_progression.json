@@ -3,7 +3,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -30,7 +30,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -57,7 +57,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -84,7 +84,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -111,7 +111,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 5,
    "features": [
     "field-discovery-bomber"
@@ -140,7 +140,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -167,7 +167,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 7,
    "features": [
     "perpetual-infusions-bomber"
@@ -196,7 +196,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -223,7 +223,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -250,7 +250,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -277,7 +277,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 11,
    "features": [
     "advanced-vials-bomber",
@@ -307,7 +307,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -334,7 +334,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 13,
    "features": [
     "greater-field-discovery-bomber"
@@ -363,7 +363,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -390,7 +390,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -417,7 +417,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -444,7 +444,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 17,
    "features": [
     "perpetual-perfection-bomber"
@@ -473,7 +473,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -500,7 +500,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -527,7 +527,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭격기",
+   "name_ko": "폭탄 전문가",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -554,7 +554,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -581,7 +581,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -608,7 +608,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -635,7 +635,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -662,7 +662,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 5,
    "features": [
     "field-discovery-chirurgeon"
@@ -691,7 +691,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -718,7 +718,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 7,
    "features": [
     "perpetual-infusions-chirurgeon"
@@ -747,7 +747,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -774,7 +774,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -801,7 +801,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -828,7 +828,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 11,
    "features": [
     "advanced-vials-chirurgeon",
@@ -858,7 +858,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -885,7 +885,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 13,
    "features": [
     "greater-field-discovery-chirurgeon"
@@ -914,7 +914,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -941,7 +941,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -968,7 +968,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -995,7 +995,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 17,
    "features": [
     "perpetual-perfection-chirurgeon"
@@ -1024,7 +1024,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -1051,7 +1051,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -1078,7 +1078,7 @@
   {
    "subclass": "chirurgeon",
    "class": "alchemist",
-   "name_ko": "외과의사",
+   "name_ko": "외과의",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -2206,7 +2206,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -2233,7 +2233,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -2260,7 +2260,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -2287,7 +2287,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -2314,7 +2314,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -2341,7 +2341,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -2368,7 +2368,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -2395,7 +2395,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -2422,7 +2422,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -2449,7 +2449,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -2476,7 +2476,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -2503,7 +2503,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -2530,7 +2530,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -2557,7 +2557,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -2584,7 +2584,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -2611,7 +2611,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -2638,7 +2638,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -2665,7 +2665,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -2692,7 +2692,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -2719,7 +2719,7 @@
   {
    "subclass": "animal-instinct",
    "class": "barbarian",
-   "name_ko": "동물적 본능",
+   "name_ko": "동물 본능",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -2746,7 +2746,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -2773,7 +2773,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -2800,7 +2800,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -2827,7 +2827,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -2854,7 +2854,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -2881,7 +2881,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -2908,7 +2908,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -2935,7 +2935,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -2962,7 +2962,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -2989,7 +2989,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -3016,7 +3016,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -3043,7 +3043,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -3070,7 +3070,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -3097,7 +3097,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -3124,7 +3124,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -3151,7 +3151,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -3178,7 +3178,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -3205,7 +3205,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -3232,7 +3232,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -3259,7 +3259,7 @@
   {
    "subclass": "dragon-instinct",
    "class": "barbarian",
-   "name_ko": "용의 본능",
+   "name_ko": "용 본능",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -3286,7 +3286,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -3313,7 +3313,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -3340,7 +3340,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -3367,7 +3367,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -3394,7 +3394,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -3421,7 +3421,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -3448,7 +3448,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -3475,7 +3475,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -3502,7 +3502,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -3529,7 +3529,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -3556,7 +3556,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -3583,7 +3583,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -3610,7 +3610,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -3637,7 +3637,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -3664,7 +3664,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -3691,7 +3691,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -3718,7 +3718,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -3745,7 +3745,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -3772,7 +3772,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -3799,7 +3799,7 @@
   {
    "subclass": "fury-instinct",
    "class": "barbarian",
-   "name_ko": "분노의 본능",
+   "name_ko": "격분 본능",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -3826,7 +3826,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -3853,7 +3853,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -3880,7 +3880,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -3907,7 +3907,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -3934,7 +3934,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -3961,7 +3961,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -3988,7 +3988,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -4015,7 +4015,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -4042,7 +4042,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -4069,7 +4069,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -4096,7 +4096,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -4123,7 +4123,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -4150,7 +4150,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -4177,7 +4177,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -4204,7 +4204,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -4231,7 +4231,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -4258,7 +4258,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -4285,7 +4285,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -4312,7 +4312,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -4339,7 +4339,7 @@
   {
    "subclass": "giant-instinct",
    "class": "barbarian",
-   "name_ko": "거인의 본능",
+   "name_ko": "거인 본능",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -11432,7 +11432,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 1,
    "features": [
     "first-doctrine-cloistered-cleric"
@@ -11463,7 +11463,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -11490,7 +11490,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 3,
    "features": [
     "second-doctrine-cloistered-cleric",
@@ -11520,7 +11520,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -11547,7 +11547,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -11574,7 +11574,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -11601,7 +11601,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 7,
    "features": [
     "third-doctrine-cloistered-cleric"
@@ -11630,7 +11630,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -11657,7 +11657,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -11684,7 +11684,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -11711,7 +11711,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 11,
    "features": [
     "fourth-doctrine-cloistered-cleric"
@@ -11740,7 +11740,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -11767,7 +11767,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -11794,7 +11794,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -11821,7 +11821,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 15,
    "features": [
     "fifth-doctrine-cloistered-cleric",
@@ -11851,7 +11851,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -11878,7 +11878,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -11905,7 +11905,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -11932,7 +11932,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 19,
    "features": [
     "final-doctrine-cloistered-cleric",
@@ -11962,7 +11962,7 @@
   {
    "subclass": "doctrine-cloistered",
    "class": "cleric",
-   "name_ko": "수도원 성직자",
+   "name_ko": "수도원 클레릭",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -14754,7 +14754,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 1,
    "features": [],
    "grant_feats": [
@@ -14787,7 +14787,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -14814,7 +14814,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -14841,7 +14841,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -14868,7 +14868,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -14895,7 +14895,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -14922,7 +14922,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -14949,7 +14949,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -14976,7 +14976,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -15003,7 +15003,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -15030,7 +15030,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -15057,7 +15057,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -15084,7 +15084,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -15111,7 +15111,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -15138,7 +15138,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -15165,7 +15165,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -15192,7 +15192,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -15219,7 +15219,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -15246,7 +15246,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -15273,7 +15273,7 @@
   {
    "subclass": "alchemical-sciences-methodology",
    "class": "investigator",
-   "name_ko": "연금술 과학 방법론",
+   "name_ko": "연금술 방법론",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -16389,7 +16389,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 1,
    "features": [],
    "grant_feats": [
@@ -16422,7 +16422,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -16449,7 +16449,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -16476,7 +16476,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -16503,7 +16503,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -16530,7 +16530,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -16557,7 +16557,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -16584,7 +16584,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -16611,7 +16611,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -16638,7 +16638,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -16665,7 +16665,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -16692,7 +16692,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -16719,7 +16719,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -16746,7 +16746,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -16773,7 +16773,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -16800,7 +16800,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -16827,7 +16827,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -16854,7 +16854,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -16881,7 +16881,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -16908,7 +16908,7 @@
   {
    "subclass": "interrogation-methodology",
    "class": "investigator",
-   "name_ko": "심문 기법",
+   "name_ko": "심문 방법론",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -25322,7 +25322,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 1,
    "features": [
     "blood-magic-aberrant"
@@ -25369,7 +25369,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -25396,7 +25396,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -25429,7 +25429,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -25456,7 +25456,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -25489,7 +25489,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -25516,7 +25516,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -25549,7 +25549,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -25576,7 +25576,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -25609,7 +25609,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -25636,7 +25636,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -25669,7 +25669,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -25696,7 +25696,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -25729,7 +25729,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -25756,7 +25756,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -25789,7 +25789,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -25816,7 +25816,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -25849,7 +25849,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -25876,7 +25876,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -25903,7 +25903,7 @@
   {
    "subclass": "bloodline-aberrant",
    "class": "sorcerer",
-   "name_ko": "혈통: 이형체",
+   "name_ko": "혈통: 기형체",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -27754,7 +27754,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 1,
    "features": [
     "blood-magic-draconic"
@@ -27800,7 +27800,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -27827,7 +27827,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -27854,7 +27854,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -27881,7 +27881,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -27914,7 +27914,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -27941,7 +27941,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -27974,7 +27974,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -28001,7 +28001,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -28028,7 +28028,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -28055,7 +28055,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -28088,7 +28088,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -28115,7 +28115,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -28148,7 +28148,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -28175,7 +28175,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -28202,7 +28202,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -28229,7 +28229,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -28262,7 +28262,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -28289,7 +28289,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -28316,7 +28316,7 @@
   {
    "subclass": "bloodline-draconic",
    "class": "sorcerer",
-   "name_ko": "혈통: 드라코닉",
+   "name_ko": "혈통: 용",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -29537,7 +29537,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 1,
    "features": [
     "blood-magic-hag"
@@ -29584,7 +29584,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -29611,7 +29611,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -29644,7 +29644,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -29671,7 +29671,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -29704,7 +29704,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -29731,7 +29731,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -29764,7 +29764,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -29791,7 +29791,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -29824,7 +29824,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -29851,7 +29851,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -29884,7 +29884,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -29911,7 +29911,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -29944,7 +29944,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -29971,7 +29971,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -30004,7 +30004,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -30031,7 +30031,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -30064,7 +30064,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -30091,7 +30091,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -30118,7 +30118,7 @@
   {
    "subclass": "bloodline-hag",
    "class": "sorcerer",
-   "name_ko": "혈통: 마녀",
+   "name_ko": "혈통: 해그",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -31905,7 +31905,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -31934,7 +31934,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -31961,7 +31961,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -31988,7 +31988,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -32015,7 +32015,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -32042,7 +32042,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -32069,7 +32069,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -32096,7 +32096,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -32123,7 +32123,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -32150,7 +32150,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -32177,7 +32177,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -32204,7 +32204,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -32231,7 +32231,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -32258,7 +32258,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -32285,7 +32285,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -32312,7 +32312,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -32339,7 +32339,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -32366,7 +32366,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -32393,7 +32393,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -32420,7 +32420,7 @@
   {
    "subclass": "braggart",
    "class": "swashbuckler",
-   "name_ko": "브라가트",
+   "name_ko": "허풍쟁이",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -32447,7 +32447,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -32476,7 +32476,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -32503,7 +32503,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -32530,7 +32530,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -32557,7 +32557,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -32584,7 +32584,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -32611,7 +32611,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -32638,7 +32638,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -32665,7 +32665,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -32692,7 +32692,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -32719,7 +32719,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -32746,7 +32746,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -32773,7 +32773,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -32800,7 +32800,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -32827,7 +32827,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -32854,7 +32854,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -32881,7 +32881,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -32908,7 +32908,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -32935,7 +32935,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -32962,7 +32962,7 @@
   {
    "subclass": "fencer",
    "class": "swashbuckler",
-   "name_ko": "펜서",
+   "name_ko": "검객",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -33531,7 +33531,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 1,
    "features": [],
    "grant_feats": [
@@ -33562,7 +33562,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -33589,7 +33589,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -33616,7 +33616,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -33643,7 +33643,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -33670,7 +33670,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -33697,7 +33697,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -33724,7 +33724,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -33751,7 +33751,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -33778,7 +33778,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -33805,7 +33805,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -33832,7 +33832,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -33859,7 +33859,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -33886,7 +33886,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -33913,7 +33913,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -33940,7 +33940,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -33967,7 +33967,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -33994,7 +33994,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -34021,7 +34021,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -34048,7 +34048,7 @@
   {
    "subclass": "rascal",
    "class": "swashbuckler",
-   "name_ko": "라스칼",
+   "name_ko": "악동",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -34075,7 +34075,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 1,
    "features": [],
    "grant_feats": [
@@ -34106,7 +34106,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -34133,7 +34133,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -34160,7 +34160,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -34187,7 +34187,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -34214,7 +34214,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -34241,7 +34241,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -34268,7 +34268,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -34295,7 +34295,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -34322,7 +34322,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -34349,7 +34349,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -34376,7 +34376,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -34403,7 +34403,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -34430,7 +34430,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -34457,7 +34457,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -34484,7 +34484,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -34511,7 +34511,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -34538,7 +34538,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -34565,7 +34565,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -34592,7 +34592,7 @@
   {
    "subclass": "wit",
    "class": "swashbuckler",
-   "name_ko": "재치",
+   "name_ko": "재담꾼",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -34640,8 +34640,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-restored-spirit",
-     "name": "복원의 영혼 사역마",
-     "desc": "당신의 사역마는 기분 좋게 따뜻하고 부드러워, 그 존재만으로도 근심을 씻어내는 듯합니다. 주술(hex)을 시전하거나 유지할 때, 사역마 15피트 내의 동의하는 생물 1명이 2 + 레벨 절반과 같은 임시 HP를 얻으며, 이는 당신의 다음 턴 시작까지 지속됩니다."
+     "name": "회복된 기운의 사역마",
+     "desc": "사역마는 기분 좋게 따뜻하고 부드러우며, 함께 있는 것만으로 걱정이 씻겨 나가는 듯합니다. 당신이 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 자발적인 크리처 하나가 2 + 당신 레벨의 절반만큼 임시 HP를 얻습니다. 이 임시 HP는 당신의 다음 턴이 시작될 때까지 이어집니다."
     }
    ],
    "perception": "",
@@ -35176,7 +35176,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -35197,8 +35197,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-freezing-rime",
-     "name": "얼어붙는 서리 사역마",
-     "desc": "당신의 사역마는 만지면 차갑고, 그 숨결은 언제나 눈에 보입니다. 주술을 시전하거나 유지할 때, 사역마 공간의 한 칸을 중심으로 한 5피트 폭발(burst) 범위에 얼음을 만들어낼 수 있습니다. 그 칸들은 당신의 다음 턴 시작까지 험지(difficult terrain)가 됩니다."
+     "name": "얼어붙는 서리의 사역마",
+     "desc": "사역마의 몸은 만지면 차갑고, 입김이 언제나 하얗게 보입니다. 당신이 주술을 시전하거나 유지할 때, 사역마가 있는 공간의 한 칸을 중심으로 5피트 폭발 범위에 얼음을 만들 수 있습니다. 그 칸들은 당신의 다음 턴이 시작될 때까지 어려운 지형이 됩니다."
     }
    ],
    "perception": "",
@@ -35220,7 +35220,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -35247,7 +35247,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -35274,7 +35274,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -35301,7 +35301,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -35328,7 +35328,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -35355,7 +35355,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -35382,7 +35382,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -35409,7 +35409,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -35436,7 +35436,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -35463,7 +35463,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -35490,7 +35490,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -35517,7 +35517,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -35544,7 +35544,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -35571,7 +35571,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -35598,7 +35598,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -35625,7 +35625,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -35652,7 +35652,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -35679,7 +35679,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -35706,7 +35706,7 @@
   {
    "subclass": "silence-in-snow",
    "class": "witch",
-   "name_ko": "겨울의 고요",
+   "name_ko": "눈 속의 침묵",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -35733,7 +35733,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -35754,8 +35754,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-balanced-luck",
-     "name": "균형 잡힌 행운 사역마",
-     "desc": "당신의 사역마는 보는 각도에 따라 행운의 부적처럼도, 불길한 징조처럼도 보이는 반점을 몸에 지니고 있습니다. 주술을 시전하거나 유지할 때, 사역마 15피트 내의 생물 1명이 당신의 선택에 따라 AC에 +1 상태 보너스 또는 AC에 -1 상태 페널티를 당신의 다음 턴 시작까지 받습니다."
+     "name": "균형 잡힌 운의 사역마",
+     "desc": "사역마의 몸에, 보는 각도에 따라 행운의 부적으로도 불길한 징조로도 보이는 무늬가 있습니다. 당신이 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나에게 당신의 다음 턴이 시작될 때까지 AC +1 상태 보너스나 AC -1 상태 페널티 가운데 하나를 골라 줍니다."
     }
    ],
    "perception": "",
@@ -35777,7 +35777,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -35804,7 +35804,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -35831,7 +35831,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -35858,7 +35858,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -35885,7 +35885,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -35912,7 +35912,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -35939,7 +35939,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -35966,7 +35966,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -35993,7 +35993,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -36020,7 +36020,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -36047,7 +36047,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -36074,7 +36074,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -36101,7 +36101,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -36128,7 +36128,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -36155,7 +36155,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -36182,7 +36182,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -36209,7 +36209,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -36236,7 +36236,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -36263,7 +36263,7 @@
   {
    "subclass": "spinner-of-threads",
    "class": "witch",
-   "name_ko": "실타래의 직공",
+   "name_ko": "운명의 실을 잣는 자",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -36311,8 +36311,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-stalking-night",
-     "name": "스며드는 밤 사역마",
-     "desc": "당신의 사역마는 어두운 털이나 깃털을 가졌고, 빛이 그 안으로 사라지는 듯 보입니다. 주술을 시전하거나 유지할 때, 사역마가 자신이 은폐(concealed)·은신(hidden)·미탐지(undetected) 상태인 적에게 인접해 있다면, 그 적은 공포(frightened) 1이 됩니다."
+     "name": "숨어드는 밤의 사역마",
+     "desc": "사역마는 털이나 깃이 어둡고, 빛이 그 안으로 스러지는 듯합니다. 당신이 주술을 시전하거나 유지할 때, 사역마가 자신이 은폐, 숨겨짐, 미탐지 상태인 적에게 인접해 있다면 그 적은 공포 1 상태가 됩니다."
     }
    ],
    "perception": "",
@@ -36847,7 +36847,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -36868,8 +36868,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-flowing-script",
-     "name": "흐르는 문자 사역마",
-     "desc": "당신의 사역마는 알 수 없는 언어의 글자와 비슷한 무늬로 뒤덮여 있으며, 이해를 벗어나면서도 시선을 끕니다. 주술을 시전하거나 유지할 때, 그 글자들이 빠르게 변하기 시작해 주의를 산만하게 만듭니다. 당신의 다음 턴 시작까지, 사역마는 마치 공격이 가능하고 5피트의 도달거리를 가진 것처럼 당신과 아군에게 협공(flanking)을 제공할 수 있습니다. 이것은 시각 효과입니다."
+     "name": "흐르는 문자의 사역마",
+     "desc": "사역마의 몸이 알 수 없는 언어의 글자 같은 무늬로 덮여 있습니다. 이해할 수 없으면서도 자꾸 눈길을 끕니다. 당신이 주술을 시전하거나 유지하면 글자가 빠르게 바뀌며 주의를 흩뜨립니다. 당신의 다음 턴이 시작될 때까지, 사역마는 공격할 수 있고 도달 거리가 5피트인 것처럼 당신과 아군에게 협공을 제공할 수 있습니다. 이것은 시각 효과입니다."
     }
    ],
    "perception": "",
@@ -36891,7 +36891,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -36918,7 +36918,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -36945,7 +36945,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -36972,7 +36972,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -36999,7 +36999,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -37026,7 +37026,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -37053,7 +37053,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -37080,7 +37080,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -37107,7 +37107,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -37134,7 +37134,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -37161,7 +37161,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -37188,7 +37188,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -37215,7 +37215,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -37242,7 +37242,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -37269,7 +37269,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -37296,7 +37296,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -37323,7 +37323,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -37350,7 +37350,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -37377,7 +37377,7 @@
   {
    "subclass": "the-inscribed-one",
    "class": "witch",
-   "name_ko": "기입된 자",
+   "name_ko": "글이 새겨진 자",
    "level": 20,
    "features": [],
    "grant_feats": [],
@@ -37425,8 +37425,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-ongoing-misery",
-     "name": "계속되는 비참 사역마",
-     "desc": "당신의 사역마는 당신을 제외한 모든 생물에게 적대적으로 보이며, 너무 가까이 다가오면 쉿 소리를 냅니다. 주술을 시전하거나 유지할 때, 사역마는 15피트 내의 생물 1명을 저주하여 그 생물에게 영향을 주는 모든 부정적 상태의 지속시간을 1라운드 연장할 수 있습니다. 이것은 저주 효과입니다. 이는 시간제 지속시간을 가진 상태(예: '1라운드' 또는 '당신의 다음 턴 종료까지')만 연장하며, 다른 수단으로 상태가 제거되는 것을 막지는 못합니다."
+     "name": "지속하는 고통의 사역마",
+     "desc": "사역마는 당신을 제외한 모든 크리처에게 적의를 보이며, 너무 가까이 오면 하악거립니다. 당신이 주술을 시전하거나 유지할 때, 사역마가 자신에게서 15피트 안의 크리처 하나를 저주해 그 크리처가 겪고 있는 해로운 상태 하나를 1라운드 늘릴 수 있습니다. 상태는 당신이 고르며, 한 번 걸린 상태에는 한 번만 이렇게 늘릴 수 있습니다. 이것은 저주 효과입니다. \"1라운드\"나 \"당신의 다음 턴이 끝날 때까지\"처럼 지속시간이 정해진 상태만 늘릴 수 있고, 다른 방법으로 상태를 없애는 것은 막지 못합니다."
     }
    ],
    "perception": "",
@@ -37961,7 +37961,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -37978,8 +37978,8 @@
    "grant_familiar": [
     {
      "slug": "familiar-of-keen-senses",
-     "name": "예리한 감각 사역마",
-     "desc": "당신의 사역마는 번뜩이는 눈, 씰룩이는 귀, 또는 짐승의 강력한 감각을 나타내는 다른 표식을 지니고 있습니다. 주술을 시전하거나 유지할 때, 사역마는 당신의 선택에 따라 불명확한(imprecise) 후각(scent), 진동감지(tremorsense), 또는 파동감지(wavesense)를 60피트 범위로 당신의 다음 턴 시작까지 얻으며, 즉시 자유 행동으로 지목(Point Out)할 수 있습니다."
+     "name": "예리한 감각의 사역마",
+     "desc": "사역마는 번뜩이는 눈이나 쫑긋거리는 귀처럼 짐승의 날카로운 감각을 드러내는 특징이 있습니다. 당신이 주술을 시전하거나 유지할 때, 사역마는 후각, 진동 감지, 파동 감지 가운데 당신이 고른 하나를 당신의 다음 턴이 시작될 때까지 60피트까지의 부정확한 감각으로 얻습니다. 또한 즉시 자유 행동으로 가리키기 행동을 할 수 있습니다."
     }
    ],
    "perception": "",
@@ -38001,7 +38001,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -38028,7 +38028,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -38055,7 +38055,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -38082,7 +38082,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 5,
    "features": [],
    "grant_feats": [],
@@ -38109,7 +38109,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -38136,7 +38136,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 7,
    "features": [],
    "grant_feats": [],
@@ -38163,7 +38163,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -38190,7 +38190,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -38217,7 +38217,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -38244,7 +38244,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 11,
    "features": [],
    "grant_feats": [],
@@ -38271,7 +38271,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -38298,7 +38298,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 13,
    "features": [],
    "grant_feats": [],
@@ -38325,7 +38325,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -38352,7 +38352,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -38379,7 +38379,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -38406,7 +38406,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 17,
    "features": [],
    "grant_feats": [],
@@ -38433,7 +38433,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -38460,7 +38460,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -38487,7 +38487,7 @@
   {
    "subclass": "wilding-steward",
    "class": "witch",
-   "name_ko": "야생의 관리인",
+   "name_ko": "야성의 수호자",
    "level": 20,
    "features": [],
    "grant_feats": [],

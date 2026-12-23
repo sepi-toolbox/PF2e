@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.371').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.406').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -161,7 +161,7 @@ function renderArmorCard() {
   const [profLetter,profCls] = profMap[profVal]||['U',''];
 
   const runeNames = ['','강화 +1','강화 +2','강화 +3'];
-  const resNames = ['','탄력 (회피 +1)','상위 탄력 (+2)','최상 탄력 (+3)'];
+  const resNames = ['','탄력 (회피 +1)','탄력 (중급, +2)','탄력 (상급, +3)'];
 
   const worn = !!name;
   const displayName = worn ? name : '비무장';
@@ -464,7 +464,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.371')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.406')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -774,7 +774,7 @@ function getWeaponCategory(w) {
   // 폴백: 구 저장/레거시 한글·영문 표기
   const cat = (w._dbData?.category || w.category || '').toLowerCase();
   if (cat.includes('비무장') || cat.includes('unarmed')) return 'unarmed';
-  if (cat.includes('고급') || cat.includes('advanced') || cat.includes('상급')) return 'advanced';
+  if (cat.includes('특수') || cat.includes('고급') || cat.includes('advanced') || cat.includes('상급')) return 'advanced';
   if (cat.includes('군용') || cat.includes('martial')) return 'martial';
   if (cat.includes('단순') || cat.includes('simple')) return 'simple';
   // Fallback: check traits
@@ -805,7 +805,7 @@ function hasWeaponTrait(w, traitKey) {
 
 // ── Hit & Damage Calculation ──
 function calcWeaponHit(w) {
-  // 계산 코어: 장비와 이어진 무기는 코어의 타격 수치(능력치·숙련·룬·재주·상태 이상 반영)
+  // 계산 코어: 장비와 이어진 무기는 코어의 타격 수치(능력치·숙련·룬·재주·상태이상 반영)
   const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
   if (_st) return _st.mod;
   let cat = getWeaponCategory(w);
@@ -854,10 +854,10 @@ function calcWeaponDamage(w) {
     // 계산 코어: 주사위 + 늘 붙는 수정치. 피해 종류는 한글로. 속성 룬의 추가 피해는 무기 카드가 들고 있는 값을 덧붙인다.
     const dk = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
     const D = _st.damage; let dice = D.dice, c = 0; const xd = [];
-    const _catKo = c => ({ precision: ' 정밀', splash: ' 튐', persistent: ' 지속' }[c] || '');
+    const _catKo = c => ({ precision: ' 정밀', splash: ' 방사', persistent: ' 지속' }[c] || '');
     (D.extraDice || []).forEach(d => { if (d.critical === true) return; if (!d.category && !d.type && d.die === D.die) dice += d.n; else if (!d.type || d.type === D.type) { if (!d.category && d.die === D.die) dice += d.n; else xd.push(d.n + d.die + _catKo(d.category)); } else xd.push(d.n + d.die + _catKo(d.category) + ' ' + dk(d.type)); });
     const others = [];
-    (D.mods || []).forEach(m => { if (!m.enabled || !m.value || m.critical === true) return; if (m.damageType && m.damageType !== D.type) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + dk(m.damageType)); return; } if (m.damageCategory) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + ({ splash: '튐', persistent: '지속', precision: '정밀' }[m.damageCategory] || m.damageCategory)); return; } c += m.value; });
+    (D.mods || []).forEach(m => { if (!m.enabled || !m.value || m.critical === true) return; if (m.damageType && m.damageType !== D.type) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + dk(m.damageType)); return; } if (m.damageCategory) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + ({ splash: '방사', persistent: '지속', precision: '정밀' }[m.damageCategory] || m.damageCategory)); return; } c += m.value; });
     let str = dice ? dice + D.die : '';
     if (c > 0) str += '+' + c; else if (c < 0) str += c;
     if (!str) str = '0';
@@ -1105,8 +1105,8 @@ function renderWeapons() {
       const parts = [];
       if (w._potency > 0) parts.push('+'+w._potency+' 잠재력');
       if (w._striking === 1) parts.push('강타');
-      if (w._striking === 2) parts.push('상위 강타');
-      if (w._striking === 3) parts.push('최상위 강타');
+      if (w._striking === 2) parts.push('강타 (중급)');
+      if (w._striking === 3) parts.push('강타 (상급)');
       _propRuneNames.forEach(n => parts.push(n));
       const _tip = (w._runeNotes || []).length ? ` title="${(w._runeNotes||[]).join('&#10;').replace(/"/g,'&quot;')}"` : '';
       runeInfo = `<span style="font-size:9px;color:var(--accent);margin-left:6px;cursor:help;"${_tip}>[${parts.join(', ')}]</span>`;
@@ -1125,7 +1125,7 @@ function renderWeapons() {
     { const _cs = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null; if (_cs && _cs.rank != null) wpProfVal = _cs.rank * 2; }   // 이 무기의 실제 등급(무기 군 숙련 등 반영)
     const wpTemlMap = {0:['U','미숙련',''],2:['T','숙련','trained'],4:['E','전문가','expert'],6:['M','달인','master'],8:['L','전설','legendary']};
     const [wpTemlLetter, wpProfName, wpProfCls] = wpTemlMap[wpProfVal]||['U','미숙련',''];
-    const wpCatLabel = {simple:'단순',martial:'군용',advanced:'고급',unarmed:'비무장'}[wpCat]||wpCat;
+    const wpCatLabel = {simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장'}[wpCat]||wpCat;
 
     // 순서 이동 가능 여부
     const isFirst = i === 0, isLast = i === state.weapons.length - 1;
@@ -2305,7 +2305,7 @@ function renderLanguagePickList(selected) {
     });
   };
   addSection('일반 언어', COMMON_LANGUAGES);
-  addSection('비일반 언어', UNCOMMON_LANGUAGES);
+  addSection('고급 언어', UNCOMMON_LANGUAGES);
   addSection('희귀 언어', RARE_LANGUAGES);
 
   if (!container.childElementCount) container.textContent = '검색 결과가 없습니다.';
@@ -2447,7 +2447,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.371').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.406').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2475,36 +2475,11 @@ function _ritualMetaHtml(sp) {
   if (i.casters || i.secondary) out.push(`<b>보조 시전자</b> ${i.casters || 0}명${i.secondary ? ` · <b>보조 판정</b> ${i.secondary}` : ''}`);
   return out.join('<br>');
 }
+// 목록은 다른 주문과 같은 행으로 DesktopSpells가 그린다.
 function renderRituals() {
-  const el = document.getElementById('ritual-list');
-  if (!el) return;
   if (!state.rituals) state.rituals = [];
-  if (!state.rituals.length) { el.innerHTML = '<div class="ritual-empty">아는 의식이 없습니다. 「＋ 의식 추가」로 넣으세요.</div>'; return; }
-  if (!_ritualKo) { _loadRitualKo().then(renderRituals); }
-  el.innerHTML = state.rituals.map((slug, i) => {
-    const sp = (typeof getSpell === 'function') ? getSpell(slug) : null;
-    if (!sp) return `<div class="ritual-row"><div class="ritual-head"><span class="ritual-name">${slug}</span><span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;">×</span></div></div>`;
-    return `<div class="ritual-row" onclick="toggleRitualDetail(${i}, this)">
-      <div class="ritual-head">
-        ${(typeof iconImg === 'function' && iconImg('spell', sp)) || ''}
-        <span class="ritual-name">${sp.name_ko}</span>
-        <span class="ritual-rank">랭크 ${sp.rank}</span>
-        <span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;" title="지우기">×</span>
-      </div>
-      <div class="ritual-meta">${_ritualMetaHtml(sp)}</div>
-    </div>`;
-  }).join('');
-}
-function toggleRitualDetail(i, row) {
-  const sib = row.nextElementSibling;
-  if (sib && sib.classList.contains('ritual-detail')) { sib.remove(); return; }
-  const sp = getSpell(state.rituals[i]); if (!sp) return;
-  const d = document.createElement('div');
-  d.className = 'ritual-detail';
-  const tt = t => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
-  d.innerHTML = `${(sp.traits || []).length ? '<div style="margin-bottom:6px;">' + sp.traits.map(tt).join('') + '</div>' : ''}${sp.desc || ''}`;
-  row.after(d);
-  if (typeof _rehydrateRefLinks === 'function') { try { _rehydrateRefLinks(d); } catch (e) {} }
+  if (state.rituals.length && !_ritualKo) _loadRitualKo().then(() => DesktopSpells.drawRituals());
+  if (document.getElementById('ritual-list')) DesktopSpells.drawRituals();
 }
 function removeRitual(i) {
   if (!state.rituals) return;
@@ -2632,58 +2607,10 @@ function pickSpellForSlot(type, rank, slotIndex) {
 function renderSpells() {
   const lv = getLevel() || 1;
   const heightenedLevel = Math.max(1, Math.ceil(lv / 2)) || 1;
+  { const ch = document.getElementById('cantrip-header'); if (ch) ch.textContent = `캔트립 (고양 ${heightenedLevel}랭크)`; }  // 캔트립은 레벨의 절반(올림) 랭크로 고양
 
-  // ── 선천적 주문 렌더링 (가장 먼저 — 다른 에러에 영향받지 않도록) ──
-  try {
-    const innateList = document.getElementById('spells-innate');
-    const innateTab = document.getElementById('spell-subtab-innate');
-    const innateArr = state.spells?.innate || [];
-    if (innateTab) innateTab.style.display = innateArr.length > 0 ? '' : 'none';
-    // 선천 주문의 DC·명중(따로 적히지 않으면 매력, 숙련 이상) — 계산 코어의 항목
-    try {
-      const host = document.getElementById('spell-content-innate'); let hd = document.getElementById('spell-innate-stat');
-      const ci = (typeof castInnate === 'function') ? castInnate() : null;
-      if (host && ci) { if (!hd) { hd = document.createElement('div'); hd.id = 'spell-innate-stat'; hd.className = 'xcast'; hd.style.margin = '8px 12px'; host.insertBefore(hd, document.getElementById('spells-innate')); } hd.innerHTML = `<div class="xcast-b"><b>DC ${ci.dc}</b> · 주문 명중 ${fmtBonus(ci.atk)} <span class="xcast-sub">매력 기준. 재주에 다른 능력치가 적혀 있으면 그쪽을 따릅니다.</span></div>`; }
-      else if (hd) hd.remove();
-    } catch (e) {}
-    if (innateList) {
-      innateList.innerHTML = '';
-      if (!state.innateSpellsUsed) state.innateSpellsUsed = {};
-      innateArr.forEach((s, i) => {
-        const spellData = getSpell(s.name);
-        const actions = getActionIcons(spellData?.actions);
-        const isCantrip = s.type === 'cantrip';
-        const rankLabel = isCantrip ? `[캔트립 ${s.rank || heightenedLevel}랭크]` : (s.rank ? `[${s.rank}랭크]` : '');
-        const usesLabel = s.uses === '자유' ? '자유 시전' : s.uses || '';
-        // 사용 횟수 체크 (자유 시전이 아닌 경우)
-        const maxUses = s.uses === '자유' ? 0 : parseInt((s.uses||'').match(/\d+/)?.[0]) || 1;
-        const used = state.innateSpellsUsed[i] || 0;
-        let usesHtml = '';
-        if (maxUses > 0) {
-          let checks = '';
-          for (let u = 0; u < maxUses; u++) {
-            const isUsed = u >= (maxUses - used);
-            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;" aria-label="${isUsed?'사용한 슬롯':'남은 슬롯'}"></span>`;
-          }
-          usesHtml = `<span style="margin-left:6px;">${checks}</span>`;
-        }
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-        const srcName = s._source ? s._source.split(' (')[0].trim() : '';
-        row.innerHTML = `
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(s.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', s)}${s.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          <span style="font-size:10px;color:var(--accent);margin-left:4px;">${rankLabel}</span>
-          ${usesHtml}
-          <span style="font-size:10px;color:var(--text2);margin-left:auto;">${s.tradition || ''} · ${usesLabel}</span>
-          ${srcName ? `<span style="font-size:9px;color:var(--accent);margin-left:4px;">${srcName}</span>` : ''}`;
-        innateList.appendChild(row);
-      });
-      if (innateArr.length === 0) {
-        innateList.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text2);font-size:12px;">선천적 주문이 없습니다.</div>';
-      }
-    }
-  } catch(e) { console.warn('innate render error:', e); }
+  const innateTab = document.getElementById('spell-subtab-innate');
+  if (innateTab) innateTab.style.display = (state.spells?.innate || []).length > 0 ? '' : 'none';
 
   // Update sub-tab label with class name + 비시전 클래스 숨김
   const subtabClass = document.getElementById('spell-subtab-class');
@@ -2704,17 +2631,6 @@ function renderSpells() {
   updateSpellTemlBadges();
   // Update breakdown
   updateSpellBreakdown();
-
-  // ── Focus spells ──
-  // 집중 캔트립과 집중 주문 분리 렌더링 (주문 카탈로그의 is_cantrip 기반)
-  const focusCantrips = (state.spells.focus || []).filter(s => {
-    if (!s) return false;
-    const spData = getSpell(s.name);
-    return spData ? spData.is_cantrip : (s.name || '').includes('캔트립');
-  });
-  const focusRegular = (state.spells.focus || []).filter(s => s && !focusCantrips.includes(s));
-  renderSpellSlotList('spells-focus-cantrips', focusCantrips, 'focus', heightenedLevel);
-  renderSpellSlotList('spells-focus', focusRegular, 'focus', heightenedLevel);
 
   // 집중 포인트 자동 계산: min(집중 주문 수, 3)
   const totalFocusSpells = (state.spells.focus || []).length;
@@ -2772,52 +2688,12 @@ function toggleSpellSlotStar(rank, idx, total) {
   save();
 }
 
-function toggleInnateUse(idx, clickedSlot, max) {
-  if (!state.innateSpellsUsed) state.innateSpellsUsed = {};
-  const cur = state.innateSpellsUsed[idx] || 0;
-  const remaining = max - cur;
-  // 밝은 🔥 클릭: 소모 (남은 수 줄임), 어두운 🔥 클릭: 복원
-  let newUsed;
-  if (clickedSlot < remaining) { newUsed = max - clickedSlot; }
-  else { newUsed = max - clickedSlot - 1; }
-  state.innateSpellsUsed[idx] = Math.max(0, Math.min(newUsed, max));
-  renderSpells();
-  save();
-}
-
 function removeSpellFromSlot(type, index) {
   if (type === 'cantrip') {
     state.spells.cantrip.splice(index, 1);
   }
   renderSpells();
   save();
-}
-
-function renderSpellSlotList(elId, arr, type, heightenedLevel) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  el.innerHTML = '';
-  arr.forEach((s, i) => {
-    const isAuto = s?._auto;
-    const spellData = getSpell(s.name);
-    const actions = getActionIcons(spellData?.actions);
-    // 우측 랭크 라벨(참조 양식: "Cantrip 1" / "Focus 1") — 캔트립/집중 + 유효 랭크.
-    let rightLabel = '';
-    if (type === 'focus') {
-      const isCantrip = spellData ? spellData.is_cantrip : false;
-      const baseRank = spellData?.rank || 1;
-      const effectiveRank = isCantrip ? (heightenedLevel || 1) : Math.max(baseRank, heightenedLevel || baseRank);
-      rightLabel = `<span style="margin-left:auto;font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap;">${isCantrip ? '캔트립' : '집중'} ${effectiveRank}</span>`;
-    }
-    const row = document.createElement('div');
-    row.className = 'spell-slot-row';
-    if (isAuto) row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-    row.innerHTML = `
-      <span class="spell-slot-name" onclick="toggleSpellInline(this,'${s.name.replace(/'/g,"\\'")}')">${iconImg('spell', spellData || s)}${s.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-      ${rightLabel}
-      ${isAuto ? '' : `<span class="spell-slot-del" onclick="removeSpell('${type}',${i})" style="margin-left:10px;">×</span>`}`;
-    el.appendChild(row);
-  });
 }
 
 function renderSpellSlotChecks(parentEl, rank) {
@@ -2876,7 +2752,7 @@ function renderFeats() {
       div.className = 'feat-entry';
       div.style.cursor = 'pointer';
       const desc = h.summary || h.desc || '';
-      const hAncestry = h.ancestry === '*' ? '다목적 유산' : h.ancestry || '';
+      const hAncestry = h.ancestry === '*' ? '다재다능한 유산' : h.ancestry || '';
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
           <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${h.name_ko} (${h.name_en||''})</span>
@@ -3396,8 +3272,8 @@ function _learnSpellDetailHtml(item, spellAttack) {
 }
 
 // 주문 행 클릭 시 팝업 대신 인라인 아코디언으로 상세 펼침/접힘 (형식 통일: 주문 배우기/기억 모달과 동일)
-function toggleSpellInline(nameEl, name) {
-  const row = nameEl.closest('.spell-slot-row');
+function toggleSpellInline(nameEl, name, spellAttack) {
+  const row = nameEl.closest('.ps-line,.spell-slot-row');
   if (!row) { if (typeof showInfo === 'function') showInfo('spell', name); return; }
   const sib = row.nextElementSibling;
   // 이미 펼쳐져 있으면 접기
@@ -3416,7 +3292,7 @@ function toggleSpellInline(nameEl, name) {
   const detail = document.createElement('div');
   detail.className = 'spell-inline-detail';
   detail.innerHTML = (sp && typeof _learnSpellDetailHtml === 'function')
-    ? _learnSpellDetailHtml(sp)
+    ? _learnSpellDetailHtml(sp, spellAttack)
     : '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   row.classList.add('spell-row-open');
   row.insertAdjacentElement('afterend', detail);
@@ -3854,7 +3730,7 @@ function openWeaponBrowse() {
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
   tabContainer.style.display = '';
-  const cats = [['', '전체'], ['simple', '단순'], ['martial', '군용'], ['advanced', '고급'], ['unarmed', '비무장'], ['proficient', '숙련 보유']];
+  const cats = [['', '전체'], ['simple', '단순'], ['martial', '군용'], ['advanced', '특수'], ['unarmed', '비무장'], ['proficient', '숙련 보유']];
   tabContainer.innerHTML = `
     <div class="equip-tabs" id="weapon-cat-tabs">
       ${cats.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" onclick="switchWeaponCat('${id}')">${ko}</div>`).join('')}
@@ -4585,7 +4461,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.371').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.406').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4595,7 +4471,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.371').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.406').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5047,7 +4923,7 @@ function openPetSkills(i) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'pet-skills';
-  document.getElementById('modal-title').textContent = p.name + ' — 스킬';
+  document.getElementById('modal-title').textContent = p.name + ' — 기술';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -5209,38 +5085,38 @@ function petCondChange(i, name, dir) {
 
 const FAMILIAR_ABILITIES = [
   // 펫 능력 (Pet Feat abilities)
-  {id:'amphibious',name:'수륙양생',en:'Amphibious',desc:'육지와 수중 모두 호흡 가능. 가장 높은 육상/수영 속도와 같은 육상 속도와 수영 속도를 얻습니다.'},
-  {id:'burrower',name:'굴착',en:'Burrower',desc:'5피트 굴착 속도를 얻어 작은 구멍을 팝니다.'},
-  {id:'climber',name:'등반',en:'Climber',desc:'25피트 등반 속도를 얻습니다.'},
+  {id:'amphibious',name:'수륙양용',en:'Amphibious',desc:'공기와 물에서 모두 숨 쉴 수 있습니다. 지상 이동 속도와 수영 속도를 모두 가지며, 둘 다 원래 속도 중 높은 쪽과 같습니다.'},
+  {id:'burrower',name:'굴착 이동',en:'Burrower',desc:'굴착 속도 5피트를 얻어 초소형 굴을 팔 수 있습니다.'},
+  {id:'climber',name:'등반 이동',en:'Climber',desc:'등반 속도 25피트를 얻습니다.'},
   {id:'darkvision',name:'암시야',en:'Darkvision',desc:'암시야를 얻습니다.'},
-  {id:'echolocation',name:'반향정위',en:'Echolocation',desc:'20피트 이내 청각을 정밀 감각으로 사용할 수 있습니다.'},
-  {id:'fast',name:'빠른 이동',en:'Fast Movement',desc:'속도 중 하나가 25피트에서 40피트로 증가합니다.'},
-  {id:'flier',name:'비행',en:'Flier',desc:'25피트 비행 속도를 얻습니다.'},
-  {id:'manual-dex',name:'손재주',en:'Manual Dexterity',desc:'앞발 2개를 손처럼 사용하여 조작 행동을 할 수 있습니다.'},
-  {id:'scent',name:'후각',en:'Scent',desc:'30피트 이내 부정확 후각 감각을 얻습니다.'},
-  {id:'tough',name:'강인',en:'Tough',desc:'레벨당 최대 HP가 2 증가합니다.'},
+  {id:'echolocation',name:'반향정위',en:'Echolocation',desc:'20피트 안에서 청각을 정확한 감각으로 쓸 수 있습니다.'},
+  {id:'fast',name:'빠른 이동',en:'Fast Movement',desc:'이동 속도 하나가 25피트에서 40피트로 늘어납니다.'},
+  {id:'flier',name:'비행 이동',en:'Flier',desc:'비행 속도 25피트를 얻습니다.'},
+  {id:'manual-dex',name:'손재주',en:'Manual Dexterity',desc:'팔다리를 두 개까지 손처럼 써서 조작 행동을 할 수 있습니다.'},
+  {id:'scent',name:'후각',en:'Scent',desc:'30피트 안에서 후각을 부정확한 감각으로 쓸 수 있습니다.'},
+  {id:'tough',name:'강인함',en:'Tough',desc:'최대 HP가 레벨당 2 늘어납니다.'},
   // 사역마 전용 능력
-  {id:'accompanist',name:'반주자',en:'Accompanist',desc:'공연 판정 시 사역마가 함께 연주하여 +1 상황 보너스 (+2 달인 이상).'},
-  {id:'construct',name:'구조체',en:'Construct',desc:'동물 특성 대신 구조체 특성. 사망/질병/탈진/피로/치유/마비/독/메스꺼움/의식불명/공허 면역. 강인 능력 필요.'},
-  {id:'damage-avoid',name:'피해 회피',en:'Damage Avoidance',desc:'내성 유형 1개 선택. 해당 내성에 성공하면 피해를 받지 않음 (다른 효과는 적용).'},
-  {id:'dragon',name:'드래곤',en:'Dragon',desc:'동물 특성 대신 드래곤 특성을 얻습니다.'},
-  {id:'elemental',name:'원소',en:'Elemental',desc:'동물 특성 대신 원소 특성. 공기/땅/불/금속/물/나무 중 선택. 출혈/마비/독/수면/해당 원소 면역.'},
-  {id:'focused-rejuv',name:'집중 회복',en:'Focused Rejuvenation',desc:'재집중 시 사역마가 레벨당 HP 1점 회복합니다.'},
+  {id:'accompanist',name:'반주자',en:'Accompanist',desc:'당신이 공연 판정을 할 때 가까이에서 반주해 +1 상황 보너스를 줍니다(공연이 달인 등급이면 +2).'},
+  {id:'construct',name:'구조물',en:'Construct',desc:'동물 특성 대신 구조물 특성을 얻습니다. 죽음 효과, 질병, 파멸, 탈력, 피로, 치유, 비살상 공격, 마비, 독, 메스꺼움, 영혼, 무의식, 활력, 공허에 면역입니다. 강인함 능력이 필요합니다.'},
+  {id:'damage-avoid',name:'피해 회피',en:'Damage Avoidance',desc:'내성을 한 종류 고릅니다. 그 내성에 성공하면 피해를 받지 않습니다. 피해가 아닌 효과는 그대로 받습니다.'},
+  {id:'dragon',name:'용',en:'Dragon',desc:'동물 특성 대신 용 특성을 얻습니다.'},
+  {id:'elemental',name:'원소',en:'Elemental',desc:'동물 특성 대신 원소 특성을 얻고, 공기, 대지, 화염, 금속, 물, 나무 중 하나를 고릅니다. 출혈, 마비, 독, 수면, 고른 원소에 면역입니다. 저항 능력이 필요합니다.'},
+  {id:'focused-rejuv',name:'집중 회복',en:'Focused Rejuvenation',desc:'당신이 재집중할 때마다 레벨당 HP 1을 회복합니다.'},
   {id:'fungus',name:'균류',en:'Fungus',desc:'동물 특성 대신 균류 특성을 얻습니다.'},
-  {id:'independent',name:'독립',en:'Independent',desc:'명령하지 않아도 매 라운드 1행동을 자체적으로 사용합니다.'},
-  {id:'kinspeech',name:'동족어',en:'Kinspeech',desc:'같은 종의 동물과 대화 가능. 말하기 능력 + 6레벨 이상 필요.'},
-  {id:'major-resist',name:'상위 저항',en:'Major Resistance',desc:'저항 능력의 저항값이 레벨과 같아집니다. 8레벨 이상 필요.'},
-  {id:'master-form',name:'주인의 형상',en:'Master\'s Form',desc:'1행동으로 인간형 변신. 손재주+말하기 능력 필요.'},
-  {id:'partner-crime',name:'범죄 동료',en:'Partner in Crime',desc:'기만/도둑질로 도움 시 자동 성공 (달인이면 대성공).'},
+  {id:'independent',name:'독립성',en:'Independent',desc:'조우 중에 명령하지 않아도 라운드마다 1행동을 얻습니다.'},
+  {id:'kinspeech',name:'동족 언어',en:'Kinspeech',desc:'같은 종의 동물과 대화할 수 있습니다. 동물 사역마여야 하고, 말하기 능력과 6레벨 이상이 필요합니다.'},
+  {id:'major-resist',name:'더 큰 저항',en:'Major Resistance',desc:'저항 능력으로 얻는 저항이 당신의 레벨과 같아집니다. 8레벨 이상이어야 합니다.'},
+  {id:'master-form',name:'주인의 모습',en:'Master\'s Form',desc:'1행동으로 당신과 같은 혈통의 인간형으로 변합니다. 손재주와 말하기 능력이 필요합니다.'},
+  {id:'partner-crime',name:'공범',en:'Partner in Crime',desc:'기만이나 도둑질 판정을 지원하는 데만 쓰는 반응을 얻습니다. 지원 판정에 자동으로 성공하며, 당신이 그 기술의 달인이면 대성공합니다.'},
   {id:'plant',name:'식물',en:'Plant',desc:'동물 특성 대신 식물 특성을 얻습니다.'},
-  {id:'plant-form',name:'식물 형태',en:'Plant Form',desc:'1행동으로 작은 식물로 변신. 식물 특성 필요.'},
-  {id:'resistance',name:'저항',en:'Resistance',desc:'산, 냉기, 전기, 불, 독, 음파 중 2개 선택. 레벨 절반 저항 (최소 1).'},
-  {id:'skilled',name:'숙련',en:'Skilled',desc:'곡예/은신 외 기술 1개 선택. 해당 기술 수정치 = 레벨 + 주문시전 속성 수정치.'},
-  {id:'speech',name:'말하기',en:'Speech',desc:'주인이 아는 언어 1개를 이해하고 말할 수 있습니다.'},
-  {id:'spellcasting',name:'주문시전',en:'Spellcasting',desc:'하루 1회 주문 시전 가능 (최고 랭크보다 5 낮은 주문). 6랭크 이상 필요.'},
-  {id:'toolbearer',name:'도구 운반',en:'Toolbearer',desc:'가벼운 부피의 도구를 운반. 인접 시 도구 사용 가능. 손재주 필요.'},
-  {id:'touch-telepathy',name:'접촉 텔레파시',en:'Touch Telepathy',desc:'접촉으로 주인과 텔레파시 소통. 말하기 능력 있으면 같은 언어 사용자와도 가능.'},
-  {id:'valet',name:'시종',en:'Valet',desc:'턴 종료 전 2회까지 가벼운 부피 아이템을 가져와 주인 빈 손에 놓을 수 있습니다.'},
+  {id:'plant-form',name:'식물 형태',en:'Plant Form',desc:'1행동으로 비슷한 종류의 초소형 식물로 변합니다. 식물 특성이 필요합니다.'},
+  {id:'resistance',name:'저항',en:'Resistance',desc:'산성, 냉기, 전기, 화염, 독, 음파 중 두 가지를 골라 당신 레벨의 절반만큼 저항을 얻습니다(최소 1).'},
+  {id:'skilled',name:'숙달',en:'Skilled',desc:'곡예와 은신이 아닌 기술을 하나 고릅니다. 그 기술의 수정치가 당신의 레벨 + 주문시전 능력치 수정치가 됩니다.'},
+  {id:'speech',name:'말하기',en:'Speech',desc:'당신이 아는 언어 하나를 이해하고 말할 수 있습니다.'},
+  {id:'spellcasting',name:'주문시전',en:'Spellcasting',desc:'당신의 가장 높은 랭크 슬롯보다 5랭크 이상 낮은 주문을 하나 골라 1일 1회 시전합니다. 6랭크 주문을 시전할 수 있어야 합니다.'},
+  {id:'toolbearer',name:'도구 운반자',en:'Toolbearer',desc:'부피가 가벼움 이하인 도구 한 벌을 지닙니다. 인접해 있는 동안 당신이 착용한 것처럼 꺼내 쓸 수 있습니다. 손재주 능력이 필요합니다.'},
+  {id:'touch-telepathy',name:'접촉 정신감응',en:'Touch Telepathy',desc:'접촉한 상태로 당신과 정신감응으로 대화할 수 있습니다. 말하기 능력도 있다면 같은 언어를 아는 다른 크리처와도 할 수 있습니다.'},
+  {id:'valet',name:'시종',en:'Valet',desc:'명령을 받으면 이번 턴이 끝나기 전에 두 번까지, 당신이 착용한 부피가 가벼움 이하인 아이템을 꺼내 빈손에 쥐여 줍니다.'},
 ];
 
 // 사역마 능력 아이콘 = FVTT 번들 아이콘(data/icons/). FVTT엔 능력별 고유 아트가 없어(전부 제네릭 Passive) →
@@ -5266,13 +5142,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.371'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.371'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.406'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.406'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.371'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.406'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
@@ -5332,7 +5208,7 @@ function addFamiliar() {
   container.innerHTML = `<div style="padding:16px;">
     <div style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:12px;">
       <div style="font-size:12px;color:var(--text2);line-height:1.6;">
-        사역마는 마법적 유대로 연결된 작은 생물입니다.<br>
+        사역마는 마법적 유대로 연결된 작은 크리처입니다.<br>
         <strong>HP:</strong> 5 × 레벨 = <strong style="color:var(--text);">${hp}</strong><br>
         <strong>AC:</strong> 주인과 동일 = <strong style="color:var(--text);">${masterAC}</strong><br>
         <strong>내성:</strong> 주인과 동일 (인내 ${masterFort>=0?'+':''}${masterFort}, 반사 ${masterRef>=0?'+':''}${masterRef}, 의지 ${masterWill>=0?'+':''}${masterWill})<br>
@@ -5377,7 +5253,7 @@ function createFamiliar() {
     str: -1, dex: 1, con: 0, int: -1, wis: 1, cha: -1,
     fort: masterFort, ref: masterRef, will: masterWill,
     perc: percMod,
-    senses: '저광 시야',
+    senses: '저조도 시야',
     attacks: [],
     familiarAbilities: [], // 자유 선택 능력 ID 목록
     maxAbilities: _familiarSpec().total,   // 데이터 파생(familiar_progression) — 하드코딩 제거

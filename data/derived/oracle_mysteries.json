@@ -12,13 +12,13 @@
      "rank": "cantrip",
      "char_level": 1,
      "spell": "guidance",
-     "name_ko": "안내"
+     "name_ko": "인도"
     },
     {
      "rank": 1,
      "char_level": 1,
      "spell": "ill-omen",
-     "name_ko": "불길한 징조"
+     "name_ko": "흉조"
     },
     {
      "rank": 2,
@@ -67,7 +67,7 @@
      "rank": 1,
      "char_level": 1,
      "spell": "breathe-fire",
-     "name_ko": "불기"
+     "name_ko": "불 뿜기"
     },
     {
      "rank": 2,
@@ -122,7 +122,7 @@
      "rank": 2,
      "char_level": 3,
      "spell": "telekinetic-maneuver",
-     "name_ko": "염력 기동"
+     "name_ko": "염동 기동"
     },
     {
      "rank": 4,
@@ -143,13 +143,13 @@
     "zeal"
    ],
    "curse": "curse-of-the-mortal-warrior",
-   "curse_name_ko": "필멸의 전사 저주",
+   "curse_name_ko": "필멸의 전사의 저주",
    "curse_name_en": "Curse of the Mortal Warrior",
    "oracle_feat": "oracular-warning"
   },
   {
    "slug": "blight",
-   "name_ko": "병폐",
+   "name_ko": "말라죽음",
    "name_en": "Blight",
    "tradition": "divine",
    "mystery_skill": "nature",
@@ -159,7 +159,7 @@
      "rank": "cantrip",
      "char_level": 1,
      "spell": "caustic-blast",
-     "name_ko": "부식성 폭발"
+     "name_ko": "부식 폭발"
     },
     {
      "rank": 1,
@@ -177,7 +177,7 @@
      "rank": 5,
      "char_level": 9,
      "spell": "toxic-cloud",
-     "name_ko": "독성 구름"
+     "name_ko": "독구름"
     }
    ],
    "revelation": {
@@ -214,7 +214,7 @@
      "rank": 1,
      "char_level": 1,
      "spell": "grim-tendrils",
-     "name_ko": "암흑의 촉수"
+     "name_ko": "암울한 촉수"
     },
     {
      "rank": 2,
@@ -241,7 +241,7 @@
     "vigil"
    ],
    "curse": "curse-of-the-living-death",
-   "curse_name_ko": "생명의 죽음의 저주",
+   "curse_name_ko": "산송장의 저주",
    "curse_name_en": "Curse of the Living Death",
    "oracle_feat": "nudge-the-scales"
   },
@@ -263,13 +263,13 @@
      "rank": 1,
      "char_level": 1,
      "spell": "dizzying-colors",
-     "name_ko": "현기증 나는 색채"
+     "name_ko": "현란한 색채"
     },
     {
      "rank": 2,
      "char_level": 3,
      "spell": "darkness",
-     "name_ko": "암흑"
+     "name_ko": "어둠"
     },
     {
      "rank": 5,
@@ -290,7 +290,7 @@
     "star"
    ],
    "curse": "curse-of-the-skys-call",
-   "curse_name_ko": "하늘의 부름의 저주",
+   "curse_name_ko": "하늘이 부르는 저주",
    "curse_name_en": "Curse of the Sky's Call",
    "oracle_feat": "oracular-warning"
   },
@@ -312,13 +312,13 @@
      "rank": 1,
      "char_level": 1,
      "spell": "breathe-fire",
-     "name_ko": "불기"
+     "name_ko": "불 뿜기"
     },
     {
      "rank": 2,
      "char_level": 3,
      "spell": "blazing-bolt",
-     "name_ko": "불타는 화살"
+     "name_ko": "타오르는 화살"
     },
     {
      "rank": 3,
@@ -339,7 +339,7 @@
     "sun"
    ],
    "curse": "curse-of-engulfing-flames",
-   "curse_name_ko": "삼켜버리는 불꽃의 저주",
+   "curse_name_ko": "휘감는 불길의 저주",
    "curse_name_en": "Curse of Engulfing Flames",
    "oracle_feat": "foretell-harm"
   },
@@ -361,7 +361,7 @@
      "rank": 1,
      "char_level": 1,
      "spell": "soothe",
-     "name_ko": "진정"
+     "name_ko": "위로"
     },
     {
      "rank": 2,
@@ -388,7 +388,7 @@
     "soul"
    ],
    "curse": "curse-of-outpouring-life",
-   "curse_name_ko": "생명의 분출 저주",
+   "curse_name_ko": "흘러넘치는 생명의 저주",
    "curse_name_en": "Curse of Outpouring Life",
    "oracle_feat": "nudge-the-scales"
   },
@@ -416,13 +416,13 @@
      "rank": 3,
      "char_level": 5,
      "spell": "hypercognition",
-     "name_ko": "초인지력"
+     "name_ko": "초인지"
     },
     {
      "rank": 6,
      "char_level": 11,
      "spell": "never-mind",
-     "name_ko": "무뇌화"
+     "name_ko": "망각"
     }
    ],
    "revelation": {
@@ -437,7 +437,7 @@
     "truth"
    ],
    "curse": "curse-of-torrential-knowledge",
-   "curse_name_ko": "폭우 같은 지식의 저주",
+   "curse_name_ko": "쏟아지는 지식의 저주",
    "curse_name_en": "Curse of Torrential Knowledge",
    "oracle_feat": "whispers-of-weakness"
   },
@@ -453,13 +453,13 @@
      "rank": "cantrip",
      "char_level": 1,
      "spell": "electric-arc",
-     "name_ko": "전기 아크"
+     "name_ko": "전기 호"
     },
     {
      "rank": 1,
      "char_level": 1,
      "spell": "thunderstrike",
-     "name_ko": "천둥의 일격"
+     "name_ko": "뇌격"
     },
     {
      "rank": 4,
@@ -486,7 +486,7 @@
     "water"
    ],
    "curse": "curse-of-inclement-headwinds",
-   "curse_name_ko": "불길한 역풍의 저주",
+   "curse_name_ko": "거센 맞바람의 저주",
    "curse_name_en": "Curse of Inclement Headwinds",
    "oracle_feat": "foretell-harm"
   },
@@ -543,31 +543,31 @@
  "guide": [
   {
    "term": "전통",
-   "def": "오라클은 항상 신성(divine) 전통과 그 주문 목록을 사용합니다."
+   "def": "오라클은 언제나 신성 전통과 신성 주문 목록을 씁니다."
   },
   {
-   "term": "부여 주문",
-   "def": "신비가 나열한 주문을 자동으로 주문 목록(레퍼토리)에 추가합니다. 1레벨에 캔트립 하나와 1랭크 주문 하나를 얻고, 나머지는 해당 랭크의 주문을 시전할 수 있게 되는 즉시 습득합니다."
+   "term": "부여된 주문",
+   "def": "신비가 주문 레퍼토리에 자동으로 넣어 주는 주문입니다. 1레벨에 캔트립 1개와 1랭크 주문 1개를 얻고, 나머지는 그 랭크의 주문을 시전할 수 있게 되는 즉시 배웁니다."
   },
   {
    "term": "계시 주문",
-   "def": "신비가 부여하는 특별한 포커스 주문입니다. 1레벨에 신비가 정해주는 초급 계시 주문을 배우며, 「고급 계시」·「대계시」 재주로 상급·고급 계시 주문을 추가로 얻습니다. 포커스 포인트로 시전하고 재집중으로 회복합니다."
+   "def": "신비가 주는 집중 주문입니다. 1레벨에 초급 계시 주문을 배우고, 오라클 재주로 상급과 최상급 계시 주문을 더 배울 수 있습니다. 집중 점수로 시전하고 재집중으로 되찾습니다."
   },
   {
-   "term": "미스터리 스킬",
-   "def": "나열된 기술에 숙련됩니다."
+   "term": "신비의 기술",
+   "def": "여기 나온 기술에 숙련됩니다."
   },
   {
    "term": "관련 영역",
-   "def": "이 신비와 관련된 신성 영역입니다. 「신성한 접근」(11레벨) 등에서 사용합니다."
+   "def": "신비와 관련된 클레릭 영역입니다. 영역 주문을 주는 오라클 재주와 11레벨의 신성한 접근에서 씁니다."
   },
   {
    "term": "오라클 재주",
-   "def": "이 신비가 접근을 부여하는 오라클 재주입니다."
+   "def": "신비가 1레벨에 주는, 저주에 묶인 오라클 재주입니다."
   },
   {
-   "term": "예언의 저주",
-   "def": "신비가 정해주는 고유한 저주입니다. 저주 결속 능력을 쓸수록 「저주 묶임(cursebound)」 수치가 오르며 혜택과 대가가 함께 커지고, 재집중할 때 1단계 감소합니다."
+   "term": "오라클의 저주",
+   "def": "신비마다 다른 고유한 저주입니다. 저주에 묶인 능력을 쓸 때마다 저주에 묶인 상태의 수치가 1 오르며 효과가 심해지고, 재집중하면 1 줄어듭니다."
   }
  ],
  "note": "오라클 신비 정본 메타(11종). 소스=store feats 신비 classfeature 파생. tradition=divine 고정, mystery_skill=미스터리 기술, granted_spells=부여 레퍼토리(캔트립+3랭크), revelation=계시주문(초급/상급/고급 focus), curse=예언의 저주, oracle_feat=신비 보너스 재주. MYSTERY_DB/MYSTERY_GUIDE가 로드."

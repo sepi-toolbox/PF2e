@@ -14,7 +14,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "위협",
-   "senses": "저광 시야",
+   "senses": "저조도 시야",
    "speed": 25,
    "speeds": {
     "climb": 25
@@ -42,7 +42,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야",
+   "senses": "저조도 시야",
    "speed": 25,
    "speeds": {},
    "attacks": [
@@ -68,7 +68,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "은신",
-   "senses": "반향정위 20피트, 저광 시야",
+   "senses": "반향정위 20피트, 저조도 시야",
    "speed": 15,
    "speeds": {
     "fly": 30
@@ -107,7 +107,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "생존",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 25,
    "speeds": {
     "burrow": 10,
@@ -144,7 +144,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "위협",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 35,
    "speeds": {},
    "attacks": [
@@ -178,7 +178,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야",
+   "senses": "저조도 시야",
    "speed": 10,
    "speeds": {
     "fly": 60
@@ -217,7 +217,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "생존",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 35,
    "speeds": {},
    "attacks": [
@@ -243,7 +243,7 @@
    "wis": 2,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 35,
    "speeds": {},
    "attacks": [
@@ -280,7 +280,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야",
+   "senses": "저조도 시야",
    "speed": 20,
    "speeds": {
     "swim": 25
@@ -316,7 +316,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 50,
    "speeds": {},
    "attacks": [
@@ -353,7 +353,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "생존",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 40,
    "speeds": {},
    "mount": true,
@@ -478,7 +478,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "은신",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 20,
    "speeds": {
     "climb": 20,
@@ -509,7 +509,7 @@
    "wis": 1,
    "cha": 0,
    "skill": "생존",
-   "senses": "저광 시야, 후각(부정확 30피트)",
+   "senses": "저조도 시야, 후각(부정확 30피트)",
    "speed": 40,
    "speeds": {},
    "attacks": [

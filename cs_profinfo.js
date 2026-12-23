@@ -15,14 +15,14 @@
     fort: '건강 내성은 몸을 쇠약하게 만드는 능력이나 질병의 효과를 줄여 줍니다. 건강 수정치를 사용합니다.',
     ref: '반사 내성은 위험을 재빨리 피하는 능력입니다. 민첩 수정치를 사용합니다.',
     will: '의지 내성은 정신과 의지력에 대한 공격을 견뎌 냅니다. 지혜 수정치를 사용합니다.',
-    perc: '지각은 주변을 인지하는 능력으로, 모든 생물이 가지며 감각의 한계 안에서 작동합니다. 인지에 기반한 판정을 할 때마다 지각 판정을 하며, 지혜 수정치를 사용합니다.',
+    perc: '지각은 주변을 인지하는 능력으로, 모든 크리처가 가지며 감각의 한계 안에서 작동합니다. 인지에 기반한 판정을 할 때마다 지각 판정을 하며, 지혜 수정치를 사용합니다.',
     classdc: '클래스 난이도(클래스 DC)는 당신의 클래스가 부여하는 특정 능력의 난이도를 정합니다. 10 + 클래스 DC 숙련 보너스 + 클래스 핵심 능력치 수정치와 같습니다.',
   };
 
   // 기술 정본 설명 (Player Core 기반, 간결). 지식(lore)은 일반 설명.
   const SKILL_DESC = {
     acrobatics: '곡예는 협응과 우아함이 필요한 행동을 수행하는 능력을 나타냅니다. 탈출 기본 행동을 사용할 때 비무장 명중 대신 곡예 수정치를 쓸 수 있습니다.',
-    arcana: '주문학은 비전 마법 이론과 그와 관련된 생물·역사·유물에 대한 지식을 다룹니다.',
+    arcana: '주문학은 비전 마법 이론과 그와 관련된 크리처·역사·유물에 대한 지식을 다룹니다.',
     athletics: '운동은 등반·수영·도약과 붙잡기·밀기·넘어뜨리기 같은 육체적 위업을 수행하는 능력입니다.',
     crafting: '제작은 물품을 만들고 수리하며 그 원리를 이해하고, 자원으로 소득을 올리는 능력입니다.',
     deception: '기만은 거짓말·변장·페인트·주의 분산으로 상대를 오도하는 능력입니다.',
@@ -36,7 +36,7 @@
     society: '사회학은 사람·역사·법·언어 등 문명 사회에 대한 지식을 다룹니다.',
     stealth: '은신은 들키지 않고 숨거나 이동하고 물건을 감추는 능력입니다.',
     survival: '생존은 야생에서 방향을 찾고 흔적을 추적하며 자급하는 능력입니다.',
-    thievery: '손기술은 소매치기·자물쇠 따기·장치 해제 등 섬세한 손재주가 필요한 행동입니다.',
+    thievery: '도둑질은 소매치기·자물쇠 따기·장치 해체 등 섬세한 손재주가 필요한 행동입니다.',
   };
   const LORE_DESC = '지식은 특정 주제나 분야에 대한 전문 지식을 나타냅니다. 해당 주제와 관련된 사실을 회상할 때 사용합니다.';
 
@@ -115,7 +115,7 @@
       };
     }
     if (kind === 'weapon') {
-      const catKo = { simple: '단순 무기', martial: '군용 무기', advanced: '고급 무기', unarmed: '비무장 공격' }[id] || id;
+      const catKo = { simple: '단순 무기', martial: '군용 무기', advanced: '특수 무기', unarmed: '비무장 공격' }[id] || id;
       const rank = _rankOf('prof-weapon-' + id);
       const profB = rankBonus(rank, lv);
       return {
@@ -155,7 +155,7 @@
       return {
         title: '방어도', label: '방어도 (AC)', mod: st.value, plain: true, rank: (st.rank || 0) * 2,
         cols: [{ h: ATTR_KO.dex, v: 0 }, { h: '숙련', v: 0 }, { h: '장비', v: 0 }],
-        desc: '공격이 나를 맞히려면 넘어야 하는 값입니다. 10 + 민첩(갑옷의 민첩 상한까지) + 입은 갑옷 범주의 숙련 + 갑옷의 보너스에, 켜져 있는 효과와 상태 이상이 더해집니다.' + (st.dexCap != null ? `\n\n지금 입은 갑옷의 민첩 상한: +${st.dexCap}` : ''),
+        desc: '공격이 나를 맞히려면 넘어야 하는 값입니다. 10 + 민첩(갑옷의 민첩 상한까지) + 입은 갑옷 범주의 숙련 + 갑옷의 보너스에, 켜져 있는 효과와 상태이상이 더해집니다.' + (st.dexCap != null ? `\n\n지금 입은 갑옷의 민첩 상한: +${st.dexCap}` : ''),
         actions: null, roll: null,
       };
     }
@@ -276,7 +276,7 @@
   // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
   function _damageCard(st, line) {
     const d = st.damage || {}; const dt = t => { try { return (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; } catch (e) { return t; } };
-    const CAT = { precision: '정밀', splash: '튐', persistent: '지속' };
+    const CAT = { precision: '정밀', splash: '방사', persistent: '지속' };
     let html = `<div class="pi-card"><div class="pi-sec-h">피해</div><div class="pi-mod"><span class="pi-mod-n">${_esc(line.replace(/^피해\s*/, ''))}</span></div>`;
     html += `<div class="pi-mod"><span class="pi-mod-n">무기 주사위</span><span class="pi-mod-v">${d.dice || 0}${_esc(d.die || '')}</span></div>`;
     for (const m of (d.mods || [])) if (m.enabled && m.value) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(_modLabel(m))}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;

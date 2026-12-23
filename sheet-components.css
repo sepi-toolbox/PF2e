@@ -248,14 +248,14 @@
 /* 주문과 동료 */
 #app-layout .spell-header-bar {background:var(--face);border:1px solid var(--rule);box-shadow:var(--bead);border-radius:1px}
 #app-layout .spell-header-dc {font-size:16px;font-weight:700;color:var(--wine)}
-#app-layout #panel-spells :is(.spell-entry,.ritual-row,.spell-slot-row,.spell-rank-section) {
+#app-layout #panel-spells :is(.spell-entry,.spell-rank-section) {
   border:0;border-radius:0;background:var(--face);border-bottom:1px solid var(--fine);box-shadow:none
 }
 #app-layout #panel-spells .spell-rank-header {background:#e5ce9f;border-block:1px solid var(--rule);font-size:14px;color:var(--wine);text-align:left}
 #app-layout .spell-slot-fire {border-radius:1px;transform:rotate(45deg) scale(.8);background:var(--wine);box-shadow:inset 0 0 0 1px #ffdf9e}
 #app-layout .spell-slot-fire.used {background:transparent}
-#app-layout #panel-spells .ritual-top,#app-layout #ritual-list:has(>:only-child:not(.ritual-row)) {background:var(--face);border:1px solid var(--fine)}
-#app-layout .spell-slot-row:hover,#app-layout .ritual-row:hover {background:#ffefc9}
+#app-layout #panel-spells .ritual-top,#app-layout #ritual-list:has(>.ritual-empty) {background:var(--face);border:1px solid var(--fine)}
+#app-layout .spell-slot-row:hover {background:#ffefc9}
 /* 재주와 행동 */
 #app-layout #panel-feats .feat-entry {
   border:none!important;border-bottom:1px solid var(--fine)!important;border-radius:0!important;

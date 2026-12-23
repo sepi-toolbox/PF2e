@@ -75,7 +75,7 @@ function syncAllProfRanks() {
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
   if (sensesEl && _S) {
-    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저광 시야·암시야), 나머지는 용어집.
+    // 계산 코어의 감각 목록. 시야 3종은 앱 표기(저조도 시야·암시야), 나머지는 용어집.
     const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
     const txt = _S.senses.map(sn => {
       const v = VK[sn.type];
@@ -120,7 +120,7 @@ function updateWeaponProfSummary() {
   const cats = [
     {id:'simple', name:'단순 무기'},
     {id:'martial', name:'군용 무기'},
-    {id:'advanced', name:'고급 무기'},
+    {id:'advanced', name:'특수 무기'},
     {id:'unarmed', name:'비무장'}
   ];
   const items = [];
@@ -166,7 +166,9 @@ function syncAllTeml() { syncAllProfRanks(); }
 
 function traitTag(name) {
   // v526~ TRAIT_DB array 형식. id 또는 name_ko로 lookup, 끝의 dice 표기 제거 후 재시도
-  let t = getTrait(name) || getTrait(name.replace(/\s*\d+.*$/, ''));
+  // 수치가 붙은 슬러그(deadly-d8·fatal-d10·volley-30)는 바탕 특성(deadly·fatal·volley)의 설명을 쓴다
+  const _base = /^[a-z][a-z-]*-(?:d?\d+)$/.test(name) ? name.replace(/-(?:d?\d+)$/, '') : null;
+  let t = getTrait(name) || (_base && getTrait(_base)) || getTrait(name.replace(/\s*\d+.*$/, ''));
   // FVTT-네이티브 데이터는 트레잇/시전전통이 슬러그(arcane 등)로 들어올 수 있음.
   // 글로서리(PF2eAnc._glossary.traitKo: slug→한글)로 한글화 후 재조회하여 설명을 해소.
   const gloss = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary && PF2eAnc._glossary.traitKo) ? PF2eAnc._glossary.traitKo : null;
@@ -176,6 +178,7 @@ function traitTag(name) {
   const _hangul = s => /[가-힣]/.test(s || '');
   let label = (t && _hangul(t.name_ko)) ? t.name_ko : name;
   if (!_hangul(label) && gloss) { const ko = gloss(label); if (ko && ko !== label) label = ko; }
+  if (_base && gloss) { const ko = gloss(name); if (ko && ko !== name) label = ko; }   // 칩 이름은 수치까지 (치명 d8)
   if (desc) {
     return `<span class="trait-tag" onmouseenter="posTraitTip(this)" onmouseleave="hideTraitTip(this)" ontouchstart="toggleTraitTip(event,this)">${label}<span class="trait-balloon">${desc}</span></span>`;
   }
@@ -286,9 +289,15 @@ document.addEventListener('click', () => {
     return balloon;
   }
   const cache = {};
+  const _PUB_KO = { PC: '플레이어 코어', PC2: '플레이어 코어 2', GMC: 'GM 코어' };
   function body(ref) {
     if (cache[ref] !== undefined) return cache[ref];
     if (typeof PF2eData === 'undefined') return null;   // 카탈로그 미로드 → 다음 시도 때 재조회(캐시 안 함)
+    if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
+      const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
+      const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
+      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span style="color:#9a8a6a;font-weight:400;font-size:11px">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div style="color:#8a7d66;font-size:11px;margin-top:6px">출처: ' + src + '</div>' : '') });
+    }
     const dot = ref.indexOf('.'); if (dot < 0) return (cache[ref] = null);
     const cat = ref.slice(0, dot), slug = ref.slice(dot + 1);
     let t; try { t = PF2eData.get(cat, slug); } catch (e) {}
@@ -315,19 +324,21 @@ document.addEventListener('click', () => {
   }
   function preview(el) {
     if (pinned) return;
-    const html = render(el.dataset.ref, false); if (!html) return;
+    const html = render(_refOf(el), false); if (!html) return;
     const b = getBalloon(); b.style.pointerEvents = 'none'; b.innerHTML = html; b.style.display = 'block'; place(el);
   }
   function pin(el) {
-    const html = render(el.dataset.ref, true); if (!html) return;
+    const html = render(_refOf(el), true); if (!html) return;
     const b = getBalloon(); b.style.pointerEvents = 'auto'; b.innerHTML = html; b.style.display = 'block'; pinned = true; place(el);
   }
   function hide() { pinned = false; if (balloon) balloon.style.display = 'none'; }
-  document.addEventListener('mouseover', e => { const el = e.target.closest('.ref-link[data-ref]'); if (el) preview(el); });
-  document.addEventListener('mouseout', e => { if (!pinned && e.target.closest('.ref-link[data-ref]')) hide(); });
+  function _refOf(el) { return el.dataset.rule ? 'rule:' + el.dataset.rule : el.dataset.ref; }
+  const SEL = '.ref-link[data-ref], .ref-link[data-rule]';
+  document.addEventListener('mouseover', e => { const el = e.target.closest(SEL); if (el) preview(el); });
+  document.addEventListener('mouseout', e => { if (!pinned && e.target.closest(SEL)) hide(); });
   document.addEventListener('click', e => {
     if (e.target.closest('.reflink-close')) { hide(); return; }
-    const el = e.target.closest('.ref-link[data-ref]');
+    const el = e.target.closest(SEL);
     if (el) { pin(el); e.preventDefault(); e.stopPropagation(); return; }   // 클릭·탭 → 고정
     if (pinned && !e.target.closest('.reflink-balloon')) hide();            // 바깥 클릭 → 닫기
   });
@@ -676,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.371').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.406').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1264,13 +1275,13 @@ function _infoResolveItem(type, name) {
   if (item && brokenEquip) {
     item = {...item}; // 원본 보존을 위해 복사
     item.name_ko = '파손된 ' + item.name_ko;
-    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 명중 굴림 -2 페널티.';
+    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 -2 페널티.';
     if (item.ac_bonus !== undefined) {
       const original = item.ac_bonus;
       item.ac_bonus = Math.floor(original / 2);
-      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
+      item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> AC 보너스가 +' + original + '에서 +' + item.ac_bonus + '으로 감소.';
     }
-    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손됨:</strong> 방패 올리기로 AC 보너스를 받을 수 없습니다.';
+    if (item.hardness !== undefined) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 방패 들기로 AC 보너스를 받을 수 없습니다.';
   }
 
   // DB에 없으면 커스텀 장비 데이터 확인 후 임시 카드
@@ -1460,7 +1471,7 @@ function buildSkills() {
   });
 }
 
-// 상태 이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
+// 상태이상 값의 열쇠는 한글 이름이다. 목록이 오기 전에 슬러그로 적힌 값(옛 버그)은 이름 열쇠로 옮긴다.
 function _normalizeConditionKeys() {
   if (!state.conditions || typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.length) return;
   for (const k of Object.keys(state.conditions)) {
@@ -2225,7 +2236,7 @@ function rebuildCoreEffects() {
           const wcat = (wpn.category || '').toLowerCase();
           let profKey = null;
           if (wslug === 'martial' || wcat.includes('군용') || wcat.includes('martial')) profKey = 'prof-weapon-martial';
-          else if (wslug === 'advanced' || wcat.includes('고급') || wcat.includes('advanced')) profKey = 'prof-weapon-advanced';
+          else if (wslug === 'advanced' || wcat.includes('특수') || wcat.includes('고급') || wcat.includes('advanced')) profKey = 'prof-weapon-advanced';
           if (profKey) {
             const el = document.getElementById(profKey);
             if (el) {
@@ -2341,7 +2352,7 @@ function _coreErrorNotice() {
   if (!bad) { if (el) el.remove(); return; }
   if (!el) {
     el = document.createElement('div'); el.id = 'core-error-notice';
-    el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
+    el.style.cssText = 'position:fixed;left:var(--edge-left,16px);right:var(--edge-right,16px);bottom:var(--widget-row,32px);z-index:9000;background:#5a1d1d;color:#fff;border:1px solid #c0392b;border-radius:6px;padding:8px 12px;font-size:12px;line-height:1.5;';
     document.body.appendChild(el);
   }
   el.textContent = '수치를 계산하지 못했습니다. 화면의 숫자가 비어 있거나 맞지 않을 수 있습니다. 새로고침해도 계속되면 설정 메뉴의 버그 제보로 알려 주세요.';
@@ -2780,7 +2791,7 @@ function renderResistances() {
   });
 
   // 피해 유형이 아닌 저항 대상(치명타·정밀 피해 등)은 여기서 이름을 붙인다
-  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '튐 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
+  const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '방사 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
   const dtKo = (t) => { if (_IWR_KO[t]) return _IWR_KO[t]; const k = (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; if (k && k !== t) return k; try { const c = PF2eData.ref('conditions', t); if (c) return c.name_ko || c.name; } catch (e) {} const g = (typeof PF2eData !== 'undefined' && PF2eData.traitKo) ? PF2eData.traitKo(t) : null; return g || k; };
   // 약점·면역 (계산 코어)
   const extra = [];
@@ -2908,31 +2919,16 @@ function renderExtraSpeeds() {
   el.innerHTML = html;
 }
 
+// 집중 점수 불꽃은 집중 주문 목록과 함께 그린다(desktop-spells.js drawFocus).
 function renderFpChecks() {
-  const container = document.getElementById('fp-checks');
-  if (!container) return;
-  const max = parseInt(document.getElementById('fp-max')?.value || 0);
-  const cur = parseInt(document.getElementById('fp-cur')?.value || 0);
-  if (max <= 0) { container.innerHTML = '<span style="font-size:11px;color:var(--text2);">—</span>'; return; }
-  let html = '';
-  for (let i = 0; i < max; i++) {
-    const used = i >= cur;
-    html += `<span onclick="toggleFpCheck(${i})" style="cursor:pointer;font-size:18px;color:${used ? 'var(--text2)' : 'var(--accent)'};">${used ? '○' : '●'}</span>`;
-  }
-  container.innerHTML = html;
+  if (typeof DesktopSpells !== 'undefined' && DesktopSpells.drawFocus) DesktopSpells.drawFocus();
 }
 
-function toggleFpCheck(idx) {
+// 집중 점수를 delta만큼 바꾼다(0~최대).
+function changeFocusPoints(delta) {
   const curEl = document.getElementById('fp-cur');
   const max = parseInt(document.getElementById('fp-max')?.value || 0);
-  let cur = parseInt(curEl?.value || 0);
-  if (idx < cur) {
-    // 사용: 해당 포인트 소모
-    curEl.value = idx;
-  } else {
-    // 회복: 해당 포인트까지 채움
-    curEl.value = Math.min(max, idx + 1);
-  }
+  curEl.value = Math.max(0, Math.min(max, parseInt(curEl.value || 0) + delta));
   renderFpChecks();
   save();
 }
@@ -2965,7 +2961,7 @@ function toggleShieldRaise() {
 }
 
 let _hpCondRecalcQueued = false;
-// 쓰러짐·회복으로 상태 이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
+// 쓰러짐·회복으로 상태이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
 function _queueRecalcAfterHpCond() {
   if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
   setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
@@ -2974,7 +2970,7 @@ function checkHpZero() {
   const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');
   const max = parseInt(maxEl?.value || 0), cur = parseInt(curEl?.value || 0);
   if (!(max > 0)) return;   // 아직 HP가 정해지지 않은 캐릭터(혈통·클래스 고르기 전)는 쓰러진 게 아니다
-  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태 이상 목록이 오기 전에는 이름을 알 수 없다
+  if (typeof CONDITIONS_DATA === 'undefined' || !CONDITIONS_DATA.some(c => c && c.id === 'unconscious')) return;   // 상태이상 목록이 오기 전에는 이름을 알 수 없다
   const _unc = _condName('unconscious'), _dyi = _condName('dying'), _wnd = _condName('wounded');
   if (cur <= 0) {
     // PF2e: HP 0 → 무의식 + 빈사 1 (부상 수치만큼 빈사 증가). 조건명은 slug로 해소.

@@ -1086,7 +1086,11 @@
     if (!list) return raw;
     const n = x => String(x).toLowerCase().replace(/\(.*?\)/g, '').replace(/[\s_-]+/g, ''), r = n(raw);
     const hit = list.find(o => sameVal(o.value, raw)) || list.find(o => typeof o.value !== 'object' && n(o.value) === r) || list.find(o => o.slug && n(o.slug) === r) || list.find(o => n(o.label) === r);
-    return hit ? hit.value : null;
+    if (hit) return hit.value;
+    // 옛 저장 「한글 (English)」: 한글 이름은 용어를 고치면 바뀌므로 괄호 안 영어 이름으로 slug와 맞춘다
+    const m = String(raw).match(/\(([A-Za-z][^()]*)\)\s*$/);
+    if (m) { const e = n(m[1].replace(/['’]/g, '')); const h2 = list.find(o => o.slug && n(o.slug) === e); if (h2) return h2.value; }
+    return null;
   }
   function listOptions(A, c) {
     if (c.text) return null;

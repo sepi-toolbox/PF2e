@@ -12,8 +12,8 @@
 // skill_bonus:    기술 보너스 (skill: id, value: 숫자, bonus_type)
 // save_bonus:     내성 보너스 (save: 'fort'|'ref'|'will'|'all', value, bonus_type, condition)
 // ac_bonus:       AC 보너스 (value, bonus_type, condition)
-// initiative_bonus: 이니셔티브 보너스 (value, bonus_type)
-// bulk_bonus:     벌크 한계 추가 (value)
+// initiative_bonus: 우선권 보너스 (value, bonus_type)
+// bulk_bonus:     부피 한계 추가 (value)
 // dying_threshold: 빈사 임계값 변경 (value)
 // recovery_dc:    회복 DC 수정 (value: 음수=감소)
 // resistance:     저항 (damage_type, value: 숫자 또는 'half_level')
@@ -1007,7 +1007,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
             } else if (spellName) {
               detail2.innerHTML = `<div style="padding:16px;"><div style="font-size:16px;font-weight:bold;color:var(--accent);">${spellName}</div><div style="color:#888;margin-top:8px;">주문 상세 정보가 DB에 없습니다.</div></div>`;
             } else {
-              detail2.innerHTML = `<div style="color:#888;padding:40px 16px;text-align:center;">${opt.name} 영역의 ${isAdvanced?'고급':'초기'} 주문이 아직 번역되지 않았습니다.</div>`;
+              detail2.innerHTML = `<div style="color:#888;padding:40px 16px;text-align:center;">${opt.name} 영역의 ${isAdvanced?'상급':'초기'} 주문이 아직 번역되지 않았습니다.</div>`;
             }
           }
           const cBtn = document.getElementById('domain-confirm-btn');
@@ -1087,7 +1087,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
             <div class="modal-detail-en">${anc.en}</div>
             <div style="margin:12px 0;font-size:13px;line-height:1.7;">
               <div><b>HP:</b> ${anc.hp} | <b>크기:</b> ${anc.size} | <b>속도:</b> ${anc.speed}피트</div>
-              <div><b>부스트:</b> ${[...(anc.boosts||[]).map(k=>ATTR_KO[k]), ...(anc.boost_choices||[]).map(g=>g.map(k=>ATTR_KO[k]).join('/')), ...Array(anc.free_boosts||0).fill('자유')].join(', ')}</div>
+              <div><b>능력치 증강:</b> ${[...(anc.boosts||[]).map(k=>ATTR_KO[k]), ...(anc.boost_choices||[]).map(g=>g.map(k=>ATTR_KO[k]).join('/')), ...Array(anc.free_boosts||0).fill('자유')].join(', ')}</div>
               ${(anc.flaws||[]).length ? '<div><b>결함:</b> '+anc.flaws.map(k=>ATTR_KO[k]).join(', ')+'</div>' : ''}
               <div><b>특성:</b> ${anc.traits.join(', ')}</div>
             </div>
@@ -1098,15 +1098,15 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       container.appendChild(row);
     });
   } else if (choiceDef.type === 'weapon_pick' && typeof PF2eEquip !== 'undefined' && PF2eEquip.legacyList) {
-    // ── 비일반(uncommon) 무기 선택 모달 (FVTT 카탈로그 단일 소스) ──
+    // ── 고급(uncommon) 무기 선택 모달 (FVTT 카탈로그 단일 소스) ──
     // 군용 무기 전체 숙련 여부 확인
     const martialProf = parseInt(document.getElementById('prof-weapon-martial')?.value || 0);
     const allMartialTrained = martialProf >= 2;
 
     const candidates = PF2eEquip.legacyList({type:'weapon'}).filter(w => {
-      if (w.rarity !== 'uncommon') return false;           // 비일반 희귀도만
-      if (allMartialTrained) return true;                  // 고급 비일반도 허용
-      return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 비일반만 (원본 slug)
+      if (w.rarity !== 'uncommon') return false;           // 고급 희귀도만
+      if (allMartialTrained) return true;                  // 고급 고급도 허용
+      return w.catSlug === 'simple' || w.catSlug === 'martial'; // 그 외 단순/군용 고급만 (원본 slug)
     });
 
     prepareFollowup(candidates.length);
@@ -1114,7 +1114,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
     if (listEl) { listEl.style.width = ''; listEl.style.borderRight = ''; }
 
     candidates.forEach(w => {
-      const catLabel = w.category.replace('(비일반)','').trim();
+      const catLabel = w.category.replace('(고급)','').trim();
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';

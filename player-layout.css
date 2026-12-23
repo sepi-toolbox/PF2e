@@ -88,8 +88,7 @@
   #sheet-vitals .hp-gauge-bar {height:24px}
   #sheet-vitals .sheet-saves {border-left:1px solid var(--border);padding-left:7px}
   #summary-tools {display:flex;flex-direction:column;min-width:0;min-height:0;gap:6px}
-  .sheet-tools {display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-  .sheet-tools:has([hidden]) {grid-template-columns:repeat(3,1fr)}
+  .sheet-tools {display:flex;gap:5px}
   .sheet-tools button {height:34px}
   #summary-effects {flex:1 1 0;overflow:auto;display:flex;flex-direction:column;font-size:12px}
   #sheet-senses {order:2;margin:0;padding:5px 0;gap:8px}
@@ -160,19 +159,28 @@
   #app-layout {grid-template-columns:minmax(0,1fr)}
   #right-content, #sidebar {min-width:0}
   #sidebar.mobile-active ~ #right-content {display:none}
-  #right-content {overflow:visible;padding-bottom:120px}
-  #sidebar.mobile-active {padding-bottom:120px}
+  #right-content {overflow:visible}
   #sheet-vitals .box-title {gap:5px}
   .sheet-attributes .attr-name {font-size:10px;letter-spacing:0}
 }
 
+/* 주사위 위쪽 한 줄은 지도와 GM 전환에 사용한다. 목록은 위젯 위까지 스크롤된다. */
+:root {
+  --dice-size:48px;
+  --widget-row:calc(var(--float-bottom) + var(--dice-size) + 12px);
+  --widget-column:calc(var(--edge-right) + var(--dice-size) + 12px);
+  --switch-bottom:calc(var(--widget-row) + var(--dice-size) + 8px);
+}
+@media(max-width:900px) { :root {--dice-size:44px} }
+body {--sheet-bottom:var(--widget-row)}
+body.in-session {--sheet-bottom:calc(var(--widget-row) + var(--dice-size) + 12px)}
+@media(min-width:901px) {
+  body:has(#dice-fab.left) #app-layout.plan-hidden #sheet-checks #sheet-skills {padding-bottom:var(--widget-row)}
+}
 #header {flex-wrap:nowrap}
 #sheet-caption {font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #hdr-brand {flex-shrink:0}
-#mobile-dice {background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:4px;height:28px;padding:0 7px;font:inherit;font-size:12px}
-#dice-fab {display:none}
 @media(max-width:600px) {
   #header {padding-inline:8px;gap:6px}
   #sheet-caption {font-size:11px}
-  #dice-tray {bottom:8px;right:8px;max-width:calc(100vw - 16px)}
 }

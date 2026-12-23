@@ -151,7 +151,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "clue-in",
-   "name": "단서",
+   "name": "단서 귀띔",
    "condition": "",
    "cond_value": ""
   },
@@ -186,7 +186,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-school",
-   "owner_name": "아케인 학파",
+   "owner_name": "비전 학파",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -441,7 +441,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-thesis",
-   "owner_name": "아케인 논문",
+   "owner_name": "비전 논문",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -519,7 +519,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-flurry",
-   "name": "마스터 사냥꾼 (연타)",
+   "name": "달인 사냥꾼 (연타)",
    "condition": "feature",
    "cond_value": "flurry"
   },
@@ -533,7 +533,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-outwit",
-   "name": "마스터 사냥꾼 (기만)",
+   "name": "달인 사냥꾼 (계략)",
    "condition": "feature",
    "cond_value": "outwit"
   },
@@ -547,7 +547,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "masterful-hunter-precision",
-   "name": "마스터 사냥꾼 (정밀)",
+   "name": "달인 사냥꾼 (정밀)",
    "condition": "feature",
    "cond_value": "precision"
   },
@@ -716,7 +716,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "formula-book-blank",
-   "name": "공식집 (빈 페이지)",
+   "name": "제조법 책 (빈 책)",
    "condition": "",
    "cond_value": ""
   },
@@ -839,7 +839,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-bond",
-   "owner_name": "아케인 결속",
+   "owner_name": "비전 결속",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -916,7 +916,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deific-weapon",
-   "name": "신성 무기",
+   "name": "신격의 무기",
    "condition": "",
    "cond_value": ""
   },
@@ -930,7 +930,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "champions-aura",
-   "name": "챔피언의 오라",
+   "name": "챔피언 오라",
    "condition": "",
    "cond_value": ""
   },
@@ -959,7 +959,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "expeditious-inspection",
-   "name": "신속한 검사",
+   "name": "신속한 살피기",
    "condition": "",
    "cond_value": ""
   },
@@ -1099,7 +1099,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "formula-book-blank",
-   "name": "공식집 (빈 페이지)",
+   "name": "제조법 책 (빈 책)",
    "condition": "",
    "cond_value": ""
   },
@@ -1141,7 +1141,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "confident-finisher",
-   "name": "자신감 넘치는 마무리",
+   "name": "자신만만한 마무리",
    "condition": "",
    "cond_value": ""
   },
@@ -1269,7 +1269,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "untamed-form",
-   "name": "길들여지지 않은 형태",
+   "name": "야생 형태",
    "condition": "",
    "cond_value": ""
   },
@@ -1297,7 +1297,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "formula-book",
-   "name": "공식서",
+   "name": "제조법 책",
    "condition": "",
    "cond_value": ""
   },
@@ -1650,7 +1650,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deity-champion",
-   "name": "신성(챔피언)",
+   "name": "신격 (챔피언)",
    "condition": "",
    "cond_value": ""
   },
@@ -1778,7 +1778,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "anchor",
-   "name": "앵커",
+   "name": "뿌리내리기",
    "condition": "",
    "cond_value": ""
   },
@@ -1885,7 +1885,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1899,7 +1899,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1913,7 +1913,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1928,7 +1928,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1943,14 +1943,14 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "influence-rumor",
-   "name": "영향력 루머",
+   "name": "소문 조종",
    "condition": "",
    "cond_value": ""
   },
@@ -2468,7 +2468,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "sentinel-dedication",
-   "owner_name": "센티넬 헌신",
+   "owner_name": "파수꾼 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -3181,7 +3181,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "plummeting-roll",
-   "name": "낙법",
+   "name": "구르며 착지",
    "condition": "",
    "cond_value": ""
   },
@@ -3195,7 +3195,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "greater-field-discovery-toxicologist",
-   "name": "중급 현장 발견 (독물학자)",
+   "name": "상급 분야 발견 (독물학자)",
    "condition": "",
    "cond_value": ""
   },
@@ -3443,7 +3443,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "medic-dedication",
-   "owner_name": "메딕 헌신",
+   "owner_name": "의무병 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -3465,7 +3465,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "upstage",
-   "name": "업스테이지",
+   "name": "한 수 위",
    "condition": "",
    "cond_value": ""
   },
@@ -3542,7 +3542,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -3557,7 +3557,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -3572,7 +3572,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "duskwalker-lore",
-   "owner_name": "황혼의 방랑자 지식",
+   "owner_name": "더스크워커 지식",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -3636,7 +3636,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "oracular-curse",
-   "name": "예언의 저주",
+   "name": "오라클의 저주",
    "condition": "",
    "cond_value": ""
   },
@@ -4121,7 +4121,7 @@
    "rule": "",
    "type": "grant_focus_spell",
    "target": "loremasters-etude",
-   "name": "로어마스터의 에튀드",
+   "name": "지식 달인의 에튀드",
    "condition": "",
    "cond_value": ""
   },
@@ -4293,7 +4293,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "basic-finisher",
-   "name": "기본 피니셔",
+   "name": "기본 마무리",
    "condition": "",
    "cond_value": ""
   },
@@ -4314,7 +4314,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "primal-dragonblood",
-   "owner_name": "프라이멀 용의 피",
+   "owner_name": "원시 용의 피",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -4845,7 +4845,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "once-bitten",
-   "name": "한번 물린 자",
+   "name": "한 번 물리면",
    "condition": "",
    "cond_value": ""
   },
@@ -5665,7 +5665,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-dragonblood",
-   "owner_name": "아케인 용혈",
+   "owner_name": "비전 용혈",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
@@ -5680,14 +5680,14 @@
   {
    "owner_kind": "feat",
    "owner_slug": "arcane-dragonblood",
-   "owner_name": "아케인 용혈",
+   "owner_name": "비전 용혈",
    "owner_level": 1,
    "category": "ancestry",
    "src": "rule",
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "arcane-sense",
-   "name": "아케인 감각",
+   "name": "비전 감각",
    "condition": "",
    "cond_value": ""
   },
@@ -5701,7 +5701,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "verdant-rest",
-   "name": "푸르름의 휴식",
+   "name": "신록의 휴식",
    "condition": "",
    "cond_value": ""
   },
@@ -5995,7 +5995,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "bastion-dedication",
-   "owner_name": "바스티온 헌신",
+   "owner_name": "보루 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -6117,7 +6117,7 @@
    "rule": "GrantItem",
    "type": "grant_feat",
    "target": "deity-cleric",
-   "name": "신성(클레릭)",
+   "name": "신격 (클레릭)",
    "condition": "",
    "cond_value": ""
   },
@@ -6287,7 +6287,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "transform-ammunition",
-   "name": "변형 탄약",
+   "name": "탄약 변형",
    "condition": "",
    "cond_value": ""
   },
@@ -7051,7 +7051,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "dhampir",
-   "owner_name": "댐피르",
+   "owner_name": "담피르",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7064,7 +7064,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "dhampir",
-   "owner_name": "댐피르",
+   "owner_name": "담피르",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7105,7 +7105,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "tunnelflood-kobold",
-   "owner_name": "수몰터널 코볼드",
+   "owner_name": "수몰터널 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
@@ -7119,7 +7119,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "duskwalker",
-   "owner_name": "황혼보행자",
+   "owner_name": "더스크워커",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7132,7 +7132,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "duskwalker",
-   "owner_name": "황혼보행자",
+   "owner_name": "더스크워커",
    "owner_level": "",
    "category": "",
    "src": "rule",
@@ -7213,7 +7213,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "elementheart-kobold",
-   "owner_name": "원소심장 코볼드",
+   "owner_name": "원소심장 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
@@ -7339,7 +7339,7 @@
   {
    "owner_kind": "heritage",
    "owner_slug": "venomtail-kobold",
-   "owner_name": "독꼬리 코볼드",
+   "owner_name": "독꼬리 코볼트",
    "owner_level": "",
    "category": "kobold",
    "src": "rule",
@@ -7516,7 +7516,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "call-on-ancient-blood",
-   "name": "고대의 피를 부르다",
+   "name": "고대의 피 부르기",
    "condition": "",
    "cond_value": ""
   },
@@ -8871,7 +8871,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "warding-sign",
-   "name": "수호부의 표식",
+   "name": "수호의 표식",
    "condition": "",
    "cond_value": ""
   },
