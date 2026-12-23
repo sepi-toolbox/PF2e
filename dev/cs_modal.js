@@ -3540,10 +3540,15 @@ function openModal(type, ctx) {
   }
 }
 
+// 이름을 바꾸기 전의 한글 이름으로도 찾는다(보이는 이름은 그대로)
+function _oldNameHit(rec, q) {
+  if (!q || !rec || typeof PF2eData === 'undefined' || !PF2eData.oldNameOf) return false;
+  return PF2eData.oldNameOf(rec.name_en || rec.en || '').toLowerCase().includes(q);
+}
 function _searchFilter(arr) {
   const q = (document.getElementById('modal-search')?.value||'').toLowerCase();
   if (!q) return arr;
-  return arr.filter(i => (i.name_ko||i.name||'').toLowerCase().includes(q) || (i.name_en||i.en||'').toLowerCase().includes(q) || (i.summary||'').toLowerCase().includes(q));
+  return arr.filter(i => (i.name_ko||i.name||'').toLowerCase().includes(q) || (i.name_en||i.en||'').toLowerCase().includes(q) || (i.summary||'').toLowerCase().includes(q) || _oldNameHit(i, q));
 }
 
 function getOptionsData(type) {
@@ -3813,6 +3818,14 @@ function _describePrereq(cond) {
     return `「${esc((sub && sub.name_ko) || cond.subclass)}」`;
   }
   if (cond.or) {
+    // 등급이 같은 기술 여럿 중 하나: 「비전학·자연학 중 하나가 전문가 (지금 가장 높은 것 숙련)」
+    if (cond.or.length > 1 && cond.or.every(c => c.skill && (c.rank || 2) === (cond.or[0].rank || 2)) && typeof SKILLS !== 'undefined') {
+      const sks = cond.or.map(c => SKILLS.find(x => x.id === c.skill)).filter(Boolean);
+      if (sks.length === cond.or.length) {
+        const best = Math.max(...sks.map(sk => parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0)));
+        return `${sks.map(sk => sk.name).join('·')} 중 하나가 ${rank(cond.or[0].rank || 2)} (지금 가장 높은 것 ${rank(best)})`;
+      }
+    }
     // 같은 조건을 영어·한글 이름으로 나란히 적어 둔 것은 한글 쪽만 보인다
     let parts = cond.or.map(_describePrereq).filter(Boolean);
     if (parts.some(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')))) parts = parts.filter(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')));
@@ -3992,7 +4005,7 @@ function filterFeats() {
       // 자동 부여(클래스/혈통 특성 등, acquisition='auto')는 선택 불가 재주 — 선택 모달에서 항상 제외.
       // 예: 반응 타격(Reactive Strike)·전설의 전사(Warrior of Legend)는 파이터 선택 시 자동 습득되는 특성.
       if (f.acquisition === 'auto') return false;
-      if (q && !f.name_ko.includes(q) && !(f.name_en||'').toLowerCase().includes(q) && !(f.summary||'').includes(q)) return false;
+      if (q && !f.name_ko.includes(q) && !(f.name_en||'').toLowerCase().includes(q) && !(f.summary||'').includes(q) && !_oldNameHit(f, q)) return false;
       if (f.feat_level > maxLv) return false;
       // 전제조건 미달이어도 목록에 노출 (선택 시 경고 표시)
       // 이미 배운 재주 중복 방지 (repeatable이면 허용) — 이름 표기 or slug 일치
@@ -4015,6 +4028,8 @@ function filterFeats() {
       if (ft === 'class') {
         return _featInClass(f, cat) || f.category === 'archetype';
       }
+      // 일반 재주 칸: 기술 재주도 일반 특성을 가지므로 고를 수 있다(Pathbuilder 와 같음)
+      if (ft === 'general') return f.category === 'general' || f.category === 'skill';
       return f.category === cat;
     });
   }
@@ -4027,7 +4042,7 @@ function filterFeats() {
     f.acquisition !== 'auto' &&  // 자동 부여 특성은 선택 불가 → 목록 제외
     (!cat || (_isClassCat ? _featInClass(f, cat) : f.category===cat)) &&
     (!lv || f.feat_level<=lv) &&
-    (!q || f.name_ko.includes(q) || (f.name_en||'').toLowerCase().includes(q) || (f.summary||'').includes(q))
+    (!q || f.name_ko.includes(q) || (f.name_en||'').toLowerCase().includes(q) || (f.summary||'').includes(q) || _oldNameHit(f, q))
   );
 }
 
@@ -4083,7 +4098,7 @@ function filterSpells() {
     // 집중 주문은 재주/클래스 능력으로만 습득 — 일반 주문 선택에서 제외
     if (slotType !== 'focus' && sp.is_focus) return false;
     // 검색어
-    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q)) return false;
+    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q) && !_oldNameHit(sp, q)) return false;
     return true;
   });
 }
