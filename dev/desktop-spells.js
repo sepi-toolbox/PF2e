@@ -205,12 +205,16 @@ const DesktopSpells = (() => {
   }
   const cantripTitle = () => '캔트립 ('+autoRank()+'랭크로 고양)';
   const autoRank = () => Math.min(10,Math.max(1,Math.ceil((getLevel() || 1)/2)));
-  function focusPips(host,max,cur) {
-    host.replaceChildren(...Array.from({length:max},(_,i)=>{
-      const pip = button('ps-pip'+(i>=cur?' spent':''),null,()=>toggleFpCheck(i),'집중 점수 '+(i+1)+(i>=cur?' 회복':' 사용'));
+  // 집중 점수도 주문 슬롯처럼 제목 바로 아래에 불꽃으로 둔다.
+  function focusPips(max,cur) {
+    const pips = node('div','ps-pips');
+    for (let i=0;i<max;i++) {
+      const spent = i<max-cur;   // 슬롯처럼 왼쪽부터 꺼진다
+      const pip = button('ps-pip'+(spent?' spent':''),null,()=>changeFocusPoints(spent?1:-1),'집중 점수 1점 '+(spent?'회복':'사용'));
       pip.innerHTML = FLAME;
-      return pip;
-    }));
+      pips.append(pip);
+    }
+    return pips;
   }
   function drawFocus() {
     const host = el('spells-focus'), all = state.spells?.focus || [];
@@ -222,13 +226,18 @@ const DesktopSpells = (() => {
       const can = sp ? sp.is_cantrip : (x.name || '').includes('캔트립');
       rows[can?'can':'reg'].push(plainRow(x,{
         tag:x._source ? x._source.split(' (')[0].trim() : '',
-        cast:can ? null : ()=>{ el('fp-cur').value = Math.max(0,Number(el('fp-cur').value || 0)-1); update(); },
+        cast:can ? null : ()=>changeFocusPoints(-1),
         disabled:points<1,
         remove:x._auto ? null : ()=>removeSpell('focus',i),
       }));
     });
     group(host,cantripTitle(),rows.can);
-    group(host,autoRank()+'랭크 집중 주문',rows.reg);
+    const max = Number(el('fp-max')?.value || 0);
+    if (rows.reg.length || max) {
+      const section = node('section','ps-rank');
+      section.append(node('h3','ps-heading',autoRank()+'랭크 집중 주문'),focusPips(max,points),...rows.reg);
+      host.append(section);
+    }
     columns(host);
   }
   // 머리줄: 모든 탭이 DC·주문 명중, 숙련 등급, 능력치·숙련 값을 같은 순서로 보여 준다.
@@ -469,7 +478,7 @@ const DesktopSpells = (() => {
     window.print();
   }
   function addPrint(bar) {
-    if (bar && !bar.querySelector('.ps-print')) bar.append(button('spell-bonus-btn ps-print','인쇄',printSheet));
+    if (bar && !bar.querySelector('.ps-print')) bar.append(button('spell-bonus-btn ps-print pf-print','인쇄',printSheet));
   }
   function selectExtra(tab) {
     el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra').forEach(n=>{
@@ -536,5 +545,5 @@ const DesktopSpells = (() => {
     switchSpellSubtab(last===key && visible.includes(old) ? old : visible[0]);
     last = key;
   }
-  return {render,drawFocus,focusPips,drawRituals,selectExtra,resetLayout};
+  return {render,drawFocus,drawRituals,selectExtra,resetLayout};
 })();

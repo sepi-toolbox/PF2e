@@ -175,8 +175,16 @@ try {
   const kinds=new Set(Object.values(shape).flat().map(x=>touch?x.replace(/"[^"]*px [^"]*px"/g,''):x));
   assert.equal(kinds.size,1,JSON.stringify(shape,null,1));
   if(!touch) await click('#spell-subtab-focus');
+  // 집중 점수 불꽃은 주문 슬롯과 같은 자리(제목 → 불꽃 → 열 이름 → 줄)에 있어야 한다.
+  assert.deepEqual(await p.$eval('#spells-focus .ps-rank:last-child',s=>[...s.children].slice(0,4).map(n=>n.classList[0])),['ps-heading','ps-pips','ps-columns','ps-line']);
+  assert.equal(await count('#spells-focus .ps-pip'),2);
   await click('#spells-focus .ps-cast');
   assert.equal(await p.$eval('#fp-cur',e=>e.value),'1');
+  assert.equal(await count('#spells-focus .ps-pip.spent'),1);
+  assert.equal(await count('#spells-focus .ps-pip.spent:first-child'),1);
+  await click('#spells-focus .ps-pip.spent');
+  assert.equal(await p.$eval('#fp-cur',e=>e.value),'2');
+  await click('#spells-focus .ps-cast');
   await click('#spells-focus .ps-cast');
   assert.equal(await count('#spells-focus .ps-cast:enabled'),0);
   if(!touch) await click('#spell-subtab-innate');
@@ -200,6 +208,11 @@ try {
   assert.equal(await active(),'spell-subtab-ritual');
   assert.equal(await count('#spell-ranks-container .ps-line'),0);
   await shot('ritual');
+  // 인쇄 버튼은 코드만 남기고 어느 탭에서도 보이지 않아야 한다.
+  for(const t of ['weapons','defense','equip','spells','feats','actions']) {
+    await p.evaluate(x=>{try{switchTab(x)}catch(e){}},t);
+    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>/인쇄/.test(b.textContent+(b.getAttribute('aria-label')||''))&&b.getClientRects().length).length),0,t);
+  }
   assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
   console.log(touch?'PASS 모바일 주문':'PASS PC 주문');
 } catch(e) {

@@ -687,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.405').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.406').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2919,28 +2919,17 @@ function renderExtraSpeeds() {
   el.innerHTML = html;
 }
 
+// 집중 점수 불꽃은 집중 주문 목록과 함께 그린다(desktop-spells.js drawFocus).
 function renderFpChecks() {
-  const container = document.getElementById('fp-checks');
-  if (!container) return;
-  const max = parseInt(document.getElementById('fp-max')?.value || 0);
-  const cur = parseInt(document.getElementById('fp-cur')?.value || 0);
-  if (max <= 0) { container.innerHTML = '<span style="font-size:11px;color:var(--text2);">—</span>'; return; }
-  if (typeof DesktopSpells !== 'undefined' && DesktopSpells.focusPips) DesktopSpells.focusPips(container, max, cur);
+  if (typeof DesktopSpells !== 'undefined' && DesktopSpells.drawFocus) DesktopSpells.drawFocus();
 }
 
-function toggleFpCheck(idx) {
+// 집중 점수를 delta만큼 바꾼다(0~최대).
+function changeFocusPoints(delta) {
   const curEl = document.getElementById('fp-cur');
   const max = parseInt(document.getElementById('fp-max')?.value || 0);
-  let cur = parseInt(curEl?.value || 0);
-  if (idx < cur) {
-    // 사용: 해당 포인트 소모
-    curEl.value = idx;
-  } else {
-    // 회복: 해당 포인트까지 채움
-    curEl.value = Math.min(max, idx + 1);
-  }
+  curEl.value = Math.max(0, Math.min(max, parseInt(curEl.value || 0) + delta));
   renderFpChecks();
-  if (typeof DesktopSpells !== 'undefined') DesktopSpells.drawFocus?.();   // 남은 점수에 따라 「시전」을 켜고 끈다
   save();
 }
 

@@ -85,3 +85,6 @@ pf-icon[name=close] {width:1em;height:1em}
 @media (pointer:coarse) {
   #mode-select button,#app-layout button,#modal-overlay :is(button,.opt-row),#hdr-gear { -webkit-tap-highlight-color:rgba(110,20,20,.12) }
 }
+/* 인쇄 버튼은 제대로 된 인쇄 기능이 생길 때까지 모두 숨긴다(2026-12-23 사용자 지시). 코드는 남겨 둔다.
+   다시 켜려면 이 규칙만 지운다. */
+.pf-print {display:none!important}

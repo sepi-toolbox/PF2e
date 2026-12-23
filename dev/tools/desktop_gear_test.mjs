@@ -95,7 +95,7 @@ try {
   assert.equal(await ac(),normal);
   console.log('상태이상 미리보기·취소·자동 상태 잠금·확정·단계·AC·해제 통과');
   await p.evaluate(()=>{window.print=()=>{window.testPaper=document.getElementById('gear-print').textContent;};});
-  await click('#gear-tools button:last-child');
+  await p.$eval('#gear-tools button:last-child',b=>b.click());   // 인쇄 버튼은 숨겨 두었으므로 코드만 검사한다
   assert.ok(await p.evaluate(()=>testPaper.includes('밧줄') && testPaper.includes('제조법')));
   await p.emulateMediaType('print');
   assert.equal(await p.$eval('#gear-print',e=>e.offsetHeight>0),true);
@@ -129,7 +129,7 @@ try {
   await click('#custom-create-overlay button[onclick^="_addCustomEquip"]');
   assert.equal(await p.evaluate(()=>state.equip.at(-1).name),'Test item');
   await view(390);
-  await visible('#mobile-gear-print');
+  assert.equal(await p.$eval('#mobile-gear-print',b=>b.getClientRects().length),0);
   await click('#mobile-equip-add button');
   await visible('#gear-cat-tabs [data-cat="gear"]');
   await click('.pc-gear-picker .modal-footer button');
