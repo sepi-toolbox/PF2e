@@ -91,7 +91,7 @@
 #app-layout #panel-equip .currency-row {justify-content:space-around}
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */
 #app-layout #panel-spells.active {display:flex;flex-direction:column}
-#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-blank) {display:none!important}
+#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-save,.ps-target,.ps-blank) {display:none!important}
 #panel-spells #restore-slots {order:-2;margin:0}
 #spell-content-focus {order:-1}
 #panel-spells .ps-extra {order:1}
@@ -112,7 +112,7 @@
 #app-layout #panel-spells :is(.ps-cast,.ps-pick,.ps-sig) {background:#fffaf0;border:1px solid #9b6756;border-radius:3px;font-size:14px}
 #app-layout #panel-spells .ps-line.spent :is(.ps-cast,.ps-pick) {background:transparent}
 #panel-spells .ps-pick {display:flex;align-items:center}
-#panel-spells .ps-pick .ps-action {order:-1;margin-left:6px;flex:none}
+#panel-spells .ps-pick .ps-action {order:-1;margin-left:6px;flex:none;border:0;align-self:center;display:inline-block}
 #panel-spells .ps-pick .ps-name {padding:5px 6px;font-size:14px}
 #panel-spells .ps-pick.empty .ps-name {color:#9c2c20}
 #panel-spells .ps-sig {position:static;width:auto}
@@ -190,7 +190,6 @@
 #app-layout #language-list .spell-del {display:grid;place-items:center;border:0;background:none;min-width:38px;min-height:36px;color:var(--wine);font:inherit;font-size:18px}
 #language-list>div {font-size:14px!important}
 #app-layout #sheet-skills .stat-row.pbr {display:flex}
-#app-layout #panel-spells #fp-checks>span {display:grid;place-items:center;min-height:38px;min-width:34px}
 #app-layout #panel-spells .ps-band {text-align:center}
 #app-layout #panel-spells #spell-content-focus {display:flex;flex-direction:column}
 #app-layout #panel-spells .spell-slot-row .spell-slot-name {white-space:normal;overflow-wrap:anywhere}

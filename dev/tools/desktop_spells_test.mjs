@@ -158,7 +158,7 @@ try {
   await p.evaluate(async()=>{
     await _loadRitualKo();
     state.spells.focus=[{id:'force-bolt',name:'역장 화살'},{id:'soothe',name:'진정'}];
-    state.spells.innate=[{id:'light',name:'빛',type:'cantrip',uses:'자유',tradition:'비전',_source:'시험'},{id:'fear',name:'공포',type:'spell',uses:'하루 1회',rank:1},{id:'heal',name:'치유',type:'spell',uses:'하루 3회',rank:2}];
+    state.spells.innate=[{id:'light',name:'빛',type:'cantrip',uses:'자유',tradition:'비전',_source:'시험'},{id:'fear',name:'공포',type:'spell',uses:'하루 1회',rank:1,tradition:'비전'},{id:'heal',name:'치유',type:'spell',uses:'하루 3회',rank:2,tradition:'신성'}];
     state.rituals=['animate-object','resurrect'];state.innateSpellsUsed={};
     renderSpells();
     document.querySelector('#fp-max').value=2;document.querySelector('#fp-cur').value=2;DesktopSpells.drawFocus();
@@ -193,7 +193,7 @@ try {
   await shot('same-ritual-open');
   assert.equal(await count('#ritual-list .ps-ritual-info'),1);
   assert.ok(!/\d (day|hour|minute)/.test(await p.$eval('#ritual-list .spell-inline-detail',e=>e.innerText)));
-  assert.equal(await count('#spell-innate-bar .ps-print'),1);
+  assert.equal(await count('#spells-innate .spell-header-bar .ps-print'),2);
   await click('#ritual-list .ps-remove');
   assert.equal(await p.evaluate(()=>state.rituals.length),1);
   await load('A-fighter');

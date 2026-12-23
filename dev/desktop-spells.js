@@ -2,6 +2,7 @@
 // 즉흥 시전에서는 배열이 레퍼토리, used가 그 랭크의 독립된 사용 횟수다.
 const DesktopSpells = (() => {
   const el = id => document.getElementById(id);
+  const FLAME = '<svg aria-hidden="true" viewBox="0 0 18 22"><path d="M8 2c0 6-6 8-6 13a7 7 0 0 0 14 0c0-3-1-5-3-7 0 2-.5 3-1.5 4C12 8 11 5 8 2Z"/></svg>';
   const traditions = {arcane:'비전', divine:'신성', occult:'오컬트', primal:'원시'};
   const node = (tag, cls, label) => {
     const n = document.createElement(tag);
@@ -97,9 +98,7 @@ const DesktopSpells = (() => {
     if (curriculum(p,r,i)) tag = '교육과정';
     if (!tag && r && sp && sp.rank < r) tag = '고양';
     if (tag) label.append(node('small','ps-source',tag));
-    const dur = durationLabel(sp);
-    pick.append(label,action(sp),node('span','ps-duration',ref?dur||'—':''),
-      node('span','ps-range',ref?sp?.range||'—':''));
+    pick.append(label,...cells(sp));
     line.append(pick);
     if (fixed) line.classList.add('ps-fixed');
     if (shared && p.source === 'class' && ref && r && getLevel() >= 3 && tag !== '시그니처') {
@@ -117,7 +116,7 @@ const DesktopSpells = (() => {
     const shared = spontaneous(p);
     const section = node('section','ps-rank');
     section.dataset.rank = r;
-    section.append(node('h3','ps-heading',r ? r+'랭크 주문' : '캔트립'));
+    section.append(node('h3','ps-heading',r ? r+'랭크 주문' : cantripTitle()));
     let next = -1;
     if (r && shared) {
       const pips = node('div','ps-pips');
@@ -125,7 +124,7 @@ const DesktopSpells = (() => {
         const spent = !!p.used?.[r]?.[j];
         if (!spent && next < 0) next = j;
         const pip = button('ps-pip'+(spent?' spent':''),null,()=>cast(p,r,j),r+'랭크 '+(j+1)+'번 슬롯 '+(spent?'복원':'사용'));
-        pip.innerHTML = '<svg aria-hidden="true" viewBox="0 0 18 22"><path d="M8 2c0 6-6 8-6 13a7 7 0 0 0 14 0c0-3-1-5-3-7 0 2-.5 3-1.5 4C12 8 11 5 8 2Z"/></svg>';
+        pip.innerHTML = FLAME;
         pips.append(pip);
       }
       section.append(pips);
@@ -151,14 +150,21 @@ const DesktopSpells = (() => {
     }
     return section;
   }
-  // 열 머리글은 탭마다 첫 묶음에 한 번만 둔다.
+  // 열 머리글은 Pathbuilder처럼 묶음마다 둔다(제목·불꽃 바로 아래).
   function columns(host) {
     host.querySelectorAll('.ps-columns').forEach(n=>n.remove());
-    const first = host.querySelector('.ps-heading');
-    if (!first) return;
-    const head = node('div','ps-columns');
-    for (const s of ['','','행동','지속시간','사거리']) head.append(node('span','',s));
-    first.after(head);
+    for (const h of host.querySelectorAll('.ps-heading')) {
+      const head = node('div','ps-columns');
+      for (const s of ['','','','지속시간','사거리']) head.append(node('span','',s));
+      head.append(node('span','ps-save','내성'),node('span','ps-target','범위·대상'));
+      (h.nextElementSibling?.matches('.ps-pips') ? h.nextElementSibling : h).after(head);
+    }
+  }
+  // 이름 뒤의 칸: 행동 | 지속시간 | 사거리 | 내성 | 범위·대상
+  function cells(sp,time) {
+    const cell = (cls,text) => { const n = node('span',cls,sp ? text||'—' : ''); if (sp && text) n.title = text; return n; };
+    return [time || action(sp),cell('ps-duration',durationLabel(sp)),cell('ps-range',sp?.range),
+      cell('ps-save',sp?.defense),cell('ps-target',[sp?.area,sp?.target].filter(Boolean).join(', '))];
   }
   // 집중·선천·의식 주문도 일반 주문과 같은 행으로 그린다. 다른 것은 묶음 이름과 「시전」이 쓰는 자원뿐이다.
   // o: {rank, tag, spent, cast, castTitle, disabled, castTime, extra, remove}
@@ -187,8 +193,7 @@ const DesktopSpells = (() => {
     },name+' 상세 보기');
     const label = node('span','ps-name',name);
     for (const t of [o.tag].flat().filter(Boolean)) label.append(node('small','ps-source',t));
-    const time = o.castTime ? node('span','ps-action',o.castTime) : action(sp);
-    pick.append(label,time,node('span','ps-duration',durationLabel(sp)||'—'),node('span','ps-range',sp?.range||'—'));
+    pick.append(label,...cells(sp,o.castTime && node('span','ps-action',o.castTime)));
     line.append(pick);
     return line;
   }
@@ -198,7 +203,15 @@ const DesktopSpells = (() => {
     section.append(node('h3','ps-heading',title),...rows);
     host.append(section);
   }
+  const cantripTitle = () => '캔트립 ('+autoRank()+'랭크로 고양)';
   const autoRank = () => Math.min(10,Math.max(1,Math.ceil((getLevel() || 1)/2)));
+  function focusPips(host,max,cur) {
+    host.replaceChildren(...Array.from({length:max},(_,i)=>{
+      const pip = button('ps-pip'+(i>=cur?' spent':''),null,()=>toggleFpCheck(i),'집중 점수 '+(i+1)+(i>=cur?' 회복':' 사용'));
+      pip.innerHTML = FLAME;
+      return pip;
+    }));
+  }
   function drawFocus() {
     const host = el('spells-focus'), all = state.spells?.focus || [];
     host.replaceChildren();
@@ -214,12 +227,12 @@ const DesktopSpells = (() => {
         remove:x._auto ? null : ()=>removeSpell('focus',i),
       }));
     });
-    group(host,'캔트립',rows.can);
+    group(host,cantripTitle(),rows.can);
     group(host,autoRank()+'랭크 집중 주문',rows.reg);
     columns(host);
   }
   // 머리줄: 모든 탭이 DC·주문 명중, 숙련 등급, 능력치·숙련 값을 같은 순서로 보여 준다.
-  function statBar(bar,c) {
+  function statBar(bar,c,prefix='') {
     bar.replaceChildren();
     if (!c) return;
     const teml = node('div','spell-teml');
@@ -230,11 +243,12 @@ const DesktopSpells = (() => {
       box.append(node('div','bd-label',k),node('div','bd-val',v));
       parts.append(box);
     }
-    bar.append(node('div','spell-header-dc','DC '+c.dc+' (주문 명중 '+fmtBonus(c.atk)+')'),teml,parts);
+    bar.append(node('div','spell-header-dc',prefix+'DC '+c.dc+' (주문 명중 '+fmtBonus(c.atk)+')'),teml,parts);
     addPrint(bar);
   }
   function drawInnate() {
-    const host = el('spells-innate'), all = state.spells?.innate || [], by = new Map();
+    // Pathbuilder처럼 전통마다 DC 줄과 묶음을 따로 둔다.
+    const host = el('spells-innate'), all = state.spells?.innate || [], trads = new Map(), entry = castInnate();
     host.replaceChildren();
     const usedAll = state.innateSpellsUsed ||= {};
     all.forEach((x,i)=>{
@@ -247,15 +261,22 @@ const DesktopSpells = (() => {
       const rank = can ? 0 : Number(x.rank || sp?.rank || 1);
       const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ' · '+(max-used)+'회 남음' : '');
       const line = plainRow(x,{
-        atk:castInnate()?.atk,
-        tag:[x._source ? x._source.split(' (')[0].trim() : '',x.tradition,uses], spent,
+        atk:entry?.atk,
+        tag:[x._source ? x._source.split(' (')[0].trim() : '',uses], spent,
         cast:free ? null : ()=>{ usedAll[i] = spent ? 0 : used+1; update(); },
       });
+      const trad = x.tradition || '', by = trads.get(trad) || trads.set(trad,new Map()).get(trad);
       by.set(rank,[...(by.get(rank) || []),line]);
     });
-    for (const r of [...by.keys()].sort((a,b)=>a-b)) group(host,r?r+'랭크 주문':'캔트립',by.get(r));
+    for (const [trad,by] of trads) {
+      if (entry) {
+        const bar = node('div','spell-header-bar');
+        statBar(bar,entry,trad ? trad+' ' : '');
+        host.append(bar);
+      }
+      for (const r of [...by.keys()].sort((a,b)=>a-b)) group(host,r?r+'랭크 주문':cantripTitle(),by.get(r));
+    }
     columns(host);
-    statBar(el('spell-innate-bar'),castInnate());
   }
   function drawRituals() {
     const host = el('ritual-list'), by = new Map();
@@ -274,7 +295,8 @@ const DesktopSpells = (() => {
     if (!p) return;
     if (capacity(p,0)) cantrips.append(rankBlock(p,0));
     for (let r=1;r<=10;r++) if (capacity(p,r)) ranks.append(rankBlock(p,r));
-    columns(cantrips.childElementCount ? cantrips : ranks);
+    columns(cantrips);
+    columns(ranks);
   }
   function font(pr,visible) {
     el('spell-divine-font-section').style.display = visible?'':'none';
@@ -434,7 +456,7 @@ const DesktopSpells = (() => {
       const copy = source.cloneNode(true);
       const nodes = copy.querySelectorAll('*');
       source.querySelectorAll('*').forEach((orig,i)=>{
-        if (orig.matches('.ps-duration,.ps-range,.ps-columns,.ps-blank')) return;
+        if (orig.matches('.ps-duration,.ps-range,.ps-save,.ps-target,.ps-columns,.ps-blank')) return;
         if (nodes[i] && getComputedStyle(orig).display==='none') nodes[i].remove();
       });
       copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
@@ -514,5 +536,5 @@ const DesktopSpells = (() => {
     switchSpellSubtab(last===key && visible.includes(old) ? old : visible[0]);
     last = key;
   }
-  return {render,drawFocus,drawRituals,selectExtra,resetLayout};
+  return {render,drawFocus,focusPips,drawRituals,selectExtra,resetLayout};
 })();

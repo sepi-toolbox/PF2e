@@ -687,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.404').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.405').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2925,12 +2925,7 @@ function renderFpChecks() {
   const max = parseInt(document.getElementById('fp-max')?.value || 0);
   const cur = parseInt(document.getElementById('fp-cur')?.value || 0);
   if (max <= 0) { container.innerHTML = '<span style="font-size:11px;color:var(--text2);">—</span>'; return; }
-  let html = '';
-  for (let i = 0; i < max; i++) {
-    const used = i >= cur;
-    html += `<span onclick="toggleFpCheck(${i})" style="cursor:pointer;font-size:18px;color:${used ? 'var(--text2)' : 'var(--accent)'};">${used ? '○' : '●'}</span>`;
-  }
-  container.innerHTML = html;
+  if (typeof DesktopSpells !== 'undefined' && DesktopSpells.focusPips) DesktopSpells.focusPips(container, max, cur);
 }
 
 function toggleFpCheck(idx) {
