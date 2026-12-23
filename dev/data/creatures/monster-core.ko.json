@@ -53,8 +53,8 @@
     "src": "spell"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "divine-innate-spells": {
@@ -63,7 +63,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 120 피트",
+    "name": "정신감응 120 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -446,7 +446,7 @@
  },
  "Zyss Serpentfolk": {
   "name": "지스 서펀트포크",
-  "description": "<p>지스 서펀트포크 중 가장 낮은 계층조차도 자신들을 어떤 포유류보다 우월하다고 여깁니다. 그들의 마법 능력, 특히 텔레파시 능력은 이 관점을 유지하는 유일한 이유입니다. 그리고 사실, 어떤 zyss의 본능적 기술과 마법만으로도 평균적인 인간을 이길 수 있습니다.</p>\n<hr />\n<p>인류와의 고대 전쟁으로 문명이 파괴되기 전, 서펀트포크는 광대한 지하 제국의 지배자였습니다. 그들의 힘은 산산조각 나고, 그들의 신 Ydersius는 참수당했습니다 (비록 완전히 죽은 것은 아니지만). 서펀트포크의 재치, 지능, 마법 능력은 고대의 전성기에 비해 약해졌으며, 대부분은 이러한 재능을 타고나지 않습니다. 이는 부분적으로 서펀트포크 사이에서 행해진 잔인한 유전적 개입의 결과입니다. 지배 계급인 지스는 타고난 마법 능력을 가지고 태어나지만, 피가 희박하여 부상에 취약합니다. 서펀트포크의 실험의 실패로 여겨지는 아포프스는 강하지만 돌연변이가 발생하기 쉽고 타고난 주문 시전 능력이 부족합니다. 오늘날, 다크랜드의 중심 지역은 한때 이 지역을 지배했던 서펀트포크 제국의 옛 이름인 세카미나를 그대로 유지하고 있습니다. 이 이름은 서펀트포크의 아클로어 칭호인 세크민(sekmin)의 유래이기도 하며, 고대 문헌에서 서펀트포크을 지칭할 때 자주 사용됩니다. 구울, 구그, 움브럴 노움, 그리고 다른 세력들에 의해 서펀트포크의 지배는 쇠퇴했습니다. 그러나 최근의 모험으로 그들은 다크랜드에서 다시 강력한 세력을 쌓아 올렸습니다. 외딴 지하실에서 동면 상태에 있던 많은 서펀트포크들이 깨어났습니다. </p>\n<p>지스 서펀트포크는 과대망상에 빠지기 쉬우며, 지배의 자리에 다시 오르는 것을 꿈꾸고 있습니다. 그들의 많은 계획은 참수된 신인 이더시우스를 부활시키는 것에 달려 있습니다. 그의 머리가 없는 몸은 어둠의 땅에서 의식 없이 허우적대며, 잃어버린 두개골과 재결합을 기다리고 있습니다. 서펀트포크의 수는 너무 적어서, 특히 번식 속도가 느리기 때문에 지배권을 되찾는 것은 먼 꿈처럼 보입니다. 한 부모가 한 번에 12마리의 새끼를 낳을 수 있지만, 임신 기간은 최대 10년이며, 그 중 한 마리라도 지스가 될 확률은 매우 낮습니다. 부모의 혈통에 상관없이, 아이가 지스가 될지 아포프가 될지는 알 수 없습니다. 탐나는 지스 아이는 두 명의 지스 부모에게서 태어날 확률과 아포프 부모에게서 태어날 확률이 똑같기 때문에, 모든 서펀트포크 식민지에는 새끼들을 분류하고 그들 안에 마법의 초기 징후를 식별하는 책임자가 있습니다.",
+  "description": "<p>지스 서펀트포크 중 가장 낮은 계층조차도 자신들을 어떤 포유류보다 우월하다고 여깁니다. 그들의 마법 능력, 특히 정신감응 능력은 이 관점을 유지하는 유일한 이유입니다. 그리고 사실, 어떤 zyss의 본능적 기술과 마법만으로도 평균적인 인간을 이길 수 있습니다.</p>\n<hr />\n<p>인류와의 고대 전쟁으로 문명이 파괴되기 전, 서펀트포크는 광대한 지하 제국의 지배자였습니다. 그들의 힘은 산산조각 나고, 그들의 신 Ydersius는 참수당했습니다 (비록 완전히 죽은 것은 아니지만). 서펀트포크의 재치, 지능, 마법 능력은 고대의 전성기에 비해 약해졌으며, 대부분은 이러한 재능을 타고나지 않습니다. 이는 부분적으로 서펀트포크 사이에서 행해진 잔인한 유전적 개입의 결과입니다. 지배 계급인 지스는 타고난 마법 능력을 가지고 태어나지만, 피가 희박하여 부상에 취약합니다. 서펀트포크의 실험의 실패로 여겨지는 아포프스는 강하지만 돌연변이가 발생하기 쉽고 타고난 주문 시전 능력이 부족합니다. 오늘날, 다크랜드의 중심 지역은 한때 이 지역을 지배했던 서펀트포크 제국의 옛 이름인 세카미나를 그대로 유지하고 있습니다. 이 이름은 서펀트포크의 아클로어 칭호인 세크민(sekmin)의 유래이기도 하며, 고대 문헌에서 서펀트포크을 지칭할 때 자주 사용됩니다. 구울, 구그, 움브럴 노움, 그리고 다른 세력들에 의해 서펀트포크의 지배는 쇠퇴했습니다. 그러나 최근의 모험으로 그들은 다크랜드에서 다시 강력한 세력을 쌓아 올렸습니다. 외딴 지하실에서 동면 상태에 있던 많은 서펀트포크들이 깨어났습니다. </p>\n<p>지스 서펀트포크는 과대망상에 빠지기 쉬우며, 지배의 자리에 다시 오르는 것을 꿈꾸고 있습니다. 그들의 많은 계획은 참수된 신인 이더시우스를 부활시키는 것에 달려 있습니다. 그의 머리가 없는 몸은 어둠의 땅에서 의식 없이 허우적대며, 잃어버린 두개골과 재결합을 기다리고 있습니다. 서펀트포크의 수는 너무 적어서, 특히 번식 속도가 느리기 때문에 지배권을 되찾는 것은 먼 꿈처럼 보입니다. 한 부모가 한 번에 12마리의 새끼를 낳을 수 있지만, 임신 기간은 최대 10년이며, 그 중 한 마리라도 지스가 될 확률은 매우 낮습니다. 부모의 혈통에 상관없이, 아이가 지스가 될지 아포프가 될지는 알 수 없습니다. 탐나는 지스 아이는 두 명의 지스 부모에게서 태어날 확률과 아포프 부모에게서 태어날 확률이 똑같기 때문에, 모든 서펀트포크 식민지에는 새끼들을 분류하고 그들 안에 마법의 초기 징후를 식별하는 책임자가 있습니다.",
   "hpdetails": null,
   "perception": null,
   "languages": null,
@@ -458,7 +458,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1763,7 +1763,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1943,7 +1943,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3183,7 +3183,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 60 피트",
+    "name": "정신감응 60 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -4138,7 +4138,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5004,7 +5004,7 @@
   "items": {
    "cacodaemonia": {
     "name": "카코데모니아",
-    "description": "<p>카코데모니아는 같은 평면상의 모든 거리에 있는 피격된 생물과 텔레파시로 소통할 수 있습니다.</p>\n<p><strong>내성 굴림</strong> @Check[fortitude|dc:17]</p>\n<hr />\n<p><strong>1단계</strong> 보균자 (1일)</p>\n<p><strong>2단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 1}(1일)</p>\n<p><strong>3단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 2}(1일)</p>",
+    "description": "<p>카코데모니아는 같은 평면상의 모든 거리에 있는 피격된 생물과 정신감응으로 소통할 수 있습니다.</p>\n<p><strong>내성 굴림</strong> @Check[fortitude|dc:17]</p>\n<hr />\n<p><strong>1단계</strong> 보균자 (1일)</p>\n<p><strong>2단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 1}(1일)</p>\n<p><strong>3단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 2}(1일)</p>",
     "src": "L1"
    },
    "fear": {
@@ -5028,7 +5028,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5604,7 +5604,7 @@
    },
    "master-link": {
     "name": "마스터 링크",
-    "description": "호문쿨루스는 말을 할 수 없지만, 창조자와 텔레파시적으로 연결되어 있습니다. 주인의 지식과 호문쿨루스가 듣는 모든 것을 포함하여 정보를 서로 공유할 수 있습니다. 이 연결의 범위는 1,500피트입니다. 호문쿨루스는 일반적으로 창조자와 비슷한 태도를 보이며, 절대적으로 충실합니다. 호문쿨루스가 파괴되면, 마스터는 @Damage[2d10[정신]]의 피해를 입습니다. 마스터가 살해되면, 호문쿨루스는 의식을 잃고 현재 위치를 자신의 은신처로 삼고, 본능적으로 접근하는 모든 사람을 공격합니다.",
+    "description": "호문쿨루스는 말을 할 수 없지만, 창조자와 정신감응으로 연결되어 있습니다. 주인의 지식과 호문쿨루스가 듣는 모든 것을 포함하여 정보를 서로 공유할 수 있습니다. 이 연결의 범위는 1,500피트입니다. 호문쿨루스는 일반적으로 창조자와 비슷한 태도를 보이며, 절대적으로 충실합니다. 호문쿨루스가 파괴되면, 마스터는 @Damage[2d10[정신]]의 피해를 입습니다. 마스터가 살해되면, 호문쿨루스는 의식을 잃고 현재 위치를 자신의 은신처로 삼고, 본능적으로 접근하는 모든 사람을 공격합니다.",
     "src": "L1"
    },
    "homunculus-poison": {
@@ -6763,7 +6763,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -7323,7 +7323,7 @@
     "src": "manual"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8468,7 +8468,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8688,7 +8688,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8993,8 +8993,8 @@
     "src": "L1"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "scouting-eye": {
@@ -9883,7 +9883,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -10133,8 +10133,8 @@
   "speeds": null,
   "items": {
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "arcane-spontaneous-spells": {
@@ -11004,7 +11004,7 @@
    },
    "disintegrate": {
     "name": "분해",
-    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(힘의 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
+    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(역장 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
     "src": "spell"
    },
    "overwhelming-presence": {
@@ -11618,7 +11618,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -13163,7 +13163,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -13734,7 +13734,7 @@
    },
    "cloud-of-visions": {
     "name": "Cloud of Visions",
-    "description": "<p>60 피트.</p>\n<p>자아툼은 @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.kdhbPaBMK1d1fpbA]{텔레파시} 60 피트를 가지고 있지만, 이미지를 보여줄 수는 있지만 말할 수는 없습니다.</p>",
+    "description": "<p>60 피트.</p>\n<p>자아툼은 @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.kdhbPaBMK1d1fpbA]{정신감응} 60 피트를 가지고 있지만, 이미지를 보여줄 수는 있지만 말할 수는 없습니다.</p>",
     "src": "L1"
    },
    "interplanar-teleport": {
@@ -13788,7 +13788,7 @@
   "speeds": null,
   "items": {
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -14738,7 +14738,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -15458,7 +15458,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -15783,7 +15783,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -15973,7 +15973,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -16124,7 +16124,7 @@
    },
    "vampire-true-children-of-the-night": {
     "name": "밤의 자녀",
-    "description": "<p>흡혈귀의 존재는 주인의 명령을 수행하기 위해 밤의 생물들을 불러옵니다. 이들에는 일반적으로 @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.6wPW2dvpt86Ou6bL]{쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.2mg30nJR6P3HJDSd]{박쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.BN5Lb6IsQ9Wyu3rL]{늑대} 등이 포함되며, 다른 생물도 포함될 수 있습니다.</p>\n<p>흡혈귀는 이 생물들에게 100피트 이내에 있을 경우 텔레파시로 명령을 내릴 수 있지만, 이들은 응답할 수 없습니다.</p>",
+    "description": "<p>흡혈귀의 존재는 주인의 명령을 수행하기 위해 밤의 생물들을 불러옵니다. 이들에는 일반적으로 @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.6wPW2dvpt86Ou6bL]{쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.2mg30nJR6P3HJDSd]{박쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.BN5Lb6IsQ9Wyu3rL]{늑대} 등이 포함되며, 다른 생물도 포함될 수 있습니다.</p>\n<p>흡혈귀는 이 생물들에게 100피트 이내에 있을 경우 정신감응으로 명령을 내릴 수 있지만, 이들은 응답할 수 없습니다.</p>",
     "src": "L1"
    },
    "haste": {
@@ -16474,7 +16474,7 @@
    },
    "broadcast-stance": {
     "name": "방송 자세",
-    "description": "<p><strong>요건</strong> 고스렉이 자연의 모습으로 존재해야 합니다</p>\n<hr />\n<p><strong>효과</strong> 고스렉은 뇌와 같은 머리가 사이킥 에너지로 삐걱거리는 동안 사지를 땅에 고정합니다. 고스렉의 불안한 기운은 60피트까지 확장되며, 그 기운에 있는 다른 모든 생물의 텔레파시를 차단합니다. 그의 마인드 볼트는 60피트 내의 모든 대상에게도 영향을 미칠 수 있습니다. 이 효과는 고스렉이 발톱 공격을 사용하거나, 자신의 공간을 떠나거나, @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}에 쓰러질 때 종료됩니다. </p>",
+    "description": "<p><strong>요건</strong> 고스렉이 자연의 모습으로 존재해야 합니다</p>\n<hr />\n<p><strong>효과</strong> 고스렉은 뇌와 같은 머리가 사이킥 에너지로 삐걱거리는 동안 사지를 땅에 고정합니다. 고스렉의 불안한 기운은 60피트까지 확장되며, 그 기운에 있는 다른 모든 생물의 정신감응을 차단합니다. 그의 마인드 볼트는 60피트 내의 모든 대상에게도 영향을 미칠 수 있습니다. 이 효과는 고스렉이 발톱 공격을 사용하거나, 자신의 공간을 떠나거나, @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}에 쓰러질 때 종료됩니다. </p>",
     "src": "L1"
    },
    "phantom-pain": {
@@ -16483,7 +16483,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -16559,7 +16559,7 @@
    },
    "borrow-languages": {
     "name": "언어 차용",
-    "description": "<p>고스레그는 텔레파시 범위 내의 모든 생물이 사용하는 언어를 읽고 말할 수 있습니다.</p>",
+    "description": "<p>고스레그는 정신감응 범위 내의 모든 생물이 사용하는 언어를 읽고 말할 수 있습니다.</p>",
     "src": "L1"
    },
    "phantasmal-calamity": {
@@ -16608,7 +16608,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -16758,7 +16758,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -16868,7 +16868,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 (접촉)",
+    "name": "정신감응 (접촉)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -17488,7 +17488,7 @@
     "src": "lore"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -18168,7 +18168,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -18703,7 +18703,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -18818,7 +18818,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -18938,7 +18938,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -19106,7 +19106,7 @@
  },
  "Jah-Tohl": {
   "name": "자톨",
-  "description": "<p>괴이한 자-톨은 지능을 가진 생물의 뇌를 수확하기 위해 살아있는 우주선으로 도착합니다. 이 변종들은 뇌에서 영양분을 흡수하지 않고, 대신 분석을 위해 저장하거나 초자연적 에너지의 용기로 사용합니다.</p>\n<p>마음 도둑의 형태는 꼬리가 없는 전갈을 연상시키지만, 등줄기에 빛나는 뇌로 가득 찬 부풀어 오른 물집은 그들을 거대한 거미류와 혼동할 수 없게 합니다. 다리 관절에서 쏘아보는 악의적인 눈동자와, 그들이 먹이로 삼으려는 존재들의 마음에 텔레파시로 전송하는 불안감을 주는 침투적인 속삭임은 위협이나 약속으로 해석될 수 있습니다.</p>\n<p>마음 도둑들은 방문하는 어떤 세계의 주민들에게도 거의 동정심을 느끼지 않습니다. 그럼에도 불구하고 일부 종교 집단은 그들과 그들이 속한 지배권을 숭배합니다. 마인드 스내처에게 지상의 생물들은 단순히 그들의 조사에 필요한 자원일 뿐입니다. 그들은 신이나 숭배에 관심이 없으며, 대신 심우주의 원시적 힘을 믿음과 두려움의 대상으로 삼는 철학을 실천합니다. 자-토울 철학자들은 이러한 신비로운 힘을 다양한 관점에서 동시에 탐구하며, 통찰을 얻기 위해 수많은 뇌를 소모합니다.</p>\n<hr />\n<p>블랙의 지배권은 골라리온 태양계에서 가장 먼 행성인 아우크턴에 강력한 존재감을 가진 심우주 정복자들의 연합체입니다. 도미니언은 골라리온 전역에 비밀 전초 기지를 두고 있으며, 행성에 있는 대부분의 구성원은 정찰병으로, 자신의 기술을 사용하여 뇌와 신분을 훔치고, 침투한 세계의 주민들을 전혀 고려하지 않고 정보를 수집합니다.",
+  "description": "<p>괴이한 자-톨은 지능을 가진 생물의 뇌를 수확하기 위해 살아있는 우주선으로 도착합니다. 이 변종들은 뇌에서 영양분을 흡수하지 않고, 대신 분석을 위해 저장하거나 초자연적 에너지의 용기로 사용합니다.</p>\n<p>마음 도둑의 형태는 꼬리가 없는 전갈을 연상시키지만, 등줄기에 빛나는 뇌로 가득 찬 부풀어 오른 물집은 그들을 거대한 거미류와 혼동할 수 없게 합니다. 다리 관절에서 쏘아보는 악의적인 눈동자와, 그들이 먹이로 삼으려는 존재들의 마음에 정신감응으로 전송하는 불안감을 주는 침투적인 속삭임은 위협이나 약속으로 해석될 수 있습니다.</p>\n<p>마음 도둑들은 방문하는 어떤 세계의 주민들에게도 거의 동정심을 느끼지 않습니다. 그럼에도 불구하고 일부 종교 집단은 그들과 그들이 속한 지배권을 숭배합니다. 마인드 스내처에게 지상의 생물들은 단순히 그들의 조사에 필요한 자원일 뿐입니다. 그들은 신이나 숭배에 관심이 없으며, 대신 심우주의 원시적 힘을 믿음과 두려움의 대상으로 삼는 철학을 실천합니다. 자-토울 철학자들은 이러한 신비로운 힘을 다양한 관점에서 동시에 탐구하며, 통찰을 얻기 위해 수많은 뇌를 소모합니다.</p>\n<hr />\n<p>블랙의 지배권은 골라리온 태양계에서 가장 먼 행성인 아우크턴에 강력한 존재감을 가진 심우주 정복자들의 연합체입니다. 도미니언은 골라리온 전역에 비밀 전초 기지를 두고 있으며, 행성에 있는 대부분의 구성원은 정찰병으로, 자신의 기술을 사용하여 뇌와 신분을 훔치고, 침투한 세계의 주민들을 전혀 고려하지 않고 정보를 수집합니다.",
   "hpdetails": null,
   "perception": null,
   "languages": null,
@@ -19238,7 +19238,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -19508,7 +19508,7 @@
   "speeds": null,
   "items": {
    "telepathy": {
-    "name": "텔레파시 (접촉만 가능)",
+    "name": "정신감응 (접촉만 가능)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -20494,7 +20494,7 @@
    },
    "daemonic-pestilence": {
     "name": "악마의 전염병",
-    "description": "<p>백혈병은 같은 평면상의 모든 거리에 있는 감염된 생물과 텔레파시로 소통할 수 있습니다. </p>\n<p><strong>내성 굴림</strong> @Check[fortitude|dc:28]</p>\n<hr />\n<p><strong>1단계</strong> 보균자 (1일)</p>\n<p><strong>2단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 1}(1일)</p>\n<p><strong>3단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 2}(1일)</p>\n<p><strong>4단계</strong> 흡수 2 (1일)</p>\n<p><strong>5단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 3}(1주)</p>\n<p><strong>단계 6</strong> 사망</p>",
+    "description": "<p>백혈병은 같은 평면상의 모든 거리에 있는 감염된 생물과 정신감응으로 소통할 수 있습니다. </p>\n<p><strong>내성 굴림</strong> @Check[fortitude|dc:28]</p>\n<hr />\n<p><strong>1단계</strong> 보균자 (1일)</p>\n<p><strong>2단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 1}(1일)</p>\n<p><strong>3단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 2}(1일)</p>\n<p><strong>4단계</strong> 흡수 2 (1일)</p>\n<p><strong>5단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 3}(1주)</p>\n<p><strong>단계 6</strong> 사망</p>",
     "src": "L1"
    },
    "composite-longbow": {
@@ -20508,7 +20508,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -20888,7 +20888,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -22106,7 +22106,7 @@
  },
  "Shining Child": {
   "name": "빛나는 아이",
-  "description": "<p>빛나는 아이들은 원격 차원과 우주 곳곳의 미개척 지역을 떠돌며 신비로운 지식을 찾는 악랄하고 신비로운 괴물입니다. 비정상적으로 마른 몸매, 긴 흰 머리카락, 불안감을 주는 네 손가락의 손으로 인해, 빛나는 아이들은 이상하게도 친숙하면서도 초자연적인 외모를 지니고 있지만, 그들이 지속적으로 방출하는 눈부신 빛의 장막 속에서는 거의 보이지 않습니다. 그러나 그들의 얼굴은 정말 끔찍합니다. 지나치게 큰 눈과 부풀어 오른 입이 비정상적인 빛으로 가득 찬 빈 공간인 머리를 드러내고 있기 때문입니다. 빛나는 아이들은 이 빛을 무기로 사용하여 환상을 만들어내고 불타는 빛의 광선을 포커스합니다. 이 생물들은 어떤 대가를 치르지 않고는 자신의 지식을 절대 공개하지 않으며, 대가로 보통 그들의 신비롭고 광범위한 계획을 추진하는 비열한 행위의 실행을 요구합니다. 그러나 이 생물들은 지식을 쉽게 내주지 않으며, 대신 그들의 불가사의하고 광범위한 계획에 기여하는 끔찍한 행위를 요구합니다.</p>\n<p>이 신비로운 존재들은 아스트랄 평면의 원주민입니다. 그 광활한 평면에서 초월적 물질의 축적이 점차 쌓여 반평면으로 응집됩니다. 이 혼란스러운 과정 중, 살아있는 빛의 조각들이 새롭게 형성된 평면에서 떨어져 나가며, 이 원시적인 평면 에너지의 조각들이 somehow 빛나는 아이들로 변모합니다. 각 새롭게 형성된 반평면은 자신의 빛나는 '자식'에게 독특한 정신적 흔적을 남기며, 이로 인해 빛나는 아이들은 텔레파시로 자신의 형제자매를 쉽게 인식할 수 있습니다. 영원히 사춘기 몸에 갇힌 빛나는 아이들은 다중 우주에서 자신의 역할과 자신의 탄생에 대한 불타는 불의를 이해하기 위해 무모한 노력을 기울이며 학문과 폭력에 똑같이 전념합니다. 빛나는 아이들은 서로를 개별적으로 지칭하는 대신 단수 및 복수로 지칭하며, 개별 이름을 사용하지 않는 것으로 대부분의 다른 생물들을 혼란스럽게 합니다.",
+  "description": "<p>빛나는 아이들은 원격 차원과 우주 곳곳의 미개척 지역을 떠돌며 신비로운 지식을 찾는 악랄하고 신비로운 괴물입니다. 비정상적으로 마른 몸매, 긴 흰 머리카락, 불안감을 주는 네 손가락의 손으로 인해, 빛나는 아이들은 이상하게도 친숙하면서도 초자연적인 외모를 지니고 있지만, 그들이 지속적으로 방출하는 눈부신 빛의 장막 속에서는 거의 보이지 않습니다. 그러나 그들의 얼굴은 정말 끔찍합니다. 지나치게 큰 눈과 부풀어 오른 입이 비정상적인 빛으로 가득 찬 빈 공간인 머리를 드러내고 있기 때문입니다. 빛나는 아이들은 이 빛을 무기로 사용하여 환상을 만들어내고 불타는 빛의 광선을 포커스합니다. 이 생물들은 어떤 대가를 치르지 않고는 자신의 지식을 절대 공개하지 않으며, 대가로 보통 그들의 신비롭고 광범위한 계획을 추진하는 비열한 행위의 실행을 요구합니다. 그러나 이 생물들은 지식을 쉽게 내주지 않으며, 대신 그들의 불가사의하고 광범위한 계획에 기여하는 끔찍한 행위를 요구합니다.</p>\n<p>이 신비로운 존재들은 아스트랄 평면의 원주민입니다. 그 광활한 평면에서 초월적 물질의 축적이 점차 쌓여 반평면으로 응집됩니다. 이 혼란스러운 과정 중, 살아있는 빛의 조각들이 새롭게 형성된 평면에서 떨어져 나가며, 이 원시적인 평면 에너지의 조각들이 somehow 빛나는 아이들로 변모합니다. 각 새롭게 형성된 반평면은 자신의 빛나는 '자식'에게 독특한 정신적 흔적을 남기며, 이로 인해 빛나는 아이들은 정신감응으로 자신의 형제자매를 쉽게 인식할 수 있습니다. 영원히 사춘기 몸에 갇힌 빛나는 아이들은 다중 우주에서 자신의 역할과 자신의 탄생에 대한 불타는 불의를 이해하기 위해 무모한 노력을 기울이며 학문과 폭력에 똑같이 전념합니다. 빛나는 아이들은 서로를 개별적으로 지칭하는 대신 단수 및 복수로 지칭하며, 개별 이름을 사용하지 않는 것으로 대부분의 다른 생물들을 혼란스럽게 합니다.",
   "hpdetails": null,
   "perception": null,
   "languages": null,
@@ -22158,7 +22158,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 120 피트",
+    "name": "정신감응 120 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -22188,8 +22188,8 @@
     "src": "strike"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    }
   }
@@ -23323,7 +23323,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -24063,7 +24063,7 @@
     "src": "manual"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -24653,7 +24653,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -26283,7 +26283,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -26683,7 +26683,7 @@
   "speeds": null,
   "items": {
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -26754,7 +26754,7 @@
    },
    "profane-gift": {
     "name": "부정한 선물",
-    "description": "<p><strong>빈도</strong> 하루에 한 번</p>\n<hr />\n<p><strong>효과</strong> 서큐버스는 기꺼이 받아들이는 인간형 생물에게 부정한 선물을 줍니다. 그 생물은 명중 굴림, 스킬 판정, 내성 굴림에 +1의 상태 보너스를 받습니다. 선물이 지속되는 동안, 서큐버스는 어떤 거리에서도 대상과 텔레파시로 소통할 수 있고, 그 생물의 감각을 통해 볼 수 있으며, 텔레파시 링크를 통해 그 생물을 대상으로 암시할 수 있습니다. 또한, 그 생물은 서큐버스의 @UUID[Compendium.pf2e.spells-srd.Item.qwlh6aDgi86U3Q7H]{제안} 주문에 대한 내성 굴림보다 1단계 낮은 결과를 사용합니다.</p>\n<p>인간형 생물은 한 번에 하나의 신성하지 않은 선물을 가질 수 없으며, 수큐버스는 한 번에 하나의 신성하지 않은 선물을 부여할 수 없습니다. 선물을 제거하려면 속죄 의식이 필요합니다. 서큐버스는 자유 행동으로 선물을 제거하여 수령자에게 저주를 걸어 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 3} 상태를 무제한으로 만들 수 있습니다.</p>\n<p>소환된 수큐버스는 불경한 선물을 부여할 수 없습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.g5Yen1FhEMCzCJkv]{효과: 불경한 선물}</p>",
+    "description": "<p><strong>빈도</strong> 하루에 한 번</p>\n<hr />\n<p><strong>효과</strong> 서큐버스는 기꺼이 받아들이는 인간형 생물에게 부정한 선물을 줍니다. 그 생물은 명중 굴림, 스킬 판정, 내성 굴림에 +1의 상태 보너스를 받습니다. 선물이 지속되는 동안, 서큐버스는 어떤 거리에서도 대상과 정신감응으로 소통할 수 있고, 그 생물의 감각을 통해 볼 수 있으며, 정신감응 링크를 통해 그 생물을 대상으로 암시할 수 있습니다. 또한, 그 생물은 서큐버스의 @UUID[Compendium.pf2e.spells-srd.Item.qwlh6aDgi86U3Q7H]{제안} 주문에 대한 내성 굴림보다 1단계 낮은 결과를 사용합니다.</p>\n<p>인간형 생물은 한 번에 하나의 신성하지 않은 선물을 가질 수 없으며, 수큐버스는 한 번에 하나의 신성하지 않은 선물을 부여할 수 없습니다. 선물을 제거하려면 속죄 의식이 필요합니다. 서큐버스는 자유 행동으로 선물을 제거하여 수령자에게 저주를 걸어 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 3} 상태를 무제한으로 만들 수 있습니다.</p>\n<p>소환된 수큐버스는 불경한 선물을 부여할 수 없습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.g5Yen1FhEMCzCJkv]{효과: 불경한 선물}</p>",
     "src": "L1"
    },
    "embrace": {
@@ -26863,7 +26863,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -27989,7 +27989,7 @@
    },
    "vampire-true-children-of-the-night": {
     "name": "밤의 자녀",
-    "description": "<p>흡혈귀의 존재는 주인의 명령을 수행하기 위해 밤의 생물들을 불러옵니다. 이들에는 일반적으로 @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.6wPW2dvpt86Ou6bL]{쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.2mg30nJR6P3HJDSd]{박쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.BN5Lb6IsQ9Wyu3rL]{Wolves} 등이 포함되며, 다른 생물도 포함될 수 있습니다.</p>\n<p>흡혈귀는 이 생물들이 100피트 이내에 있을 때 텔레파시로 명령을 내릴 수 있지만, 이들은 응답할 수 없습니다.</p>",
+    "description": "<p>흡혈귀의 존재는 주인의 명령을 수행하기 위해 밤의 생물들을 불러옵니다. 이들에는 일반적으로 @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.6wPW2dvpt86Ou6bL]{쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.2mg30nJR6P3HJDSd]{박쥐 떼}, @UUID[Compendium.pf2e.pathfinder-monster-core.Actor.BN5Lb6IsQ9Wyu3rL]{Wolves} 등이 포함되며, 다른 생물도 포함될 수 있습니다.</p>\n<p>흡혈귀는 이 생물들이 100피트 이내에 있을 때 정신감응으로 명령을 내릴 수 있지만, 이들은 응답할 수 없습니다.</p>",
     "src": "L1"
    },
    "dominate": {
@@ -28908,7 +28908,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -29418,7 +29418,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -29904,7 +29904,7 @@
    },
    "isolating-words": {
     "name": "고립시키는 말",
-    "description": "<p>세라프티스는 30 피트 이내의 생물에게 텔레파시로 그럴듯한 비밀을 설명합니다. 그 생물은 @Check[will|dc:37] 내성 판정에 성공하지 않으면 1분 동안 주변의 생물들과 정신적으로 단절됩니다 (대실패 시 영구적으로 단절됨). 영향을 받은 생물은 누구도 아군으로 취급하지 않으며, 듣는 모든 말이 왜곡되어 갈등을 조장하고, 부정한 생물이 아닌 생물의 언어 능력을 무효화합니다. 내성 굴림의 결과에 상관없이, 해당 생물은 24시간 동안 고립의 말에 면역이 됩니다.",
+    "description": "<p>세라프티스는 30 피트 이내의 생물에게 정신감응으로 그럴듯한 비밀을 설명합니다. 그 생물은 @Check[will|dc:37] 내성 판정에 성공하지 않으면 1분 동안 주변의 생물들과 정신적으로 단절됩니다 (대실패 시 영구적으로 단절됨). 영향을 받은 생물은 누구도 아군으로 취급하지 않으며, 듣는 모든 말이 왜곡되어 갈등을 조장하고, 부정한 생물이 아닌 생물의 언어 능력을 무효화합니다. 내성 굴림의 결과에 상관없이, 해당 생물은 24시간 동안 고립의 말에 면역이 됩니다.",
     "src": "L1"
    },
    "truespeech": {
@@ -29958,7 +29958,7 @@
     "src": "manual"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -32723,7 +32723,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 (접촉)",
+    "name": "정신감응 (접촉)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -32734,7 +32734,7 @@
    },
    "change-shape": {
     "name": "모양 변화",
-    "description": "<p>임프는 중간 크기나 더 작은 동물의 모습을 취합니다. 변신 중에는 임프는 정상적인 감각, 선천적 마법, 특수 행동을 잃지만, 통계치는 변하지 않으며 말하고 텔레파시를 사용할 수 있습니다. 임프는 또한 동물의 특수 감각과 동물이 가진 모든 이동 속도를 얻습니다.</p>\n<p>이는 임프의 공격 및 피해 수정자는 변경하지 않지만, 임프의 공격이 가하는 피해 유형은 변경될 수 있으며 (동물의 공격 유형에 따라 다름), 임프가 다른 생물에게 맹독을 노출하는 것을 방지합니다.",
+    "description": "<p>임프는 중간 크기나 더 작은 동물의 모습을 취합니다. 변신 중에는 임프는 정상적인 감각, 선천적 마법, 특수 행동을 잃지만, 통계치는 변하지 않으며 말하고 정신감응을 사용할 수 있습니다. 임프는 또한 동물의 특수 감각과 동물이 가진 모든 이동 속도를 얻습니다.</p>\n<p>이는 임프의 공격 및 피해 수정자는 변경하지 않지만, 임프의 공격이 가하는 피해 유형은 변경될 수 있으며 (동물의 공격 유형에 따라 다름), 임프가 다른 생물에게 맹독을 노출하는 것을 방지합니다.",
     "src": "L1"
    },
    "read-omens": {
@@ -33018,7 +33018,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -33533,7 +33533,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -33574,7 +33574,7 @@
    },
    "disintegrate": {
     "name": "분해",
-    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(힘의 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
+    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(역장 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
     "src": "spell"
    },
    "cursed-metamorphosis": {
@@ -34108,7 +34108,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },

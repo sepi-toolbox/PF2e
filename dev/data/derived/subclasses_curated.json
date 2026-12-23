@@ -436,7 +436,7 @@
    "subclass_type": "비전 학파",
    "name_ko": "전투 마법 학파",
    "name_en": "Battle Magic",
-   "desc": "전쟁과 파괴의 마법. 학파 주문: 힘의 화살 / 에너지 흡수. 교과: shield, fire 등.",
+   "desc": "전쟁과 파괴의 마법. 학파 주문: 역장 화살 / 에너지 흡수. 교과: shield, fire 등.",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [
@@ -449,9 +449,9 @@
    "features": [
     {
      "lv": 1,
-     "name_ko": "학파 주문: 힘의 화살",
+     "name_ko": "학파 주문: 역장 화살",
      "name_en": "Battle Magic",
-     "desc": "전투마법학파를 선택합니다. 힘의 화살 학파 집중 주문을 습득하고, 추가 교과과정 주문 슬롯을 얻습니다.",
+     "desc": "전투마법학파를 선택합니다. 역장 화살 학파 집중 주문을 습득하고, 추가 교과과정 주문 슬롯을 얻습니다.",
      "slug": "school-of-battle-magic"
     }
    ],

@@ -1885,7 +1885,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1899,7 +1899,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1913,7 +1913,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1928,7 +1928,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -1943,7 +1943,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "dandy-dedication",
-   "owner_name": "댄디 헌신",
+   "owner_name": "멋쟁이 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -2468,7 +2468,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "sentinel-dedication",
-   "owner_name": "센티넬 헌신",
+   "owner_name": "파수꾼 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -3443,7 +3443,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "medic-dedication",
-   "owner_name": "메딕 헌신",
+   "owner_name": "의무병 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",
@@ -5995,7 +5995,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "bastion-dedication",
-   "owner_name": "바스티온 헌신",
+   "owner_name": "보루 헌신",
    "owner_level": 2,
    "category": "class",
    "src": "rule",

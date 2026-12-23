@@ -114,11 +114,11 @@
    },
    "recall-venom": {
     "name": "맹독의 회상",
-    "description": "<p><strong>트리거</strong> 30 피트 이내의 생물들은 파열하는 독의 2단계 효과를 받습니다</p>\n<hr />\n<p><strong>효과</strong> 체르노부는 반쯤 살아있는 독에 텔레파시로 소리를 지르며, 그로 인해 독이 대상의공중을 날아 체르노부의 입으로 다시 흡수됩니다. 독에 중독된 생물은 맹독이 몸에서 빠져나가는 동안 @Damage[7d6[bludgeoning]]의 피해를 입지만 (@Check[fortitude|dc:32|basic] 내성), 그 후에는 파열 맹독이 치료되고 체르노부는 동일한 체력을 회복합니다.",
+    "description": "<p><strong>트리거</strong> 30 피트 이내의 생물들은 파열하는 독의 2단계 효과를 받습니다</p>\n<hr />\n<p><strong>효과</strong> 체르노부는 반쯤 살아있는 독에 정신감응으로 소리를 지르며, 그로 인해 독이 대상의공중을 날아 체르노부의 입으로 다시 흡수됩니다. 독에 중독된 생물은 맹독이 몸에서 빠져나가는 동안 @Damage[7d6[bludgeoning]]의 피해를 입지만 (@Check[fortitude|dc:32|basic] 내성), 그 후에는 파열 맹독이 치료되고 체르노부는 동일한 체력을 회복합니다.",
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -244,7 +244,7 @@
    },
    "disintegrate": {
     "name": "분해",
-    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(힘의 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
+    "description": "<p>검은 추적 광선이 목표물을 향해 날아가며, 접촉 시 강력한 파괴 광선으로 변합니다. 대상에게 주문 공격을 시도한다. 물체나 힘 구조물(역장 벽 등)을 명중하면, 유물이나 유사한 강력한 물체가 아닌 한 저항 없이 파괴된다. 한 번의 시전으로 파괴할 수 있는 물질의 최대 크기는 10피트 입방체이다. 생물을 명중하면 12d10의 피해(피해 유형 없음)를 입히며 기본 인내 내성을 시도한다. 치명타를 성공하면 대상은 인내 내성 굴림보다 한 단계 낮은 결과를 받는다. 체력이 0이 된 생물은 미세한 가루로 분해되며, 장비는 남는다.</p>\n<hr />\n<p><strong>강화 (+1) </strong> 피해량이 2d10 증가합니다.</p>",
     "src": "spell"
    },
    "jaws": {
@@ -258,7 +258,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1479,7 +1479,7 @@
    },
    "gremlin-snare": {
     "name": "그렘린 올가미",
-    "description": "<p><strong>빈도</strong> 시간당 1회</p>\n<hr />\n<p><strong>효과</strong> 벡스깃는 자신의 레벨 이하의 그렘린 스네어를 생성합니다. 이 스네어는 일반적으로 1분 동안 무료로 제작됩니다. 단일 벡스깃는 한 번에 하나의 그렘린 스네어를 유지할 수 있으며, 새로운 스네어를 생성하면 이전에 생성된 스네어가 사라집니다.</p>",
+    "description": "<p><strong>빈도</strong> 시간당 1회</p>\n<hr />\n<p><strong>효과</strong> 벡스깃는 자신의 레벨 이하의 그렘린 올가미를 생성합니다. 이 올가미는 일반적으로 1분 동안 무료로 제작됩니다. 단일 벡스깃는 한 번에 하나의 그렘린 올가미를 유지할 수 있으며, 새로운 올가미를 생성하면 이전에 생성된 올가미가 사라집니다.</p>",
     "src": "L1"
    },
    "bite": {
@@ -2458,7 +2458,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2744,7 +2744,7 @@
    },
    "spectral-corruption": {
     "name": "유령의 타락",
-    "description": "<p>유령이 사악한 터치 공격을 합니다. 살아있는 생물에게 피해를 입히면 유령은 [[/r 5 #Temporary Hit Points]]{5 임시 체력}을 얻고, 대상 생물은 @Check[will|dc:24] 내성 판정에 실패하면 타락합니다.</p>\n<p><strong>성공</strong> 생물은 1시간 동안 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 2} 상태가 됩니다. 생물은 @UUID[Compendium.pf2e.conditionitems.Item.9qGBRpbX9NEwtAAr]{Controlled} 상태가 되어 스펙터의 텔레파시나 말로 내린 명령에 복종합니다. 다만 스펙터의 노예는 명백히 자살적인 명령에는 복종하지 않습니다. 이 상태는 노예의 다음 턴이 끝날 때까지 지속되며, 그 시점에서 노예는 더 이상 통제되지 않지만 1시간 동안 멍함 상태가 됩니다.</p>\n<p><strong>대실패 실패와 동일하지만, 지속 시간이 무제한입니다. 노예는 자신의 턴이 끝날 때마다 새로운 의지 내성을 시도할 수 있습니다. 성공하면 유령의 통제를 받지 않게 되지만, 1시간 동안 멍함 상태가 됩니다.",
+    "description": "<p>유령이 사악한 터치 공격을 합니다. 살아있는 생물에게 피해를 입히면 유령은 [[/r 5 #Temporary Hit Points]]{5 임시 체력}을 얻고, 대상 생물은 @Check[will|dc:24] 내성 판정에 실패하면 타락합니다.</p>\n<p><strong>성공</strong> 생물은 1시간 동안 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 2} 상태가 됩니다. 생물은 @UUID[Compendium.pf2e.conditionitems.Item.9qGBRpbX9NEwtAAr]{Controlled} 상태가 되어 스펙터의 정신감응이나 말로 내린 명령에 복종합니다. 다만 스펙터의 노예는 명백히 자살적인 명령에는 복종하지 않습니다. 이 상태는 노예의 다음 턴이 끝날 때까지 지속되며, 그 시점에서 노예는 더 이상 통제되지 않지만 1시간 동안 멍함 상태가 됩니다.</p>\n<p><strong>대실패 실패와 동일하지만, 지속 시간이 무제한입니다. 노예는 자신의 턴이 끝날 때마다 새로운 의지 내성을 시도할 수 있습니다. 성공하면 유령의 통제를 받지 않게 되지만, 1시간 동안 멍함 상태가 됩니다.",
     "src": "L1"
    },
    "pain-starvation": {
@@ -2753,7 +2753,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트 (스펙트럴 스러울과 함께만 사용 가능)",
+    "name": "정신감응 100 피트 (스펙트럴 스러울과 함께만 사용 가능)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3083,7 +3083,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -3448,7 +3448,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3878,7 +3878,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -4808,7 +4808,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5939,7 +5939,7 @@
    },
    "children-of-the-night": {
     "name": "밤의 자식들",
-    "description": "<p>브리콜라카스 고대의 존재는 쥐 떼, 워그, 늑대인간, 유사한 생물 등 야수적인 생물들이 그 명령을 따르도록 자극합니다. 브리콜라카스 고대체는 100피트 이내의 이 생물들에게 텔레파시 명령을 내릴 수 있지만, 그들은 응답할 수 없습니다.</p>",
+    "description": "<p>브리콜라카스 고대의 존재는 쥐 떼, 워그, 늑대인간, 유사한 생물 등 야수적인 생물들이 그 명령을 따르도록 자극합니다. 브리콜라카스 고대체는 100피트 이내의 이 생물들에게 정신감응 명령을 내릴 수 있지만, 그들은 응답할 수 없습니다.</p>",
     "src": "L1"
    },
    "create-spawn": {
@@ -6638,7 +6638,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -6699,7 +6699,7 @@
    },
    "children-of-the-night": {
     "name": "밤의 자녀",
-    "description": "<p>Vrykolakas 마스터의 존재는 야수적인 생물들이 그 명령을 따르기 위해 기어 나오게 합니다. 이 생물에는 쥐 떼, 워그, 늑대인간, 유사한 생물들이 포함됩니다. Vrykolakas 마스터는 100피트 이내의 이 생물들에게 텔레파시로 명령을 내릴 수 있지만, 그들은 응답할 수 없습니다.</p>",
+    "description": "<p>Vrykolakas 마스터의 존재는 야수적인 생물들이 그 명령을 따르기 위해 기어 나오게 합니다. 이 생물에는 쥐 떼, 워그, 늑대인간, 유사한 생물들이 포함됩니다. Vrykolakas 마스터는 100피트 이내의 이 생물들에게 정신감응으로 명령을 내릴 수 있지만, 그들은 응답할 수 없습니다.</p>",
     "src": "L1"
    },
    "dominate-animal": {
@@ -6808,7 +6808,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -7069,7 +7069,7 @@
    },
    "rider-s-bond": {
     "name": "라이더의 유대",
-    "description": "<p>트라스파이어는 발톱으로 라이더를 만져서 한 생물을 라이더로 지정합니다. 트라스파이어와 라이더는 같은 평면에서 어떤 거리에서도 텔레파시로 서로 소통할 수 있으며, 서로의 현재 상태, 서로의 방향, 서로의 거리, 그리고 서로에게 영향을 미치는 모든 조건을 인식합니다. ",
+    "description": "<p>트라스파이어는 발톱으로 라이더를 만져서 한 생물을 라이더로 지정합니다. 트라스파이어와 라이더는 같은 평면에서 어떤 거리에서도 정신감응으로 서로 소통할 수 있으며, 서로의 현재 상태, 서로의 방향, 서로의 거리, 그리고 서로에게 영향을 미치는 모든 조건을 인식합니다. ",
     "src": "L1"
    },
    "teleport": {
@@ -7493,7 +7493,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100피트",
+    "name": "정신감응 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -7613,7 +7613,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8088,7 +8088,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8228,8 +8228,8 @@
     "src": "cast"
    },
    "wall-of-force": {
-    "name": "역장의 벽",
-    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 힘의 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
+    "name": "역장 벽",
+    "description": "<p>순수한 마법력으로 이루어진 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명}한 벽을 최대 50피트 길이와 20피트 높이까지 형성한다. 벽은 두께가 감지되지 않는다. 벽의 가장자리가 어떤 생물이나 물체를 통과하지 않도록 끊김 없는 열린 공간에 벽을 생성해야 하며, 그렇지 않으면 주문이 소멸된다. 벽의 AC는 10, 경도는 30, 체력은 60이며 치명타와 정밀 피해에 면역이다. 벽은 물리적 효과를 차단하며, 힘으로 이루어졌기에 비물질적·에테르적 생물도 막는다. 순간이동 효과와 시각적 효과는 장벽을 통과할 수 있다 (벽이 보이지 않기 때문). 역장 벽은 동일 레벨 이하의 반격 효과에 면역이지만, 모든 랭크의 @UUID[Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik]{분해} 주문에 의해 자동으로 파괴됩니다.</p><hr /><p><strong>강화 (+2)</strong> 벽의 체력이 20 증가한다.</p>",
     "src": "spell"
    },
    "2-status-to-all-saves-vs-magic": {
@@ -8488,7 +8488,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8608,7 +8608,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8648,7 +8648,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8711,7 +8711,7 @@
  },
  "Moonflower": {
   "name": "문플라워",
-  "description": "<p>이 거대한 식물은 두껍고 매듭이 많은 줄기에 송곳니 모양의 꽃이 만발합니다. 줄기 상단에는 대부분의 달꽃보다 작은 생물을 통째로 삼킬 수 있는 거대한 입이 있습니다. 달꽃은 강력한 뿌리로 천천히 이동하거나 공격에 사용할 수 있지만, 보통은 주변 땅에 뿌리를 깊이 박고 움직이지 않은 채 먹이를 기다립니다.</p>\n<p>달꽃은 전통적인 의미에서 말할 수 없지만, 다른 달꽃과 텔레파시로 소통합니다. 따라서 한 마리의 문플라워를 만난 탐험가는 주변에 다른 문플라워들이 자신을 기다리고 있을 것이라고 확신할 수 있습니다. 문플라워의 텔레파시 통신을 가로챈 사람들은 거대한 식물들이 지배하는 무섭고 원시적인 정글의 환영에 시달립니다. 이것이 과거의 비전인지, 모든 달꽃이 공유하는 미래의 꿈인지 여부는 알려지지 않았습니다.</p>\n<p>달꽃은 오래 전에 멸망한 행성에서 온 외계 생명체이지만, 별들 사이의 어두운 공간에 존재하는 악의적인 외계 조직인 블랙 도미니언의 음모로 인해 은하계 전역에 퍼지게 되었습니다.</p>",
+  "description": "<p>이 거대한 식물은 두껍고 매듭이 많은 줄기에 송곳니 모양의 꽃이 만발합니다. 줄기 상단에는 대부분의 달꽃보다 작은 생물을 통째로 삼킬 수 있는 거대한 입이 있습니다. 달꽃은 강력한 뿌리로 천천히 이동하거나 공격에 사용할 수 있지만, 보통은 주변 땅에 뿌리를 깊이 박고 움직이지 않은 채 먹이를 기다립니다.</p>\n<p>달꽃은 전통적인 의미에서 말할 수 없지만, 다른 달꽃과 정신감응으로 소통합니다. 따라서 한 마리의 문플라워를 만난 탐험가는 주변에 다른 문플라워들이 자신을 기다리고 있을 것이라고 확신할 수 있습니다. 문플라워의 정신감응 통신을 가로챈 사람들은 거대한 식물들이 지배하는 무섭고 원시적인 정글의 환영에 시달립니다. 이것이 과거의 비전인지, 모든 달꽃이 공유하는 미래의 꿈인지 여부는 알려지지 않았습니다.</p>\n<p>달꽃은 오래 전에 멸망한 행성에서 온 외계 생명체이지만, 별들 사이의 어두운 공간에 존재하는 악의적인 외계 조직인 블랙 도미니언의 음모로 인해 은하계 전역에 퍼지게 되었습니다.</p>",
   "hpdetails": "빠른 치유 10",
   "perception": null,
   "languages": null,
@@ -8949,7 +8949,7 @@
    },
    "hair-snare": {
     "name": "머리카락 올가미",
-    "description": "<p>코레드는 길고 얽힌 머리카락을 몸에서 떼어내어 인접한 생물에게 감아 돌립니다. 생물은 @Check[reflex|dc:21] 내성을 시도해야 합니다.</p>\n<p>코레드는 [[/gmr 1d4 #rounds]]{1d4 라운드} 동안 머리카락 올가미를 다시 사용할 수 없습니다.</p>\n<hr />\n<p><strong>성공</strong> 생물은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 머리카락이 생물을 감쌉니다. 생물은 탈출(DC 21)하거나 코레드가 다시 머리카락 올가미를 사용할 때까지 모든 속도에 -10피트 상황 페널티를 받습니다(이 경우 이전 올가미는 땅에 떨어지며 더 이상 움직이지 않습니다).\n</p>\n<p><strong>대실패 생물은 탈출(DC 21)하거나 코르드가 헤어 스네어를 다시 사용할 때까지 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} 상태가 됩니다. </p>",
+    "description": "<p>코레드는 길고 얽힌 머리카락을 몸에서 떼어내어 인접한 생물에게 감아 돌립니다. 생물은 @Check[reflex|dc:21] 내성을 시도해야 합니다.</p>\n<p>코레드는 [[/gmr 1d4 #rounds]]{1d4 라운드} 동안 머리카락 올가미를 다시 사용할 수 없습니다.</p>\n<hr />\n<p><strong>성공</strong> 생물은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 머리카락이 생물을 감쌉니다. 생물은 탈출(DC 21)하거나 코레드가 다시 머리카락 올가미를 사용할 때까지 모든 속도에 -10피트 상황 페널티를 받습니다(이 경우 이전 올가미는 땅에 떨어지며 더 이상 움직이지 않습니다).\n</p>\n<p><strong>대실패 생물은 탈출(DC 21)하거나 코르드가 머리카락 올가미를 다시 사용할 때까지 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} 상태가 됩니다. </p>",
     "src": "L1"
    }
   }
@@ -9134,7 +9134,7 @@
    },
    "stygian-inquisitor": {
     "name": "스티지안 심문관",
-    "description": "<p>오실루스는 @UUID[Compendium.pf2e.spells-srd.Item.aewxsale5xWEPKLk]{진실의 고리}의 영향을 받은 생물에게 텔레파시로 질문합니다. 1 라운드 후, 그 생물이 의도적으로 대답을 거부하면 @Damage[2d6[mental]]의 피해를 입습니다.",
+    "description": "<p>오실루스는 @UUID[Compendium.pf2e.spells-srd.Item.aewxsale5xWEPKLk]{진실의 고리}의 영향을 받은 생물에게 정신감응으로 질문합니다. 1 라운드 후, 그 생물이 의도적으로 대답을 거부하면 @Damage[2d6[mental]]의 피해를 입습니다.",
     "src": "L1"
    },
    "discern-lies": {
@@ -9178,7 +9178,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "텔레파시 100 피트",
+    "name": "정신감응 100 피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }

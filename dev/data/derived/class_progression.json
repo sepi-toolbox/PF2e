@@ -394,7 +394,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -988,7 +988,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -1581,7 +1581,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -1974,7 +1974,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -2577,7 +2577,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -3210,7 +3210,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -4028,7 +4028,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -4610,7 +4610,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -5025,7 +5025,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -5092,7 +5092,7 @@
    "features": [
     {
      "slug": "raging-resistance",
-     "name_ko": "격노 저항",
+     "name_ko": "분노 저항",
      "name_en": "Raging Resistance",
      "kind": "feature",
      "rules_n": 0,
@@ -5679,7 +5679,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -6318,7 +6318,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -7112,7 +7112,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -7717,7 +7717,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -8339,7 +8339,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -8819,7 +8819,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -9456,7 +9456,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -10088,7 +10088,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -10901,7 +10901,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -11331,7 +11331,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -11996,7 +11996,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -12870,7 +12870,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -13988,7 +13988,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -14779,7 +14779,7 @@
    "features": [
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -15340,7 +15340,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
@@ -15825,7 +15825,7 @@
     },
     {
      "slug": "weapon-specialization",
-     "name_ko": "무기 전문화",
+     "name_ko": "무기 특화",
      "name_en": "Weapon Specialization",
      "kind": "feature",
      "rules_n": 3,
