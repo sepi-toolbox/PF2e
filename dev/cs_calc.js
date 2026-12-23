@@ -670,7 +670,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.412').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.413').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1336,12 +1336,19 @@ function removeSpellsBySource(source) {
 }
 
 // 정보 카드 본문 HTML (모달 모바일 + 인라인 아코디언 공용). showHeading=true면 이름 헤딩 포함.
+// 장비 설명은 목록에 원문 표기(@link[…] 등) 그대로 실려 있다 — 고르는 창(showEquipDetail)과 같이, 보여 주기 직전에 참조를 푼다.
+// 이미 풀린 글(재주·주문)은 표기가 남아 있지 않아 그대로 지나간다.
+function enrichRawDesc(desc) {
+  if (!desc || !/@(?:link|UUID|Check|Damage|Template|Localize|Embed)\[/.test(desc)) return desc || '';
+  try { if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) return PF2eData.enrichDesc(desc); } catch (e) {}
+  return desc;
+}
 function infoCardHtml(item, type, showHeading) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
   const nameEnD = item.en || item.name_en || '';
-  let desc = item.desc || item.summary || '';
+  let desc = enrichRawDesc(item.desc || item.summary || '');
   let tags = '';
   let metaBlock = '';
 
