@@ -2,8 +2,8 @@
 //  cs_monster.js — MonsterDB ACCESS 레이어
 //  BASE(pf2e 영문, 수치·구조) ⊕ OVERLAY(한글 텍스트) 조인 → 앱이 쓰는 형태로 노출.
 //  설계: dev/PATHFORGE_REBASE_DESIGN.md (3-레이어 아키텍처의 ACCESS 층)
-//  - 굴림/HP/토큰은 BASE 수치로, 표시는 KO 우선 + EN 병기.
-//  - 앱(렌더/굴림)은 pf2e 원형 경로를 몰라도 됨 — 접근자가 어댑터.
+//  - 수치는 BASE 그대로, 표시는 KO 우선 + EN 병기. 읽기 전용 자료(굴림 없음).
+//  - 앱(렌더)은 pf2e 원형 경로를 몰라도 됨 — 접근자가 어댑터.
 // ═══════════════════════════════════════════════════════════════
 (function (root) {
   'use strict';
@@ -59,7 +59,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.409';
+  const _IIMG_VER = '0.410';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',
@@ -278,7 +278,7 @@
   // ─── 임베디드(타격/능력/주문) 접근자 ──────────────────────────
   function _items(c, type) { return (c.items || []).filter(i => i.type === type); }
 
-  // 타격(melee=근/원 공용) → 굴림 카드용
+  // 타격(melee=근/원 공용) → 타격 카드용
   function strikes(c) {
     const e = _koOf(c);
     return _items(c, 'melee').map(it => {
@@ -457,8 +457,8 @@
     h+=`<div class="mon-def">`;
     h+=`<div class="mon-stat mon-ac"><div class="mon-stat-lbl">AC</div><div class="mon-stat-val">${v.ac}</div></div>`;
     h+=`<div class="mon-stat mon-hp"><div class="mon-stat-lbl">HP</div><div class="mon-stat-val">${v.hp.value}</div></div>`;
-    v.saves.forEach(s=>{ h+=`<div class="mon-stat roll" data-roll="save" data-key="${s.key}" data-mod="${s.mod}" data-label="${s.ko} 내성"><div class="mon-stat-lbl">${s.ko}</div><div class="mon-stat-val">${sign(s.mod)}</div></div>`; });
-    h+=`<div class="mon-stat roll" data-roll="perception" data-mod="${v.perception.mod}" data-label="지각"><div class="mon-stat-lbl">지각</div><div class="mon-stat-val">${sign(v.perception.mod)}</div></div>`;
+    v.saves.forEach(s=>{ h+=`<div class="mon-stat"><div class="mon-stat-lbl">${s.ko}</div><div class="mon-stat-val">${sign(s.mod)}</div></div>`; });
+    h+=`<div class="mon-stat"><div class="mon-stat-lbl">지각</div><div class="mon-stat-val">${sign(v.perception.mod)}</div></div>`;
     h+=`</div>`;
 
     // ── 능력치 타일 ──
@@ -479,8 +479,8 @@
     if(v.hp.details) h+=`<div class="mon-line"><b>HP 비고</b> ${_esc(v.hp.details)}</div>`;
     h+=`</div>`;
 
-    // ── 기술 칩 (클릭 굴림) ──
-    if(v.skills.length) h+=`<div class="mon-skills">${v.skills.map(s=>{const ko=_g('skill',s.key);return `<span class="mon-skill roll" data-roll="skill" data-key="${s.key}" data-mod="${s.mod}" data-label="${_esc(ko)}">${_esc(ko)} <b>${sign(s.mod)}</b></span>`;}).join('')}</div>`;
+    // ── 기술 칩 ──
+    if(v.skills.length) h+=`<div class="mon-skills">${v.skills.map(s=>{const ko=_g('skill',s.key);return `<span class="mon-skill">${_esc(ko)} <b>${sign(s.mod)}</b></span>`;}).join('')}</div>`;
 
     // 라이더 효과 한글화 준비
     const _abMap={}; (v.abilitiesList||[]).forEach(a=>{ if(a.slug) _abMap[a.slug]=a.name.ko; });
@@ -494,8 +494,8 @@
         const eff=(st.effects||[]).map(s=>_esc(_effKo(s)));
         const lbl=_esc(st.name.ko);
         h+=`<div class="mon-strike">`;
-        h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name roll" data-roll="attack" data-mod="${st.bonus}" data-label="${lbl}">${lbl}</span><span class="mon-strike-atk roll" data-roll="attack" data-mod="${st.bonus}" data-label="${lbl}">${sign(st.bonus)}</span></div>`;
-        h+=`<div class="mon-strike-bd"><span class="mon-strike-dmg roll" data-roll="damage" data-formula="${_esc(st.damage.map(d=>d.formula).join('+'))}" data-label="${lbl}">${dmg||'—'}</span>`;
+        h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name">${lbl}</span><span class="mon-strike-atk">${sign(st.bonus)}</span></div>`;
+        h+=`<div class="mon-strike-bd"><span class="mon-strike-dmg">${dmg||'—'}</span>`;
         if(st.range) h+=`<span class="mon-strike-rng">사거리 ${st.range}피트${st.reload!=null?` · 재장전 ${st.reload}`:''}</span>`;
         h+=`</div>`;
         if(st.traits.length||eff.length){
@@ -556,37 +556,16 @@
     return h+'</div></div>';
   }
 
-  // ─── 굴림 배선: 스탯블록 .roll 클릭 → DiceRoller (이벤트 위임 → 재렌더 안전) ──
-  function bindRolls(rootEl, opts) {
+  // ─── 특성 칩 클릭 → 설명 팝오버 (이벤트 위임 → 재렌더 안전) ──
+  function bindInfo(rootEl) {
     if (!rootEl || rootEl._mdbBound) return;          // 같은 컨테이너 중복 바인드 방지
-    rootEl._mdbBound = true; opts = opts || {};
-    // DiceRoller는 cs_dice.js의 top-level const → window엔 안 붙음(전역 렉시컬). 클릭 시점에 지연 해소.
-    function _roller() {
-      return opts.roller
-        || (typeof DiceRoller !== 'undefined' ? DiceRoller : null)
-        || (root && root.DiceRoller) || null;
-    }
+    rootEl._mdbBound = true;
     rootEl.addEventListener('click', function (ev) {
-      // 특성 칩 클릭 → 설명 팝오버 (굴림보다 먼저; <summary> 내부면 아코디언 토글 차단)
+      // <summary> 내부면 아코디언 토글 차단
       const tr = ev.target.closest && ev.target.closest('.mon-trait.info');
-      if (tr && rootEl.contains(tr)) {
-        ev.preventDefault(); ev.stopPropagation();
-        _showTraitPopover(tr);
-        return;
-      }
-      const el = ev.target.closest && ev.target.closest('.roll');
-      if (!el || !rootEl.contains(el)) return;
-      const DR = _roller(); if (!DR) return;
-      const kind = el.getAttribute('data-roll');
-      const label = el.getAttribute('data-label') || '';
-      if (kind === 'damage') {
-        const f = el.getAttribute('data-formula') || '';
-        if (DR.rollFormula) DR.rollFormula(f, label + ' 피해');
-        else if (DR.rollDamage) DR.rollDamage(f, label + ' 피해');
-      } else {
-        const mod = parseInt(el.getAttribute('data-mod') || '0', 10) || 0;
-        if (DR.rollCheck) DR.rollCheck(mod, label);          // d20 + 보정
-      }
+      if (!tr || !rootEl.contains(tr)) return;
+      ev.preventDefault(); ev.stopPropagation();
+      _showTraitPopover(tr);
     });
   }
 
@@ -680,8 +659,6 @@
 .mon-stat-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--m-text2);}
 .mon-stat-val{font-size:18px;font-weight:800;color:var(--m-accent);line-height:1.2;}
 .mon-ac .mon-stat-val,.mon-hp .mon-stat-val{color:var(--m-text);}
-.mon-stat.roll{cursor:pointer;transition:border-color .12s,background .12s;}
-.mon-stat.roll:hover{border-color:var(--m-accent);background:var(--m-bg3);}
 .mon-abils{display:flex;gap:5px;margin-bottom:11px;}
 .mon-abil{flex:1;text-align:center;background:var(--m-bg3);border:1px solid var(--m-border);border-radius:7px;padding:4px 2px;}
 .mon-abil-k{font-size:10px;font-weight:700;color:var(--m-text2);}
@@ -690,9 +667,8 @@
 .mon-line{margin:3px 0;font-size:12.5px;}
 .mon-line b{color:var(--m-accent);font-weight:700;}
 .mon-skills{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;}
-.mon-skill{font-size:11.5px;background:var(--m-bg2);border:1px solid var(--m-border);border-radius:14px;padding:3px 10px;cursor:pointer;transition:border-color .12s,background .12s;}
+.mon-skill{font-size:11.5px;background:var(--m-bg2);border:1px solid var(--m-border);border-radius:14px;padding:3px 10px;}
 .mon-skill b{color:var(--m-accent);}
-.mon-skill:hover{border-color:var(--m-accent);background:var(--m-bg3);}
 .mon-spell-rankhd{font-size:11px;font-weight:800;color:var(--m-accent);margin:9px 0 4px;letter-spacing:.3px;}
 .mon-spell-meta{font-size:11.5px;color:var(--m-text2);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--m-border);line-height:1.7;}
 .mon-spell-meta b{color:var(--m-text);font-weight:700;}
@@ -708,13 +684,10 @@
 .mon-spell{display:inline-flex;align-items:center;background:var(--m-bg2);border:1px solid var(--m-border);border-radius:14px;padding:2px 8px 2px 3px;margin:2px 4px 2px 0;}
 .mon-strike-hd{display:flex;align-items:center;gap:8px;padding:5px 10px;background:var(--m-bg4);border-bottom:1px solid var(--m-border);}
 .mon-strike-type{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:#fff;background:var(--m-accent);border-radius:3px;padding:2px 6px;flex:0 0 auto;}
-.mon-strike-name{font-size:13px;font-weight:700;color:var(--m-text);flex:1;cursor:pointer;min-width:0;}
-.mon-strike-name:hover{color:var(--m-accent);}
-.mon-strike-atk{font-size:15px;font-weight:800;color:var(--m-accent);cursor:pointer;background:var(--m-bg);border:1px solid var(--m-border);border-radius:5px;padding:1px 9px;flex:0 0 auto;transition:.12s;}
-.mon-strike-atk:hover{background:var(--m-accent);color:#fff;border-color:var(--m-accent);}
+.mon-strike-name{font-size:13px;font-weight:700;color:var(--m-text);flex:1;min-width:0;}
+.mon-strike-atk{font-size:15px;font-weight:800;color:var(--m-accent);background:var(--m-bg);border:1px solid var(--m-border);border-radius:5px;padding:1px 9px;flex:0 0 auto;}
 .mon-strike-bd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 10px;}
-.mon-strike-dmg{font-size:13px;font-weight:700;color:var(--m-text);cursor:pointer;}
-.mon-strike-dmg:hover{color:var(--m-accent);}
+.mon-strike-dmg{font-size:13px;font-weight:700;color:var(--m-text);}
 .mon-strike-rng{font-size:11px;color:var(--m-text2);}
 .mon-strike-tr{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:0 10px 7px;}
 .mon-plus{font-size:11px;color:var(--m-accent2);font-weight:600;}
@@ -731,7 +704,6 @@ details.mon-ab[open] .mon-ab-caret{transform:rotate(180deg);}
 details.mon-ab[open] .mon-ab-hd{background:var(--m-bg4);border-bottom:1px solid var(--m-border);}
 .mon-ab-bd{padding:7px 10px;font-size:12.5px;}
 .action-glyph{font-family:"Pathfinder2eActions",sans-serif;font-weight:normal;font-style:normal;color:var(--m-accent);font-size:15px;flex:0 0 auto;}
-.mon .roll{position:relative;}
 .mon .ref-dmg{color:var(--m-accent);font-weight:600;}
 .mon .ref-check{color:#1f4d7a;font-weight:600;}
 .mon .ref-area{color:#5b2d7a;font-weight:600;}
@@ -748,7 +720,7 @@ details.mon-ab[open] .mon-ab-hd{background:var(--m-bg4);border-bottom:1px solid 
   const API = { load, ingest, getCreature, all, search, view,
     name, level, traits, abilities, ac, hp, perception, saves, speeds, skills,
     strikes, abilitiesList, spellcasting, resolveFoundryRefs, renderStatBlock,
-    bindRolls, injectStyles, STYLES, creatureIcon, itemIcon };
+    bindInfo, injectStyles, STYLES, creatureIcon, itemIcon };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.MonsterDB = API;
 })(typeof window !== 'undefined' ? window : globalThis);
