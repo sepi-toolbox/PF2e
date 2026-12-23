@@ -716,7 +716,8 @@
     // 지각·내성
     const pr = stat(['perception', 'wis-based', 'perception-check', 'check', 'all'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)]);
     R.stats.perception = { value: pr.total, rank: S.perception.rank, mods: pr.mods };
-    const ini = stat(['perception', 'wis-based', 'perception-check', 'check', 'all', 'initiative', 'perception-initiative'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)], { quiet: true });
+    // 우선권을 지각으로 굴릴 때의 합계. "지각으로 굴릴 때만" 붙는 보너스(predicate: perception — 전장을 살피는 눈 등)가 켜지도록 굴림 옵션을 준다.
+    const ini = stat(['perception', 'wis-based', 'perception-check', 'check', 'all', 'initiative', 'perception-initiative'], [abilMod(A, 'wis'), profMod(A, S.perception.rank)], { quiet: true, opts: ['perception'] });
     R.stats.initiative = { value: ini.total, rank: S.perception.rank, mods: ini.mods };
     // 입은 갑옷의 탄력 룬: 내성 굴림에 아이템 보너스
     const resil = (A.armor && A.armor.sys.runes && A.armor.sys.runes.resilient) || 0;

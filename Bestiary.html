@@ -60,48 +60,15 @@
   #bx-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);z-index:100;gap:14px;}
   .bx-spin{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:bxspin .8s linear infinite;}
   @keyframes bxspin{to{transform:rotate(360deg);}}
-  /* 다이스 피드백 (cs_dice.js용 — CharacterSheet에서 발췌) */
-  #dice-toast-container{position:fixed;top:12px;right:12px;z-index:99999;display:flex;flex-direction:column;gap:6px;pointer-events:none;max-height:60vh;overflow:hidden;}
-  .dice-toast{pointer-events:auto;min-width:180px;max-width:260px;background:#1e1e1e;border:1px solid #444;border-left:3px solid #3498db;border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.5);transform:translateX(120%);opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);}
-  .dice-toast.show{transform:translateX(0);opacity:1;}
-  .dice-toast.hide{transform:translateX(120%);opacity:0;}
-  .dice-toast.nat20{border-color:#f1c40f;box-shadow:0 0 20px rgba(241,196,15,.4);}
-  .dice-toast.nat1{border-color:#e74c3c;box-shadow:0 0 20px rgba(231,76,60,.3);}
-  .dice-toast-who{font-size:10px;font-weight:700;color:#3498db;margin-bottom:2px;}
-  .dice-toast-header{display:flex;justify-content:space-between;align-items:center;}
-  .dice-toast-label{font-size:11px;color:#999;font-weight:600;}
-  .dice-toast-total{font-size:22px;font-weight:900;color:#3498db;}
-  .dice-toast.nat20 .dice-toast-total{color:#f1c40f;}
-  .dice-toast.nat1 .dice-toast-total{color:#e74c3c;}
-  .dice-toast-detail{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px;}
-  .dice-result-chip{display:inline-block;padding:1px 5px;border-radius:4px;font-size:10px;font-weight:700;color:#fff;}
-  .dice-result-chip.dice-max{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);}
-  .dice-result-chip.dice-min{opacity:.6;}
-  #dice-anim-overlay{position:fixed;inset:0;z-index:10020;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;}
-  #dice-anim-overlay.active{opacity:1;pointer-events:auto;}
-  #dice-anim-overlay.hidden{opacity:0;pointer-events:none;}
-  .dice-3d{width:64px;height:64px;position:relative;animation:diceRoll .8s cubic-bezier(.17,.67,.32,1.2) both;perspective:400px;}
-  .dice-3d-face{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;background:var(--color,#9b59b6);border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.4),inset 0 2px 4px rgba(255,255,255,.2);animation:diceSpin .7s cubic-bezier(.17,.67,.32,1.2) both;animation-delay:inherit;}
-  .dice-3d-label{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;color:var(--color,#999);opacity:.7;}
-  @keyframes diceRoll{0%{transform:translateY(-80px) scale(0.3);opacity:0}40%{transform:translateY(10px) scale(1.1);opacity:1}60%{transform:translateY(-5px) scale(0.98)}100%{transform:translateY(0) scale(1)}}
-  @keyframes diceSpin{0%{transform:rotateX(720deg) rotateZ(360deg)}100%{transform:rotateX(0) rotateZ(0)}}
-  .dice-anim-total{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);text-align:center;animation:totalPop .4s .6s both;}
-  .dice-anim-total-num{display:block;font-size:48px;font-weight:900;color:var(--accent,#d4a04a);text-shadow:0 2px 16px rgba(0,0,0,.6);}
-  .dice-anim-total.nat20 .dice-anim-total-num{color:#f1c40f;text-shadow:0 0 24px rgba(241,196,15,.6);}
-  .dice-anim-total.nat1 .dice-anim-total-num{color:#e74c3c;}
-  .dice-anim-total-label{font-size:12px;color:var(--text2,#999);}
-  @keyframes totalPop{0%{transform:translateX(-50%) scale(0);opacity:0}60%{transform:translateX(-50%) scale(1.15)}100%{transform:translateX(-50%) scale(1);opacity:1}}
   /* 모바일 */
   @media(max-width:820px){
     #bx{flex-direction:column;height:auto;}
     #bx-side{width:100%;max-height:45vh;border-right:none;border-bottom:1px solid var(--border);}
     #bx-panel{height:auto;}
-    #dice-toast-container{top:8px;right:8px;left:8px;}
-    .dice-toast{max-width:none;}
   }
 </style>
-<link rel="stylesheet" href="pf-ui.css?v=0.406">
-<script src="pf-ui.js?v=0.406"></script>
+<link rel="stylesheet" href="pf-ui.css?v=0.410">
+<script src="pf-ui.js?v=0.410"></script>
 </head>
 <body>
 
@@ -134,14 +101,13 @@
   </aside>
   <main id="bx-panel">
     <div id="bx-sb">
-      <div class="bx-hint"><span class="big"><pf-icon name=paw></pf-icon></span><span data-t="왼쪽 목록에서 몬스터를 선택하세요.">왼쪽 목록에서 몬스터를 선택하세요.</span><br><span data-t="능력치·내성·공격·피해를 클릭하면 주사위가 굴러갑니다.">능력치·내성·공격·피해를 클릭하면 주사위가 굴러갑니다.</span></div>
+      <div class="bx-hint"><span class="big"><pf-icon name=paw></pf-icon></span><span data-t="왼쪽 목록에서 몬스터를 선택하세요.">왼쪽 목록에서 몬스터를 선택하세요.</span></div>
     </div>
   </main>
 </div>
 
-<script src="cs_locale.js?v=0.406"></script>
-<script src="cs_dice.js?v=0.406"></script>
-<script src="cs_monster.js?v=0.406"></script>
+<script src="cs_locale.js?v=0.410"></script>
+<script src="cs_monster.js?v=0.410"></script>
 <script>
 'use strict';
 const SRC_LABEL = {'monster-core':'몬스터 코어','monster-core-2':'몬스터 코어 2','npc-core':'NPC 코어','bestiary':'베스티어리 1','bestiary-2':'베스티어리 2','bestiary-3':'베스티어리 3','hazards':'위험요소','npc-gallery':'NPC 갤러리'};
@@ -163,8 +129,8 @@ async function boot(){
              source:c.source, _s:(n.ko+' '+n.en+' '+c.id).toLowerCase() };
   });
   buildChips();
-  // 굴림 배선: 패널 컨테이너에 1회 위임 바인드 → 재렌더해도 유지
-  MonsterDB.bindRolls(document.getElementById('bx-panel'));
+  // 특성 칩 설명: 패널 컨테이너에 1회 위임 바인드 → 재렌더해도 유지
+  MonsterDB.bindInfo(document.getElementById('bx-panel'));
   applyLang();
   render();
   document.getElementById('bx-loading').style.display='none';

@@ -604,11 +604,17 @@
     const has = !!(state.selectedClass || state.selectedAncestry);
     if (!confirm('Foundry의 「' + spec.name + '」(' + spec.level + '레벨 ' + ((spec.cls && spec.cls.name) || '') + ')을(를) 가져옵니다.\n\n'
       + (has ? '지금 열려 있는 캐릭터' + (curName ? ' 「' + curName + '」' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
-    try { if (typeof _sheetLoadingShow === 'function') _sheetLoadingShow(); } catch (e) {}
+    try { if (typeof showMiniLoader === 'function') showMiniLoader(); } catch (e) {}
+    // 옮기는 동안에는 저장과 받은 변경의 적용을 멈춘다(반쯤 옮긴 캐릭터가 올라가거나 덮이지 않게)
+    const hold = on => { try { if (typeof CharSync !== 'undefined') CharSync.hold(on); } catch (e) {} };
     let rep = null;
+    hold(true);
     try { rep = await apply(json); }
-    catch (e) { try { if (typeof _sheetLoadingHide === 'function') _sheetLoadingHide(); } catch (e2) {} alert('가져오기 실패: ' + e.message); return null; }
-    try { if (typeof _sheetLoadingHide === 'function') _sheetLoadingHide(); } catch (e) {}
+    catch (e) { hold(false); try { if (typeof hideMiniLoader === 'function') hideMiniLoader(); } catch (e2) {} alert('가져오기 실패: ' + e.message); return null; }
+    hold(false);
+    // 사용자가 바꾸겠다고 답한 것이므로, 내용이 크게 줄어도 저장한다
+    try { if (typeof forceSaveNow === 'function' && typeof currentUser !== 'undefined' && currentUser) forceSaveNow(); } catch (e) {}
+    try { if (typeof hideMiniLoader === 'function') hideMiniLoader(); } catch (e) {}
     showReport(rep);
     return rep;
   }

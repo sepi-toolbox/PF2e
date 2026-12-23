@@ -3,7 +3,8 @@
 //  index.html(플레이어 시트) · GMSheet.html(GM 로비) 공통.
 //  모달 CSS·HTML을 스스로 주입하고 window.* 핸들러를 노출한다.
 //  의존(있으면 사용, 없으면 우회): window.CHANGELOG, currentUser, db, firebase,
-//    PF_ENV, closeGearMenu, MapSync.resizeMapImage.
+//    PF_ENV, closeGearMenu.
+//  이미지 줄이기(PFImage)도 여기 둔다 — 초상과 버그 제보 첨부가 함께 쓴다.
 //  CHANGELOG 데이터는 changelog.js(먼저 로드)에서 제공.
 // ════════════════════════════════════════════════════════════
 (function () {
@@ -12,6 +13,39 @@
   // 호스트 전역 접근 — currentUser/db는 let/const 선언이라 window에 안 붙으므로 bare+typeof로 읽는다.
   function _cu() { try { return (typeof currentUser !== 'undefined') ? currentUser : (G.currentUser || null); } catch (e) { return null; } }
   function _db() { try { return (typeof db !== 'undefined') ? db : (G.db || null); } catch (e) { return null; } }
+
+  // ── 이미지 → base64 (브라우저에서 줄이고 압축) ──
+  //  File → Promise<{dataUrl, w, h, quality}>. 긴 변이 maxDim 을 넘으면 비율대로 줄이고,
+  //  용량이 상한을 넘으면 JPEG 품질을 단계적으로 낮춘다(Firestore 문서 1MB 제한).
+  var IMG_MAX_BYTES = 900 * 1024;
+  function resizeImage(file, maxDim, quality) {
+    return new Promise(function (resolve, reject) {
+      if (!file) { reject('no-file'); return; }
+      var img = new Image();
+      var url = URL.createObjectURL(file);
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = img.naturalWidth, h = img.naturalHeight;
+        var scale = Math.min(1, maxDim / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        cv.getContext('2d').drawImage(img, 0, 0, cw, ch);
+        var q = quality, out = cv.toDataURL('image/jpeg', q);
+        while (out.length * 0.75 > IMG_MAX_BYTES && q > 0.3) {
+          q = Math.round((q - 0.1) * 10) / 10;
+          out = cv.toDataURL('image/jpeg', q);
+        }
+        resolve({ dataUrl: out, w: cw, h: ch, quality: q });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject('img-load-fail'); };
+      img.src = url;
+    });
+  }
+  G.PFImage = {
+    portrait: function (file) { return resizeImage(file, 256, 0.8); },    // 캐릭터 초상
+    attachment: function (file) { return resizeImage(file, 1500, 0.7); }  // 버그 제보 첨부
+  };
 
   // ── 모달 CSS 주입 (1회) ──
   var CSS = ''
@@ -164,13 +198,8 @@
     var file = event.target.files && event.target.files[0];
     var prev = document.getElementById('br-image-preview');
     if (!file) { _bugImageData = null; if (prev) prev.innerHTML = ''; return; }
-    if (typeof G.MapSync === 'undefined' || !G.MapSync.resizeMapImage) {
-      var r = new FileReader();
-      r.onload = function () { _bugImageData = r.result; if (prev) prev.innerHTML = '<img src="' + r.result + '">'; };
-      r.readAsDataURL(file); return;
-    }
     if (prev) prev.innerHTML = '<span style="font-size:11px;color:var(--text2);">이미지 처리 중…</span>';
-    G.MapSync.resizeMapImage(file).then(function (res) {
+    G.PFImage.attachment(file).then(function (res) {
       _bugImageData = res.dataUrl;
       var kb = Math.round((_bugImageData.length * 0.75) / 1024);
       if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부됨 · 약 ' + kb + 'KB (자동 압축)</div>';

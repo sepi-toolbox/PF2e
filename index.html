@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.406"></script>
-<script src="class_features_db.js?v=0.406"></script>
-<script src="effects_db.js?v=0.406"></script>
-<script src="prereqs_db.js?v=0.406"></script>
-<script src="changelog.js?v=0.406"></script>
-<script src="pf-ui.js?v=0.406"></script>
-<script src="gear-shell.js?v=0.406"></script>
+<script src="equipment_db.js?v=0.410"></script>
+<script src="class_features_db.js?v=0.410"></script>
+<script src="effects_db.js?v=0.410"></script>
+<script src="prereqs_db.js?v=0.410"></script>
+<script src="changelog.js?v=0.410"></script>
+<script src="pf-ui.js?v=0.410"></script>
+<script src="gear-shell.js?v=0.410"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.406">
+<link rel="stylesheet" href="app-shell.css?v=0.410">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -376,70 +376,6 @@ body{
 }
 #char-portrait #char-portrait-ph{color:var(--text2);font-size:18px;line-height:1;}
 #char-portrait.has-img #char-portrait-ph{display:none;}
-
-/* ══════════════════════════════════
-   세션 전용 지도 FAB (주사위 위젯 옆 — 세션 모드에서만)
-   ══════════════════════════════════ */
-#map-fab{
-  display:none;position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:10010;
-  width:48px;height:48px;border-radius:50%;border:none;
-  background:var(--bg4);color:var(--accent);font-size:22px;cursor:pointer;
-  box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;
-}
-#map-fab:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,.5);}
-#map-fab.on{background:var(--accent);color:#1a1a1a;}
-body.in-session:not(:has(#dice-tray.open,.modal-overlay:not(.hidden),#gear-menu.open)) #map-fab{display:block;}
-@media(max-width:900px){ #map-fab{width:44px;height:44px;font-size:20px;} }
-
-/* ══════════════════════════════════
-   전체화면 지도 — 상단 바 제외 전체 토글 (position:fixed 오버레이)
-   top은 JS(_positionFullscreen)가 #auth-bar 하단으로 지정
-   ══════════════════════════════════ */
-body.map-open{overflow:hidden;}
-#map-fullscreen{
-  position:fixed;left:0;right:0;bottom:0;top:0;z-index:10000;display:none;background:#0c0c0c;
-}
-#map-fullscreen.open{display:block;}
-/* 높이는 JS(_resize)가 뷰포트 기준으로 #map-stage에 직접 지정 (모바일 대응) */
-#map-stage{
-  position:relative;width:100%;height:100%;
-  background:#0c0c0c;overflow:hidden;touch-action:none;
-  -webkit-user-select:none;user-select:none;
-}
-#map-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;}
-#map-empty{
-  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  color:var(--text2);font-size:13px;text-align:center;padding:24px;line-height:1.6;pointer-events:none;
-}
-#map-toolbar{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;z-index:5;}
-#map-toolbar button{
-  background:rgba(20,20,20,.82);color:var(--text);border:1px solid var(--border);
-  border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;
-}
-#map-toolbar button:hover{background:rgba(42,42,42,.95);color:var(--accent);}
-#map-toolbar button:disabled{opacity:.6;cursor:default;}
-#map-toolbar button.on{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:700;}
-/* 안개 서브 툴바 */
-#map-fog-bar{
-  position:absolute;top:42px;left:8px;z-index:5;
-  display:flex;gap:6px;flex-wrap:wrap;align-items:center;
-  background:rgba(16,16,16,.86);border:1px solid var(--border);border-radius:8px;padding:5px 7px;
-}
-#map-fog-bar button{
-  background:rgba(40,40,40,.9);color:var(--text);border:1px solid var(--border);
-  border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer;
-}
-#map-fog-bar button:hover{color:var(--accent);}
-#map-fog-bar button.on{background:var(--accent);color:#1a1a1a;border-color:var(--accent);font-weight:700;}
-#map-fog-bar .map-fog-size{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--text2);}
-#map-fog-bar .map-fog-size b{color:var(--text);min-width:14px;text-align:center;}
-#map-zoom{position:absolute;right:var(--edge-right);bottom:var(--float-bottom);display:flex;flex-direction:column;gap:6px;z-index:5;}
-#map-zoom button{
-  width:38px;height:38px;font-size:18px;line-height:1;
-  background:rgba(20,20,20,.82);color:var(--text);border:1px solid var(--border);
-  border-radius:8px;cursor:pointer;
-}
-#map-zoom button:active{background:var(--bg4);}
 
 /* ══════════════════════════════════
    CARD / BOX
@@ -1389,14 +1325,7 @@ table.pf2e p{margin:0;}
   border-radius:3px;padding:1px 6px;font-size:10px;color:var(--text2);cursor:default;margin:1px;
 }
 .trait-tag:hover{border-color:var(--accent);color:var(--accent);}
-.trait-tag .trait-balloon{
-  display:none;position:fixed;background:var(--bg2);border:1px solid var(--accent);border-radius:4px;
-  padding:6px 10px;font-size:11px;color:var(--text);max-width:280px;width:max-content;z-index:99999;
-  line-height:1.5;white-space:normal;text-align:center;pointer-events:none;
-  box-shadow:0 2px 8px rgba(0,0,0,0.4);
-}
-.trait-tag.tip-open .trait-balloon{display:block;}
-.trait-tag .trait-balloon::after{display:none;}
+.trait-tag[data-trait]{cursor:help;}   /* 설명이 있는 특성 — 밑줄 참조와 같은 설명 창이 뜬다 */
 .spell-tip{
   position:relative;display:inline;color:var(--accent);border-bottom:1px dotted var(--accent);
   cursor:help;font-weight:600;
@@ -1791,12 +1720,24 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .dice-toast-remote.nat1 .dice-toast-total{color:#e74c3c;}
 .dice-toast-who{font-size:10px;font-weight:700;color:#3498db;margin-bottom:2px;}
 
+/* 연동: 화면에 올리는 동안 입력을 막는 보이지 않는 막 / 저장이 늦을 때 화면을 붙잡는 창 */
+#sync-freeze{position:fixed;inset:0;z-index:100003;display:none;cursor:progress;}
+#sync-freeze.on{display:block;}
+#sync-block{position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45);}
+#sync-block.hidden{display:none;}
+.sync-block-card{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:380px;padding:24px 22px 18px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);text-align:center;}
+.sync-block-card svg{width:46px;height:46px;}
+.sync-block-card strong{color:var(--accent);font-size:16px;}
+.sync-block-card p{margin:0;color:var(--text2);font-size:13px;line-height:1.6;word-break:keep-all;}
+.sync-block-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+.sync-block-actions:empty{display:none;}
+
 /* GM 플레이어 전환 FAB */
-#gm-switch-fab{position:fixed;bottom:var(--widget-row);right:var(--widget-column);z-index:9000;width:48px;height:48px;border-radius:50%;border:none;background:#3498db;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;display:none;align-items:center;justify-content:center;}
+#gm-switch-fab{position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:9000;width:48px;height:48px;border-radius:50%;border:none;background:#3498db;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;display:none;align-items:center;justify-content:center;}
 body:has(#dice-tray.open,.modal-overlay:not(.hidden),#gear-menu.open) :is(#gm-switch-fab,#gm-switch-popup){visibility:hidden}
 #gm-switch-fab:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,.5);}
 #gm-switch-fab .gm-fab-badge{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;background:var(--accent,#d4a04a);color:#000;font-size:9px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;}
-#gm-switch-popup{position:fixed;bottom:var(--switch-bottom);right:var(--widget-column);z-index:9002;background:var(--bg2,#1e1e1e);border:1px solid var(--border,#444);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.6);min-width:180px;max-width:min(260px,100vw - var(--widget-column) - var(--edge-left));max-height:calc(100dvh - var(--switch-bottom) - 16px);overflow:auto;transform:translateY(10px) scale(.95);opacity:0;pointer-events:none;transition:all .2s ease;}
+#gm-switch-popup{position:fixed;bottom:var(--switch-bottom);right:var(--edge-right);z-index:9002;background:var(--bg2,#1e1e1e);border:1px solid var(--border,#444);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.6);min-width:180px;max-width:min(260px,100vw - var(--edge-right) - var(--edge-left));max-height:calc(100dvh - var(--switch-bottom) - 16px);overflow:auto;transform:translateY(10px) scale(.95);opacity:0;pointer-events:none;transition:all .2s ease;}
 #gm-switch-popup.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
 .gm-popup-header{padding:8px 12px;font-size:11px;font-weight:700;color:var(--accent,#d4a04a);border-bottom:1px solid var(--border,#444);}
 .gm-popup-item{padding:10px 14px;font-size:13px;color:#ccc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .12s;}
@@ -2090,16 +2031,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.406">
-<link rel="stylesheet" href="desktop-gear.css?v=0.406">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.406">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.406">
-<link rel="stylesheet" href="pf-ui.css?v=0.406">
-<link rel="stylesheet" href="sheet-components.css?v=0.406">
-<link rel="stylesheet" href="desktop-spells.css?v=0.406">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.406">
-<link rel="stylesheet" href="desktop-pets.css?v=0.406">
-<link rel="stylesheet" href="mobile-panels.css?v=0.406" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.410">
+<link rel="stylesheet" href="desktop-gear.css?v=0.410">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.410">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.410">
+<link rel="stylesheet" href="pf-ui.css?v=0.410">
+<link rel="stylesheet" href="sheet-components.css?v=0.410">
+<link rel="stylesheet" href="desktop-spells.css?v=0.410">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.410">
+<link rel="stylesheet" href="desktop-pets.css?v=0.410">
+<link rel="stylesheet" href="mobile-panels.css?v=0.410" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2216,7 +2157,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge · <span>v0.406</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge · <span>v0.410</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2369,8 +2310,9 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <span class="stat-val" id="val-classdc">10</span>
         <span class="stat-break" id="val-classdc-bd"></span>
         </div>
-      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-senses">
-        <span class="stat-label">선제</span>
+      <!-- 우선권은 따로 있는 수치가 아니라 지각(또는 은신 등) 굴림이다. 우선권 굴림에만 붙는 보너스가 있을 때만 이 줄이 나온다 -->
+      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-senses" title="우선권 굴림에만 붙는 보너스입니다. 누르면 지각에 이 보너스를 더해 굴립니다." hidden>
+        <span class="stat-label">우선권 보너스</span>
         <span class="stat-val" id="val-init">+0</span>
       </button>
     </div>
@@ -2801,29 +2743,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 
-<!-- ═══════════════ 전체화면 지도 (상단 바 제외 전체 토글) ═══════════════ -->
-<div id="map-fullscreen">
-  <div id="map-stage">
-    <canvas id="map-canvas"></canvas>
-    <div id="map-empty"></div>
-    <div id="map-toolbar">
-      <!-- 시트 플레이 뷰: '내 토큰 놓기'만 (관리기능 없음). 배경/안개는 독립 Map.html(GM)에서만. -->
-      <button id="map-place-btn" style="display:none;" onclick="MapView.placeMyToken()"><pf-icon name=pin></pf-icon> 내 토큰 놓기</button>
-      <button id="map-upload-btn" style="display:none;" onclick="MapView.pickBg()"><pf-icon name=image></pf-icon> 배경</button>
-      <button id="map-fog-btn" style="display:none;" onclick="MapView.toggleFog()"><pf-icon name=fog></pf-icon> 안개</button>
-    </div>
-    <div id="map-fog-bar" style="display:none;">
-      <button id="map-brush-btn" onclick="MapView.toggleBrush()"><pf-icon name=quill></pf-icon> 그리기</button>
-      <button id="map-brush-mode" onclick="MapView.toggleBrushMode()">지우개(공개)</button>
-      <span class="map-fog-size">붓 <button onclick="MapView.brushSize(-1)">－</button><b id="map-brush-size">중</b><button onclick="MapView.brushSize(1)">＋</button></span>
-      <button onclick="MapView.revealAll()">전체공개</button>
-      <button onclick="MapView.coverAll()">전체가림</button>
-    </div>
-    <!-- 확대축소 버튼 제거(사용자 요청): 확대축소는 핀치/휠 제스처로. -->
-    <input id="map-bg-input" type="file" accept="image/*" style="display:none;">
-  </div>
-</div><!-- /#map-fullscreen -->
-
 <!-- ═══════════════ MODAL ═══════════════ -->
 <div class="modal-overlay hidden" id="modal-overlay">
   <div class="modal">
@@ -2853,43 +2772,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.406"></script>
-<script src="cs_calc.js?v=0.406"></script>
+<script src="cs_data.js?v=0.410"></script>
+<script src="cs_calc.js?v=0.410"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.406"></script>
-<script src="cs_pf2e_equip.js?v=0.406"></script>
-<script src="cs_pf2e_anc.js?v=0.406"></script>
-<script src="cs_pf2e_bg.js?v=0.406"></script>
-<script src="cs_pf2e_spell.js?v=0.406"></script>
-<script src="cs_pf2e_deity.js?v=0.406"></script>
-<script src="cs_pf2e_action.js?v=0.406"></script>
-<script src="cs_pf2e_feat.js?v=0.406"></script>
-<script src="cs_pf2e_class.js?v=0.406"></script>
-<script src="core/pf_doc.js?v=0.406"></script>
-<script src="core/pf_core.js?v=0.406"></script>
-<script src="core/pf_bridge.js?v=0.406"></script>
-<script src="cs_ui.js?v=0.406"></script>
-<script src="cs_modal.js?v=0.406"></script>
-<script src="desktop-gear.js?v=0.406"></script>
-<script src="desktop-spells.js?v=0.406"></script>
-<script src="desktop-sheet.js?v=0.406"></script>
-<script src="desktop-pets.js?v=0.406"></script>
-<script src="cs_feat_effects.js?v=0.406"></script>
-<script src="cs_save.js?v=0.406"></script>
-<script src="cs_session.js?v=0.406"></script>
-<script src="cs_dice.js?v=0.406"></script>
-<script src="cs_profinfo.js?v=0.406"></script>
-<script src="cs_export.js?v=0.406"></script>
-<script src="cs_import.js?v=0.406"></script>
-<script src="cs_map.js?v=0.406"></script>
+<script src="cs_pf2e.js?v=0.410"></script>
+<script src="cs_pf2e_equip.js?v=0.410"></script>
+<script src="cs_pf2e_anc.js?v=0.410"></script>
+<script src="cs_pf2e_bg.js?v=0.410"></script>
+<script src="cs_pf2e_spell.js?v=0.410"></script>
+<script src="cs_pf2e_deity.js?v=0.410"></script>
+<script src="cs_pf2e_action.js?v=0.410"></script>
+<script src="cs_pf2e_feat.js?v=0.410"></script>
+<script src="cs_pf2e_class.js?v=0.410"></script>
+<script src="core/pf_doc.js?v=0.410"></script>
+<script src="core/pf_core.js?v=0.410"></script>
+<script src="core/pf_bridge.js?v=0.410"></script>
+<script src="cs_ui.js?v=0.410"></script>
+<script src="cs_modal.js?v=0.410"></script>
+<script src="desktop-gear.js?v=0.410"></script>
+<script src="desktop-spells.js?v=0.410"></script>
+<script src="desktop-sheet.js?v=0.410"></script>
+<script src="desktop-pets.js?v=0.410"></script>
+<script src="cs_feat_effects.js?v=0.410"></script>
+<script src="cs_sync.js?v=0.410"></script>
+<script src="cs_save.js?v=0.410"></script>
+<script src="cs_session.js?v=0.410"></script>
+<script src="cs_dice.js?v=0.410"></script>
+<script src="cs_profinfo.js?v=0.410"></script>
+<script src="cs_export.js?v=0.410"></script>
+<script src="cs_import.js?v=0.410"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.406"></script>
-<script src="cs_i18n.js?v=0.406"></script>
+<script src="cs_locale.js?v=0.410"></script>
+<script src="cs_i18n.js?v=0.410"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.406');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.410');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({
@@ -3080,8 +2999,10 @@ function _checkVersionAndReload() {
 function _applyVersionUpdate() {
   try { var m = _currentAppMode(); if (m) sessionStorage.setItem('pf2e_resume_mode', m); } catch (e) {}
   _showBootLoading();
-  // 미저장분은 beforeunload 플러시(cs_save)가 처리. 주사위를 잠깐 보여준 뒤 새 버전으로.
-  setTimeout(function () { _bootReload(); }, 700);
+  // 밀린 저장을 먼저 내보내고(늦어도 5초까지), 주사위를 잠깐 보여준 뒤 새 버전으로.
+  var wait = new Promise(function (res) { setTimeout(res, 700); });
+  var saved = Promise.race([CharSync.flush(), new Promise(function (res) { setTimeout(res, 5000); })]).catch(function () {});
+  Promise.all([wait, saved]).then(function () { CharSync.close(); _bootReload(); });
 }
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'visible') _checkVersionAndReload();
@@ -3194,7 +3115,6 @@ function updateAuthUI(user) {
     slotBar.style.display = 'flex';
     updateSlotBar();
     loadSlotNames(user.uid);
-    document.body.classList.remove('in-session');   // 세션 미소속 기본 — 지도 위젯 숨김 (restoreSession 성공 시 enterSessionUI가 재부여)
     // 이전 세션이 있으면 복귀, 없으면 일반 로드
     if (typeof restoreSession === 'function' && localStorage.getItem(PF_LS('pf2e_sessionId'))) {
       restoreSession().then(function(ok) { if (!ok) loadFromCloud(); });
@@ -3208,6 +3128,7 @@ function updateAuthUI(user) {
     area.innerHTML = '<button class="btn btn-google" onclick="googleLogin()">Google 로그인</button>';
     slotBar.style.display = 'none';
     if (typeof closeSessionModal === 'function') closeSessionModal();
+    CharSync.close();   // 로그아웃 — 열려 있던 문서를 닫는다(밀린 저장은 googleLogout이 먼저 내보낸다)
     if (typeof stopSessionListeners === 'function') stopSessionListeners();
     if (typeof _sessionMode !== 'undefined' && _sessionMode) {
       _sessionMode = false; _currentSession = null; _isGM = false;
@@ -3231,7 +3152,9 @@ function googleLogin() {
 }
 
 function googleLogout() {
-  auth.signOut();
+  // 밀린 저장을 먼저 내보낸다(로그아웃 뒤에는 쓸 수 없다). 서버가 늦어도 4초까지만 기다린다.
+  Promise.race([CharSync.flush(), new Promise(function (res) { setTimeout(res, 4000); })])
+    .then(function () { auth.signOut(); }, function () { auth.signOut(); });
 }
 
 auth.onAuthStateChanged(function(user) {
@@ -3245,85 +3168,27 @@ function saveToCloud() {
 
 function loadFromCloud() {
   if (!currentUser) { alert('로그인이 필요합니다.'); return; }
-  // 세션 모드이면 세션 경로에서 로드
-  if (typeof _sessionMode !== 'undefined' && _sessionMode && typeof loadSessionCharacter === 'function') {
-    loadSessionCharacter(_gmEditTarget || currentUser.uid);
-    return;
-  }
-  var status = document.getElementById('save-status');
-  status.textContent = '불러오는 중...';
-  status.style.color = 'var(--accent)';
-  showMiniLoader();
-  db.collection('users').doc(currentUser.uid).collection(PF_COL.characters).doc(currentSlot).get().then(function(doc) {
-    if (doc.exists && doc.data().data) {
-      var data = JSON.parse(doc.data().data);
-      if (typeof resetCloudVersion === 'function') resetCloudVersion(doc);   // 동시편집 보호: 기준 버전 기록
-      loadData(data);
-      // 모든 UI 재구축
-      if (typeof buildSkills === 'function') buildSkills();
-      if (typeof buildConditions === 'function') buildConditions();
-      if (typeof renderEquip === 'function') renderEquip();
-      if (typeof renderContainers === 'function') renderContainers();
-      if (typeof renderFormulas === 'function') renderFormulas();
-      if (typeof renderLanguages === 'function') renderLanguages();
-      if (typeof renderPets === 'function') renderPets();
-      if (typeof renderFeats === 'function') renderFeats();
-      if (typeof updateSpellSlotsForClass === 'function') updateSpellSlotsForClass();
-      if (typeof renderSpells === 'function') renderSpells();
-      if (typeof renderWeapons === 'function') renderWeapons();
-      if (typeof renderArmorCard === 'function') renderArmorCard();
-      if (typeof renderShieldCard === 'function') renderShieldCard();
-      _cloudResolved = true; _checkReady();
-      recalcAll();
-      status.textContent = '불러오기 완료';
-      status.style.color = 'var(--green)';
-      hideMiniLoader();
-    } else {
-      status.textContent = '이 슬롯은 비어있습니다.';
-      status.style.color = 'var(--text2)';
-      _cloudResolved = true; _checkReady();
-      recalcAll();
-      hideMiniLoader();
-    }
-  }).catch(function(e) {
-    status.textContent = '새 캐릭터';
-    status.style.color = 'var(--text2)';
-    console.warn('[loadFromCloud] empty or error:', e);
-    _cloudResolved = true; _checkReady();
-    recalcAll();
-    hideMiniLoader();
+  // 세션 중이면 세션 캐릭터를 다시 연다
+  if (typeof _sessionMode !== 'undefined' && _sessionMode && typeof reopenSessionCharacter === 'function') { reopenSessionCharacter(); return; }
+  openCharacterDoc(currentUser.uid, currentSlot, { loader: 'mini' }).then(function (ok) {
+    // 이 캐릭터가 세션에 들어가 있으면(다른 기기에서 참가했어도) 세션 화면으로 맞춘다
+    if (ok && typeof adoptSessionFromDoc === 'function') adoptSessionFromDoc(CharSync.state().sessionId);
   });
 }
 
 function switchSlot(slot) {
   if (slot === currentSlot) return;
-  localStorage.setItem(PF_LS('pf2e_lastSlot'), slot);
-  // 현재 슬롯 즉시 저장 후 새 슬롯 로드
-  if (_autoSaveDebounce) { clearTimeout(_autoSaveDebounce); _autoSaveDebounce = null; }
-  if (currentUser) {
-    var data = collectData();
-    var oldSlot = currentSlot;
-    showMiniLoader(); // 저장-쓰기 대기부터 표시(loadFromCloud가 이어받아 해제)
-    db.collection('users').doc(currentUser.uid).collection(PF_COL.characters).doc(oldSlot).set({
-      data: JSON.stringify(data),
-      name: data.name || '이름 없음',
-      updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).then(function() {
-      currentSlot = slot;
-      hideMiniLoader(); // ref 균형(loadFromCloud가 다시 표시·해제) — 동기라 깜빡임 없음
-      loadFromCloud();
-      updateSlotBar();
-      loadSlotNames(currentUser.uid);
-    }).catch(function() {
-      currentSlot = slot;
-      hideMiniLoader();
-      loadFromCloud();
-      updateSlotBar();
-    });
-  } else {
+  if (!currentUser) { currentSlot = slot; localStorage.setItem(PF_LS('pf2e_lastSlot'), slot); updateSlotBar(); return; }
+  // 지금 슬롯의 저장을 마친 뒤에만 넘어간다(openCharacterDoc이 기다린다)
+  openCharacterDoc(currentUser.uid, slot, { loader: 'mini', before: function () {
     currentSlot = slot;
+    localStorage.setItem(PF_LS('pf2e_lastSlot'), slot);
     updateSlotBar();
-  }
+  } }).then(function (ok) {
+    if (!ok) return;
+    loadSlotNames(currentUser.uid);
+    if (typeof adoptSessionFromDoc === 'function') adoptSessionFromDoc(CharSync.state().sessionId);
+  });
 }
 
 // 슬롯 메타데이터 캐시: {1:{name:'...', hasSession:bool}, ...}
@@ -3461,16 +3326,12 @@ function selectSlot(slot) {
   switchSlot(slot);
 }
 
-// 자동 저장은 save() 디바운스(일반 2초/세션 0.5초)가 담당.
-// 변경이 없으면 저장하지 않으므로 별도 인터벌 불필요.
-
-// 페이지 닫기/새로고침 시 대기 중인 저장 즉시 실행
-window.addEventListener('beforeunload', function() {
-  if (_loadComplete && currentUser && _autoSaveDebounce) {
-    clearTimeout(_autoSaveDebounce);
-    _autoSaveDebounce = null;
-    autoSaveNow();
-  }
+// 저장은 연동 엔진(cs_sync.js)이 맡는다: 바뀐 항목이 있을 때만, 일반 2초 / 세션 0.5초 뒤.
+// 아직 서버에 올라가지 않은 변경이 있는 채로 닫으려 하면 붙잡는다(닫히는 순간의 저장은 끝까지 간다는 보장이 없다).
+window.addEventListener('beforeunload', function (e) {
+  if (!currentUser || !CharSync.state().unsaved) return;
+  CharSync.flush();
+  e.preventDefault(); e.returnValue = '';
 });
 
 // ── Mobile bottom nav tab switching ──
@@ -3481,8 +3342,6 @@ function mobileNavSwitch(id) {
 }
 </script>
 
-<!-- 지도 FAB (주사위 위젯 옆 · 세션 모드에서만) — 시트 내 '지도 보기' 토글 -->
-<button id="map-fab" onclick="MapView.toggleFullscreen()" title="지도 보기" aria-label="지도 보기"><pf-icon name=map></pf-icon></button>
 
 
 </body>
