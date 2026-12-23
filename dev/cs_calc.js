@@ -164,7 +164,8 @@ function syncAllTeml() { syncAllProfRanks(); }
 //  TRAIT TOOLTIP HELPERS
 // ═══════════════════════════════════════════════
 
-function traitTag(name) {
+// 특성 하나의 표시 이름과 설명({label, desc}). 설명이 없으면 desc 는 null.
+function traitInfo(name) {
   // v526~ TRAIT_DB array 형식. id 또는 name_ko로 lookup, 끝의 dice 표기 제거 후 재시도
   // 수치가 붙은 슬러그(deadly-d8·fatal-d10·volley-30)는 바탕 특성(deadly·fatal·volley)의 설명을 쓴다
   const _base = /^[a-z][a-z-]*-(?:d?\d+)$/.test(name) ? name.replace(/-(?:d?\d+)$/, '') : null;
@@ -173,52 +174,24 @@ function traitTag(name) {
   // 글로서리(PF2eAnc._glossary.traitKo: slug→한글)로 한글화 후 재조회하여 설명을 해소.
   const gloss = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary && PF2eAnc._glossary.traitKo) ? PF2eAnc._glossary.traitKo : null;
   if (!t && gloss) { const ko = gloss(name); if (ko && ko !== name) t = getTrait(ko); }
-  const desc = t?.desc || null;
   // 표시 라벨: 한글 우선. TRAIT_DB name_ko가 영문 슬러그(arcane 등)면 글로서리 한글명으로 대체.
   const _hangul = s => /[가-힣]/.test(s || '');
   let label = (t && _hangul(t.name_ko)) ? t.name_ko : name;
   if (!_hangul(label) && gloss) { const ko = gloss(label); if (ko && ko !== label) label = ko; }
   if (_base && gloss) { const ko = gloss(name); if (ko && ko !== name) label = ko; }   // 칩 이름은 수치까지 (치명 d8)
-  if (desc) {
-    return `<span class="trait-tag" onmouseenter="posTraitTip(this)" onmouseleave="hideTraitTip(this)" ontouchstart="toggleTraitTip(event,this)">${label}<span class="trait-balloon">${desc}</span></span>`;
-  }
+  return { label: label, desc: t?.desc || null };
+}
+
+// 특성 칩. 설명이 있으면 data-trait 를 달아 둔다 — 설명 창은 본문의 밑줄 참조와 같은 것을 쓴다(initRefLinkTooltips).
+function traitTag(name) {
+  const t = traitInfo(name);
+  if (t.desc) return `<span class="trait-tag" data-trait="${String(name).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">${t.label}</span>`;
   // 설명이 없어도 동일한 칩 형태(.trait-tag)로 통일 — plain .tag로 떨어져 "칩 아닌 것"이 섞이지 않도록.
-  return `<span class="trait-tag">${label}</span>`;
+  return `<span class="trait-tag">${t.label}</span>`;
 }
 
-function posTraitTip(el) {
-  const balloon = el.querySelector('.trait-balloon');
-  if (!balloon) return;
-  balloon.style.display = 'block';
-  const rect = el.getBoundingClientRect();
-  const bRect = balloon.getBoundingClientRect();
-  let left = rect.left + rect.width/2 - bRect.width/2;
-  let top = rect.top - bRect.height - 6;
-  if (left < 4) left = 4;
-  if (left + bRect.width > window.innerWidth - 4) left = window.innerWidth - bRect.width - 4;
-  if (top < 4) top = rect.bottom + 6;
-  balloon.style.left = left + 'px';
-  balloon.style.top = top + 'px';
-}
-
-function hideTraitTip(el) {
-  const balloon = el.querySelector('.trait-balloon');
-  if (balloon && !el.classList.contains('tip-open')) balloon.style.display = 'none';
-}
-
-function toggleTraitTip(e, el) {
-  e.preventDefault();
-  e.stopPropagation();
-  const isOpen = el.classList.contains('tip-open');
-  document.querySelectorAll('.trait-tag.tip-open').forEach(t => { t.classList.remove('tip-open'); hideTraitTip(t); });
-  if (!isOpen) { el.classList.add('tip-open'); posTraitTip(el); }
-}
-// 아무 곳이나 터치/클릭하면 열린 태그 풍선 닫기
-document.addEventListener('click', () => {
-  document.querySelectorAll('.trait-tag.tip-open').forEach(t => t.classList.remove('tip-open'));
-});
+// 아무 곳이나 터치/클릭하면 열린 주문 풍선 닫기
 document.addEventListener('touchstart', () => {
-  document.querySelectorAll('.trait-tag.tip-open').forEach(t => t.classList.remove('tip-open'));
   document.querySelectorAll('.spell-tip.tip-open').forEach(t => { t.classList.remove('tip-open'); const b = t.querySelector('.spell-balloon'); if (b) b.style.display = 'none'; });
 }, {passive: true});
 document.addEventListener('click', () => {
@@ -276,15 +249,15 @@ document.addEventListener('click', () => {
   }, {passive: true});
 })();
 
-// ref-link[data-ref="cat.slug"] 툴팁: 호버=미리보기 / 클릭·탭=고정(스크롤로 긴 내용 읽기, ✕·바깥클릭 닫기).
-// 모바일도 탭으로 고정(홀드 불필요).
+// 참조 설명 창: 본문의 밑줄 참조(ref-link[data-ref="cat.slug"]·[data-rule])와 특성 칩(trait-tag[data-trait])이 함께 쓴다.
+// 호버=미리보기 / 클릭·탭=고정(스크롤로 긴 내용 읽기, ✕·바깥클릭 닫기). 모바일도 탭으로 고정(홀드 불필요).
 (function initRefLinkTooltips() {
   let balloon = null, pinned = false;
   function getBalloon() {
     if (balloon) return balloon;
     balloon = document.createElement('div');
     balloon.className = 'reflink-balloon';
-    balloon.style.cssText = 'position:fixed;display:none;background:#1c1712;color:#eee;border:1px solid var(--gold,#c9a44a);padding:10px 12px;border-radius:8px;font-size:12px;z-index:10001;max-width:min(360px,92vw);max-height:56vh;overflow:auto;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,0.55);-webkit-overflow-scrolling:touch;';
+    balloon.style.cssText = 'position:fixed;display:none;background:#1c1712;color:#eee;border:1px solid var(--gold,#c9a44a);padding:10px 12px;border-radius:8px;font-size:12px;z-index:99999;max-width:min(360px,92vw);max-height:56vh;overflow:auto;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,0.55);-webkit-overflow-scrolling:touch;';
     document.body.appendChild(balloon);
     return balloon;
   }
@@ -293,6 +266,10 @@ document.addEventListener('click', () => {
   function body(ref) {
     if (cache[ref] !== undefined) return cache[ref];
     if (typeof PF2eData === 'undefined') return null;   // 카탈로그 미로드 → 다음 시도 때 재조회(캐시 안 함)
+    if (ref.indexOf('trait:') === 0) {  // 특성 칩
+      const t = traitInfo(ref.slice(6));
+      return t.desc ? (cache[ref] = { name: t.label, desc: t.desc }) : null;
+    }
     if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
       const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
       const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
@@ -332,8 +309,14 @@ document.addEventListener('click', () => {
     const b = getBalloon(); b.style.pointerEvents = 'auto'; b.innerHTML = html; b.style.display = 'block'; pinned = true; place(el);
   }
   function hide() { pinned = false; if (balloon) balloon.style.display = 'none'; }
-  function _refOf(el) { return el.dataset.rule ? 'rule:' + el.dataset.rule : el.dataset.ref; }
-  const SEL = '.ref-link[data-ref], .ref-link[data-rule]';
+  function _refOf(el) { return el.dataset.trait != null ? 'trait:' + el.dataset.trait : el.dataset.rule ? 'rule:' + el.dataset.rule : el.dataset.ref; }
+  const TRAIT = '.trait-tag[data-trait]';
+  const SEL = '.ref-link[data-ref], .ref-link[data-rule], ' + TRAIT;
+  // 특성 칩은 고르는 목록의 줄·접히는 카드 안에 있는 일이 많다 — 칩을 누른 것이 그 줄을 누른 것으로 번지지 않게 먼저 받는다
+  document.addEventListener('click', e => {
+    const el = e.target.closest(TRAIT);
+    if (el) { pin(el); e.preventDefault(); e.stopPropagation(); }
+  }, true);
   document.addEventListener('mouseover', e => { const el = e.target.closest(SEL); if (el) preview(el); });
   document.addEventListener('mouseout', e => { if (!pinned && e.target.closest(SEL)) hide(); });
   document.addEventListener('click', e => {
@@ -687,7 +670,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.407').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.408').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
