@@ -302,12 +302,9 @@ function updateSessionBar() {
   if (!bar || !_currentSession || _isGM) return;
   const playerCount = Object.keys(_currentSession.players || {}).length;
   bar.innerHTML =
-    '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;">' +
-      '<span style="color:#f5c518;font-weight:700;"><pf-icon name=die></pf-icon> ' + _esc(_currentSession.name || '세션') + '</span>' +
-      '<span style="color:#3498db;">플레이어</span>' +
-      '<span style="color:#888;font-size:11px;">참가자 ' + playerCount + '명</span>' +
-      '<button class="btn btn-danger" onclick="leaveSession()" style="margin-left:auto;">세션 나가기</button>' +
-    '</div>';
+    '<b>' + _esc(_currentSession.name || '세션') + '</b>' +
+    '<span>플레이어로 참가 중 · 참가자 ' + playerCount + '명</span>' +
+    '<button class="pf-button small" onclick="leaveSession()">세션 나가기</button>';
 }
 function _esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
@@ -327,12 +324,14 @@ function openJoinSessionModal() {
   if (!currentUser) { alert('로그인이 필요합니다.'); return; }
   const overlay = _getOrCreateSessionOverlay();
   overlay.innerHTML =
-    '<div class="session-modal">' +
-      '<h3 style="color:#3498db;margin:0 0 16px;">세션 참가</h3>' +
-      '<input id="session-code-input" type="text" placeholder="참가 코드 (6자리)" maxlength="6" style="width:100%;padding:8px;background:#222;border:1px solid #555;color:#fff;border-radius:4px;font-size:18px;text-align:center;letter-spacing:4px;font-family:monospace;box-sizing:border-box;text-transform:uppercase;">' +
-      '<div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;">' +
-        '<button class="btn btn-ghost" onclick="closeSessionModal()">취소</button>' +
-        '<button class="btn btn-green" onclick="joinSession(document.getElementById(\'session-code-input\').value)">참가</button>' +
+    '<div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="session-dialog-title">' +
+      '<h3 class="pf-band" id="session-dialog-title">세션 참가</h3>' +
+      '<div class="pf-dialog-body">' +
+        '<input id="session-code-input" class="pf-input pf-code" type="text" placeholder="참가 코드 (6자리)" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key===\'Enter\')joinSession(this.value)">' +
+      '</div>' +
+      '<div class="pf-dialog-foot">' +
+        '<button class="pf-button" onclick="closeSessionModal()">취소</button>' +
+        '<button class="pf-button primary" onclick="joinSession(document.getElementById(\'session-code-input\').value)">참가</button>' +
       '</div>' +
     '</div>';
   overlay.classList.remove('hidden');
@@ -343,12 +342,13 @@ function openCharacterChoiceModal() {
   if (!currentUser || !_currentSession) return;
   const overlay = _getOrCreateSessionOverlay();
   overlay.innerHTML =
-    '<div class="session-modal" style="max-width:400px;">' +
-      '<h3 style="color:#f5c518;margin:0 0 16px;">세션에 참가할 캐릭터 선택</h3>' +
-      '<p style="color:#aaa;font-size:12px;margin:0 0 12px;">개인 슬롯의 캐릭터를 그대로 세션에서 사용합니다.</p>' +
-      '<div id="session-slot-list" style="display:flex;flex-direction:column;gap:4px;">로딩 중...</div>' +
-      '<div style="border-top:1px solid #444;margin:12px 0 8px;"></div>' +
-      '<button class="btn btn-ghost" onclick="_cancelJoin()" style="width:100%;justify-content:center;">취소</button>' +
+    '<div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="session-dialog-title">' +
+      '<h3 class="pf-band" id="session-dialog-title">세션에 참가할 캐릭터 선택</h3>' +
+      '<div class="pf-dialog-body list">' +
+        '<p class="pf-note">개인 슬롯의 캐릭터를 그대로 세션에서 사용합니다.</p>' +
+        '<div id="session-slot-list" class="pf-rows"><p class="pf-note">불러오는 중…</p></div>' +
+      '</div>' +
+      '<div class="pf-dialog-foot"><button class="pf-button" onclick="_cancelJoin()">취소</button></div>' +
     '</div>';
   overlay.classList.remove('hidden');
   const sid = _currentSession.id;
@@ -367,18 +367,18 @@ function openCharacterChoiceModal() {
       try { name = d && d.data ? (JSON.parse(d.data).fields || {}).name : null; } catch (e) {}
       if (!name && d && d.name && d.name !== '이름 없음') name = d.name;
       if (d && d.sessionId && d.sessionId !== sid) {
-        items += '<button disabled style="padding:8px;background:#222;color:#666;border:1px solid #333;border-radius:4px;text-align:left;font-size:12px;cursor:not-allowed;">' +
-          '슬롯 ' + i + ': ' + _esc(name || '빈 슬롯') + ' <span style="color:#e74c3c;font-size:10px;">— 다른 세션 참가 중</span></button>';
+        items += '<button class="pf-row" disabled><small>슬롯 ' + i + '</small>' +
+          '<span class="pf-row-main"><b>' + _esc(name || '빈 슬롯') + '</b><small>다른 세션 참가 중</small></span></button>';
       } else {
-        const label = name ? '<strong style="color:#fff;">' + _esc(name) + '</strong>' : '<span style="color:#888;">빈 슬롯 (새 캐릭터)</span>';
-        items += '<button onclick="selectSlotForSession(\'' + slotId + '\')" style="padding:8px;background:#333;color:#ccc;border:1px solid #555;border-radius:4px;cursor:pointer;text-align:left;font-size:12px;">슬롯 ' + i + ': ' + label + '</button>';
+        items += '<button class="pf-row" onclick="selectSlotForSession(\'' + slotId + '\')"><small>슬롯 ' + i + '</small>' +
+          '<span class="pf-row-main">' + (name ? '<b>' + _esc(name) + '</b>' : '<small>빈 슬롯 (새 캐릭터)</small>') + '</span></button>';
       }
     }
     list.innerHTML = items;
   }).catch(function (e) {
     console.error('[openCharacterChoiceModal]', e);
     const list = document.getElementById('session-slot-list');
-    if (list) list.textContent = '슬롯 목록을 불러오지 못했습니다.';
+    if (list) list.innerHTML = '<p class="pf-note">슬롯 목록을 불러오지 못했습니다.</p>';
   });
 }
 
@@ -387,7 +387,7 @@ function _getOrCreateSessionOverlay() {
   if (!overlay) {
     overlay = document.createElement('div');
     overlay.id = 'session-modal-overlay';
-    overlay.className = 'session-overlay hidden';
+    overlay.className = 'pf-veil hidden';
     overlay.addEventListener('click', function (e) { if (e.target === overlay) _cancelJoin(); });
     document.body.appendChild(overlay);
   }
@@ -500,11 +500,14 @@ function _showEmptyPartyMessage() {
   var anchor = document.getElementById('session-bar') || document.getElementById('slot-bar');
   if (anchor) {
     anchor.insertAdjacentHTML('afterend',
-      '<div id="gm-empty-msg" style="text-align:center;padding:80px 20px;color:#666;">' +
-        '<p style="font-size:16px;margin-bottom:8px;">아직 참가한 플레이어가 없습니다.</p>' +
-        '<p style="font-size:13px;">참가 코드: <strong style="color:#f5c518;font-family:monospace;font-size:18px;letter-spacing:3px;">' + _esc(_currentSession.joinCode) + '</strong></p>' +
-        '<p style="font-size:11px;margin-top:8px;">이 코드를 플레이어에게 공유하세요.</p>' +
-      '</div>'
+      '<div id="gm-empty-msg"><div class="pf-dialog">' +
+        '<h3 class="pf-band">' + _esc(_currentSession.name || '세션') + '</h3>' +
+        '<div class="pf-dialog-body" style="align-items:center;text-align:center;">' +
+          '<p>아직 참가한 플레이어가 없습니다.<br>아래 참가 코드를 플레이어에게 알려 주세요.</p>' +
+          '<strong class="pf-code">' + _esc(_currentSession.joinCode) + '</strong>' +
+        '</div>' +
+        '<div class="pf-dialog-foot"><a class="pf-button" href="GMSheet.html" onclick="return _gmToLobby(event)"><pf-icon name=back></pf-icon> 로비로</a></div>' +
+      '</div></div>'
     );
   }
 }
@@ -557,20 +560,20 @@ function _updateGMSwitchPopup() {
   if (!popup || !_currentSession) return;
   var players = _currentSession.players || {};
   var uids = Object.keys(players);
-  var head = '<div class="gm-popup-header"><pf-icon name=die></pf-icon> ' + _esc(_currentSession.name || '세션') + '</div>';
-  var lobbyLink = '<a class="gm-popup-lobby" href="GMSheet.html" onclick="return _gmToLobby(event)">← 로비로</a>';
+  var head = '<div class="pf-band">' + _esc(_currentSession.name || '세션') + '</div>';
+  var lobbyLink = '<a class="pf-row" href="GMSheet.html" onclick="return _gmToLobby(event)"><pf-icon name=back></pf-icon> 로비로</a>';
   if (!uids.length) {
-    popup.innerHTML = head + '<div style="padding:12px;color:#666;font-size:12px;text-align:center;">참가자 없음</div>' + lobbyLink;
+    popup.innerHTML = head + '<p class="pf-note">참가자 없음</p>' + lobbyLink;
     return;
   }
   var html = head;
   uids.forEach(function (uid) {
     var p = players[uid];
     // 추방은 로비(GMSheet)에서만
-    html += '<div class="gm-popup-item' + (uid === _gmActiveTab ? ' active' : '') + '" onclick="_gmFabSwitchTo(\'' + uid + '\')">' +
-      '<span class="gm-popup-who"><span>' + _esc(p.displayName || '???') + '</span>' +
-      '<span class="gm-popup-char" id="gm-fab-char-' + uid + '">...</span></span>' +
-    '</div>';
+    html += '<button class="pf-row' + (uid === _gmActiveTab ? ' on' : '') + '" onclick="_gmFabSwitchTo(\'' + uid + '\')">' +
+      '<span class="pf-row-main"><b>' + _esc(p.displayName || '???') + '</b>' +
+      '<small id="gm-fab-char-' + uid + '">…</small></span>' +
+    '</button>';
   });
   popup.innerHTML = html + lobbyLink;
 
