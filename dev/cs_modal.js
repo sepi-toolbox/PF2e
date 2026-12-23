@@ -2077,7 +2077,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   let prereqWarn = '';
   if (value && typeof _hasFeatPrereqIssue === 'function') {
     try {
-      if (_hasFeatPrereqIssue({id:_fd?.id,name:value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행 조건 미충족</div>';
+      if (_hasFeatPrereqIssue({id:_fd?.id,name:value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> ' + _prereqMissingText({id:_fd?.id}) + '</div>';
     } catch(e) { console.warn('prereq check error:', e); }
   }
   // 지식 슬롯 초과 안내 (부여 지식이 2칸을 넘겨 아직 미적용) — 해당 재주 인스턴스로 조회
@@ -3782,7 +3782,55 @@ function _prereqWarnBanner(feat) {
   let met = true;
   try { met = _checkPrereqs(feat); } catch(e) {}
   if (met) return '';
-  return `<div style="background:#f4433620;border:1px solid #f44336;border-radius:4px;padding:6px 10px;margin-bottom:6px;color:#f44336;font-size:11px;font-weight:600;"><pf-icon name=alert></pf-icon> 선행 조건이 충족되지 않았습니다</div>`;
+  return `<div style="background:#f4433620;border:1px solid #f44336;border-radius:4px;padding:6px 10px;margin-bottom:6px;color:#f44336;font-size:11px;font-weight:600;"><pf-icon name=alert></pf-icon> ${_prereqMissingText(feat)}</div>`;
+}
+
+// 채우지 못한 선행 조건을 읽는 말로 — 「기만 전문가 (지금 숙련)」. 판정은 _checkOnePrereq 그대로, 여기서는 이름만 붙인다.
+function _describePrereq(cond) {
+  const R = (typeof RANK_LABELS !== 'undefined') ? RANK_LABELS : {};
+  const rank = v => R[String(v)] || '미숙련';
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (cond.skill) {
+    const sk = (typeof SKILLS !== 'undefined') ? SKILLS.find(x => x.id === cond.skill) : null; if (!sk) return '';
+    return `${sk.name} ${rank(cond.rank || 2)} (지금 ${rank(parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0))})`;
+  }
+  if (cond.perception != null) return `지각 ${rank(cond.perception)} (지금 ${rank(parseInt(document.getElementById('prof-perc')?.value || 0))})`;
+  if (cond.lore != null) return `지식 기술 하나가 ${rank(cond.lore)} 이상`;
+  if (cond.ability) {
+    const cur = getMod(cond.ability), sign = n => (n >= 0 ? '+' : '') + n;
+    return `${(typeof ATTR_KO !== 'undefined' && ATTR_KO[cond.ability]) || cond.ability} ${sign(cond.min || 0)} 이상 (지금 ${sign(cur)})`;
+  }
+  if (cond.vision) return (typeof VISION_KO !== 'undefined' && VISION_KO[cond.vision]) || cond.vision;
+  if (cond.divineFont) return '신성 원천 ' + ({ heal: '치유', harm: '해악', either: '치유 또는 해악' }[cond.divineFont] || cond.divineFont);
+  if (cond.featSlug || cond.feat) {
+    const f = cond.featSlug && typeof getFeat === 'function' ? getFeat(cond.featSlug) : null;
+    return `재주 「${esc((f && f.name_ko) || cond.feat_ko || cond.feat || cond.featSlug)}」`;
+  }
+  if (cond.ancestry) return '혈통 ' + esc(cond.ancestry);
+  if (cond.heritage) return '유산 ' + esc(cond.heritage);
+  if (cond.subclass) {
+    const sub = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB.find(x => x.id === cond.subclass || x.slug === cond.subclass) : null;
+    return `「${esc((sub && sub.name_ko) || cond.subclass)}」`;
+  }
+  if (cond.or) {
+    // 같은 조건을 영어·한글 이름으로 나란히 적어 둔 것은 한글 쪽만 보인다
+    let parts = cond.or.map(_describePrereq).filter(Boolean);
+    if (parts.some(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')))) parts = parts.filter(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')));
+    return [...new Set(parts)].join(' 또는 ');
+  }
+  return '';
+}
+function _prereqMissing(feat) {
+  const slug = feat && (feat.id || feat.slug);
+  const conds = (slug && typeof PREREQ_STRUCT !== 'undefined' && PREREQ_STRUCT[slug]) || [];
+  const out = [];
+  for (const c of conds) { let ok = true; try { ok = _checkOnePrereq(c); } catch (e) {} if (!ok) { const t = _describePrereq(c); if (t) out.push(t); } }
+  return out;
+}
+// 경고에 쓰는 한 줄: 무엇이 모자란지 알면 그것을, 모르면 예전 문구를
+function _prereqMissingText(feat) {
+  let miss = []; try { miss = _prereqMissing(feat); } catch (e) {}
+  return miss.length ? '선행 조건 부족: ' + miss.join(' · ') : '선행 조건이 충족되지 않았습니다';
 }
 
 // ── 텍스트 기반 전제조건 체크 (폴백) ──
@@ -4163,7 +4211,7 @@ function renderOptions(data) {
     row.innerHTML = `
       ${_ico ? `<div class="opt-row-icon" style="background:none;">${_ico}</div>` : '<div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>'}
       <span class="opt-row-name" ${prereqFail ? 'style="opacity:0.5;"' : ''}>${nameKo}${_featGlyph}</span>
-      ${prereqFail ? '<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="선행 조건 미충족"><pf-icon name=alert></pf-icon></span>' : ''}
+      ${prereqFail ? `<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="${_prereqMissingText(item).replace(/"/g, '&quot;')}"><pf-icon name=alert></pf-icon></span>` : ''}
       ${(!_isFeatRow && actionsHtml) ? `<span class="opt-row-actions">${actionsHtml}</span>` : ''}
       ${levelText !== '' ? (
         (modalType === 'equip-browse' && item.price && item.price !== '—')
