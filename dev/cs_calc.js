@@ -670,7 +670,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.415').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.416').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1148,7 +1148,7 @@ function setSkillTrained(id) {
 const SPELL_FEAT_MODS = [
   // 주사위 변경
   { fs:'healing-hands', ss:'heal', note:'<b>치유의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
-  { fs:'harming-hands', ss:'harm', note:'<b>해로운 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
+  { fs:'harming-hands', ss:'harm', note:'<b>해악의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
   { fs:'magic-hands', ss:'heal', note:'<b>마법 손</b> — 상처 치료 성공 시 d8→d10, 치유에 레벨만큼 상태 보너스.' },
   // 시전 방식 변경
   { fs:'selective-energy', ss:'heal', note:'<b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },

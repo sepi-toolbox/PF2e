@@ -2837,7 +2837,7 @@ function growthFullTraditionCardHTML() {
   return `<div class="growth-slot filled" style="flex-wrap:wrap;cursor:default;">
     <div class="growth-slot-icon"><pf-icon name=book></pf-icon></div>
     <div class="growth-slot-body">
-      <div class="growth-slot-label">준비형 주문시전 Prepared Casting</div>
+      <div class="growth-slot-label">준비형 주문 시전 Prepared Casting</div>
       <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 일일 준비하세요.</div>
     </div>
   </div>`;
@@ -3917,7 +3917,7 @@ function _checkPrereqsText(prereqStr) {
       const found = getFeat(c);
       if (found && (learnedFeats.has(found.name_ko) || learnedFeats.has(found.name_en))) continue;
     }
-    if (c === '주문시전 클래스 특성') { if (!state.selectedClass?.tradition) return false; continue; }
+    if (c === '주문 시전 클래스 특성') { if (!state.selectedClass?.tradition) return false; continue; }
     if (c.includes('원천') || c.includes('동물') || c.includes('사역마')) continue;
     if (c.includes('주문')) { if (!state.selectedClass?.tradition) return false; continue; }
     return false;

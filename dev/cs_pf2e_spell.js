@@ -94,6 +94,12 @@
     //   첫매치 반환 시 충돌 '패자' 오해소 + spellSlug 경유 저장본이 엉뚱한 주문으로 영구 변환됨(마이그레이션 오염).
     let match = null, count = 0;
     for (const sp of _list) { if ((sp.name_ko || '') === key) { match = sp; if (++count > 1) break; } }
+    if (count) return count === 1 ? match : null;
+    // 3순위: 바뀌기 전의 한글 이름(이름만 적힌 옛 저장) — 하나로 정해질 때만
+    const P = root.PF2eData;
+    if (P && P.oldNameOf && typeof key === 'string' && /[가-힣]/.test(key)) {
+      for (const sp of _list) { const o = P.oldNameOf(sp.name_en); if (o && o.split(' | ').indexOf(key) !== -1) { match = sp; if (++count > 1) break; } }
+    }
     return count === 1 ? match : null;
   }
 

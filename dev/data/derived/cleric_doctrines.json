@@ -1,5 +1,5 @@
 {
- "note": "클레릭 교리(Doctrine) 정본 — 레벨별 숙련성장(prof_changes)+주문시전 발전(features)+부여재주. FVTT 컴펜디움에 없는 기계효과(수작업 정본, PC1/PC2). DataManager 단일소스, 런타임 SUBCLASS_DB에 주입.",
+ "note": "클레릭 교리(Doctrine) 정본 — 레벨별 숙련성장(prof_changes)+주문 시전 발전(features)+부여재주. FVTT 컴펜디움에 없는 기계효과(수작업 정본, PC1/PC2). DataManager 단일소스, 런타임 SUBCLASS_DB에 주입.",
  "rows": [
   {
    "id": "doctrine-cloistered",
@@ -16,21 +16,21 @@
    "features": [
     {
      "lv": 3,
-     "name_ko": "전문가 주문시전자",
+     "name_ko": "전문가 주문 시전자자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
      "slug": "expert-spellcaster"
     },
     {
      "lv": 15,
-     "name_ko": "달인 주문시전자",
+     "name_ko": "달인 주문 시전자자",
      "name_en": "Master Spellcaster",
      "desc": "주문 시전에 대한 달인급 숙달을 달성했습니다. 주문 명중과 주문 DC의 숙련도가 달인으로 증가합니다.",
      "slug": "master-spellcaster"
     },
     {
      "lv": 19,
-     "name_ko": "전설 주문시전자",
+     "name_ko": "전설 주문 시전자자",
      "name_en": "Legendary Spellcaster",
      "desc": "마법의 완벽한 숙달을 이루었습니다. 주문 명중과 주문 DC의 숙련도가 전설로 증가합니다.",
      "slug": "legendary-spellcaster"
@@ -113,9 +113,9 @@
     },
     {
      "lv": 11,
-     "name_ko": "전문가 주문시전자",
+     "name_ko": "전문가 주문 시전자자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문 시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
      "slug": "expert-spellcaster"
     },
     {
@@ -127,7 +127,7 @@
     },
     {
      "lv": 19,
-     "name_ko": "달인 주문시전자",
+     "name_ko": "달인 주문 시전자자",
      "name_en": "Master Spellcaster",
      "desc": "신격 선호 무기, 주문 명중, 주문 DC의 숙련도가 달인으로 증가합니다.",
      "slug": "master-spellcaster"
