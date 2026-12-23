@@ -126,7 +126,7 @@ try {
   await load('R-sorcerer-known');
   assert.equal(await count(rank+'.ps-pip'),4);
   await click(rank+'.ps-sig');
-  assert.ok(await count('#spell-ranks-container [data-rank="2"] .ps-line.spell-slot-row')>=2);
+  assert.ok(await count('#spell-ranks-container [data-rank="2"] .ps-line.ps-fixed')>=2);
   await click(rank+'.ps-cast');
   await shot('sorcerer');
   await load('M-sorcerer-bard');
@@ -152,6 +152,50 @@ try {
     await view(1280);
     await p.waitForSelector('.ps-extra-tab',{visible:true,timeout:3000});
   } else await view(390);
+  // 집중·선천·의식·클래스 주문은 묶음만 다를 뿐 같은 행이어야 한다(높이·글자·열·아이콘).
+  await view(1400);
+  await load('Q-wizard-prep');
+  await p.evaluate(async()=>{
+    await _loadRitualKo();
+    state.spells.focus=[{id:'force-bolt',name:'역장 화살'},{id:'soothe',name:'진정'}];
+    state.spells.innate=[{id:'light',name:'빛',type:'cantrip',uses:'자유',tradition:'비전',_source:'시험'},{id:'fear',name:'공포',type:'spell',uses:'하루 1회',rank:1},{id:'heal',name:'치유',type:'spell',uses:'하루 3회',rank:2}];
+    state.rituals=['animate-object','resurrect'];state.innateSpellsUsed={};
+    renderSpells();
+    document.querySelector('#fp-max').value=2;document.querySelector('#fp-cur').value=2;DesktopSpells.drawFocus();
+  });
+  const shape={};
+  for(const [t,host] of [['class','#spells-cantrip'],['class','#spell-ranks-container'],['focus','#spells-focus'],['innate','#spells-innate'],['ritual','#ritual-list']]) {
+    if(!touch) await click('#spell-subtab-'+t);
+    if(host!=='#spell-ranks-container') await shot('same-'+t);
+    shape[host]=await p.$$eval(host+' .ps-line:not(:has(.empty))',ls=>[...new Set(ls.map(l=>{
+      const c=getComputedStyle(l),n=getComputedStyle(l.querySelector('.ps-name')),k=getComputedStyle(l.querySelector('.ps-pick'));
+      return JSON.stringify([c.minHeight,c.marginTop,c.marginBottom,c.padding,c.borderLeftWidth,c.borderBottomWidth,c.backgroundColor,n.fontSize,n.fontWeight,n.paddingLeft,k.gridTemplateColumns,l.querySelectorAll('img').length]);
+    }))]);
+  }
+  const kinds=new Set(Object.values(shape).flat().map(x=>touch?x.replace(/"[^"]*px [^"]*px"/g,''):x));
+  assert.equal(kinds.size,1,JSON.stringify(shape,null,1));
+  if(!touch) await click('#spell-subtab-focus');
+  await click('#spells-focus .ps-cast');
+  assert.equal(await p.$eval('#fp-cur',e=>e.value),'1');
+  await click('#spells-focus .ps-cast');
+  assert.equal(await count('#spells-focus .ps-cast:enabled'),0);
+  if(!touch) await click('#spell-subtab-innate');
+  const innate='#spells-innate section:last-child ';
+  await click(innate+'.ps-cast');
+  assert.equal(await count(innate+'.spent'),0);
+  await click(innate+'.ps-cast');await click(innate+'.ps-cast');
+  assert.equal(await count(innate+'.spent'),1);
+  assert.equal(await p.evaluate(()=>state.innateSpellsUsed[2]),3);
+  await click(innate+'.ps-cast');
+  assert.equal(await count(innate+'.spent'),0);
+  if(!touch) await click('#spell-subtab-ritual');
+  await click('#ritual-list .ps-pick');
+  await shot('same-ritual-open');
+  assert.equal(await count('#ritual-list .ps-ritual-info'),1);
+  assert.ok(!/\d (day|hour|minute)/.test(await p.$eval('#ritual-list .spell-inline-detail',e=>e.innerText)));
+  assert.equal(await count('#spell-innate-bar .ps-print'),1);
+  await click('#ritual-list .ps-remove');
+  assert.equal(await p.evaluate(()=>state.rituals.length),1);
   await load('A-fighter');
   assert.equal(await active(),'spell-subtab-ritual');
   assert.equal(await count('#spell-ranks-container .ps-line'),0);

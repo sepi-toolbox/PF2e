@@ -90,7 +90,7 @@ const DesktopSpells = (() => {
     } else line.append(node('span','ps-blank'));
     const fixed = i < 0 || p.font;
     const pick = button('ps-pick'+(ref?'':' empty'),null,()=>{
-      if (fixed) toggleSpellInline(pick,id);
+      if (fixed) openDetail(pick,sp,id,p.entry?.atk);
       else picker(p,r,i,ref);
     }, name+(fixed?' 상세 보기':r? ' · '+r+'랭크 주문 선택':' · 캔트립 선택'));
     const label = node('span','ps-name',name);
@@ -101,7 +101,7 @@ const DesktopSpells = (() => {
     pick.append(label,action(sp),node('span','ps-duration',ref?dur||'—':''),
       node('span','ps-range',ref?sp?.range||'—':''));
     line.append(pick);
-    if (fixed) line.classList.add('spell-slot-row');
+    if (fixed) line.classList.add('ps-fixed');
     if (shared && p.source === 'class' && ref && r && getLevel() >= 3 && tag !== '시그니처') {
       const on = spellSame(state.signatureSpells?.[r],id);
       const sig = button('ps-sig',null,()=>setSignatureSpell(r,on?null:id),name+' 시그니처 '+(on?'해제':'지정'));
@@ -119,11 +119,7 @@ const DesktopSpells = (() => {
     section.dataset.rank = r;
     section.append(node('h3','ps-heading',r ? r+'랭크 주문' : '캔트립'));
     let next = -1;
-    if (!r) {
-      const head = node('div','ps-columns');
-      for (const s of ['','','','지속시간','사거리']) head.append(node('span','',s));
-      section.append(head);
-    } else if (shared) {
+    if (r && shared) {
       const pips = node('div','ps-pips');
       for (let j=0;j<count;j++) {
         const spent = !!p.used?.[r]?.[j];
@@ -155,12 +151,130 @@ const DesktopSpells = (() => {
     }
     return section;
   }
+  // 열 머리글은 탭마다 첫 묶음에 한 번만 둔다.
+  function columns(host) {
+    host.querySelectorAll('.ps-columns').forEach(n=>n.remove());
+    const first = host.querySelector('.ps-heading');
+    if (!first) return;
+    const head = node('div','ps-columns');
+    for (const s of ['','','행동','지속시간','사거리']) head.append(node('span','',s));
+    first.after(head);
+  }
+  // 집중·선천·의식 주문도 일반 주문과 같은 행으로 그린다. 다른 것은 묶음 이름과 「시전」이 쓰는 자원뿐이다.
+  // o: {rank, tag, spent, cast, castTitle, disabled, castTime, extra, remove}
+  // 행 아래로 상세를 펼친다. 시전 시간은 행과 같은 표기로 바꾼다. 닫혔으면 null.
+  function openDetail(pick,sp,id,atk) {
+    toggleSpellInline(pick,id,atk);
+    const detail = pick.closest('.ps-line').nextElementSibling;
+    if (!detail?.classList.contains('spell-inline-detail')) return null;
+    if (sp) detail.querySelector('.spell-actions')?.replaceChildren(action(sp));
+    return detail;
+  }
+  function plainRow(ref,o) {
+    const id = spellSlug(ref), sp = (id && getSpell(id)) || getSpell(ref?.name);
+    const name = sp ? spellDisplay(sp) : ref?.name || String(ref);
+    const line = node('div','ps-line ps-fixed'+(o.spent?' spent':''));
+    if (o.cast) {
+      const btn = button('ps-cast',o.spent?'복원':'시전',o.cast,name+' '+(o.spent?'복원':'시전'));
+      btn.disabled = !!o.disabled;
+      line.append(btn);
+    } else line.append(node('span','ps-blank'));
+    const pick = button('ps-pick',null,()=>{
+      const detail = openDetail(pick,sp,sp?.id || name,o.atk);
+      if (!detail) return;
+      if (o.extra) { const box = node('div','ps-ritual-info'); box.innerHTML = o.extra(); detail.prepend(box); }
+      if (o.remove) detail.append(button('spell-bonus-btn ps-remove','목록에서 지우기',o.remove));
+    },name+' 상세 보기');
+    const label = node('span','ps-name',name);
+    for (const t of [o.tag].flat().filter(Boolean)) label.append(node('small','ps-source',t));
+    const time = o.castTime ? node('span','ps-action',o.castTime) : action(sp);
+    pick.append(label,time,node('span','ps-duration',durationLabel(sp)||'—'),node('span','ps-range',sp?.range||'—'));
+    line.append(pick);
+    return line;
+  }
+  function group(host,title,rows) {
+    if (!rows.length) return;
+    const section = node('section','ps-rank');
+    section.append(node('h3','ps-heading',title),...rows);
+    host.append(section);
+  }
+  const autoRank = () => Math.min(10,Math.max(1,Math.ceil((getLevel() || 1)/2)));
+  function drawFocus() {
+    const host = el('spells-focus'), all = state.spells?.focus || [];
+    host.replaceChildren();
+    const points = Number(el('fp-cur')?.value || 0), rows = {can:[],reg:[]};
+    all.forEach((x,i)=>{
+      if (!x) return;
+      const sp = getSpell(spellSlug(x)) || getSpell(x.name);
+      const can = sp ? sp.is_cantrip : (x.name || '').includes('캔트립');
+      rows[can?'can':'reg'].push(plainRow(x,{
+        tag:x._source ? x._source.split(' (')[0].trim() : '',
+        cast:can ? null : ()=>{ el('fp-cur').value = Math.max(0,Number(el('fp-cur').value || 0)-1); update(); },
+        disabled:points<1,
+        remove:x._auto ? null : ()=>removeSpell('focus',i),
+      }));
+    });
+    group(host,'캔트립',rows.can);
+    group(host,autoRank()+'랭크 집중 주문',rows.reg);
+    columns(host);
+  }
+  // 머리줄: 모든 탭이 DC·주문 명중, 숙련 등급, 능력치·숙련 값을 같은 순서로 보여 준다.
+  function statBar(bar,c) {
+    bar.replaceChildren();
+    if (!c) return;
+    const teml = node('div','spell-teml');
+    ['T','E','M','L'].forEach((t,i)=>teml.append(node('span','teml '+t.toLowerCase()+(c.rank===i+1?' on':''),t)));
+    const base = _castParts(c), parts = node('div','ps-stats');
+    for (const [k,v] of [[(base.key || '—').slice(0,3).toUpperCase(),base.keyMod],['Prof',base.prof],['Item',0]]) {
+      const box = node('div','');
+      box.append(node('div','bd-label',k),node('div','bd-val',v));
+      parts.append(box);
+    }
+    bar.append(node('div','spell-header-dc','DC '+c.dc+' (주문 명중 '+fmtBonus(c.atk)+')'),teml,parts);
+    addPrint(bar);
+  }
+  function drawInnate() {
+    const host = el('spells-innate'), all = state.spells?.innate || [], by = new Map();
+    host.replaceChildren();
+    const usedAll = state.innateSpellsUsed ||= {};
+    all.forEach((x,i)=>{
+      if (!x) return;
+      const sp = getSpell(spellSlug(x)) || getSpell(x.name);
+      const can = x.type==='cantrip' || !!sp?.is_cantrip;
+      const free = can || /^자유/.test(x.uses || '');
+      const max = free ? 0 : parseInt((x.uses || '').match(/\d+/)?.[0]) || 1;
+      const used = Math.min(max,usedAll[i] || 0), spent = !free && used>=max;
+      const rank = can ? 0 : Number(x.rank || sp?.rank || 1);
+      const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ' · '+(max-used)+'회 남음' : '');
+      const line = plainRow(x,{
+        atk:castInnate()?.atk,
+        tag:[x._source ? x._source.split(' (')[0].trim() : '',x.tradition,uses], spent,
+        cast:free ? null : ()=>{ usedAll[i] = spent ? 0 : used+1; update(); },
+      });
+      by.set(rank,[...(by.get(rank) || []),line]);
+    });
+    for (const r of [...by.keys()].sort((a,b)=>a-b)) group(host,r?r+'랭크 주문':'캔트립',by.get(r));
+    columns(host);
+    statBar(el('spell-innate-bar'),castInnate());
+  }
+  function drawRituals() {
+    const host = el('ritual-list'), by = new Map();
+    host.replaceChildren();
+    (state.rituals || []).forEach((slug,i)=>{
+      const sp = getSpell(slug), info = sp && _ritualInfo(sp), r = sp?.rank || 1;
+      by.set(r,[...(by.get(r) || []),plainRow(slug,{castTime:info?.cast || '—',extra:sp ? ()=>_ritualMetaHtml(sp) : null,remove:()=>removeRitual(i)})]);
+    });
+    for (const r of [...by.keys()].sort((a,b)=>a-b)) group(host,r+'랭크 의식',by.get(r));
+    if (!by.size) host.append(node('div','ritual-empty','아는 의식이 없습니다. 「＋ 의식 추가」로 넣으세요.'));
+    columns(host);
+  }
   function draw(p,cantrips,ranks) {
     cantrips.replaceChildren();
     ranks.replaceChildren();
     if (!p) return;
     if (capacity(p,0)) cantrips.append(rankBlock(p,0));
     for (let r=1;r<=10;r++) if (capacity(p,r)) ranks.append(rankBlock(p,r));
+    columns(cantrips.childElementCount ? cantrips : ranks);
   }
   function font(pr,visible) {
     el('spell-divine-font-section').style.display = visible?'':'none';
@@ -180,6 +294,7 @@ const DesktopSpells = (() => {
     const rank = Math.min(10,Math.ceil((getLevel() || 1)/2));
     body.append(node('h3','ps-heading',rank+'랭크 주문'));
     for (let i=0;i<total;i++) body.append(row(p,rank,i,state.divineFont));
+    columns(body);
   }
 
   function picker(p,r,i,ref) {
@@ -356,7 +471,9 @@ const DesktopSpells = (() => {
     addPrint(header);
     addPrint(el('spell-content-focus').querySelector('.spell-header-bar'));
     addPrint(el('spell-content-ritual').querySelector('.ritual-top'));
-    addPrint(el('spell-content-innate').firstElementChild);
+    drawFocus();
+    drawInnate();
+    drawRituals();
     draw(pr && {...pr,used:state.spellSlotsUsed},el('spells-cantrip'),el('spell-ranks-container'));
     const showFont = hasFont || (pr?.source === 'class' && pr.id === 'cleric' && state.selectedClass.deity_skill);
     el('spell-subtab-font').style.display = showFont ? '' : 'none';
@@ -372,8 +489,8 @@ const DesktopSpells = (() => {
       const block = node('div','ps-extra');
       block.dataset.tab = tab;
       const bar = node('div','spell-header-bar');
-      bar.append(node('div','spell-header-dc','DC '+c.dc+' (주문 명중 '+fmtBonus(c.atk)+')'), node('span','ps-trad',traditions[c.tradition] || '전통 미선택'));
-      addPrint(bar);
+      statBar(bar,c);
+      bar.querySelector('.ps-print').before(node('span','ps-trad',traditions[c.tradition] || '전통 미선택'));
       const can = node('div','ps-can'), ranks = node('div','ps-levels');
       const data = state.extraCasters?.[c.name] || {};
       draw({...c,entry:c,id:c.name,extra:true,name,data,used:data.used},can,ranks);
@@ -397,5 +514,5 @@ const DesktopSpells = (() => {
     switchSpellSubtab(last===key && visible.includes(old) ? old : visible[0]);
     last = key;
   }
-  return {render,selectExtra,resetLayout};
+  return {render,drawFocus,drawRituals,selectExtra,resetLayout};
 })();

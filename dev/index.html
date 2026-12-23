@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.403"></script>
-<script src="class_features_db.js?v=0.403"></script>
-<script src="effects_db.js?v=0.403"></script>
-<script src="prereqs_db.js?v=0.403"></script>
-<script src="changelog.js?v=0.403"></script>
-<script src="pf-ui.js?v=0.403"></script>
-<script src="gear-shell.js?v=0.403"></script>
+<script src="equipment_db.js?v=0.404"></script>
+<script src="class_features_db.js?v=0.404"></script>
+<script src="effects_db.js?v=0.404"></script>
+<script src="prereqs_db.js?v=0.404"></script>
+<script src="changelog.js?v=0.404"></script>
+<script src="pf-ui.js?v=0.404"></script>
+<script src="gear-shell.js?v=0.404"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.403">
+<link rel="stylesheet" href="app-shell.css?v=0.404">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -339,15 +339,8 @@ body{
 .ritual-top{display:flex;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--border);}
 .ritual-note{flex:1 1 0;min-width:0;font-size:11px;color:var(--text2);line-height:1.5;}
 .ritual-top .add-btn{flex:0 0 auto;width:auto;white-space:nowrap;}
-.ritual-row{padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;}
-.ritual-row:hover{background:var(--bg3);}
-.ritual-head{display:flex;align-items:center;gap:8px;}
-.ritual-head img{width:26px;height:26px;border-radius:4px;flex-shrink:0;}
-.ritual-name{flex:1;font-size:14px;font-weight:700;color:var(--text);min-width:0;}
-.ritual-rank{font-size:11px;color:var(--bg);background:var(--accent);border-radius:3px;padding:1px 6px;font-weight:700;flex-shrink:0;}
 .ritual-meta{font-size:11.5px;color:var(--text2);line-height:1.6;margin-top:3px;}
 .ritual-meta b{color:var(--text);font-weight:600;}
-.ritual-detail{padding:8px 10px 12px;border-bottom:1px solid var(--border);background:var(--bg3);font-size:13px;line-height:1.65;}
 .ritual-empty{padding:22px 12px;text-align:center;color:var(--text2);font-size:12px;}
 /* 무기 카드(Pathbuilder 순서): 명중 줄 오른쪽에 숙련 등급·분해, 버튼 줄은 아래 */
 .weapon-atk-row{align-items:center;}
@@ -2097,16 +2090,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.403">
-<link rel="stylesheet" href="desktop-gear.css?v=0.403">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.403">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.403">
-<link rel="stylesheet" href="pf-ui.css?v=0.403">
-<link rel="stylesheet" href="sheet-components.css?v=0.403">
-<link rel="stylesheet" href="desktop-spells.css?v=0.403">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.403">
-<link rel="stylesheet" href="desktop-pets.css?v=0.403">
-<link rel="stylesheet" href="mobile-panels.css?v=0.403" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.404">
+<link rel="stylesheet" href="desktop-gear.css?v=0.404">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.404">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.404">
+<link rel="stylesheet" href="pf-ui.css?v=0.404">
+<link rel="stylesheet" href="sheet-components.css?v=0.404">
+<link rel="stylesheet" href="desktop-spells.css?v=0.404">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.404">
+<link rel="stylesheet" href="desktop-pets.css?v=0.404">
+<link rel="stylesheet" href="mobile-panels.css?v=0.404" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2223,7 +2216,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.403</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.404</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2610,13 +2603,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
       <!-- Focus Spells content (separate tab) -->
       <div id="spell-content-focus" style="display:none;">
-        <!-- 집중 포인트 (참조 양식: 상단 배치) -->
-        <div class="spell-header-bar" style="justify-content:center;gap:12px;">
-          <span style="font-size:13px;font-weight:600;color:var(--text2);">집중 점수</span>
-          <span id="fp-checks" style="display:flex;gap:5px;"></span>
-          <input type="hidden" id="fp-cur" value="0">
-          <input type="hidden" id="fp-max" value="0">
-        </div>
         <!-- Focus header (클래스 탭과 동일 구조: DC + TEML + Key/Prof/Item) -->
         <div class="spell-header-bar">
           <div class="spell-header-dc">DC <span id="spell-dc-val-focus">10</span> <span class="spell-header-atk">(주문 명중 <span id="spell-atk-val-focus">+0</span>)</span></div>
@@ -2628,23 +2614,19 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           </div>
           <span id="rank-spell-focus" style="display:none;"></span>
         </div>
-        <!-- Focus Cantrips -->
-        <div class="spell-rank-section">
-          <div class="spell-rank-header">집중 캔트립 <span class="en">Focus Cantrips</span></div>
-          <div id="spells-focus-cantrips"></div>
+        <!-- 집중 포인트 -->
+        <div class="spell-header-bar" style="justify-content:center;gap:12px;">
+          <span style="font-size:13px;font-weight:600;color:var(--text2);">집중 점수</span>
+          <span id="fp-checks" style="display:flex;gap:5px;"></span>
+          <input type="hidden" id="fp-cur" value="0">
+          <input type="hidden" id="fp-max" value="0">
         </div>
-        <!-- Focus Spells -->
-        <div class="spell-rank-section">
-          <div class="spell-rank-header">집중 주문 <span class="en">Focus Spells</span></div>
-          <div id="spells-focus"></div>
-        </div>
+        <div id="spells-focus"></div>
       </div>
 
       <!-- Innate spells content (hidden by default) -->
       <div id="spell-content-innate" style="display:none;">
-        <div style="padding:8px 12px;font-size:11px;color:var(--text2);border-bottom:1px solid var(--border);">
-          유산, 혈통, 재주 등에 의해 부여된 선천적 주문입니다. 자유롭게 시전하거나 하루 횟수 제한이 있습니다.
-        </div>
+        <div class="spell-header-bar" id="spell-innate-bar"></div>
         <div id="spells-innate"></div>
       </div>
 
@@ -2877,43 +2859,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.403"></script>
-<script src="cs_calc.js?v=0.403"></script>
+<script src="cs_data.js?v=0.404"></script>
+<script src="cs_calc.js?v=0.404"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.403"></script>
-<script src="cs_pf2e_equip.js?v=0.403"></script>
-<script src="cs_pf2e_anc.js?v=0.403"></script>
-<script src="cs_pf2e_bg.js?v=0.403"></script>
-<script src="cs_pf2e_spell.js?v=0.403"></script>
-<script src="cs_pf2e_deity.js?v=0.403"></script>
-<script src="cs_pf2e_action.js?v=0.403"></script>
-<script src="cs_pf2e_feat.js?v=0.403"></script>
-<script src="cs_pf2e_class.js?v=0.403"></script>
-<script src="core/pf_doc.js?v=0.403"></script>
-<script src="core/pf_core.js?v=0.403"></script>
-<script src="core/pf_bridge.js?v=0.403"></script>
-<script src="cs_ui.js?v=0.403"></script>
-<script src="cs_modal.js?v=0.403"></script>
-<script src="desktop-gear.js?v=0.403"></script>
-<script src="desktop-spells.js?v=0.403"></script>
-<script src="desktop-sheet.js?v=0.403"></script>
-<script src="desktop-pets.js?v=0.403"></script>
-<script src="cs_feat_effects.js?v=0.403"></script>
-<script src="cs_save.js?v=0.403"></script>
-<script src="cs_session.js?v=0.403"></script>
-<script src="cs_dice.js?v=0.403"></script>
-<script src="cs_profinfo.js?v=0.403"></script>
-<script src="cs_export.js?v=0.403"></script>
-<script src="cs_import.js?v=0.403"></script>
-<script src="cs_map.js?v=0.403"></script>
+<script src="cs_pf2e.js?v=0.404"></script>
+<script src="cs_pf2e_equip.js?v=0.404"></script>
+<script src="cs_pf2e_anc.js?v=0.404"></script>
+<script src="cs_pf2e_bg.js?v=0.404"></script>
+<script src="cs_pf2e_spell.js?v=0.404"></script>
+<script src="cs_pf2e_deity.js?v=0.404"></script>
+<script src="cs_pf2e_action.js?v=0.404"></script>
+<script src="cs_pf2e_feat.js?v=0.404"></script>
+<script src="cs_pf2e_class.js?v=0.404"></script>
+<script src="core/pf_doc.js?v=0.404"></script>
+<script src="core/pf_core.js?v=0.404"></script>
+<script src="core/pf_bridge.js?v=0.404"></script>
+<script src="cs_ui.js?v=0.404"></script>
+<script src="cs_modal.js?v=0.404"></script>
+<script src="desktop-gear.js?v=0.404"></script>
+<script src="desktop-spells.js?v=0.404"></script>
+<script src="desktop-sheet.js?v=0.404"></script>
+<script src="desktop-pets.js?v=0.404"></script>
+<script src="cs_feat_effects.js?v=0.404"></script>
+<script src="cs_save.js?v=0.404"></script>
+<script src="cs_session.js?v=0.404"></script>
+<script src="cs_dice.js?v=0.404"></script>
+<script src="cs_profinfo.js?v=0.404"></script>
+<script src="cs_export.js?v=0.404"></script>
+<script src="cs_import.js?v=0.404"></script>
+<script src="cs_map.js?v=0.404"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.403"></script>
-<script src="cs_i18n.js?v=0.403"></script>
+<script src="cs_locale.js?v=0.404"></script>
+<script src="cs_i18n.js?v=0.404"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.403');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.404');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({

@@ -12,12 +12,9 @@
   #app-layout #panel-spells .spell-teml .teml.on {color:#fff5d5;background:var(--wine)}
   #app-layout #panel-spells .spell-rank-section {background:transparent;border:0;margin:0}
   #spell-cantrips-section > :not(#spells-cantrip),#spell-divine-font-section > .spell-rank-header,
-  #panel-spells .ritual-note,#spell-content-focus .spell-rank-header .en {display:none}
+  #panel-spells .ritual-note {display:none}
   #app-layout #panel-spells .ritual-top {justify-content:center;border:0;border-bottom:1px solid var(--rule)}
   #app-layout #panel-spells .ritual-top .add-btn {width:auto}
-  #app-layout #panel-spells #spell-content-focus .spell-rank-header {padding:14px 10px 6px;border:0;background:none}
-  #app-layout #panel-spells #spell-content-focus .spell-slot-row {padding:6px 12px;margin:2px 0}
-  #app-layout #panel-spells #spell-content-focus .spell-slot-row img {display:none}
   .ps-heading {font:700 16px/1.35 var(--title-face);color:var(--wine);text-align:center;margin:16px 0 7px}
   .ps-columns {display:grid;grid-template-columns:var(--cast) var(--columns);text-align:center;color:var(--text2);font-size:11px;margin:-4px 0 4px}
   #app-layout #panel-spells .ps-line,.ps-printout .ps-line {
@@ -64,6 +61,10 @@
   .ps-choice:hover,#modal-overlay .ps-book:hover {background:#fff2cf}
   .ps-choice.selected {box-shadow:inset 3px 0 var(--wine);background:#e8c893}
   #modal-overlay .ps-clear {margin-right:auto}
+  .ps-stats {display:flex;gap:12px;font-size:11px;color:var(--text2);text-align:center}
+  .ps-stats .bd-val {font-weight:700;color:var(--text)}
+  .ps-ritual-info {font-size:13px;line-height:1.6;margin-bottom:8px}
+  .ps-remove {display:block;margin:10px 0 0}
   .ps-warning {color:var(--wine);margin:10px 0;font-size:13px}
 }
 .ps-printout {display:none}
@@ -78,9 +79,5 @@
 }
 @media all {
   #app-layout #panel-spells .ps-font-choice {display:block;margin:16px auto}
-  #app-layout #panel-spells #spell-content-innate>div:first-child {display:flex;align-items:center;justify-content:space-between;gap:10px}
-  #app-layout #panel-spells #spell-content-innate .ps-print {white-space:nowrap}
-  #app-layout #panel-spells .spell-rank-section:has(> #spells-focus-cantrips:empty),
-  #app-layout #panel-spells .spell-rank-section:has(> #spells-focus:empty) {display:none}
   .ps-action .action-glyph + .action-glyph {margin-left:2px}
 }

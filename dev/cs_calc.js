@@ -687,7 +687,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.403').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.404').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2945,6 +2945,7 @@ function toggleFpCheck(idx) {
     curEl.value = Math.min(max, idx + 1);
   }
   renderFpChecks();
+  if (typeof DesktopSpells !== 'undefined') DesktopSpells.drawFocus?.();   // 남은 점수에 따라 「시전」을 켜고 끈다
   save();
 }
 

@@ -91,14 +91,14 @@
 #app-layout #panel-equip .currency-row {justify-content:space-around}
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */
 #app-layout #panel-spells.active {display:flex;flex-direction:column}
-#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-blank),#spell-content-focus .spell-rank-header {display:none!important}
+#panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-blank) {display:none!important}
 #panel-spells #restore-slots {order:-2;margin:0}
 #spell-content-focus {order:-1}
 #panel-spells .ps-extra {order:1}
 #spell-content-innate {order:2}
 #spell-content-ritual {order:3}
 #panel-spells:has(#spell-content-class .ps-band) #spell-content-focus .spell-header-bar:has(#spell-teml-focus) {display:none}
-#app-layout #panel-spells :is(.spell-header-bar,.ps-rank,#spell-content-focus .spell-slot-row,#divine-font-body) {
+#app-layout #panel-spells :is(.spell-header-bar,.ps-rank,#divine-font-body) {
   margin:6px 0;background:var(--face);border:1px solid var(--rule);padding:5px;border-radius:4px
 }
 #app-layout #panel-spells .spell-header-bar {justify-content:space-between!important;gap:6px!important;font-size:13px}
@@ -191,12 +191,8 @@
 #language-list>div {font-size:14px!important}
 #app-layout #sheet-skills .stat-row.pbr {display:flex}
 #app-layout #panel-spells #fp-checks>span {display:grid;place-items:center;min-height:38px;min-width:34px}
-#app-layout #panel-spells #spell-content-focus .spell-slot-row {min-height:43px;font-size:14px}
-#app-layout #panel-spells #spell-content-focus .spell-slot-name {font-size:14px}
 #app-layout #panel-spells .ps-band {text-align:center}
 #app-layout #panel-spells #spell-content-focus {display:flex;flex-direction:column}
-#spell-content-focus .spell-rank-section:has(#spells-focus-cantrips) {order:1}
-#app-layout #panel-spells .ps-line.spell-slot-row {display:grid}
 #app-layout #panel-spells .spell-slot-row .spell-slot-name {white-space:normal;overflow-wrap:anywhere}
 #app-layout #panel-spells .spell-header-bar .spell-teml {display:flex;gap:1px}
 #app-layout #panel-spells .spell-teml .teml {border-radius:50%;font-size:12px}

@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.403').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.404').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -464,7 +464,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.403')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.404')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -2447,7 +2447,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.403').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.404').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2475,36 +2475,11 @@ function _ritualMetaHtml(sp) {
   if (i.casters || i.secondary) out.push(`<b>보조 시전자</b> ${i.casters || 0}명${i.secondary ? ` · <b>보조 판정</b> ${i.secondary}` : ''}`);
   return out.join('<br>');
 }
+// 목록은 다른 주문과 같은 행으로 DesktopSpells가 그린다.
 function renderRituals() {
-  const el = document.getElementById('ritual-list');
-  if (!el) return;
   if (!state.rituals) state.rituals = [];
-  if (!state.rituals.length) { el.innerHTML = '<div class="ritual-empty">아는 의식이 없습니다. 「＋ 의식 추가」로 넣으세요.</div>'; return; }
-  if (!_ritualKo) { _loadRitualKo().then(renderRituals); }
-  el.innerHTML = state.rituals.map((slug, i) => {
-    const sp = (typeof getSpell === 'function') ? getSpell(slug) : null;
-    if (!sp) return `<div class="ritual-row"><div class="ritual-head"><span class="ritual-name">${slug}</span><span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;">×</span></div></div>`;
-    return `<div class="ritual-row" onclick="toggleRitualDetail(${i}, this)">
-      <div class="ritual-head">
-        ${(typeof iconImg === 'function' && iconImg('spell', sp)) || ''}
-        <span class="ritual-name">${sp.name_ko}</span>
-        <span class="ritual-rank">랭크 ${sp.rank}</span>
-        <span class="spell-del" onclick="event.stopPropagation();removeRitual(${i})" style="cursor:pointer;" title="지우기">×</span>
-      </div>
-      <div class="ritual-meta">${_ritualMetaHtml(sp)}</div>
-    </div>`;
-  }).join('');
-}
-function toggleRitualDetail(i, row) {
-  const sib = row.nextElementSibling;
-  if (sib && sib.classList.contains('ritual-detail')) { sib.remove(); return; }
-  const sp = getSpell(state.rituals[i]); if (!sp) return;
-  const d = document.createElement('div');
-  d.className = 'ritual-detail';
-  const tt = t => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
-  d.innerHTML = `${(sp.traits || []).length ? '<div style="margin-bottom:6px;">' + sp.traits.map(tt).join('') + '</div>' : ''}${sp.desc || ''}`;
-  row.after(d);
-  if (typeof _rehydrateRefLinks === 'function') { try { _rehydrateRefLinks(d); } catch (e) {} }
+  if (state.rituals.length && !_ritualKo) _loadRitualKo().then(() => DesktopSpells.drawRituals());
+  if (document.getElementById('ritual-list')) DesktopSpells.drawRituals();
 }
 function removeRitual(i) {
   if (!state.rituals) return;
@@ -2634,57 +2609,8 @@ function renderSpells() {
   const heightenedLevel = Math.max(1, Math.ceil(lv / 2)) || 1;
   { const ch = document.getElementById('cantrip-header'); if (ch) ch.textContent = `캔트립 (고양 ${heightenedLevel}랭크)`; }  // 캔트립은 레벨의 절반(올림) 랭크로 고양
 
-  // ── 선천적 주문 렌더링 (가장 먼저 — 다른 에러에 영향받지 않도록) ──
-  try {
-    const innateList = document.getElementById('spells-innate');
-    const innateTab = document.getElementById('spell-subtab-innate');
-    const innateArr = state.spells?.innate || [];
-    if (innateTab) innateTab.style.display = innateArr.length > 0 ? '' : 'none';
-    // 선천 주문의 DC·명중(따로 적히지 않으면 매력, 숙련 이상) — 계산 코어의 항목
-    try {
-      const host = document.getElementById('spell-content-innate'); let hd = document.getElementById('spell-innate-stat');
-      const ci = (typeof castInnate === 'function') ? castInnate() : null;
-      if (host && ci) { if (!hd) { hd = document.createElement('div'); hd.id = 'spell-innate-stat'; hd.className = 'xcast'; hd.style.margin = '8px 12px'; host.insertBefore(hd, document.getElementById('spells-innate')); } hd.innerHTML = `<div class="xcast-b"><b>DC ${ci.dc}</b> · 주문 명중 ${fmtBonus(ci.atk)} <span class="xcast-sub">매력 기준. 재주에 다른 능력치가 적혀 있으면 그쪽을 따릅니다.</span></div>`; }
-      else if (hd) hd.remove();
-    } catch (e) {}
-    if (innateList) {
-      innateList.innerHTML = '';
-      if (!state.innateSpellsUsed) state.innateSpellsUsed = {};
-      innateArr.forEach((s, i) => {
-        const spellData = getSpell(s.name);
-        const actions = getActionIcons(spellData?.actions);
-        const isCantrip = s.type === 'cantrip';
-        const rankLabel = isCantrip ? `[캔트립 ${s.rank || heightenedLevel}랭크]` : (s.rank ? `[${s.rank}랭크]` : '');
-        const usesLabel = s.uses === '자유' ? '자유 시전' : s.uses || '';
-        // 사용 횟수 체크 (자유 시전이 아닌 경우)
-        const maxUses = s.uses === '자유' ? 0 : parseInt((s.uses||'').match(/\d+/)?.[0]) || 1;
-        const used = state.innateSpellsUsed[i] || 0;
-        let usesHtml = '';
-        if (maxUses > 0) {
-          let checks = '';
-          for (let u = 0; u < maxUses; u++) {
-            const isUsed = u >= (maxUses - used);
-            checks += `<span class="spell-slot-fire${isUsed?' used':''}" onclick="toggleInnateUse(${i},${u},${maxUses})" style="cursor:pointer;" aria-label="${isUsed?'사용한 슬롯':'남은 슬롯'}"></span>`;
-          }
-          usesHtml = `<span style="margin-left:6px;">${checks}</span>`;
-        }
-        const row = document.createElement('div');
-        row.className = 'spell-slot-row';
-        row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-        const srcName = s._source ? s._source.split(' (')[0].trim() : '';
-        row.innerHTML = `
-          <span class="spell-slot-name" onclick="toggleSpellInline(this,'${(s.name||'').replace(/'/g,"\\'")}')">${iconImg('spell', s)}${s.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-          <span style="font-size:10px;color:var(--accent);margin-left:4px;">${rankLabel}</span>
-          ${usesHtml}
-          <span style="font-size:10px;color:var(--text2);margin-left:auto;">${s.tradition || ''} · ${usesLabel}</span>
-          ${srcName ? `<span style="font-size:9px;color:var(--accent);margin-left:4px;">${srcName}</span>` : ''}`;
-        innateList.appendChild(row);
-      });
-      if (innateArr.length === 0) {
-        innateList.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text2);font-size:12px;">선천적 주문이 없습니다.</div>';
-      }
-    }
-  } catch(e) { console.warn('innate render error:', e); }
+  const innateTab = document.getElementById('spell-subtab-innate');
+  if (innateTab) innateTab.style.display = (state.spells?.innate || []).length > 0 ? '' : 'none';
 
   // Update sub-tab label with class name + 비시전 클래스 숨김
   const subtabClass = document.getElementById('spell-subtab-class');
@@ -2705,17 +2631,6 @@ function renderSpells() {
   updateSpellTemlBadges();
   // Update breakdown
   updateSpellBreakdown();
-
-  // ── Focus spells ──
-  // 집중 캔트립과 집중 주문 분리 렌더링 (주문 카탈로그의 is_cantrip 기반)
-  const focusCantrips = (state.spells.focus || []).filter(s => {
-    if (!s) return false;
-    const spData = getSpell(s.name);
-    return spData ? spData.is_cantrip : (s.name || '').includes('캔트립');
-  });
-  const focusRegular = (state.spells.focus || []).filter(s => s && !focusCantrips.includes(s));
-  renderSpellSlotList('spells-focus-cantrips', focusCantrips, 'focus', heightenedLevel);
-  renderSpellSlotList('spells-focus', focusRegular, 'focus', heightenedLevel);
 
   // 집중 포인트 자동 계산: min(집중 주문 수, 3)
   const totalFocusSpells = (state.spells.focus || []).length;
@@ -2773,52 +2688,12 @@ function toggleSpellSlotStar(rank, idx, total) {
   save();
 }
 
-function toggleInnateUse(idx, clickedSlot, max) {
-  if (!state.innateSpellsUsed) state.innateSpellsUsed = {};
-  const cur = state.innateSpellsUsed[idx] || 0;
-  const remaining = max - cur;
-  // 밝은 🔥 클릭: 소모 (남은 수 줄임), 어두운 🔥 클릭: 복원
-  let newUsed;
-  if (clickedSlot < remaining) { newUsed = max - clickedSlot; }
-  else { newUsed = max - clickedSlot - 1; }
-  state.innateSpellsUsed[idx] = Math.max(0, Math.min(newUsed, max));
-  renderSpells();
-  save();
-}
-
 function removeSpellFromSlot(type, index) {
   if (type === 'cantrip') {
     state.spells.cantrip.splice(index, 1);
   }
   renderSpells();
   save();
-}
-
-function renderSpellSlotList(elId, arr, type, heightenedLevel) {
-  const el = document.getElementById(elId);
-  if (!el) return;
-  el.innerHTML = '';
-  arr.forEach((s, i) => {
-    const isAuto = s?._auto;
-    const spellData = getSpell(s.name);
-    const actions = getActionIcons(spellData?.actions);
-    // 우측 랭크 라벨(참조 양식: "Cantrip 1" / "Focus 1") — 캔트립/집중 + 유효 랭크.
-    let rightLabel = '';
-    if (type === 'focus') {
-      const isCantrip = spellData ? spellData.is_cantrip : false;
-      const baseRank = spellData?.rank || 1;
-      const effectiveRank = isCantrip ? (heightenedLevel || 1) : Math.max(baseRank, heightenedLevel || baseRank);
-      rightLabel = `<span style="margin-left:auto;font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap;">${isCantrip ? '캔트립' : '집중'} ${effectiveRank}</span>`;
-    }
-    const row = document.createElement('div');
-    row.className = 'spell-slot-row';
-    if (isAuto) row.style.cssText = 'border-left:3px solid var(--accent);background:rgba(100,160,255,0.06);';
-    row.innerHTML = `
-      <span class="spell-slot-name" onclick="toggleSpellInline(this,'${s.name.replace(/'/g,"\\'")}')">${iconImg('spell', spellData || s)}${s.name}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
-      ${rightLabel}
-      ${isAuto ? '' : `<span class="spell-slot-del" onclick="removeSpell('${type}',${i})" style="margin-left:10px;">×</span>`}`;
-    el.appendChild(row);
-  });
 }
 
 function renderSpellSlotChecks(parentEl, rank) {
@@ -3397,8 +3272,8 @@ function _learnSpellDetailHtml(item, spellAttack) {
 }
 
 // 주문 행 클릭 시 팝업 대신 인라인 아코디언으로 상세 펼침/접힘 (형식 통일: 주문 배우기/기억 모달과 동일)
-function toggleSpellInline(nameEl, name) {
-  const row = nameEl.closest('.spell-slot-row');
+function toggleSpellInline(nameEl, name, spellAttack) {
+  const row = nameEl.closest('.ps-line,.spell-slot-row');
   if (!row) { if (typeof showInfo === 'function') showInfo('spell', name); return; }
   const sib = row.nextElementSibling;
   // 이미 펼쳐져 있으면 접기
@@ -3417,7 +3292,7 @@ function toggleSpellInline(nameEl, name) {
   const detail = document.createElement('div');
   detail.className = 'spell-inline-detail';
   detail.innerHTML = (sp && typeof _learnSpellDetailHtml === 'function')
-    ? _learnSpellDetailHtml(sp)
+    ? _learnSpellDetailHtml(sp, spellAttack)
     : '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   row.classList.add('spell-row-open');
   row.insertAdjacentElement('afterend', detail);
@@ -4586,7 +4461,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.403').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.404').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4596,7 +4471,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.403').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.404').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5267,13 +5142,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.403'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.403'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.404'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.404'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.403'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.404'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
