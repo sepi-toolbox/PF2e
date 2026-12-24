@@ -168,8 +168,11 @@ var _SYNC_STATUS = {
   error:    ['동기화 오류 — 다시 맞추는 중', 'var(--red-light)'],
   'load-failed': ['불러오기 실패', 'var(--red-light)']
 };
+// GM은 저장하는 것이 아니라 플레이어의 시트에 수정을 지시한다
+var _SYNC_STATUS_GM = { synced: '적용됨', dirty: '지시 준비 중', saving: '지시 보내는 중...', retry: '지시 전달 실패 — 다시 보내는 중', held: '데이터 손실 방지 — 지시 보류' };
 function _syncStatus(code) {
   var st = document.getElementById('save-status'), t = _SYNC_STATUS[code];
+  if (t && typeof _isGM !== 'undefined' && _isGM && _SYNC_STATUS_GM[code]) t = [_SYNC_STATUS_GM[code], t[1]];
   if (st && t) { st.textContent = t[0]; st.style.color = t[1]; st.dataset.sync = code; }
 }
 function _syncFlash(text) {
@@ -222,7 +225,90 @@ function _syncBlock(info) {
   el.classList.remove('hidden');
 }
 
+// ── 지시를 적용하는 방법 ──
+// 세는 값: 결과 값이 아니라 증감으로 보낸다(피해 10 → -10). 두 사람의 지시가 겹쳐도 둘 다 셈에 들어간다.
+var _SYNC_COUNTERS = /^(hp\.(cur|temp)|shieldHpCur|currency\.(pp|gp|sp|cp)|fields\.xp|heroPoints|spell\.fpCur|divineFontUsed|innateSpellsUsed\..+|equip\.\*\.qty|containers\.\*\.items\.\*\.qty)$/;
+// 화면이 다시 계산하는 값: 겹쳐도 알릴 필요가 없다
+var _SYNC_DERIVED = /^(hp\.max|profs\.|skillProfs\.|spell\.(fpMax|tradition|type)|spellSlots\.|cantripSlots|bonusSpellSlots|trainableSkillSlots|armor\.(ac|dex)|shield\.(ac|hard|hp)$|vision|size|fields\.speed|equip\.\*\.(_attachedTo)$|weapons\.\*\.(_fromEquip|_eq)$)/;
+var _SYNC_TEXT = /^fields\.(notes|combatNotes|equipNotes)$/;
+// ── 소지품의 식별 번호 ──
+// 앱은 룬과 무기 카드가 붙은 물건을 순번(_attachedTo·_fromEquip)으로 가리킨다. 한쪽이 물건을 지우면 순번이 밀리므로,
+// 저장본에는 물건마다 번호(_uid)를, 룬(_on)과 무기 카드(_eq)에는 가리키는 물건의 번호를 함께 적는다.
+// 두 사람의 지시를 합친 뒤에는 번호를 보고 순번을 다시 매긴다(_syncRelink).
+function _gearUids(equip, fresh) {      // fresh: 이 화면에서 새로 생긴 물건(무작위 번호). 아니면 순번으로 정해 어느 화면에서나 같게
+  var seen = {};
+  (equip || []).forEach(function (e, i) {
+    if (!e || typeof e !== 'object') return;
+    if (!e._uid || seen[e._uid]) { var u = fresh ? 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) : 'e' + i; while (seen[u]) u += 'x'; e._uid = u; }
+    seen[e._uid] = 1;
+  });
+}
+function _gearLinks(equip, weapons) {   // 순번 → 번호
+  function uid(i) { return i != null && equip[i] ? equip[i]._uid : null; }
+  (equip || []).forEach(function (e) { if (e && e._isRune) e._on = uid(e._attachedTo); });
+  (weapons || []).forEach(function (w) { if (w && w._fromEquip != null) w._eq = uid(w._fromEquip); });
+}
+function _syncPrepare(o) { if (o && Array.isArray(o.equip)) { _gearUids(o.equip, false); _gearLinks(o.equip, o.weapons); } return o; }
+function _syncRelink(o) {               // 번호 → 순번
+  if (!Array.isArray(o.equip)) return;
+  var at = {}; o.equip.forEach(function (e, i) { if (e && e._uid) at[e._uid] = i; });
+  o.equip.forEach(function (e) { if (e && e._isRune && e._on !== undefined) { if (e._on !== null && at[e._on] !== undefined) e._attachedTo = at[e._on]; else { e._on = null; e._attachedTo = null; } } });
+  if (!Array.isArray(o.weapons)) return;
+  var card = {};
+  o.weapons = o.weapons.filter(function (w) {
+    if (!w || !w._eq) return true;
+    if (at[w._eq] === undefined || card[w._eq]) return false;      // 물건이 지워졌거나, 두 화면이 같은 물건의 카드를 따로 만들었다
+    card[w._eq] = 1; w._fromEquip = at[w._eq]; return true;
+  });
+}
+// 증감을 합친 결과가 범위를 벗어나면 다듬는다
+function _syncTidy(o) {
+  _syncRelink(o);
+  function n(v) { v = parseInt(v); return isNaN(v) ? null : v; }
+  function put(obj, k, v) { obj[k] = typeof obj[k] === 'string' ? String(v) : v; }
+  if (o.hp) {
+    var cur = n(o.hp.cur), max = n(o.hp.max), tmp = n(o.hp.temp);
+    if (cur !== null && cur < 0) put(o.hp, 'cur', 0);
+    if (cur !== null && max > 0 && cur > max) put(o.hp, 'cur', max);
+    if (tmp !== null && tmp < 0) put(o.hp, 'temp', 0);
+  }
+  if (n(o.shieldHpCur) < 0) put(o, 'shieldHpCur', 0);
+  if (n(o.heroPoints) !== null) put(o, 'heroPoints', Math.max(0, Math.min(3, n(o.heroPoints))));
+  if (o.spell && n(o.spell.fpCur) !== null) put(o.spell, 'fpCur', Math.max(0, Math.min(3, n(o.spell.fpCur))));
+  var c = o.currency;
+  if (c && ['pp', 'gp', 'sp', 'cp'].some(function (k) { return n(c[k]) < 0; })) {      // 한 동전이 모자라면 전체 금액으로 다시 나눈다
+    var t = Math.max(0, (n(c.pp) || 0) * 1000 + (n(c.gp) || 0) * 100 + (n(c.sp) || 0) * 10 + (n(c.cp) || 0));
+    c.pp = 0; c.gp = Math.floor(t / 100); c.sp = Math.floor(t % 100 / 10); c.cp = t % 10;
+  }
+  return o;
+}
+// 적용하지 못한 지시 — 무엇이 빠졌는지 사용자가 확인할 때까지 남겨 둔다
+var _SYNC_LABELS = [[/^hp\./, 'HP'], [/^conditions/, '상태 이상'], [/^(dying|wounded)/, '빈사·부상'], [/^fields\.level/, '레벨'], [/^fields\.name/, '이름'], [/^fields\.\w*[nN]otes/, '메모'],
+  [/^fields\./, '기본 정보'], [/^boosts/, '능력치 증강'], [/^(growth|plannedFeats|feats|coreChoices|classFeatureChoices|initialChoices|classSkillChoices)/, '성장 선택'],
+  [/^selected(Class|Subclass)/, '클래스'], [/^selected/, '혈통·배경'], [/^(spells|spellSlotsUsed|preparedSpells|signatureSpells|familiarSpells|spellbookMarks|extraCasters|rituals)/, '주문'],
+  [/^weapons/, '무기'], [/^(equip|containers|formulas)/, '소지품'], [/^(armor|shield)/, '갑옷·방패'], [/^pet/, '동료'], [/^(deity|divineFont|sanctification)/, '신격'], [/^portrait/, '초상화']];
+function _syncLost(paths) {
+  var names = [];
+  (paths || []).forEach(function (p) { var l = _SYNC_LABELS.find(function (x) { return x[0].test(p); }); l = l ? l[1] : '기타'; if (names.indexOf(l) < 0) names.push(l); });
+  var el = document.getElementById('sync-lost');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'sync-lost'; el.setAttribute('role', 'alert');
+    el.innerHTML = '<p></p><button type="button" class="pf-button small">확인</button>';
+    el.querySelector('button').onclick = function () { el.remove(); };
+    document.body.appendChild(el); el._names = [];
+  }
+  names.forEach(function (l) { if (el._names.indexOf(l) < 0) el._names.push(l); });
+  el.querySelector('p').textContent = '같은 칸을 상대가 먼저 고쳐, 방금 바꾼 내용이 적용되지 않았습니다: ' + el._names.join(', ') + '. 지금 화면의 값을 확인하고 필요하면 다시 바꿔 주세요.';
+}
+
 const CharSync = CharSyncCore.create({
+  ops: {
+    counter: function (p) { return _SYNC_COUNTERS.test(p); },
+    quiet: function (p) { return _SYNC_DERIVED.test(p); },
+    text: function (p) { return _SYNC_TEXT.test(p); }
+  },
+  tidy: _syncTidy,
+  prepare: _syncPrepare,
   collect: function () { return collectData(); },
   apply: _syncApply,
   canApply: _syncCanApply,
@@ -242,7 +328,7 @@ const CharSync = CharSyncCore.create({
   onNotice: function (code, info) {
     if (code === 'applied') _syncFlash(info.deleted ? '다른 곳에서 초기화됨' : '동기화됨');
     else if (code === 'healed') _syncFlash('어긋남을 찾아 다시 맞춤');
-    else if (code === 'conflict') _syncFlash('같은 항목을 상대가 먼저 고쳐 내 변경 ' + info.count + '건은 빠졌습니다');
+    else if (code === 'conflict') _syncLost(info.paths);
     else if (code === 'apply-failed') _syncBlock({ kind: 'apply-failed' });
     else if (code === 'denied' && typeof _onCharAccessDenied === 'function') _onCharAccessDenied();
   }
@@ -333,6 +419,8 @@ function _pv(id) {
   return document.getElementById(id)?.value;
 }
 function collectData() {
+  (state.equip || []).forEach(_defaultHoldMode);
+  _gearUids(state.equip, true); _gearLinks(state.equip, state.weapons);
   const data = {
     fields: {
       name: document.getElementById('f-name')?.value,
@@ -509,6 +597,14 @@ function _stripDerivedSkillProfs() {
   if (bgc) ids.add(bgc);
   ((g[1] && g[1].skillTraining) || []).forEach(i => { if (i) ids.add(i); });
   ids.forEach(id => setRank(id, 0));
+}
+
+// 들기 상태가 없는 물건의 기본값. 불러올 때와 저장할 때 같은 규칙을 쓴다(화면마다 달라지지 않게).
+// 기본값 = 'carried'(휴대, 정상 표시). 옛 _equipped 는 _holdMode 로 옮긴다.
+function _defaultHoldMode(e) {
+  if (!e || typeof e !== 'object') return;
+  if (e._holdMode === undefined && e._equipped) e._holdMode = e._type === 'armor' ? 'worn' : 'one';
+  if (!e._holdMode) e._holdMode = 'carried';
 }
 
 function loadData(d) {
@@ -698,15 +794,8 @@ function loadData(d) {
     }
     if (d.weapons) { state.weapons = d.weapons; renderWeapons(); }
     if (d.equip) {
-      // _equipped → _holdMode 마이그레이션
-      d.equip.forEach(e => {
-        if (e._holdMode === undefined && e._equipped) {
-          if (e._type === 'armor') e._holdMode = 'worn';
-          else e._holdMode = 'one';
-        }
-        // 기본값 = 'carried'(휴대, 정상 표시). 이전 'stowed'는 저장 장비를 전부 흐림(딤) 처리했음.
-        if (!e._holdMode) e._holdMode = 'carried';
-      });
+      d.equip.forEach(_defaultHoldMode);
+      _syncPrepare(d);
       state.equip = d.equip;
       // 구 누적 버그(v0.319 이전) 유령 무기/갑옷/방패 정리 — UI에 안 뜨는 인스턴스가 부피만 먹어 봉인 유발. 멱등.
       if (typeof _purgeGhostGear === 'function') { const _g = _purgeGhostGear(); if (_g && typeof renderWeapons === 'function') renderWeapons(); }

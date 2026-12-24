@@ -417,13 +417,13 @@ function applyHpDamage() {
 function applyHpSet() {
   const val = parseInt(document.getElementById('hp-set-val').value)||0;
   const max = parseInt(document.getElementById('hp-max').value)||0;
-  document.getElementById('hp-cur').value = Math.min(max, Math.max(0, val));
+  document.getElementById('hp-cur').value = Math.min(max, Math.max(0, val)); CharSync.mark('hp.cur');
   updateHpGauge(); save(); closeModal();
 }
 
 function applyHpTemp() {
   const val = parseInt(document.getElementById('hp-temp-set').value)||0;
-  document.getElementById('hp-temp').value = Math.max(0, val);
+  document.getElementById('hp-temp').value = Math.max(0, val); CharSync.mark('hp.temp');
   updateHpGauge(); save(); closeModal();
 }
 
@@ -507,7 +507,7 @@ function applyShieldDamage() {
 function applyShieldSet() {
   const val = parseInt(document.getElementById('shield-set-val').value)||0;
   const max = parseInt(document.getElementById('shield-hp')?.value)||0;
-  document.getElementById('shield-hp-cur').value = Math.min(max, Math.max(0, val));
+  document.getElementById('shield-hp-cur').value = Math.min(max, Math.max(0, val)); CharSync.mark('shieldHpCur');
   updateShieldGauge(); save(); closeModal();
 }
 

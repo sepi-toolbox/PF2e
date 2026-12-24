@@ -5,13 +5,16 @@
 // 개인 슬롯, 세션 플레이어, GM 시트 관리가 모두 이 엔진 하나로 읽고 쓴다.
 //
 // 원칙
-//  1. 기준 없이는 쓰지 않는다. 서버본을 불러 화면에 올린 직후의 모습(base)을 기준으로 삼고,
-//     지금 화면이 기준과 다를 때만(=실제로 고쳤을 때만) 쓴다. 열기만 해서는 쓰지 않는다.
-//  2. 쓸 때는 트랜잭션으로 서버본을 다시 읽는다. 서버본이 내가 아는 것 그대로면 내 화면 전체를 쓰고,
-//     그사이 바뀌었으면 버리지 않고 "내가 바꾼 항목만" 최신 서버본 위에 얹는다(항목 단위 병합).
-//  3. 받은 변경은 내 미저장 변경을 지킨 채 화면에 올린다. 고르는 창이 열려 있거나 입력 중이면 미룬다.
-//  4. 어긋남은 스스로 찾는다. 주기적으로 서버본을 직접 읽어 대조하고, 다르면 다시 맞춘다.
-//  5. 저장이 오래 확인되지 않으면(같이 쓰는 문서일 때) 화면을 붙잡아 어긋남이 커지지 않게 한다.
+//  1. 원본은 서버에 하나뿐이다. 화면(플레이어든 GM이든)은 원본을 보여 주기만 하고, 고친 것은 "지시"로 보낸다.
+//     지시 = 이 화면에서 방금 바꾼 자리만 적은 목록(diff). 화면 전체를 서버에 덮어쓰지 않는다.
+//  2. 지시는 트랜잭션 안에서 그 순간의 원본에 적용한다(patch). 그래서 두 지시가 겹쳐도 순서대로 하나씩 적용된다.
+//      - 세는 값(HP·돈·수량 등, host.ops.counter)은 결과 값이 아니라 증감으로 적용한다: 피해 10 + 회복 5 = -5.
+//      - 목록은 원소 안쪽의 바뀐 칸만 적용한다.
+//      - 같은 칸에 서로 다른 값을 "정하는" 지시가 겹치면 먼저 도착한 것이 남고, 늦은 쪽에 무엇이 빠졌는지 알린다.
+//  3. 열기만 해서는 쓰지 않는다. 이 화면이 모르는 칸(다른 판이 쓴 칸)은 지우지 않는다.
+//  4. 받은 변경은 아직 보내지 못한 지시를 지킨 채 화면에 올린다. 고르는 창이 열려 있거나 입력 중이면 미룬다.
+//  5. 어긋남은 스스로 찾는다. 주기적으로 원본을 직접 읽어 대조하고, 다르면 다시 맞춘다.
+//  6. 지시가 오래 확인되지 않으면(같이 쓰는 문서일 때) 화면을 붙잡아 어긋남이 커지지 않게 한다.
 //
 // 이 파일은 화면(DOM)을 모른다. 화면과 Firestore는 host 로 받는다 → tools/char_sync_test.mjs 가 가짜로 돌린다.
 (function (root) {
@@ -45,10 +48,11 @@
   }
 
   // ───────────── 바뀐 항목 찾기(diff)와 얹기(patch) ─────────────
-  // diff(a, b)  : a(기준) → b(지금) 로 가며 바뀐 자리만 표시한 나무. 같으면 undefined.
-  //               값은 담지 않는다 — 얹을 때 b 를 같이 넘겨 거기서 읽는다.
-  // patch(c, d, b, st) : 다른 문서 c(최신 서버본) 위에 그 변경만 얹은 결과. c 가 a 와 같으면 정확히 b 가 된다.
-  var KEY_FIELDS = ['id', 'uid', '_id', 'key'];
+  // diff(a, b, path, ops) : a(기준) → b(지금) 로 가며 바뀐 자리만 표시한 나무. 같으면 undefined.
+  //     ops.counter(path) 세는 값인가 · ops.quiet(path) 다시 계산되는 값이라 겹쳐도 알리지 않는가 · ops.abs[path] 이번에는 "이 값으로 정하기"인가
+  // patch(c, d, b, st) : 다른 문서 c(최신 원본) 위에 그 변경만 얹은 결과. c 가 a 와 같으면 정확히 b 가 된다.
+  //     st.conflicts 적용하지 못한 수 · st.paths 그 자리 · st.mine 이면 겹쳐도 내 것을 쓴다(내 변경끼리 이어 붙일 때)
+  var KEY_FIELDS = ['_uid', 'id', 'uid', '_id', 'key'];
   function tk(v) { return typeof v + ':' + v; }
   function idField(arrs) {
     var n = 0, i, j;
@@ -70,28 +74,44 @@
   }
   function byKey(arr, f) { var m = Object.create(null); arr.forEach(function (el) { m[tk(el[f])] = el; }); return m; }
 
-  function diff(a, b) {
-    if (eq(a, b)) return undefined;
-    if (b === undefined) return { t: 'del' };
-    if (isObj(a) && isObj(b)) {
-      var k = {}, key, d;
-      for (key in a) if (has(a, key)) { d = diff(a[key], b[key]); if (d) k[key] = d; }
-      for (key in b) if (has(b, key) && !has(a, key)) { d = diff(undefined, b[key]); if (d) k[key] = d; }
-      return { t: 'obj', k: k };
-    }
-    if (Array.isArray(a) && Array.isArray(b)) return diffArr(a, b) || { t: 'set' };
-    return { t: 'set' };
+  function num(v) { return (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '')) && isFinite(v) ? Number(v) : null; }
+  function sub(path, key) { return path ? path + '.' + key : String(key); }
+  function lose(st, path, ops) {
+    if (ops && ops.quiet && ops.quiet(path)) return;
+    st.conflicts++; (st.paths = st.paths || []).push(path);
   }
 
-  function diffArr(a, b) {
-    var f = idField([a, b]);
+  function diff(a, b, path, ops) {
+    path = path || '';
+    if (eq(a, b)) return undefined;
+    if (b === undefined) return { t: 'del', from: a, p: path, ops: ops };
+    if (isObj(a) && isObj(b)) {
+      var k = {}, key, d;
+      for (key in a) if (has(a, key)) { d = diff(a[key], b[key], sub(path, key), ops); if (d) k[key] = d; }
+      for (key in b) if (has(b, key) && !has(a, key)) { d = diff(undefined, b[key], sub(path, key), ops); if (d) k[key] = d; }
+      return { t: 'obj', k: k };
+    }
+    if (Array.isArray(a) && Array.isArray(b)) return diffArr(a, b, path, ops) || { t: 'set', from: a, p: path, ops: ops };
+    if (ops && ops.counter && ops.counter(path) && !(ops.abs && ops.abs[path])) {
+      var x = num(a), y = num(b);
+      if (x !== null && y !== null && x !== y) return { t: 'num', by: y - x };
+    }
+    if (ops && ops.text && ops.text(path) && typeof a === 'string' && typeof b === 'string')
+      return { t: 'text', from: a, d: diffArr(a.split('\n'), b.split('\n'), path, ops), p: path, ops: ops };
+    return { t: 'set', from: a, p: path, ops: ops };
+  }
+
+  function prim(v) { return v === null || typeof v !== 'object'; }
+  function hole(v) { return v === null || v === undefined || v === ''; }
+  function diffArr(a, b, path, ops) {
+    var f = idField([a, b]), inner = path + '.*';
     if (f) {
       // 원소마다 식별 칸이 있는 배열(무기 등): 원소 안쪽까지 항목 단위로 본다
       var ia = byKey(a, f), ib = byKey(b, f), rm = [], add = [], up = {};
       a.forEach(function (el) {
         var key = tk(el[f]);
         if (!(key in ib)) rm.push(key);
-        else { var d = diff(el, ib[key]); if (d) up[key] = d; }
+        else { var d = diff(el, ib[key], inner, ops); if (d) up[key] = d; }
       });
       b.forEach(function (el, i) {
         var key = tk(el[f]);
@@ -99,7 +119,7 @@
       });
       var ca = a.filter(function (el) { return tk(el[f]) in ib; }).map(function (el) { return tk(el[f]); });
       var cb = b.filter(function (el) { return tk(el[f]) in ia; }).map(function (el) { return tk(el[f]); });
-      return { t: 'arr', f: f, rm: rm, add: add, up: up, order: eq(ca, cb) ? null : b.map(function (el) { return tk(el[f]); }) };
+      return { t: 'arr', f: f, rm: rm, add: add, up: up, p: path, ops: ops, order: eq(ca, cb) ? null : b.map(function (el) { return tk(el[f]); }) };
     }
     // 식별 칸이 없는 배열(장비·주문 목록 등): 원소를 통째로 견주어 넣기·빼기·바꾸기로 나눈다
     var n = a.length, m = b.length;
@@ -109,12 +129,12 @@
     for (i = 0; i <= n; i++) { L.push(new Array(m + 1)); L[i][m] = 0; }
     for (j = 0; j <= m; j++) L[n][j] = 0;
     for (i = n - 1; i >= 0; i--) for (j = m - 1; j >= 0; j--) L[i][j] = sa[i] === sb[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-    var ops = [], da = [], db = [];
+    var list = [], da = [], db = [];
     function gap() {
       var p = Math.min(da.length, db.length), x;
-      for (x = 0; x < p; x++) ops.push({ old: sa[da[x]], at: db[x] });          // 바꾸기
-      for (x = p; x < da.length; x++) ops.push({ old: sa[da[x]], at: null });   // 빼기
-      for (x = p; x < db.length; x++) ops.push({ old: null, at: db[x] });       // 넣기
+      for (x = 0; x < p; x++) list.push({ old: sa[da[x]], i: da[x], at: db[x] });          // 바꾸기
+      for (x = p; x < da.length; x++) list.push({ old: sa[da[x]], i: da[x], at: null });   // 빼기
+      for (x = p; x < db.length; x++) list.push({ old: null, at: db[x] });                 // 넣기
       da = []; db = [];
     }
     i = 0; j = 0;
@@ -124,13 +144,31 @@
       else da.push(i++);
     }
     gap();
-    return { t: 'seq', ops: ops };
+    var out = { t: 'seq', list: list, a: a, sa: sa, p: path, ops: ops };
+    // 자리마다 뜻이 있는 목록(빈칸이 있는 주문 칸 등): 몇 번째 칸인지로 본다
+    if (n === m && a.every(prim) && b.every(prim) && (a.some(hole) || b.some(hole))) {
+      out.pos = [];
+      for (i = 0; i < n; i++) if (sa[i] !== sb[i]) out.pos.push(i);
+    }
+    return out;
   }
 
   function patch(c, d, b, st) {
     if (!d) return c;
-    if (d.t === 'set') return clone(b);
-    if (d.t === 'del') return undefined;
+    if (d.t === 'num') {
+      var cn = num(c);
+      if (cn === null) return clone(b);
+      return typeof b === 'string' ? String(cn + d.by) : cn + d.by;
+    }
+    if (d.t === 'set' || d.t === 'del') {
+      // 그사이 상대가 같은 칸을 다른 값으로 정했다 → 먼저 도착한 것이 남는다
+      if (!st.mine && !eq(c, d.from) && !eq(c, b)) { lose(st, d.p, d.ops); return c; }
+      return d.t === 'del' ? undefined : clone(b);
+    }
+    if (d.t === 'text') {
+      if (typeof c !== 'string' || c === d.from || st.mine || !d.d) return b;
+      return patchSeq(c.split('\n'), d.d, b.split('\n'), st).join('\n');       // 메모는 줄 단위로 합친다
+    }
     if (d.t === 'obj') {
       if (!isObj(b)) return clone(b);
       if (!isObj(c)) return clone(b);            // 서버 쪽 모양이 달라졌으면 내 것을 통째로
@@ -147,7 +185,7 @@
 
   function patchArr(c, d, b, st) {
     var f = d.f;
-    if (c.length && idField([c]) !== f) return clone(b);
+    if (c.length && idField([c]) !== f) { if (st.mine) return clone(b); lose(st, d.p, d.ops); return c; }
     var ib = byKey(b, f), out = [], there = Object.create(null), i;
     c.forEach(function (el) {
       var key = tk(el[f]);
@@ -155,7 +193,7 @@
       if (d.rm.indexOf(key) >= 0) return;
       out.push(d.up[key] && ib[key] ? patch(el, d.up[key], ib[key], st) : el);
     });
-    for (var u in d.up) if (has(d.up, u) && !there[u]) st.conflicts++;   // 내가 고친 원소를 상대가 지웠다 → 상대 것이 남는다
+    for (var u in d.up) if (has(d.up, u) && !there[u]) lose(st, d.p, d.ops);   // 내가 고친 원소를 상대가 지웠다 → 상대 것이 남는다
     function at(key) { for (var x = 0; x < out.length; x++) if (tk(out[x][f]) === key) return x; return -1; }
     d.add.forEach(function (op) {
       var el = clone(ib[op.k]); if (el === undefined) return;
@@ -177,20 +215,56 @@
     return out;
   }
 
+  // 같은 물건인가(안쪽 칸은 달라도) — 식별 칸이 없는 목록에서 상대가 먼저 고친 원소를 알아볼 때 쓴다
+  function ident(el) { if (!isObj(el)) return null; var v = el.slug || el.id || el.name; return v == null || v === '' ? null : tk(v) + '|' + (el._type || ''); }
+
   function patchSeq(c, d, b, st) {
-    var out = c.slice(), so = out.map(canon), mine = [], x;   // mine: 내가 이번에 손댄 자리(다음 연산이 다시 건드리지 않게)
+    var x;
+    if (d.pos && c.length === b.length) {
+      var res = c.slice();
+      d.pos.forEach(function (i) {
+        if (!st.mine && !eq(c[i], d.a[i]) && !eq(c[i], b[i])) { lose(st, d.p, d.ops); return; }
+        res[i] = clone(b[i]);
+      });
+      return res;
+    }
+    var out = c.slice(), so = out.map(canon), mine = [];   // mine: 내가 이번에 손댄 자리(다음 연산이 다시 건드리지 않게)
     for (x = 0; x < out.length; x++) mine.push(false);
-    function find(s) { for (var i = 0; i < so.length; i++) if (!mine[i] && so[i] === s) return i; return -1; }
+    function find(s, i) { if (i < so.length && !mine[i] && so[i] === s) return i; for (i = 0; i < so.length; i++) if (!mine[i] && so[i] === s) return i; return -1; }
+    function near(old, i) {      // 상대가 안쪽을 고쳐 모습이 달라진 같은 물건
+      var id = ident(old), hit = -1; if (id === null) return -1;
+      for (var y = 0; y < out.length; y++) {
+        if (mine[y] || ident(out[y]) !== id || d.sa.indexOf(so[y]) >= 0) continue;
+        if (hit < 0 || Math.abs(y - i) < Math.abs(hit - i)) hit = y;
+      }
+      return hit;
+    }
     // 1) 바꾸기·빼기 — 옛 원소를 서버 배열에서 찾아 그 자리에서 처리
-    d.ops.forEach(function (op) {
+    d.list.forEach(function (op) {
       if (op.old === null) return;
-      var i = find(op.old);
-      if (op.at === null) { if (i >= 0) { out.splice(i, 1); so.splice(i, 1); mine.splice(i, 1); } return; }
-      if (i < 0) { st.conflicts++; return; }     // 같은 원소를 상대가 먼저 고치거나 지웠다 → 상대 것이 남는다
+      var i = find(op.old, op.i), old = d.a[op.i];
+      if (op.at === null) {
+        if (i < 0) i = near(old, op.i);
+        if (i >= 0) { out.splice(i, 1); so.splice(i, 1); mine.splice(i, 1); }
+        return;
+      }
+      if (i < 0) {
+        i = near(old, op.i);
+        if (i < 0) {
+          // 상대가 이미 지웠거나 다른 것으로 바꿨다. 전혀 다른 물건으로 갈아 끼운 것이면 새 물건은 넣는다(잃지 않게)
+          if (isObj(b[op.at]) && ident(old) !== ident(b[op.at])) { out.push(clone(b[op.at])); so.push(canon(b[op.at])); mine.push(true); }
+          else lose(st, d.p, d.ops);
+          return;
+        }
+        if (ident(old) === ident(b[op.at])) out[i] = patch(clone(out[i]), diff(old, b[op.at], d.p + '.*', d.ops), b[op.at], st);
+        else out[i] = clone(b[op.at]);
+        so[i] = canon(out[i]); mine[i] = true;
+        return;
+      }
       out[i] = clone(b[op.at]); so[i] = canon(b[op.at]); mine[i] = true;
     });
     // 2) 넣기 — 내 배열에서 바로 앞에 있던 원소 뒤에
-    d.ops.forEach(function (op) {
+    d.list.forEach(function (op) {
       if (op.old !== null || op.at === null) return;
       var anchor = op.at > 0 ? canon(b[op.at - 1]) : null, pos;
       if (op.at <= out.length && (op.at === 0 ? true : so[op.at - 1] === anchor)) pos = op.at;
@@ -198,6 +272,15 @@
       out.splice(pos, 0, clone(b[op.at])); so.splice(pos, 0, canon(b[op.at])); mine.splice(pos, 0, true);
     });
     return out;
+  }
+
+  // 원본에는 있는데 이 화면이 모르는 칸(다른 판이 쓴 칸)을 되살린다. 화면이 불러왔다가 지운 칸은 base 에 있으므로 되살리지 않는다.
+  function keepUnknown(co, base, local) {
+    var out = null;
+    function scan(c, b, l, put) { for (var k in c) if (has(c, k) && !(b && has(b, k)) && !(l && has(l, k))) put(k, c[k]); }
+    scan(co, base, local, function (k, v) { out = out || clone(local); out[k] = v; });
+    if (isObj(co.fields) && isObj(local.fields)) scan(co.fields, base && base.fields, local.fields, function (k, v) { out = out || clone(local); out.fields[k] = v; });
+    return out || local;
   }
 
   // ───────────── 엔진 ─────────────
@@ -232,6 +315,14 @@
     var SEQ = 0;   // 내 저장 시도 번호. 문서의 acks 칸에 "이 화면의 몇 번째 시도까지 서버에 올라갔는지" 적어 둔다
     var stats = { writes: 0, merges: 0, applies: 0, heals: 0, conflicts: 0, failures: 0 };
 
+    var OPS = Object.assign({ abs: {} }, host.ops || {}), absN = 0;
+    function D(a, b) { return diff(a, b, '', OPS); }
+    // 이번 변경은 증감이 아니라 "이 값으로 정하기"다(HP 직접 설정 등)
+    function mark(path) { OPS.abs[path] = ++absN; }
+    function unmark(upto) { for (var k in OPS.abs) if (OPS.abs[k] <= upto) delete OPS.abs[k]; }
+    function tidy(o) { return host.tidy ? (host.tidy(o) || o) : o; }      // 증감을 합친 뒤 범위를 벗어난 값 다듬기(HP 0~최대 등)
+    // host.prepare: 옛 저장본의 목록 원소에 식별 번호를 붙인다 — 화면에 불러올 때와 같은 규칙이라야 서로 알아본다
+    function lost(st) { if (!st.conflicts) return; stats.conflicts += st.conflicts; notice('conflict', { count: st.conflicts, paths: st.paths || [] }); }
     function now() { return Date.now(); }
     function snap() { return JSON.parse(JSON.stringify(host.collect())); }
     function shared() { return !!S && (S.shared || !!S.sessionId); }
@@ -272,6 +363,7 @@
       token++;
       if (!S) return;
       if (S.attempt) S.attempt.dead = true;
+      OPS.abs = {};
       if (S.unsub) { try { S.unsub(); } catch (e) {} }
       [S.saveTimer, S.retryTimer, S.pumpTimer, S.relisten].forEach(function (t) { if (t) clearTimeout(t); });
       if (S.stallTimer) clearInterval(S.stallTimer);
@@ -383,7 +475,7 @@
       S.pending = null; S.applying = true;
       // 받은 판에 내 지난 시도가 이미 들어 있으면 그 뒤에 고친 것만 다시 올린다(같은 변경을 두 번 얹지 않게)
       var local = snap(), from = limboBase(S.limbo, S.confirmed, p.landed || 0) || S.base;
-      var d = p.json ? diff(from, local) : undefined;   // 다른 곳에서 초기화했으면 내 미저장 변경도 버린다
+      var d = p.json ? D(from, local) : undefined;   // 다른 곳에서 초기화했으면 내 미저장 변경도 버린다
       status('applying');
       S.applyPromise = Promise.resolve().then(function () { return load(obj, { first: false }); }).then(function (L) {
         if (my !== token) return;
@@ -391,15 +483,16 @@
         if (p.landed > S.confirmed) { S.confirmed = p.landed; S.limbo = S.limbo.filter(function (x) { return x.seq > p.landed; }); }
         // 성패를 모르는 시도들을 새 기준 위로 옮겨 둔다: "새 기준 + 그 시도 때 내가 바꾼 것".
         // (옮기지 않으면 방금 받은 상대 변경까지 내 변경으로 잘못 세어 두 번 얹게 된다)
-        S.limbo.forEach(function (x) { x.local = patch(clone(S.base), x.d, x.local, { conflicts: 0 }); x.d = diff(S.base, x.local); });
+        S.limbo.forEach(function (x) { x.local = patch(clone(S.base), x.d, x.local, { conflicts: 0 }); x.d = D(S.base, x.local); });
         stats.applies++;
         if (L.moved) S.wantSave = true;
         if (!d) return;
         // 아직 저장하지 못한 내 변경을 방금 받은 판 위에 다시 올린다
         // (올리는 사이 사용자가 또 손댄 것이 있으면 그것을 맨 나중에 얹는다 — 나중에 고친 값이 이긴다)
-        var st = { conflicts: 0 }, cur = snap(), fresh = L.moved ? diff(L.base, cur) : undefined;
-        var target = patch(clone(L.base), d, local, st);
-        if (fresh) target = patch(target, fresh, cur, st);
+        var st = { conflicts: 0 }, cur = snap(), fresh = L.moved ? D(L.base, cur) : undefined;
+        var target = tidy(patch(clone(L.base), d, local, st));
+        lost(st);
+        if (fresh) target = patch(target, fresh, cur, { conflicts: 0, mine: true });
         return host.apply(target, { first: false, reapply: true });
       }).then(function () {
         if (my !== token) return;
@@ -444,9 +537,9 @@
       if (S.applying) { S.wantSave = true; return S.applyPromise.then(save); }
       if (S.saveTimer) { clearTimeout(S.saveTimer); S.saveTimer = null; }
       if (S.retryTimer) { clearTimeout(S.retryTimer); S.retryTimer = null; }
-      var local = snap(), d = diff(S.base, local);
+      var local = snap(), d = D(S.base, local), marks = absN, base = S.base;
       S.wantSave = false;
-      if (!d) { S.retry = 0; S.saveStart = 0; S.held = null; disarm(); refresh(); return Promise.resolve('clean'); }
+      if (!d) { unmark(marks); S.retry = 0; S.saveStart = 0; S.held = null; disarm(); refresh(); return Promise.resolve('clean'); }
       var my = token, ref = S.ref, known = S.cloudJson, extra = S.extra, allowD = !!S.allowDestructive;
       var localJson = JSON.stringify(local), seq = ++SEQ, limbo = S.limbo.slice(), confirmed = S.confirmed;
       S.allowDestructive = false; S.quiet = false; S.held = null;
@@ -464,29 +557,32 @@
           var cd = doc.exists ? (doc.data() || {}) : null;
           var cj = cd && typeof cd.data === 'string' && cd.data ? cd.data : null;
           var r = cd && typeof cd.rev === 'number' ? cd.rev : 0;
-          var out, outObj = local, conflicts = 0, merged = false;
+          var out, outObj = local, conflicts = 0, paths = null, merged = false;
           var acks = readAcks(cd), landed = acks[CLIENT] ? acks[CLIENT][0] : 0;
           var lb = limboBase(limbo, confirmed, landed);              // 응답을 못 받았던 내 지난 시도가 올라가 있었는가
-          if (cj === known && !lb) out = localJson;                  // 서버본이 내가 아는 그대로 → 내 화면 전체
+          if (cj === known && !lb) {                                 // 원본이 내가 아는 그대로 → 내 변경을 얹은 결과가 곧 내 화면이다
+            if (cj !== null && !allowD) { try { outObj = keepUnknown(JSON.parse(cj), base, local); } catch (e) { return { skipped: 'corrupt' }; } }
+            out = outObj === local ? localJson : JSON.stringify(outObj);
+          }
           else if (cj === null) return { skipped: 'deleted' };       // 다른 곳에서 지웠다(초기화)
           else {                                                     // 그사이 바뀜 → 내가 바꾼 항목만 얹는다
-            var co; try { co = JSON.parse(cj); } catch (e) { return { skipped: 'corrupt' }; }
-            var st = { conflicts: 0 }, dd = lb ? diff(lb, local) : d;   // 이미 올라간 변경은 빼고 그 뒤에 고친 것만
-            outObj = dd ? patch(co, dd, local, st) : co; conflicts = st.conflicts; merged = true;
+            var co; try { co = JSON.parse(cj); if (host.prepare) host.prepare(co); } catch (e) { return { skipped: 'corrupt' }; }
+            var st = { conflicts: 0 }, dd = lb ? D(lb, local) : d;   // 이미 올라간 변경은 빼고 그 뒤에 고친 것만
+            outObj = dd ? tidy(patch(co, dd, local, st)) : co; conflicts = st.conflicts; paths = st.paths; merged = true;
             out = eq(outObj, local) ? localJson : JSON.stringify(outObj);
           }
           if (!allowD && cj && host.richness) {
             var oR = host.richness(cj), nR = host.richness(out);
             if (oR >= 8 && nR < Math.ceil(oR * 0.5)) return { skipped: 'destructive', oldR: oR, newR: nR };
           }
-          if (out === cj) return { final: cj, rev: r, wrote: false, merged: merged, conflicts: conflicts };
+          if (out === cj) return { final: cj, rev: r, wrote: false, merged: merged, conflicts: conflicts, paths: paths };
           acks[CLIENT] = [seq, r + 1];
           for (var ak in acks) if (has(acks, ak) && r + 1 - acks[ak][1] > 200) delete acks[ak];   // 오래전에 쓰고 떠난 화면의 기록은 지운다
           var payload = { data: out, name: host.name ? host.name(outObj) : '', rev: r + 1, writer: CLIENT, acks: JSON.stringify(acks), updatedAt: host.serverTimestamp() };
           if (extra) for (var k in extra) if (has(extra, k)) payload[k] = extra[k];
           att.sent = true;
           tx.set(ref, payload, { merge: true });
-          return { final: out, rev: r + 1, wrote: true, merged: merged, conflicts: conflicts };
+          return { final: out, rev: r + 1, wrote: true, merged: merged, conflicts: conflicts, paths: paths };
         });
       }), C.txTimeoutMs, 'save').then(function (res) {
         if (my !== token) return 'closed';
@@ -500,17 +596,17 @@
           return 'blocked';
         }
         S.retry = 0; S.saveStart = 0; S.lastError = null; S.escaped = false; disarm();
-        S.rev = res.rev; S.base = local;
+        S.rev = res.rev; S.base = local; unmark(marks);
         S.confirmed = seq; S.limbo = [];                              // 이보다 앞선 시도는 이제 올라갈 수 없다
         if (res.wrote) stats.writes++;
         if (res.merged) stats.merges++;
-        if (res.final === localJson) {
+        if (!res.merged || res.final === localJson) {
           S.cloudJson = res.final;                                   // 화면이 서버본을 온전히 담고 있다
           if (S.pending && (S.pending.json === res.final || (!S.pending.legacy && S.pending.rev <= res.rev))) S.pending = null;
         } else {
           S.pending = { json: res.final, rev: res.rev, legacy: false, landed: seq };   // 상대 변경이 섞인 판 → 화면에 올려야 한다
         }
-        if (res.conflicts) { stats.conflicts += res.conflicts; notice('conflict', { count: res.conflicts }); }
+        lost(res);
         if (host.onSaved) { try { host.onSaved(res.merged ? null : local); } catch (e) {} }
         refresh();
         pump();
@@ -569,7 +665,7 @@
       if (S.hold) { if (now() - S.hold < C.holdMaxMs) return; hold(false); }
       pump();
       var idle = !S.saving && !S.applying && !S.saveTimer && !S.retryTimer && !S.held;
-      if (idle && (!host.canApply || host.canApply()) && !(S.quiet && act() === S.actAtBase) && diff(S.base, snap())) {
+      if (idle && (!host.canApply || host.canApply()) && !(S.quiet && act() === S.actAtBase) && D(S.base, snap())) {
         if (++S.dirtyTicks >= 2) { S.dirtyTicks = 0; S.quiet = false; schedule(0); }   // save() 를 부르지 않고 바뀐 것을 잡아낸다
       } else S.dirtyTicks = 0;
       if (S.ticks % C.verifyEvery === 0 && (!host.visible || host.visible())) verify(false);
@@ -630,12 +726,12 @@
     function state() {
       if (!S) return { phase: 'closed', stats: stats };
       return { phase: S.phase, status: S.status, rev: S.rev, saving: S.saving, applying: S.applying, pending: !!S.pending,
-               dirty: S.phase === 'ready' ? !!diff(S.base, snap()) : false, shared: shared(), sessionId: S.sessionId,
+               dirty: S.phase === 'ready' ? !!D(S.base, snap()) : false, shared: shared(), sessionId: S.sessionId,
                unsaved: !!(S.saving || S.saveTimer || S.retryTimer || S.wantSave),   // 서버에 아직 올라가지 않은 내 변경이 있다
                held: S.held || null, retry: S.retry, listenerOk: S.listenerOk, fromCache: S.fromCache, stats: stats, client: CLIENT };
     }
 
-    return { open: open, close: close, touch: touch, flush: flush, verify: function () { return verify(true); },
+    return { open: open, close: close, touch: touch, mark: mark, flush: flush, verify: function () { return verify(true); },
              wake: wake, escape: escape, retryNow: retryNow, state: state, hold: hold,
              isOpen: function () { return !!S && S.phase === 'ready'; },
              // 지금 열린 문서(없으면 null) — 초기화처럼 문서 자체를 다뤄야 하는 곳에서 쓴다

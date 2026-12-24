@@ -95,7 +95,7 @@ function screen(srv, name, o = {}) {
     onBlock: info => ui.blocks.push(info),
     runTransaction: fs.runTransaction,
     serverTimestamp: () => TS,
-    richness,
+    richness, ops: o.ops,
     name: obj => obj?.fields?.name || '이름 없음'
   };
   const sync = Core.create(host, Object.assign({}, FAST, o.cfg || {}));
@@ -462,6 +462,32 @@ await test('셋이 무작위로 마구 고쳐도 끝나면 모두 같다(지연�
     }
     for (const s of S) await s.sync.close();
   }
+});
+
+await test('세는 값은 증감으로 합쳐진다: 셋이 마구 고쳐도 합이 정확(지연·끊김·누락·응답 유실)', async () => {
+  const ops = { counter: p => /^(hp\.cur|equip\.\*\.qty)$/.test(p) };
+  for (let round = 0; round < 6; round++) {
+    const srv = new Server(), h = hero(); h.hp.cur = '1000'; seed(srv, h);
+    let n = 77 + round * 13, hp = 1000, qty = 3; const rnd = k => { n = (n * 1103515245 + 12345) & 0x7fffffff; return (n >> 8) % k; };
+    const S = ['GM', 'P1', 'P2'].map((w, i) => screen(srv, w, { latency: () => rnd(50 + 40 * i), ops }));
+    for (const s of S) await s.open(P);
+    for (let i = 0; i < 50; i++) {
+      const s = S[rnd(3)], k = rnd(6), by = rnd(9) - 4;
+      if (k < 2) { s.edit(d => { d.hp.cur = String(+d.hp.cur + by); }); hp += by; }
+      if (k === 2 || k === 3) { s.edit(d => { d.equip.find(e => e.name === '치유 물약').qty += by; }); qty += by; }
+      if (k === 4) { s.fs.net.online = false; setTimeout(() => { s.fs.goOnline(); s.sync.wake(); }, 40 + rnd(120)); }
+      if (k === 5) s.fs.net.dropNext = 1;
+      s.sync.escape(); await sleep(rnd(25));
+    }
+    for (const s of S) { s.fs.goOnline(); s.sync.wake(); }
+    await settle(srv, S, 15000); await sleep(200); await settle(srv, S, 5000); same(srv, P, S);
+    assert.equal(+srv.data(P).hp.cur, hp); assert.equal(srv.data(P).equip.find(e => e.name === '치유 물약').qty, qty);
+    for (const s of S) await s.sync.close();
+  }
+});
+await test('빈칸 있는 주문 칸: 서로 다른 칸을 채우면 자리가 밀리지 않는다', () => {
+  const base = { s: [null, null, null] }, mine = { s: [null, null, 'heal'] }, theirs = { s: ['fear', null, null] }, st = { conflicts: 0 };
+  assert.deepEqual(patch(clone(theirs), diff(base, mine), mine, st).s, ['fear', null, 'heal']); assert.equal(st.conflicts, 0);
 });
 
 console.log('\n' + passed + '개 통과');
