@@ -164,19 +164,26 @@ function syncAllTeml() { syncAllProfRanks(); }
 //  TRAIT TOOLTIP HELPERS
 // ═══════════════════════════════════════════════
 
+// 옛 한글 특성 이름 → 지금 특성. v0.417에서 특성 표의 옛 손글씨 항목을 걷어 내며, 그 이름으로 저장된 칩이 설명을 잃지 않게 둔다.
+const _OLD_TRAIT_NAMES = { '민첩': 'agile', '비치명': 'nonlethal', '막기': 'parry', '덫': 'trip', '무장해제': 'disarm', '해제': 'disarm', '발사체': 'propulsive', '추진': 'propulsive', '쓸기': 'sweep', '강제 개방': 'forceful', '치사': 'fatal', '살포': 'volley', '조준': 'volley', '수도승': 'monk', '자유 손': 'free-hand', '신비': 'arcane', '불': 'fire', '번개': 'electricity', '부정': 'void', '신성력': 'vitality', '투시': 'scrying', '주문형성': 'spellshape', '은밀': 'subtle', '강력': 'flourish', '원형': 'archetype', '다중클래스': 'multiclass', '일반 기술': 'skill', '변신': 'polymorph', '소환됨': 'summoned', '아우라': 'aura', '허세': 'bravado', '리피팅': 'repeating' };
 // 특성 하나의 표시 이름과 설명({label, desc}). 설명이 없으면 desc 는 null.
 function traitInfo(name) {
   // v526~ TRAIT_DB array 형식. id 또는 name_ko로 lookup, 끝의 dice 표기 제거 후 재시도
   // 수치가 붙은 슬러그(deadly-d8·fatal-d10·volley-30)는 바탕 특성(deadly·fatal·volley)의 설명을 쓴다
-  const _base = /^[a-z][a-z-]*-(?:d?\d+)$/.test(name) ? name.replace(/-(?:d?\d+)$/, '') : null;
-  let t = getTrait(name) || (_base && getTrait(_base)) || getTrait(name.replace(/\s*\d+.*$/, ''));
+  // (deadly-2-d10·versatile-p·versatile-fire·reload-1 도 같다)
+  const _PARAM = /-(?:(?:\d+-)?d?\d+|[bps]|acid|cold|electricity|fire|force|mental|poison|sonic|spirit|vitality|void)$/;
+  const _base = /^[a-z][a-z0-9-]*$/.test(name) && _PARAM.test(name) ? name.replace(_PARAM, '') : null;
+  let t = getTrait(name) || (_base && getTrait(_base));
+  // 한글 이름으로 저장된 특성(사용자 지정 아이템·옛 저장분): 끝의 수치(치명 d8·투척 20ft·다용도 P)를 떼고, 지금은 안 쓰는 옛 이름은 새 특성으로 잇는다
+  let _tail = '';
+  if (!t) { const k = String(name).replace(/\s+(?:d?\d+\S*|[BPS])$/, ''); _tail = String(name).slice(k.length); t = getTrait(k) || (_OLD_TRAIT_NAMES[k] && getTrait(_OLD_TRAIT_NAMES[k])) || null; }
   // FVTT-네이티브 데이터는 트레잇/시전전통이 슬러그(arcane 등)로 들어올 수 있음.
   // 글로서리(PF2eAnc._glossary.traitKo: slug→한글)로 한글화 후 재조회하여 설명을 해소.
   const gloss = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary && PF2eAnc._glossary.traitKo) ? PF2eAnc._glossary.traitKo : null;
   if (!t && gloss) { const ko = gloss(name); if (ko && ko !== name) t = getTrait(ko); }
   // 표시 라벨: 한글 우선. TRAIT_DB name_ko가 영문 슬러그(arcane 등)면 글로서리 한글명으로 대체.
   const _hangul = s => /[가-힣]/.test(s || '');
-  let label = (t && _hangul(t.name_ko)) ? t.name_ko : name;
+  let label = (t && _hangul(t.name_ko)) ? t.name_ko + (t ? _tail : '') : name;
   if (!_hangul(label) && gloss) { const ko = gloss(label); if (ko && ko !== label) label = ko; }
   if (_base && gloss) { const ko = gloss(name); if (ko && ko !== name) label = ko; }   // 칩 이름은 수치까지 (치명 d8)
   return { label: label, desc: t?.desc || null };
@@ -257,7 +264,7 @@ document.addEventListener('click', () => {
     if (balloon) return balloon;
     balloon = document.createElement('div');
     balloon.className = 'reflink-balloon';
-    balloon.style.cssText = 'position:fixed;display:none;background:#1c1712;color:#eee;border:1px solid var(--gold,#c9a44a);padding:10px 12px;border-radius:8px;font-size:12px;z-index:99999;max-width:min(360px,92vw);max-height:56vh;overflow:auto;line-height:1.55;box-shadow:0 8px 24px rgba(0,0,0,0.55);-webkit-overflow-scrolling:touch;';
+    balloon.style.cssText = 'position:fixed;display:none;z-index:99999;';   // 모양은 sheet-components.css의 .reflink-balloon
     document.body.appendChild(balloon);
     return balloon;
   }
@@ -273,7 +280,7 @@ document.addEventListener('click', () => {
     if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
       const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
       const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
-      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span style="color:#9a8a6a;font-weight:400;font-size:11px">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div style="color:#8a7d66;font-size:11px;margin-top:6px">출처: ' + src + '</div>' : '') });
+      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span class="reflink-sub">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div class="reflink-sub" style="margin-top:6px">출처: ' + src + '</div>' : '') });
     }
     const dot = ref.indexOf('.'); if (dot < 0) return (cache[ref] = null);
     const cat = ref.slice(0, dot), slug = ref.slice(dot + 1);
@@ -286,8 +293,8 @@ document.addEventListener('click', () => {
   }
   function render(ref, withClose) {
     const b = body(ref); if (!b) return null;
-    const close = withClose ? '<span class="reflink-close" style="float:right;cursor:pointer;color:var(--gold,#c9a44a);font-weight:700;margin:-2px -4px 0 8px;font-size:15px;line-height:1">×</span>' : '';
-    return close + '<div style="color:var(--gold,#c9a44a);font-weight:700;margin-bottom:4px">' + b.name + '</div>' + (b.desc ? '<div style="color:#ddd">' + b.desc + '</div>' : '<div style="color:#999">(설명 없음)</div>');
+    const close = withClose ? '<span class="reflink-close">×</span>' : '';
+    return close + '<div class="reflink-name">' + b.name + '</div>' + (b.desc ? '<div>' + b.desc + '</div>' : '<div class="reflink-sub">(설명 없음)</div>');
   }
   function place(el) {
     const b = balloon, rect = el.getBoundingClientRect(), bRect = b.getBoundingClientRect();
@@ -670,7 +677,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.410').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.417').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1146,28 +1153,28 @@ function setSkillTrained(id) {
 
 // feat/spell을 slug(fs/ss)로 식별 — 이름 편집·번역 드리프트에 불변(구: 한글명 키 → 드리프트로 조용히 미매칭).
 const SPELL_FEAT_MODS = [
+  // 재주 이름은 store 정본 이름과 같게(재주 이름을 고치면 여기도 고칠 것)
   // 주사위 변경
   { fs:'healing-hands', ss:'heal', note:'<b>치유의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
-  { fs:'harming-hands', ss:'harm', note:'<b>해로운 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
-  { fs:'magic-hands', ss:'heal', note:'<b>마법 손</b> — 상처 치료 성공 시 d8→d10, 치유에 레벨만큼 상태 보너스.' },
+  { fs:'harming-hands', ss:'harm', note:'<b>해악의 손</b> — d8 대신 <b>d10</b>을 굴립니다.' },
   // 시전 방식 변경
-  { fs:'selective-energy', ss:'heal', note:'<b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
-  { fs:'selective-energy', ss:'harm', note:'<b>선택적 에너지</b> — 3행동(영역) 시전 시 최대 5명을 제외할 수 있습니다.' },
-  { fs:'fast-channel', ss:'heal', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
-  { fs:'fast-channel', ss:'harm', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 영역 효과를 얻습니다.' },
-  { fs:'ebb-and-flow', ss:'heal', note:'<b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
-  { fs:'ebb-and-flow', ss:'harm', note:'<b>밀물과 썰물</b> — 1~2행동 시전 시 적 1명에 피해 + 아군 1명에 회복을 동시에.' },
+  { fs:'selective-energy', ss:'heal', note:'<b>선택적 기운</b> — 범위가 있는 버전으로 시전할 때, 범위 안의 크리처를 5명까지 대상에서 뺄 수 있습니다.' },
+  { fs:'selective-energy', ss:'harm', note:'<b>선택적 기운</b> — 범위가 있는 버전으로 시전할 때, 범위 안의 크리처를 5명까지 대상에서 뺄 수 있습니다.' },
+  { fs:'fast-channel', ss:'heal', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 효과를 얻을 수 있습니다.' },
+  { fs:'fast-channel', ss:'harm', note:'<b>빠른 채널</b> — 2행동으로 시전해도 3행동 버전의 효과를 얻을 수 있습니다.' },
+  { fs:'ebb-and-flow', ss:'heal', note:'<b>밀물과 썰물</b> — 1행동이나 2행동으로 시전할 때, 피해를 받을 크리처 하나와 치유될 크리처 하나를 함께 대상으로 삼습니다.' },
+  { fs:'ebb-and-flow', ss:'harm', note:'<b>밀물과 썰물</b> — 1행동이나 2행동으로 시전할 때, 피해를 받을 크리처 하나와 치유될 크리처 하나를 함께 대상으로 삼습니다.' },
   // 추가 효과
-  { fs:'divine-infusion', ss:'heal', note:'<b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 활력 피해 (5랭크 2d6, 8랭크 3d6).' },
-  { fs:'divine-infusion', ss:'harm', note:'<b>신성 주입</b> — 대상의 다음 근접 공격에 추가 1d6 공허 피해 (5랭크 2d6, 8랭크 3d6).' },
-  { fs:'martyr', ss:'heal', note:'<b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
-  { fs:'martyr', ss:'harm', note:'<b>순교자</b> — 자신이 랭크당 1d8 HP를 잃고, 아군이 같은 양만큼 추가 회복.' },
-  { fs:'defensive-recovery', ss:'heal', note:'<b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
-  { fs:'defensive-recovery', ss:'harm', note:'<b>방어적 회복</b> — 단일 대상 HP 회복 시, 1라운드간 AC와 내성에 +2 상태 보너스.' },
-  { fs:'channeling-block', ss:'heal', note:'<b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
-  { fs:'channeling-block', ss:'harm', note:'<b>채널 차단</b> — 방패 막기 시 소비하여 경도 +랭크당 1d8.' },
+  { fs:'divine-infusion', ss:'heal', note:'<b>신성 주입</b> — HP를 회복시킨 대상은 자신의 다음 턴이 끝날 때까지 근접 무기와 비무장 공격으로 활력 피해 1d6을 추가로 줍니다(5랭크 2d6, 8랭크 3d6).' },
+  { fs:'divine-infusion', ss:'harm', note:'<b>신성 주입</b> — HP를 회복시킨 대상은 자신의 다음 턴이 끝날 때까지 근접 무기와 비무장 공격으로 공허 피해 1d6을 추가로 줍니다(5랭크 2d6, 8랭크 3d6).' },
+  { fs:'martyr', ss:'heal', note:'<b>순교자</b> — 한 아군의 HP를 회복시킬 때, 자신이 주문 랭크당 HP를 1d8 잃고 아군이 그만큼 더 회복합니다.' },
+  { fs:'martyr', ss:'harm', note:'<b>순교자</b> — 한 아군의 HP를 회복시킬 때, 자신이 주문 랭크당 HP를 1d8 잃고 아군이 그만큼 더 회복합니다.' },
+  { fs:'defensive-recovery', ss:'heal', note:'<b>방어의 회복</b> — 한 대상에게 시전해 HP를 회복시키면, 대상은 1라운드 동안 AC와 내성 굴림에 +2 상태 보너스를 받습니다.' },
+  { fs:'defensive-recovery', ss:'harm', note:'<b>방어의 회복</b> — 한 대상에게 시전해 HP를 회복시키면, 대상은 1라운드 동안 AC와 내성 굴림에 +2 상태 보너스를 받습니다.' },
+  { fs:'channeling-block', ss:'heal', note:'<b>채널 막기</b> — 방패 막기를 할 때 이 주문을 소모해, 이번 막기에 한해 방패의 경도를 주문 랭크당 1d8만큼 높일 수 있습니다.' },
+  { fs:'channeling-block', ss:'harm', note:'<b>채널 막기</b> — 방패 막기를 할 때 이 주문을 소모해, 이번 막기에 한해 방패의 경도를 주문 랭크당 1d8만큼 높일 수 있습니다.' },
   // 축복 관련
-  { fs:'eternal-blessing', ss:'bless', note:'<b>영원한 축복</b> — 영구적으로 15피트 반경 축복 효과. 해산 가능, 1분 후 자동 복귀.' },
+  { fs:'eternal-blessing', ss:'bless', note:'<b>영원한 축복</b> — 반경 15피트의 축복이 늘 당신을 둘러쌉니다. 해제할 수 있지만 1분이 지나면 저절로 돌아옵니다.' },
 ];
 
 function getSpellFeatNotes(spellRef) {
@@ -1336,12 +1343,19 @@ function removeSpellsBySource(source) {
 }
 
 // 정보 카드 본문 HTML (모달 모바일 + 인라인 아코디언 공용). showHeading=true면 이름 헤딩 포함.
+// 장비 설명은 목록에 원문 표기(@link[…] 등) 그대로 실려 있다 — 고르는 창(showEquipDetail)과 같이, 보여 주기 직전에 참조를 푼다.
+// 이미 풀린 글(재주·주문)은 표기가 남아 있지 않아 그대로 지나간다.
+function enrichRawDesc(desc) {
+  if (!desc || !/@(?:link|UUID|Check|Damage|Template|Localize|Embed)\[/.test(desc)) return desc || '';
+  try { if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) return PF2eData.enrichDesc(desc); } catch (e) {}
+  return desc;
+}
 function infoCardHtml(item, type, showHeading) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
   const nameEnD = item.en || item.name_en || '';
-  let desc = item.desc || item.summary || '';
+  let desc = enrichRawDesc(item.desc || item.summary || '');
   let tags = '';
   let metaBlock = '';
 

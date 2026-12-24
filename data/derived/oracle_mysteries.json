@@ -149,7 +149,7 @@
   },
   {
    "slug": "blight",
-   "name_ko": "말라죽음",
+   "name_ko": "황폐화",
    "name_en": "Blight",
    "tradition": "divine",
    "mystery_skill": "nature",
@@ -214,7 +214,7 @@
      "rank": 1,
      "char_level": 1,
      "spell": "grim-tendrils",
-     "name_ko": "암울한 촉수"
+     "name_ko": "음산한 촉수"
     },
     {
      "rank": 2,
@@ -453,7 +453,7 @@
      "rank": "cantrip",
      "char_level": 1,
      "spell": "electric-arc",
-     "name_ko": "전기 호"
+     "name_ko": "전기 아크"
     },
     {
      "rank": 1,

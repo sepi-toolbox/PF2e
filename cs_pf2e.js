@@ -34,7 +34,15 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.410`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.417`)); return _allowed; }
+  // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
+  let _oldNames = null, _oldNamesP = null;
+  function loadOldNames() {
+    if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.417`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    return _oldNamesP;
+  }
+  function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -124,6 +132,7 @@
   }
   async function _loadCategoryFetch(cat) {
     await loadAllowed();   // 정본 필터 목록(보유 룰북) 준비 후 로드
+    loadOldNames();        // 옛 이름 표는 검색에만 쓰므로 기다리지 않는다
     const path = `${STORE_DIR}/${cat}.json`;
     let rawAll;
     if (cat === 'equipment') {
@@ -643,7 +652,7 @@
   }
 
   const API = {
-    CATEGORIES, loadCategory, loadCategorySync, get, ref, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize,
+    CATEGORIES, loadCategory, loadCategorySync, get, ref, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },

@@ -1,5 +1,5 @@
 {
- "note": "재주 선행조건 정규화(1:N). 조건보유 991 · 완전구조화 807 · 부분(narrative혼재) 40 · 전부서사 144 · 총행 1141(narrative 191). 행=owner_slug|group|type|target|value|src_text. group 같으면 OR·다르면 AND. type=skill|perception|lore|ability|feat|subclass|heritage|ancestry|narrative. 서브클래스=slug(order-leaf 등). 런타임=prereqs_db.js(PREREQ_STRUCT). 재생성=node tools/derive/build_prereqs.mjs.",
+ "note": "재주 선행조건 정규화(1:N). 조건보유 995 · 완전구조화 831 · 부분(narrative혼재) 37 · 전부서사 127 · 총행 1185(narrative 171). 행=owner_slug|group|type|target|value|src_text. group 같으면 OR·다르면 AND. type=skill|perception|lore|ability|feat|subclass|heritage|ancestry|narrative. 서브클래스=slug(order-leaf 등). 런타임=prereqs_db.js(PREREQ_STRUCT). 재생성=node tools/derive/build_prereqs.mjs.",
  "rows": [
   {
    "owner_slug": "surprise-strike",
@@ -437,9 +437,36 @@
    "owner_slug": "quick-recognition",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 6,
+   "src_text": "Master in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "quick-recognition",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 6,
+   "src_text": "Master in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "quick-recognition",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 6,
+   "src_text": "Master in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "quick-recognition",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 6,
    "src_text": "Master in Arcana, Nature, Occultism or Religion"
   },
   {
@@ -887,9 +914,18 @@
    "owner_slug": "cavalier-dedication",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Nature or Society"
+  },
+  {
+   "owner_slug": "cavalier-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "society",
+   "value": 2,
    "src_text": "trained in Nature or Society"
   },
   {
@@ -932,9 +968,18 @@
    "owner_slug": "slippery-prey",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "acrobatics",
+   "value": 2,
+   "src_text": "trained in Acrobatics or Athletics"
+  },
+  {
+   "owner_slug": "slippery-prey",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "athletics",
+   "value": 2,
    "src_text": "trained in Acrobatics or Athletics"
   },
   {
@@ -1346,9 +1391,18 @@
    "owner_slug": "tumbling-diversion",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "acrobatics",
+   "value": 4,
+   "src_text": "expert in Acrobatics and Deception"
+  },
+  {
+   "owner_slug": "tumbling-diversion",
+   "owner_kind": "feat",
+   "group": 2,
+   "type": "skill",
+   "target": "deception",
+   "value": 4,
    "src_text": "expert in Acrobatics and Deception"
   },
   {
@@ -1445,9 +1499,18 @@
    "owner_slug": "tumbling-theft",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "acrobatics",
+   "value": 4,
+   "src_text": "expert in Acrobatics and Thievery"
+  },
+  {
+   "owner_slug": "tumbling-theft",
+   "owner_kind": "feat",
+   "group": 2,
+   "type": "skill",
+   "target": "thievery",
+   "value": 4,
    "src_text": "expert in Acrobatics and Thievery"
   },
   {
@@ -3065,9 +3128,36 @@
    "owner_slug": "quick-identification",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "quick-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "quick-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "quick-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 2,
    "src_text": "trained in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -3092,9 +3182,18 @@
    "owner_slug": "eyes-of-the-city",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "diplomacy",
+   "value": 2,
+   "src_text": "trained in Diplomacy or Society"
+  },
+  {
+   "owner_slug": "eyes-of-the-city",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "society",
+   "value": 2,
    "src_text": "trained in Diplomacy or Society"
   },
   {
@@ -3218,9 +3317,36 @@
    "owner_slug": "hidden-magic",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "hidden-magic",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "hidden-magic",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "hidden-magic",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 4,
    "src_text": "expert in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -3416,9 +3542,27 @@
    "owner_slug": "impossible-polymath",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, or Religion"
+  },
+  {
+   "owner_slug": "impossible-polymath",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, or Religion"
+  },
+  {
+   "owner_slug": "impossible-polymath",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 2,
    "src_text": "trained in Arcana, Nature, or Religion"
   },
   {
@@ -3587,9 +3731,36 @@
    "owner_slug": "recognize-spell",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "recognize-spell",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "recognize-spell",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism or Religion"
+  },
+  {
+   "owner_slug": "recognize-spell",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 2,
    "src_text": "trained in Arcana, Nature, Occultism or Religion"
   },
   {
@@ -4037,9 +4208,18 @@
    "owner_slug": "archaeologist-dedication",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "society",
+   "value": 2,
+   "src_text": "trained in Society, and Thievery"
+  },
+  {
+   "owner_slug": "archaeologist-dedication",
+   "owner_kind": "feat",
+   "group": 2,
+   "type": "skill",
+   "target": "thievery",
+   "value": 2,
    "src_text": "trained in Society, and Thievery"
   },
   {
@@ -5468,9 +5648,36 @@
    "owner_slug": "assured-identification",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "assured-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "assured-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "assured-identification",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 4,
    "src_text": "expert in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -6755,9 +6962,27 @@
    "owner_slug": "consult-the-spirits",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "nature",
+   "value": 6,
+   "src_text": "master in Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "consult-the-spirits",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 6,
+   "src_text": "master in Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "consult-the-spirits",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 6,
    "src_text": "master in Nature, Occultism, or Religion"
   },
   {
@@ -7583,9 +7808,36 @@
    "owner_slug": "ritualist-dedication",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "ritualist-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "ritualist-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "ritualist-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 4,
    "src_text": "expert in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -8519,9 +8771,18 @@
    "owner_slug": "scout-dedication",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "stealth",
+   "value": 2,
+   "src_text": "trained in Stealth and Survival"
+  },
+  {
+   "owner_slug": "scout-dedication",
+   "owner_kind": "feat",
+   "group": 2,
+   "type": "skill",
+   "target": "survival",
+   "value": 2,
    "src_text": "trained in Stealth and Survival"
   },
   {
@@ -9230,9 +9491,18 @@
    "owner_slug": "discreet-inquiry",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "deception",
+   "value": 4,
+   "src_text": "expert in Deception or Diplomacy"
+  },
+  {
+   "owner_slug": "discreet-inquiry",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "diplomacy",
+   "value": 4,
    "src_text": "expert in Deception or Diplomacy"
   },
   {
@@ -9284,9 +9554,36 @@
    "owner_slug": "trick-magic-item",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "trick-magic-item",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "trick-magic-item",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "trick-magic-item",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 2,
    "src_text": "trained in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -9356,9 +9653,36 @@
    "owner_slug": "scroll-trickster-dedication",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "scroll-trickster-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "scroll-trickster-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 2,
+   "src_text": "trained in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "scroll-trickster-dedication",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 2,
    "src_text": "trained in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -9401,9 +9725,36 @@
    "owner_slug": "magical-shorthand",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "arcana",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "magical-shorthand",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "nature",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "magical-shorthand",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "occultism",
+   "value": 4,
+   "src_text": "expert in Arcana, Nature, Occultism, or Religion"
+  },
+  {
+   "owner_slug": "magical-shorthand",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 4,
    "src_text": "expert in Arcana, Nature, Occultism, or Religion"
   },
   {
@@ -10121,9 +10472,18 @@
    "owner_slug": "break-curse",
    "owner_kind": "feat",
    "group": 1,
-   "type": "narrative",
-   "target": "",
-   "value": "",
+   "type": "skill",
+   "target": "occultism",
+   "value": 6,
+   "src_text": "master in Occultism or Religion"
+  },
+  {
+   "owner_slug": "break-curse",
+   "owner_kind": "feat",
+   "group": 1,
+   "type": "skill",
+   "target": "religion",
+   "value": 6,
    "src_text": "master in Occultism or Religion"
   },
   {

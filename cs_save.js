@@ -187,8 +187,10 @@ function _syncBlock(info) {
   if (!info) { if (el) el.classList.add('hidden'); return; }
   if (!el) {
     el = document.createElement('div'); el.id = 'sync-block'; el.setAttribute('role', 'alertdialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'sync-block-title');
-    el.innerHTML = '<div class="sync-block-card">' + (document.querySelector('#mini-loader .boot-dice-spin') ? document.querySelector('#mini-loader .boot-dice-spin').outerHTML : '') +
-      '<strong id="sync-block-title"></strong><p id="sync-block-msg"></p><div class="sync-block-actions"></div></div>';
+    el.className = 'pf-veil';
+    el.innerHTML = '<div class="pf-dialog"><h3 class="pf-band" id="sync-block-title"></h3>' +
+      '<div class="pf-dialog-body">' + (document.querySelector('#mini-loader .boot-dice-spin') ? document.querySelector('#mini-loader .boot-dice-spin').outerHTML : '') +
+      '<p id="sync-block-msg"></p></div><div class="pf-dialog-foot sync-block-actions"></div></div>';
     document.body.appendChild(el);
   }
   var title = el.querySelector('#sync-block-title'), msg = el.querySelector('#sync-block-msg'), acts = el.querySelector('.sync-block-actions');
@@ -214,7 +216,7 @@ function _syncBlock(info) {
   var sig = info.kind + '|' + btns.map(function (b) { return b[0]; }).join('|');
   if (acts.dataset.sig !== sig) {
     acts.dataset.sig = sig; acts.innerHTML = '';
-    btns.forEach(function (b) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn btn-ghost'; bt.textContent = b[0]; bt.onclick = b[1]; acts.appendChild(bt); });
+    btns.forEach(function (b, i) { var bt = document.createElement('button'); bt.type = 'button'; bt.className = i ? 'pf-button' : 'pf-button primary'; bt.textContent = b[0]; bt.onclick = b[1]; acts.appendChild(bt); });
   }
   if (el.classList.contains('hidden') && document.activeElement && document.activeElement.blur) document.activeElement.blur();
   el.classList.remove('hidden');

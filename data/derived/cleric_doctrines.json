@@ -18,21 +18,21 @@
      "lv": 3,
      "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문을 다루는 솜씨가 한층 깊어졌습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전문가가 됩니다.",
      "slug": "expert-spellcaster"
     },
     {
      "lv": 15,
      "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
-     "desc": "주문 시전에 대한 달인급 숙달을 달성했습니다. 주문 명중과 주문 DC의 숙련도가 달인으로 증가합니다.",
+     "desc": "주문시전이 달인의 경지에 올랐습니다. 주문 명중 수정치와 주문 DC의 숙련도가 달인이 됩니다.",
      "slug": "master-spellcaster"
     },
     {
      "lv": 19,
      "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
-     "desc": "마법의 완벽한 숙달을 이루었습니다. 주문 명중과 주문 DC의 숙련도가 전설로 증가합니다.",
+     "desc": "마법을 더할 나위 없이 다루게 되었습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전설이 됩니다.",
      "slug": "legendary-spellcaster"
     }
    ],
@@ -85,51 +85,51 @@
    "features": [
     {
      "lv": 1,
-     "name_ko": "경갑·평갑 훈련 + 인내 전문가",
+     "name_ko": "경갑·평갑 숙련, 인내 전문가",
      "name_en": "First Doctrine",
-     "desc": "전투 사제 교리를 따르는 전투 훈련을 받습니다. 경갑과 평갑에 숙련되고, 인내 내성 숙련도가 전문가로 증가하며, 방패 막기 재주를 얻습니다. 신격 선호 무기가 단순 무기나 비무장이면 치명적 소박함 재주도 얻습니다.",
+     "desc": "전투 사제의 교리에 따라 싸우는 법을 익힙니다. 경갑과 평갑에 숙련되고, 인내 내성의 숙련도가 전문가가 되며, 「방패 막기」 재주를 얻습니다. 신의 선호 무기가 단순 무기나 비무장 공격이라면 「치명적인 단순함」 재주도 얻습니다.",
      "slug": "warpriest-martial-armor-training"
     },
     {
      "lv": 3,
-     "name_ko": "군용 무기 훈련",
+     "name_ko": "군용 무기 숙련",
      "name_en": "Second Doctrine",
-     "desc": "두 번째 교리로 군용 무기에 숙련됩니다.",
+     "desc": "군용 무기에 숙련됩니다.",
      "slug": "warpriest-second-doctrine"
     },
     {
      "lv": 3,
      "name_ko": "반사 전문가",
      "name_en": "Expert Reflex",
-     "desc": "전투 경험을 통해 반사신경이 향상됩니다. 반사 내성 숙련도가 전문가로 증가합니다.",
+     "desc": "싸움을 거듭하며 몸놀림이 빨라졌습니다. 반사 내성의 숙련도가 전문가가 됩니다.",
      "slug": "warpriest-expert-reflex"
     },
     {
      "lv": 7,
      "name_ko": "무기 전문가",
      "name_en": "Third Doctrine",
-     "desc": "신격 선호 무기, 군용·단순 무기, 비무장 공격에 전문가가 됩니다. 선호 무기로 명중에 대성공하면 무기의 치명타 특화 효과를 적용하고, 클래스 DC 대신 주문 DC를 쓸 수 있습니다.",
+     "desc": "신의 선호 무기, 군용 무기, 단순 무기, 비무장 공격의 숙련도가 전문가가 됩니다. 신의 선호 무기로 한 명중 굴림에서 대성공하면 그 무기의 치명타 특화 효과를 적용하며, 이때 클래스 DC 대신 주문 DC를 쓸 수 있습니다.",
      "slug": "warpriest-third-doctrine"
     },
     {
      "lv": 11,
      "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
-     "desc": "주문시전 능력이 한 단계 더 발전했습니다. 주문 명중과 주문 DC의 숙련도가 전문가로 증가합니다.",
+     "desc": "주문을 다루는 솜씨가 한층 깊어졌습니다. 주문 명중 수정치와 주문 DC의 숙련도가 전문가가 됩니다.",
      "slug": "expert-spellcaster"
     },
     {
      "lv": 15,
      "name_ko": "인내 달인",
      "name_en": "Fifth Doctrine",
-     "desc": "인내 내성 숙련도가 달인으로 증가합니다. 인내 내성에서 성공을 굴리면 대성공으로 취급됩니다.",
+     "desc": "인내 내성의 숙련도가 달인이 됩니다. 인내 내성에서 성공을 굴리면 대신 대성공이 됩니다.",
      "slug": "warpriest-fifth-doctrine"
     },
     {
      "lv": 19,
      "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
-     "desc": "신격 선호 무기, 주문 명중, 주문 DC의 숙련도가 달인으로 증가합니다.",
+     "desc": "신의 선호 무기, 주문 명중 수정치, 주문 DC의 숙련도가 달인이 됩니다.",
      "slug": "master-spellcaster"
     }
    ],

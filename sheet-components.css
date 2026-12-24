@@ -14,7 +14,7 @@
   --badge:polygon(50% 0,96% 16%,96% 71%,50% 100%,4% 71%,4% 16%);
 }
 #header,.app-header {border-top:0;border-bottom:3px double var(--gilt);box-shadow:0 2px 5px #5132162a}
-#header .app-brand,#lobby-header .app-brand {font:600 18px/1.25 Eczar,serif;color:#f1d38c;letter-spacing:.01em}
+#header .app-brand,.app-header .app-brand {font:600 18px/1.25 Eczar,serif;color:#f1d38c;letter-spacing:.01em}
 #header #sheet-caption {font-size:14px;letter-spacing:.02em}
 #header #hdr-gear,.app-header .hdr-gear-btn {background:transparent;color:#f2d99f;border:none}
 #header #hdr-gear pf-icon,.app-header .hdr-gear-btn pf-icon {width:21px;height:21px;--inlay:var(--wine)}
@@ -322,3 +322,72 @@
  #app-layout #panel-feats .feat-card-header {min-height:50px}
  #app-layout #right-content .gear-heading,#app-layout #right-content #container-list .spell-rank-header {text-align:center!important}
 }
+
+/* ── 시트 밖 화면(세션 창·GM 로비·수록집)이 시트와 같이 쓰는 모양 ── */
+/* 버튼: 기본 / 주(primary) / 위험(danger) */
+.pf-button {display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #987642;background:linear-gradient(#f9efd5,#e5ce9f);color:#472d18;border-radius:2px;box-shadow:inset 0 0 0 1px #fff6dcaa,0 1px 1px #54300824;font-weight:600;text-decoration:none;white-space:nowrap}
+.pf-button:hover {background:#fff5d9;color:var(--accent);border-color:var(--accent)}
+.pf-button.primary {background:var(--leather);color:#fff0c9;--inlay:#bd9251;border-color:#5d1810;box-shadow:inset 0 0 0 1px #bc874aba}
+.pf-button.primary:hover {color:#fff;border-color:var(--gilt)}
+.pf-button.danger {color:#8a1a1a;border-color:#b0685a}
+.pf-button.danger:hover {background:#f6ddd2;color:#6e1414;border-color:#8a1a1a}
+.pf-button.small {min-height:28px;padding:3px 11px;font-size:12px}
+.pf-button:disabled {filter:saturate(.45);opacity:.55;cursor:not-allowed}
+/* 낱장과 가죽 띠 머리 */
+.pf-card {border:1px solid var(--rule);border-radius:2px;background:var(--face);box-shadow:var(--bead);color:var(--text);overflow:hidden}
+.pf-band {display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55;font:600 16px/1.3 var(--title-face);letter-spacing:.01em}
+.pf-band > .pf-button {margin-left:auto;font-family:var(--bs,sans-serif);letter-spacing:0}
+/* 납작한 줄 */
+.pf-rows {display:flex;flex-direction:column}
+.pf-row {display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:9px 12px;border:0;border-bottom:1px solid var(--fine);border-radius:0;background:none;color:var(--text);font:inherit;font-size:13px;text-align:left;text-decoration:none}
+.pf-row:last-child {border-bottom:0}
+:is(button,a).pf-row,.pf-row.pick {cursor:pointer}
+:is(button:enabled,a).pf-row:hover,.pf-row.pick:hover {background:#f0e0bb}
+.pf-row.on,.pf-row.on:hover {background:#eddbb5;box-shadow:inset 3px 0 var(--accent)}
+.pf-row:disabled {color:#8b7758;cursor:not-allowed}
+.pf-row-main {flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.pf-row-main b {font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-row small {font-size:11px;color:var(--text2);font-weight:400}
+.pf-row:disabled small {color:#8a1a1a}
+.pf-note {margin:0;padding:18px 12px;text-align:center;color:var(--text2);font-size:13px;line-height:1.6;word-break:keep-all}
+.pf-code {font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:3px;color:var(--wine)}
+/* 작은 창 */
+.pf-veil {position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(35,24,12,.55)}
+.pf-veil.hidden {display:none}
+.pf-dialog {display:flex;flex-direction:column;width:min(380px,100%);max-height:calc(100dvh - 40px);overflow:hidden;border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face);color:var(--text)}
+.pf-dialog-body {display:flex;flex-direction:column;gap:10px;padding:14px;overflow:auto;font-size:13px;line-height:1.6}
+.pf-dialog-body.list {padding:0;gap:0}
+.pf-dialog-body p {margin:0;color:var(--text2);word-break:keep-all}
+.pf-dialog-foot {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:9px 12px;background:#e6d2a9;border-top:1px solid var(--rule)}
+.pf-dialog-foot:empty {display:none}
+.pf-input {width:100%;padding:8px 10px;background:#fff6df;color:var(--text);border:1px solid var(--rule);border-radius:1px;box-shadow:inset 1px 1px 3px #88632c1c;font:inherit;font-size:14px}
+.pf-input:focus {outline:1px solid var(--accent)}
+.pf-input.pf-code {text-align:center;text-transform:uppercase;font-size:20px;letter-spacing:5px}
+.pf-input.pf-code::placeholder {font-family:var(--bs,sans-serif);font-size:13px;font-weight:400;letter-spacing:0}
+
+/* 세션: 참가 중 띠 / GM의 플레이어 전환 / 빈 파티 / 저장 대기 */
+#session-bar {display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 16px;background:#e6d2a9;border-bottom:1px solid var(--rule);font-size:12px;color:var(--text2)}
+#session-bar b {font:600 14px/1.3 var(--title-face);color:var(--wine)}
+#session-bar .pf-button {margin-left:auto}
+#gm-switch-fab {position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:9000;display:none;align-items:center;justify-content:center;width:var(--dice-size);height:var(--dice-size);padding:0;border-radius:50%;border:1px solid var(--gilt);background:var(--leather);color:var(--vellum);--inlay:var(--wine);font-size:23px;cursor:pointer;box-shadow:0 2px 6px #32150f66,inset 0 0 0 2px var(--dark-wine)}
+#gm-switch-fab:hover {color:var(--gilt)}
+@media(max-width:900px) { #gm-switch-fab {font-size:22px} }
+#gm-switch-fab .gm-fab-badge {position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 3px;display:flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--dark-wine);background:var(--gilt);color:var(--dark-wine);font-size:10px;font-weight:800}
+body:has(#dice-tray.open,.modal-overlay:not(.hidden),.pf-veil:not(.hidden),#gear-menu.open) :is(#gm-switch-fab,#gm-switch-popup) {visibility:hidden}
+#gm-switch-popup {position:fixed;bottom:var(--switch-bottom);right:var(--edge-right);z-index:9002;min-width:200px;max-width:min(260px,100vw - var(--edge-right) - var(--edge-left));max-height:calc(100dvh - var(--switch-bottom) - 16px);overflow:auto;border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face);color:var(--text);transform:translateY(8px);opacity:0;pointer-events:none;transition:transform .15s,opacity .15s}
+#gm-switch-popup.open {transform:none;opacity:1;pointer-events:auto}
+#gm-switch-popup .pf-band {padding:6px 10px;border-bottom:0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.05em}
+#gm-empty-msg {display:flex;justify-content:center;padding:72px 20px}
+#gm-empty-msg .pf-code {font-size:22px}
+#sync-block {z-index:100004}
+#sync-block .pf-dialog-body {align-items:center;text-align:center}
+#sync-block .pf-dialog-body svg {width:46px;height:46px}
+#sync-block .pf-dialog-foot {justify-content:center}
+
+/* 밑줄 참조·특성 칩의 설명 풍선 */
+.reflink-balloon {max-width:min(360px,92vw);max-height:56vh;overflow:auto;padding:10px 12px;border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face);color:var(--text);font-size:12.5px;line-height:1.6;-webkit-overflow-scrolling:touch}
+.reflink-balloon .reflink-name {margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--fine);color:var(--wine);font-size:14px;font-weight:700}
+.reflink-balloon .reflink-sub {color:var(--text2);font-size:11px;font-weight:400}
+.reflink-balloon .reflink-close {float:right;margin:-2px -4px 0 8px;color:var(--wine);font-size:17px;font-weight:700;line-height:1;cursor:pointer}
+.reflink-balloon :is(p,ul) {margin:5px 0}
+.reflink-balloon hr {border:0;border-top:1px solid var(--fine);margin:6px 0}

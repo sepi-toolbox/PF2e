@@ -15183,8 +15183,8 @@
     "src": "L1"
    },
    "lip-reader": {
-    "name": "입술 읽기",
-    "description": "<p>수년 동안 다른 사람의 일에 참견하면서, 귀족은 멀리서 입술을 읽는 법을 배웠습니다. 만남에서 입술을 읽으려고 하거나 어려운 입술 읽기 피트를 시도하는 경우, 그들은 @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{매료됨} @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 되고, GM이 정한 DC의 @Check[society] 판정에 성공해야 할 수도 있습니다.",
+    "name": "독순술",
+    "description": "<p>수년 동안 다른 사람의 일에 참견하면서, 귀족은 멀리서 입술을 읽는 법을 배웠습니다. 만남에서 입술을 읽으려고 하거나 어려운 독순술 피트를 시도하는 경우, 그들은 @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{매료됨} @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 되고, GM이 정한 DC의 @Check[society] 판정에 성공해야 할 수도 있습니다.",
     "src": "L1"
    },
    "silver-flask": {

@@ -1193,7 +1193,7 @@ function _featPickCandidates(cd) {
     //   (타고난 야망 등 클래스 재주 픽에 방패막기·반응타격 등 특성이 섞여 나오던 버그)
     if (f.acquisition === 'auto') return false;
     if (_isClassPick) { if (!(typeof _featInClass === 'function' ? _featInClass(f, pickCat) : f.category === pickCat) && f.category !== 'archetype') return false; }
-    else if (f.category !== pickCat) return false;
+    else if (f.category !== pickCat && !(pickCat === 'general' && f.category === 'skill')) return false;   // 일반 재주 고르기에는 기술 재주도 나온다
     if (f.feat_level > pickMax) return false;
     if (pickTraits && !([].concat(f.traitSlugs || [], f.traits || []).some(t => pickTraits.includes(t)))) return false;
     if (pickTraits?.includes('dedication') && myClassDedSlug && f.id === myClassDedSlug) return false;

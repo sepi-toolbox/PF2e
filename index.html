@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.410"></script>
-<script src="class_features_db.js?v=0.410"></script>
-<script src="effects_db.js?v=0.410"></script>
-<script src="prereqs_db.js?v=0.410"></script>
-<script src="changelog.js?v=0.410"></script>
-<script src="pf-ui.js?v=0.410"></script>
-<script src="gear-shell.js?v=0.410"></script>
+<script src="equipment_db.js?v=0.417"></script>
+<script src="class_features_db.js?v=0.417"></script>
+<script src="effects_db.js?v=0.417"></script>
+<script src="prereqs_db.js?v=0.417"></script>
+<script src="changelog.js?v=0.417"></script>
+<script src="pf-ui.js?v=0.417"></script>
+<script src="gear-shell.js?v=0.417"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.410">
+<link rel="stylesheet" href="app-shell.css?v=0.417">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1720,38 +1720,10 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .dice-toast-remote.nat1 .dice-toast-total{color:#e74c3c;}
 .dice-toast-who{font-size:10px;font-weight:700;color:#3498db;margin-bottom:2px;}
 
-/* 연동: 화면에 올리는 동안 입력을 막는 보이지 않는 막 / 저장이 늦을 때 화면을 붙잡는 창 */
+/* 연동: 화면에 올리는 동안 입력을 막는 보이지 않는 막 */
 #sync-freeze{position:fixed;inset:0;z-index:100003;display:none;cursor:progress;}
 #sync-freeze.on{display:block;}
-#sync-block{position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.45);}
-#sync-block.hidden{display:none;}
-.sync-block-card{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:380px;padding:24px 22px 18px;background:var(--bg2);border:1px solid var(--border2);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.5);text-align:center;}
-.sync-block-card svg{width:46px;height:46px;}
-.sync-block-card strong{color:var(--accent);font-size:16px;}
-.sync-block-card p{margin:0;color:var(--text2);font-size:13px;line-height:1.6;word-break:keep-all;}
-.sync-block-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
-.sync-block-actions:empty{display:none;}
-
-/* GM 플레이어 전환 FAB */
-#gm-switch-fab{position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:9000;width:48px;height:48px;border-radius:50%;border:none;background:#3498db;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s;display:none;align-items:center;justify-content:center;}
-body:has(#dice-tray.open,.modal-overlay:not(.hidden),#gear-menu.open) :is(#gm-switch-fab,#gm-switch-popup){visibility:hidden}
-#gm-switch-fab:hover{transform:scale(1.1);box-shadow:0 6px 20px rgba(0,0,0,.5);}
-#gm-switch-fab .gm-fab-badge{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;background:var(--accent,#d4a04a);color:#000;font-size:9px;font-weight:800;border-radius:50%;display:flex;align-items:center;justify-content:center;}
-#gm-switch-popup{position:fixed;bottom:var(--switch-bottom);right:var(--edge-right);z-index:9002;background:var(--bg2,#1e1e1e);border:1px solid var(--border,#444);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.6);min-width:180px;max-width:min(260px,100vw - var(--edge-right) - var(--edge-left));max-height:calc(100dvh - var(--switch-bottom) - 16px);overflow:auto;transform:translateY(10px) scale(.95);opacity:0;pointer-events:none;transition:all .2s ease;}
-#gm-switch-popup.open{transform:translateY(0) scale(1);opacity:1;pointer-events:auto;}
-.gm-popup-header{padding:8px 12px;font-size:11px;font-weight:700;color:var(--accent,#d4a04a);border-bottom:1px solid var(--border,#444);}
-.gm-popup-item{padding:10px 14px;font-size:13px;color:#ccc;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .12s;}
-.gm-popup-item:hover{background:#2a2a2a;}
-.gm-popup-item.active{color:var(--accent,#d4a04a);font-weight:700;}
-.gm-popup-item .gm-popup-char{font-size:10px;color:#888;font-weight:400;}
-.gm-popup-who{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}
-.gm-popup-kick{flex-shrink:0;margin-left:8px;background:transparent;border:1px solid var(--border,#444);color:#888;width:22px;height:22px;border-radius:5px;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;transition:border-color .12s,color .12s;}
-.gm-popup-kick:hover{border-color:var(--red,#c0392b);color:var(--red-light,#e57373);}
-.gm-popup-lobby{display:block;padding:9px 14px;font-size:11px;color:#888;text-decoration:none;border-top:1px solid var(--border,#444);text-align:center;}
-.gm-popup-lobby:hover{color:var(--accent,#d4a04a);}
-@media(max-width:900px){
-  #gm-switch-fab{width:44px;height:44px;font-size:18px;}
-}
+/* 저장 대기 창(#sync-block) · 세션 띠 · GM 플레이어 전환 · 세션 창 → sheet-components.css */
 
 /* 3D 애니메이션 오버레이 */
 #dice-anim-overlay{position:fixed;inset:0;z-index:10020;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s;}
@@ -1807,17 +1779,6 @@ body:has(#dice-tray.open,.modal-overlay:not(.hidden),#gear-menu.open) :is(#gm-sw
 }
 
 /* ── Session System ── */
-.session-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:9999;display:flex;align-items:center;justify-content:center;}
-.session-overlay.hidden{display:none;}
-.session-modal{background:#1a1a1a;border:1px solid #f5c518;border-radius:8px;padding:24px;min-width:300px;max-width:90vw;box-shadow:0 8px 32px rgba(0,0,0,.6);}
-#session-bar{display:none;background:var(--accent-bg);border-top:1px solid var(--border);padding:6px 16px;font-size:12px;align-items:center;gap:8px;}
-#gm-tab-bar{display:none;background:#111;border-bottom:2px solid #333;padding:4px 8px;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap;}
-.gm-tab{background:#222;color:#aaa;border:1px solid #444;padding:6px 16px;border-radius:4px 4px 0 0;cursor:pointer;font-size:12px;font-weight:700;transition:all .15s;}
-.gm-tab:hover{background:#2a2a2a;color:#fff;}
-.gm-tab-active{background:#1a1a1a;color:#f5c518;border-color:#f5c518;border-bottom-color:#1a1a1a;}
-.gm-tab-wrap{display:inline-flex;align-items:stretch;position:relative;}
-.gm-tab-kick{background:#c0392b;color:#fff;border:none;padding:0 6px;font-size:13px;cursor:pointer;border-radius:0 4px 0 0;opacity:.5;transition:opacity .15s;}
-.gm-tab-kick:hover{opacity:1;}
 
 /* ════════════════════════════════════════════════════════════
    FVTT 양피지 리스킨 (v590~) — 라이트 테마 마감 오버라이드
@@ -1866,9 +1827,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 /* 모바일 하단 네비: 붉은 배너 + 밝은 글자 */
 
 /* 다크 잔재 위젯(주사위 트레이/GM 팝업/세션 모달)도 양피지로 */
-#dice-tray,.dice-toast,#gm-switch-popup{ background:#ece1c7 !important; color:var(--text) !important; border-color:var(--border2) !important; }
-.session-modal{ background:#ece1c7 !important; color:var(--text); border-color:var(--gold) !important; }
-.gm-tab-active{ background:#5e0000 !important; color:var(--gold) !important; border-color:var(--gold) !important; }
+#dice-tray,.dice-toast{ background:#ece1c7 !important; color:var(--text) !important; border-color:var(--border2) !important; }
 
 /* 영웅 포인트 = FVTT pip (별/이모지 제거 → 원형 핍) */
 .hero-star{ width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);background:transparent;display:inline-block;vertical-align:middle;font-size:0;line-height:0;box-shadow:inset 0 0 2px rgba(0,0,0,.25);transition:background .1s; }
@@ -1897,8 +1856,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 }
 
 /* GM 세션 위젯(라이트 보정) 텍스트 가독 */
-.gm-popup-item{ color:var(--text); }
-.gm-tab{ background:var(--bg3); color:var(--text2); border-color:var(--border); }
 
 /* ── 무기·방어(및 동급 카드형) 탭 외형 통일 ──
    1) 상단 숙련 바: 무기 바도 방어 바처럼 배경+하단 테두리 프레임 */
@@ -2031,16 +1988,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.410">
-<link rel="stylesheet" href="desktop-gear.css?v=0.410">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.410">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.410">
-<link rel="stylesheet" href="pf-ui.css?v=0.410">
-<link rel="stylesheet" href="sheet-components.css?v=0.410">
-<link rel="stylesheet" href="desktop-spells.css?v=0.410">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.410">
-<link rel="stylesheet" href="desktop-pets.css?v=0.410">
-<link rel="stylesheet" href="mobile-panels.css?v=0.410" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.417">
+<link rel="stylesheet" href="desktop-gear.css?v=0.417">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.417">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.417">
+<link rel="stylesheet" href="pf-ui.css?v=0.417">
+<link rel="stylesheet" href="sheet-components.css?v=0.417">
+<link rel="stylesheet" href="desktop-spells.css?v=0.417">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.417">
+<link rel="stylesheet" href="desktop-pets.css?v=0.417">
+<link rel="stylesheet" href="mobile-panels.css?v=0.417" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2157,7 +2114,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge · <span>v0.410</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge · <span>v0.417</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2692,7 +2649,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="box"><div class="box-title">클래스 재주</div><div id="feats-class"></div></div>
       <div class="box"><div class="box-title">일반 재주</div><div id="feats-general"></div></div>
       <div class="box"><div class="box-title">기술 재주</div><div id="feats-skill"></div></div>
-      <div class="box"><div class="box-title">원형 재주</div><div id="feats-archetype"></div></div>
+      <div class="box"><div class="box-title">아키타입 재주</div><div id="feats-archetype"></div></div>
       <div class="box"><div class="box-title">기타 재주</div><div id="feats-other"></div></div>
       </div>
       <div class="feat-column" id="feat-features">
@@ -2772,43 +2729,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.410"></script>
-<script src="cs_calc.js?v=0.410"></script>
+<script src="cs_data.js?v=0.417"></script>
+<script src="cs_calc.js?v=0.417"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.410"></script>
-<script src="cs_pf2e_equip.js?v=0.410"></script>
-<script src="cs_pf2e_anc.js?v=0.410"></script>
-<script src="cs_pf2e_bg.js?v=0.410"></script>
-<script src="cs_pf2e_spell.js?v=0.410"></script>
-<script src="cs_pf2e_deity.js?v=0.410"></script>
-<script src="cs_pf2e_action.js?v=0.410"></script>
-<script src="cs_pf2e_feat.js?v=0.410"></script>
-<script src="cs_pf2e_class.js?v=0.410"></script>
-<script src="core/pf_doc.js?v=0.410"></script>
-<script src="core/pf_core.js?v=0.410"></script>
-<script src="core/pf_bridge.js?v=0.410"></script>
-<script src="cs_ui.js?v=0.410"></script>
-<script src="cs_modal.js?v=0.410"></script>
-<script src="desktop-gear.js?v=0.410"></script>
-<script src="desktop-spells.js?v=0.410"></script>
-<script src="desktop-sheet.js?v=0.410"></script>
-<script src="desktop-pets.js?v=0.410"></script>
-<script src="cs_feat_effects.js?v=0.410"></script>
-<script src="cs_sync.js?v=0.410"></script>
-<script src="cs_save.js?v=0.410"></script>
-<script src="cs_session.js?v=0.410"></script>
-<script src="cs_dice.js?v=0.410"></script>
-<script src="cs_profinfo.js?v=0.410"></script>
-<script src="cs_export.js?v=0.410"></script>
-<script src="cs_import.js?v=0.410"></script>
+<script src="cs_pf2e.js?v=0.417"></script>
+<script src="cs_pf2e_equip.js?v=0.417"></script>
+<script src="cs_pf2e_anc.js?v=0.417"></script>
+<script src="cs_pf2e_bg.js?v=0.417"></script>
+<script src="cs_pf2e_spell.js?v=0.417"></script>
+<script src="cs_pf2e_deity.js?v=0.417"></script>
+<script src="cs_pf2e_action.js?v=0.417"></script>
+<script src="cs_pf2e_feat.js?v=0.417"></script>
+<script src="cs_pf2e_class.js?v=0.417"></script>
+<script src="core/pf_doc.js?v=0.417"></script>
+<script src="core/pf_core.js?v=0.417"></script>
+<script src="core/pf_bridge.js?v=0.417"></script>
+<script src="cs_ui.js?v=0.417"></script>
+<script src="cs_modal.js?v=0.417"></script>
+<script src="desktop-gear.js?v=0.417"></script>
+<script src="desktop-spells.js?v=0.417"></script>
+<script src="desktop-sheet.js?v=0.417"></script>
+<script src="desktop-pets.js?v=0.417"></script>
+<script src="cs_feat_effects.js?v=0.417"></script>
+<script src="cs_sync.js?v=0.417"></script>
+<script src="cs_save.js?v=0.417"></script>
+<script src="cs_session.js?v=0.417"></script>
+<script src="cs_dice.js?v=0.417"></script>
+<script src="cs_profinfo.js?v=0.417"></script>
+<script src="cs_export.js?v=0.417"></script>
+<script src="cs_import.js?v=0.417"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.410"></script>
-<script src="cs_i18n.js?v=0.410"></script>
+<script src="cs_locale.js?v=0.417"></script>
+<script src="cs_i18n.js?v=0.417"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.410');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.417');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({

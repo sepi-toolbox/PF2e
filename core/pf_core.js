@@ -347,7 +347,12 @@
     for (const it of ((A.doc.inventory && A.doc.inventory.items) || [])) {
       if (!it.slug) continue; const d = PF.ref('equipment', it.slug); if (!d) { A.ledger.unresolved.push({ key: 'equipment', ref: it.slug }); continue; }
       const inst = addItem(A, d, { inv: it, invIndex: A.doc.inventory.items.indexOf(it), qty: it.qty || 1, carry: it.carry || 'stowed', broken: !!it.broken });
-      if (it.runes && inst.sys.runes) for (const k in it.runes) { if (it.runes[k] != null) inst.sys.runes[k] = it.runes[k]; }
+      // 고유 마법 장비(연기 나는 검 등)는 문서에 룬이 이미 박혀 있다 — 시트에서 붙인 룬은 그 위에 얹는다(수치는 큰 쪽, 속성 룬은 합침)
+      if (it.runes && inst.sys.runes) for (const k in it.runes) {
+        const v = it.runes[k], b0 = inst.sys.runes[k]; if (v == null) continue;
+        if (Array.isArray(v)) inst.sys.runes[k] = Array.isArray(b0) ? b0.concat(v.filter(x => b0.indexOf(x) < 0)) : v;
+        else inst.sys.runes[k] = (typeof v === 'number' && typeof b0 === 'number') ? Math.max(b0, v) : v;
+      }
     }
   }
 

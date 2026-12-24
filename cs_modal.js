@@ -2077,7 +2077,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   let prereqWarn = '';
   if (value && typeof _hasFeatPrereqIssue === 'function') {
     try {
-      if (_hasFeatPrereqIssue({id:_fd?.id,name:value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행 조건 미충족</div>';
+      if (_hasFeatPrereqIssue({id:_fd?.id,name:value})) prereqWarn = '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> ' + _prereqMissingText({id:_fd?.id}) + '</div>';
     } catch(e) { console.warn('prereq check error:', e); }
   }
   // 지식 슬롯 초과 안내 (부여 지식이 2칸을 넘겨 아직 미적용) — 해당 재주 인스턴스로 조회
@@ -2232,7 +2232,7 @@ function growthPickClassSkill(gi) {
   _openChoicePicker({
     title: '클래스 기술 선택',
     modalType: 'class-skill-pick',
-    hint: '이 클래스가 훈련시키는 기술을 하나 고르세요(택1).',
+    hint: '이 클래스로 숙련되는 기술 가운데 하나를 고르세요.',
     options: grp.map(id => {
       const sk = (typeof SKILLS !== 'undefined') ? SKILLS.find(s => s.id === id) : null;
       return { id, name: sk ? sk.name : id, nameEn: sk ? sk.en : '' };
@@ -2284,7 +2284,7 @@ function growthPickSkillTrainingMulti() {
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
-  if (detail) detail.innerHTML = `<div class="modal-detail-empty">훈련할 기술을 선택하세요.<br>이미 다른 곳에서 훈련된 기술은 선택할 수 없습니다.</div>`;
+  if (detail) detail.innerHTML = `<div class="modal-detail-empty">숙련될 기술을 고르세요.<br>이미 다른 곳에서 숙련된 기술은 고를 수 없습니다.</div>`;
 
   const available = getAvailableSkillsForTraining(-1, []);
 
@@ -2414,7 +2414,7 @@ function openSkillPickModal(title, availableIds) {
     const curLab = _RANK_KO[cur] || '미숙련';
     let desc;
     if (!isInc) {
-      desc = '이 기술에 <b>훈련됨(Trained)</b> 숙련을 얻습니다.';
+      desc = '이 기술에 <b>숙련</b>됩니다.';
     } else if (sk.id === current) {
       // 이미 이 레벨의 기술 증가 대상 — 표시 숙련도는 이 증가가 반영된 결과값이라 상승 화살표 대신 결과만 표기.
       desc = `이 레벨의 기술 증가로 선택된 기술입니다 — 현재 <b style="color:var(--accent);">${curLab}</b>.`;
@@ -3540,10 +3540,15 @@ function openModal(type, ctx) {
   }
 }
 
+// 이름을 바꾸기 전의 한글 이름으로도 찾는다(보이는 이름은 그대로)
+function _oldNameHit(rec, q) {
+  if (!q || !rec || typeof PF2eData === 'undefined' || !PF2eData.oldNameOf) return false;
+  return PF2eData.oldNameOf(rec.name_en || rec.en || '').toLowerCase().includes(q);
+}
 function _searchFilter(arr) {
   const q = (document.getElementById('modal-search')?.value||'').toLowerCase();
   if (!q) return arr;
-  return arr.filter(i => (i.name_ko||i.name||'').toLowerCase().includes(q) || (i.name_en||i.en||'').toLowerCase().includes(q) || (i.summary||'').toLowerCase().includes(q));
+  return arr.filter(i => (i.name_ko||i.name||'').toLowerCase().includes(q) || (i.name_en||i.en||'').toLowerCase().includes(q) || (i.summary||'').toLowerCase().includes(q) || _oldNameHit(i, q));
 }
 
 function getOptionsData(type) {
@@ -3782,7 +3787,63 @@ function _prereqWarnBanner(feat) {
   let met = true;
   try { met = _checkPrereqs(feat); } catch(e) {}
   if (met) return '';
-  return `<div style="background:#f4433620;border:1px solid #f44336;border-radius:4px;padding:6px 10px;margin-bottom:6px;color:#f44336;font-size:11px;font-weight:600;"><pf-icon name=alert></pf-icon> 선행 조건이 충족되지 않았습니다</div>`;
+  return `<div style="background:#f4433620;border:1px solid #f44336;border-radius:4px;padding:6px 10px;margin-bottom:6px;color:#f44336;font-size:11px;font-weight:600;"><pf-icon name=alert></pf-icon> ${_prereqMissingText(feat)}</div>`;
+}
+
+// 채우지 못한 선행 조건을 읽는 말로 — 「기만 전문가 (지금 숙련)」. 판정은 _checkOnePrereq 그대로, 여기서는 이름만 붙인다.
+function _describePrereq(cond) {
+  const R = (typeof RANK_LABELS !== 'undefined') ? RANK_LABELS : {};
+  const rank = v => R[String(v)] || '미숙련';
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  if (cond.skill) {
+    const sk = (typeof SKILLS !== 'undefined') ? SKILLS.find(x => x.id === cond.skill) : null; if (!sk) return '';
+    return `${sk.name} ${rank(cond.rank || 2)} (지금 ${rank(parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0))})`;
+  }
+  if (cond.perception != null) return `지각 ${rank(cond.perception)} (지금 ${rank(parseInt(document.getElementById('prof-perc')?.value || 0))})`;
+  if (cond.lore != null) return `지식 기술 하나가 ${rank(cond.lore)} 이상`;
+  if (cond.ability) {
+    const cur = getMod(cond.ability), sign = n => (n >= 0 ? '+' : '') + n;
+    return `${(typeof ATTR_KO !== 'undefined' && ATTR_KO[cond.ability]) || cond.ability} ${sign(cond.min || 0)} 이상 (지금 ${sign(cur)})`;
+  }
+  if (cond.vision) return (typeof VISION_KO !== 'undefined' && VISION_KO[cond.vision]) || cond.vision;
+  if (cond.divineFont) return '신성 원천 ' + ({ heal: '치유', harm: '해악', either: '치유 또는 해악' }[cond.divineFont] || cond.divineFont);
+  if (cond.featSlug || cond.feat) {
+    const f = cond.featSlug && typeof getFeat === 'function' ? getFeat(cond.featSlug) : null;
+    return `재주 「${esc((f && f.name_ko) || cond.feat_ko || cond.feat || cond.featSlug)}」`;
+  }
+  if (cond.ancestry) return '혈통 ' + esc(cond.ancestry);
+  if (cond.heritage) return '유산 ' + esc(cond.heritage);
+  if (cond.subclass) {
+    const sub = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB.find(x => x.id === cond.subclass || x.slug === cond.subclass) : null;
+    return `「${esc((sub && sub.name_ko) || cond.subclass)}」`;
+  }
+  if (cond.or) {
+    // 등급이 같은 기술 여럿 중 하나: 「비전학·자연학 중 하나가 전문가 (지금 가장 높은 것 숙련)」
+    if (cond.or.length > 1 && cond.or.every(c => c.skill && (c.rank || 2) === (cond.or[0].rank || 2)) && typeof SKILLS !== 'undefined') {
+      const sks = cond.or.map(c => SKILLS.find(x => x.id === c.skill)).filter(Boolean);
+      if (sks.length === cond.or.length) {
+        const best = Math.max(...sks.map(sk => parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0)));
+        return `${sks.map(sk => sk.name).join('·')} 중 하나가 ${rank(cond.or[0].rank || 2)} (지금 가장 높은 것 ${rank(best)})`;
+      }
+    }
+    // 같은 조건을 영어·한글 이름으로 나란히 적어 둔 것은 한글 쪽만 보인다
+    let parts = cond.or.map(_describePrereq).filter(Boolean);
+    if (parts.some(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')))) parts = parts.filter(x => /[가-힣]{2}/.test(x.replace(/^(유산|혈통|재주) /, '')));
+    return [...new Set(parts)].join(' 또는 ');
+  }
+  return '';
+}
+function _prereqMissing(feat) {
+  const slug = feat && (feat.id || feat.slug);
+  const conds = (slug && typeof PREREQ_STRUCT !== 'undefined' && PREREQ_STRUCT[slug]) || [];
+  const out = [];
+  for (const c of conds) { let ok = true; try { ok = _checkOnePrereq(c); } catch (e) {} if (!ok) { const t = _describePrereq(c); if (t) out.push(t); } }
+  return out;
+}
+// 경고에 쓰는 한 줄: 무엇이 모자란지 알면 그것을, 모르면 예전 문구를
+function _prereqMissingText(feat) {
+  let miss = []; try { miss = _prereqMissing(feat); } catch (e) {}
+  return miss.length ? '선행 조건 부족: ' + miss.join(' · ') : '선행 조건이 충족되지 않았습니다';
 }
 
 // ── 텍스트 기반 전제조건 체크 (폴백) ──
@@ -3944,7 +4005,7 @@ function filterFeats() {
       // 자동 부여(클래스/혈통 특성 등, acquisition='auto')는 선택 불가 재주 — 선택 모달에서 항상 제외.
       // 예: 반응 타격(Reactive Strike)·전설의 전사(Warrior of Legend)는 파이터 선택 시 자동 습득되는 특성.
       if (f.acquisition === 'auto') return false;
-      if (q && !f.name_ko.includes(q) && !(f.name_en||'').toLowerCase().includes(q) && !(f.summary||'').includes(q)) return false;
+      if (q && !f.name_ko.includes(q) && !(f.name_en||'').toLowerCase().includes(q) && !(f.summary||'').includes(q) && !_oldNameHit(f, q)) return false;
       if (f.feat_level > maxLv) return false;
       // 전제조건 미달이어도 목록에 노출 (선택 시 경고 표시)
       // 이미 배운 재주 중복 방지 (repeatable이면 허용) — 이름 표기 or slug 일치
@@ -3967,6 +4028,8 @@ function filterFeats() {
       if (ft === 'class') {
         return _featInClass(f, cat) || f.category === 'archetype';
       }
+      // 일반 재주 칸: 기술 재주도 일반 특성을 가지므로 고를 수 있다(Pathbuilder 와 같음)
+      if (ft === 'general') return f.category === 'general' || f.category === 'skill';
       return f.category === cat;
     });
   }
@@ -3979,7 +4042,7 @@ function filterFeats() {
     f.acquisition !== 'auto' &&  // 자동 부여 특성은 선택 불가 → 목록 제외
     (!cat || (_isClassCat ? _featInClass(f, cat) : f.category===cat)) &&
     (!lv || f.feat_level<=lv) &&
-    (!q || f.name_ko.includes(q) || (f.name_en||'').toLowerCase().includes(q) || (f.summary||'').includes(q))
+    (!q || f.name_ko.includes(q) || (f.name_en||'').toLowerCase().includes(q) || (f.summary||'').includes(q) || _oldNameHit(f, q))
   );
 }
 
@@ -4035,7 +4098,7 @@ function filterSpells() {
     // 집중 주문은 재주/클래스 능력으로만 습득 — 일반 주문 선택에서 제외
     if (slotType !== 'focus' && sp.is_focus) return false;
     // 검색어
-    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q)) return false;
+    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q) && !_oldNameHit(sp, q)) return false;
     return true;
   });
 }
@@ -4163,7 +4226,7 @@ function renderOptions(data) {
     row.innerHTML = `
       ${_ico ? `<div class="opt-row-icon" style="background:none;">${_ico}</div>` : '<div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>'}
       <span class="opt-row-name" ${prereqFail ? 'style="opacity:0.5;"' : ''}>${nameKo}${_featGlyph}</span>
-      ${prereqFail ? '<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="선행 조건 미충족"><pf-icon name=alert></pf-icon></span>' : ''}
+      ${prereqFail ? `<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="${_prereqMissingText(item).replace(/"/g, '&quot;')}"><pf-icon name=alert></pf-icon></span>` : ''}
       ${(!_isFeatRow && actionsHtml) ? `<span class="opt-row-actions">${actionsHtml}</span>` : ''}
       ${levelText !== '' ? (
         (modalType === 'equip-browse' && item.price && item.price !== '—')

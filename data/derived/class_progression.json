@@ -204,7 +204,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -449,7 +449,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -565,7 +565,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1247,7 +1247,7 @@
     },
     {
      "slug": "wildsong",
-     "name_ko": "야생노래",
+     "name_ko": "야생의 노래",
      "name_en": "Wildsong",
      "kind": "feature",
      "rules_n": 0,
@@ -1419,7 +1419,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1644,7 +1644,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -1740,7 +1740,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -3104,7 +3104,7 @@
    "features": [
     {
      "slug": "deny-advantage",
-     "name_ko": "이점 부정",
+     "name_ko": "이점 거부",
      "name_en": "Deny Advantage",
      "kind": "feature",
      "rules_n": 1,
@@ -3859,7 +3859,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4091,7 +4091,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4198,7 +4198,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4438,7 +4438,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4673,7 +4673,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -4788,7 +4788,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7548,7 +7548,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7780,7 +7780,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -7887,7 +7887,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8143,7 +8143,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8402,7 +8402,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -8526,7 +8526,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -10169,7 +10169,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -10390,7 +10390,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -10775,7 +10775,7 @@
     },
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -11033,7 +11033,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -13341,7 +13341,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -13587,7 +13587,7 @@
    "features": [
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -13703,7 +13703,7 @@
     },
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14602,7 +14602,7 @@
    "features": [
     {
      "slug": "expert-spellcaster",
-     "name_ko": "전문가 주문시전",
+     "name_ko": "전문가 주문시전자",
      "name_en": "Expert Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14854,7 +14854,7 @@
     },
     {
      "slug": "master-spellcaster",
-     "name_ko": "달인 주문시전",
+     "name_ko": "달인 주문시전자",
      "name_en": "Master Spellcaster",
      "kind": "feature",
      "rules_n": 2,
@@ -14950,7 +14950,7 @@
    "features": [
     {
      "slug": "legendary-spellcaster",
-     "name_ko": "전설 주문시전",
+     "name_ko": "전설 주문시전자",
      "name_en": "Legendary Spellcaster",
      "kind": "feature",
      "rules_n": 2,

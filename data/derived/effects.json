@@ -4121,7 +4121,7 @@
    "rule": "",
    "type": "grant_focus_spell",
    "target": "loremasters-etude",
-   "name": "지식 달인의 에튀드",
+   "name": "로어마스터의 에튀드",
    "condition": "",
    "cond_value": ""
   },

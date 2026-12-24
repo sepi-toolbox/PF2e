@@ -196,7 +196,7 @@
     let n = 0;
     spec.feats.forEach(f => {
       const key = KEY[f.type];
-      if (!key || !(table[f.level] || {})[key] || f.level > spec.level) { miss('재주', f.name, f.type === 'archetype' ? '무료 원형 재주 칸은 아직 없습니다' : f.level + '레벨에 맞는 칸이 없습니다'); return; }
+      if (!key || !(table[f.level] || {})[key] || f.level > spec.level) { miss('재주', f.name, f.type === 'archetype' ? '무료 아키타입 재주 칸은 아직 없습니다' : f.level + '레벨에 맞는 칸이 없습니다'); return; }
       const fd = featOf(f.slug);
       if (!fd) { miss('재주', f.name, 'Pathforge에 없는 재주'); return; }
       try { growthPickFeat(f.level, key, f.type); modalSelected = fd; confirmModal(); n++; }

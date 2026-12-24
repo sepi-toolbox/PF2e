@@ -490,7 +490,7 @@
    "subclass_type": "비전 학파",
    "name_ko": "시민 마법 학파",
    "name_en": "Civic Wizardry",
-   "desc": "건설과 실용의 마법. 학파 주문: 대지 공사 / 가족 회복. 교과: prestidigitation 등.",
+   "desc": "건설과 실용의 마법. 학파 주문: 대지 공사 / 공동체 회복. 교과: prestidigitation 등.",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [
