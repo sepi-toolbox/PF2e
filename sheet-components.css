@@ -380,6 +380,10 @@ body:has(#dice-tray.open,.modal-overlay:not(.hidden),.pf-veil:not(.hidden),#gear
 #gm-empty-msg {display:flex;justify-content:center;padding:72px 20px}
 #gm-empty-msg .pf-code {font-size:22px}
 #sync-block {z-index:100004}
+/* 상대가 먼저 고쳐 적용되지 않은 내 변경 알림(확인을 누를 때까지 남는다) */
+#sync-lost {position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:100002;width:min(92vw,460px);box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--bg2);color:var(--text);border:1px solid var(--accent);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.35);font-size:13px;line-height:1.5}
+#sync-lost p {margin:0;flex:1}
+#sync-lost button {flex:none}
 #sync-block .pf-dialog-body {align-items:center;text-align:center}
 #sync-block .pf-dialog-body svg {width:46px;height:46px}
 #sync-block .pf-dialog-foot {justify-content:center}
