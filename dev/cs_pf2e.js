@@ -34,12 +34,12 @@
     return { books, rescue, enabled: books.size > 0 };
   }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.418`)); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; _allowed = _prepAllowed(await _fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.419`)); return _allowed; }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.418`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.419`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }

@@ -562,7 +562,9 @@ function _updateGMSwitchPopup() {
   var players = _currentSession.players || {};
   var uids = Object.keys(players);
   var head = '<div class="pf-band">' + _esc(_currentSession.name || '세션') + '</div>';
-  var lobbyLink = '<a class="pf-row" href="GMSheet.html" onclick="return _gmToLobby(event)"><pf-icon name=back></pf-icon> 로비로</a>';
+  // 규칙 찾기는 새 탭 — 보고 있던 시트를 닫지 않는다
+  var lobbyLink = '<a class="pf-row" href="Rules.html" target="pf-rules"><pf-icon name=book></pf-icon> 규칙 찾기</a>' +
+    '<a class="pf-row" href="GMSheet.html" onclick="return _gmToLobby(event)"><pf-icon name=back></pf-icon> 로비로</a>';
   if (!uids.length) {
     popup.innerHTML = head + '<p class="pf-note">참가자 없음</p>' + lobbyLink;
     return;

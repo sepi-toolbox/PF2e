@@ -25,6 +25,11 @@ service cloud.firestore {
       allow write: if isOwner();
     }
 
+    // ── 룰북 번역본 (규칙 찾기) — 소유자만 읽기·쓰기. 다른 계정·비로그인은 볼 수 없다 ──
+    match /rulebook/{docId} {
+      allow read, write: if isOwner();
+    }
+
     // ════════════════════════ 운영(prod) ════════════════════════
 
     // ── 개인 캐릭터 (5슬롯) ──
