@@ -520,7 +520,7 @@ function getTrait(key) {
 // LANGUAGES v526~ array 형식. id/name_ko/name_en 매칭
 function getLanguage(key) {
   if (typeof LANGUAGES === 'undefined' || !key) return null;
-  return _findInDb(LANGUAGES, key, ['id','name_ko','name_en']);
+  return _findInDb(LANGUAGES, key, ['id','name_ko','name_en','old_ko']);
 }
 
 // 사용자 텍스트(prereq 등)가 DB 객체의 name_ko/name_en/id 중 하나와 일치하는지
@@ -677,7 +677,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.422').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.423').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화

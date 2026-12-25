@@ -1,0 +1,455 @@
+{
+ "note": "디앤디 모드(포가튼 렐름) 신격 짝 초안. 이름·서술은 디앤디, 권능 영역·선호 무기·부여 주문·신성 샘·성화는 source 신격 그대로. 사용자 확인 대기.",
+ "rows": [
+  {
+   "id": "fr-lathander",
+   "name_ko": "라샌더",
+   "name_en": "Lathander",
+   "of": "탄생과 재생",
+   "alignment": "NG",
+   "source": "tlehar",
+   "source_name": "Tlehar"
+  },
+  {
+   "id": "fr-kelemvor",
+   "name_ko": "켈렘버",
+   "name_en": "Kelemvor",
+   "of": "죽은 자들",
+   "alignment": "LN",
+   "source": "pharasma",
+   "source_name": "Pharasma"
+  },
+  {
+   "id": "fr-mystra",
+   "name_ko": "미스트라",
+   "name_en": "Mystra",
+   "of": "마법",
+   "alignment": "NG",
+   "source": "nethys",
+   "source_name": "Nethys"
+  },
+  {
+   "id": "fr-tyr",
+   "name_ko": "티르",
+   "name_en": "Tyr",
+   "of": "정의",
+   "alignment": "LG",
+   "source": "iomedae",
+   "source_name": "Iomedae"
+  },
+  {
+   "id": "fr-torm",
+   "name_ko": "토름",
+   "name_en": "Torm",
+   "of": "용기와 자기희생",
+   "alignment": "LG",
+   "source": "trudd",
+   "source_name": "Trudd"
+  },
+  {
+   "id": "fr-helm",
+   "name_ko": "헬름",
+   "name_en": "Helm",
+   "of": "보호",
+   "alignment": "LN",
+   "source": "arqueros",
+   "source_name": "Arqueros"
+  },
+  {
+   "id": "fr-ilmater",
+   "name_ko": "일마터",
+   "name_en": "Ilmater",
+   "of": "인내",
+   "alignment": "LG",
+   "source": "vildeis",
+   "source_name": "Vildeis"
+  },
+  {
+   "id": "fr-tempus",
+   "name_ko": "템퍼스",
+   "name_en": "Tempus",
+   "of": "전쟁",
+   "alignment": "N",
+   "source": "gorum",
+   "source_name": "Gorum"
+  },
+  {
+   "id": "fr-tymora",
+   "name_ko": "티모라",
+   "name_en": "Tymora",
+   "of": "행운",
+   "alignment": "CG",
+   "source": "chaldira",
+   "source_name": "Chaldira"
+  },
+  {
+   "id": "fr-selune",
+   "name_ko": "셀루네",
+   "name_en": "Selûne",
+   "of": "달",
+   "alignment": "CG",
+   "source": "desna",
+   "source_name": "Desna"
+  },
+  {
+   "id": "fr-sune",
+   "name_ko": "슈운",
+   "name_en": "Sune",
+   "of": "미와 사랑",
+   "alignment": "CG",
+   "source": "shelyn",
+   "source_name": "Shelyn"
+  },
+  {
+   "id": "fr-lliira",
+   "name_ko": "리어라",
+   "name_en": "Lliira",
+   "of": "기쁨",
+   "alignment": "CG",
+   "source": "hathor",
+   "source_name": "Hathor"
+  },
+  {
+   "id": "fr-milil",
+   "name_ko": "멀라일",
+   "name_en": "Milil",
+   "of": "시와 노래",
+   "alignment": "NG",
+   "source": "seramaydiel",
+   "source_name": "Seramaydiel"
+  },
+  {
+   "id": "fr-deneir",
+   "name_ko": "데네이르",
+   "name_en": "Deneir",
+   "of": "글",
+   "alignment": "NG",
+   "source": "eritrice",
+   "source_name": "Eritrice"
+  },
+  {
+   "id": "fr-oghma",
+   "name_ko": "오그마",
+   "name_en": "Oghma",
+   "of": "지식",
+   "alignment": "N",
+   "source": "brixori",
+   "source_name": "Brixori"
+  },
+  {
+   "id": "fr-gond",
+   "name_ko": "곤드",
+   "name_en": "Gond",
+   "of": "공예",
+   "alignment": "N",
+   "source": "brigh",
+   "source_name": "Brigh"
+  },
+  {
+   "id": "fr-azuth",
+   "name_ko": "아주스",
+   "name_en": "Azuth",
+   "of": "마법사",
+   "alignment": "LN",
+   "source": "valmallos",
+   "source_name": "Valmallos"
+  },
+  {
+   "id": "fr-savras",
+   "name_ko": "사브라스",
+   "name_en": "Savras",
+   "of": "예지와 숙명",
+   "alignment": "LN",
+   "source": "magdh",
+   "source_name": "Magdh"
+  },
+  {
+   "id": "fr-waukeen",
+   "name_ko": "와우킨",
+   "name_en": "Waukeen",
+   "of": "무역",
+   "alignment": "N",
+   "source": "abadar",
+   "source_name": "Abadar"
+  },
+  {
+   "id": "fr-chauntea",
+   "name_ko": "챠운티",
+   "name_en": "Chauntea",
+   "of": "농경",
+   "alignment": "NG",
+   "source": "jaidi",
+   "source_name": "Jaidi"
+  },
+  {
+   "id": "fr-eldath",
+   "name_ko": "엘다스",
+   "name_en": "Eldath",
+   "of": "평화",
+   "alignment": "NG",
+   "source": "korada",
+   "source_name": "Korada"
+  },
+  {
+   "id": "fr-mielikki",
+   "name_ko": "미엘리키",
+   "name_en": "Mielikki",
+   "of": "숲",
+   "alignment": "NG",
+   "source": "ketephys",
+   "source_name": "Ketephys"
+  },
+  {
+   "id": "fr-silvanus",
+   "name_ko": "실바누스",
+   "name_en": "Silvanus",
+   "of": "야생 자연",
+   "alignment": "N",
+   "source": "green-man",
+   "source_name": "Green Man"
+  },
+  {
+   "id": "fr-leira",
+   "name_ko": "레이라",
+   "name_en": "Leira",
+   "of": "환영",
+   "alignment": "CN",
+   "source": "sivanah",
+   "source_name": "Sivanah"
+  },
+  {
+   "id": "fr-mask",
+   "name_ko": "마스크",
+   "name_en": "Mask",
+   "of": "도둑들",
+   "alignment": "CN",
+   "source": "norgorber",
+   "source_name": "Norgorber"
+  },
+  {
+   "id": "fr-malar",
+   "name_ko": "말라",
+   "name_en": "Malar",
+   "of": "사냥",
+   "alignment": "CE",
+   "source": "jezelda",
+   "source_name": "Jezelda"
+  },
+  {
+   "id": "fr-umberlee",
+   "name_ko": "움버리",
+   "name_en": "Umberlee",
+   "of": "바다",
+   "alignment": "CE",
+   "source": "kelizandri",
+   "source_name": "Kelizandri"
+  },
+  {
+   "id": "fr-talos",
+   "name_ko": "탈로스",
+   "name_en": "Talos",
+   "of": "폭풍",
+   "alignment": "CE",
+   "source": "rull",
+   "source_name": "Rull"
+  },
+  {
+   "id": "fr-auril",
+   "name_ko": "아우릴",
+   "name_en": "Auril",
+   "of": "겨울",
+   "alignment": "NE",
+   "source": "hshurha",
+   "source_name": "Hshurha"
+  },
+  {
+   "id": "fr-beshaba",
+   "name_ko": "베샤바",
+   "name_en": "Beshaba",
+   "of": "불운",
+   "alignment": "CE",
+   "source": "dachzerul",
+   "source_name": "Dachzerul"
+  },
+  {
+   "id": "fr-cyric",
+   "name_ko": "시어릭",
+   "name_en": "Cyric",
+   "of": "거짓",
+   "alignment": "CE",
+   "source": "conqueror-worm",
+   "source_name": "Conqueror Worm"
+  },
+  {
+   "id": "fr-shar",
+   "name_ko": "샤",
+   "name_en": "Shar",
+   "of": "어둠과 상실",
+   "alignment": "NE",
+   "source": "iggeret",
+   "source_name": "Iggeret"
+  },
+  {
+   "id": "fr-loviatar",
+   "name_ko": "로비아타",
+   "name_en": "Loviatar",
+   "of": "고통",
+   "alignment": "LE",
+   "source": "zon-kuthon",
+   "source_name": "Zon-Kuthon"
+  },
+  {
+   "id": "fr-talona",
+   "name_ko": "탈로나",
+   "name_en": "Talona",
+   "of": "질병과 독",
+   "alignment": "CE",
+   "source": "apollyon",
+   "source_name": "Apollyon"
+  },
+  {
+   "id": "fr-bane",
+   "name_ko": "베인",
+   "name_en": "Bane",
+   "of": "폭정",
+   "alignment": "LE",
+   "source": "hadregash",
+   "source_name": "Hadregash"
+  },
+  {
+   "id": "fr-bhaal",
+   "name_ko": "바알",
+   "name_en": "Bhaal",
+   "of": "살인",
+   "alignment": "NE",
+   "source": "achaekek",
+   "source_name": "Achaekek"
+  },
+  {
+   "id": "fr-myrkul",
+   "name_ko": "미르쿨",
+   "name_en": "Myrkul",
+   "of": "죽음",
+   "alignment": "NE",
+   "source": "nergal",
+   "source_name": "Nergal"
+  },
+  {
+   "id": "fr-moradin",
+   "name_ko": "모라딘",
+   "name_en": "Moradin",
+   "of": "드워프, 창조",
+   "alignment": "LG",
+   "source": "torag",
+   "source_name": "Torag"
+  },
+  {
+   "id": "fr-corellon-larethian",
+   "name_ko": "코렐론 라레시안",
+   "name_en": "Corellon Larethian",
+   "of": "엘프, 기예와 마술",
+   "alignment": "CG",
+   "source": "yuelral",
+   "source_name": "Yuelral"
+  },
+  {
+   "id": "fr-sehanine-moonbow",
+   "name_ko": "세하닌 문보우",
+   "name_en": "Sehanine Moonbow",
+   "of": "엘프, 달",
+   "alignment": "CG",
+   "source": "ashava",
+   "source_name": "Ashava"
+  },
+  {
+   "id": "fr-yondalla",
+   "name_ko": "욘달라",
+   "name_en": "Yondalla",
+   "of": "하플링, 풍요와 보호",
+   "alignment": "LG",
+   "source": "erastil",
+   "source_name": "Erastil"
+  },
+  {
+   "id": "fr-garl-glittergold",
+   "name_ko": "갈 글리터골드",
+   "name_en": "Garl Glittergold",
+   "of": "노움, 기만과 재치",
+   "alignment": "LG",
+   "source": "nivi-rhombodazzle",
+   "source_name": "Nivi Rhombodazzle"
+  },
+  {
+   "id": "fr-gruumsh",
+   "name_ko": "그럼쉬",
+   "name_en": "Gruumsh",
+   "of": "오크, 폭풍과 전쟁",
+   "alignment": "CE",
+   "source": "nulgreth",
+   "source_name": "Nulgreth"
+  },
+  {
+   "id": "fr-maglubiyet",
+   "name_ko": "마글루비에트",
+   "name_en": "Maglubiyet",
+   "of": "고블리노이드, 전쟁",
+   "alignment": "LE",
+   "source": "zursvaater",
+   "source_name": "Zursvaater"
+  },
+  {
+   "id": "fr-kurtulmak",
+   "name_ko": "쿠툴막",
+   "name_en": "Kurtulmak",
+   "of": "코볼드, 전쟁과 광산",
+   "alignment": "LE",
+   "source": "droskar",
+   "source_name": "Droskar"
+  },
+  {
+   "id": "fr-semuanya",
+   "name_ko": "세무아냐",
+   "name_en": "Semuanya",
+   "of": "리저드포크, 생존",
+   "alignment": "N",
+   "source": "balumbdar",
+   "source_name": "Balumbdar"
+  },
+  {
+   "id": "fr-lolth",
+   "name_ko": "롤스",
+   "name_en": "Lolth",
+   "of": "드로우, 거미",
+   "alignment": "CE",
+   "source": "mestama",
+   "source_name": "Mestama"
+  },
+  {
+   "id": "fr-bahamut",
+   "name_ko": "바하무트",
+   "name_en": "Bahamut",
+   "of": "선한 드래곤",
+   "alignment": "LG",
+   "source": "apsu",
+   "source_name": "Apsu"
+  },
+  {
+   "id": "fr-tiamat",
+   "name_ko": "티아마트",
+   "name_en": "Tiamat",
+   "of": "악한 드래곤",
+   "alignment": "LE",
+   "source": "dahak",
+   "source_name": "Dahak"
+  },
+  {
+   "id": "fr-asmodeus",
+   "name_ko": "아스모데우스",
+   "name_en": "Asmodeus",
+   "of": "지옥의 군주",
+   "alignment": "LE",
+   "source": "asmodeus",
+   "source_name": "Asmodeus"
+  }
+ ]
+}
