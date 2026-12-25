@@ -89,7 +89,7 @@
 
   // 상세 카드(표시용 전체)
   function card(slug) {
-    const doc = PF.get('equipment', slug); if (!doc) return null;
+    const doc = PF.get('equipment', slug) || PF.closed('equipment', slug); if (!doc) return null;
     const s = doc.system || {};
     const base = _slim(doc);
     base.desc_ko = PF.descKo(doc);
@@ -164,7 +164,7 @@
     if (!key) return null;
     const idx = _resolveIndex();
     const aliased = _EQ_ALIAS[key] || key;
-    let doc = idx.slug.get(aliased) || idx.slug.get(key) || idx.en.get(String(key).toLowerCase()) || idx.ko.get(key) || null;
+    let doc = idx.slug.get(aliased) || idx.slug.get(key) || idx.en.get(String(key).toLowerCase()) || idx.ko.get(key) || PF.closed('equipment', key) || null;
     if (doc && type && doc.type !== type) return null;
     return doc ? toLegacy(doc) : null;
   }

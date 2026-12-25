@@ -762,6 +762,7 @@ function loadData(d) {
       }
     }
     if (d.selectedSubclass) {
+      try { if (d.selectedSubclass && PF2eClass.reviveSubclass) PF2eClass.reviveSubclass(d.selectedSubclass, d.selectedClass); } catch (e) { console.warn('[닫힌 책 하위 클래스]', e); }
       state.selectedSubclass = SUBCLASS_DB.find(s=>s.id===d.selectedSubclass)||null;
       if (state.selectedSubclass) {
         const btn = document.getElementById('btn-subclass');

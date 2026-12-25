@@ -84,6 +84,9 @@
 
   // 전 FVTT 재주(카테고리 필터 통과분). 재주풀 단일 소스.
   function featList() { return _list ? _list.slice() : []; }
+  // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
+  const _closedMemo = new Map();
+  function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
   function getFeatLegacy(key) {
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
@@ -99,7 +102,7 @@
     // 이름이 같은 것이 둘이면(일반 재주 「방패 막기」와 클래스 특성 「방패 막기」) 고를 수 있는 재주를 앞세운다 — 계산 코어(pf_doc.featByEn)와 같은 규칙
     let auto = null;
     for (const f of _list) { if ((f.name_en || '').toLowerCase() === lc || f.name_ko === key) { if (f.acquisition !== 'auto') return f; if (!auto) auto = f; } }
-    return auto;
+    return auto || _closed(key, 'feats', d => { const c = SKIP.has(d.system.category) ? null : _legacyCat(d); return c ? featToLegacy(d, c) : null; });
   }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성

@@ -383,7 +383,7 @@
     if (anc && !bo.ancestryAlt) { for (const v of Object.values(anc.boosts || {})) if (v.value && v.value.length === 1) fixed.push(v.value[0]); for (const v of Object.values(anc.flaws || {})) if (v.value && v.value.length === 1) flaws.push(v.value[0]); }
     fixed.concat(bo.ancestry || []).forEach(boost); flaws.forEach(a => { if (S.abilities[a]) S.abilities[a].mod -= 1; });
     (bo.background || []).forEach(boost);
-    const key = bo.class || (cls && cls.keyAbility && cls.keyAbility.value && cls.keyAbility.value[0]) || null;
+    const key = bo.class || (cls && cls.keyAbility && cls.keyAbility.value && cls.keyAbility.value[0]) || (A.class && A.class.slug === 'psychic' ? 'int' : null);
     if (key) boost(key); S.details.keyability.value = key;
     for (const L of [1, 5, 10, 15, 20]) if (L <= A.level) ((bo.levels || {})[L] || []).forEach(boost);
     A.partial = {}; for (const a of ABILS) { const m = S.abilities[a].mod; A.partial[a] = m !== Math.trunc(m); S.abilities[a].mod = Math.trunc(m) || 0; }
@@ -857,7 +857,8 @@
     if (S.proficiencies.spellcasting.rank > 0 && A.class && A.class.doc.casting) {
       const cst = A.B.casting || {};
       const sl = slotsFor(A.class.slug, A.level, A.B.subclass);
-      R.casting.push(castEntry(S.details.keyability.value, S.proficiencies.spellcasting.rank, { name: A.class.slug, source: 'class',
+      // 주 능력치와 주문 능력치가 다른 클래스: 메이거스(주 능력치 근력·민첩, 주문은 지능 — 「Arcane Spellcasting (Magus)」 본문)
+      R.casting.push(castEntry(A.class.slug === 'magus' ? 'int' : S.details.keyability.value, S.proficiencies.spellcasting.rank, { name: A.class.slug, source: 'class',
         tradition: ((CD.traditions || {})[A.B.subclass]) || cst.tradition || clsTrad || null, type: cst.type || A.class.doc.casting || null,
         slots: sl ? sl.slots : null, slotBonus: sl ? sl.bonus : null, cantrips: sl ? sl.cantrips : null }));
     }

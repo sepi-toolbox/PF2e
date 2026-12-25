@@ -84,6 +84,9 @@
   }
 
   function spellList() { return _list ? _list.slice() : []; }
+  // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
+  const _closedMemo = new Map();
+  function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
   function getSpellLegacy(key) {
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);          // slug/id 정확 일치(고유)
@@ -100,7 +103,7 @@
     if (P && P.oldNameOf && typeof key === 'string' && /[가-힣]/.test(key)) {
       for (const sp of _list) { const o = P.oldNameOf(sp.name_en); if (o && o.split(' | ').indexOf(key) !== -1) { match = sp; if (++count > 1) break; } }
     }
-    return count === 1 ? match : null;
+    return count === 1 ? match : (count ? null : _closed(key, 'spells', spellToLegacy));
   }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성

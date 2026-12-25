@@ -126,8 +126,8 @@
       return Promise.resolve();
     }
     return Promise.all([
-      fetch('data/derived/familiar_progression.json?v=0.419').then(r => r.json()).then(_fillFamProg).catch(() => {}),
-      fetch('data/derived/familiar_abilities.json?v=0.419').then(r => r.json()).then(j => _fillFamAbil(j.rows)).catch(() => {}),
+      fetch('data/derived/familiar_progression.json?v=0.421').then(r => r.json()).then(_fillFamProg).catch(() => {}),
+      fetch('data/derived/familiar_abilities.json?v=0.421').then(r => r.json()).then(j => _fillFamAbil(j.rows)).catch(() => {}),
     ]).then(() => {});
   }
 
@@ -135,7 +135,7 @@
     if (_subProfTable) return _subProfTable;
     let rows = null;
     if (isNode) { const fs = require("fs"); for (const p of ["data/derived/subclass_progression.json", "dev/data/derived/subclass_progression.json"]) { try { rows = JSON.parse(fs.readFileSync(p, "utf8")).rows; break; } catch (e) {} } }
-    if (rows == null) { try { const r = await fetch("data/derived/subclass_progression.json?v=0.419"); rows = ((await r.json()).rows) || []; } catch (e) { rows = []; } }
+    if (rows == null) { try { const r = await fetch("data/derived/subclass_progression.json?v=0.421"); rows = ((await r.json()).rows) || []; } catch (e) { rows = []; } }
     _subProfTable = _buildSubProfTable(rows || []);
     _subGrantTable = _buildSubGrantTable(rows || []);   // 같은 rows에서 부여표도 동시 구축
     return _subProfTable;
@@ -147,7 +147,7 @@
   async function _ensureProfTable() {
     if (_profTable) return _profTable;
     let rows = _profRows();
-    if (rows == null) { try { const r = await fetch("data/derived/class_progression.json?v=0.419"); rows = ((await r.json()).rows) || []; } catch(e){ rows = []; } }
+    if (rows == null) { try { const r = await fetch("data/derived/class_progression.json?v=0.421"); rows = ((await r.json()).rows) || []; } catch(e){ rows = []; } }
     _profTable = _buildProfTable(rows);
     _featRoster = _buildFeatRoster(rows);   // 레벨별 특성 로스터(같은 성장표 rows에서)
     root.CLASS_PROF_TABLE = _profTable;   // 전역 노출(cs_modal 소비)
@@ -170,9 +170,9 @@
     if (_spellSlotsLoaded) return Promise.resolve();
     if (isNode) { try { const fs = require('fs'); for (const p of ['data/derived/spell_slots.json', 'dev/data/derived/spell_slots.json']) { try { _fillSpellSlots(JSON.parse(fs.readFileSync(p, 'utf8'))); break; } catch (e) {} } } catch (e) {} return Promise.resolve(); }
     return Promise.all([
-      fetch('data/derived/spell_slots.json?v=0.419').then(r => r.json()).then(_fillSpellSlots).catch(() => {}),
+      fetch('data/derived/spell_slots.json?v=0.421').then(r => r.json()).then(_fillSpellSlots).catch(() => {}),
       // 본문에서 뽑아 보태는 규칙(집중 주문 부여 등) — 계산 코어가 쓴다
-      fetch('data/derived/rule_supplements.json?v=0.419').then(r => r.json()).then(j => { if (root.PFCore && root.PFCore.setSupplements) root.PFCore.setSupplements(j); }).catch(() => {}),
+      fetch('data/derived/rule_supplements.json?v=0.421').then(r => r.json()).then(j => { if (root.PFCore && root.PFCore.setSupplements) root.PFCore.setSupplements(j); }).catch(() => {}),
     ]);
   }
   // 제한 시전자 슬롯표(PF2e 정본 근사 — 검수 대상). cantrips + ranks[1..10]
@@ -188,6 +188,10 @@
   const PSYCHIC_SLOTS = { 1:[1,0,0,0,0,0,0,0,0,0],2:[2,0,0,0,0,0,0,0,0,0],3:[2,1,0,0,0,0,0,0,0,0],4:[2,2,0,0,0,0,0,0,0,0],5:[2,2,1,0,0,0,0,0,0,0],6:[2,2,2,0,0,0,0,0,0,0],7:[2,2,2,1,0,0,0,0,0,0],8:[2,2,2,2,0,0,0,0,0,0],9:[2,2,2,2,1,0,0,0,0,0],10:[2,2,2,2,2,0,0,0,0,0],11:[2,2,2,2,2,1,0,0,0,0],12:[2,2,2,2,2,2,0,0,0,0],13:[2,2,2,2,2,2,1,0,0,0],14:[2,2,2,2,2,2,2,0,0,0],15:[2,2,2,2,2,2,2,1,0,0],16:[2,2,2,2,2,2,2,2,0,0],17:[2,2,2,2,2,2,2,2,1,0],18:[2,2,2,2,2,2,2,2,2,0],19:[2,2,2,2,2,2,2,2,2,1],20:[2,2,2,2,2,2,2,2,2,1] };
 
   function spellTable(slug) {
+    if (slug === 'animist') {   // 준비 2 + 환영 2 = 캔트립 4(「Animist & Apparition Spellcasting」 본문). 슬롯 수의 합은 일반 시전자와 같다.
+      const full = (typeof _FULL_CASTER_TABLE !== 'undefined') ? _FULL_CASTER_TABLE() : null; if (!full) return null;
+      const t = {}; for (const lv in full) t[lv] = { ...full[lv], cantrips: 4 }; return t;
+    }
     if (FULL_CASTERS.has(slug)) {
       if (typeof _FULL_CASTER_TABLE !== 'undefined') return _FULL_CASTER_TABLE();   // bare name(함수선언=전역)
       if (typeof root._FULL_CASTER_TABLE === 'function') return root._FULL_CASTER_TABLE();
@@ -253,13 +257,13 @@
     }
     return out;
   }
-  function subclassList(doc) {
+  function subclassList(doc, pool) {
     const slug = doc.system.slug;
     const metas = _subclassMetas(doc);
     if (!metas.length) return [];
     const out = []; const seenFeat = new Set();
     for (const meta of metas) {
-      for (const f of PF.all('feats')) {
+      for (const f of (pool || (PF.isClosed('classes', doc) ? PF.whole('feats') : PF.all('feats')))) {
         const tr = (f.system && f.system.traits) || {};
         const hit = meta.kind === 'trait' ? (tr.value || []).includes(meta.tag) : (tr.otherTags || []).includes(meta.tag);
         if (!hit) continue;
@@ -376,14 +380,27 @@
     const SD = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB : (root.SUBCLASS_DB || null);
     // 전 클래스(구 8 legacy 포함) 병합. FEAT_DB 제거 후 CLASS_FEATURE_NAMES는 여기서만 채워짐.
     // present-only 채우기(!FN[slug]/!ST[slug]/!SD.some) → 큐레이션(CLASS_SPELL_TABLE·SUBCLASS_DB)은 안 덮음.
-    for (const doc of PF.all('classes')) {
+    for (const doc of PF.whole('classes')) {
       const slug = doc.system && doc.system.slug; if (!slug) continue;
       if (FN && !FN[slug]) FN[slug] = classFeatures(doc);
       if (ST && !ST[slug]) { const t = spellTable(slug); if (t) ST[slug] = t; }
       if (SD && Array.isArray(SD) && !SD.some(s => s.class_id === slug)) {
         for (const sub of subclassList(doc)) SD.push(sub);
+      } else if (SD && Array.isArray(SD) && PF.openedBooks().length) {
+        // 마스터가 연 다른 책이 이 클래스에 더하는 하위 클래스. 이미 있는 것(코어)은 안 건드린다.
+        const open = new Set(PF.openedBooks());
+        const extra = PF.all('feats').filter(f => { const p = ((f.system || {}).publication || {}).title; return p && open.has(p); });
+        for (const sub of subclassList(doc, extra)) if (!SD.some(s => s.id === sub.id)) SD.push(sub);
       }
     }
+  }
+
+  // 닫힌 책의 하위 클래스를 이미 고른 캐릭터를 열 때 그 하나만 되살린다.
+  function reviveSubclass(id, classId) {
+    const SD = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB : (root.SUBCLASS_DB || null);
+    if (!SD || !id || !classId || SD.some(s => s.id === id)) return;
+    const f = PF.closed('feats', id), c = PF.get('classes', classId) || PF.closed('classes', classId); if (!f || !c) return;
+    const sub = subclassList(c, [f])[0]; if (sub) SD.push(sub);
   }
 
   // 클레릭 교의(Doctrine) = DataManager 단일소스(data/derived/cleric_doctrines.json).
@@ -404,7 +421,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/cleric_doctrines.json?v=0.419').then(r => r.json()).then(j => { _injectDoctrines(j.rows); _doctrinesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/cleric_doctrines.json?v=0.421').then(r => r.json()).then(j => { _injectDoctrines(j.rows); _doctrinesLoaded = true; }).catch(() => {});
   }
 
   // 서브클래스 단일소스 = data/derived/subclasses.json → 런타임 SUBCLASS_DB 채움.
@@ -423,7 +440,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/subclasses.json?v=0.419').then(r => r.json()).then(j => { inject(j.rows); _subclassesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/subclasses.json?v=0.421').then(r => r.json()).then(j => { inject(j.rows); _subclassesLoaded = true; }).catch(() => {});
   }
 
   // 소서러 혈통 정본 메타 = data/derived/bloodlines.json → 런타임 BLOODLINE_DB 채움.
@@ -451,7 +468,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/bloodlines.json?v=0.419').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _fillBloodlineGuide(j.guide); _bloodlinesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/bloodlines.json?v=0.421').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _fillBloodlineGuide(j.guide); _bloodlinesLoaded = true; }).catch(() => {});
   }
 
   // 오라클 신비 정본 메타 = data/derived/oracle_mysteries.json → 런타임 MYSTERY_DB 채움.
@@ -478,7 +495,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/oracle_mysteries.json?v=0.419').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _fillMysteryGuide(j.guide); _mysteriesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/oracle_mysteries.json?v=0.421').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _fillMysteryGuide(j.guide); _mysteriesLoaded = true; }).catch(() => {});
   }
 
   // 위저드 비전 학파 정본 메타 = data/derived/wizard_schools.json → 런타임 WIZARD_SCHOOL_DB/GUIDE 채움.
@@ -504,7 +521,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/wizard_schools.json?v=0.419').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _fillWizardSchoolGuide(j.guide); _wizardSchoolsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/wizard_schools.json?v=0.421').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _fillWizardSchoolGuide(j.guide); _wizardSchoolsLoaded = true; }).catch(() => {});
   }
 
   // 바드 뮤즈 가이드 = data/derived/bard_muses.json → BARD_MUSE_GUIDE 채움(모달 「뮤즈 항목 읽는 법」).
@@ -525,7 +542,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/bard_muses.json?v=0.419').then(r => r.json()).then(j => { _fillBardMuseGuide(j.guide); _bardMusesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/bard_muses.json?v=0.421').then(r => r.json()).then(j => { _fillBardMuseGuide(j.guide); _bardMusesLoaded = true; }).catch(() => {});
   }
 
   // 마녀 후원자 가이드 = data/derived/witch_patrons.json → WITCH_PATRON_GUIDE(모달 「후원자 항목 읽는 법」).
@@ -545,7 +562,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/witch_patrons.json?v=0.419').then(r => r.json()).then(j => { _fillWitchPatronGuide(j.guide); _witchPatronsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/witch_patrons.json?v=0.421').then(r => r.json()).then(j => { _fillWitchPatronGuide(j.guide); _witchPatronsLoaded = true; }).catch(() => {});
   }
 
   // 드루이드 교단 가이드 = data/derived/druid_orders.json → DRUID_ORDER_GUIDE(모달 「교단 항목 읽는 법」).
@@ -566,7 +583,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/druid_orders.json?v=0.419').then(r => r.json()).then(j => { _fillDruidOrderGuide(j.guide); _druidOrdersLoaded = true; }).catch(() => {});
+    return fetch('data/derived/druid_orders.json?v=0.421').then(r => r.json()).then(j => { _fillDruidOrderGuide(j.guide); _druidOrdersLoaded = true; }).catch(() => {});
   }
 
   // 레인저 사냥 방식 가이드 = data/derived/ranger_edges.json → RANGER_EDGE_GUIDE(모달 「사냥 방식 항목 읽는 법」).
@@ -587,7 +604,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/ranger_edges.json?v=0.419').then(r => r.json()).then(j => { _fillRangerEdgeGuide(j.guide); _rangerEdgesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/ranger_edges.json?v=0.421').then(r => r.json()).then(j => { _fillRangerEdgeGuide(j.guide); _rangerEdgesLoaded = true; }).catch(() => {});
   }
 
   // 로그 수법 가이드 = data/derived/rogue_rackets.json → ROGUE_RACKET_GUIDE(모달 「수법 항목 읽는 법」).
@@ -608,7 +625,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/rogue_rackets.json?v=0.419').then(r => r.json()).then(j => { _fillRogueRacketGuide(j.guide); _rogueRacketsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/rogue_rackets.json?v=0.421').then(r => r.json()).then(j => { _fillRogueRacketGuide(j.guide); _rogueRacketsLoaded = true; }).catch(() => {});
   }
 
   // 챔피언 원인 가이드 = data/derived/champion_causes.json → CHAMPION_CAUSE_GUIDE(모달 「원인 항목 읽는 법」).
@@ -629,7 +646,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/champion_causes.json?v=0.419').then(r => r.json()).then(j => { _fillChampionCauseGuide(j.guide); _championCausesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/champion_causes.json?v=0.421').then(r => r.json()).then(j => { _fillChampionCauseGuide(j.guide); _championCausesLoaded = true; }).catch(() => {});
   }
 
   // 바바리안 본능 가이드 = data/derived/barbarian_instincts.json → BARBARIAN_INSTINCT_GUIDE(모달 「본능 항목 읽는 법」).
@@ -650,7 +667,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/barbarian_instincts.json?v=0.419').then(r => r.json()).then(j => { _fillBarbarianInstinctGuide(j.guide); _barbarianInstinctsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/barbarian_instincts.json?v=0.421').then(r => r.json()).then(j => { _fillBarbarianInstinctGuide(j.guide); _barbarianInstinctsLoaded = true; }).catch(() => {});
   }
 
   // 수사관 방법론 가이드 = data/derived/investigator_methodologies.json → INVESTIGATOR_METHODOLOGY_GUIDE(모달 「방법론 항목 읽는 법」).
@@ -671,7 +688,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/investigator_methodologies.json?v=0.419').then(r => r.json()).then(j => { _fillInvestigatorMethodologyGuide(j.guide); _investigatorMethodologiesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/investigator_methodologies.json?v=0.421').then(r => r.json()).then(j => { _fillInvestigatorMethodologyGuide(j.guide); _investigatorMethodologiesLoaded = true; }).catch(() => {});
   }
 
   // 스워시버클러 스타일 가이드 = data/derived/swashbuckler_styles.json → SWASHBUCKLER_STYLE_GUIDE(모달 「스타일 항목 읽는 법」).
@@ -692,7 +709,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/swashbuckler_styles.json?v=0.419').then(r => r.json()).then(j => { _fillSwashbucklerStyleGuide(j.guide); _swashbucklerStylesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/swashbuckler_styles.json?v=0.421').then(r => r.json()).then(j => { _fillSwashbucklerStyleGuide(j.guide); _swashbucklerStylesLoaded = true; }).catch(() => {});
   }
 
   // 연금술사 연구 분야 가이드 = data/derived/alchemist_research_fields.json → ALCHEMIST_RESEARCH_FIELD_GUIDE(모달 「연구 분야 항목 읽는 법」).
@@ -713,7 +730,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/alchemist_research_fields.json?v=0.419').then(r => r.json()).then(j => { _fillAlchemistResearchFieldGuide(j.guide); _alchemistResearchFieldsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/alchemist_research_fields.json?v=0.421').then(r => r.json()).then(j => { _fillAlchemistResearchFieldGuide(j.guide); _alchemistResearchFieldsLoaded = true; }).catch(() => {});
   }
 
   // 파이터 「클래스 핵심 특징」 가이드 = data/derived/fighter_features.json → FIGHTER_GUIDE(모달 「클래스 핵심 특징」 박스).
@@ -734,7 +751,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/fighter_features.json?v=0.419').then(r => r.json()).then(j => { _fillFighterGuide(j.guide); _fighterFeaturesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/fighter_features.json?v=0.421').then(r => r.json()).then(j => { _fillFighterGuide(j.guide); _fighterFeaturesLoaded = true; }).catch(() => {});
   }
 
   // 몽크 「클래스 핵심 특징」 가이드 = data/derived/monk_features.json → MONK_GUIDE(모달 「클래스 핵심 특징」 박스).
@@ -755,7 +772,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/monk_features.json?v=0.419').then(r => r.json()).then(j => { _fillMonkGuide(j.guide); _monkFeaturesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/monk_features.json?v=0.421').then(r => r.json()).then(j => { _fillMonkGuide(j.guide); _monkFeaturesLoaded = true; }).catch(() => {});
   }
 
   async function init() {
@@ -824,7 +841,7 @@
     const slug = s.slug;
     const skillChoices = _skillChoiceGroups(s.rules);
     // 핵심 능력치 = store 네이티브 부스트 컬럼 단일소스(build_boosts.mjs 베이크). 옵션1개=고정, 2개=택1.
-    const key = (doc.boost_choice && doc.boost_choice.length) ? doc.boost_choice : (doc.boost_fixed || []);
+    const key = (doc.boost_choice && doc.boost_choice.length) ? doc.boost_choice : (doc.boost_fixed && doc.boost_fixed.length) ? doc.boost_fixed : slug === 'psychic' ? ['int', 'cha'] : [];   // 사이킥: 자료에는 비어 있고 책은 잠재의식(지능 또는 매력)으로 정한다
     return {
       id: slug, name: PF.nameKo(doc), en: doc.name_en || doc.name,
       hp: s.hp || 8,
@@ -855,11 +872,14 @@
   function isLegacy(slug) { return LEGACY.has(slug); }
 
   function classList() { return _list ? _list.slice() : []; }
-  function getClassLegacy(slug) { return _index ? _index.get(slug) || null : null; }
+  // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
+  const _closedMemo = new Map();
+  function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
+  function getClassLegacy(slug) { return _index ? _index.get(slug) || _closed(slug, 'classes', classToLegacy) : null; }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성
   function rebuild() { if (_ready) _build(); }
-const API = { init, ready, rebuild, classList, getClassLegacy, classToLegacy, classProfTable, subclassProfTable, subclassGrantTable, isLegacy, classFeatures, classFeatureRoster, subclassList, spellTable, loadBloodlines, loadMysteries, loadWizardSchools, loadBardMuses, loadWitchPatrons, loadDruidOrders, loadRangerEdges, loadRogueRackets, loadChampionCauses, loadBarbarianInstincts, familiarAbilityCount, familiarAbility };
+const API = { init, ready, rebuild, reviveSubclass, classList, getClassLegacy, classToLegacy, classProfTable, subclassProfTable, subclassGrantTable, isLegacy, classFeatures, classFeatureRoster, subclassList, spellTable, loadBloodlines, loadMysteries, loadWizardSchools, loadBardMuses, loadWitchPatrons, loadDruidOrders, loadRangerEdges, loadRogueRackets, loadChampionCauses, loadBarbarianInstincts, familiarAbilityCount, familiarAbility };
   root.PF2eClass = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
