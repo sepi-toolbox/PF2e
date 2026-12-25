@@ -31,7 +31,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/domains.json?v=0.420').then(r => r.json()).then(j => { _fillDomainDB(j.rows); _domainsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/domains.json?v=0.421').then(r => r.json()).then(j => { _fillDomainDB(j.rows); _domainsLoaded = true; }).catch(() => {});
   }
 
   // 기술 한글명(오프라인 고정 — 글로서리 미의존). lore=지식.
@@ -100,12 +100,15 @@
   }
 
   function deityList() { return _list ? _list.slice() : []; }
+  // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
+  const _closedMemo = new Map();
+  function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
   function getDeityLegacy(key) {
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
     const lc = String(key || '').toLowerCase();
     for (const d of _list) { if ((d.name_en || '').toLowerCase() === lc || (d.name_ko || '') === key) return d; }
-    return null;
+    return _closed(key, 'deities', deityToLegacy);
   }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성

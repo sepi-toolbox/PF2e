@@ -154,9 +154,12 @@
   // ── 조회 API ──
   function ancestryList() { return _ancList ? _ancList.slice() : []; }
   function heritageList() { return _herList ? _herList.slice() : []; }
-  function getAncestryLegacy(slug) { return _ancIndex ? _ancIndex.get(slug) || null : null; }
-  function getHeritageLegacy(slug) { return _herIndex ? _herIndex.get(slug) || null : null; }
-  function ancestryDocOf(legacy) { return (legacy && legacy._doc) || (legacy && PF.get('ancestries', legacy.id)) || null; }
+  // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
+  const _closedMemo = new Map();
+  function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
+  function getAncestryLegacy(slug) { return _ancIndex ? _ancIndex.get(slug) || _closed(slug, 'ancestries', ancestryToLegacy) : null; }
+  function getHeritageLegacy(slug) { return _herIndex ? _herIndex.get(slug) || _closed(slug, 'heritages', heritageToLegacy) : null; }
+  function ancestryDocOf(legacy) { return (legacy && legacy._doc) || (legacy && (PF.get('ancestries', legacy.id) || PF.closed('ancestries', legacy.id))) || null; }
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성
   function rebuild() { if (_ready) _buildIndexes(); }

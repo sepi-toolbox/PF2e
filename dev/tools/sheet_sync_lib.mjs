@@ -89,7 +89,7 @@ const STUB = `(function(){
   window.firebase=fb;
 })();`;
 
-async function openSheet(browser, user, query, viewport) {
+async function openSheet(browser, user, query, viewport, file) {   // file: 시트가 아닌 화면(Books.html 등)을 열 때
   const page = await browser.newPage();
   if (viewport) await page.setViewport(viewport);
   const net = { latency: 0, online: true };
@@ -97,7 +97,6 @@ async function openSheet(browser, user, query, viewport) {
   page.on('pageerror', e => errors.push(String(e.message).slice(0, 300)));
   page.on('dialog', d => d.accept().catch(() => {}));
   // 새로고침하면 그 화면의 옛 구독은 사라진다(번호가 1부터 다시 매겨지므로 남겨 두면 엉뚱한 곳에 꽂힌다)
-  page.on('framenavigated', f => { if (f === page.mainFrame()) for (const [id, s] of subs) if (s.page === page) subs.delete(id); });
   await page.setBypassServiceWorker(true);       // 서비스 워커를 거치면 가짜 Firebase 대신 진짜가 실린다
   await page.setRequestInterception(true);
   page.on('request', r => {
@@ -109,6 +108,7 @@ async function openSheet(browser, user, query, viewport) {
   await page.exposeFunction('__fs', async (op, a, b, c) => {
     if (op === 'unlisten') { subs.delete(page.__id + ':' + a); return true; }
     if (op === 'listen') {
+      if (b === 1) for (const [id, s] of subs) if (s.page === page) subs.delete(id);   // 1번 구독 = 새로 연 화면. 이동 신호로 지우면 화면을 읽는 동안 건 구독까지 지워진다
       const id = page.__id + ':' + b; subs.set(id, { path: a, page, net, chain: Promise.resolve(), lid: b });
       push(id);       // 첫 판
       return true;
@@ -135,7 +135,8 @@ async function openSheet(browser, user, query, viewport) {
   });
   page.__id = user.uid + Math.random().toString(36).slice(2, 6);
   await page.evaluateOnNewDocument(u => { window.__user = u; }, user);
-  await page.goto('http://localhost:' + PORT + '/index.html' + (query || ''), { waitUntil: 'domcontentloaded' });
+  await page.goto('http://localhost:' + PORT + '/' + (file || 'index.html') + (query || ''), { waitUntil: 'domcontentloaded' });
+  if (file) { const sc = { page, net, errors, user, logs: [] }; return sc; }
   await page.waitForFunction(() => typeof catalogsReady === 'function', { timeout: 60000 });
   await page.evaluate(() => { try { if (!new URLSearchParams(location.search).get('gmsession')) selectMode('player'); } catch (e) {} });
   const logs = []; page.on('console', m => { logs.push(m.type() + ': ' + m.text().slice(0, 200)); if (logs.length > 60) logs.shift(); });

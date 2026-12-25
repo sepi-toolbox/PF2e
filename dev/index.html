@@ -61,14 +61,37 @@ window.PF2eOverrideFetcher = function(cat){
   }
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
+
+// 마스터가 연 책 목록(GM 로비 「공개할 책」). 읽기는 누구나, 쓰기는 소유자만(firestore.rules data_overrides).
+//   연결이 느리거나 끊기면 이 기기가 마지막으로 받은 목록을 쓴다.
+window.PF2eBooksFetcher = function(){
+  if (window._booksPromise) return window._booksPromise;
+  var key = PF_LS('pf2e_books'), last = [];
+  try { last = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch(e){}
+  window._booksPromise = new Promise(function(res){
+    var done = false, finish = function(l){ if (done) return; done = true; window._booksApplied = l.slice().sort().join('|'); res(l); };
+    setTimeout(function(){ finish(last); }, 3000);
+    try {
+      db.collection(PF_COL.dataOverrides).doc('books').onSnapshot(function(d){
+        if (!d.exists && d.metadata && d.metadata.fromCache) return;                 // 서버 답이 아직 없다
+        var l = (d.exists && Array.isArray(d.data().open)) ? d.data().open.filter(function(x){ return typeof x === 'string'; }) : [];
+        try { localStorage.setItem(key, JSON.stringify(l)); } catch(e){}
+        if (!done) return finish(l);
+        window._booksStale = l.slice().sort().join('|') !== window._booksApplied;
+        if (typeof window._showBooksNotice === 'function') window._showBooksNotice(window._booksStale);
+      }, function(){ finish(last); });
+    } catch(e) { finish(last); }
+  });
+  return window._booksPromise;
+};
 </script>
-<script src="equipment_db.js?v=0.420"></script>
-<script src="class_features_db.js?v=0.420"></script>
-<script src="effects_db.js?v=0.420"></script>
-<script src="prereqs_db.js?v=0.420"></script>
-<script src="changelog.js?v=0.420"></script>
-<script src="pf-ui.js?v=0.420"></script>
-<script src="gear-shell.js?v=0.420"></script>
+<script src="equipment_db.js?v=0.421"></script>
+<script src="class_features_db.js?v=0.421"></script>
+<script src="effects_db.js?v=0.421"></script>
+<script src="prereqs_db.js?v=0.421"></script>
+<script src="changelog.js?v=0.421"></script>
+<script src="pf-ui.js?v=0.421"></script>
+<script src="gear-shell.js?v=0.421"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +110,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.420">
+<link rel="stylesheet" href="app-shell.css?v=0.421">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1670,6 +1693,8 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .dice-log-who{color:#3498db;font-weight:700;font-size:11px;margin-right:3px;}
 .dice-log-entry.remote{border-left:3px solid #3498db;}
 #pf-dice-box canvas{width:100%;height:100%;}
+#books-notice{position:fixed;left:50%;transform:translateX(-50%);top:calc(56px + env(safe-area-inset-top,0px));z-index:950;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);padding:8px 8px 8px 14px;background:var(--face,#fdf6e3);border:1px solid var(--rule,#b49560);box-shadow:0 4px 14px #0004;font-size:14px;}
+#books-notice .btn{flex:none;}
 #dice-fab,#dice-tray{position:fixed;right:var(--edge-right);bottom:var(--float-bottom);z-index:900;}
 #dice-fab{touch-action:none;user-select:none;-webkit-touch-callout:none;display:grid;place-items:center;width:var(--dice-size);height:var(--dice-size);padding:0;border-radius:50%;border:1px solid var(--gilt);background:var(--leather);color:var(--vellum);--inlay:var(--wine);font-size:23px;cursor:pointer;box-shadow:0 2px 6px #32150f66,inset 0 0 0 2px var(--dark-wine);}
 #dice-fab.left,#dice-fab.left + #dice-tray{left:var(--edge-left);right:auto}
@@ -1988,16 +2013,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.420">
-<link rel="stylesheet" href="desktop-gear.css?v=0.420">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.420">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.420">
-<link rel="stylesheet" href="pf-ui.css?v=0.420">
-<link rel="stylesheet" href="sheet-components.css?v=0.420">
-<link rel="stylesheet" href="desktop-spells.css?v=0.420">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.420">
-<link rel="stylesheet" href="desktop-pets.css?v=0.420">
-<link rel="stylesheet" href="mobile-panels.css?v=0.420" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.421">
+<link rel="stylesheet" href="desktop-gear.css?v=0.421">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.421">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.421">
+<link rel="stylesheet" href="pf-ui.css?v=0.421">
+<link rel="stylesheet" href="sheet-components.css?v=0.421">
+<link rel="stylesheet" href="desktop-spells.css?v=0.421">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.421">
+<link rel="stylesheet" href="desktop-pets.css?v=0.421">
+<link rel="stylesheet" href="mobile-panels.css?v=0.421" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2114,7 +2139,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.420</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.421</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2729,43 +2754,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.420"></script>
-<script src="cs_calc.js?v=0.420"></script>
+<script src="cs_data.js?v=0.421"></script>
+<script src="cs_calc.js?v=0.421"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.420"></script>
-<script src="cs_pf2e_equip.js?v=0.420"></script>
-<script src="cs_pf2e_anc.js?v=0.420"></script>
-<script src="cs_pf2e_bg.js?v=0.420"></script>
-<script src="cs_pf2e_spell.js?v=0.420"></script>
-<script src="cs_pf2e_deity.js?v=0.420"></script>
-<script src="cs_pf2e_action.js?v=0.420"></script>
-<script src="cs_pf2e_feat.js?v=0.420"></script>
-<script src="cs_pf2e_class.js?v=0.420"></script>
-<script src="core/pf_doc.js?v=0.420"></script>
-<script src="core/pf_core.js?v=0.420"></script>
-<script src="core/pf_bridge.js?v=0.420"></script>
-<script src="cs_ui.js?v=0.420"></script>
-<script src="cs_modal.js?v=0.420"></script>
-<script src="desktop-gear.js?v=0.420"></script>
-<script src="desktop-spells.js?v=0.420"></script>
-<script src="desktop-sheet.js?v=0.420"></script>
-<script src="desktop-pets.js?v=0.420"></script>
-<script src="cs_feat_effects.js?v=0.420"></script>
-<script src="cs_sync.js?v=0.420"></script>
-<script src="cs_save.js?v=0.420"></script>
-<script src="cs_session.js?v=0.420"></script>
-<script src="cs_dice.js?v=0.420"></script>
-<script src="cs_profinfo.js?v=0.420"></script>
-<script src="cs_export.js?v=0.420"></script>
-<script src="cs_import.js?v=0.420"></script>
+<script src="cs_pf2e.js?v=0.421"></script>
+<script src="cs_pf2e_equip.js?v=0.421"></script>
+<script src="cs_pf2e_anc.js?v=0.421"></script>
+<script src="cs_pf2e_bg.js?v=0.421"></script>
+<script src="cs_pf2e_spell.js?v=0.421"></script>
+<script src="cs_pf2e_deity.js?v=0.421"></script>
+<script src="cs_pf2e_action.js?v=0.421"></script>
+<script src="cs_pf2e_feat.js?v=0.421"></script>
+<script src="cs_pf2e_class.js?v=0.421"></script>
+<script src="core/pf_doc.js?v=0.421"></script>
+<script src="core/pf_core.js?v=0.421"></script>
+<script src="core/pf_bridge.js?v=0.421"></script>
+<script src="cs_ui.js?v=0.421"></script>
+<script src="cs_modal.js?v=0.421"></script>
+<script src="desktop-gear.js?v=0.421"></script>
+<script src="desktop-spells.js?v=0.421"></script>
+<script src="desktop-sheet.js?v=0.421"></script>
+<script src="desktop-pets.js?v=0.421"></script>
+<script src="cs_feat_effects.js?v=0.421"></script>
+<script src="cs_sync.js?v=0.421"></script>
+<script src="cs_save.js?v=0.421"></script>
+<script src="cs_session.js?v=0.421"></script>
+<script src="cs_dice.js?v=0.421"></script>
+<script src="cs_profinfo.js?v=0.421"></script>
+<script src="cs_export.js?v=0.421"></script>
+<script src="cs_import.js?v=0.421"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.420"></script>
-<script src="cs_i18n.js?v=0.420"></script>
+<script src="cs_locale.js?v=0.421"></script>
+<script src="cs_i18n.js?v=0.421"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.420');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.421');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({
@@ -2968,6 +2993,15 @@ function _checkVersionAndReload() {
       _applyVersionUpdate();
     }).catch(function () {});
 }
+// 마스터가 공개할 책을 바꿨을 때: 알리고, 누르거나 다른 탭에 다녀오면 적용한다(저장 먼저, 새로 읽기).
+window._showBooksNotice = function (on) {
+  var e = document.getElementById('books-notice');
+  if (!on || _currentAppMode() === 'gm') { if (e) e.remove(); return; }
+  if (e) return;
+  e = document.createElement('div'); e.id = 'books-notice'; e.setAttribute('role', 'status');
+  e.innerHTML = '<span>마스터가 공개할 책을 바꿨습니다.</span><button class="btn">적용</button>';
+  e.querySelector('button').onclick = _applyVersionUpdate; document.body.appendChild(e);
+};
 function _applyVersionUpdate() {
   try { var m = _currentAppMode(); if (m) sessionStorage.setItem('pf2e_resume_mode', m); } catch (e) {}
   _showBootLoading();
@@ -2977,7 +3011,9 @@ function _applyVersionUpdate() {
   Promise.all([wait, saved]).then(function () { CharSync.close(); _bootReload(); });
 }
 document.addEventListener('visibilitychange', function () {
-  if (document.visibilityState === 'visible') _checkVersionAndReload();
+  if (document.visibilityState !== 'visible') return;
+  if (window._booksStale && _currentAppMode() === 'player') return _applyVersionUpdate();
+  _checkVersionAndReload();
 });
 
 // ── 모드 선택 진입(GM / 플레이어 통합) ──
