@@ -26,12 +26,12 @@ firebase.initializeApp({
   appId: "1:967668320246:web:6e012c3069d4fd2f33e9d7"
 });
 const auth = firebase.auth(), db = firebase.firestore();
-const DEV = location.pathname.includes('/dev/'), DOC = db.collection(DEV ? 'data_overrides_dev' : 'data_overrides').doc('books');
+const DEV = location.pathname.includes('/dev/'), SID = new URLSearchParams(location.search).get('s') || '', DOC = SID ? db.collection(DEV ? 'data_overrides_dev' : 'data_overrides').doc('books_' + SID) : null;   // 세션마다 따로
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.421">
-<link rel="stylesheet" href="pf-ui.css?v=0.421">
-<link rel="stylesheet" href="sheet-components.css?v=0.421">
-<script src="pf-ui.js?v=0.421"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.422">
+<link rel="stylesheet" href="pf-ui.css?v=0.422">
+<link rel="stylesheet" href="sheet-components.css?v=0.422">
+<script src="pf-ui.js?v=0.422"></script>
 <style>
   :root{--bg:#ece1c7;--bg2:#e4d6b5;--bg3:#d9c8a2;--bg4:#ccb78c;--card:#e7d8b6;--border:#bfa572;--border2:#a3884e;--gold:#8a6a1f;--accent:#6e1414;--accent-bg:#f3e7cd;--text:#2b2117;--text2:#574021;--bs:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
   *{box-sizing:border-box;}
@@ -61,12 +61,12 @@ const DEV = location.pathname.includes('/dev/'), DOC = db.collection(DEV ? 'data
 </head>
 <body>
 <header class="app-header">
-  <a class="hdr-gear-btn" href="GMSheet.html" title="GM 로비로" aria-label="GM 로비로"><pf-icon name=back></pf-icon></a>
-  <h1 class="app-brand">공개할 책</h1>
+  <a class="hdr-gear-btn" id="bk-back" href="GMSheet.html" title="GM 로비로" aria-label="GM 로비로"><pf-icon name=back></pf-icon></a>
+  <h1 class="app-brand" id="bk-title">공개할 책</h1>
 </header>
 <div id="gate"><p class="pf-note" id="gate-msg">확인하는 중…</p><a class="pf-button" id="gate-go" href="GMSheet.html" hidden>GM 로비로</a></div>
 <div id="bk" hidden><div id="bk-in">
-  <p class="bk-lead">체크한 책의 내용만 플레이어가 고를 수 있습니다. 책을 닫아도 이미 고른 캐릭터는 그대로 남습니다.</p>
+  <p class="bk-lead">이 세션의 플레이어는 체크한 책의 내용만 고를 수 있습니다. 책을 닫아도 이미 고른 캐릭터는 그대로 남습니다.</p>
   <input id="bk-q" class="pf-input" type="search" placeholder="책 이름, 클래스, 혈통" aria-label="책 찾기" autocomplete="off">
   <div id="bk-list"></div>
 </div></div>
@@ -78,12 +78,15 @@ const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : 
 const KO = { 'Pathfinder Player Core': '플레이어 코어', 'Pathfinder Player Core 2': '플레이어 코어 2', 'Pathfinder GM Core': '게임마스터 코어', 'Pathfinder Monster Core': '몬스터 코어', 'Pathfinder Monster Core 2': '몬스터 코어 2', 'Pathfinder NPC Core': 'NPC 코어' };
 const GR = [['core', '코어', '항상 공개'], ['rule', '규칙서'], ['omen', '로스트 오멘'], ['etc', '모험과 기타']], CT = [['heritages', '유산'], ['backgrounds', '배경'], ['feats', '재주'], ['spells', '주문'], ['equipment', '장비'], ['actions', '행동'], ['deities', '신격']];
 const name = b => KO[b.t] || b.t.replace(/^Pathfinder\s+/, '').replace(/^Lost Omens\s+/, ''), key = s => [...s].sort().join('|');
+if (SID) $('bk-back').href = 'GMSheet.html?s=' + encodeURIComponent(SID);
 let books = [], saved = new Set(), on = new Set(), loaded = false, off = null, folded = { etc: true };
 auth.onAuthStateChanged(u => {
   const ok = !!u && u.uid === PF2E_OWNER_UID; $('bk').hidden = $('bk-foot').hidden = !ok; $('gate').hidden = ok; if (off) { off(); off = null; } loaded = false;
   if (!ok) { $('gate-msg').textContent = u ? 'GM 도구는 소유자 전용입니다.' : 'GM 로비에서 로그인한 뒤 다시 열어 주세요.'; $('gate-go').hidden = false; return; }
+  if (!SID) { $('bk').hidden = $('bk-foot').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = 'GM 로비에서 세션을 고른 뒤 「공개할 책」을 눌러 주세요.'; $('gate-go').hidden = false; return; }
   $('bk-list').innerHTML = '<p class="pf-note">불러오는 중…</p>'; foot();
-  fetch('data/derived/books.json?v=0.421').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
+  db.collection(DEV ? 'sessions_dev' : 'sessions').doc(SID).get().then(d => { if (d.exists) $('bk-title').textContent = '공개할 책 · ' + (d.data().name || '세션'); }).catch(() => {});
+  fetch('data/derived/books.json?v=0.422').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
     off = DOC.onSnapshot(d => { if (!d.exists && d.metadata && d.metadata.fromCache) return; const dirty = loaded && key(on) !== key(saved); saved = new Set((d.exists && d.data().open) || []); if (!dirty) on = new Set(saved); loaded = true; draw(); }, fail);
   }).catch(fail);
 });
@@ -101,7 +104,7 @@ $('bk-list').addEventListener('change', e => { const t = e.target.dataset.t; if 
 $('bk-list').addEventListener('click', e => { const f = e.target.dataset.fold; if (f) { folded[f] = !folded[f]; draw(); } });
 $('bk-q').addEventListener('input', draw); $('bk-undo').onclick = () => { on = new Set(saved); draw(); };
 $('bk-save').onclick = async () => { const open = [...on].sort(); $('bk-save').disabled = $('bk-undo').disabled = true; $('bk-msg').textContent = '적용하는 중…';
-  try { await DOC.set({ open, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); saved = new Set(open); draw(); foot('적용했습니다. 열려 있는 시트에는 알림이 뜹니다.'); } catch (e) { console.error('[books]', e); foot('적용하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); } };
+  try { await DOC.set({ open, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); saved = new Set(open); draw(); foot('적용했습니다. 열려 있는 시트에는 알림이 뜹니다.'); } catch (e) { console.error('[books]', e); foot('적용하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); } };
 </script>
 </body>
 </html>

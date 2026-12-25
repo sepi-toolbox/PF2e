@@ -36,12 +36,12 @@
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
   function _openBooks(a, list) { for (const t of (Array.isArray(list) ? list : [])) if (typeof t === 'string' && t && !a.books.has(t)) a.extra.add(t); return a; }
   function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; const [j, open] = await Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.421`), (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => []) : []]); if (!_allowed) _allowed = _openBooks(_prepAllowed(j), open); return _allowed; }
+  async function loadAllowed() { if (_allowed) return _allowed; const [j, open] = await Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.422`), (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => []) : []]); if (!_allowed) _allowed = _openBooks(_prepAllowed(j), open); return _allowed; }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.421`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.422`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }

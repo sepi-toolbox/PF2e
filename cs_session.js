@@ -68,6 +68,7 @@ async function selectSlotForSession(slotId) {
     closeSessionModal();
     _enterSession();
     await _openSessionCharacter();
+    _syncSessionBooks();
   } catch (e) {
     console.error('[selectSlotForSession]', e);
     alert('세션 참가 실패: ' + e.message);
@@ -112,10 +113,10 @@ async function restoreSession() {
   try {
     const doc = await _sessionRef(sid).get();
     const data = doc.exists ? doc.data() : null;
-    if (!data || !(data.players && data.players[currentUser.uid])) { clearSessionStorage(); return false; }
+    if (!data || !(data.players && data.players[currentUser.uid])) { clearSessionStorage(); _syncSessionBooks(); return false; }
     _currentSession = { id: doc.id, name: data.name, joinCode: data.joinCode, gmUid: data.gmUid, players: data.players || {} };
     _enterSession();
-    _openSessionCharacter();
+    _openSessionCharacter().then(_syncSessionBooks);
     return true;
   } catch (e) {
     console.error('[restoreSession]', e);
@@ -137,6 +138,7 @@ async function adoptSessionFromDoc(sid) {
     if (!mine || mine.slotId !== slotId) { _clearSessionIdOn(currentUser.uid, slotId); return; }
     _currentSession = { id: doc.id, name: data.name, joinCode: data.joinCode, gmUid: data.gmUid, players: data.players || {} };
     _enterSession();
+    _syncSessionBooks();
   } catch (e) { console.warn('[adoptSessionFromDoc]', e); }
 }
 
@@ -169,7 +171,10 @@ function _exitSession() {
   _sessionMode = false; _currentSession = null; _isGM = false;
   clearSessionStorage();
   exitSessionUI();
+  _syncSessionBooks();
 }
+// 공개할 책은 세션마다 다르다(index.html PF2eBooksSession)
+function _syncSessionBooks() { if (window.PF2eBooksSession) window.PF2eBooksSession(_currentSession ? _currentSession.id : ''); }
 
 // ═══════════════════════════════════════════════
 //  주사위 공유 (같은 세션 참가자에게 굴림 결과 알림)
