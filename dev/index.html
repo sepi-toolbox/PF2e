@@ -62,13 +62,13 @@ window.PF2eOverrideFetcher = function(cat){
   return window._cloudOvrPromise.then(function(all){ return (all && all[cat]) || {}; });
 };
 </script>
-<script src="equipment_db.js?v=0.419"></script>
-<script src="class_features_db.js?v=0.419"></script>
-<script src="effects_db.js?v=0.419"></script>
-<script src="prereqs_db.js?v=0.419"></script>
-<script src="changelog.js?v=0.419"></script>
-<script src="pf-ui.js?v=0.419"></script>
-<script src="gear-shell.js?v=0.419"></script>
+<script src="equipment_db.js?v=0.420"></script>
+<script src="class_features_db.js?v=0.420"></script>
+<script src="effects_db.js?v=0.420"></script>
+<script src="prereqs_db.js?v=0.420"></script>
+<script src="changelog.js?v=0.420"></script>
+<script src="pf-ui.js?v=0.420"></script>
+<script src="gear-shell.js?v=0.420"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -87,7 +87,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.419">
+<link rel="stylesheet" href="app-shell.css?v=0.420">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1988,16 +1988,16 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=0.419">
-<link rel="stylesheet" href="desktop-gear.css?v=0.419">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.419">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.419">
-<link rel="stylesheet" href="pf-ui.css?v=0.419">
-<link rel="stylesheet" href="sheet-components.css?v=0.419">
-<link rel="stylesheet" href="desktop-spells.css?v=0.419">
-<link rel="stylesheet" href="desktop-sheet.css?v=0.419">
-<link rel="stylesheet" href="desktop-pets.css?v=0.419">
-<link rel="stylesheet" href="mobile-panels.css?v=0.419" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=0.420">
+<link rel="stylesheet" href="desktop-gear.css?v=0.420">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=0.420">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=0.420">
+<link rel="stylesheet" href="pf-ui.css?v=0.420">
+<link rel="stylesheet" href="sheet-components.css?v=0.420">
+<link rel="stylesheet" href="desktop-spells.css?v=0.420">
+<link rel="stylesheet" href="desktop-sheet.css?v=0.420">
+<link rel="stylesheet" href="desktop-pets.css?v=0.420">
+<link rel="stylesheet" href="mobile-panels.css?v=0.420" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2114,7 +2114,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.419</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v0.420</span></div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2729,43 +2729,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=0.419"></script>
-<script src="cs_calc.js?v=0.419"></script>
+<script src="cs_data.js?v=0.420"></script>
+<script src="cs_calc.js?v=0.420"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=0.419"></script>
-<script src="cs_pf2e_equip.js?v=0.419"></script>
-<script src="cs_pf2e_anc.js?v=0.419"></script>
-<script src="cs_pf2e_bg.js?v=0.419"></script>
-<script src="cs_pf2e_spell.js?v=0.419"></script>
-<script src="cs_pf2e_deity.js?v=0.419"></script>
-<script src="cs_pf2e_action.js?v=0.419"></script>
-<script src="cs_pf2e_feat.js?v=0.419"></script>
-<script src="cs_pf2e_class.js?v=0.419"></script>
-<script src="core/pf_doc.js?v=0.419"></script>
-<script src="core/pf_core.js?v=0.419"></script>
-<script src="core/pf_bridge.js?v=0.419"></script>
-<script src="cs_ui.js?v=0.419"></script>
-<script src="cs_modal.js?v=0.419"></script>
-<script src="desktop-gear.js?v=0.419"></script>
-<script src="desktop-spells.js?v=0.419"></script>
-<script src="desktop-sheet.js?v=0.419"></script>
-<script src="desktop-pets.js?v=0.419"></script>
-<script src="cs_feat_effects.js?v=0.419"></script>
-<script src="cs_sync.js?v=0.419"></script>
-<script src="cs_save.js?v=0.419"></script>
-<script src="cs_session.js?v=0.419"></script>
-<script src="cs_dice.js?v=0.419"></script>
-<script src="cs_profinfo.js?v=0.419"></script>
-<script src="cs_export.js?v=0.419"></script>
-<script src="cs_import.js?v=0.419"></script>
+<script src="cs_pf2e.js?v=0.420"></script>
+<script src="cs_pf2e_equip.js?v=0.420"></script>
+<script src="cs_pf2e_anc.js?v=0.420"></script>
+<script src="cs_pf2e_bg.js?v=0.420"></script>
+<script src="cs_pf2e_spell.js?v=0.420"></script>
+<script src="cs_pf2e_deity.js?v=0.420"></script>
+<script src="cs_pf2e_action.js?v=0.420"></script>
+<script src="cs_pf2e_feat.js?v=0.420"></script>
+<script src="cs_pf2e_class.js?v=0.420"></script>
+<script src="core/pf_doc.js?v=0.420"></script>
+<script src="core/pf_core.js?v=0.420"></script>
+<script src="core/pf_bridge.js?v=0.420"></script>
+<script src="cs_ui.js?v=0.420"></script>
+<script src="cs_modal.js?v=0.420"></script>
+<script src="desktop-gear.js?v=0.420"></script>
+<script src="desktop-spells.js?v=0.420"></script>
+<script src="desktop-sheet.js?v=0.420"></script>
+<script src="desktop-pets.js?v=0.420"></script>
+<script src="cs_feat_effects.js?v=0.420"></script>
+<script src="cs_sync.js?v=0.420"></script>
+<script src="cs_save.js?v=0.420"></script>
+<script src="cs_session.js?v=0.420"></script>
+<script src="cs_dice.js?v=0.420"></script>
+<script src="cs_profinfo.js?v=0.420"></script>
+<script src="cs_export.js?v=0.420"></script>
+<script src="cs_import.js?v=0.420"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.419"></script>
-<script src="cs_i18n.js?v=0.419"></script>
+<script src="cs_locale.js?v=0.420"></script>
+<script src="cs_i18n.js?v=0.420"></script>
 
 <!-- 3D 물리 주사위 (@3d-dice/dice-box, 벤더링·오프라인). 실패 시 cs_dice가 2D로 폴백 -->
 <script type="module">
   try {
-    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.419');
+    const { default: DiceBox } = await import('./dice/dice-box.es.min.js?v=0.420');
     const assetPath = new URL('dice/assets/', document.baseURI).pathname;
     // v1.1 API: 단일 config 객체 (container = DOM 셀렉터)
     const box = new DiceBox({
@@ -2773,7 +2773,21 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       assetPath, theme: 'default', offscreen: false, scale: 6,
     });
     let ready = false;
-    box.init().then(() => { ready = true; console.log('[PFDice] 3D 주사위 준비'); })
+    // 라이브러리는 window resize 때만 크기를 맞춘다. 아이폰 회전처럼 신호가 새 크기보다 먼저 오면
+    // 옛 비율로 그려져 주사위가 눌리므로, 실제 표시 크기가 바뀐 뒤와 굴리기 직전에 비율을 확인한다.
+    const fitCanvas = () => {
+      const c = document.querySelector('#pf-dice-box canvas');
+      if (!c || !c.clientWidth || !c.clientHeight) return false;
+      if (Math.abs((c.width / c.height) / (c.clientWidth / c.clientHeight) - 1) < 0.01) return false;
+      window.dispatchEvent(new Event('resize'));
+      return true;
+    };
+    const nextFrames = () => new Promise(r => { setTimeout(r, 200); requestAnimationFrame(() => requestAnimationFrame(r)); });
+    box.init().then(() => {
+      ready = true; fitCanvas();
+      if (window.ResizeObserver) new ResizeObserver(() => { if (ready) fitCanvas(); }).observe(document.getElementById('pf-dice-box'));
+      console.log('[PFDice] 3D 주사위 준비');
+    })
        .catch(e => console.warn('[PFDice] init 실패(2D 폴백):', e));
     const _ls = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
     window.PFDice = {
@@ -2781,6 +2795,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       // notation: [{qty, sides}] → 물리 굴림 후 [{sides, value}] 반환
       async roll(notation) {
         const color = _ls('pf2e_dice_color') || undefined;
+        if (fitCanvas()) await nextFrames();
         const res = await box.roll(notation, color ? { themeColor: color } : undefined);
         return (res || []).map(r => ({ sides: Number(r.sides), value: r.value }));
       },
