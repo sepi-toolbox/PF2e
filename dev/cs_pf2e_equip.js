@@ -69,7 +69,9 @@
   // 검색·필터. opts: {type, search, minLevel, maxLevel, rarity, traits:[]}
   function list(opts) {
     opts = opts || {};
-    const arr = PF.all('equipment');
+    let arr = PF.all('equipment');
+    const own = typeof root.deityWeaponSlug === 'function' ? root.deityWeaponSlug() : '';   // 섬기는 신격의 선호 무기는 책이 닫혀 있어도 보인다
+    if (own && !PF.get('equipment', own)) { const d = PF.closed('equipment', own); if (d) arr = arr.concat(d); }
     const q = searchKey(opts.search);
     const out = [];
     for (const doc of arr) {
@@ -126,7 +128,7 @@
     }
   }
   // 레거시형 목록(브라우즈용): list() 필터 적용 + toLegacy 매핑
-  function legacyList(opts) { return list(opts).map(c => toLegacy(PF.get('equipment', c.slug))).filter(Boolean); }
+  function legacyList(opts) { return list(opts).map(c => toLegacy(PF.ref('equipment', c.slug))).filter(Boolean); }
 
   // 타입별 개수(탭 뱃지용)
   function typeCounts() {

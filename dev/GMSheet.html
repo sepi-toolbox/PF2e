@@ -34,12 +34,12 @@ window.PF_COL = { characters: PF_ENV === 'dev' ? 'characters_dev' : 'characters'
                   sessions:   PF_ENV === 'dev' ? 'sessions_dev'   : 'sessions' };
 window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.423">
-<script src="changelog.js?v=0.423"></script>
-<link rel="stylesheet" href="pf-ui.css?v=0.423">
-<link rel="stylesheet" href="sheet-components.css?v=0.423">
-<script src="pf-ui.js?v=0.423"></script>
-<script src="gear-shell.js?v=0.423"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.424">
+<script src="changelog.js?v=0.424"></script>
+<link rel="stylesheet" href="pf-ui.css?v=0.424">
+<link rel="stylesheet" href="sheet-components.css?v=0.424">
+<script src="pf-ui.js?v=0.424"></script>
+<script src="gear-shell.js?v=0.424"></script>
 <style>
 /* FVTT 양피지 테마 — CharacterSheet.html과 통일 */
 :root{
@@ -109,7 +109,8 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
   <section id="session-detail" style="display:none;" class="pf-card">
     <h2 class="pf-band" id="detail-title">세션 상세</h2>
     <div id="detail-code"></div>
-    <div class="pf-rows" style="border-bottom:1px solid var(--fine)"><a class="pf-row" id="detail-books" href="Books.html"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>공개할 책</b><small id="detail-books-n"></small></span></a></div>
+    <div class="pf-rows" style="border-bottom:1px solid var(--fine)"><a class="pf-row" id="detail-books" href="Books.html"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>공개할 책</b><small id="detail-books-n"></small></span></a>
+      <label class="pf-row" id="detail-dnd-row" style="cursor:pointer"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>디앤디 모드</b><small id="detail-dnd-n">신격·지명·언어·혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.</small></span><input type="checkbox" id="detail-dnd" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setDndMode(this)"></label></div>
     <div id="detail-players" class="pf-rows"></div>
     <div class="pf-dialog-foot">
       <button class="pf-button small danger" onclick="deleteCurrentSession()">세션 삭제</button>
@@ -301,7 +302,14 @@ function renderSessionBooks(id) {
   document.getElementById('detail-books').href = 'Books.html?s=' + encodeURIComponent(id);
   if (n.dataset.id === id) return;
   n.dataset.id = id; n.textContent = '';
-  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중'; }).catch(() => { n.dataset.id = ''; });
+  const w = document.getElementById('detail-dnd'); w.checked = false; w.disabled = true;
+  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; w.checked = d.exists && d.data().world === 'dnd'; w.disabled = false; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중'; }).catch(() => { n.dataset.id = ''; });
+}
+async function setDndMode(el) {
+  const id = selectedSessionId, on = el.checked; el.disabled = true;
+  try { await _booksRef(id).set({ world: on ? 'dnd' : '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); }
+  catch (e) { console.error('[dnd]', e); if (selectedSessionId === id) el.checked = !on; alert('바꾸지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); }
+  if (selectedSessionId === id) el.disabled = false;
 }
 function renderSessionDetail(s) {
   renderSessionBooks(s.id);
@@ -441,7 +449,7 @@ function startGMSheets() {
 }
 </script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=0.423"></script>
-<script src="cs_i18n.js?v=0.423"></script>
+<script src="cs_locale.js?v=0.424"></script>
+<script src="cs_i18n.js?v=0.424"></script>
 </body>
 </html>

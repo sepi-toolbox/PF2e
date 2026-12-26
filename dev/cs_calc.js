@@ -432,7 +432,16 @@ function _findInDb(db, key, fields) {
 
 // 주문 카탈로그 = FVTT 단일 소스(PF2eSpell). 미로드 시 빈 목록(로딩 게이트가 커버).
 function _allSpells() {
-  return (typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready()) ? PF2eSpell.spellList() : [];
+  if (!(typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready())) return [];
+  // 섬기는 신격이 내리는 주문은 그 책이 닫혀 있어도 고를 수 있다
+  const list = PF2eSpell.spellList(), granted = deitySpellSlugSet();
+  if (granted.size) { const have = new Set(list.map(s => s.id)); for (const slug of granted) { if (have.has(slug)) continue; const s = getSpell(slug); if (s) list.push(s); } }
+  return list;
+}
+// 섬기는 신격의 선호 무기(책이 닫혀 있어도 장비 목록에 넣는다)
+function deityWeaponSlug() {
+  const d = state.deity && typeof _getDeity === 'function' ? _getDeity(state.deity) : null;
+  return (d && d.weapon) || '';
 }
 function getSpell(key) {
   return (typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready()) ? PF2eSpell.getSpellLegacy(key) : null;
@@ -677,7 +686,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.423').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.424').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화

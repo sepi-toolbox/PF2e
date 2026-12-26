@@ -35,16 +35,68 @@
   }
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
   function _openBooks(a, list) { for (const t of (Array.isArray(list) ? list : [])) if (typeof t === 'string' && t && !a.books.has(t)) a.extra.add(t); return a; }
-  function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; const [j, open] = await Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.423`), (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => []) : []]); if (!_allowed) _allowed = _openBooks(_prepAllowed(j), open); return _allowed; }
+  function _ensureAllowedSync() {
+    if (_allowed) return _allowed;
+    if (isNode) _setWorld(_readJSON(`${_dataRoot}/derived/world_dnd.json`), process.env.PF_WORLD === 'dnd');
+    _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed;
+  }
+  let _allowedP = null;
+  function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
+    if (_allowed) return Promise.resolve(_allowed);
+    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.424`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.424`).catch(() => null),
+      (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
+        set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
+        return (_allowed = _openBooks(_prepAllowed(j), set.open)); }).catch(e => { _allowedP = null; throw e; });
+    return _allowedP;
+  }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.423`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.424`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
+  // ---- 디앤디 모드(세션별, GM 로비): 규칙·수치는 그대로 두고 이름·서술만 포가튼 렐름으로 보여 준다 ----
+  //   자료 = data/derived/world_dnd.json(생성: tools/derive/build_world_dnd.mjs). 원본 자료와 저장된 캐릭터는 바뀌지 않는다.
+  //   자료는 늘 읽어 둔다: 모드를 꺼도 디앤디 신격을 고른 캐릭터가 그대로 있어야 한다(닫힌 책과 같은 취급).
+  let _world = null, _worldOn = false, _worldRe = null, _worldNameRe = null;
+  const _JOSA = '이라면|라면|이라는|라는|이라고|라고|으로|로|이나|나|이며|며|이|가|을|를|은|는|과|와';
+  function _setWorld(j, on) {
+    _world = j || null; _worldOn = !!(on && _world); if (!_worldOn) return;
+    const re = keys => new RegExp('(?<![가-힣])(' + keys.slice().sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(</span>)?(?:(' + _JOSA + ')(?=(?:의|는|도|만|부터)?(?![가-힣]))|(?=$|[^가-힣]|(?:의|이|가|을|를|은|는|과|와|에|에서|에게|로|으로|도|만|나|이나|들|처럼|같은|보다|까지|부터|일|였|이었|이란|란|조차)))', 'g');
+    _worldRe = re(Object.keys(_world.words)); _worldNameRe = re(_world.names);
+    if (typeof LANGUAGES !== 'undefined') for (const l of LANGUAGES) { const n = _world.languages[l.id]; if (n && n !== l.name_ko) { l.old_ko = l.name_ko; l.name_ko = n; } }
+    if (typeof TRAIT_DB !== 'undefined') for (const t of TRAIT_DB) { t.name_ko = worldName(t.name_ko); if (t.desc) t.desc = worldText(t.desc); }
+  }
+  function _swap(s, re) { return !_worldOn || typeof s !== 'string' ? s : s.replace(re, (m, k, tag, jp) => { const v = _world.words[k]; return v + (tag || '') + (jp ? _josaFor(v, jp) : ''); }); }
+  function worldText(s) { return _swap(s, _worldRe); }
+  function worldName(s) { return _swap(s, _worldNameRe); }
+  function worldRows(o) { if (!_worldOn || !o || typeof o !== 'object') return o; for (const k in o) { if (typeof o[k] === 'string') { if (/[가-힣]/.test(o[k]) && !/^(id|slug)$/.test(k)) o[k] = worldText(o[k]); } else worldRows(o[k]); } return o; }
+  function worldLang(slug) { return (_worldOn && _world.languages[slug]) || null; }
+  function world() { return _worldOn ? 'dnd' : ''; }
+  // 디앤디 신격 = 짝이 되는 신격의 문서를 베끼고 이름·서술만 바꾼 것
+  function _worldDocs(cat, raw) {
+    if (cat !== 'deities' || !_world) return raw;
+    const m = new Map(raw.map(d => [_slugOf(d), d]));
+    return raw.concat(_world.deities.map(w => { const s = m.get(w.source); return s && Object.assign({}, s, { _id: w.id, name: w.name_en, name_en: w.name_en, name_ko: w.name_ko, _desc_ko: w.desc, _desc_en: `<p><strong>Title</strong> ${w.title}</p>`, img: 'systems/pf2e/icons/default-icons/deity.svg', _world: 'dnd', system: Object.assign({}, s.system, { slug: w.id }) }); }).filter(Boolean));
+  }
+  function _worldHides(cat, d) {
+    if (d._world) return !_worldOn;
+    if (!_worldOn) return false;
+    if (cat === 'deities') return true;
+    const s = d.system || {}, h = _world.hide;
+    if (cat === 'ancestries') return h.includes(s.slug);
+    if (cat === 'heritages') return !!(s.ancestry && h.includes(s.ancestry.slug));
+    if (cat === 'feats') return ((s.traits && s.traits.value) || []).some(t => h.includes(t));
+    return false;
+  }
+  function _josaFor(name, p) {
+    const c = String(name).replace(/<[^>]*>/g, '').trim().slice(-1).charCodeAt(0); if (!(c >= 0xAC00 && c <= 0xD7A3)) return p;
+    const jong = (c - 0xAC00) % 28, P = [['이', '가'], ['을', '를'], ['은', '는'], ['과', '와'], ['이나', '나'], ['이며', '며'], ['이라면', '라면'], ['이라는', '라는'], ['이라고', '라고']].find(x => x.includes(p));
+    if (P) return jong ? P[0] : P[1];
+    return p === '으로' || p === '로' ? (jong && jong !== 8 ? '으로' : '로') : p;
+  }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -52,6 +104,8 @@
     return t || '';
   }
   function _isAllowedDoc(cat, d) {
+    if (_worldHides(cat, d)) return false;
+    if (d._world) return true;
     const a = _allowed; if (!a || !a.enabled) return true;         // 미로드/비활성 = 전부 허용(안전 폴백)
     if (a.books.has(_pubOf(d)) || a.extra.has(_pubOf(d))) return true;
     const r = a.rescue[cat];
@@ -81,8 +135,9 @@
   //   과거 어댑터(equip/feat/spell/action/anc)마다 개별 fetch(5회 중복) + 동일한 _traitKo를 각자 정의했음.
   //   → PF 단일 로더+캐시로 통합(fetch 1회). traitKo도 단일 소스. 각 어댑터는 이 API로 위임.
   let _glossary = null;
-  function _ensureGlossarySync() { if (_glossary) return _glossary; if (isNode) _glossary = _readJSON(`${STORE_DIR}/_glossary.json`) || { traits: {} }; return _glossary || { traits: {} }; }
-  async function loadGlossary() { if (!_rules && !isNode) loadRules(); if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); _glossary = (await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }; return _glossary; }
+  function _ensureGlossarySync() { if (_glossary) return _glossary; if (isNode) _glossary = _worldTraits(_readJSON(`${STORE_DIR}/_glossary.json`) || { traits: {} }); return _glossary || { traits: {} }; }
+  function _worldTraits(g) { if (_worldOn && g && g.traits) for (const k in g.traits) g.traits[k] = worldName(g.traits[k]); return g; }
+  async function loadGlossary() { if (!_rules && !isNode) loadRules(); if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); await loadAllowed(); _glossary = _worldTraits((await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }); return _glossary; }
   // 규칙 퀵레퍼런스 사전(data/derived/rules_glossary.json) — 설명문의 규칙 용어 링크(data-rule)와 툴팁이 쓴다
   let _rules = null, _rulesRe = null;
   function _setRules(j) {
@@ -121,7 +176,7 @@
     if (_index[cat]) return _index[cat];
     _ensureAllowedSync();
     // 단일 소스: data/store/{cat}.json (materialized — name_ko/_desc_ko 및 기계데이터 baked).
-    const rawAll = _readJSON(`${STORE_DIR}/${cat}.json`) || [];
+    const rawAll = _worldDocs(cat, _readJSON(`${STORE_DIR}/${cat}.json`) || []);
     const store = _filterAllowed(cat, rawAll);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
     _buildRef(cat, rawAll, store);
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = {};
@@ -152,6 +207,7 @@
         }
       }
     } else rawAll = (await _fetchJSON(path)) || [];
+    rawAll = _worldDocs(cat, rawAll);
     const store = _filterAllowed(cat, rawAll);
     if (cat === 'equipment' && !store.length) throw new Error('장비 목록을 구성할 수 없습니다.');
     _buildRef(cat, rawAll, store);
@@ -175,12 +231,13 @@
 
   // 참조 전용 색인: 정본 필터가 걸러 낸 문서. 고를 수 있는 목록(all/get)에는 안 나오지만,
   // 클래스·재주가 가리키는 항목(예: 여러 클래스가 함께 쓰는 「지각 전문가」, 출처 표기는 다른 책)은 따라와야 한다.
+  const _NAMED = new Set(['ancestries', 'heritages', 'feats']);   // 디앤디 모드에서 이름도 바꾸는 카테고리(모두 id로 저장된다)
   const _ref = {};         // cat → Map(slug|_id → doc)
   function _buildRef(cat, rawAll, kept) {
     const m = new Map();
     if (rawAll.length !== kept.length) {
       const keep = new Set(kept);
-      for (const d of rawAll) { if (keep.has(d)) continue; if (d.name_en == null) d.name_en = d.name; if (d.name_ko == null) d.name_ko = d.name; const slug = _slugOf(d); if (!m.has(slug)) m.set(slug, d); m.set(d._id, d); }
+      for (const d of rawAll) { if (keep.has(d)) continue; if (d.name_en == null) d.name_en = d.name; if (d.name_ko == null) d.name_ko = d.name; if (_worldOn && _NAMED.has(cat)) d.name_ko = worldName(d.name_ko); const slug = _slugOf(d); if (!m.has(slug)) m.set(slug, d); m.set(d._id, d); }
     }
     _ref[cat] = m;
   }
@@ -215,6 +272,7 @@
       // store 문서는 materialize 시 name_ko/name_en/_desc_ko/_desc_en가 이미 baked됨(base⊕overlay⊕file-override 해소).
       if (d.name_en == null) d.name_en = d.name;
       if (d.name_ko == null) d.name_ko = d.name;
+      if (_worldOn && _NAMED.has(cat)) d.name_ko = worldName(d.name_ko);
       // L4 클라우드 override(DataManager 라이브 편집)만 store 위에 적용. base/overlay/file-override는 store에 흡수됨.
       _applyOverride(d, ovr[slug]);
       m.set(slug, d);
@@ -360,7 +418,7 @@
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m, l) => l || '');
     s = humanizeFormulasInText(s);
     s = linkRuleTerms(s);
-    return s;
+    return worldText(s);
   }
   // 설명문 속 규칙 용어에 사전 링크를 단다: 항목마다 처음 한 번만, 태그·기존 링크·머리말(<strong>, <h*>) 안은 건드리지 않는다
   function linkRuleTerms(html) {
@@ -673,7 +731,7 @@
   }
 
   const API = {
-    CATEGORIES, loadCategory, loadCategorySync, get, ref, closed, whole, isClosed, openedBooks, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, whole, isClosed, openedBooks, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },

@@ -742,7 +742,7 @@ const _NATURAL_WEAPON_KO = { jaws: '턱', claw: '발톱', fist: '주먹', nails:
 function weaponRefHtml(slug, link) {
   if (!slug) return '';
   if (typeof PF2eData === 'undefined') return slug;
-  const w = PF2eData.get('equipment', slug);
+  const w = PF2eData.ref('equipment', slug);
   if (w) {  // 실제 아이템 → @link(정본명) 또는 평문(동일 리졸버)
     return (link && PF2eData.enrichDesc) ? PF2eData.enrichDesc('@link[equipment.' + slug + ']') : (w.name_ko || w.name || slug);
   }

@@ -28,10 +28,10 @@ firebase.initializeApp({
 const auth = firebase.auth(), db = firebase.firestore();
 const DEV = location.pathname.includes('/dev/'), SID = new URLSearchParams(location.search).get('s') || '', DOC = SID ? db.collection(DEV ? 'data_overrides_dev' : 'data_overrides').doc('books_' + SID) : null;   // 세션마다 따로
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.423">
-<link rel="stylesheet" href="pf-ui.css?v=0.423">
-<link rel="stylesheet" href="sheet-components.css?v=0.423">
-<script src="pf-ui.js?v=0.423"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.424">
+<link rel="stylesheet" href="pf-ui.css?v=0.424">
+<link rel="stylesheet" href="sheet-components.css?v=0.424">
+<script src="pf-ui.js?v=0.424"></script>
 <style>
   :root{--bg:#ece1c7;--bg2:#e4d6b5;--bg3:#d9c8a2;--bg4:#ccb78c;--card:#e7d8b6;--border:#bfa572;--border2:#a3884e;--gold:#8a6a1f;--accent:#6e1414;--accent-bg:#f3e7cd;--text:#2b2117;--text2:#574021;--bs:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
   *{box-sizing:border-box;}
@@ -86,7 +86,7 @@ auth.onAuthStateChanged(u => {
   if (!SID) { $('bk').hidden = $('bk-foot').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = 'GM 로비에서 세션을 고른 뒤 「공개할 책」을 눌러 주세요.'; $('gate-go').hidden = false; return; }
   $('bk-list').innerHTML = '<p class="pf-note">불러오는 중…</p>'; foot();
   db.collection(DEV ? 'sessions_dev' : 'sessions').doc(SID).get().then(d => { if (d.exists) $('bk-title').textContent = '공개할 책 · ' + (d.data().name || '세션'); }).catch(() => {});
-  fetch('data/derived/books.json?v=0.423').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
+  fetch('data/derived/books.json?v=0.424').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
     off = DOC.onSnapshot(d => { if (!d.exists && d.metadata && d.metadata.fromCache) return; const dirty = loaded && key(on) !== key(saved); saved = new Set((d.exists && d.data().open) || []); if (!dirty) on = new Set(saved); loaded = true; draw(); }, fail);
   }).catch(fail);
 });
