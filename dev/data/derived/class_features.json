@@ -5945,7 +5945,7 @@
    "slug": "mighty-rage",
    "class": "barbarian",
    "name_en": "Mighty Rage",
-   "name_ko": "강력한 분노",
+   "name_ko": "강대한 분노",
    "level": 11,
    "desc": "<p>분노가 더 강렬해져 싸움이 시작될 때 더 세게 칩니다. 바바리안 클래스 DC의 숙련도가 전문가 등급이 됩니다. 또한 성급함을 쓰면, 첫 턴에 처음 하는 타격이 @link[actions.rage]가 주는 추가 피해만큼 피해를 더 줍니다.</p>",
    "is_subclass": "",
