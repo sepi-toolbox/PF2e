@@ -12059,7 +12059,7 @@
     },
     {
      "slug": "intensify-vulnerability",
-     "name_ko": "약점 강화",
+     "name_ko": "취약점 심화",
      "name_en": "Intensify Vulnerability",
      "kind": "feature",
      "rules_n": 1,

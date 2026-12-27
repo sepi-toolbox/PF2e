@@ -3592,7 +3592,7 @@
    "slug": "intensify-vulnerability",
    "class": "",
    "name_en": "Intensify Vulnerability",
-   "name_ko": "약점 강화",
+   "name_ko": "취약점 심화",
    "level": 9,
    "desc": "<p>당신은 상대방의 약점을 공략할 때, 그 약점을 더욱 심화시키는 방식으로 무기를 사용하는 법을 익혔습니다. 모든 무기에 약점 심화 효과를 부여받으며, @link[actions.intensify-vulnerability] 행동을 사용할 수 있습니다.</p>",
    "is_subclass": "",
