@@ -43,7 +43,7 @@
   let _allowedP = null;
   function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
     if (_allowed) return Promise.resolve(_allowed);
-    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.432`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.432`).catch(() => null),
+    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.433`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.433`).catch(() => null),
       (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
         set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
         return (_allowed = _openBooks(_prepAllowed(j), set.open)); }).catch(e => { _allowedP = null; throw e; });
@@ -53,7 +53,7 @@
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.432`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.433`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
@@ -414,7 +414,7 @@
     s = s.replace(new RegExp('@UUID\\[([^\\]]+)\\](?:\\{([^}]*)\\})?' + JP, 'g'), (m, uuid, label, jp) => { let name = ''; try { const t = getByUuid((uuid || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = name || label; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` + (name ? josa(name, jp) : (jp || '')) : (jp || ''); });
     // @Embed: 인라인 임베드 → 참조 엔티티 정본명(전체 임베드 대신 명칭 링크)
     s = s.replace(/@Embed\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { let name = ''; try { const t = getByUuid((body || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = label || name; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
-    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
+    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m, l) => l || '');
     s = humanizeFormulasInText(s);
     s = linkRuleTerms(s);
@@ -489,7 +489,7 @@
     // @Check → 라벨 있으면 라벨, 없으면 (DC) (기본) 한글 판정명
     s = s.replace(/@Check\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { if (label) return label; const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}`.trim(); });
     // @Template → N피트 형태
-    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `${d || ''}피트 ${SH[ty] || ty || ''}`.trim(); });
+    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `${d || ''}피트 ${SH[ty] || ty || ''}`.trim(); });
     return s;
   }
 
