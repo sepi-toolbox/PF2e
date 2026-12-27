@@ -526,9 +526,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Liberating Command",
-  "name_ko": "해방 명령",
+  "name_ko": "해방의 호령",
   "_desc_en": "<p>You call out a liberating cry, urging an ally to break free of an effect that holds them in place. If the target is @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{Grabbed}, @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized}, or @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{Restrained}, it can immediately use a reaction to attempt to @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape}.</p>",
-  "_desc_ko": "<p>해방의 외침을 내질러, 아군이 자신을 제자리에 붙들어 두는 효과에서 벗어나도록 촉구합니다. 대상이 @link[conditions.grabbed], @link[conditions.immobilized], 또는 @link[conditions.restrained] 상태라면, 즉시 반응을 사용해 @link[actions.escape]을 시도할 수 있습니다.</p>",
+  "_desc_ko": "<p>해방을 외쳐, 아군이 자신을 옭아맨 효과에서 벗어나도록 재촉합니다. 대상이 @link[conditions.grabbed]{붙잡힘}, @link[conditions.immobilized]{이동 불가}, @link[conditions.restrained]{포박} 상태라면 즉시 반응으로 탈출을 시도할 수 있습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -1363,9 +1363,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Empty Inside",
-  "name_ko": "내부 비움",
+  "name_ko": "텅 빈 마음",
   "_desc_en": "<p>You inject a sliver of the void into your mind, momentarily remaking it into a bleak and empty place. Attempt a counteract check against one emotion effect affecting you.</p>\n<hr />\n<p><strong>Heightened (5th)</strong> You can attempt counteract checks against any number of emotion effects affecting you.</p>",
-  "_desc_ko": "<p>당신은 공허의 한 조각을 자신의 마음속에 주입해, 잠시 그것을 황량하고 텅 빈 곳으로 다시 빚어냅니다. 당신에게 영향을 미치는 감정 효과 하나에 대해 상쇄 판정을 시도합니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 당신에게 영향을 미치는 감정 효과 몇 개에 대해서든 상쇄 판정을 시도할 수 있습니다.</p>"
+  "_desc_ko": "<p>공허 한 조각을 마음에 불어넣어, 잠시 마음을 황량하고 텅 빈 곳으로 바꿉니다. 당신에게 영향을 주고 있는 감정 효과 하나에 대해 상쇄 판정을 시도합니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 당신에게 영향을 주고 있는 감정 효과 몇 개에 대해서든 상쇄 판정을 시도할 수 있습니다.</p>"
  },
  {
   "_id": "0chL1b4OFIZxpN3v",
@@ -1941,9 +1941,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Fearful Feast",
-  "name_ko": "공포의 잔치",
+  "name_ko": "공포의 만찬",
   "_desc_en": "<p><strong>Trigger</strong> A creature within range becomes @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened}</p><hr /><p>You open your mouth wide and inhale sharply; you draw in the bravery, self-confidence, and hope to which the frightened target clings and then strip away the target's false assumption that these fragile emotions can save them from the oblivion of terror. You deal 6d4 mental damage to the creature, which must attempt a Will saving throw.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage; you regain Hit Points equal to half the damage the target takes.</p>\n<p><strong>Critical Failure</strong> The creature's frightened condition increases by 1 (to a maximum of @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 4}) and it takes double damage; you regain Hit Points equal to half the damage the target takes.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 내의 크리처가 @link[conditions.frightened] 상태가 됩니다</p><hr /><p>당신은 입을 크게 벌리고 날카롭게 숨을 들이마십니다. 당신은 겁먹은 대상이 매달리는 용기, 자신감, 희망을 빨아들이고, 그런 연약한 감정들이 공포의 망각으로부터 자신을 구해줄 수 있다는 대상의 헛된 착각을 벗겨냅니다. 당신은 그 크리처에게 6d4 정신 피해를 입히며, 그 크리처는 의지 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 그 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 그 크리처는 피해의 절반을 입습니다.</p>\n<p><strong>실패</strong> 그 크리처는 전체 피해를 입습니다. 당신은 대상이 입은 피해의 절반과 같은 만큼 HP를 회복합니다.</p>\n<p><strong>대실패</strong> 그 크리처의 공포 상태이상이 1 증가하고(최대 @link[conditions.frightened]{4}까지) 두 배의 피해를 입습니다. 당신은 대상이 입은 피해의 절반과 같은 만큼 HP를 회복합니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d4 증가합니다.</p>",
+  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 안의 크리처가 @link[conditions.frightened]{공포} 상태가 됩니다.</p>\n<hr />\n<p>입을 크게 벌리고 숨을 세차게 들이쉽니다. 겁에 질린 대상이 매달리던 용기와 자신감과 희망을 빨아들이고, 이 연약한 감정이 공포의 나락에서 자신을 구해 주리라는 헛된 믿음까지 벗겨 냅니다. 크리처에게 정신 피해 6d4를 주며, 크리처는 의지 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받습니다. 당신은 대상이 받은 피해의 절반만큼 HP를 회복합니다.</p>\n<p><strong>대실패</strong> 크리처의 공포 값이 1 늘어나고(최대 @link[conditions.frightened]{공포 4}) 크리처는 피해를 두 배로 받습니다. 당신은 대상이 받은 피해의 절반만큼 HP를 회복합니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
   "_target_ko": "발동시킨 크리처"
  },
  {
@@ -2103,9 +2103,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Shattering Gem",
-  "name_ko": "산산조각 나는 보석",
+  "name_ko": "터지는 보석",
   "_desc_en": "<p>A large gem floats around the target in an erratic pattern. The gem has 5 Hit Points. Each time a creature Strikes the target, the target attempts a @Check[flat|dc:11|showDC:all]. On a success, the gem blocks the attack, so the attack first damages the gem and then applies any remaining damage to the target. If the gem is reduced to 0 Hit Points, it shatters, immediately dealing 1d8 slashing damage (basic Reflex save) to the creature that destroyed it, as long as that creature is within 10 feet of the target.</p><hr /><p><strong>Heightened (+1)</strong> The gem has 5 additional Hit Points, and the damage dealt by its detonation increases by 1d8.</p>",
-  "_desc_ko": "<p>커다란 보석 하나가 대상 주위를 불규칙한 패턴으로 떠다닙니다. 이 보석은 5 HP를 가집니다. 크리처가 대상에게 타격을 가할 때마다, 대상은 DC 11 단순 판정을 시도합니다. 성공 시 보석이 그 공격을 막아, 공격은 먼저 보석에 피해를 입힌 뒤 남은 피해를 대상에게 적용합니다. 보석이 0 HP로 감소하면 산산이 부서지며, 그것을 파괴한 크리처가 대상으로부터 10피트 이내에 있는 한 그 크리처에게 즉시 1d8 참격 피해(기본 반사 내성)를 입힙니다.</p><hr /><p><strong>고양 (+1)</strong> 보석의 HP가 5 증가하고, 폭발로 입히는 피해가 1d8 증가합니다.</p>",
+  "_desc_ko": "<p>커다란 보석이 대상 주위를 종잡을 수 없이 떠다닙니다. 보석의 HP는 5입니다. 크리처가 대상에게 타격을 할 때마다, 대상은 DC 11 단순 판정을 합니다. 성공하면 보석이 공격을 막아, 공격은 보석에 먼저 피해를 주고 남은 피해를 대상에게 줍니다. 보석은 HP가 0이 되면 산산이 터지며, 보석을 파괴한 크리처가 대상에게서 10피트 안에 있다면 그 크리처에게 즉시 참격 피해 1d8을 줍니다(기본 반사 내성).</p>\n<hr />\n<p><strong>고양 (+1)</strong> 보석의 HP가 5, 터질 때 주는 피해가 1d8 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -2406,7 +2406,7 @@
   "name_en": "Cup of Dust",
   "name_ko": "먼지의 잔",
   "_desc_en": "<p>You curse the target with a thirst no drink can quench. You can Dismiss the spell. The target must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and is temporarily immune for 1 hour.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{Fatigued} for 1 round.</p>\n<p><strong>Failure</strong> The creature is immediately afflicted by thirst as if it hadn't had a drink in days. It becomes Fatigued and takes 1d4 damage each hour that can't be healed until it quenches its thirst. No amount of drinking can quench the creature's thirst during the spell's duration.</p>\n<p><strong>Critical Failure</strong> As failure but the creature takes 2d4 damage each hour.</p><hr /><p><strong>Heightened (+3)</strong> The thirst becomes more unbearable, increasing the damage each hour by 1d4, or by 2d4 on a critical failure.</p>",
-  "_desc_ko": "<p>당신은 어떤 음료로도 해소할 수 없는 갈증으로 대상을 저주합니다. 당신은 이 주문을 해제할 수 있습니다. 대상은 인내 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적으로 면역됩니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.fatigued] 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 마치 며칠 동안 물을 마시지 못한 것처럼 즉시 갈증에 시달립니다. 탈진 상태가 되며, 갈증을 해소할 때까지 매 시간 치유될 수 없는 1d4 피해를 입습니다. 이 주문의 지속시간 동안에는 아무리 마셔도 크리처의 갈증을 해소할 수 없습니다.</p>\n<p><strong>대실패</strong> 실패와 같으나 크리처가 매 시간 2d4 피해를 입습니다.</p><hr /><p><strong>고양 (+3)</strong> 갈증이 더욱 견디기 힘들어져, 매 시간의 피해가 1d4씩(대실패 시에는 2d4씩) 증가합니다.</p>",
+  "_desc_ko": "<p>어떤 음료로도 가시지 않는 갈증으로 대상을 저주합니다. 이 주문은 해제할 수 있습니다. 대상은 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.fatigued]{피로} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 며칠을 마시지 못한 듯한 갈증에 바로 시달립니다. 피로 상태가 되고, 갈증을 풀 때까지 치유할 수 없는 피해를 매시간 1d4 받습니다. 주문이 지속되는 동안에는 아무리 마셔도 갈증이 풀리지 않습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 매시간 피해 2d4를 받습니다.</p>\n<hr />\n<p><strong>고양 (+3)</strong> 갈증이 더 견디기 힘들어져, 매시간 받는 피해가 1d4(대실패하면 2d4) 늘어납니다.</p>",
   "_target_ko": "살아 있는 크리처 1명"
  },
  {
@@ -5115,9 +5115,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Ash Form",
-  "name_ko": "재 형태",
+  "name_ko": "재 형상",
   "_desc_en": "<p>You take the form of a cloud of minuscule ash particles. You gain fast healing 3, resistance 10 to piercing and slashing damage, and immunity to bleed, falling damage, and precision damage. You can't move through solid objects, but you can stream through tiny gaps as if they were difficult terrain. Any ability with the air trait that involves blowing or shifting wind (such as @UUID[Compendium.pf2e.spells-srd.Item.g8QqHpv2CWDwmIm1]{Gust of Wind}) deals you @Damage[1d6[bludgeoning]] damage per rank of the spell each round you are in its area, in addition to its normal effects.</p>\n<hr />\n<p><strong>Heightened (9th)</strong> The resistance increases to 15</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.zPPZz6lcp87ALUde]{Spell Effect: Ash Form}</p>",
-  "_desc_ko": "<p>당신은 미세한 재 입자로 이루어진 구름 형태를 취합니다. 당신은 빠른 치유 3, 관통 및 참격 피해에 대한 저항 10, 그리고 출혈·낙하 피해·정밀 피해에 대한 면역을 얻습니다. 고체 물체를 통과해 이동할 수는 없지만, 아주 작은 틈새를 어려운 지형인 것처럼 흘러 지나갈 수 있습니다. 바람을 불거나 이동시키는 것과 관련된 대기 특성의 능력(@link[spells.gust-of-wind] 등)은 그 효과 범위 안에 당신이 있는 매 라운드마다, 그 능력의 통상 효과에 더해 주문 랭크당 1d6 타격 피해를 당신에게 입힙니다.</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 15로 증가합니다</p>\n"
+  "_desc_ko": "<p>미세한 재 입자의 구름으로 변합니다. 빠른 치유 3과 관통 저항 10, 참격 저항 10을 얻고, 출혈, 낙하 피해, 정밀 피해에 면역이 됩니다. 단단한 물체를 통과할 수는 없지만, 작은 틈은 어려운 지형인 것처럼 흘러 지나갈 수 있습니다. 공기 특성이 있으며 바람을 불거나 움직이는 능력(@link[spells.gust-of-wind]{돌풍} 등)은, 당신이 그 범위 안에 있는 라운드마다 평소 효과에 더해 그 주문의 랭크마다 1d6 타격 피해를 줍니다.</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 15로 늘어납니다.</p>\n"
  },
  {
   "_id": "2BV2yYPfVJ5zirZt",
@@ -5603,9 +5603,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Fallow Field",
-  "name_ko": "황폐한 들판",
+  "name_ko": "메마른 들판",
   "_desc_en": "<p>A sickly yellow light fills the area as entropic forces prevent healing. When a creature within the area would regain Hit Points, such as from a healing effect or an ability like fast healing or regeneration, it must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The creature regains the full number of Hit Points that would be restored by the healing effect and is temporarily immune for 1 minute.</p>\n<p><strong>Success</strong> The creature regains the full number of Hit Points that would be restored.</p>\n<p><strong>Failure</strong> The creature regains only half the number of Hit Points that would be restored.</p>\n<p><strong>Critical Failure</strong> The creature doesn't regain Hit Points from the healing effect.</p>",
-  "_desc_ko": "<p>엔트로피의 힘이 치유를 막으면서 효과 범위를 병약한 노란빛이 가득 채웁니다. 효과 범위 안의 크리처가 치유 효과나 빠른 치유·재생 같은 능력 등으로 HP를 회복하려 할 때, 그 크리처는 의지 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 치유 효과로 회복될 HP의 전량을 회복하며, 1분간 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 회복될 HP의 전량을 회복합니다.</p>\n<p><strong>실패</strong> 크리처는 회복될 HP의 절반만 회복합니다.</p>\n<p><strong>대실패</strong> 크리처는 치유 효과로부터 HP를 회복하지 못합니다.</p>"
+  "_desc_ko": "<p>병든 듯한 누런 빛이 범위를 채우고, 엔트로피의 힘이 치유를 막습니다. 범위 안의 크리처가 치유 효과나 빠른 치유, 재생 같은 능력으로 HP를 회복하게 되면 의지 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 치유 효과로 회복할 HP를 모두 회복하며, 1분 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 회복할 HP를 모두 회복합니다.</p>\n<p><strong>실패</strong> 크리처는 회복할 HP를 절반만 회복합니다.</p>\n<p><strong>대실패</strong> 크리처는 그 치유 효과로 HP를 회복하지 못합니다.</p>"
  },
  {
   "_id": "2SYq0ZTsOtJEigFx",
@@ -9214,9 +9214,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Delay Consequence",
-  "name_ko": "결과 지연",
+  "name_ko": "미뤄진 결과",
   "_desc_en": "<p><strong>Trigger</strong> A creature or object within range is hit by an attack.</p><hr /><p>You transpose the moment that the target would be injured to a point later in its timestream. Roll damage normally, but do not reduce Hit Points or apply any other effects of the attack until the spell's duration has elapsed. When the spell ends, the target is immediately affected by the attack, taking damage and being affected by any additional effects. You can Dismiss this spell.</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 내의 크리처나 물체가 공격에 명중당합니다.</p><hr /><p>당신은 대상이 부상을 입을 그 순간을 자신의 시간 흐름상 더 뒤의 지점으로 옮깁니다. 피해는 평소대로 굴리되, 주문의 지속 시간이 경과할 때까지는 HP를 감소시키거나 공격의 다른 어떤 효과도 적용하지 않습니다. 주문이 끝나면 대상은 즉시 그 공격의 영향을 받아, 피해를 입고 부수적인 효과를 모두 받게 됩니다. 당신은 이 주문을 해제할 수 있습니다.</p>",
+  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 안의 크리처나 물체가 공격에 명중당합니다.</p>\n<hr />\n<p>대상이 다칠 순간을 그 시간의 흐름에서 더 뒤로 옮깁니다. 피해는 평소처럼 굴리지만, 주문의 지속 시간이 다 지날 때까지 HP를 줄이거나 공격의 다른 효과를 적용하지 않습니다. 주문이 끝나면 대상은 즉시 공격의 영향을 받아, 피해를 받고 추가 효과도 모두 받습니다. 이 주문은 해제할 수 있습니다.</p>",
   "_target_ko": "발동시킨 크리처나 물체"
  },
  {
@@ -10386,9 +10386,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Trade Death for Life",
-  "name_ko": "죽음과 생명의 교환",
+  "name_ko": "죽음으로 산 생명",
   "_desc_en": "<p>Your patron steals life from one of your enemies to grant it to another. The target takes 1d4 void damage (basic Fortitude save). If the target takes damage, a willing creature within the hex's range gains fast healing 1 for as long as you Sustain the hex. The target takes damage only once from this spell, whether or not you Sustain it.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.oNAqqcxPjzPCJJmW]{Spell Effect: Trade Death for Life}</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d4 and the fast healing increases by 1.</p>",
-  "_desc_ko": "<p>당신의 후원자가 당신의 적 하나로부터 생명을 훔쳐 다른 이에게 부여합니다. 대상은 1d4 공허 피해를 입습니다(기본 인내 내성). 대상이 피해를 입으면, 이 주술의 사거리 안에 있는 자발적인 크리처 하나가 당신이 주술을 유지하는 동안 고속 치유 1을 얻습니다. 당신이 유지하든 안 하든, 대상은 이 주문으로 단 한 번만 피해를 입습니다.</p>\n<hr /><p><strong>고양 (+1)</strong> 피해가 1d4만큼 증가하고 고속 치유가 1만큼 증가합니다.</p>",
+  "_desc_ko": "<p>후원자가 적 하나에게서 생명을 훔쳐 다른 이에게 줍니다. 대상은 공허 피해 1d4를 받습니다(기본 인내 내성). 대상이 피해를 받으면, 주술의 사거리 안에 있는 동의하는 크리처 하나가 당신이 주술을 유지하는 동안 빠른 치유 1을 얻습니다. 주술을 유지하든 하지 않든, 대상은 이 주문의 피해를 한 번만 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4, 빠른 치유가 1 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -10841,9 +10841,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Endure",
-  "name_ko": "인내",
+  "name_ko": "버티기",
   "_desc_en": "<p>You invigorate the touched creature's mind and urge it to press on. You grant the touched creature 5 temporary Hit Points that last for 1 minute.</p><hr /><p><strong>Heightened (+1)</strong> The temporary Hit Points increase by 5.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.AAypmg9Jz6Ysf02a]{Spell Effect: Endure}</p>",
-  "_desc_ko": "<p>접촉한 크리처의 정신에 활력을 불어넣어 계속 나아가도록 북돋웁니다. 접촉한 크리처에게 1분 동안 지속되는 임시 HP 5점을 부여합니다.</p><hr /><p><strong>고양 (+1)</strong> 임시 HP가 5점씩 증가합니다.</p>\n",
+  "_desc_ko": "<p>접촉한 크리처의 마음에 기운을 불어넣어 계속 나아가게 합니다. 접촉한 크리처에게 1분 동안 지속되는 임시 HP 5를 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 임시 HP가 5 늘어납니다.</p>\n",
   "_target_ko": "크리처 1명"
  },
  {
@@ -10977,7 +10977,7 @@
   "name_en": "Wisdom of the Winds",
   "name_ko": "바람의 지혜",
   "_desc_en": "<p>You ask a question of the spirits of air, imploring them to send signals through the winds to help you find your way. You might be guided by air elementals, anemoi, or even the Lords of Air themselves. You receive guidance as either words of wisdom or a rustling wind that guides you to a helpful destination—whichever the spirits think will be most beneficial. The spirits don't give guidance you can't follow, such as winds that lead somewhere you can't reach, nor do they give advice that will help their causes at the expense of your own. If you've upset all the spirits of air, they don't mislead you but do refuse to guide you.</p>\n<ul>\n<li><strong>Guiding Gale</strong> (detection) A noticeable wind flows continuously toward a destination the spirits think will be valuable for you to find. Though you can't ask for a specific destination, the spirits understand your current circumstances and urgent priorities. They won't lead you to a location you're already aware of or can currently see, unless this might lead you to a fruitful destination you've already dismissed as an option. The spell has a duration of 8 hours or until you reach the destination, whichever comes first. When you arrive, the winds swirl in playful circles and then disperse to make it clear you're in the right place.</li>\n<li><strong>Voice of the Sky</strong> (auditory, linguistic, prediction) A voice on the wind, clearly audible to you, gives you advice on a course of action that holds positive potential for you. This advice is rarely more than two or three sentences long, typically spoken in Sussuran if you understand it, and Common if not. If you can't hear, the spirits blow small objects around to mimic written words or sign language. If following the advice poses great danger, the spirits typically note this risk but rarely go into detail. The advice is instant, so the spell doesn't have a duration.</li>\n</ul>",
-  "_desc_ko": "<p>공기의 정령들에게 물음을 던지고, 길을 찾도록 바람에 실어 신호를 보내 달라고 간청합니다. 공기 원소나 아네모이, 심지어 공기의 군주들이 직접 이끌어 줄 수도 있습니다. 인도는 지혜로운 말이나 도움이 될 목적지로 데려가는 살랑이는 바람 가운데 정령들이 가장 이롭다고 여기는 쪽으로 옵니다. 정령들은 닿을 수 없는 곳으로 이끄는 바람처럼 따를 수 없는 인도는 하지 않으며, 당신을 희생시켜 자기들의 뜻을 이루려는 조언도 하지 않습니다. 공기의 원소를 모두 화나게 했다면, 거짓으로 이끌지는 않지만 인도하기를 거절합니다.</p>\n<ul>\n<li><strong>이끄는 강풍</strong> (탐지) 정령들이 당신이 찾으면 좋겠다고 여기는 목적지를 향해, 뚜렷이 느껴지는 바람이 끊임없이 붑니다. 특정한 목적지를 부탁할 수는 없지만, 정령들은 당신의 지금 처지와 급한 일을 헤아립니다. 이미 알거나 지금 보이는 곳으로는 이끌지 않지만, 가능성이 없다고 제쳐 둔 곳이 사실은 보람 있는 목적지일 때는 예외입니다. 주문의 지속 시간은 8시간 또는 목적지에 이를 때까지 가운데 먼저 오는 쪽입니다. 도착하면 바람이 장난스럽게 맴돌다 흩어져 제대로 왔음을 알려 줍니다.</li>\n<li><strong>하늘의 목소리</strong> (청각, 언어, 예측) 당신에게 또렷이 들리는 바람 속의 목소리가, 좋은 결과를 기대할 만한 행동을 조언해 줍니다. 조언은 두세 문장을 넘는 일이 드물며, 당신이 수수란을 이해한다면 보통 수수란으로, 아니면 공용어로 말합니다. 당신이 들을 수 없다면 정령들이 작은 물체를 날려 글씨나 수어를 흉내 냅니다. 조언을 따르는 일이 몹시 위험하다면 정령들은 보통 그 위험을 일러 주지만, 자세히 말하는 일은 드뭅니다. 조언은 즉시 전해지므로 주문에는 지속 시간이 없습니다.</li>\n</ul>"
+  "_desc_ko": "<p>공기의 정령들에게 물음을 던지고, 길을 찾도록 바람에 실어 신호를 보내 달라고 간청합니다. 공기 원소나 아네모이, 심지어 공기의 군주들이 직접 이끌어 줄 수도 있습니다. 인도는 지혜로운 말이나 도움이 될 목적지로 데려가는 살랑이는 바람 가운데 정령들이 가장 이롭다고 여기는 쪽으로 옵니다. 정령들은 닿을 수 없는 곳으로 이끄는 바람처럼 따를 수 없는 인도는 하지 않으며, 당신을 희생시켜 자기들의 뜻을 이루려는 조언도 하지 않습니다. 공기의 원소 모두를 화나게 했다면, 거짓으로 이끌지는 않지만 인도하기를 거절합니다.</p>\n<ul>\n<li><strong>이끄는 강풍</strong> (탐지) 정령들이 당신이 찾으면 좋겠다고 여기는 목적지를 향해, 뚜렷이 느껴지는 바람이 끊임없이 붑니다. 특정한 목적지를 부탁할 수는 없지만, 정령들은 당신의 지금 처지와 급한 일을 헤아립니다. 이미 알거나 지금 보이는 곳으로는 이끌지 않지만, 가능성이 없다고 제쳐 둔 곳이 사실은 보람 있는 목적지일 때는 예외입니다. 주문의 지속 시간은 8시간 또는 목적지에 이를 때까지 가운데 먼저 오는 쪽입니다. 도착하면 바람이 장난스럽게 맴돌다 흩어져 제대로 왔음을 알려 줍니다.</li>\n<li><strong>하늘의 목소리</strong> (청각, 언어, 예측) 당신에게 또렷이 들리는 바람 속의 목소리가, 좋은 결과를 기대할 만한 행동을 조언해 줍니다. 조언은 두세 문장을 넘는 일이 드물며, 당신이 수수란을 이해한다면 보통 수수란으로, 아니면 공용어로 말합니다. 당신이 들을 수 없다면 정령들이 작은 물체를 날려 글씨나 수어를 흉내 냅니다. 조언을 따르는 일이 몹시 위험하다면 정령들은 보통 그 위험을 일러 주지만, 자세히 말하는 일은 드뭅니다. 조언은 즉시 전해지므로 주문에는 지속 시간이 없습니다.</li>\n</ul>"
  },
  {
   "_id": "4ddJSjC9Zz5DX0oG",
@@ -13583,9 +13583,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Swarmsense",
-  "name_ko": "군집 감지",
+  "name_ko": "벌레 떼 감각",
   "_desc_en": "<p>You extend your senses through a multitude of crawling and flying creatures. You create a crawling swarm in your square. You can hear through the swarm as if using your normal auditory senses. When you Cast this Spell and the first time you Sustain it each round, you can move the swarm 10 feet along the ground in any direction. The swarm has AC 15 and a +0 bonus to its saves. Any damage dealt to the swarm destroys it and ends the spell.</p><hr /><p><strong>Heightened (3rd)</strong> The swarm has a climb Speed of 10 feet.</p>\n<p><strong>Heightened (5th)</strong> The swarm has a fly Speed of 10 feet. You can see through the swarm using your visual senses.</p>\n<p><strong>Heightened (7th)</strong> The swarm gains a 10-foot status bonus to its Speeds.</p>",
-  "_desc_ko": "<p>당신은 다수의 기어다니고 날아다니는 크리처를 통해 자신의 감각을 확장합니다. 당신은 자신이 있는 칸에 기어다니는 군집을 만들어냅니다. 당신은 마치 자신의 평소 청각을 쓰듯 그 군집을 통해 들을 수 있습니다. 이 주문을 시전할 때, 그리고 매 라운드 처음으로 이를 유지할 때, 당신은 군집을 지면을 따라 어느 방향으로든 10피트 이동시킬 수 있습니다. 군집의 AC는 15이고 내성에 +0 보너스를 받습니다. 군집에 어떤 피해든 가해지면 군집은 파괴되고 주문이 종료됩니다.</p><hr /><p><strong>고양 (3랭크)</strong> 군집은 10피트의 등반 속도를 얻습니다.</p>\n<p><strong>고양 (5랭크)</strong> 군집은 10피트의 비행 속도를 얻습니다. 당신은 자신의 시각을 사용해 군집을 통해 볼 수 있습니다.</p>\n<p><strong>고양 (7랭크)</strong> 군집은 자신의 속도에 10피트 상태 보너스를 얻습니다.</p>"
+  "_desc_ko": "<p>기어다니고 날아다니는 수많은 크리처에게로 감각을 뻗습니다. 당신의 칸에 기어다니는 군집을 만들고, 평소의 청각을 쓰듯 그 군집을 통해 들을 수 있습니다. 이 주문을 시전할 때와 라운드마다 처음으로 유지할 때, 군집을 땅을 따라 원하는 방향으로 10피트 움직일 수 있습니다. 군집은 AC 15이고 내성 굴림 보너스는 +0입니다. 군집이 피해를 조금이라도 받으면 파괴되고 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 군집이 10피트 등반 이동 속도를 지닙니다.</p>\n<p><strong>고양 (5랭크)</strong> 군집이 10피트 비행 이동 속도를 지닙니다. 당신의 시각으로 군집을 통해 볼 수도 있습니다.</p>\n<p><strong>고양 (7랭크)</strong> 군집이 이동 속도에 10피트 상태 보너스를 얻습니다.</p>"
  },
  {
   "_id": "5xf9wK9xyAeGFPw7",
@@ -14415,9 +14415,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Lift Nature's Caul",
-  "name_ko": "자연의 막 떼기",
+  "name_ko": "자연의 막 걷기",
   "_desc_en": "<p>With a wave of the hand, you cause all creatures in the area to see the world around them as if a gauzy film had been lifted away to expose the truth that lies below their perceived reality. Natural features they can see grow twisted and horrendous, structures appear distorted and ruined, and objects seem warped and alien. This alternate vision fades quickly, but the glimpse beyond the natural world lingers for the spell's duration.</p>\n<p>Aberrations or worshippers of Outer Gods or Great Old Ones are bolstered by this vision of warped reality and gain a +1 status bonus to Will saving throws and attack rolls for 1 minute, while all other creatures must attempt a Will saving throw.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.ihv1azg80N3kj7Vo]{Spell Effect: Lift Nature's Caul (Bonus)}</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and temporarily immune for 1 hour.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for 1 minute and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Critical Failure</strong> The creature is stupefied 1 for 1 minute and @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}. It can't reduce the value of its frightened condition below 1 as long as it remains stupefied by this spell.</p><hr /><p><strong>Heightened (+2)</strong> The area increases by 5 feet.</p>",
-  "_desc_ko": "<p>손을 한 번 흔들어, 구역 내의 모든 크리처가 마치 얇은 막이 벗겨져 그들이 인식하던 현실 아래에 놓인 진실이 드러나듯 주변 세계를 보게 만듭니다. 그들이 볼 수 있는 자연물은 뒤틀리고 끔찍하게 변하고, 구조물은 일그러지고 폐허가 된 것처럼 보이며, 사물은 뒤틀리고 이질적으로 보입니다. 이 다른 시야는 빠르게 사라지지만, 자연계 너머를 엿본 잔상은 주문의 지속시간 동안 남습니다.</p>\n<p>이변종이나 외신 또는 위대한 옛 존재의 숭배자는 이 뒤틀린 현실의 환영에 고무되어 1분 동안 의지 내성과 명중 굴림에 +1 상태 보너스를 얻는 반면, 다른 모든 크리처는 의지 내성을 시도해야 합니다.</p>\n<hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적 면역을 얻습니다.</p>\n<p><strong>성공</strong> 크리처는 @link[conditions.sickened]{1}을 얻습니다.</p>\n<p><strong>실패</strong> 크리처는 1분 동안 @link[conditions.stupefied]{1}이 되고 @link[conditions.frightened]{1}이 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 1분 동안 현기증 1이 되고 @link[conditions.frightened]{2}가 됩니다. 이 주문으로 현기증 상태인 한, 공포 상태의 수치를 1 아래로 줄일 수 없습니다.</p><hr /><p><strong>고양 (+2)</strong> 구역이 5피트 증가합니다.</p>"
+  "_desc_ko": "<p>손을 한 번 저어 범위 안의 모든 크리처의 눈앞에서 얇은 막을 걷어 냅니다. 이들은 자신이 보던 현실 아래에 놓인 진실을 보게 됩니다. 눈에 보이는 자연물은 뒤틀리고 끔찍해지고, 건물은 일그러져 폐허처럼 보이며, 물체는 휘어지고 낯설어 보입니다. 이 다른 광경은 금세 사라지지만, 자연 세계 너머를 엿본 기억은 주문이 지속되는 동안 남습니다.</p>\n<p>기형체와 외신이나 위대한 옛것을 섬기는 이는 뒤틀린 현실의 광경에 힘을 얻어, 1분 동안 의지 내성 굴림과 명중 굴림에 +1 상태 보너스를 얻습니다. 다른 모든 크리처는 의지 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 @link[conditions.sickened]{메스꺼움 1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 1분 동안 @link[conditions.stupefied]{현기증 1} 상태가 되고, @link[conditions.frightened]{공포 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 1분 동안 현기증 1 상태가 되고, @link[conditions.frightened]{공포 2} 상태가 됩니다. 이 주문으로 현기증 상태인 동안에는 공포 값을 1보다 낮출 수 없습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 범위가 5피트 늘어납니다.</p>"
  },
  {
   "_id": "6Ot4N22t5tPD51BO",
@@ -15469,9 +15469,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Foul Miasma",
-  "name_ko": "부패한 악취",
+  "name_ko": "역한 독기",
   "_desc_en": "<p>You multiply the disease within a creature, drawing it into an infectious mist outside their body where it can spread to other creatures. The target must attempt a Will save. If the target is willing, it can choose to take the effects of critical failure.</p><hr /><p><strong>Critical Success</strong> The target receives the benefit of a successful save against the lowest-level disease affecting it.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> One randomly chosen disease affecting the target fills the air in a @Template[type:emanation|distance:15] centered on the target. For the spell's duration, any creature that enters or ends its turn within the area is exposed to that disease.</p>\n<p><strong>Critical Failure</strong> As failure, except the miasma contains all the diseases affecting the target.</p>",
-  "_desc_ko": "<p>당신은 크리처 내부의 질병을 증식시켜, 그것을 몸 밖의 감염성 안개로 끌어내어 다른 크리처에게 퍼질 수 있게 합니다. 대상은 의지 내성을 시도해야 합니다. 대상이 자원한다면 대실패의 효과를 받는 것을 선택할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 자신에게 영향을 미치는 질병 중 가장 낮은 레벨의 질병에 대한 내성 성공의 이점을 받습니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상에게 영향을 미치는 질병 중 무작위로 선택된 하나가 대상을 중심으로 한 15피트 발산 범위의 공기를 채웁니다. 주문의 지속 시간 동안, 그 범위에 들어오거나 그 안에서 턴을 마치는 모든 크리처는 해당 질병에 노출됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 악취가 대상에게 영향을 미치는 모든 질병을 담고 있습니다.</p>",
+  "_desc_ko": "<p>크리처 몸속의 질병을 불려, 몸 밖의 전염성 안개로 끌어내 다른 크리처에게 퍼지게 합니다. 대상은 의지 내성을 굴려야 합니다. 동의하는 대상은 대실패의 효과를 받기로 고를 수 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 자신이 앓는 질병 가운데 레벨이 가장 낮은 것에 대해 내성에 성공한 이득을 얻습니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상이 앓는 질병 가운데 무작위로 정한 하나가 대상을 중심으로 한 15피트 발산의 공기를 채웁니다. 주문이 지속되는 동안, 범위에 들어오거나 범위 안에서 턴을 끝낸 크리처는 그 질병에 노출됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 독기에 대상이 앓는 질병이 모두 담깁니다.</p>",
   "_target_ko": "질병에 걸린 크리처 1명"
  },
  {
@@ -16092,9 +16092,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Parch",
-  "name_ko": "메마름",
+  "name_ko": "바싹 말리기",
   "_desc_en": "<p>Dry winds dehydrate a creature. The target must attempt a Fortitude save; if used on a creature that has the water trait or a creature made primarily of liquid (such as many oozes), the creature uses the outcome for one degree of success worse than the result. Creatures whose bodies contain no significant moisture (such as earth elementals) are immune to parch.</p>\n<p>If a creature affected by parch drinks a liquid, such as a swig of water or a potion, the spell ends. Affected creatures that have the water trait or are made primarily of liquid, as well as affected creatures that can't drink, can end the effect as a two-action activity, which has the concentrate trait.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes a –1 status penalty to its checks and DCs for 1 round.</p>\n<p><strong>Failure</strong> The target takes a –1 status penalty to its checks and DCs for 1 minute.</p>\n<p><strong>Critical Failure</strong> The target takes a –2 status penalty to its checks and DCs for 1 minute and is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} as long as it has this penalty.</p><hr /><p><strong>Heightened (4th)</strong> You can target up to 4 creatures.</p>",
-  "_desc_ko": "<p>메마른 바람이 크리처를 탈수시킵니다. 대상은 인내 내성을 시도해야 합니다. 물 특성을 지녔거나 주로 액체로 이루어진 크리처(다수의 우즈 등)에게 사용할 경우, 그 크리처는 결과보다 한 단계 나쁜 성공 등급을 적용합니다. 몸에 유의미한 수분이 없는 크리처(대지 원소 등)는 메마름에 면역입니다.</p>\n<p>메마름의 영향을 받은 크리처가 물 한 모금이나 물약 같은 액체를 마시면 주문이 종료됩니다. 물 특성을 지녔거나 주로 액체로 이루어진 대상, 그리고 마실 수 없는 대상은 정신집중 특성을 지닌 2행동 활동으로 효과를 끝낼 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 자신의 판정과 DC에 –1 상태 페널티를 받습니다.</p>\n<p><strong>실패</strong> 대상은 1분 동안 자신의 판정과 DC에 –1 상태 페널티를 받습니다.</p>\n<p><strong>대실패</strong> 대상은 1분 동안 자신의 판정과 DC에 –2 상태 페널티를 받으며, 이 페널티를 받는 동안 @link[conditions.dazzled] 상태가 됩니다.</p><hr /><p><strong>고양 (4랭크)</strong> 최대 4명의 크리처를 대상으로 삼을 수 있습니다.</p>",
+  "_desc_ko": "<p>메마른 바람으로 크리처의 수분을 빼앗습니다. 대상은 인내 내성을 굴려야 합니다. 물 특성이 있거나 주로 액체로 이루어진 크리처(여러 우즈 등)는 결과보다 한 단계 나쁜 성공 단계를 씁니다. 몸에 이렇다 할 수분이 없는 크리처(땅 원소 등)는 바싹 말리기에 면역입니다.</p>\n<p>바싹 말리기의 영향을 받은 크리처가 물 한 모금이나 물약 같은 액체를 마시면 주문이 끝납니다. 영향을 받은 크리처가 물 특성이 있거나 주로 액체로 이루어져 있거나 무언가를 마실 수 없다면, 집중 특성이 있는 행동 2개짜리 활동으로 효과를 끝낼 수 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 판정과 DC에 -1 상태 페널티를 받습니다.</p>\n<p><strong>실패</strong> 대상은 1분 동안 판정과 DC에 -1 상태 페널티를 받습니다.</p>\n<p><strong>대실패</strong> 대상은 1분 동안 판정과 DC에 -2 상태 페널티를 받고, 이 페널티를 받는 동안 @link[conditions.dazzled]{눈부심} 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 크리처를 4명까지 대상으로 삼을 수 있습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -17190,9 +17190,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Withering Grasp",
-  "name_ko": "시들게 하는 손길",
+  "name_ko": "시들게 하는 손아귀",
   "_desc_en": "<p>Your touch rots organic material and decays objects. Make a spell attack against the target's AC. Your touch deals 1d12 void damage plus 1d4 persistent void damage. If a creature uses an item to block withering grasp, such as with the Shield Block reaction, the item is automatically affected, but the creature doesn't take damage (even if there is damage left over after the shield's Hardness). Unlike normal void damage, the void damage from withering grasp damages objects, constructs, and the like by eroding away their substance.</p><hr /><p><strong>Critical Success</strong> Your touch deals double damage (both initial and persistent). If you target an object, lower its Hardness by 4 for 1 minute.</p>\n<p><strong>Success</strong> Your touch deals full damage. If you target an object, lower its Hardness by 2 for 1 minute.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d12 and the persistent damage increases by 1. If you target an object, lower its Hardness by an additional 1 point on both a success and a critical success.</p>",
-  "_desc_ko": "<p>당신의 손길은 유기물을 썩게 하고 물체를 부패시킵니다. 대상의 AC를 상대로 주문 공격을 합니다. 당신의 손길은 1d12 공허 피해와 1d4 지속 공허 피해를 입힙니다. 만약 크리처가 방패 막기 반응 등으로 아이템을 사용하여 시들게 하는 손길을 막는다면, 그 아이템은 자동으로 영향을 받지만 크리처는 피해를 입지 않습니다(방패의 경도를 초과하는 피해가 남아 있더라도 마찬가지입니다). 일반적인 공허 피해와 달리, 시들게 하는 손길의 공허 피해는 물체, 구조물 등의 실체를 침식하여 피해를 입힙니다.</p><hr /><p><strong>대성공</strong> 당신의 손길이 두 배의 피해를 입힙니다(초기 피해와 지속 피해 모두). 물체를 대상으로 삼았다면, 1분 동안 그 경도를 4만큼 낮춥니다.</p>\n<p><strong>성공</strong> 당신의 손길이 온전한 피해를 입힙니다. 물체를 대상으로 삼았다면, 1분 동안 그 경도를 2만큼 낮춥니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d12만큼 증가하고 지속 피해가 1만큼 증가합니다. 물체를 대상으로 삼았다면, 성공과 대성공 모두에서 경도를 추가로 1점 더 낮춥니다.</p>",
+  "_desc_ko": "<p>손길로 유기물을 썩히고 물체를 삭게 합니다. 대상의 AC에 대해 주문 명중 굴림을 합니다. 손길은 공허 피해 1d12와 지속 공허 피해 1d4를 줍니다. 크리처가 방패 막기 반응처럼 아이템으로 시들게 하는 손아귀를 막으면, 그 아이템이 자동으로 영향을 받고 크리처는 피해를 받지 않습니다(방패의 경도를 넘어서 남은 피해가 있어도 마찬가지입니다). 평범한 공허 피해와 달리, 시들게 하는 손아귀의 공허 피해는 물체와 구조체 같은 것도 그 물질을 삭여 피해를 줍니다.</p>\n<hr />\n<p><strong>대성공</strong> 손길이 최초 피해와 지속 피해를 모두 두 배로 줍니다. 물체를 대상으로 했다면 1분 동안 그 경도를 4 낮춥니다.</p>\n<p><strong>성공</strong> 손길이 피해를 모두 줍니다. 물체를 대상으로 했다면 1분 동안 그 경도를 2 낮춥니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d12, 지속 피해가 1 늘어납니다. 물체를 대상으로 했다면 성공하든 대성공하든 경도를 1 더 낮춥니다.</p>",
   "_target_ko": "크리처 1명이나 물체 1개"
  },
  {
@@ -23950,7 +23950,7 @@
   "name_en": "Swear Oath",
   "name_ko": "맹세",
   "_desc_en": "<p>You loudly and firmly state a course of action that you swear to fulfill. When you Cast this Spell, Ready a single action or free action you can use. If the action is in line with your personal edicts or the edicts presented by your religion, you can Cast this Spell as a single action.</p>\n<p>If the trigger you designate occurs and you can use the chosen action as a reaction, you gain a +1 status bonus to any attack roll or skill check required. If the trigger you designate doesn't occur, you can Sustain the spell on your next turn to regain the Focus Point spent for this spell.</p><hr /><p><strong>Heightened (5th)</strong> The status bonus is +2.</p>\n<p><strong>Heightened (9th)</strong> The status bonus is +3.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.GcEFca6I8f5Y06z7]{Spell Effect: Swear Oath}</p>",
-  "_desc_ko": "<p>당신은 반드시 이행하겠다고 맹세하는 행동 방침을 크고 단호하게 선언합니다. 이 주문을 시전할 때, 당신이 사용할 수 있는 단일 행동 또는 자유 행동 하나를 대기합니다. 그 행동이 당신의 개인적 신조 또는 당신의 종교가 제시하는 신조에 부합한다면, 당신은 이 주문을 단일 행동으로 시전할 수 있습니다.</p>\n<p>당신이 지정한 발동 조건이 발생하고 선택한 행동을 반응으로 사용할 수 있다면, 당신은 필요한 모든 명중 굴림 또는 기술 판정에 +1 상태 보너스를 얻습니다. 당신이 지정한 발동 조건이 발생하지 않으면, 당신은 다음 턴에 이 주문을 유지하여 이 주문에 소모한 집중 점수를 되찾을 수 있습니다.</p><hr /><p><strong>고양 (5랭크)</strong> 상태 보너스가 +2가 됩니다.</p>\n<p><strong>고양 (9랭크)</strong> 상태 보너스가 +3이 됩니다.</p>\n"
+  "_desc_ko": "<p>반드시 해내겠다고 맹세하는 일을 크고 굳은 목소리로 밝힙니다. 이 주문을 시전할 때, 당신이 쓸 수 있는 단일 행동이나 자유 행동 하나를 준비합니다. 그 행동이 당신의 개인 율법이나 섬기는 종교의 율법에 맞는다면 이 주문을 단일 행동으로 시전할 수 있습니다.</p>\n<p>정해 둔 발동 조건이 일어나 고른 행동을 반응으로 쓸 수 있으면, 그 행동에 필요한 명중 굴림이나 기술 판정에 +1 상태 보너스를 얻습니다. 발동 조건이 일어나지 않으면, 다음 턴에 이 주문을 유지해 주문에 쓴 집중 점수를 되찾을 수 있습니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 상태 보너스가 +2가 됩니다.</p>\n<p><strong>고양 (9랭크)</strong> 상태 보너스가 +3이 됩니다.</p>\n"
  },
  {
   "_id": "Aap7nGpC7neTWm78",
@@ -24109,9 +24109,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Malediction",
-  "name_ko": "저주",
+  "name_ko": "악담",
   "_desc_en": "<p>You incite distress in the minds of your enemies, making it more difficult for them to defend themselves. Enemies in the area must succeed at a Will save or take a –1 status penalty to AC as long as they're in the area.</p>\n<p>Once per round on subsequent turns, you can Sustain the spell to increase the emanation's radius by 10 feet and force enemies in the area that weren't yet affected to attempt a saving throw.</p>\n<p>Malediction can counteract benediction.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.1jX8W0eyMPJ0MFKY]{Spell Effect: Malediction}</p>",
-  "_desc_ko": "<p>당신은 적들의 정신에 고통을 불러일으켜, 그들이 스스로를 방어하기 더 어렵게 만듭니다. 해당 영역 안의 적들은 의지 내성에 성공하지 못하면 그 영역 안에 있는 동안 AC에 -1 상태 페널티를 받습니다.</p>\n<p>이후 턴마다 라운드당 한 번, 당신은 이 주문을 유지하여 발산의 반경을 10피트 늘리고 아직 영향을 받지 않은 영역 내 적들에게 내성 굴림을 시도하도록 강제할 수 있습니다.</p>\n<p>저주는 축원을 상쇄할 수 있습니다.</p>\n"
+  "_desc_ko": "<p>적들의 마음에 괴로움을 일으켜 몸을 지키기 어렵게 합니다. 범위 안의 적은 의지 내성에 성공하지 못하면 범위 안에 있는 동안 AC에 -1 상태 페널티를 받습니다.</p>\n<p>이후 턴마다 라운드당 한 번, 이 주문을 유지해 발산의 반지름을 10피트 늘리고, 아직 영향을 받지 않은 범위 안의 적에게 내성을 굴리게 할 수 있습니다.</p>\n<p>악담은 축원을 상쇄할 수 있습니다.</p>\n"
  },
  {
   "_id": "AfOpnnwdZwHi2Tnc",
@@ -26209,9 +26209,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Buzzing Bites",
-  "name_ko": "윙윙거리는 물기",
+  "name_ko": "앵앵대는 물기",
   "_desc_en": "<p>You evoke buzzing and crawling insects to climb onto a foe's body and bite, dealing 1d4 piercing damage and potentially sickening the foe, depending on its Fortitude save. Once this spell ends, the target becomes temporarily immune for 1 minute.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage.</p>\n<p><strong>Failure</strong> The target takes full damage.</p>\n<p><strong>Critical Failure</strong> The target takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1} by the crawling insects. The sickened value can't be reduced below 1 while the spell is active.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>",
-  "_desc_ko": "<p>윙윙거리며 기어다니는 곤충들을 불러내 적의 몸에 기어올라 물게 하여, 1d4 관통 피해를 입히고 대상의 인내 내성에 따라 대상을 구역질나게 만들 수 있습니다. 이 주문이 종료되면 대상은 1분 동안 일시적으로 면역이 됩니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 피해의 절반을 받습니다.</p>\n<p><strong>실패</strong> 대상은 피해 전부를 받습니다.</p>\n<p><strong>대실패</strong> 대상은 피해의 두 배를 받고 기어다니는 곤충들로 인해 @link[conditions.sickened]{1} 상태가 됩니다. 이 주문이 활성화되어 있는 동안에는 메스꺼움 수치를 1 미만으로 낮출 수 없습니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d4만큼 증가합니다.</p>",
+  "_desc_ko": "<p>앵앵대며 기어다니는 벌레를 불러내 적의 몸에 기어올라 물게 합니다. 관통 피해 1d4를 주고, 적의 인내 내성에 따라 메스꺼움을 일으킬 수도 있습니다. 이 주문이 끝나면 대상은 1분 동안 일시적으로 면역이 됩니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 대상은 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 대상은 피해를 두 배로 받고, 기어다니는 벌레 때문에 @link[conditions.sickened]{메스꺼움 1} 상태가 됩니다. 주문이 이어지는 동안에는 메스꺼움 값을 1보다 낮출 수 없습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -27903,9 +27903,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Purging Toxins",
-  "name_ko": "독소 정화",
+  "name_ko": "독소 몰아내기",
   "_desc_en": "<p>In the right dose, a scourge can become a cure. Deal poison damage equal to the spell's rank to the target, then attempt a counteract check against one disease or poison afflicting the target. The target is then temporarily immune for 24 hours. If the target is immune to poison, this spell has no effect.</p><hr /><p><strong>Heightened (5th)</strong> You can attempt counteract checks against any number of poisons or diseases afflicting the target.</p>",
-  "_desc_ko": "<p>적정한 용량이라면, 재앙도 치료제가 될 수 있습니다. 대상에게 주문 랭크와 같은 만큼의 독 피해를 입힌 다음, 대상을 괴롭히는 질병이나 독 하나에 대해 상쇄 판정을 시도합니다. 그 후 대상은 24시간 동안 일시적으로 면역이 됩니다. 대상이 독에 면역이라면, 이 주문은 아무런 효과가 없습니다.</p><hr /><p><strong>고양 (5랭크)</strong> 대상을 괴롭히는 독이나 질병을 개수에 관계없이 모두에 대해 상쇄 판정을 시도할 수 있습니다.</p>",
+  "_desc_ko": "<p>알맞은 양이면 재앙도 약이 됩니다. 대상에게 주문의 랭크만큼 독성 피해를 준 다음, 대상이 앓는 질병이나 독 하나에 대해 상쇄 판정을 시도합니다. 그 뒤 대상은 24시간 동안 일시적으로 면역이 됩니다. 대상이 독에 면역이라면 이 주문은 효과가 없습니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 대상이 앓는 독이나 질병 몇 개에 대해서든 상쇄 판정을 시도할 수 있습니다.</p>",
   "_target_ko": "동의한 크리처 1명"
  },
  {
@@ -31360,7 +31360,7 @@
   "name_en": "Wall of Shadow",
   "name_ko": "그림자 벽",
   "_desc_en": "<p>You form a wall of pure darkness in a straight line up to 60 feet long and 10 feet high. You must create the wall in an unbroken open space so its edges don't pass through any creatures or objects, or the spell is lost. The wall stands vertically and, if you wish, can be of a shorter length or height. The wall prevents light from passing through and appears as a sheet of pure darkness to creatures observing it.</p>\n<p>Creatures without darkvision or those unable to see through darkness can't see creatures on the other side of the wall. The wall is too thin for creatures to @UUID[Compendium.pf2e.actionspf2e.Item.XMcnh4cSI32tljXa]{Hide} in the darkness itself, but creatures can Hide from creatures on the other side of the wall as normal.</p><hr /><p><strong>Heightened (5th)</strong> Creatures with darkvision (but not greater darkvision) can barely see through the wall. They treat targets seen through the wall as @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed}.</p>\n<p><strong>Heightened (7th)</strong> Creatures with greater darkvision can barely see through the darkness. They treat targets seen through the wall as concealed. All other creatures are unable to see through the darkness at all.</p>",
-  "_desc_ko": "<p>당신은 최대 60피트 길이에 10피트 높이의 직선 형태로 순수한 어둠의 벽을 만듭니다. 벽의 가장자리가 어떤 존재나 물체도 관통하지 않도록 끊김 없이 트인 공간에 벽을 만들어야 하며, 그러지 못하면 주문이 소실됩니다. 벽은 수직으로 서며, 원한다면 더 짧은 길이나 낮은 높이로 만들 수도 있습니다. 벽은 빛이 통과하지 못하게 막으며, 그것을 관찰하는 존재에게는 순수한 어둠의 장막처럼 보입니다.</p>\n<p>암시야가 없거나 어둠 너머를 볼 수 없는 존재는 벽 반대편의 존재를 볼 수 없습니다. 벽은 너무 얇아서 그 어둠 자체 안에 @link[actions.hide]할 수는 없으나, 벽 반대편의 존재로부터는 평소처럼 은신할 수 있습니다.</p><hr /><p><strong>고양 (5랭크)</strong> 암시야를 지닌 존재(단, 상급 암시야는 제외)는 벽 너머를 간신히 볼 수 있습니다. 이들은 벽 너머로 보이는 대상을 @link[conditions.concealed] 상태로 취급합니다.</p>\n<p><strong>고양 (7랭크)</strong> 상급 암시야를 지닌 존재는 어둠 너머를 간신히 볼 수 있습니다. 이들은 벽 너머로 보이는 대상을 은폐 상태로 취급합니다. 그 밖의 모든 존재는 어둠 너머를 전혀 볼 수 없습니다.</p>"
+  "_desc_ko": "<p>길이 60피트, 높이 10피트까지의 곧은 선으로 순수한 어둠의 벽을 세웁니다. 벽은 끊기지 않은 빈 공간에 세워 그 가장자리가 크리처나 물체를 지나지 않아야 하며, 그러지 못하면 주문을 잃습니다. 벽은 수직으로 서고, 원한다면 길이나 높이를 더 짧게 할 수 있습니다. 벽은 빛이 지나지 못하게 막으며, 보는 이에게는 순수한 어둠의 장막처럼 보입니다.</p>\n<p>암시야가 없거나 어둠을 꿰뚫어 볼 수 없는 크리처는 벽 너머의 크리처를 볼 수 없습니다. 벽은 너무 얇아 그 어둠 자체에 @link[actions.hide]{숨기}를 할 수는 없지만, 벽 너머에 있는 크리처에게서는 평소처럼 숨을 수 있습니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 암시야가 있는(그러나 상급 암시야는 없는) 크리처는 벽 너머를 간신히 볼 수 있습니다. 벽을 통해 보는 대상을 @link[conditions.concealed]{은폐} 상태로 칩니다.</p>\n<p><strong>고양 (7랭크)</strong> 상급 암시야가 있는 크리처는 어둠 너머를 간신히 볼 수 있습니다. 벽을 통해 보는 대상을 은폐 상태로 칩니다. 다른 모든 크리처는 어둠 너머를 전혀 볼 수 없습니다.</p>"
  },
  {
   "_id": "DeNz6eAUlE0IE9U3",
@@ -31440,9 +31440,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Winter Bolt",
-  "name_ko": "겨울의 화살",
+  "name_ko": "겨울 화살",
   "_desc_en": "<p>You fling a hollow icicle filled with winter's wrath. Make a spell attack against the target's AC. The bolt deals 1d8 piercing damage and lodges in the target. At the end of the target's next turn, the bolt shatters, releasing a whirl of snow and ice that deals @Damage[(@item.rank)d12[cold]|options:area-damage] damage to the target and all adjacent creatures. The bolt can be removed with an Interact action, which causes it to melt harmlessly without detonating.</p><hr /><p><strong>Critical Success</strong> The initial bolt deals full damage and is especially well anchored, taking 2 Interact actions to remove. The bolt's explosion deals double damage.</p>\n<p><strong>Success</strong> The bolt and its explosion deal full damage.</p><hr /><p><strong>Heightened (+1)</strong> The bolt's initial damage increases by 1d8 and the explosion damage increases by 1d12.</p>",
-  "_desc_ko": "<p>당신은 겨울의 분노가 담긴 속이 빈 고드름을 내던집니다. 대상의 AC를 상대로 주문 공격을 합니다. 이 화살은 1d8 관통 피해를 입히고 대상에게 박힙니다. 대상의 다음 턴이 끝날 때, 화살이 산산이 부서지며 눈과 얼음의 소용돌이를 뿜어내어 대상과 인접한 모든 존재에게 냉기 피해를 입힙니다. 화살은 상호작용 행동으로 제거할 수 있으며, 이 경우 화살은 폭발하지 않고 무해하게 녹아버립니다.</p><hr /><p><strong>대성공</strong> 최초의 화살이 온전한 피해를 입히고 특히 단단히 박혀, 제거하는 데 상호작용 행동 2회가 필요합니다. 화살의 폭발은 두 배의 피해를 입힙니다.</p>\n<p><strong>성공</strong> 화살과 그 폭발이 온전한 피해를 입힙니다.</p><hr /><p><strong>고양 (+1)</strong> 화살의 최초 피해가 1d8 증가하고 폭발 피해가 1d12 증가합니다.</p>",
+  "_desc_ko": "<p>겨울의 분노로 가득 찬 속 빈 고드름을 던집니다. 대상의 AC에 대해 주문 명중 굴림을 합니다. 화살은 관통 피해 1d8을 주고 대상에게 박힙니다. 대상의 다음 턴이 끝날 때 화살이 산산이 부서지며 눈과 얼음의 회오리를 풀어, 대상과 인접한 모든 크리처에게 냉기 피해를 줍니다. 상호작용 행동으로 화살을 뽑을 수 있으며, 그러면 화살은 터지지 않고 해롭지 않게 녹습니다.</p>\n<hr />\n<p><strong>대성공</strong> 최초 화살이 피해를 모두 주고 유난히 깊이 박혀, 뽑으려면 상호작용 행동 2개가 듭니다. 화살의 폭발은 피해를 두 배로 줍니다.</p>\n<p><strong>성공</strong> 화살과 폭발이 피해를 모두 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화살의 최초 피해가 1d8, 폭발 피해가 1d12 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -31896,9 +31896,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Ulcerous Canker",
-  "name_ko": "궤양성 농양",
+  "name_ko": "썩어드는 종기",
   "_desc_en": "<p>Weeping sores open on the target as you expose it to decay, dealing 1d4 void damage and 1d4 poison damage plus @Damage[(2*ceil(@item.rank/2)-1)[bleed]] damage. The target must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half the initial damage and no persistent bleed damage.</p>\n<p><strong>Failure</strong> The target takes full damage.</p>\n<p><strong>Critical Failure</strong> The creature takes double initial damage and double persistent bleed damage.</p><hr /><p><strong>Heightened (+2)</strong> The void damage and poison damage each increase by 1d4, and the persistent bleed damage increases by 2.</p>",
-  "_desc_ko": "<p>당신이 대상을 부패에 노출시키자 진물이 흐르는 종기가 터져 나오며, 1d4 공허 피해와 1d4 독 피해에 더해 지속 출혈 피해(2 × 올림(주문 랭크 ÷ 2) − 1)를 입힙니다. 대상은 인내 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 초기 피해의 절반을 받고 지속 출혈 피해는 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 온전한 피해를 받습니다.</p>\n<p><strong>대실패</strong> 그 크리처는 초기 피해의 2배와 지속 출혈 피해의 2배를 받습니다.</p><hr /><p><strong>고양 (+2)</strong> 공허 피해와 독 피해가 각각 1d4씩 증가하고, 지속 출혈 피해가 2만큼 증가합니다.</p>",
+  "_desc_ko": "<p>대상을 부패에 노출해 진물 나는 종기를 터뜨립니다. 공허 피해 1d4와 독성 피해 1d4, 출혈 피해를 줍니다. 대상은 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 최초 피해를 절반만 받고 지속 출혈 피해는 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 최초 피해와 지속 출혈 피해를 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 공허 피해와 독성 피해가 각각 1d4, 지속 출혈 피해가 2 늘어납니다.</p>",
   "_target_ko": "살아 있는 크리처 1명"
  },
  {
@@ -33373,9 +33373,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Anticipate Peril",
-  "name_ko": "위험 예지",
+  "name_ko": "위험 예감",
   "_desc_en": "<p>You grant the target brief foresight. The target gains a +1 status bonus to its next initiative roll, after which the spell ends.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The status bonus increases by 1, to a maximum of +4 at 7th rank.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.4ag0OHKfjROmR4Pm]{Spell Effect: Anticipate Peril}</p>",
-  "_desc_ko": "<p>당신은 대상에게 잠깐의 예지력을 부여합니다. 대상은 다음 우선권 굴림에 +1 상태 보너스를 얻으며, 그 후 주문이 종료됩니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 상태 보너스가 1 증가하며, 7등급에서 최대 +4까지 증가합니다.</p>\n",
+  "_desc_ko": "<p>대상에게 앞일을 잠깐 내다보게 합니다. 대상은 다음 우선권 굴림에 +1 상태 보너스를 얻으며, 그 뒤 주문은 끝납니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 상태 보너스가 1 늘어납니다. 7랭크에서 최대 +4가 됩니다.</p>\n",
   "_target_ko": "크리처 1명"
  },
  {
@@ -35941,7 +35941,7 @@
   "name_en": "Roar of the Dragon",
   "name_ko": "드래곤의 포효",
   "_desc_en": "<p>You channel the might of dragons into your voice, letting out a roar that engenders respect in dragonkind but that instills fear in most other creatures. The impressive roar grants you a +2 circumstance bonus to Diplomacy checks for 10 minutes against dragons that were in the area at the time of casting.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.0s6YaL3IjqECmjab]{Spell Effect: Roar of the Dragon}</p>\n<p>Roar of the dragon affects non-dragon creatures with deep ties to dragonkind (such as a barbarian with the draconic instinct, a sorcerer with the draconic bloodline, or a member of a culture that reveres dragons) as if they had the dragon trait. The GM decides if a creature is aligned enough with dragonkind to be affected in this way. All enemies within the area other than dragons must attempt a Will save; to these enemies, roar of the dragon is a fear effect.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}.</p>\n<p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}.</p>\n<p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 3} and @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{Fleeing} for 1 round.</p>",
-  "_desc_ko": "<p>당신은 드래곤의 힘을 목소리에 실어, 드래곤족에게는 경외심을 불러일으키지만 대부분의 다른 크리처에게는 공포를 심어주는 포효를 내지릅니다. 이 인상적인 포효는 시전 당시 해당 지역에 있던 드래곤을 상대로 10분 동안 외교 판정에 +2 상황 보너스를 부여합니다.</p>\n<p>드래곤의 포효는 드래곤족과 깊은 유대를 가진 비-드래곤 크리처(예를 들어 용족 본능을 지닌 광전사, 용족 혈통을 지닌 마법사, 또는 드래곤을 숭배하는 문화의 구성원)을 드래곤 특성을 가진 것처럼 취급하여 영향을 미칩니다. 어떤 크리처가 이러한 방식으로 영향을 받을 만큼 드래곤족과 충분히 연관되어 있는지는 GM이 결정합니다. 드래곤을 제외하고 해당 지역 안의 모든 적은 의지 내성을 시도해야 합니다. 이 적들에게 드래곤의 포효는 공포 효과입니다.</p><hr /><p><strong>대성공</strong> 크리처가 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처가 @link[conditions.frightened]{1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처가 @link[conditions.frightened]{2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처가 @link[conditions.frightened]{3} 및 @link[conditions.fleeing] 상태가 1라운드 동안 됩니다.</p>"
+  "_desc_ko": "<p>드래곤의 힘을 목소리에 실어 포효합니다. 드래곤족에게는 존중을, 다른 대부분의 크리처에게는 공포를 불러일으킵니다. 이 당당한 포효 덕에, 시전할 때 범위 안에 있던 드래곤에게 하는 외교 판정에 10분 동안 +2 상황 보너스를 얻습니다.</p>\n<p>드래곤족과 깊은 인연이 있지만 드래곤은 아닌 크리처(드래곤 본능의 바바리안, 드래곤 혈통의 소서러, 드래곤을 숭상하는 문화의 구성원 등)는 드래곤 특성이 있는 것처럼 드래곤의 포효의 영향을 받습니다. 이렇게 영향을 받을 만큼 드래곤족과 가까운지는 GM이 정합니다. 범위 안의 적 가운데 드래곤이 아닌 이는 모두 의지 내성을 굴려야 합니다. 이 적들에게 드래곤의 포효는 공포 효과입니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 @link[conditions.frightened]{공포 1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.frightened]{공포 2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 @link[conditions.frightened]{공포 3} 상태가 되고, 1라운드 동안 @link[conditions.fleeing]{도주} 상태가 됩니다.</p>"
  },
  {
   "_id": "FTR8m4qrhYzTRyrD",
@@ -37400,9 +37400,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Adapt Self",
-  "name_ko": "적응",
+  "name_ko": "몸 적응",
   "_desc_en": "<p>You make subtle changes to your body to adapt to the situation. Choose one of the following options that applies to you.</p><ul><li><p>If you are in water, you gain a swim Speed equal to half your Speed.</p></li><li><p>If you are in water, you become able to breathe water.</p></li><li><p>If it's too dark for you to see, you gain darkvision.</p></li><li><p>If you are in an environment of severe heat or severe cold, you are protected from the effects of severe heat or severe cold, and the spell lasts 10 minutes.</p></li></ul><p>@UUID[Compendium.pf2e.spell-effects.Item.kTFIq6FOziSP2D3e]{Spell Effect: Adapt Self}</p>",
-  "_desc_ko": "<p>당신은 상황에 적응하기 위해 자신의 몸에 미묘한 변화를 줍니다. 당신에게 해당되는 다음 선택지 중 하나를 고르십시오.</p><ul><li><p>당신이 물속에 있다면, 당신은 자신의 이동속도의 절반에 해당하는 수영 이동속도를 얻습니다.</p></li><li><p>당신이 물속에 있다면, 당신은 물속에서 숨쉴 수 있게 됩니다.</p></li><li><p>당신이 볼 수 없을 만큼 어둡다면, 당신은 암시야를 얻습니다.</p></li><li><p>당신이 극심한 더위나 극심한 추위 환경에 있다면, 당신은 극심한 더위나 극심한 추위의 효과로부터 보호받으며, 이 주문은 10분간 지속됩니다.</p></li></ul>"
+  "_desc_ko": "<p>처한 환경에 맞추어 몸을 미묘하게 바꿉니다. 아래에서 지금 상황에 맞는 것을 하나 고르세요.</p>\n<ul>\n<li>물속에 있다면, 자신의 이동 속도의 절반과 같은 수영 이동 속도를 얻습니다.</li>\n<li>물속에 있다면, 물로 숨 쉴 수 있게 됩니다.</li>\n<li>너무 어두워 볼 수 없다면, 암시야를 얻습니다.</li>\n<li>혹서나 혹한의 환경에 있다면, 그 혹서나 혹한의 영향을 받지 않게 되며 주문은 10분 동안 지속됩니다.</li>\n</ul>\n"
  },
  {
   "_id": "GYD0XZ4t3tQq6shc",
@@ -38339,9 +38339,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Adaptive Ablation",
-  "name_ko": "적응적 절제",
+  "name_ko": "적응형 방호",
   "_desc_en": "<p><strong>Trigger</strong> You take acid, cold, electricity, fire, or sonic damage.</p><hr /><p>You shift yourself to adapt to the mystical wavelengths of the energy damage, protecting yourself from further harm. You gain resistance 5 to the triggering energy type; you gain this resistance after you take the triggering damage, so it applies only to future damage you take during the duration.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.6GAztnHuQSwAp1k1]{Spell Effect: Adaptive Ablation}</p><hr /><p><strong>Heightened (+2)</strong> The resistance increases by 5.</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 당신이 산성, 냉기, 전기, 화염, 또는 음파 피해를 입습니다.</p><hr /><p>당신은 그 에너지 피해의 신비로운 파장에 적응하도록 자신을 변화시켜, 추가적인 피해로부터 스스로를 보호합니다. 당신은 발동을 유발한 에너지 유형에 저항 5를 얻습니다. 이 저항은 발동을 유발한 피해를 입은 뒤에 얻으므로, 지속 시간 동안 앞으로 입을 피해에만 적용됩니다.</p>\n<hr /><p><strong>고양 (+2)</strong> 저항이 5만큼 증가합니다.</p>"
+  "_desc_ko": "<p><strong>발동 조건</strong> 산성, 냉기, 전기, 화염, 음파 피해 가운데 하나를 받습니다.</p>\n<hr />\n<p>에너지 피해의 신비한 파장에 몸을 맞추어 더 다치지 않도록 자신을 지킵니다. 발동시킨 에너지 유형에 저항 5를 얻습니다. 저항은 발동시킨 피해를 받은 다음에 얻으므로, 지속 시간 동안 앞으로 받을 피해에만 적용됩니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 저항이 5 늘어납니다.</p>"
  },
  {
   "_id": "GqvKSxzN7A7kuFk4",
@@ -39315,7 +39315,7 @@
   "name_en": "Benediction",
   "name_ko": "축원",
   "_desc_en": "<p>Divine protection helps protect your companions. You and your allies gain a +1 status bonus to AC while within the emanation. Once per round on subsequent turns, you can Sustain the spell to increase the emanation's radius by 10 feet.</p>\n<p>Benediction can counteract malediction.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.GogALNdgQ7Fn5oMG]{Spell Effect: Benediction}</p>",
-  "_desc_ko": "<p>신성한 보호가 당신의 동료들을 지키는 데 도움을 줍니다. 당신과 당신의 아군은 발산 범위 안에 있는 동안 AC에 +1 상태 보너스를 얻습니다. 이후의 턴마다 라운드당 한 번, 주문을 유지하여 발산의 반경을 10피트 늘릴 수 있습니다.</p>\n<p>축원은 저주를 상쇄할 수 있습니다.</p>\n"
+  "_desc_ko": "<p>신성한 가호로 일행을 지킵니다. 당신과 아군은 발산 안에 있는 동안 AC에 +1 상태 보너스를 얻습니다. 이후 턴마다 라운드당 한 번, 이 주문을 유지해 발산의 반지름을 10피트 늘릴 수 있습니다.</p>\n<p>축원은 악담을 상쇄할 수 있습니다.</p>\n"
  },
  {
   "_id": "HGmBY8KjgLV97nUp",
@@ -39758,9 +39758,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Practice Makes Perfect",
-  "name_ko": "연습이 완벽을 만든다",
+  "name_ko": "연습의 결실",
   "_desc_en": "<p><strong>Trigger</strong> You or an ally within range fails a skill check for a skill in which you or they are trained.</p><hr /><p>The target gains a +2 status bonus to the triggering check, or a +3 bonus if the target has master or better proficiency in the skill. This bonus can change the outcome of the target's skill check.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.XMBoKRRyooKnGkHk]{Spell Effect: Practice Makes Perfect}</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 당신 또는 사거리 내의 아군이 자신이 숙련 이상인 기술의 기술 판정에 실패합니다.</p><hr /><p>대상은 발동 판정에 +2 상태 보너스를 얻으며, 대상이 해당 기술에 달인 이상의 숙련도를 지녔다면 +3 보너스를 얻습니다. 이 보너스는 대상의 기술 판정 결과를 바꿀 수 있습니다.</p>\n",
+  "_desc_ko": "<p><strong>발동 조건</strong> 당신이나 사거리 안의 아군이 숙련된 기술의 판정에 실패합니다.</p>\n<hr />\n<p>대상은 발동시킨 판정에 +2 상태 보너스를 얻습니다. 대상이 그 기술에 달인 이상이라면 보너스는 +3입니다. 이 보너스로 대상의 기술 판정 결과가 바뀔 수 있습니다.</p>\n",
   "_target_ko": "발동시킨 크리처"
  },
  {
@@ -40424,9 +40424,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Shifting Sand",
-  "name_ko": "모래 이동",
+  "name_ko": "흐르는 모래",
   "_desc_en": "<p><strong>Area</strong> (continued) a horizontal earthen or sandy surface within a 20-foot burst</p><hr /><p>You cause the surface to heave. The area becomes difficult terrain, and any tracks in the area are destroyed by the churning ground. Creatures standing in the area take a –1 status penalty to Acrobatics checks to @UUID[Compendium.pf2e.actionspf2e.Item.M76ycLAqHoAgbcej]{Balance} and @UUID[Compendium.pf2e.actionspf2e.Item.21WIfSu7Xd7uKqV8]{Tumble Through} and Athletics checks to @UUID[Compendium.pf2e.actionspf2e.Item.2HJ4yuEFY1Cast4h]{High Jump} and @UUID[Compendium.pf2e.actionspf2e.Item.JUvAvruz7yRQXfz2]{Long Jump}. The first time each round you Sustain the Spell, you can move the churning area up to 20 feet in any direction. Creatures @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} by the spell are carried along with the shifting sand in the same direction, if possible. Creatures that enter or begin their turn standing in the shifting sand must attempt a Reflex save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and ignores the area's difficult terrain and penalty to skill checks until the end of its turn.</p>\n<p><strong>Success</strong> The creature ignores the area's penalty to skill checks until the end of its turn.</p>\n<p><strong>Failure</strong> The creature is affected normally by the spell this turn.</p>\n<p><strong>Critical Failure</strong> The creature becomes immobilized within the spell's area until it Escapes. If the creature was already immobilized by shifting sand, it also falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p><hr /><p><strong>Heightened (5th)</strong> The status penalty increases to –2, and the spell's range increases to 60 feet.</p>\n<p><strong>Heightened (7th)</strong> The status penalty increases to –3, the spell's range increases to 60 feet, and the spell's area increases to a 30-foot burst.</p>\n<p><strong>Heightened (9th)</strong> The status penalty increases to –4, the spell's range increases to 60 feet, and the spell's area increases to a 40-foot burst.</p>",
-  "_desc_ko": "<p><strong>범위</strong> (계속) 20피트 폭발 내의 수평한 흙 또는 모래 표면</p><hr /><p>당신은 표면을 요동치게 만듭니다. 그 영역은 어려운 지형이 되고, 영역 내의 모든 발자국은 뒤흔들리는 땅에 의해 지워집니다. 영역 안에 서 있는 크리처는 @link[actions.balance]와 @link[actions.tumble-through]를 위한 곡예 판정, 그리고 @link[actions.high-jump]와 @link[actions.long-jump]를 위한 운동 판정에 -1 상태 페널티를 받습니다. 매 라운드 처음으로 주문을 유지할 때마다, 요동치는 영역을 원하는 방향으로 최대 20피트까지 이동시킬 수 있습니다. 주문으로 @link[conditions.immobilized] 상태인 크리처는 가능한 경우 이동하는 모래와 함께 같은 방향으로 실려 갑니다. 이동하는 모래 안에 들어오거나 그 안에 서서 자기 턴을 시작하는 크리처는 반사 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않으며, 자기 턴이 끝날 때까지 그 영역의 어려운 지형과 기술 판정 벌점을 무시합니다.</p>\n<p><strong>성공</strong> 크리처는 자기 턴이 끝날 때까지 그 영역의 기술 판정 벌점을 무시합니다.</p>\n<p><strong>실패</strong> 크리처는 이번 턴에 주문의 영향을 정상적으로 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 탈출할 때까지 주문 영역 내에서 속박됩니다. 그 크리처가 이미 이동하는 모래로 속박된 상태였다면, @link[conditions.prone] 상태도 됩니다.</p><hr /><p><strong>고양 (5랭크)</strong> 상태 페널티가 -2로 증가하고, 주문의 사거리가 60피트로 증가합니다.</p>\n<p><strong>고양 (7랭크)</strong> 상태 페널티가 -3으로 증가하고, 주문의 사거리가 60피트로 증가하며, 주문의 영역이 30피트 폭발로 증가합니다.</p>\n<p><strong>고양 (9랭크)</strong> 상태 페널티가 -4로 증가하고, 주문의 사거리가 60피트로 증가하며, 주문의 영역이 40피트 폭발로 증가합니다.</p>"
+  "_desc_ko": "<p><strong>범위</strong> (계속) 20피트 폭발 안의 수평인 흙 또는 모래 표면</p>\n<hr />\n<p>땅의 표면을 들썩이게 합니다. 범위는 어려운 지형이 되고, 뒤집히는 땅 때문에 그 안의 흔적은 모두 지워집니다. 범위 안에 서 있는 크리처는 @link[actions.balance]{균형 잡기}와 @link[actions.tumble-through]{회피 돌파}를 하는 곡예 판정, @link[actions.high-jump]{높이뛰기}와 @link[actions.long-jump]{멀리뛰기}를 하는 운동 판정에 -1 상태 페널티를 받습니다. 라운드마다 처음으로 이 주문을 유지할 때, 들썩이는 범위를 원하는 방향으로 20피트까지 옮길 수 있습니다. 주문으로 @link[conditions.immobilized]{이동 불가} 상태인 크리처는 가능하다면 흐르는 모래와 함께 같은 방향으로 실려 갑니다. 흐르는 모래에 들어가거나 그 안에 서서 턴을 시작한 크리처는 반사 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않으며, 자신의 턴이 끝날 때까지 범위의 어려운 지형과 기술 판정 페널티를 무시합니다.</p>\n<p><strong>성공</strong> 크리처는 자신의 턴이 끝날 때까지 범위의 기술 판정 페널티를 무시합니다.</p>\n<p><strong>실패</strong> 크리처는 이번 턴에 주문의 영향을 그대로 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 탈출할 때까지 주문의 범위 안에서 이동 불가 상태가 됩니다. 이미 흐르는 모래로 이동 불가 상태였다면 @link[conditions.prone]{넘어짐} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 상태 페널티가 -2로, 주문의 사거리가 60피트로 늘어납니다.</p>\n<p><strong>고양 (7랭크)</strong> 상태 페널티가 -3으로, 주문의 사거리가 60피트로, 주문의 범위가 30피트 폭발로 늘어납니다.</p>\n<p><strong>고양 (9랭크)</strong> 상태 페널티가 -4로, 주문의 사거리가 60피트로, 주문의 범위가 40피트 폭발로 늘어납니다.</p>"
  },
  {
   "_id": "HisaZTk67YAxLGBq",
@@ -40515,9 +40515,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Ephemeral Hazards",
-  "name_ko": "일시적 위험",
+  "name_ko": "덧없는 위험",
   "_desc_en": "<p><strong>Area</strong> (continued) four 10-foot-by-10-foot spaces</p><hr /><p>You create illusory hazards, such as spinning blades or a puddle of acid, in four 10-foot-by–10-foot spaces within range. The hazards are merely a mental projection, and a creature receives a Will save each time it touches a hazard or is occupying one's space at the start of its turn. Depending on the result, the creature takes 4d6 mental damage and might have difficulty moving through the area. A creature can take this damage only once per turn, even if it moves through several hazards. Choose bludgeoning, slashing, piercing, acid, cold, electricity, fire, or sonic damage when you Cast ephemeral hazards; resistances and weaknesses to those damage types apply if the target thinks they do, as judged by the GM. You can freely choose the appearance and damage type of each hazard as long as its appearance reflects the type of damage it deals (for instance, a hazard that deals piercing damage might take the form of sharpened spikes).</p><hr /><p><strong>Critical Success</strong> The creature is unaffected by the hazards and no longer needs to attempt Will saves against them.</p>\n<p><strong>Success</strong> The creature realizes the hazards aren't real but still takes half damage from them; on future Will saves against the hazards, the creature continues to use this result unless it rolls a critical success.</p>\n<p><strong>Failure</strong> The target takes full damage and treats the square as difficult terrain.</p>\n<p><strong>Critical Failure</strong> The target takes double damage and can't pass through a square containing a hazard.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p><strong>범위</strong> (계속) 10피트×10피트 공간 네 곳</p><hr /><p>당신은 사거리 내의 10피트×10피트 공간 네 곳에 회전하는 칼날이나 산성 웅덩이 같은 환영 위험을 만듭니다. 이 위험은 단지 정신적 투영일 뿐이며, 크리처는 위험을 건드릴 때마다 또는 자기 턴을 시작할 때 위험의 공간을 점유하고 있을 때마다 의지 내성을 시도합니다. 결과에 따라 크리처는 4d6 정신 피해를 받고 그 영역을 이동하는 데 어려움을 겪을 수 있습니다. 크리처가 여러 위험을 지나가더라도 이 피해는 턴당 한 번만 받습니다. 일시적 위험을 시전할 때 타격, 참격, 관통, 산성, 냉기, 전기, 화염, 음파 피해 중 하나를 선택합니다. 대상이 그렇다고 믿는다면, GM의 판단에 따라 해당 피해 유형에 대한 저항과 취약이 적용됩니다. 각 위험의 외형이 그것이 주는 피해 유형을 반영하는 한(예를 들어, 관통 피해를 주는 위험은 날카로운 가시의 형태를 띨 수 있습니다), 각 위험의 외형과 피해 유형을 자유롭게 선택할 수 있습니다.</p><hr /><p><strong>대성공</strong> 크리처는 위험의 영향을 받지 않으며, 더 이상 위험에 대한 의지 내성을 시도할 필요가 없습니다.</p>\n<p><strong>성공</strong> 크리처는 위험이 실제가 아님을 깨닫지만 여전히 절반의 피해를 받습니다. 위험에 대한 이후의 의지 내성에서는 결정적 성공을 굴리지 않는 한 이 결과를 계속 사용합니다.</p>\n<p><strong>실패</strong> 대상은 전체 피해를 받고 해당 칸을 어려운 지형으로 취급합니다.</p>\n<p><strong>대실패</strong> 대상은 두 배의 피해를 받고 위험이 있는 칸을 지나갈 수 없습니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d6 증가합니다.</p>"
+  "_desc_ko": "<p><strong>범위</strong> (계속) 가로세로 10피트 공간 4개</p>\n<hr />\n<p>사거리 안의 가로세로 10피트 공간 4개에 회전하는 칼날이나 산성 웅덩이 같은 환영 위험 요소를 만듭니다. 이 위험 요소는 마음에 비친 상일 뿐이며, 크리처는 위험 요소를 건드리거나 그 공간을 차지한 채 턴을 시작할 때마다 의지 내성을 굴립니다. 크리처는 그 결과에 따라 정신 피해 4d6을 받고, 범위를 지나가기 어려워질 수 있습니다. 여러 위험 요소를 지나가더라도 크리처는 이 피해를 턴마다 한 번만 받습니다. 덧없는 위험을 시전할 때 타격, 참격, 관통, 산성, 냉기, 전기, 화염, 음파 피해 가운데 하나를 고르세요. GM이 보기에 대상이 그 유형의 피해를 받는다고 믿는다면, 그 유형에 대한 저항과 약점이 적용됩니다. 각 위험 요소의 모습과 피해 유형은 마음대로 고를 수 있지만, 모습이 피해 유형에 어울려야 합니다. (예를 들어 관통 피해를 주는 위험 요소는 뾰족한 가시의 모습일 수 있습니다.)</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 위험 요소의 영향을 받지 않으며, 더는 의지 내성을 굴리지 않아도 됩니다.</p>\n<p><strong>성공</strong> 크리처는 위험 요소가 진짜가 아님을 알아차리지만 피해는 절반을 받습니다. 이후 이 위험 요소에 대한 의지 내성에서도 대성공을 굴리지 않는 한 계속 이 결과를 씁니다.</p>\n<p><strong>실패</strong> 대상은 피해를 모두 받고 그 칸을 어려운 지형으로 칩니다.</p>\n<p><strong>대실패</strong> 대상은 피해를 두 배로 받고 위험 요소가 있는 칸을 지나갈 수 없습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d6 늘어납니다.</p>"
  },
  {
   "_id": "HkjeegDsA5Wq0hR2",
@@ -45138,9 +45138,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Chastising Retort",
-  "name_ko": "꾸짖는 반박",
+  "name_ko": "따끔한 응수",
   "_desc_en": "<p><strong>Trigger</strong> A creature within range attempts a Deception check to @UUID[Compendium.pf2e.actionspf2e.Item.ewwCglB7XOPLUz72]{Lie} or @UUID[Compendium.pf2e.actionspf2e.Item.QNAVeNKtHA0EUw4X]{Feint}.</p><hr /><p>You unleash some choice words empowered with divine might. The creature takes 2d6 mental damage and must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} for [[/r 1d4 #rounds]]{1d4 rounds}.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature takes double damage and is @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2} for 1d4 rounds.</p>\n<p>The creature can immediately choose to reveal the truth about its deception as a free action to immediately recover Hit Points equal to the mental damage it took and lose the stupefied condition from the spell. If it does, it quickly notes that its words and actions were lies, though it might need more time to explain the proper truth. If the creature used Deception to successfully Feint and it reveals the truth in this way, the target of the creature's Feint is no longer @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{Off-Guard} due to the successful Feint.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 내의 크리처가 @link[actions.lie] 또는 @link[actions.feint]을 위해 기만 판정을 시도합니다.</p><hr /><p>당신은 신성한 힘이 실린 통렬한 말을 쏟아냅니다. 크리처는 2d6 정신 피해를 입고 의지 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해의 절반을 입습니다.</p>\n<p><strong>실패</strong> 크리처는 피해 전부를 입고 1d4 라운드 동안 @link[conditions.stupefied]{1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 피해의 두 배를 입고 1d4 라운드 동안 @link[conditions.stupefied]{2} 상태가 됩니다.</p>\n<p>크리처는 자유 행동으로 즉시 자신의 기만에 대한 진실을 밝히기로 선택하여, 자신이 입은 정신 피해와 동일한 만큼의 HP를 즉시 회복하고 이 주문으로 인한 현기증 상태를 없앨 수 있습니다. 그렇게 하면 크리처는 자신의 말과 행동이 거짓이었음을 재빨리 인정하게 되지만, 제대로 된 진실을 설명하는 데에는 더 많은 시간이 필요할 수 있습니다. 크리처가 기만을 사용해 성공적으로 기만 행동을 했고 이런 방식으로 진실을 밝힌 경우, 그 기만의 대상은 성공한 기만으로 인한 @link[conditions.off-guard] 상태에서 벗어납니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 2d6만큼 증가합니다.</p>",
+  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 안의 크리처가 @link[actions.lie]{거짓말}이나 @link[actions.feint]{페인트}를 하려고 기만 판정을 시도합니다.</p>\n<hr />\n<p>신성한 힘을 실은 따끔한 말을 쏘아붙입니다. 크리처는 정신 피해 2d6을 받으며 의지 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받고 1d4라운드 동안 @link[conditions.stupefied]{현기증 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 피해를 두 배로 받고 1d4라운드 동안 @link[conditions.stupefied]{현기증 2} 상태가 됩니다.</p>\n<p>크리처는 즉시 자유 행동으로 속임수의 진실을 밝혀, 받은 정신 피해만큼 HP를 바로 회복하고 이 주문으로 생긴 현기증 상태를 없앨 수 있습니다. 그러면 크리처는 자신의 말과 행동이 거짓이었다고 짧게 밝히지만, 온전한 진실을 설명하려면 시간이 더 필요할 수도 있습니다. 크리처가 기만으로 페인트에 성공한 뒤 이렇게 진실을 밝혔다면, 페인트의 대상은 더는 그 페인트 때문에 @link[conditions.off-guard]{무방비} 상태가 아닙니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 2d6 늘어납니다.</p>",
   "_target_ko": "발동시킨 크리처"
  },
  {
@@ -45809,7 +45809,7 @@
   "name_en": "Dust Storm",
   "name_ko": "먼지 폭풍",
   "_desc_en": "<p>You call forth a swirling storm of dust. The <em>dust storm</em> obscures vision, with the effect of @UUID[Compendium.pf2e.spells-srd.Item.9XHmC2JgTUIQ1CCm]{Mist}. The dust also makes the air unbreathable; creatures in the area must hold their breath, though wearing a scarf or similar clothing over the mouth increases the time the creature can hold its breath to 5 rounds. Creatures entering or starting their turn in the <em>dust storm</em> take 1d6 slashing damage. Creatures that have the water trait or that are made primarily of liquid take double damage.</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p>당신은 소용돌이치는 먼지 폭풍을 불러냅니다. <em>먼지 폭풍</em>은 시야를 가리며, @link[spells.mist]와 동일한 효과를 발휘합니다. 먼지는 또한 공기를 호흡할 수 없게 만들어, 지역 내의 크리처는 숨을 참아야 합니다. 다만 입에 스카프나 그와 비슷한 천을 두른 경우 숨을 참을 수 있는 시간이 5라운드로 늘어납니다. <em>먼지 폭풍</em>에 진입하거나 그 안에서 자신의 턴을 시작하는 크리처는 1d6 참격 피해를 받습니다. 물 속성을 지녔거나 주로 액체로 이루어진 크리처는 두 배의 피해를 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d6만큼 증가합니다.</p>"
+  "_desc_ko": "<p>소용돌이치는 먼지 폭풍을 불러냅니다. <em>먼지 폭풍</em>은 @link[spells.mist]{안개}의 효과처럼 시야를 가립니다. 먼지 때문에 숨도 쉴 수 없어 범위 안의 크리처는 숨을 참아야 합니다. 다만 스카프 같은 천으로 입을 가리면 숨을 참을 수 있는 시간이 5라운드로 늘어납니다. <em>먼지 폭풍</em>에 들어오거나 그 안에서 턴을 시작한 크리처는 참격 피해 1d6을 받습니다. 물 특성이 있거나 주로 액체로 이루어진 크리처는 피해를 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d6 늘어납니다.</p>"
  },
  {
   "_id": "K2WpC3FFoHrqX9Q5",
@@ -46718,7 +46718,7 @@
   "name_en": "Asterism",
   "name_ko": "별자리",
   "_desc_en": "<p><strong>Area</strong> (continued) five 30-foot lines</p><hr /><p>Lines of burning starlight form a constellation around you. Draw five lines, one at a time; each line must anchor at you or a creature or object already connected to a previous line, and it must end at a creature or object within 30 feet of its anchor (possibly allowing the asterism to extend to its full 150-foot range). A creature that begins its turn in one of these lines or enters one of these lines on its turn takes 4d6 fire damage (basic Reflex save). A creature can take this damage only once per turn, even if it moves through several lines. Targets that are part of the asterism do not take damage from it. If the distance between two targets (or you and a target) ever exceeds 30 feet, the line of starlight between the two breaks, and any lines that now no longer have a direct path back to you also break. You can Dismiss the spell.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p><strong>범위</strong> (이어서) 5개의 30피트 직선</p><hr /><p>불타는 별빛의 선들이 당신 주위로 별자리를 이룹니다. 다섯 개의 선을 하나씩 그립니다. 각 선은 당신이나 이전 선에 이미 연결된 크리처 또는 사물에 고정되어야 하며, 그 고정점으로부터 30피트 이내의 크리처 또는 사물에서 끝나야 합니다(이로써 별자리가 최대 150피트 범위까지 뻗어나갈 수 있습니다). 이 선들 중 하나에서 자기 턴을 시작하거나 자기 턴에 이 선들 중 하나로 들어오는 크리처는 4d6 화염 피해(기본 반사 내성)를 입습니다. 크리처는 여러 선을 통과하더라도 턴당 한 번만 이 피해를 입습니다. 별자리의 일부인 대상은 이 피해를 입지 않습니다. 두 대상(또는 당신과 대상) 사이의 거리가 30피트를 초과하면, 그 둘 사이의 별빛 선이 끊어지며, 이제 당신에게로 직접 이어지는 경로가 없어진 다른 선들도 끊어집니다. 이 주문을 해제할 수 있습니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d6만큼 증가합니다.</p>"
+  "_desc_ko": "<p><strong>범위</strong> (계속) 30피트 직선 5개</p>\n<hr />\n<p>타오르는 별빛 선이 당신 주위에 별자리를 이룹니다. 직선 5개를 하나씩 그으세요. 각 직선은 당신이나 앞서 그은 직선에 이미 이어진 크리처나 물체에서 시작해, 시작점에서 30피트 안에 있는 크리처나 물체에서 끝나야 합니다. (따라서 별자리는 최대 사거리인 150피트까지 뻗을 수 있습니다.) 이 직선 안에서 턴을 시작하거나 자신의 턴에 이 직선에 들어온 크리처는 화염 피해 4d6을 받습니다(기본 반사 내성). 여러 직선을 지나가더라도 크리처는 이 피해를 턴마다 한 번만 받습니다. 별자리의 일부인 대상은 피해를 받지 않습니다. 두 대상 사이(또는 당신과 대상 사이)의 거리가 30피트를 넘으면 둘 사이의 별빛 선이 끊어지며, 그 때문에 당신에게 곧바로 이어지는 길을 잃은 선도 모두 끊어집니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d6 늘어납니다.</p>"
  },
  {
   "_id": "KHnhPHL4x1AQHfbC",
@@ -51713,9 +51713,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Tether",
-  "name_ko": "묶기",
+  "name_ko": "속박의 끈",
   "_desc_en": "<p>You use magical chains, vines, or other tethers to bind your target to you. The creature can still try to @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escape}, and it or others can break the tethers by attacking them (the tethers have AC 15 and 10 Hit Points). You must stay within 30 feet of the target while it's tethered; moving more than 30 feet away from your target ends the spell. The target must attempt a Reflex save. You can Dismiss the spell.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes a –5-foot circumstance penalty to its Speed as long as it's within 30 feet of you.</p>\n<p><strong>Failure</strong> The target takes a –10-foot circumstance penalty to its Speed and can't move more than 30 feet away from you until it Escapes or the spell ends.</p>\n<p><strong>Critical Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} until it Escapes or the spell ends.</p><hr /><p><strong>Heightened (+1)</strong> The tethers' AC increases by 3, and their Hit Points increase by 10.</p>",
-  "_desc_ko": "<p>당신은 마법의 사슬, 덩굴, 또는 그 밖의 밧줄을 사용하여 대상을 당신에게 묶습니다. 그 존재는 여전히 @link[actions.escape]을 시도할 수 있으며, 그 존재나 다른 이들이 밧줄을 공격하여 끊을 수 있습니다(밧줄은 AC 15와 HP 10점을 가집니다). 대상이 묶여 있는 동안 당신은 대상으로부터 30피트 이내에 머물러야 하며, 대상으로부터 30피트보다 멀리 이동하면 주문이 끝납니다. 대상은 반사 내성을 시도해야 합니다. 당신은 이 주문을 해제할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 당신으로부터 30피트 이내에 있는 한 속도에 -5피트 상황 페널티를 받습니다.</p>\n<p><strong>실패</strong> 대상은 속도에 -10피트 상황 페널티를 받으며, 탈출하거나 주문이 끝날 때까지 당신으로부터 30피트보다 멀리 이동할 수 없습니다.</p>\n<p><strong>대실패</strong> 대상은 탈출하거나 주문이 끝날 때까지 @link[conditions.immobilized] 상태가 됩니다.</p><hr /><p><strong>고양 (+1)</strong> 밧줄의 AC가 3 증가하고, HP가 10점 증가합니다.</p>",
+  "_desc_ko": "<p>마법 사슬이나 덩굴 같은 끈으로 대상을 당신에게 묶습니다. 크리처는 여전히 @link[actions.escape]{탈출}을 시도할 수 있고, 크리처나 다른 이가 끈을 공격해 끊을 수도 있습니다(끈은 AC 15, HP 10). 대상이 묶여 있는 동안 당신은 대상에게서 30피트 안에 머물러야 하며, 대상에게서 30피트 넘게 멀어지면 주문이 끝납니다. 대상은 반사 내성을 굴려야 합니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 당신에게서 30피트 안에 있는 동안 이동 속도에 -5피트 상황 페널티를 받습니다.</p>\n<p><strong>실패</strong> 대상은 이동 속도에 -10피트 상황 페널티를 받고, 탈출하거나 주문이 끝날 때까지 당신에게서 30피트 넘게 멀어질 수 없습니다.</p>\n<p><strong>대실패</strong> 대상은 탈출하거나 주문이 끝날 때까지 @link[conditions.immobilized]{이동 불가} 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 끈의 AC가 3, HP가 10 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -52456,9 +52456,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Reflective Scales",
-  "name_ko": "반사 비늘",
+  "name_ko": "되돌리는 비늘",
   "_desc_en": "<p>You grow a set of colored, glowing scales or scaled armor that stores energy before releasing it in a final burst. When you cast this spell, choose acid, cold, fire, electricity, or poison damage. You gain resistance 5 against that type of damage. The scales' color depends on the damage type you chose, such as red or orange for fire damage.</p>\n<p>The scales store up energy as they protect you. Keep track of how much damage the scales have prevented. As a 2-action activity that has the concentrate and manipulate traits, you can explode your scales outward in a @Template[type:emanation|distance:20], dealing 1d6 damage of the chosen type to all creatures in the area for every 10 damage the scales have prevented, to a maximum of 10d6 damage (after preventing 100 damage). Each creature in the area must attempt a basic Reflex save. Once you do so, the spell ends.</p><hr /><p><strong>Heightened (+2)</strong> The resistance increases by 5, and the maximum damage from the scale explosion increases by 5d6.</p>",
-  "_desc_ko": "<p>당신은 에너지를 저장했다가 마지막에 폭발시켜 방출하는, 색을 띠고 빛나는 비늘이나 비늘 갑옷 한 벌을 자라나게 합니다. 이 주문을 시전할 때, 산성, 냉기, 화염, 전기, 독 피해 중 하나를 선택합니다. 당신은 해당 피해 유형에 대해 저항 5를 얻습니다. 비늘의 색은 당신이 선택한 피해 유형에 따라 달라지며, 예를 들어 화염 피해라면 빨간색이나 주황색이 됩니다.</p>\n<p>비늘은 당신을 보호하면서 에너지를 저장합니다. 비늘이 막아낸 피해량이 얼마인지 계속 기록합니다. 집중 및 조작 특성을 지닌 2행동 활동으로, 당신은 비늘을 20피트 발산으로 바깥으로 폭발시킬 수 있으며, 비늘이 막아낸 피해 10점당 해당 영역 내 모든 크리처에게 선택한 유형의 피해 1d6을 입힙니다. 최대 10d6 피해(100점의 피해를 막아낸 후)까지 가능합니다. 영역 내 각 크리처는 기본 반사 내성을 시도해야 합니다. 그렇게 하고 나면 주문이 종료됩니다.</p><hr /><p><strong>고양 (+2)</strong> 저항이 5 증가하고, 비늘 폭발의 최대 피해가 5d6 증가합니다.</p>"
+  "_desc_ko": "<p>에너지를 담아 두었다가 마지막에 터뜨리는, 색을 띠고 빛나는 비늘이나 비늘 갑옷을 몸에 돋웁니다. 이 주문을 시전할 때 산성, 냉기, 화염, 전기, 독성 피해 가운데 하나를 고르세요. 그 유형의 피해에 저항 5를 얻습니다. 비늘의 색은 고른 피해 유형에 따르며, 화염 피해라면 빨강이나 주황인 식입니다.</p>\n<p>비늘은 당신을 지키며 에너지를 쌓습니다. 비늘이 막은 피해를 기록해 두세요. 집중 특성과 조작 특성이 있는 행동 2개짜리 활동으로 비늘을 20피트 발산으로 터뜨릴 수 있으며, 비늘이 막은 피해 10마다 고른 유형의 피해 1d6을 범위 안의 모든 크리처에게 줍니다. 피해는 최대 10d6입니다(피해 100을 막은 뒤). 범위 안의 각 크리처는 기본 반사 내성을 굴려야 합니다. 이렇게 하면 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 저항이 5, 비늘 폭발의 최대 피해가 5d6 늘어납니다.</p>"
  },
  {
   "_id": "My7FvAoLYgGDDBzy",
@@ -53832,9 +53832,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Divine Plagues",
-  "name_ko": "신성한 역병",
+  "name_ko": "신벌의 역병",
   "_desc_en": "<p>Your deity sends wracking plagues. The target must attempt a Fortitude save. When you Cast the Spell, decide whether the disease inflicts the clumsy, enfeebled, or stupefied condition.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> The target is afflicted with stage 1 divine plague.</p>\n<p><strong>Critical Failure</strong> The target is afflicted with stage 2 divine plague.</p><hr /><p><strong>Divine Plague</strong> (disease) Level 1</p>\n<p><strong>Stage 1</strong> @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1}, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 1}, or @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1} (1 round)</p>\n<p><strong>Stage 2</strong> @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} and clumsy 1, enfeebled 1, or stupefied 1 (1 round)</p>\n<p><strong>Stage 3</strong> clumsy 1, enfeebled 1, or stupefied 1 and the target can't recover from the condition until they are cured (1 day)</p><hr /><p><strong>Heightened (5th)</strong> The divine plague disease gains the virulent trait. The condition value for the clumsy, enfeebled, or stupefied condition is 2 instead of 1</p>",
-  "_desc_ko": "<p>당신의 신격이 고통스러운 역병을 내립니다. 대상은 인내 내성을 시도해야 합니다. 주문을 시전할 때, 질병이 서투름, 쇠약, 현기증 중 어느 상태를 유발할지 결정합니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 1단계 신성한 역병에 걸립니다.</p>\n<p><strong>대실패</strong> 대상은 2단계 신성한 역병에 걸립니다.</p><hr /><p><strong>신성한 역병</strong> (질병) 1레벨</p>\n<p><strong>1단계</strong> @link[conditions.clumsy]{1}, @link[conditions.enfeebled]{1}, 또는 @link[conditions.stupefied]{1} (1라운드)</p>\n<p><strong>2단계</strong> @link[conditions.slowed]{1} 및 서투름 1, 약화 1, 또는 현기증 1 (1라운드)</p>\n<p><strong>3단계</strong> 서투름 1, 약화 1, 또는 현기증 1이며 대상은 치료되기 전까지 이 상태에서 회복할 수 없음 (1일)</p><hr /><p><strong>고양 (5랭크)</strong> 신성한 역병 질병이 악성 특성을 얻습니다. 서투름, 쇠약, 또는 현기증 상태의 수치가 1이 아니라 2가 됩니다.</p>",
+  "_desc_ko": "<p>당신의 신이 몸을 뒤트는 역병을 보냅니다. 대상은 인내 내성을 굴려야 합니다. 주문을 시전할 때 질병이 서투름, 약화, 현기증 가운데 어느 상태를 일으킬지 정하세요.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 신벌의 역병 1단계에 걸립니다.</p>\n<p><strong>대실패</strong> 대상은 신벌의 역병 2단계에 걸립니다.</p>\n<hr />\n<p><strong>신벌의 역병</strong> (질병) 레벨 1</p>\n<p><strong>1단계</strong> @link[conditions.clumsy]{서투름 1}, @link[conditions.enfeebled]{약화 1}, @link[conditions.stupefied]{현기증 1} 가운데 하나 (1라운드)</p>\n<p><strong>2단계</strong> @link[conditions.slowed]{둔화 1} 및 서투름 1, 약화 1, 현기증 1 가운데 하나 (1라운드)</p>\n<p><strong>3단계</strong> 서투름 1, 약화 1, 현기증 1 가운데 하나. 치료될 때까지 이 상태에서 회복할 수 없음 (1일)</p>\n<hr />\n<p><strong>고양 (5랭크)</strong> 신벌의 역병 질병이 악성 특성을 얻습니다. 서투름, 약화, 현기증 상태의 값이 1이 아니라 2가 됩니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -53905,7 +53905,7 @@
   "name_en": "Ashen Wind",
   "name_ko": "재의 바람",
   "_desc_en": "<p>You conjure a swirling wind of ashes that blows through the area. Each creature in the area must attempt a Fortitude save or get the cloying ash in its lungs.</p>\n<hr />\n<p><strong>Success</strong> The creature is unaffected.</p>\n<p><strong>Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}.</p>\n<p><strong>Critical Failure</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}.</p>",
-  "_desc_ko": "<p>당신은 지역을 가로질러 불어오는 소용돌이치는 잿바람을 소환합니다. 지역 내의 각 크리처는 인내 내성을 시도해야 하며, 그러지 못하면 들러붙는 재가 폐로 들어갑니다.</p>\n<hr />\n<p><strong>성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.sickened]{1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 @link[conditions.sickened]{2} 상태가 됩니다.</p>"
+  "_desc_ko": "<p>소용돌이치는 재의 바람을 불러 범위를 휩쓸게 합니다. 범위 안의 각 크리처는 인내 내성을 굴려야 하며, 실패하면 숨 막히는 재가 폐에 들어찹니다.</p>\n<hr />\n<p><strong>성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.sickened]{메스꺼움 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 @link[conditions.sickened]{메스꺼움 2} 상태가 됩니다.</p>"
  },
  {
   "_id": "Nun72GTmb31YqSKh",
@@ -55007,9 +55007,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Incendiary Ashes",
-  "name_ko": "인화성 재",
+  "name_ko": "불붙는 재",
   "_desc_en": "<p>A cloud of magical ashes descends upon creatures in the area. The ashes scour flesh and linger in the wounds, igniting upon the slightest flicker of flame. Creatures in the area take 4d6 slashing damage and must attempt a Fortitude save.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage and has weakness to fire 3 until the start of its next turn.</p>\n<p><strong>Failure</strong> The creature takes full damage and has weakness to fire 3 for 1 minute. If the creature is killed by fire during this time it's reduced to ashes, though its gear remains.</p>\n<p><strong>Critical Failure</strong> As failure, except the creature takes double damage.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The slashing damage increases by 2d6 and weakness to fire increases by 1.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.4dnt1P2SfcePzkrF]{Spell Effect: Incendiary Ashes (Success)}</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.TrmNSuv6zWEiceqn]{Spell Effect: Incendiary Ashes (Failure)}</p>",
-  "_desc_ko": "<p>마법의 재로 이루어진 구름이 해당 지역의 크리처들 위로 내려앉습니다. 이 재는 살을 깎아내고 상처 속에 남아, 아주 작은 불꽃만 닿아도 발화합니다. 해당 지역의 크리처들은 4d6 참격 피해를 입고 인내 내성을 시도해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 절반의 피해를 입고, 다음 자기 턴이 시작될 때까지 화염 약점 3을 얻습니다.</p>\n<p><strong>실패</strong> 크리처는 전체 피해를 입고, 1분 동안 화염 약점 3을 얻습니다. 이 시간 동안 크리처가 화염으로 사망하면 그 크리처는 재로 변하지만, 장비는 남습니다.</p>\n<p><strong>대실패</strong> 실패와 같으나, 크리처가 두 배의 피해를 입습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 참격 피해가 2d6 증가하고 화염 약점이 1 증가합니다.</p>\n"
+  "_desc_ko": "<p>마법 재의 구름이 범위 안의 크리처에게 내려앉습니다. 재는 살을 쓸어 내고 상처에 남아, 불꽃이 스치기만 해도 타오릅니다. 범위 안의 크리처는 참격 피해 4d6을 받으며 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해를 절반만 받고, 자신의 다음 턴이 시작될 때까지 화염 약점 3을 지닙니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받고, 1분 동안 화염 약점 3을 지닙니다. 그동안 불에 죽으면 크리처는 재가 되지만 장비는 남습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 피해를 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 참격 피해가 2d6, 화염 약점이 1 늘어납니다.</p>\n"
  },
  {
   "_id": "OYOCWWefZPEfp8Nl",
@@ -56889,9 +56889,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Swarm Form",
-  "name_ko": "군집 형태",
+  "name_ko": "군집 형상",
   "_desc_en": "<p>You discorporate into a swarm of Tiny creatures. While in swarm form, you are the same size, you have the swarm trait and you gain resistance 5 to slashing and piercing damage and weakness 5 to area and splash damage. You can fit into spaces only a few inches wide, moving your constituent creatures through the gap, and you can share a space with another creature. You don't gain the swarm mind ability, so you are still affected normally by mental effects. As a swarm, you can't speak, cast spells, use manipulate actions requiring your hands, activate your magic items, or make any of your Strikes with your normal body. While in swarm form, you can crawl all over any creature that shares your space as a single action. That creature must attempt a Fortitude save against your spell DC or become @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1} (@UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2} on a critical failure). You can Dismiss the Spell.</p><hr /><p><strong>Heightened (+2)</strong> Your resistances and weaknesses each increase by 5.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.tC0Qk4AjYRd3csL7]{Spell Effect: Swarm Form}</p>",
-  "_desc_ko": "<p>당신은 초소형 크리처들의 군집으로 흩어집니다. 군집 형태인 동안 당신은 같은 크기를 유지하고, 군집 특성을 지니며, 참격 및 관통 피해에 저항 5와 범위 및 방사 피해에 약점 5를 얻습니다. 몇 인치 너비의 공간에도 구성 크리처들을 그 틈으로 이동시켜 들어갈 수 있으며, 다른 크리처와 공간을 공유할 수 있습니다. 당신은 군집 정신 능력을 얻지 않으므로, 정신 효과에는 여전히 정상적으로 영향을 받습니다. 군집으로서 당신은 말하거나, 주문을 시전하거나, 손을 필요로 하는 조작 행동을 하거나, 마법 아이템을 발동하거나, 평소의 몸으로 타격을 실시할 수 없습니다. 군집 형태인 동안, 당신은 단일 행동으로 당신의 공간을 공유하는 크리처의 온몸을 기어다닐 수 있습니다. 그 크리처는 당신의 주문 DC에 대해 인내 내성을 시도해야 하며, 실패하면 @link[conditions.sickened]{1}(대실패 시 @link[conditions.sickened]{2}) 상태가 됩니다. 이 주문을 무효화할 수 있습니다.</p><hr /><p><strong>고양 (+2)</strong> 당신의 저항과 약점이 각각 5씩 증가합니다.</p>\n"
+  "_desc_ko": "<p>몸이 초소형 크리처의 군집으로 흩어집니다. 군집 형상일 때는 크기가 그대로이고 군집 특성을 지니며, 참격 저항 5와 관통 저항 5, 범위 피해 약점 5와 방사 피해 약점 5를 얻습니다. 몸을 이루는 크리처들을 틈으로 움직여 폭이 몇 인치뿐인 공간에도 들어갈 수 있고, 다른 크리처와 공간을 함께 쓸 수 있습니다. 군집 정신 능력은 얻지 않으므로 정신 효과의 영향은 평소처럼 받습니다. 군집일 때는 말하거나, 주문을 시전하거나, 손이 필요한 조작 행동을 하거나, 마법 아이템을 작동시키거나, 평소 몸으로 하는 타격을 할 수 없습니다. 군집 형상일 때는 단일 행동으로 공간을 함께 쓰는 크리처의 온몸을 기어다닐 수 있습니다. 그 크리처는 당신의 주문 DC에 대한 인내 내성을 굴려, 실패하면 @link[conditions.sickened]{메스꺼움 1} 상태(대실패하면 @link[conditions.sickened]{메스꺼움 2} 상태)가 됩니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 저항과 약점이 각각 5 늘어납니다.</p>\n"
  },
  {
   "_id": "PesUKf0lIt5zRofj",
@@ -58399,9 +58399,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Ectoplasmic Interstice",
-  "name_ko": "엑토플라즘 간극",
+  "name_ko": "엑토플라즘의 틈새",
   "_desc_en": "<p>You force the mortal Universe and Ethereal Planes to partially merge, creating a zone that causes incorporeal and spiritual entities to take on many of the aspects of corporeal creatures. Within the area of effect, incorporeal creatures can't pass through solid objects or corporeal creatures, and they can manipulate and attempt Strength-based checks against physical creatures and objects. An incorporeal PC or other creature with a normal Strength modifier simply uses that modifier, but if the creature had a Strength modifier of –5, like most incorporeal monsters, it uses a +4 modifier instead, increasing its Athletics modifier by 9 accordingly. Attacks against creatures that are within the area overcome resistances as if they were by ghost touch weapons.</p>",
-  "_desc_ko": "<p>당신은 필멸의 우주와 에테르계를 부분적으로 융합시켜, 비물질적이고 영적인 존재가 물질적 크리처의 여러 속성을 띠게 만드는 구역을 만들어냅니다. 효과 범위 내에서 비물질 크리처는 단단한 물체나 물질 크리처를 통과할 수 없으며, 물리적 크리처와 물체를 조종하고 이들을 상대로 근력 기반 판정을 시도할 수 있습니다. 정상적인 근력 수정치를 가진 비물질 PC나 그 외의 크리처는 그 수정치를 그대로 사용하지만, 대부분의 비물질 괴물처럼 근력 수정치가 -5인 크리처는 대신 +4 수정치를 사용하며, 그에 따라 운동 수정치가 9만큼 증가합니다. 범위 내에 있는 크리처에 대한 공격은 마치 고스트 터치 무기에 의한 것처럼 저항을 극복합니다.</p>"
+  "_desc_ko": "<p>필멸의 우주와 에테르계를 억지로 일부 겹쳐, 비실체와 영적 존재가 실체 있는 크리처의 성질을 여럿 띠게 되는 구역을 만듭니다. 효과 범위 안에서 비실체 크리처는 단단한 물체나 실체 있는 크리처를 통과할 수 없고, 물리적인 크리처와 물체를 다루거나 그에 대해 근력 기반 판정을 할 수 있습니다. 비실체 PC나 평범한 근력 수정치를 지닌 다른 크리처는 그 수정치를 그대로 씁니다. 그러나 대부분의 비실체 몬스터처럼 근력 수정치가 -5인 크리처는 대신 +4 수정치를 쓰며, 그에 따라 운동 수정치가 9 늘어납니다. 범위 안의 크리처에 대한 공격은 고스트 터치 무기로 한 것처럼 저항을 이겨 냅니다.</p>"
  },
  {
   "_id": "QGfVFyQhoalZbE9s",
@@ -58758,9 +58758,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Penumbral Disguise",
-  "name_ko": "반음영 변장",
+  "name_ko": "반그림자 변장",
   "_desc_en": "<p>You wrap the target in shadows, granting it a +1 status bonus to Stealth checks to Hide while in dim light or darkness. In addition, the shadows mask the target's features. While the target is in dim light or darkness, other creatures must succeed at a @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{Seek} action against the spell's DC to discern details about its appearance. For example, without using Seek, other creatures can determine the target's general shape (such as humanoid), but they must Seek to determine the target's precise appearance. Creatures with darkvision can still see the target and its features normally. The target's normal appearance is revealed in bright light.</p><hr /><p><strong>Heightened (4th)</strong> The status bonus is +2. Creatures with darkvision can no longer discern details about the target while the target is in dim light or darkness without Seeking, though creatures with greater darkvision can still determine these details.</p>\n<p><strong>Heightened (6th)</strong> As 4th rank, except the status bonus is +3, and creatures without darkvision can't determine even general details about the target while the target is in dim light or darkness unless they successfully Seek the target; these creatures see a vague shadow instead. Even on a successful Seek, they only determine general features, though they can see details on a critical success.</p>\n<p><strong>Heightened (8th)</strong> As 6th rank, except the status bonus is +4, and even creatures with greater darkvision must Seek to discern details about the target while the target is in dim light or darkness.</p>",
-  "_desc_ko": "<p>대상을 그림자로 감싸, 희미한 빛이나 어둠 속에 있는 동안 숨기를 위한 은신 판정에 +1 상태 보너스를 부여합니다. 또한, 그림자가 대상의 이목구비를 가립니다. 대상이 희미한 빛이나 어둠 속에 있는 동안, 다른 크리처가 그 외모의 세부 사항을 알아내려면 주문의 DC에 대해 @link[actions.seek] 행동에 성공해야 합니다. 예를 들어, 탐색을 사용하지 않고도 다른 크리처는 대상의 대략적인 형체(예: 인간형)를 파악할 수 있지만, 정확한 외모를 알아내려면 탐색해야 합니다. 암시야를 지닌 크리처는 여전히 대상과 그 이목구비를 정상적으로 볼 수 있습니다. 밝은 빛 속에서는 대상의 평소 외모가 드러납니다.</p><hr /><p><strong>고양 (4랭크)</strong> 상태 보너스가 +2가 됩니다. 암시야를 지닌 크리처는 대상이 희미한 빛이나 어둠 속에 있는 동안 탐색 없이는 더 이상 대상의 세부 사항을 알아낼 수 없지만, 상급 암시야를 지닌 크리처는 여전히 이 세부 사항을 파악할 수 있습니다.</p>\n<p><strong>고양 (6랭크)</strong> 4등급과 같지만, 상태 보너스가 +3이며, 암시야가 없는 크리처는 대상을 성공적으로 탐색하지 않는 한 대상이 희미한 빛이나 어둠 속에 있는 동안 대략적인 세부 사항조차 파악할 수 없습니다. 이런 크리처에게는 대신 흐릿한 그림자가 보입니다. 탐색에 성공하더라도 대략적인 특징만 파악하며, 대성공을 거두어야 세부 사항을 볼 수 있습니다.</p>\n<p><strong>고양 (8랭크)</strong> 6등급과 같지만, 상태 보너스가 +4이며, 상급 암시야를 지닌 크리처조차 대상이 희미한 빛이나 어둠 속에 있는 동안 세부 사항을 알아내려면 탐색해야 합니다.</p>",
+  "_desc_ko": "<p>대상을 그림자로 감싸, 희미한 빛이나 어둠 속에서 숨기를 하는 은신 판정에 +1 상태 보너스를 줍니다. 그림자는 대상의 생김새도 가립니다. 대상이 희미한 빛이나 어둠 속에 있는 동안, 다른 크리처가 대상의 겉모습을 자세히 알아보려면 주문의 DC에 대한 @link[actions.seek]{탐색} 행동에 성공해야 합니다. 예를 들어 다른 크리처는 탐색하지 않아도 대상의 대략적인 형체(인간형인지 등)는 알 수 있지만, 정확한 생김새를 알려면 탐색해야 합니다. 암시야가 있는 크리처는 여전히 대상과 그 생김새를 평소처럼 봅니다. 밝은 빛에서는 대상의 평소 모습이 드러납니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 상태 보너스가 +2가 됩니다. 대상이 희미한 빛이나 어둠 속에 있으면, 암시야가 있는 크리처도 탐색하지 않고는 대상을 자세히 알아볼 수 없습니다. 상급 암시야가 있는 크리처는 여전히 알아볼 수 있습니다.</p>\n<p><strong>고양 (6랭크)</strong> 4랭크와 같지만 상태 보너스가 +3이 됩니다. 대상이 희미한 빛이나 어둠 속에 있으면, 암시야가 없는 크리처는 대상을 탐색하는 데 성공하지 않는 한 대략적인 모습조차 알 수 없으며 흐릿한 그림자만 봅니다. 탐색에 성공해도 대략적인 생김새만 알 수 있고, 대성공하면 자세히 볼 수 있습니다.</p>\n<p><strong>고양 (8랭크)</strong> 6랭크와 같지만 상태 보너스가 +4가 됩니다. 대상이 희미한 빛이나 어둠 속에 있으면, 상급 암시야가 있는 크리처도 탐색해야만 대상을 자세히 알아볼 수 있습니다.</p>",
   "_target_ko": "동의한 크리처 1명"
  },
  {
@@ -59453,9 +59453,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Guided Introspection",
-  "name_ko": "유도된 성찰",
+  "name_ko": "성찰의 인도",
   "_desc_en": "<p>You guide the target in examining their innermost feelings, their behaviors, and the motivations behind their actions, granting them clarity and insight. The target gains a +1 status bonus to saving throws against emotion and fear.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Me470HI6inX3Bovh]{Spell Effect: Guided Introspection}</p>\n<p>If the target would become @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused} during the spell's duration, they reduce the duration of the confused condition by 1 round, to a minimum of 1 round. If the target would become @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} or @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied}, they reduce the value of the frightened or stupefied condition by 1, to a minimum of 1. Once any of these conditions occur, the spell ends.</p><hr /><p><strong>Heightened (4th)</strong> The status bonus increases to +2.</p>",
-  "_desc_ko": "<p>당신은 대상이 자신의 가장 깊은 감정, 행동, 그리고 그 행동 뒤에 숨은 동기를 살펴보도록 인도하여, 그에게 명료함과 통찰을 부여합니다. 대상은 감정 및 공포에 대한 내성 굴림에 +1 상태 보너스를 얻습니다.</p>\n<p>주문의 지속 시간 동안 대상이 @link[conditions.confused] 상태가 될 경우, 혼란 상태의 지속 시간을 1라운드 줄이되 최소 1라운드까지 줄일 수 있습니다. 대상이 @link[conditions.frightened] 또는 @link[conditions.stupefied] 상태가 될 경우, 공포나 현기증 상태의 수치를 1 줄이되 최소 1까지 줄일 수 있습니다. 이 상태들 중 하나가 발생하는 즉시 주문은 종료됩니다.</p><hr /><p><strong>고양 (4랭크)</strong> 상태 보너스가 +2로 증가합니다.</p>",
+  "_desc_ko": "<p>대상이 마음속 깊은 감정과 행동, 그 뒤에 있는 동기를 들여다보도록 이끌어 명료함과 통찰을 줍니다. 대상은 감정과 공포에 대한 내성 굴림에 +1 상태 보너스를 얻습니다.</p>\n<p>주문이 지속되는 동안 대상이 @link[conditions.confused]{혼란} 상태가 되려고 하면, 그 혼란 상태의 지속 시간이 1라운드 줄어듭니다(최소 1라운드). 대상이 @link[conditions.frightened]{공포}나 @link[conditions.stupefied]{현기증} 상태가 되려고 하면, 그 공포나 현기증 값이 1 줄어듭니다(최소 1). 이 가운데 하나라도 일어나면 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 상태 보너스가 +2로 늘어납니다.</p>",
   "_target_ko": "동의한 크리처 1명"
  },
  {
@@ -60881,9 +60881,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Object Memory",
-  "name_ko": "사물 기억",
+  "name_ko": "사물의 기억",
   "_desc_en": "<p>By touching an object, you draw forth the experience of those who created and used it. If you touch a weapon, your proficiency rank with that weapon temporarily increases to trained (if it is not already trained or better). If you touch a tool, your proficiency rank with the next skill check you attempt with that tool (such as a Crafting check with a blacksmith's hammer) within the spell's duration temporarily increases to trained (if it is not already trained or better). This spell has no benefit for activities that take longer than a minute to complete.</p><hr /><p><strong>Heightened (6th)</strong> Your proficiency rank increases to expert instead of trained.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.uDOxq24S7IT2EcXv]{Spell Effect: Object Memory (Weapon)}</p>",
-  "_desc_ko": "<p>사물을 만지면, 그것을 만들고 사용한 이들의 경험을 끌어냅니다. 무기를 만지면, 해당 무기에 대한 당신의 숙련도가 일시적으로 숙련으로 상승합니다(이미 숙련 이상이 아닌 경우). 도구를 만지면, 주문 지속시간 내에 그 도구로 시도하는 다음 기술 판정(예: 대장장이 망치로 하는 제작 판정)에 대한 당신의 숙련도가 일시적으로 숙련으로 상승합니다(이미 숙련 이상이 아닌 경우). 이 주문은 완료하는 데 1분보다 오래 걸리는 활동에는 아무런 이점을 주지 않습니다.</p><hr /><p><strong>고양 (6랭크)</strong> 당신의 숙련도가 숙련 대신 전문가로 상승합니다.</p>\n",
+  "_desc_ko": "<p>물체를 만져 그것을 만들고 쓴 이들의 경험을 끌어냅니다. 무기를 만지면, 그 무기에 대한 숙련 등급이 일시적으로 숙련이 됩니다(이미 숙련 이상이라면 그대로입니다). 도구를 만지면, 주문이 지속되는 동안 그 도구로 다음에 하는 기술 판정(대장장이 망치로 하는 제작 판정 등)에 대한 숙련 등급이 일시적으로 숙련이 됩니다(이미 숙련 이상이라면 그대로입니다). 마치는 데 1분이 넘게 걸리는 활동에는 이 주문이 도움이 되지 않습니다.</p>\n<hr />\n<p><strong>고양 (6랭크)</strong> 숙련 등급이 숙련이 아니라 전문가가 됩니다.</p>\n",
   "_target_ko": "무기나 도구 1개"
  },
  {
@@ -61058,9 +61058,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Draconic Barrage",
-  "name_ko": "드라코닉 발포",
+  "name_ko": "드래곤 포화",
   "_desc_en": "<p>You shape energy into a small group of tiny dragons (or other serpentine creatures) that flit around you. Choose fire, force, mental, or spirit damage when you Cast the Spell. For the duration of the spell, your Strikes with weapons or unarmed attacks deal 1 additional damage of the chosen type, as the dragons add their energy to your attacks. You can Sustain the spell to change the damage type.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.iXQCXCMiiJ8WV6K7]{Spell Effect: Draconic Barrage}</p>\n<p>In addition, you can Sustain the spell to have the dragons fly off to bombard a creature within 60 feet. That creature takes 2d4 damage of the chosen type (basic Reflex save). Once the dragons have been used in this way, they wink out of existence and the spell ends.</p><hr /><p><strong>Heightened (+1)</strong> The additional amount of damage from the dragons increases by 1 and the damage dealt by the dragons' bombardment increases by 2d4.</p>",
-  "_desc_ko": "<p>당신은 에너지를 빚어 당신 주위를 날아다니는 작은 무리의 초소형 드래곤(또는 그 밖의 뱀 형태 크리처)으로 만듭니다. 주문을 시전할 때 화염, 역장, 정신, 또는 영혼 피해 중에서 선택합니다. 주문이 지속되는 동안, 드래곤들이 당신의 공격에 자신의 에너지를 더하므로, 당신의 무기 타격이나 비무장 공격은 선택한 유형의 피해를 1점 추가로 입힙니다. 주문을 유지하여 피해 유형을 바꿀 수 있습니다.</p>\n<p>또한, 주문을 유지하여 드래곤들이 날아가 60피트 내의 크리처를 폭격하게 할 수 있습니다. 그 크리처는 선택한 유형의 피해를 2d4 입습니다(기본 반사 내성). 드래곤들이 이렇게 사용되고 나면, 그들은 사라지고 주문이 끝납니다.</p><hr /><p><strong>고양 (+1)</strong> 드래곤들이 주는 추가 피해량이 1점 증가하고, 드래곤들의 폭격이 입히는 피해가 2d4 증가합니다.</p>"
+  "_desc_ko": "<p>에너지로 당신 주위를 날아다니는 작은 드래곤(또는 뱀을 닮은 다른 크리처) 몇 마리를 빚습니다. 주문을 시전할 때 화염, 역장, 정신, 영혼 피해 가운데 하나를 고르세요. 주문이 지속되는 동안 드래곤들이 공격에 에너지를 보태, 무기나 비무장 공격으로 하는 타격이 고른 유형의 피해를 1 더 줍니다. 이 주문을 유지해 피해 유형을 바꿀 수 있습니다.</p>\n<p>또한 이 주문을 유지해 드래곤들을 날려 보내 60피트 안의 크리처 하나를 폭격하게 할 수 있습니다. 그 크리처는 고른 유형의 피해 2d4를 받습니다(기본 반사 내성). 드래곤들을 이렇게 쓰고 나면 드래곤들은 사라지고 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 드래곤이 더해 주는 피해가 1, 드래곤의 폭격이 주는 피해가 2d4 늘어납니다.</p>"
  },
  {
   "_id": "S708JF3E0kuhuRzG",
@@ -61960,7 +61960,7 @@
   "name_en": "Moonburst",
   "name_ko": "달빛 폭발",
   "_desc_en": "<p>A powerful globe of chilling moonlight explodes in the area, dealing 8d10 cold damage to all creatures in the area, plus an additional @Damage[(@item.rank+1)d10[vitality]] damage to undead creatures.</p>\n<p><em>Moonburst</em>'s cold damage is silver damage for the purposes of weaknesses, resistances, and the like. Each creature and object in the area must attempt a Reflex save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage.</p>\n<p><strong>Critical Failure</strong> The creature takes full damage and becomes @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} permanently.</p>\n<p>If the globe overlaps with an area of magical darkness, <em>moonburst</em> attempts to counteract the darkness effect.</p><hr /><p><strong>Heightened (+1)</strong> The cold damage increases by 1d10, and the vitality damage against undead increases by 1d10.</p>",
-  "_desc_ko": "<p>차가운 달빛으로 이루어진 강력한 구체가 해당 지역에서 폭발하여, 범위 내의 모든 크리처에게 8d10 냉기 피해를 입히고, 언데드 크리처에게는 추가로 활력 피해를 입힙니다.</p>\n<p><em>달빛 폭발</em>의 냉기 피해는 약점, 저항 등을 판정할 때 은 피해로 취급합니다. 범위 내의 각 크리처와 물체는 반사 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 절반의 피해를 받습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 피해를 모두 받고 영구적으로 @link[conditions.blinded] 상태가 됩니다.</p>\n<p>구체가 마법적 어둠 지역과 겹치면, <em>달빛 폭발</em>은 그 어둠 효과를 상쇄하려 시도합니다.</p><hr /><p><strong>고양 (+1)</strong> 냉기 피해가 1d10 증가하고, 언데드에 대한 활력 피해가 1d10 증가합니다.</p>"
+  "_desc_ko": "<p>차디찬 달빛의 강력한 구체가 범위 안에서 폭발해, 범위 안의 모든 크리처에게 냉기 피해 8d10을 주고 언데드 크리처에게는 활력 피해를 더 줍니다.</p>\n<p>약점과 저항 등을 따질 때 <em>달빛 폭발</em>의 냉기 피해는 은 피해로 칩니다. 범위 안의 각 크리처와 물체는 반사 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 피해를 모두 받고 영구히 @link[conditions.blinded]{실명} 상태가 됩니다.</p>\n<p>구체가 마법 어둠의 범위와 겹치면, <em>달빛 폭발</em>은 그 어둠 효과를 상쇄하려고 시도합니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 냉기 피해가 1d10, 언데드에게 주는 활력 피해가 1d10 늘어납니다.</p>"
  },
  {
   "_id": "SkarN4VlNxSJSJNw",
@@ -63006,9 +63006,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Lament",
-  "name_ko": "애도",
+  "name_ko": "통곡",
   "_desc_en": "<p>You let out your negative emotions in a guttural wail that shakes your enemies' hearts and deals 1d8 mental damage (basic Will save) to each creature in the area. If you have any harmful conditions imposed by emotion effects, lament deals additional mental damage equal to the counteract rank of the highest-level effect.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
-  "_desc_ko": "<p>당신은 부정적인 감정을 목쉰 통곡으로 터뜨려 적들의 심장을 뒤흔들며, 해당 영역 내의 각 크리처에게 1d8 정신 피해(기본 의지 내성)를 입힙니다. 당신이 감정 효과로 인해 부여된 해로운 상태를 하나라도 가지고 있다면, 애도는 가장 높은 레벨 효과의 무효화 등급과 같은 만큼의 추가 정신 피해를 입힙니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d8씩 증가합니다.</p>",
+  "_desc_ko": "<p>쌓인 괴로움을 목 깊은 곳에서 울부짖어 적의 마음을 뒤흔들고, 범위 안의 각 크리처에게 정신 피해 1d8을 줍니다(기본 의지 내성). 감정 효과로 생긴 해로운 상태를 겪고 있다면, 통곡은 그 가운데 레벨이 가장 높은 효과의 상쇄 랭크만큼 정신 피해를 더 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d8 늘어납니다.</p>",
   "_target_ko": "크리처 1명 이상"
  },
  {
@@ -63513,7 +63513,7 @@
   "name_en": "Temporary Tool",
   "name_ko": "임시 도구",
   "_desc_en": "<p>You conjure a temporary simple tool, such as a shovel or rope into your hands. It lasts until it's used for a single activity or for 1 minute, whichever comes first, after which it disappears. The tool is obviously temporarily conjured and thus can't be sold or passed off as a genuine item.</p>",
-  "_desc_ko": "<p>당신은 삽이나 밧줄 같은 임시 단순 도구를 손 안에 소환합니다. 이 도구는 단일 활동에 한 번 사용되거나 1분이 지날 때까지, 둘 중 먼저 도래하는 시점까지 유지되며 그 후 사라집니다. 이 도구는 명백히 임시로 소환된 것이므로 판매하거나 진짜 물품으로 위장해 넘길 수 없습니다.</p>"
+  "_desc_ko": "<p>삽이나 밧줄 같은 단순한 도구를 잠시 손안에 만들어 냅니다. 도구는 활동 하나에 쓰일 때까지 또는 1분 동안 가운데 먼저 오는 때까지 남았다가 사라집니다. 잠시 만들어 낸 것임이 한눈에 드러나므로, 팔거나 진짜 물건인 척할 수 없습니다.</p>"
  },
  {
   "_id": "TPN3Z6VGau6Od9rG",
@@ -63642,9 +63642,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Share Vision",
-  "name_ko": "시야 공유",
+  "name_ko": "시야 나누기",
   "_desc_en": "<p>Your patron temporarily links your vision with that of another, causing both of you to be able to see through each other's eyes. For the duration of the hex, the two of you share any vision-based senses (such as darkvision or low-light vision) and gain a +2 status bonus to Perception checks, but if either of you are @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} or @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled}, you both are.</p>\n<p>If you cast share vision while a previous casting of this hex is still in effect, the previous effect ends.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.eQzFYXLYPrGc9EBI]{Spell Effect: Share Vision}</p>",
-  "_desc_ko": "<p>당신의 후원자가 당신의 시야를 다른 이의 시야와 일시적으로 연결하여, 둘 모두가 서로의 눈을 통해 볼 수 있게 합니다. 흑마술의 지속 시간 동안 두 사람은 시각 기반 감각(암시야나 저조도 시야 등)을 공유하고 지각 판정에 +2 상태 보너스를 얻지만, 둘 중 한 명이 @link[conditions.blinded]이나 @link[conditions.dazzled] 상태가 되면 둘 다 그 상태가 됩니다.</p>\n<p>이전에 시전한 이 흑마술이 아직 효과 중일 때 시야 공유를 다시 시전하면, 이전 효과가 종료됩니다.</p>\n",
+  "_desc_ko": "<p>후원자가 당신의 시야를 다른 이의 시야와 잠시 이어, 서로의 눈으로 볼 수 있게 합니다. 주술이 지속되는 동안 둘은 시각에 바탕을 둔 모든 감각(암시야나 저조도 시야 등)을 함께 쓰고 지각 판정에 +2 상태 보너스를 얻습니다. 그러나 둘 가운데 하나라도 @link[conditions.blinded]{실명}이나 @link[conditions.dazzled]{눈부심} 상태가 되면 둘 다 그 상태가 됩니다.</p>\n<p>앞서 시전한 이 주술이 아직 이어지는 동안 <em>시야 나누기</em>를 시전하면, 앞선 효과는 끝납니다.</p>\n",
   "_target_ko": "동의한 크리처 1명"
  },
  {
@@ -64635,9 +64635,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Show the Way",
-  "name_ko": "길을 보여주기",
+  "name_ko": "길잡이",
   "_desc_en": "<p>You and allies in the area gain preternatural knowledge of the path ahead, allowing you to intuit the best way forward and avoid potential obstacles, such as difficult or confusing terrain. For the purpose of long-distance overland travel during exploration mode, traveling through difficult terrain reduces you to only three-quarters your travel Speed instead of half, and traveling through greater difficult terrain reduces your travel Speed to only half your travel Speed instead of one-third. Show the way doesn't prevent you from falling into traps or encountering other artificial obstacles and hazards.</p><hr /><p><strong>Heightened (6th)</strong> For the purpose of long-distance overland travel during exploration mode, traveling through difficult terrain doesn't reduce your travel Speed at all, and traveling through greater difficult terrain reduces your travel Speed to only three-quarters of its normal value instead of one-third.</p>",
-  "_desc_ko": "<p>당신과 범위 안의 아군은 앞길에 대한 초자연적 지식을 얻어, 나아갈 최선의 경로를 직감하고 어려운 지형이나 혼란스러운 지형 같은 잠재적 장애물을 피할 수 있습니다. 탐험 모드 중의 장거리 육상 이동에 있어, 어려운 지형을 통과할 때 이동 속도가 절반이 아니라 4분의 3으로만 감소하며, 극험지를 통과할 때 이동 속도가 3분의 1이 아니라 절반으로만 감소합니다. 길을 보여주기는 당신이 함정에 빠지거나 그 밖의 인공 장애물 및 위험요소를 마주치는 것을 막아주지는 않습니다.</p><hr /><p><strong>고양 (6랭크)</strong> 탐험 모드 중의 장거리 육상 이동에 있어, 어려운 지형을 통과해도 이동 속도가 전혀 감소하지 않으며, 극험지를 통과할 때 이동 속도가 3분의 1이 아니라 평소 값의 4분의 3으로만 감소합니다.</p>"
+  "_desc_ko": "<p>당신과 범위 안의 아군은 앞길에 관해 초자연적인 앎을 얻어, 나아가기 가장 좋은 길을 직감하고 험하거나 헷갈리는 지형 같은 장애물을 피할 수 있습니다. 탐험 모드에서 육로로 먼 거리를 갈 때, 어려운 지형을 지나면 여행 속도가 절반이 아니라 4분의 3으로만 줄고, 매우 어려운 지형을 지나면 3분의 1이 아니라 절반으로만 줄어듭니다. 길잡이가 함정에 빠지거나 사람이 만든 다른 장애물이나 위험 요소를 만나는 일까지 막아 주지는 않습니다.</p>\n<hr />\n<p><strong>고양 (6랭크)</strong> 탐험 모드에서 육로로 먼 거리를 갈 때, 어려운 지형을 지나도 여행 속도가 전혀 줄지 않고, 매우 어려운 지형을 지나면 여행 속도가 3분의 1이 아니라 평소의 4분의 3으로만 줄어듭니다.</p>"
  },
  {
   "_id": "TjWHgXqPv5jywMti",
@@ -65718,9 +65718,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Glamorize",
-  "name_ko": "글래머라이즈",
+  "name_ko": "매무새 꾸미기",
   "_desc_en": "<p>Using simple magical gestures, you alter a minor detail of your appearance (add or remove highlights to your hair color, apply or remove cosmetics, add polish or accessories to your nails, etc.) or create a small environmental effect that's confined to your person (adjust surrounding lighting to favor your good side, cause a brief wind to make your hair blow dramatically, make a small chime occur as you smile, etc.). While the spell is active, you can Sustain it to make further adjustments. The changes persist until the spell's duration ends.</p>\n<p>At the GM's discretion, such alterations might grant a +1 status bonus to certain tasks, such as Impersonate or @UUID[Compendium.pf2e.actionspf2e.Item.EEDElIyin4z60PXx]{Perform}.</p>",
-  "_desc_ko": "<p>간단한 마법 동작을 사용해, 당신은 자신의 외모의 사소한 부분을 바꾸거나(머리색에 하이라이트를 넣거나 빼기, 화장을 하거나 지우기, 손톱에 광택이나 장식을 더하기 등) 자신에게 한정된 작은 환경 효과를 만들어냅니다(당신의 좋은 쪽을 돋보이게 주변 조명을 조정하기, 잠깐의 바람을 일으켜 머리카락을 극적으로 흩날리게 하기, 당신이 미소 지을 때 작은 종소리가 울리게 하기 등). 주문이 활성화되어 있는 동안, 당신은 이를 유지하여 추가 조정을 할 수 있습니다. 변화는 주문의 지속시간이 끝날 때까지 이어집니다.</p>\n<p>GM의 재량에 따라, 이러한 변화는 @link[actions.perform]이나 위장 같은 특정 작업에 +1 상태 보너스를 부여할 수도 있습니다.</p>"
+  "_desc_ko": "<p>간단한 마법 손짓으로 겉모습의 사소한 부분을 바꾸거나(머리카락에 밝은 가닥을 넣거나 빼기, 화장을 하거나 지우기, 손톱에 윤이나 장식을 더하기 등), 자기 몸에만 미치는 작은 주변 효과를 냅니다(더 잘 나온 쪽 얼굴이 돋보이게 빛을 조절하기, 짧은 바람으로 머리카락을 극적으로 휘날리기, 웃을 때 작은 종소리를 울리기 등). 주문이 이어지는 동안 유지해서 더 손볼 수 있습니다. 바뀐 모습은 주문의 지속 시간이 끝날 때까지 남습니다.</p>\n<p>GM의 판단에 따라, 이런 변화는 변장이나 @link[actions.perform]{공연} 같은 일에 +1 상태 보너스를 줄 수도 있습니다.</p>"
  },
  {
   "_id": "UKsIOWmMx4hSpafl",
@@ -66547,9 +66547,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Wood Walk",
-  "name_ko": "나무 걷기",
+  "name_ko": "나무 타고 걷기",
   "_desc_en": "<p>Wood shapes itself according to your will readily, making staircases appear as you climb up the side of a tree, automatically weaving vines into ladders, or lowering branches to lift you up to the top. When you Cast this Spell, move up to your Speed in any direction or along any surface, so long as there are living plants or trees of size Large or larger within 15 feet of you. The wood allows you to move but doesn't protect you from hazardous terrain or other dangers. Each time you Sustain this spell, you can move again in the same way.</p><hr /><p><strong>Heightened (8th)</strong> The duration of this spell becomes 10 minutes. You no longer need to Sustain the spell to extend its duration, but you can Sustain it to move as described.</p>",
-  "_desc_ko": "<p>나무가 당신의 의지에 따라 쉽게 스스로 형태를 바꾸어, 당신이 나무 옆을 오를 때 계단을 나타나게 하고, 덩굴을 자동으로 엮어 사다리를 만들며, 가지를 내려 당신을 꼭대기까지 들어 올립니다. 이 주문을 시전할 때, 당신으로부터 15피트 이내에 대형 이상 크기의 살아 있는 식물이나 나무가 있는 한, 어떤 방향으로든 또는 어떤 표면을 따라서든 당신의 속도만큼 이동합니다. 나무는 당신이 이동하도록 해주지만, 위험한 지형이나 다른 위험으로부터 보호해 주지는 않습니다. 이 주문을 유지할 때마다, 같은 방식으로 다시 이동할 수 있습니다.</p><hr /><p><strong>고양 (8랭크)</strong> 이 주문의 지속시간이 10분이 됩니다. 지속시간을 연장하기 위해 더 이상 주문을 유지할 필요는 없지만, 앞서 설명한 대로 이동하기 위해 유지할 수는 있습니다.</p>"
+  "_desc_ko": "<p>나무가 뜻에 따라 선뜻 모양을 바꿉니다. 나무 옆면을 오르면 계단이 나타나고, 덩굴은 저절로 사다리로 엮이며, 가지가 내려와 당신을 꼭대기까지 들어 올립니다. 이 주문을 시전하면, 15피트 안에 대형 이상의 살아 있는 식물이나 나무가 있는 한 자신의 이동 속도만큼 어느 방향으로든, 어느 표면을 따라서든 움직입니다. 나무는 당신이 움직이게 해 주지만 위험 지형이나 다른 위험에서 지켜 주지는 않습니다. 이 주문을 유지할 때마다 같은 방식으로 다시 움직일 수 있습니다.</p>\n<hr />\n<p><strong>고양 (8랭크)</strong> 주문의 지속 시간이 10분이 됩니다. 지속 시간을 이어 가려고 주문을 유지하지 않아도 되지만, 유지해서 위에 적힌 대로 움직일 수 있습니다.</p>"
  },
  {
   "_id": "Uqj344bezBq3ESdq",
@@ -67311,9 +67311,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Confront Selves",
-  "name_ko": "대면하는 자아들",
+  "name_ko": "또 다른 나와의 대면",
   "_desc_en": "<p>You show the target the spiraling web of actions and consequences that is their life and the changes wrought by these decisions upon themselves and those around them. These events swirl around the target like shards of broken pottery. When you Cast or Sustain this Spell, you force the target to confront an alternate permutation of themselves, witnessing the events of their life as if they'd chosen another path. They take 4d6 mental damage (basic Will save) and are @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} until the beginning of your next turn. On a critical success, the spell ends.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p>당신은 대상에게 그들의 삶을 이루는 나선형으로 얽힌 행동과 결과의 그물, 그리고 그러한 선택들이 자신과 주변 사람들에게 초래한 변화를 보여줍니다. 이 사건들은 깨진 도자기 파편처럼 대상 주위를 소용돌이칩니다. 이 주문을 시전하거나 유지할 때, 당신은 대상이 자신의 또 다른 변형된 모습과 대면하도록 강제하여, 마치 그들이 다른 길을 선택했더라면 벌어졌을 삶의 사건들을 목격하게 만듭니다. 대상은 4d6 정신 피해를 입고(기본 의지 내성), 당신의 다음 턴 시작까지 @link[conditions.clumsy]{1} 상태가 됩니다. 대성공 시, 주문은 종료됩니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d6 증가합니다.</p>",
+  "_desc_ko": "<p>행동과 결과가 소용돌이처럼 얽힌 대상의 삶과, 그 결정이 대상과 주위 사람에게 가져온 변화를 보여 줍니다. 지난 일들은 깨진 도자기 조각처럼 대상 주위를 맴돕니다. 이 주문을 시전하거나 유지할 때, 대상이 다른 길을 골랐을 때의 삶을 지켜보며 또 다른 자신과 마주하게 합니다. 대상은 정신 피해 4d6을 받고(기본 의지 내성), 당신의 다음 턴이 시작될 때까지 @link[conditions.clumsy]{서투름 1} 상태가 됩니다. 대성공하면 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d6 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -67956,7 +67956,7 @@
   "name_en": "Bottle the Storm",
   "name_ko": "폭풍 가두기",
   "_desc_en": "<p><strong>Trigger</strong> You would take electricity damage.</p><hr /><p>When lightning is turned against you, you store the charge safely within yourself, unleashing it when the time is right. You gain electricity resistance 10 against the triggering effect. If you successfully prevent damage in this way, at any time during the spell's duration, you can spend a single action, which has the attack trait, to expend the charge and make a spell attack against the AC of a target within 60 feet. This attack deals electricity damage equal to the damage prevented by <em>bottle the storm</em>. If you Cast <em>bottle the storm</em> a second time before the original duration elapses, or if you do not make this attack within 1 minute, the stored charge dissipates harmlessly.</p><hr /><p><strong>Heightened (7th)</strong> The resistance increases to 15, and you can immediately make the spell attack granted by <em>bottle the storm</em> as part of the reaction used to Cast the Spell.</p>\n<p><strong>Heightened (10th)</strong> The resistance increases to 20, and you can immediately make the spell attack granted by <em>bottle the storm</em> as part of the reaction used to Cast the Spell.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.GlggmEqkGVj1noOD]{Spell Effect: Bottle the Storm}</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 당신이 전기 피해를 입으려 합니다.</p><hr /><p>번개가 당신을 향할 때, 당신은 그 전하를 자신 안에 안전하게 저장했다가 적절한 때에 방출합니다. 당신은 발동조건이 된 효과에 대해 전기 저항 10을 얻습니다. 이런 식으로 피해를 성공적으로 막아냈다면, 주문의 지속시간 동안 언제든지 공격 특성을 지닌 단일 행동 하나를 소모하여 저장된 전하를 방출하고 60피트 이내의 대상 하나의 AC에 대해 주문 공격을 할 수 있습니다. 이 공격은 <em>폭풍 가두기</em>가 막아낸 피해량과 동일한 전기 피해를 입힙니다. 원래 지속시간이 끝나기 전에 <em>폭풍 가두기</em>를 다시 시전하거나 1분 이내에 이 공격을 하지 않으면, 저장된 전하는 아무런 해도 없이 흩어집니다.</p><hr /><p><strong>고양 (7랭크)</strong> 저항이 15로 증가하며, 주문을 시전하는 데 사용한 반응의 일부로 <em>폭풍 가두기</em>가 부여하는 주문 공격을 즉시 할 수 있습니다.</p>\n<p><strong>고양 (10랭크)</strong> 저항이 20으로 증가하며, 주문을 시전하는 데 사용한 반응의 일부로 <em>폭풍 가두기</em>가 부여하는 주문 공격을 즉시 할 수 있습니다.</p>\n"
+  "_desc_ko": "<p><strong>발동 조건</strong> 전기 피해를 받게 됩니다.</p>\n<hr />\n<p>번개가 당신을 향하면, 그 전하를 몸 안에 안전하게 가두었다가 때가 되면 풀어놓습니다. 발동시킨 효과에 대해 전기 저항 10을 얻습니다. 이렇게 피해를 막아 냈다면, 주문이 지속되는 동안 언제든 공격 특성이 있는 단일 행동으로 전하를 소모해 60피트 안에 있는 대상의 AC에 대해 주문 명중 굴림을 할 수 있습니다. 이 공격은 <em>폭풍 가두기</em>로 막은 피해만큼 전기 피해를 줍니다. 처음 지속 시간이 다 지나기 전에 <em>폭풍 가두기</em>를 다시 시전하거나 1분 안에 이 공격을 하지 않으면, 가둬 둔 전하는 해롭지 않게 흩어집니다.</p>\n<hr />\n<p><strong>고양 (7랭크)</strong> 저항이 15로 늘어나고, 이 주문을 시전하는 데 쓴 반응의 일부로 <em>폭풍 가두기</em>가 주는 주문 명중 굴림을 즉시 할 수 있습니다.</p>\n<p><strong>고양 (10랭크)</strong> 저항이 20으로 늘어나고, 이 주문을 시전하는 데 쓴 반응의 일부로 <em>폭풍 가두기</em>가 주는 주문 명중 굴림을 즉시 할 수 있습니다.</p>\n"
  },
  {
   "_id": "VVAZPCvd4d90qVA1",
@@ -68399,9 +68399,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Entreat the Many",
-  "name_ko": "다수를 간청하다",
+  "name_ko": "뭇 영혼에게 청하기",
   "_desc_en": "<p>You manifest echoes of all the spirits you've ever bonded with at once, in a spiraling cyclone of colorful forms. They deal 8d8 force damage to each enemy in the area, with a basic Fortitude save. Additionally, creatures that critically fail the save are knocked @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d8.</p>",
-  "_desc_ko": "<p>당신은 지금껏 맺어온 모든 정령의 메아리를 한꺼번에 발현시켜, 형형색색의 형상이 소용돌이치는 회오리를 만듭니다. 이들은 범위 내의 각 적에게 8d8 역장 피해를 입히며, 기본 인내 내성이 적용됩니다. 또한 내성에 대실패한 크리처는 @link[conditions.prone] 상태가 됩니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d8 증가합니다.</p>"
+  "_desc_ko": "<p>지금까지 유대를 맺은 모든 영혼의 메아리를 한꺼번에 불러내, 갖가지 색의 형체가 휘도는 회오리를 일으킵니다. 영혼들은 범위 안의 각 적에게 역장 피해 8d8을 줍니다(기본 인내 내성). 내성에 대실패한 크리처는 @link[conditions.prone]{넘어짐} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d8 늘어납니다.</p>"
  },
  {
   "_id": "ViqzVEprQVzCXZ9f",
@@ -71630,9 +71630,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Slough Skin",
-  "name_ko": "피부 탈피",
+  "name_ko": "허물벗기",
   "_desc_en": "<p>You continually and harmlessly slough off the top layer of your skin while new skin regenerates immediately, quickly moving damaging substances away from your body. The flat check to remove persistent damage from effects that coat your skin (such as most persistent acid damage) is reduced to 5, and you gain a +2 status bonus to your initial save against contact poison (but not to further saves since, by that point, the toxin has already entered your system).</p>\n<p>If you're affected by an effect other than persistent damage that depends on continuous contact with your skin, and if that effect allows a saving throw, you receive a new saving throw against that effect at the end of each turn when you attempt your flat checks against persistent damage, and you also receive a +2 status bonus to those saving throws.</p>\n<p>While affected by this spell, your continually shedding skin makes you much easier to @UUID[Compendium.pf2e.actionspf2e.Item.EA5vuSgJfiHH7plD]{Track}. Anyone Tracking you gains a +2 circumstance bonus to do so, and you can't Hide Your Tracks.</p>",
-  "_desc_ko": "<p>당신은 새 피부가 즉시 재생되는 동안 피부의 가장 바깥층을 지속적으로 그리고 무해하게 벗겨내어, 유해 물질을 몸에서 빠르게 떼어냅니다. 피부를 뒤덮는 효과(대부분의 지속 산성 피해 등)로 인한 지속 피해를 제거하기 위한 단순 판정의 DC가 5로 낮아지며, 접촉 독에 대한 최초 내성에 +2 상태 보너스를 얻습니다(다만 그 이후의 내성에는 적용되지 않는데, 그 시점에는 독소가 이미 몸속으로 들어왔기 때문입니다).</p>\n<p>지속 피해가 아니면서 피부와의 지속적인 접촉에 의존하는 효과에 영향을 받고 있고 그 효과가 내성을 허용한다면, 지속 피해에 대한 단순 판정을 시도하는 매 턴이 끝날 때 그 효과에 대해 새로운 내성을 굴릴 수 있으며, 그 내성에도 +2 상태 보너스를 얻습니다.</p>\n<p>이 주문의 영향을 받는 동안, 지속적으로 벗겨지는 피부 때문에 당신을 @link[actions.track]하기가 훨씬 쉬워집니다. 당신을 추적하는 자는 누구든 그렇게 하는 데 +2 상황 보너스를 얻으며, 당신은 흔적 감추기를 할 수 없습니다.</p>"
+  "_desc_ko": "<p>피부 맨 위층이 끊임없이, 해롭지 않게 벗겨지고 새 피부가 바로 돋아나, 해로운 물질을 몸에서 재빨리 떨어냅니다. 피부에 들러붙는 효과가 주는 지속 피해(대부분의 지속 산성 피해 등)를 없애는 단순 판정의 DC가 5로 낮아지고, 접촉 독에 대한 첫 내성 굴림에 +2 상태 보너스를 얻습니다(그 뒤로는 독소가 이미 몸속에 들어왔으므로 이후의 내성 굴림에는 적용되지 않습니다).</p>\n<p>지속 피해가 아니면서 피부에 계속 닿아 있어야 이어지는 효과를 받고 있고 그 효과가 내성 굴림을 허용한다면, 턴이 끝나고 지속 피해에 대한 단순 판정을 할 때마다 그 효과에 대해 새로 내성을 굴릴 수 있으며, 이 내성 굴림에도 +2 상태 보너스를 받습니다.</p>\n<p>이 주문의 영향을 받는 동안에는 끊임없이 벗겨지는 피부 때문에 @link[actions.track]{추적}하기가 훨씬 쉬워집니다. 당신을 추적하는 이는 +2 상황 보너스를 얻으며, 당신은 흔적 숨기기를 할 수 없습니다.</p>"
  },
  {
   "_id": "X3fWP6YCSzcdtg93",
@@ -73304,9 +73304,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Clouded Focus",
-  "name_ko": "흐릿한 포커스",
+  "name_ko": "흐려진 초점",
   "_desc_en": "<p>You sharpen a creature's senses, though more distant objects become hazy, indistinct, or muted to it. The target gains a +1 status bonus to Perception checks attempted with any of its precise senses. Furthermore, any imprecise senses the target has are sharpened to precise senses (though they don't receive the status bonus). However, the target can't perceive anything beyond a range of 20 feet with any of its senses.</p>\n<p>The duration is determined by the target's Will save. You can allow allies to choose the outcome instead of attempting a saving throw.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is affected for 1 round.</p>\n<p><strong>Failure</strong> The target is affected for 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but the target can't perceive anything beyond a range of 10 feet.</p><hr /><p><strong>Heightened (3rd)</strong> You can target up to 2 creatures.</p>\n<p><strong>Heightened (6th)</strong> You can target up to 4 creatures.</p>",
-  "_desc_ko": "<p>대상 크리처의 감각을 예리하게 만들지만, 더 멀리 있는 물체는 흐릿하거나 불분명하거나 희미하게 보이게 됩니다. 대상은 자신의 모든 정확한 감각으로 시도하는 지각 판정에 +1 상태 보너스를 얻습니다. 또한 대상이 지닌 모든 부정확 감각이 정확한 감각으로 예리해집니다(다만 이러한 감각은 상태 보너스를 받지 않습니다). 그러나 대상은 어떤 감각으로도 20피트 범위 너머의 것을 감지할 수 없습니다.</p>\n<p>지속시간은 대상의 의지 내성으로 결정됩니다. 내성을 시도하는 대신 아군이 결과를 선택하도록 허용할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 영향을 받습니다.</p>\n<p><strong>실패</strong> 대상은 1분 동안 영향을 받습니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 대상은 10피트 범위 너머의 것을 전혀 감지할 수 없습니다.</p><hr /><p><strong>고양 (3랭크)</strong> 최대 2체의 크리처를 대상으로 삼을 수 있습니다.</p>\n<p><strong>고양 (6랭크)</strong> 최대 4체의 크리처를 대상으로 삼을 수 있습니다.</p>",
+  "_desc_ko": "<p>크리처의 감각을 날카롭게 하지만, 멀리 있는 것은 뿌옇거나 흐릿하거나 먹먹하게 느껴지게 합니다. 대상은 정확한 감각으로 하는 지각 판정에 +1 상태 보너스를 얻습니다. 또한 대상의 부정확한 감각은 모두 정확한 감각으로 날카로워집니다(이 감각에는 상태 보너스가 적용되지 않습니다). 그러나 대상은 어떤 감각으로도 20피트 너머를 지각할 수 없습니다.</p>\n<p>지속 시간은 대상의 의지 내성으로 정해집니다. 아군에게는 내성을 굴리는 대신 결과를 고르게 할 수 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 영향을 받습니다.</p>\n<p><strong>실패</strong> 대상은 1분 동안 영향을 받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 10피트 너머를 지각할 수 없습니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 크리처를 2명까지 대상으로 삼을 수 있습니다.</p>\n<p><strong>고양 (6랭크)</strong> 크리처를 4명까지 대상으로 삼을 수 있습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -74468,9 +74468,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Serrate",
-  "name_ko": "톱니 모양",
+  "name_ko": "톱날 돋우기",
   "_desc_en": "<p>With a pinch, the metal of a weapon twists, adding numerous jagged blades along its surface. Strikes with the target weapon deal an additional 1d4 slashing damage until the start of your next turn.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.CDNKDV3UsAp95D1m]{Spell Effect: Serrate}</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The extra damage increased by 1d4.</p>",
-  "_desc_ko": "<p>손끝으로 집어내면 무기의 금속이 비틀리며 표면을 따라 수많은 들쭉날쭉한 칼날이 돋아납니다. 대상 무기로 가하는 타격은 당신의 다음 턴 시작까지 추가로 1d4 참격 피해를 입힙니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 추가 피해가 1d4씩 증가합니다.</p>",
+  "_desc_ko": "<p>한 번 꼬집으면 무기의 금속이 뒤틀리며 표면을 따라 삐죽빼죽한 날이 수없이 돋습니다. 당신의 다음 턴이 시작될 때까지 대상 무기로 하는 타격은 참격 피해 1d4를 더 줍니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 추가 피해가 1d4 늘어납니다.</p>",
   "_target_ko": "금속 무기 1개"
  },
  {
@@ -74557,9 +74557,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Pact Broker",
-  "name_ko": "협정 중개자",
+  "name_ko": "화친 중개",
   "_desc_en": "<p>You offer to broker a pact of peace. If the target accepts and doesn't take hostile actions against you and your allies during the hex's duration, you take a –1 status penalty to Deception checks to Lie to them. If they refuse and take a hostile action against you or an ally during the hex's duration, they must first attempt a Will save. If they accepted the offer and then take a hostile action against you or an ally during the hex's duration, they must first attempt a Will save and treat the result as one category worse. Regardless of the outcome, the target is then temporarily immune for 1 minute.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> The target takes 2d4 mental damage and a –1 status penalty to attack and damage rolls against you and your allies for the hex's duration.</p>\n<p><strong>Critical Failure</strong> As failure, but the penalty is –2.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.vFZ7hG2j2DIQGkXg]{Spell Effect: Pact Broker}</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d4.</p>",
-  "_desc_ko": "<p>당신은 평화의 협정을 중개하겠다고 제안합니다. 대상이 이를 받아들이고 저주 지속시간 동안 당신과 당신의 아군에게 적대 행동을 취하지 않는다면, 당신은 그들에게 거짓말을 하기 위한 기만 판정에 –1 상태 페널티를 받습니다. 대상이 이를 거부하고 저주 지속시간 동안 당신이나 아군에게 적대 행동을 취하려 한다면, 그들은 먼저 의지 내성을 시도해야 합니다. 대상이 제안을 받아들인 뒤 저주 지속시간 동안 당신이나 아군에게 적대 행동을 취한다면, 그들은 먼저 의지 내성을 시도해야 하며 결과를 한 단계 나쁘게 취급합니다. 결과와 무관하게 대상은 이후 1분간 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 2d4 정신 피해를 입고, 저주 지속시간 동안 당신과 당신의 아군에 대한 공격 및 피해 굴림에 –1 상태 페널티를 받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 페널티가 –2입니다.</p>\n<hr /><p><strong>고양 (+1)</strong> 피해가 1d4씩 증가합니다.</p>",
+  "_desc_ko": "<p>화친을 맺자고 제안합니다. 대상이 받아들이고 주술이 지속되는 동안 당신과 아군에게 적대 행동을 하지 않으면, 당신은 대상에게 거짓말을 하는 기만 판정에 -1 상태 페널티를 받습니다. 대상이 거절하고 주술이 지속되는 동안 당신이나 아군에게 적대 행동을 하려면, 먼저 의지 내성을 굴려야 합니다. 제안을 받아들여 놓고 주술이 지속되는 동안 당신이나 아군에게 적대 행동을 하려 해도 먼저 의지 내성을 굴려야 하며, 결과를 한 단계 나쁘게 칩니다. 결과가 어떻든 대상은 그 뒤 1분 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 정신 피해 2d4를 받고, 주술이 지속되는 동안 당신과 아군에 대한 명중 굴림과 피해 굴림에 -1 상태 페널티를 받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만 페널티가 -2입니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -75200,9 +75200,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Entreat Spirit",
-  "name_ko": "영혼 호출",
+  "name_ko": "영혼에게 청하기",
   "_desc_en": "<p>You invite a spirit you've bonded with to bolster your mind. You gain a +1 status bonus to an Intelligence-, Wisdom-, or Charisma-based skill of your choice. Additionally, you gain a +1 status bonus to saving throws against curse, death, emotion, and fear effects.</p><hr /><p><strong>Heightened (4th)</strong> The status bonus to the skill and your saving throws increases to +2.</p>\n<p><strong>Heightened (8th)</strong> The status bonus to the skill and your saving throws increases to +3.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Fms3IfhXqHiKAxlC]{Spell Effect: Entreat Spirit}</p>",
-  "_desc_ko": "<p>당신은 인연을 맺은 영혼을 불러 정신을 북돋습니다. 당신은 선택한 지능·지혜·매력 기반 기술 하나에 +1 상태 보너스를 얻습니다. 또한 저주, 죽음, 감정, 공포 효과에 대한 내성에 +1 상태 보너스를 얻습니다.</p><hr /><p><strong>고양 (4랭크)</strong> 기술과 내성에 대한 상태 보너스가 +2로 증가합니다.</p>\n<p><strong>고양 (8랭크)</strong> 기술과 내성에 대한 상태 보너스가 +3으로 증가합니다.</p>\n"
+  "_desc_ko": "<p>유대를 맺은 영혼을 불러 마음을 북돋게 합니다. 지능, 지혜, 매력 기반 기술 가운데 원하는 하나에 +1 상태 보너스를 얻습니다. 또한 저주, 죽음, 감정, 공포 효과에 대한 내성 굴림에 +1 상태 보너스를 얻습니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 기술과 내성 굴림에 주는 상태 보너스가 +2로 늘어납니다.</p>\n<p><strong>고양 (8랭크)</strong> 기술과 내성 굴림에 주는 상태 보너스가 +3으로 늘어납니다.</p>\n"
  },
  {
   "_id": "Yrek2Yd4k3DPC2zV",
@@ -75268,9 +75268,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Zenith Star",
-  "name_ko": "천정별",
+  "name_ko": "천정의 별",
   "_desc_en": "<p>You call a tiny star to orbit a creature in a sparkling halo before shooting up into the heavens, where it marks the creature's rough location. The target must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>\n<p><strong>Failure</strong> The target is dazzled for 1 round. While the spell persists, as long as you can see the night sky and the target is visible from the same night sky, you can sense the approximate direction and distance to the creature by Sustaining the spell. This is enough to track the creature, but not pinpoint their exact square (for instance, to make an attack). You can set a number of zenith stars equal to your Wisdom modifier; if you exceed this number, your oldest zenith star is automatically Dismissed.</p>\n<p><strong>Critical Failure</strong> As failure, but the target is @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} for 1 round.</p><hr /><p><strong>Heightened (+1)</strong> The duration increases by 1 day.</p>\n<p><strong>Heightened (4th)</strong> You ignore the @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} condition against targets marked by zenith star.</p>",
-  "_desc_ko": "<p>당신은 작은 별 하나를 불러내어 반짝이는 후광처럼 크리처 주위를 돌게 한 뒤 하늘로 쏘아 올려, 그 별이 크리처의 대략적인 위치를 표시하도록 합니다. 대상은 인내 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 @link[conditions.dazzled] 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 1라운드 동안 눈부심 상태가 됩니다. 주문이 지속되는 동안, 당신이 밤하늘을 볼 수 있고 대상이 같은 밤하늘에서 보이는 한, 주문을 유지함으로써 그 크리처의 대략적인 방향과 거리를 감지할 수 있습니다. 이는 크리처를 추적하기에는 충분하지만, 그 정확한 칸을 특정하기에는(예를 들어 공격을 하기 위해서는) 충분하지 않습니다. 당신은 자신의 지혜 수정치와 같은 수의 천정별을 설치할 수 있으며, 이 수를 초과하면 가장 오래된 천정별이 자동으로 해제됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 1라운드 동안 @link[conditions.blinded] 상태가 됩니다.</p><hr /><p><strong>고양 (+1)</strong> 지속 시간이 1일 증가합니다.</p>\n<p><strong>고양 (4랭크)</strong> 천정별로 표시된 대상에 대해서는 @link[conditions.concealed] 상태를 무시합니다.</p>",
+  "_desc_ko": "<p>작은 별을 불러 반짝이는 후광처럼 크리처 주위를 돌게 한 뒤, 하늘로 쏘아 올려 그 크리처가 있는 곳을 대강 표시하게 합니다. 대상은 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 1라운드 동안 @link[conditions.dazzled]{눈부심} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 1라운드 동안 눈부심 상태가 됩니다. 주문이 이어지는 동안, 당신에게 밤하늘이 보이고 대상도 같은 밤하늘 아래에서 보이는 곳에 있다면, 주문을 유지해 그 크리처가 있는 대략의 방향과 거리를 느낄 수 있습니다. 크리처를 추적하기에는 충분하지만, (공격을 하거나 할 때처럼) 정확한 칸을 짚어 낼 정도는 아닙니다. 천정의 별은 지혜 수정치와 같은 수까지 둘 수 있으며, 이를 넘으면 가장 오래된 천정의 별이 자동으로 해제됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 1라운드 동안 @link[conditions.blinded]{실명} 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 지속 시간이 1일 늘어납니다.</p>\n<p><strong>고양 (4랭크)</strong> 천정의 별로 표시된 대상에 대해서는 @link[conditions.concealed]{은폐} 상태를 무시합니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -76310,9 +76310,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Message Rune",
-  "name_ko": "메시지 룬",
+  "name_ko": "전언 룬",
   "_desc_en": "<p>You record a message up to 5 minutes long and inscribe a special rune on any flat unattended surface or small object within reach. The nature of the rune's appearance is up to you, but it's visible to everyone, and it must be no smaller than 2 inches in diameter. You also specify a trigger that creatures must meet to activate the rune.</p>\n<p>For the duration of the spell, creatures that meet the criteria of the trigger can touch the rune to hear the recorded message in their head as though you were speaking to them telepathically. You know when someone is listening to the message, but you don't know who's listening to it. You can Dismiss the spell.</p><hr /><p><strong>Heightened (+2)</strong> The duration increases for every 2 ranks, becoming 1 week, 1 month, 1 year, or unlimited respectively.</p>",
-  "_desc_ko": "<p>당신은 최대 5분 길이의 메시지를 녹음하고, 손이 닿는 거리 내의 평평하고 아무도 소지하지 않은 표면이나 작은 물체에 특별한 룬을 새깁니다. 룬의 겉모습은 당신이 정하지만, 누구에게나 보이며 지름이 2인치보다 작아서는 안 됩니다. 또한 크리처가 룬을 활성화하려면 충족해야 하는 발동 조건을 지정합니다.</p>\n<p>주문의 지속시간 동안, 발동 조건을 충족하는 크리처는 룬을 만져 당신이 정신감응으로 말하는 것처럼 녹음된 메시지를 머릿속으로 들을 수 있습니다. 당신은 누군가가 메시지를 듣고 있음은 알 수 있지만, 누가 듣고 있는지는 알 수 없습니다. 당신은 이 주문을 무효화할 수 있습니다.</p><hr /><p><strong>고양 (+2)</strong> 지속시간이 2랭크마다 증가하여, 각각 1주, 1개월, 1년, 무제한이 됩니다.</p>",
+  "_desc_ko": "<p>5분 길이까지의 전언을 녹음하고, 도달 거리 안에 있으며 아무도 지니지 않은 평평한 표면이나 작은 물체에 특별한 룬을 새깁니다. 룬의 생김새는 마음대로 정할 수 있지만 누구에게나 보이며, 지름이 2인치보다 작을 수는 없습니다. 룬을 작동시키려면 크리처가 채워야 하는 발동 조건도 정합니다.</p>\n<p>주문이 지속되는 동안, 발동 조건을 채운 크리처는 룬을 만져 당신이 정신감응으로 말하는 것처럼 머릿속으로 전언을 들을 수 있습니다. 누군가 전언을 듣고 있으면 당신은 그 사실을 알지만, 듣는 이가 누구인지는 모릅니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 랭크가 2 오를 때마다 지속 시간이 차례로 1주일, 1개월, 1년, 무제한으로 늘어납니다.</p>",
   "_target_ko": "방치된 평평한 표면 1곳이나 가벼운 부피의 비마법 물체 1개"
  },
  {
@@ -76714,7 +76714,7 @@
   "name_en": "Coral Scourge",
   "name_ko": "산호의 재앙",
   "_desc_en": "<p>Barnacles, coral, and other rough aquatic creatures grow on the target's body, getting in between their joints and stiffening their movement. This impedes the target's movement depending on the result of its saving throw.</p>\n<hr />\n<p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1}. The target can Interact to scrape the coral growths from its body, decreasing the clumsy condition to 0 and ending the spell.</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 2}. Each round at the beginning of its turn, the target becomes clumsy 1 or increases its clumsy condition by 1, to a maximum of 4. The target can Interact to scrape the coral growths from its body, decreasing the clumsy condition to 0 and ending the spell. If the target's clumsy condition caused by <em>coral scourge</em> reaches 4, the growths spread to cover the target's entire body, and the target becomes @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{Paralyzed}.</p>\n<p><strong>Critical Failure</strong> As failure, but when the target Interacts to scrape the coral growths from its body, it reduces its clumsy condition by 1, instead of decreasing it to 0, and decreasing the clumsy condition to 0 doesn't end the spell.</p>",
-  "_desc_ko": "<p>따개비와 산호를 비롯한 까슬까슬한 바다 크리처가 대상의 몸에 자라나, 관절 사이에 끼어들어 몸을 뻣뻣하게 합니다. 대상은 내성 굴림의 결과에 따라 움직임을 방해받습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.clumsy]{서투름 1} 상태가 됩니다. 대상은 상호작용으로 몸에 자란 산호를 긁어내 서투름 값을 0으로 낮추고 주문을 끝낼 수 있습니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.clumsy]{서투름 2} 상태가 됩니다. 매 라운드 자신의 턴이 시작될 때 대상은 서투름 1 상태가 되거나 서투름 값이 1 늘어나며, 최대 4까지 늘어납니다. 대상은 상호작용으로 몸에 자란 산호를 긁어내 서투름 값을 0으로 낮추고 주문을 끝낼 수 있습니다. <em>산호의 재앙</em> 때문에 생긴 서투름 값이 4에 이르면, 산호가 온몸을 뒤덮어 대상은 @link[conditions.paralyzed]{마비} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상이 상호작용으로 몸에 자란 산호를 긁어내면 서투름 값이 0이 되는 대신 1만 줄어들며, 서투름 값이 0이 되어도 주문이 끝나지 않습니다.</p>",
+  "_desc_ko": "<p>따개비와 산호를 비롯한 까슬까슬한 바다의 것들이 대상의 몸에 자라나, 관절 사이에 끼어들어 몸을 뻣뻣하게 합니다. 대상은 내성 굴림의 결과에 따라 움직임을 방해받습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.clumsy]{서투름 1} 상태가 됩니다. 대상은 상호작용으로 몸에 자란 산호를 긁어내 서투름 값을 0으로 낮추고 주문을 끝낼 수 있습니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.clumsy]{서투름 2} 상태가 됩니다. 매 라운드 자신의 턴이 시작될 때 대상은 서투름 1 상태가 되거나 서투름 값이 1 늘어나며, 최대 4까지 늘어납니다. 대상은 상호작용으로 몸에 자란 산호를 긁어내 서투름 값을 0으로 낮추고 주문을 끝낼 수 있습니다. <em>산호의 재앙</em> 때문에 생긴 서투름 값이 4에 이르면, 산호가 온몸을 뒤덮어 대상은 @link[conditions.paralyzed]{마비} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상이 상호작용으로 몸에 자란 산호를 긁어내면 서투름 값이 0이 되는 대신 1만 줄어들며, 서투름 값이 0이 되어도 주문이 끝나지 않습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -77456,7 +77456,7 @@
   "name_en": "Acid Storm",
   "name_ko": "산성 폭풍",
   "_desc_en": "<p>You evoke a storm of acid rain that pelts the area for the spell's duration. A creature that begins its turn in the area takes 3d8 acid damage (basic Reflex save).</p>\n<hr />\n<p><strong>Heightened (+2)</strong> The damage increases by 1d8.</p>",
-  "_desc_ko": "<p>산성비의 폭풍을 불러일으켜 주문의 지속시간 동안 해당 지역을 강타합니다. 자기 턴을 이 지역 안에서 시작하는 크리처는 3d8 산성 피해를 받습니다(기본 반사 내성).</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d8만큼 증가합니다.</p>"
+  "_desc_ko": "<p>주문이 지속되는 동안 범위에 쏟아지는 산성비의 폭풍을 불러냅니다. 범위 안에서 턴을 시작한 크리처는 산성 피해 3d8을 받습니다(기본 반사 내성).</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d8 늘어납니다.</p>"
  },
  {
   "_id": "ZXwxs5tRjEGrjAJT",
@@ -79605,9 +79605,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Arms of Nature",
-  "name_ko": "자연의 팔",
+  "name_ko": "자연의 무기고",
   "_desc_en": "<p>All wood, dead or alive, is your armory. When you cast this spell, you draw forth a <em>+1 weapon</em> of your choice from the target. The weapon must be 2 Bulk or less. This weapon is of the same material as the target.</p><hr /><p><strong>Heightened (3rd)</strong> The weapon is a <em>+1 striking weapon.</em></p>\n<p><strong>Heightened (5th)</strong> The weapon is a <em>+2 striking weapon.</em></p>\n<p><strong>Heightened (7th)</strong> The weapon is a <em>+3 greater striking weapon.</em></p>",
-  "_desc_ko": "<p>죽었든 살았든 모든 목재가 당신의 무기고입니다. 이 주문을 시전할 때, 당신은 대상으로부터 원하는 <em>+1 무기</em>를 하나 뽑아냅니다. 이 무기는 부피가 2 이하여야 합니다. 이 무기는 대상과 동일한 재질로 이루어집니다.</p><hr /><p><strong>고양 (3랭크)</strong> 무기가 <em>+1 강타 무기</em>가 됩니다.</p>\n<p><strong>고양 (5랭크)</strong> 무기가 <em>+2 강타 무기</em>가 됩니다.</p>\n<p><strong>고양 (7랭크)</strong> 무기가 <em>+3 상급 강타 무기</em>가 됩니다.</p>",
+  "_desc_ko": "<p>죽었든 살았든 모든 나무가 당신의 무기고입니다. 이 주문을 시전하면 대상에게서 원하는 <em>+1 무기</em>를 뽑아냅니다. 무기는 부피가 2 이하여야 하며, 대상과 같은 재료로 이루어집니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 무기는 <em>+1 강타 무기</em>입니다.</p>\n<p><strong>고양 (5랭크)</strong> 무기는 <em>+2 강타 무기</em>입니다.</p>\n<p><strong>고양 (7랭크)</strong> 무기는 <em>+3 상급 강타 무기</em>입니다.</p>",
   "_target_ko": "부피 4 이상의 나무 물체나 식물 1개"
  },
  {
@@ -80024,9 +80024,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Expeditious Excavation",
-  "name_ko": "신속한 발굴",
+  "name_ko": "순식간 파내기",
   "_desc_en": "<p><strong>Area</strong> (continued) cube of dirt 5 feet across or smaller</p><hr /><p>You remove loose dirt, dust, gravel, sand, and the like (though not solid stone) up to the size of a 5-foot cube. Any Medium or smaller creature standing atop the earth when the spell is cast must attempt a Reflex save or @Check[acrobatics] check.</p>\n<p><strong>Success</strong> The creature is unaffected and can choose to either descend the pit without damage or move to the nearest available space of its choice.</p>\n<p><strong>Failure</strong> The creature falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} in the nearest available space of its choice or falls into the pit if it prefers.</p>\n<p><strong>Critical Failure</strong> The creature falls into the pit excavated by the spell and lands prone, taking falling damage as normal.</p><hr /><p><strong>Heightened (+2)</strong> The spell can excavate an additional 5-foot cube of earth. If you excavate all four 5-foot cubes beneath a Large creature, it must attempt a Reflex save or Acrobatics check, as above.</p>",
-  "_desc_ko": "<p><strong>범위</strong> (계속) 한 변이 5피트 이하인 흙 정육면체</p><hr /><p>당신은 최대 5피트 정육면체 크기까지 느슨한 흙, 먼지, 자갈, 모래 및 그와 유사한 것(단, 단단한 돌은 제외)을 제거합니다. 주문이 시전될 때 그 흙 위에 서 있는 모든 중형 이하 크리처는 반사 내성이나 곡예 판정 판정을 시도해야 합니다.</p>\n<p><strong>성공</strong> 크리처는 영향을 받지 않으며, 피해 없이 구덩이로 내려가거나 자신이 선택한 가장 가까운 이용 가능한 공간으로 이동할 수 있습니다.</p>\n<p><strong>실패</strong> 크리처는 자신이 선택한 가장 가까운 이용 가능한 공간에서 @link[conditions.prone] 상태가 되거나, 원한다면 구덩이로 떨어집니다.</p>\n<p><strong>대실패</strong> 크리처는 주문으로 파낸 구덩이로 떨어져 넘어진 채 착지하며, 정상적으로 낙하 피해를 입습니다.</p><hr /><p><strong>고양 (+2)</strong> 주문이 추가로 5피트 정육면체 크기의 흙을 파낼 수 있습니다. 대형 크리처 아래의 5피트 정육면체 네 개를 모두 파내면, 그 크리처는 위와 같이 반사 내성이나 곡예 판정을 시도해야 합니다.</p>"
+  "_desc_ko": "<p><strong>범위</strong> (계속) 한 변이 5피트 이하인 흙 정육면체</p>\n<hr />\n<p>한 변이 5피트인 정육면체만큼까지 부슬부슬한 흙, 먼지, 자갈, 모래 등을 없앱니다(단단한 돌은 없앨 수 없습니다). 주문을 시전할 때 그 땅 위에 서 있던 중형 이하의 크리처는 반사 내성이나 곡예 판정을 굴려야 합니다.</p>\n<p><strong>성공</strong> 크리처는 영향을 받지 않으며, 피해를 받지 않고 구덩이로 내려가거나 원하는 가장 가까운 빈 공간으로 움직일 수 있습니다.</p>\n<p><strong>실패</strong> 크리처는 원하는 가장 가까운 빈 공간에서 @link[conditions.prone]{넘어짐} 상태가 되거나, 원한다면 구덩이로 떨어집니다.</p>\n<p><strong>대실패</strong> 크리처는 주문으로 파낸 구덩이에 떨어져 넘어짐 상태가 되고, 평소처럼 낙하 피해를 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 주문으로 5피트 흙 정육면체를 하나 더 파낼 수 있습니다. 대형 크리처 아래에 있는 5피트 정육면체 4개를 모두 파내면, 그 크리처도 위와 같이 반사 내성이나 곡예 판정을 굴려야 합니다.</p>"
  },
  {
   "_id": "aYn7Xgrz4vIMNeIc",
@@ -82754,7 +82754,7 @@
   "name_en": "Cloak of Light",
   "name_ko": "빛의 망토",
   "_desc_en": "<p>You surround yourself in holy light that restores the living and rebuffs undead. You glow with bright light in a 30-foot radius and dim light to the next 30 feet. Living creatures that begin their turn adjacent to you recover 4d6 Hit Points. Undead creatures that begin their turn adjacent to you take 4d6 vitality damage (basic Fortitude save).</p><hr /><p><strong>Heightened (+2)</strong> The healing increases by 2d6, and the damage to undead increases by 2d6.</p>",
-  "_desc_ko": "<p>당신은 산 자를 회복시키고 언데드를 물리치는 신성한 빛으로 자신을 감쌉니다. 당신은 30피트 반경으로 밝은 빛을, 그다음 30피트까지 희미한 빛을 냅니다. 당신과 인접한 채로 자기 턴을 시작하는 살아 있는 크리처는 4d6 HP를 회복합니다. 당신과 인접한 채로 자기 턴을 시작하는 언데드 크리처는 4d6 활력 피해를 입습니다(기본 인내 내성).</p><hr /><p><strong>고양 (+2)</strong> 치유량이 2d6, 언데드에게 입히는 피해가 2d6 증가합니다.</p>"
+  "_desc_ko": "<p>산 자를 회복시키고 언데드를 물리치는 신성한 빛으로 몸을 두릅니다. 반지름 30피트에 밝은 빛을, 그 너머 30피트까지 희미한 빛을 냅니다. 당신에게 인접한 채 턴을 시작한 살아 있는 크리처는 HP 4d6을 회복합니다. 당신에게 인접한 채 턴을 시작한 언데드 크리처는 활력 피해 4d6을 받습니다(기본 인내 내성).</p>\n<hr />\n<p><strong>고양 (+2)</strong> 회복량이 2d6, 언데드에게 주는 피해가 2d6 늘어납니다.</p>"
  },
  {
   "_id": "bay4AfSu2iIozNNW",
@@ -83925,7 +83925,7 @@
   "name_en": "Share Burden",
   "name_ko": "짐 나누기",
   "_desc_en": "<p><strong>Trigger</strong> An ally within range is about to attempt a saving throw against a harmful emotion effect, and you would not otherwise have to save against the effect.</p><hr /><p>You shoulder some of your ally's pain. Both you and your ally use the outcome one degree of success better than the result of your ally's saving throw, even if the triggering effect usually affects only one target.</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 내의 아군이 유해한 감정 효과에 대해 내성을 시도하려 하며, 그렇지 않았다면 당신은 그 효과에 대해 내성을 굴릴 필요가 없는 경우.</p><hr /><p>당신은 아군의 고통 일부를 짊어집니다. 당신과 아군 모두 아군의 내성 결과보다 한 단계 높은 성공 등급의 결과를 사용합니다. 유발한 효과가 보통 하나의 대상에게만 영향을 미치더라도 마찬가지입니다.</p>",
+  "_desc_ko": "<p><strong>발동 조건</strong> 사거리 안의 아군이 해로운 감정 효과에 대한 내성을 굴리려고 하며, 당신은 그 효과에 대해 내성을 굴리지 않아도 됩니다.</p>\n<hr />\n<p>아군의 고통 일부를 짊어집니다. 발동시킨 효과가 보통 대상 하나에게만 영향을 준다고 해도, 당신과 아군은 둘 다 아군의 내성 굴림 결과보다 한 단계 나은 성공 단계를 씁니다.</p>",
   "_target_ko": "자신과 발동시킨 아군"
  },
  {
@@ -84117,7 +84117,7 @@
   "name_en": "Stasis",
   "name_ko": "정지",
   "_desc_en": "<p>The flow of time congeals around an object or creature, holding it in place. The target must attempt a Will save (an unattended object automatically critically fails its save).</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1} as time thickens around it.</p>\n<p><strong>Failure</strong> Time ceases to pass for the target for 1 round. It is invulnerable to all damage, it can't be targeted or affected by anything, and no rounds elapse for any timed durations, conditions, afflictions, and other effects it has. While in stasis, the target can't be moved, and it remains fixed in place, defying gravity if need be.</p>\n<p><strong>Critical Failure</strong> As failure, but the target is held in stasis for 3 rounds. At the end of each of its turns, it can attempt a Will save to reduce the remaining duration by 1 round or end it entirely on a critical success.</p>",
-  "_desc_ko": "<p>시간의 흐름이 물체나 크리처 주위에서 응고하여 그것을 제자리에 붙들어 둡니다. 대상은 의지 내성을 시도해야 합니다(방치된 물체는 자동으로 내성에 대실패합니다).</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상 주위로 시간이 걸쭉해지면서 대상은 @link[conditions.stunned]{1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상에게 1라운드 동안 시간이 흐르지 않습니다. 대상은 모든 피해에 무적이 되고, 그 무엇에도 대상이 되거나 영향을 받지 않으며, 대상이 지닌 어떤 시간제 지속시간, 상태이상, 질병, 기타 효과에 대해서도 라운드가 경과하지 않습니다. 정지 상태에 있는 동안 대상은 이동될 수 없으며, 필요하다면 중력을 거스르면서까지 제자리에 고정된 채로 남아 있습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 3라운드 동안 정지 상태로 붙들립니다. 자기 턴이 끝날 때마다 대상은 의지 내성을 시도하여 남은 지속시간을 1라운드 줄이거나, 대성공 시 완전히 종료할 수 있습니다.</p>",
+  "_desc_ko": "<p>시간의 흐름이 물체나 크리처 주위에 엉겨 붙어 그 자리에 붙들어 둡니다. 대상은 의지 내성을 굴려야 합니다. (아무도 지니지 않은 물체는 자동으로 대실패합니다.)</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 주위의 시간이 끈적해져 @link[conditions.stunned]{기절 1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 1라운드 동안 대상에게 시간이 흐르지 않습니다. 대상은 어떤 피해도 받지 않고, 무엇의 대상이 되거나 영향을 받을 수도 없으며, 대상이 지닌 시간제 지속 시간, 상태, 고통을 비롯한 다른 효과의 라운드도 흐르지 않습니다. 정지해 있는 동안 대상은 움직여질 수 없고, 필요하다면 중력마저 거스르며 제자리에 고정됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 3라운드 동안 정지합니다. 대상은 자신의 턴이 끝날 때마다 의지 내성을 굴려, 성공하면 남은 지속 시간을 1라운드 줄이고 대성공하면 완전히 끝낼 수 있습니다.</p>",
   "_target_ko": "크리처 1명이나 합쳐서 부피 1 이하의 물체"
  },
  {
@@ -84313,9 +84313,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Dutiful Challenge",
-  "name_ko": "충실한 도전",
+  "name_ko": "의무의 도전",
   "_desc_en": "<p>As you challenge an enemy, you take some of its attention away from your allies. The target takes a -1 status penalty to attack rolls, damage rolls, and skill checks against creatures other than you, and you take a -1 status penalty to attack rolls, damage rolls, and skill checks against creatures other than the target.</p>\n<p>Each time a creature other than you uses a hostile action that affects the challenged enemy, the enemy can attempt a Will save. On a success, the enemy no longer takes the penalty against that creature. You can Dismiss the spell, and it ends automatically if you or the target is defeated.</p>\n<hr />\n<p><strong>Heightened (+3)</strong> The status penalties increase by 1.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.UH2sT6eW5e31Xytd]{Spell Effect: Dutiful Challenge}</p>",
-  "_desc_ko": "<p>당신이 적에게 도전하면, 그 적의 주의를 일부 당신의 동료들로부터 돌립니다. 대상은 당신 외의 크리처를 상대로 한 명중 굴림, 피해 굴림, 기술 판정에 -1 상태 페널티를 받고, 당신은 대상 외의 크리처를 상대로 한 명중 굴림, 피해 굴림, 기술 판정에 -1 상태 페널티를 받습니다.</p>\n<p>당신 외의 크리처가 도전받은 적에게 영향을 미치는 적대 행동을 사용할 때마다, 그 적은 의지 내성을 굴릴 수 있습니다. 성공하면, 적은 그 크리처를 상대로는 더 이상 페널티를 받지 않습니다. 당신은 주문을 종료시킬 수 있으며, 당신이나 대상이 쓰러지면 주문은 자동으로 종료됩니다.</p>\n<hr />\n<p><strong>고양 (+3)</strong> 상태 페널티가 1씩 증가합니다.</p>\n",
+  "_desc_ko": "<p>적에게 도전해 아군에게 쏠린 주의를 조금 빼앗습니다. 대상은 당신이 아닌 크리처에 대한 명중 굴림, 피해 굴림, 기술 판정에 -1 상태 페널티를 받고, 당신은 대상이 아닌 크리처에 대한 명중 굴림, 피해 굴림, 기술 판정에 -1 상태 페널티를 받습니다.</p>\n<p>당신이 아닌 크리처가 도전받은 적에게 영향을 주는 적대 행동을 할 때마다, 그 적은 의지 내성을 굴릴 수 있습니다. 성공하면 적은 그 크리처에 대해서는 더는 페널티를 받지 않습니다. 이 주문은 해제할 수 있으며, 당신이나 대상이 쓰러지면 자동으로 끝납니다.</p>\n<hr />\n<p><strong>고양 (+3)</strong> 상태 페널티가 1 늘어납니다.</p>\n",
   "_target_ko": "크리처 1명"
  },
  {
@@ -87257,7 +87257,7 @@
   "name_en": "Shockwave",
   "name_ko": "충격파",
   "_desc_en": "<p>You create a wave of energy that ripples through the earth. Terrestrial creatures in the affected area must attempt a Reflex save to avoid stumbling as the shockwave shakes the ground.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{Off-Guard} until the start of its next turn.</p>\n<p><strong>Failure</strong> The creature falls @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}.</p>\n<p><strong>Critical Failure</strong> As failure, plus the creature takes 1d6 bludgeoning damage.</p><hr /><p><strong>Heightened (+1)</strong> The area increases by 5 feet (to a 20-foot cone at 2nd rank, and so on).</p>",
-  "_desc_ko": "<p>당신은 대지를 타고 물결치는 에너지의 파동을 만들어냅니다. 영향을 받는 영역 내의 지상 크리처들은 충격파가 땅을 뒤흔들 때 비틀거리지 않도록 반사 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 다음 턴이 시작될 때까지 @link[conditions.off-guard] 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.prone] 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같으며, 추가로 크리처는 1d6 타격 피해를 입습니다.</p><hr /><p><strong>고양 (+1)</strong> 영역이 5피트 증가합니다(2랭크에서 20피트 원뿔, 이후 동일하게 증가).</p>"
+  "_desc_ko": "<p>땅을 타고 물결치는 에너지의 파동을 일으킵니다. 범위 안에서 땅에 있는 크리처는 충격파가 땅을 뒤흔드는 동안 비틀거리지 않으려면 반사 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 자신의 다음 턴이 시작될 때까지 @link[conditions.off-guard]{무방비} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.prone]{넘어짐} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같으며, 크리처는 타격 피해 1d6도 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 범위가 5피트 늘어납니다(2랭크에서는 20피트 원뿔이 되는 식입니다).</p>"
  },
  {
   "_id": "dgMauNKWeRIu8pMN",
@@ -88403,7 +88403,7 @@
   "name_en": "Overflowing Sorrow",
   "name_ko": "넘쳐흐르는 슬픔",
   "_desc_en": "<p>Sadness flows out of you into nearby creatures, blotting out any other thoughts they had. The first time a creature begins its turn in the area or enters the area, it must attempt a Will save. If it later leaves and reenters the area, it uses the same effect as before.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes a –1 status penalty to skill checks and Perception checks as long as it remains in the area.</p>\n<p><strong>Failure</strong> While the creature is in the area, any emotion effects of lower counteract rank than overflowing sorrow are suppressed, and whenever the creature attempts to use an emotion action or cast an emotion spell, it must succeed at a @Check[flat|dc:11|showDC:all] or the action or spell is disrupted.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature can't use emotion actions or spells.</p><hr /><p><strong>Heightened (+2)</strong> When you Cast the Spell, you can choose to increase the area by 5 feet.</p>",
-  "_desc_ko": "<p>슬픔이 당신에게서 흘러나와 근처의 크리처들에게 스며들며, 그들이 가지고 있던 다른 모든 생각을 지워버립니다. 크리처가 처음으로 그 범위 안에서 자신의 턴을 시작하거나 그 범위에 들어올 때, 의지 내성을 시도해야 합니다. 이후 범위를 벗어났다가 다시 들어오면 이전과 동일한 효과를 적용합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 범위 안에 머무는 동안 기술 판정과 지각 판정에 -1 상태 페널티를 받습니다.</p>\n<p><strong>실패</strong> 크리처가 범위 안에 있는 동안, 넘쳐흐르는 슬픔보다 무효화 등급이 낮은 모든 감정 효과가 억제되며, 크리처가 감정 행동을 사용하거나 감정 주문을 시전하려 할 때마다 DC 11 단순 판정에 성공해야 하고 그렇지 못하면 그 행동이나 주문이 방해됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 감정 행동이나 주문을 사용할 수 없습니다.</p><hr /><p><strong>고양 (+2)</strong> 주문을 시전할 때, 범위를 5피트 늘리기로 선택할 수 있습니다.</p>"
+  "_desc_ko": "<p>슬픔이 당신에게서 가까운 크리처에게로 흘러들어 다른 생각을 모두 지워 버립니다. 크리처는 범위 안에서 처음으로 턴을 시작하거나 처음으로 범위에 들어올 때 의지 내성을 굴려야 합니다. 나중에 범위를 떠났다가 다시 들어오면 앞서와 같은 효과를 받습니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 범위 안에 있는 동안 기술 판정과 지각 판정에 -1 상태 페널티를 받습니다.</p>\n<p><strong>실패</strong> 크리처가 범위 안에 있는 동안, 넘쳐흐르는 슬픔보다 상쇄 랭크가 낮은 감정 효과는 억눌립니다. 또한 감정 행동을 하거나 감정 주문을 시전하려고 할 때마다 DC 11 단순 판정에 성공하지 못하면 그 행동이나 주문은 방해받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 감정 행동이나 감정 주문을 쓸 수 없습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 주문을 시전할 때 범위를 5피트 늘리기로 고를 수 있습니다.</p>"
  },
  {
   "_id": "eCwsj7wGQK1uBwiH",
@@ -90978,9 +90978,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Animus Mine",
-  "name_ko": "애니머스 지뢰",
+  "name_ko": "정신 지뢰",
   "_desc_en": "<p>You implant a mental mine within your psyche that detonates against anyone attempting to magically manipulate your thoughts. You can Sustain the spell to suppress the effects of the mine for 1 round to allow someone to safely use a mental effect on you. You can Dismiss the spell. The first creature that uses a magical mental effect against you triggers the animus mine, causing the spell to end. The animus mine deals 4d8 mental damage to the triggering creature, which must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature takes half damage.</p>\n<p><strong>Failure</strong> The creature takes full damage and is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage and is stunned 1. You're unaffected by the triggering mental effect.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d8.</p>",
-  "_desc_ko": "<p>당신은 자신의 정신을 마법적으로 조종하려는 자를 향해 폭발하는 정신 지뢰를 자신의 정신 속에 심습니다. 당신은 이 주문을 유지하여 1라운드 동안 지뢰의 효과를 억제함으로써 누군가가 당신에게 정신 효과를 안전하게 사용하도록 허용할 수 있습니다. 당신은 이 주문을 해제할 수 있습니다. 당신에게 마법적 정신 효과를 사용하는 첫 번째 크리처가 애니머스 지뢰를 촉발하며, 이로 인해 주문이 종료됩니다. 애니머스 지뢰는 촉발한 크리처에게 4d8 정신 피해를 입히고, 해당 크리처는 의지 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 절반의 피해를 받습니다.</p>\n<p><strong>실패</strong> 크리처는 완전한 피해를 받고 @link[conditions.stunned]{1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 두 배의 피해를 받고 기절 1 상태가 됩니다. 당신은 촉발한 정신 효과의 영향을 받지 않습니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 2d8만큼 증가합니다.</p>"
+  "_desc_ko": "<p>마음속에 정신의 지뢰를 심어, 마법으로 생각을 조종하려는 이에게 터지게 합니다. 이 주문을 유지해 1라운드 동안 지뢰의 효과를 억누르면, 누군가 당신에게 안전하게 정신 효과를 쓸 수 있습니다. 이 주문은 해제할 수 있습니다. 당신에게 마법 정신 효과를 처음으로 쓴 크리처가 정신 지뢰를 발동시키며, 그러면 주문이 끝납니다. 정신 지뢰는 발동시킨 크리처에게 정신 피해 4d8을 주며, 그 크리처는 의지 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받고 @link[conditions.stunned]{기절 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 피해를 두 배로 받고 기절 1 상태가 됩니다. 당신은 발동시킨 정신 효과의 영향을 받지 않습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 2d8 늘어납니다.</p>"
  },
  {
   "_id": "fXdADBwxmBsU9xPk",
@@ -92416,9 +92416,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Charged Javelin",
-  "name_ko": "충전된 창",
+  "name_ko": "벼락 재블린",
   "_desc_en": "<p>You fire a javelin of electricity that leaves a charged field around its target. Make a spell attack against the target's AC. The javelin deals 1d6 electricity damage and 1 persistent electricity damage.</p>\n<p>As long as the target is taking persistent damage from this spell, creatures gain a +1 status bonus to attack rolls with metal weapons or electricity effects against the target, and the target takes a –1 status penalty to saves against electricity effects.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.QrigfqVwBCGPylth]{Spell Effect: Charged Javelin}</p><hr /><p><strong>Critical Success</strong> The javelin deals double damage, both initial and persistent.</p>\n<p><strong>Success</strong> The javelin deals full damage.</p><hr /><p><strong>Heightened (+1)</strong> The initial damage increases by 1d6, and the persistent damage increases by 1.</p>",
-  "_desc_ko": "<p>당신은 전기의 투창을 발사하며, 그 투창은 대상 주위에 충전된 장(場)을 남깁니다. 대상의 AC를 상대로 주문 공격을 합니다. 투창은 1d6 전기 피해와 지속 1 전기 피해를 입힙니다.</p>\n<p>대상이 이 주문으로 인한 지속 피해를 받고 있는 동안, 다른 크리처는 그 대상을 상대로 금속 무기나 전기 효과로 하는 명중 굴림에 +1 상태 보너스를 얻으며, 대상은 전기 효과에 대한 내성에 -1 상태 페널티를 받습니다.</p>\n<hr /><p><strong>대성공</strong> 투창은 초기 피해와 지속 피해 모두 두 배의 피해를 입힙니다.</p>\n<p><strong>성공</strong> 투창은 전체 피해를 입힙니다.</p><hr /><p><strong>고양 (+1)</strong> 초기 피해가 1d6, 지속 피해가 1만큼 증가합니다.</p>",
+  "_desc_ko": "<p>전기로 된 재블린을 쏘아, 대상 주위에 전기를 띤 장을 남깁니다. 대상의 AC에 대해 주문 명중 굴림을 합니다. 재블린은 전기 피해 1d6과 지속 전기 피해 1을 줍니다.</p>\n<p>대상이 이 주문의 지속 피해를 받고 있는 동안, 크리처들은 대상에 대한 금속 무기나 전기 효과의 명중 굴림에 +1 상태 보너스를 얻고, 대상은 전기 효과에 대한 내성 굴림에 -1 상태 페널티를 받습니다.</p>\n<hr />\n<p><strong>대성공</strong> 재블린이 최초 피해와 지속 피해를 모두 두 배로 줍니다.</p>\n<p><strong>성공</strong> 재블린이 피해를 모두 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 최초 피해가 1d6, 지속 피해가 1 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -94545,7 +94545,7 @@
   "name_en": "Tireless Worker",
   "name_ko": "지칠 줄 모르는 일꾼",
   "_desc_en": "<p>You suppress your choice of one of the following conditions that's affecting the target: @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy}, @UUID[Compendium.pf2e.conditionitems.Item.D5mg6Tc7Jzrj6ro7]{Encumbered}, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled}, or @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{Fatigued}. The duration of the condition doesn't elapse while it is suppressed, so if you don't remove the effect that caused the condition, the condition returns after the spell's duration expires.</p>",
-  "_desc_ko": "<p>당신은 대상에게 영향을 미치고 있는 다음 상태이상 중 하나를 골라 억제합니다: @link[conditions.clumsy], @link[conditions.encumbered], @link[conditions.enfeebled], 또는 @link[conditions.fatigued]. 상태이상이 억제되는 동안 그 지속시간은 경과하지 않으므로, 상태이상을 일으킨 효과를 제거하지 않으면 주문의 지속시간이 만료된 후 상태이상이 다시 돌아옵니다.</p>",
+  "_desc_ko": "<p>대상에게 영향을 주는 @link[conditions.clumsy]{서투름}, @link[conditions.encumbered]{과적}, @link[conditions.enfeebled]{약화}, @link[conditions.fatigued]{피로} 상태 가운데 당신이 고른 하나를 억누릅니다. 억눌려 있는 동안 상태의 지속 시간은 흐르지 않으므로, 상태를 일으킨 효과를 없애지 않으면 주문의 지속 시간이 끝난 뒤 상태가 돌아옵니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -97134,9 +97134,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Door to Beyond",
-  "name_ko": "초월의 문",
+  "name_ko": "저 너머의 문",
   "_desc_en": "<p>Striking at thin air, you create hairline cracks in an unoccupied adjacent space that lead somewhere outside reality. Air rushes through the cracks, drawing Large or smaller creatures and objects of light Bulk or less toward the center. Large or smaller creatures in the area must attempt a Fortitude save at the start of their turn; creatures that move into the area must attempt the save upon entering.</p>\n<p>The cracks of the door to beyond are too thin for anything to fully slip through, but decompressive effects deal 4d6 slashing damage to any creature or object that ends its turn adjacent to the door. You are unaffected by your own door to beyond. You can Dismiss the spell.</p>\n<p><strong>Success</strong> The creature is unaffected.</p>\n<p><strong>Failure</strong> The creature is pulled 10 feet toward the door.</p>\n<p><strong>Critical Failure</strong> The creature is pulled 20 feet toward the door.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p>허공을 내리치며, 당신은 인접한 빈 공간에 현실 바깥 어딘가로 이어지는 실금 같은 균열을 만듭니다. 균열을 통해 공기가 빨려 들어가며, 대형 이하의 크리처와 가벼운 부피 이하의 물체를 중심으로 끌어당깁니다. 영역 내의 대형 이하 크리처는 자기 턴 시작 시 인내 내성을 시도해야 하며, 영역 안으로 이동하는 크리처는 진입 시 내성을 시도해야 합니다.</p>\n<p>초월의 문의 균열은 너무 가늘어서 어떤 것도 완전히 빠져나갈 수는 없지만, 감압 효과가 문에 인접한 채로 턴을 마치는 모든 크리처나 물체에 4d6 참격 피해를 입힙니다. 당신은 자신의 초월의 문에 영향을 받지 않습니다. 당신은 이 주문을 해제할 수 있습니다.</p>\n<p><strong>성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 문 쪽으로 10피트 끌려갑니다.</p>\n<p><strong>대실패</strong> 크리처는 문 쪽으로 20피트 끌려갑니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d6만큼 증가합니다.</p>"
+  "_desc_ko": "<p>허공을 내리쳐, 인접한 빈 공간에 현실 바깥 어딘가로 이어지는 실금을 냅니다. 공기가 금으로 빨려 들어가며, 대형 이하의 크리처와 부피가 경량 이하인 물체를 가운데로 끌어당깁니다. 범위 안에 있는 대형 이하의 크리처는 자신의 턴이 시작될 때 인내 내성을 굴려야 하며, 범위로 들어오는 크리처는 들어올 때 내성을 굴려야 합니다.</p>\n<p>저 너머의 문에 난 금은 너무 가늘어 아무것도 온전히 빠져나갈 수 없지만, 문에 인접한 채 턴을 끝낸 크리처나 물체는 급격한 감압으로 참격 피해 4d6을 받습니다. 당신은 자신이 연 저 너머의 문에 영향을 받지 않습니다. 이 주문은 해제할 수 있습니다.</p>\n<p><strong>성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 문 쪽으로 10피트 끌려갑니다.</p>\n<p><strong>대실패</strong> 크리처는 문 쪽으로 20피트 끌려갑니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d6 늘어납니다.</p>"
  },
  {
   "_id": "iQD8OhhkwhvD8Blw",
@@ -97552,9 +97552,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Redact",
-  "name_ko": "삭제",
+  "name_ko": "말소",
   "_desc_en": "<p>You strike mention of a specific name from one or more documents. When you Cast the Spell, give one proper name, be it a creature, location, or object. Any mention of that name within the document becomes blurred, smudged, or otherwise completely illegible. Epithets and unambiguous references to the name are redacted as well; for instance, redacting the name of the goddess Sarenrae from a book would also remove references to her title \"the Dawnflower.\" Attempts to use this reference material to Recall Knowledge about the given proper name automatically fail.</p><hr /><p><strong>Heightened (3rd)</strong> Instead of striking out a given name, you can replace it with a different name you choose. Epithets and references are substituted with similar ones relating to the replacement name. Anyone reading the text can attempt a Perception or Society check against your spell DC to notice the altered text, though that doesn't tell them what the original said.</p>\n<p><strong>Heightened (4th)</strong> At your choice, the duration is unlimited.</p>",
-  "_desc_ko": "<p>당신은 하나 이상의 문서에서 특정 이름에 대한 언급을 지웁니다. 주문을 시전할 때, 존재, 장소, 물건 중 하나의 고유 명칭을 지정합니다. 문서 안의 그 이름에 대한 모든 언급이 흐려지거나, 번지거나, 그 밖의 방식으로 완전히 판독 불가능해집니다. 별칭이나 그 이름을 명백히 가리키는 표현도 함께 삭제됩니다. 예를 들어 어떤 책에서 여신 사렌레의 이름을 삭제하면, 그녀의 칭호인 \"여명화\"에 대한 언급도 함께 지워집니다. 지정된 고유 명칭에 대해 이 참고 자료로 지식 회상을 시도하면 자동으로 실패합니다.</p><hr /><p><strong>고양 (3랭크)</strong> 지정한 이름을 지우는 대신, 당신이 선택한 다른 이름으로 대체할 수 있습니다. 별칭과 언급도 대체 이름과 관련된 유사한 것으로 바뀝니다. 문서를 읽는 자는 변경된 문구를 알아채기 위해 당신의 주문 DC를 상대로 지각 또는 사회 판정을 시도할 수 있으나, 성공하더라도 원래 무엇이 적혀 있었는지는 알 수 없습니다.</p>\n<p><strong>고양 (4랭크)</strong> 당신의 선택에 따라 지속시간이 무제한이 됩니다.</p>",
+  "_desc_ko": "<p>문서 하나 이상에서 특정한 이름이 나오는 곳을 지웁니다. 이 주문을 시전할 때 크리처, 장소, 물체의 고유한 이름을 하나 대세요. 문서 안에서 그 이름이 나오는 곳은 모두 흐려지거나 번지거나 그 밖의 방식으로 전혀 읽을 수 없게 됩니다. 별칭과, 그 이름을 가리키는 것이 분명한 말도 함께 지워집니다. 예를 들어 책에서 여신 사렌래의 이름을 지우면 \"새벽꽃\"이라는 칭호가 나오는 곳도 사라집니다. 이 자료로 그 이름에 관해 지식 회상을 시도하면 자동으로 실패합니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 이름을 지우는 대신 당신이 고른 다른 이름으로 바꿀 수 있습니다. 별칭과 가리키는 말도 바꾼 이름에 맞는 비슷한 말로 바뀝니다. 글을 읽는 이는 당신의 주문 DC에 대한 지각이나 사회 판정으로 글이 바뀌었음을 알아챌 수 있지만, 원래 무엇이라고 적혀 있었는지는 알 수 없습니다.</p>\n<p><strong>고양 (4랭크)</strong> 원한다면 지속 시간을 무제한으로 할 수 있습니다.</p>",
   "_target_ko": "부피 1 이하의 방치된 글"
  },
  {
@@ -98872,9 +98872,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Show the Path",
-  "name_ko": "길을 보여주기",
+  "name_ko": "운명의 길 보여 주기",
   "_desc_en": "<p>You grant the target insight on things to come, guiding them toward a fate they find most fitting and encouraging them to continue this journey. The creature rolls a d20 at the start of each of its turns. The creature can use the result of the roll instead of rolling for any check before the start of their next turn. If the creature does substitute the roll in this way, they gain a +1 status bonus to whatever check they substitute on the following turn. Repeated substitutions increase the status bonus by 1, up to a total of +2. If the creature begins their turn without having substituted a roll in the previous round, the spell ends.</p><hr /><p><strong>Heightened (7th)</strong> The status bonus can increase up to a total of +3.</p>\n<p><strong>Heightened (10th)</strong> The status bonus can increase up to a total of +4.</p>",
-  "_desc_ko": "<p>당신은 대상에게 다가올 일에 대한 통찰을 부여하여, 그들이 가장 어울린다고 느끼는 운명으로 인도하고 이 여정을 계속하도록 격려합니다. 그 크리처는 자기 턴이 시작될 때마다 d20을 굴립니다. 그 크리처는 다음 턴이 시작되기 전까지 어떤 판정이든 주사위를 굴리는 대신 그 굴림 결과를 사용할 수 있습니다. 크리처가 이런 식으로 굴림을 대체하면, 다음 턴에 대체한 판정이 무엇이든 +1 상태 보너스를 얻습니다. 대체를 반복할 때마다 상태 보너스가 1씩 증가하며, 최대 +2까지 올라갑니다. 크리처가 직전 라운드에 굴림을 대체하지 않은 채로 자기 턴을 시작하면, 주문이 종료됩니다.</p><hr /><p><strong>고양 (7랭크)</strong> 상태 보너스가 최대 +3까지 증가할 수 있습니다.</p>\n<p><strong>고양 (10랭크)</strong> 상태 보너스가 최대 +4까지 증가할 수 있습니다.</p>",
+  "_desc_ko": "<p>다가올 일을 꿰뚫어 보는 통찰을 대상에게 주어, 스스로 가장 알맞다고 여기는 운명으로 이끌고 그 여정을 이어 가도록 북돋습니다. 크리처는 자신의 턴이 시작될 때마다 d20을 굴립니다. 다음 턴이 시작되기 전에 하는 판정 하나에서, 굴리는 대신 이 결과를 쓸 수 있습니다. 이렇게 굴림을 대신했다면, 다음 턴에 대신하는 판정에 +1 상태 보너스를 얻습니다. 잇달아 대신할 때마다 상태 보너스가 1 늘어나며, 최대 +2까지 늘어납니다. 앞선 라운드에 굴림을 대신하지 않은 채 턴을 시작하면 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (7랭크)</strong> 상태 보너스가 최대 +3까지 늘어날 수 있습니다.</p>\n<p><strong>고양 (10랭크)</strong> 상태 보너스가 최대 +4까지 늘어날 수 있습니다.</p>",
   "_target_ko": "동의한 크리처 1명"
  },
  {
@@ -100888,9 +100888,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Whirling Scarves",
-  "name_ko": "회전하는 스카프",
+  "name_ko": "휘도는 스카프",
   "_desc_en": "<p>You surround yourself in a vortex of whirling colorful scarves of force that obfuscate you and disorient your foes. You gain the benefits of the @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} condition, but only against ranged and melee attacks. When a melee attack fails to hit you because of the flat check for the concealed condition, the scarves snag the weapon or unarmed attack, and the creature takes a –1 circumstance penalty to further attacks with that weapon or unarmed attack until the end of its turn (or the end of its next turn, if it wasn't the creature's turn). The timing of the scarves' movement is harder to predict for ranged attackers, so the flat check for the concealed condition against ranged attacks increases from DC 5 to DC 6. You can Dismiss this spell.</p><hr /><p><strong>Heightened (+2)</strong> The circumstance penalty to further attacks with a melee weapon or unarmed attack the scarves snag increases by 1. The DC of the flat check for the concealed condition against ranged attacks increases by 1.</p>",
-  "_desc_ko": "<p>당신은 자신을 소용돌이치는 알록달록한 역장의 스카프들로 감싸, 자신을 가리고 적들을 혼란스럽게 합니다. 당신은 @link[conditions.concealed] 상태의 이점을 얻지만, 오직 원거리 및 근접 공격에 대해서만 적용됩니다. 근접 공격이 은폐 상태의 단순 판정 때문에 당신을 맞히지 못하면, 스카프가 그 무기 또는 비무장 공격을 낚아채며, 해당 크리처는 그 무기 또는 비무장 공격을 이용한 이후의 공격에 자기 턴이 끝날 때까지(자기 턴이 아니었다면 다음 턴이 끝날 때까지) -1 상황 페널티를 받습니다. 스카프의 움직임 타이밍은 원거리 공격자가 예측하기 더 어렵기 때문에, 원거리 공격에 대한 은폐 상태의 단순 판정은 DC 5에서 DC 6으로 증가합니다. 당신은 이 주문을 종료시킬 수 있습니다.</p><hr /><p><strong>고양 (+2)</strong> 스카프가 낚아챈 근접 무기 또는 비무장 공격을 이용한 이후 공격에 대한 상황 페널티가 1 증가합니다. 원거리 공격에 대한 은폐 상태의 단순 판정 DC가 1 증가합니다.</p>"
+  "_desc_ko": "<p>역장으로 된 알록달록한 스카프의 소용돌이로 몸을 둘러, 모습을 흐리고 적을 어지럽게 합니다. @link[conditions.concealed]{은폐} 상태의 이득을 얻지만, 원거리 공격과 근접 공격에 대해서만 얻습니다. 은폐 상태의 단순 판정 때문에 근접 공격이 당신을 맞히지 못하면, 스카프가 그 무기나 비무장 공격을 휘감아, 그 크리처는 자신의 턴이 끝날 때까지(자신의 턴이 아니었다면 다음 턴이 끝날 때까지) 그 무기나 비무장 공격으로 하는 이후 공격에 -1 상황 페널티를 받습니다. 원거리 공격자는 스카프의 움직임을 가늠하기 더 어려워, 원거리 공격에 대한 은폐 상태의 단순 판정 DC가 5에서 6으로 늘어납니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 스카프에 휘감긴 근접 무기나 비무장 공격으로 하는 이후 공격의 상황 페널티가 1 늘어납니다. 원거리 공격에 대한 은폐 상태의 단순 판정 DC가 1 늘어납니다.</p>"
  },
  {
   "_id": "kBhaPuzLUSwS6vVf",
@@ -107070,7 +107070,7 @@
   "name_en": "Moonlight Ray",
   "name_ko": "달빛 광선",
   "_desc_en": "<p>You unleash a holy beam of freezing moonlight. Make a ranged spell attack. The ray deals 5d6 cold damage; if the target has the unholy trait, you deal an extra 5d6 spirit damage.</p>\n<p><em>Moonlight ray</em>'s cold damage is silver damage for the purposes of weaknesses, resistances, and the like.</p><hr /><p><strong>Critical Success</strong> The target takes double cold damage, as well as double spirit damage if a fiend or undead.</p>\n<p><strong>Success</strong> The target takes full damage.</p>\n<p>If the light passes through an area of magical darkness or targets a creature affected by magical darkness, <em>moonlight ray</em> attempts to counteract the darkness. If you need to determine whether the light passes through an area of darkness, draw a line between yourself and the spell's target.</p><hr /><p><strong>Heightened (+1)</strong> The cold damage increases by 2d6, and the spirit damage against fiends and undead increases by 2d6.</p>",
-  "_desc_ko": "<p>여러분은 얼어붙는 달빛으로 이루어진 신성한 광선을 발사합니다. 원거리 주문 명중 굴림을 합니다. 이 광선은 5d6 냉기 피해를 입힙니다. 대상이 불경한 특성을 지녔다면, 추가로 5d6 영혼 피해를 입힙니다.</p>\n<p><em>달빛 광선</em>의 냉기 피해는 약점, 저항 등을 판정할 때 은 피해로 취급합니다.</p><hr /><p><strong>대성공</strong> 대상은 두 배의 냉기 피해를 받으며, 악마나 언데드인 경우 두 배의 영혼 피해도 받습니다.</p>\n<p><strong>성공</strong> 대상은 온전한 피해를 받습니다.</p>\n<p>이 빛이 마법적 어둠의 영역을 통과하거나 마법적 어둠의 영향을 받는 크리처를 대상으로 삼는 경우, <em>달빛 광선</em>은 그 어둠을 상쇄하려 시도합니다. 빛이 어둠의 영역을 통과하는지 판단해야 한다면, 여러분과 주문 대상 사이에 직선을 그으십시오.</p><hr /><p><strong>고양 (+1)</strong> 냉기 피해가 2d6 증가하며, 악마와 언데드에 대한 영혼 피해가 2d6 증가합니다.</p>",
+  "_desc_ko": "<p>얼어붙는 달빛의 신성한 광선을 쏩니다. 원거리 주문 명중 굴림을 합니다. 광선은 냉기 피해 5d6을 줍니다. 대상에게 불경한 특성이 있다면 영혼 피해 5d6을 더 줍니다. 약점과 저항 등을 따질 때 <em>달빛 광선</em>의 냉기 피해는 은 피해로 칩니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 피해를 두 배로 받습니다.</p>\n<p><strong>성공</strong> 대상은 피해를 모두 받습니다.</p>\n<p>광선이 마법 어둠의 범위를 지나가거나 마법 어둠의 영향을 받는 크리처를 대상으로 하면, <em>달빛 광선</em>은 그 어둠을 상쇄하려고 시도합니다. 광선이 어둠의 범위를 지나가는지 정해야 한다면, 당신과 주문의 대상 사이에 선을 그으세요.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 냉기 피해가 2d6, 불경한 크리처에게 주는 영혼 피해가 2d6 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -108529,9 +108529,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Share Lore",
-  "name_ko": "지식 공유",
+  "name_ko": "지식 나누기",
   "_desc_en": "<p>You share your knowledge with the touched creatures. Choose one Lore skill in which you're trained. The targets become trained in that Lore skill for the duration of the spell.</p><hr /><p><strong>Heightened (3rd)</strong> The duration of the spell is 1 hour, and you can target up to five creatures.</p>\n<p><strong>Heightened (5th)</strong> The duration of the spell is 8 hours, you can target up to five creatures, and you can share up to two Lore skills in which you're trained.</p>",
-  "_desc_ko": "<p>당신은 접촉한 크리처와 지식을 공유합니다. 당신이 숙련인 지식 기술 하나를 선택하십시오. 대상은 주문의 지속시간 동안 그 지식 기술에 숙련이 됩니다.</p><hr /><p><strong>고양 (3랭크)</strong> 주문의 지속시간이 1시간이 되며, 최대 다섯 크리처를 대상으로 할 수 있습니다.</p>\n<p><strong>고양 (5랭크)</strong> 주문의 지속시간이 8시간이 되고, 최대 다섯 크리처를 대상으로 할 수 있으며, 당신이 숙련인 지식 기술을 최대 두 개까지 공유할 수 있습니다.</p>",
+  "_desc_ko": "<p>접촉한 크리처들에게 지식을 나눠 줍니다. 당신이 숙련된 지식 기술 하나를 고르세요. 대상들은 주문이 지속되는 동안 그 지식 기술에 숙련됩니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 주문의 지속 시간이 1시간이 되고, 크리처를 5명까지 대상으로 삼을 수 있습니다.</p>\n<p><strong>고양 (5랭크)</strong> 주문의 지속 시간이 8시간이 되고, 크리처를 5명까지 대상으로 삼을 수 있으며, 당신이 숙련된 지식 기술을 2개까지 나눌 수 있습니다.</p>",
   "_target_ko": "크리처 3명까지"
  },
  {
@@ -108912,9 +108912,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Remember the Lost",
-  "name_ko": "잃어버린 자들을 기억하라",
+  "name_ko": "잃어버린 이들을 기억하라",
   "_desc_en": "<p>You call upon the lost and forgotten, assailing your foes' minds with the memories of those who died with a grievance toward them. Enemies in the area take 6d6 mental damage (basic Will save) and are @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1} on a critical failure.</p>\n<p>If you know the names of anyone murdered or grievously wronged by an enemy in the area, you can chant those victims' names when you Cast the Spell to improve the clarity of the visions, increasing the damage to the corresponding enemy from 6d6 to @Damage[(2*(@item.level - 1))d10[mental]|shortLabel]; you can do so for multiple enemies if you know specific victims of each enemy. The visions are personal to each foe in the area, and you can't use this spell to discern a murderer by guessing a name. A creature that truly knows no one who died with any sort of grievance to that creature is immune to this effect.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6 (or 2d10 to an enemy when you name a specific victim).</p>",
-  "_desc_ko": "<p>당신은 잃어버리고 잊힌 자들을 불러내어, 그들에게 원한을 품고 죽은 이들의 기억으로 적의 정신을 습격합니다. 영역 내의 적들은 6d6 정신 피해를 입고(기본 의지 내성), 대실패 시 @link[conditions.frightened]{1}이 됩니다.</p>\n<p>영역 내의 적에게 살해당했거나 심각하게 해를 입고 죽은 자들의 이름을 알고 있다면, 주문을 시전할 때 그 희생자들의 이름을 읊어 환영의 선명함을 높일 수 있으며, 해당 적에게 가하는 피해가 6d6에서 정신로 증가합니다. 각 적의 구체적인 희생자를 알고 있다면 여러 적에게 이렇게 할 수 있습니다. 이 환영은 영역 내의 각 적에게 개인적인 것이며, 이 주문으로 이름을 추측해 살인자를 가려낼 수는 없습니다. 자신에게 어떤 종류의 원한도 품고 죽은 자를 진정으로 아무도 알지 못하는 크리처는 이 효과에 면역입니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 2d6 증가합니다(구체적인 희생자를 지명한 적에게는 2d10).</p>"
+  "_desc_ko": "<p>사라지고 잊힌 이들을 불러, 적에게 원한을 품고 죽은 이들의 기억으로 적의 마음을 몰아칩니다. 범위 안의 적은 정신 피해 6d6을 받고(기본 의지 내성), 대실패하면 @link[conditions.frightened]{공포 1} 상태가 됩니다.</p>\n<p>범위 안의 적에게 살해당했거나 큰 해를 입은 이의 이름을 안다면, 주문을 시전할 때 그 피해자의 이름을 외쳐 환상을 더 또렷하게 할 수 있습니다. 그러면 해당하는 적에게 주는 피해가 6d6에서 정신로 늘어납니다. 적마다 특정한 피해자를 안다면 여러 적에게 이렇게 할 수 있습니다. 환상은 범위 안의 적마다 다르며, 이름을 짐작해 대는 식으로 살인자를 가려내는 데 이 주문을 쓸 수는 없습니다. 자신에게 어떤 원한이라도 품고 죽은 이를 정말로 아무도 모르는 크리처는 이 효과에 면역입니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 2d6(특정한 피해자의 이름을 댄 적에게는 2d10) 늘어납니다.</p>"
  },
  {
   "_id": "nsQvjNyg4Whw2mek",
@@ -110072,7 +110072,7 @@
   "name_en": "Fungal Hyphae",
   "name_ko": "균사",
   "_desc_en": "<p>Thin hyphae grow from your feet and plunge into the earth, creating a symbiotic fungal network that attaches to plants within 30 feet and connects you to their root systems. You gain an imprecise tremorsense, allowing you to sense anything directly touching plants within that distance. If you move, the hyphae snap, and the spell ends.</p><hr /><p><strong>Heightened (4th)</strong> You can control plants in the area to a small degree, allowing you to make Strikes with tree branches, exposed roots, or similarly solid plants. To do so, you use a Strike action, but you can Strike any creature you can detect with your tremorsense. These are spell attacks that deal @Damage[3d8[bludgeoning]] damage. Unusual plants, such as thorny vines, might deal a different type of damage at the GM's discretion. You can't make any other attacks through these plants, or take any other actions through them, other than these Strikes.</p>\n<p><strong>Heightened (6th)</strong> As 4th rank, but you can use other simple manipulate actions through the plants, including having a branch pick an object up or open a door, though more complex actions, such as picking a lock or disabling a trap, remain impossible.</p>",
-  "_desc_ko": "<p>당신의 발에서 가느다란 균사가 자라나 땅속으로 파고들며, 30피트 이내의 식물에 붙어 그 뿌리 조직과 당신을 연결하는 공생 균류 네트워크를 형성합니다. 당신은 부정확한 진동감각을 얻어, 그 거리 이내의 식물에 직접 닿아 있는 모든 것을 감지할 수 있습니다. 당신이 이동하면 균사가 끊어지고 주문이 종료됩니다.</p><hr /><p><strong>고양 (4랭크)</strong> 당신은 어느 정도 식물을 제어할 수 있게 되어, 나뭇가지, 드러난 뿌리, 또는 그와 비슷하게 단단한 식물로 타격을 가할 수 있습니다. 이를 위해 타격 행동을 사용하되, 당신의 진동감각으로 감지할 수 있는 어떤 크리처든 타격할 수 있습니다. 이는 주문 공격이며 3d8 타격 피해를 입힙니다. 가시덩굴 같은 특이한 식물은 GM의 재량에 따라 다른 유형의 피해를 입힐 수 있습니다. 이 식물들을 통해서는 이러한 타격 외에 다른 어떤 공격도 할 수 없으며, 다른 어떤 행동도 취할 수 없습니다.</p>\n<p><strong>고양 (6랭크)</strong> 4레벨과 같으나, 나뭇가지가 물건을 집거나 문을 여는 것을 포함하여 식물을 통해 다른 단순한 조작 행동을 사용할 수 있습니다. 다만 자물쇠를 따거나 함정을 해제하는 것 같은 더 복잡한 행동은 여전히 불가능합니다.</p>"
+  "_desc_ko": "<p>발에서 가느다란 균사가 자라 땅속으로 뻗어, 30피트 안의 식물에 달라붙는 공생 균류 그물을 이루고 당신을 그 뿌리와 잇습니다. 부정확한 감각인 진동 감지를 얻어, 그 거리 안에서 식물에 직접 닿아 있는 것을 무엇이든 느낄 수 있습니다. 당신이 움직이면 균사가 끊어지고 주문이 끝납니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 범위 안의 식물을 조금이나마 조종할 수 있어, 나뭇가지나 드러난 뿌리 같은 단단한 식물로 타격할 수 있습니다. 그러려면 타격 행동을 쓰되, 진동 감지로 탐지할 수 있는 크리처라면 누구든 타격할 수 있습니다. 이것은 3d8 타격 피해를 주는 주문 명중 굴림입니다. 가시덩굴처럼 색다른 식물은 GM의 판단에 따라 다른 유형의 피해를 줄 수도 있습니다. 이 타격 말고는 식물을 통해 다른 공격이나 행동을 할 수 없습니다.</p>\n<p><strong>고양 (6랭크)</strong> 4랭크와 같지만, 나뭇가지로 물체를 집거나 문을 여는 것처럼 간단한 다른 조작 행동도 식물을 통해 할 수 있습니다. 다만 자물쇠를 따거나 함정을 해체하는 것처럼 복잡한 행동은 여전히 할 수 없습니다.</p>"
  },
  {
   "_id": "oOFilBgsXTVIbJpN",
@@ -111733,9 +111733,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Befuddle",
-  "name_ko": "혼란스럽게 하다",
+  "name_ko": "어리둥절",
   "_desc_en": "<p>You sow seeds of confusion in your target's mind, causing its actions and thoughts to become clumsy.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1}.</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 2} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 2}.</p>\n<p><strong>Critical Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 3}, @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 3}, and @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{Confused}.</p>",
-  "_desc_ko": "<p>당신은 대상의 정신에 혼란의 씨앗을 뿌려, 그 행동과 생각을 둔하게 만듭니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.clumsy]{1} 및 @link[conditions.stupefied]{1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.clumsy]{2} 및 @link[conditions.stupefied]{2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 @link[conditions.clumsy]{3}, @link[conditions.stupefied]{3}, 그리고 @link[conditions.confused] 상태가 됩니다.</p>",
+  "_desc_ko": "<p>대상의 마음에 혼란의 씨앗을 뿌려 행동과 생각을 굼뜨게 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.clumsy]{서투름 1} 및 @link[conditions.stupefied]{현기증 1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.clumsy]{서투름 2} 및 @link[conditions.stupefied]{현기증 2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 @link[conditions.clumsy]{서투름 3}, @link[conditions.stupefied]{현기증 3} 및 @link[conditions.confused]{혼란} 상태가 됩니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -112406,9 +112406,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Repel Metal",
-  "name_ko": "금속 반발",
+  "name_ko": "금속 밀어내기",
   "_desc_en": "<p><strong>Trigger</strong> A Strike with a metallic weapon or projectile would hit you or an ally within range.</p>\n<hr />\n<p>You call forth a repelling field. The target gains a +2 circumstance bonus to AC against the triggering attack. If the attack then misses, you direct the Strike back at the attacker, who compares the attack roll to their own AC. The target then becomes immune to this spell for 10 minutes.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.vhFnQBvguBXo6vxx]{Spell Effect: Repel Metal}</p>",
-  "_desc_ko": "<p><strong>발동 조건</strong> 금속제 무기 또는 투사체에 의한 타격이 당신 또는 사거리 내 아군을 맞히려 합니다.</p>\n<hr />\n<p>당신은 반발하는 장을 불러일으킵니다. 대상은 발동을 유발한 공격에 대해 AC에 +2 상황 보너스를 얻습니다. 그런 다음 공격이 빗나가면, 당신은 그 타격을 공격자에게 되돌리며, 공격자는 해당 명중 굴림을 자신의 AC와 비교합니다. 이후 대상은 10분 동안 이 주문에 면역이 됩니다.</p>\n",
+  "_desc_ko": "<p><strong>발동 조건</strong> 금속 무기나 투사체로 하는 타격이 당신이나 사거리 안의 아군에게 명중하게 됩니다.</p>\n<hr />\n<p>밀어내는 장을 불러냅니다. 대상은 발동시킨 공격에 대한 AC에 +2 상황 보너스를 얻습니다. 그래서 공격이 빗나가면 당신은 그 타격을 공격자에게 되돌리며, 공격자는 그 명중 굴림을 자신의 AC와 견줍니다. 그 뒤 대상은 10분 동안 이 주문에 면역이 됩니다.</p>\n",
   "_target_ko": "발동시킨 타격의 대상이 된 크리처"
  },
  {
@@ -115975,9 +115975,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Agitate",
-  "name_ko": "과잉 행동",
+  "name_ko": "안절부절",
   "_desc_en": "<p>You send the target's mind and body into overdrive, forcing it to become restless and hyperactive. During the duration, the target must Stride, Fly, or Swim at least once each turn or take 2d8 mental damage at the end of its turn. The GM might decide to add additional move actions to the list for creatures that possess only a more unusual form of movement. The duration of this effect depends on the target's Will save.</p><hr /><p><strong>Critical Success</strong> The spell has no effect.</p>\n<p><strong>Success</strong> The duration is 1 round.</p>\n<p><strong>Failure</strong> The duration is 2 rounds.</p>\n<p><strong>Critical Failure</strong> The duration is 4 rounds.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d8.</p>",
-  "_desc_ko": "<p>대상의 정신과 육체를 과부하 상태로 몰아넣어, 안절부절 못하고 과잉 활동하게 만듭니다. 지속시간 동안 대상은 매 턴 최소 한 번 이상 보폭, 비행, 또는 수영해야 하며, 그렇지 않으면 자기 턴 종료 시 2d8 정신 피해를 받습니다. GM은 더 특이한 형태의 이동만 가진 존재를 위해 이 목록에 추가 이동 행동을 넣기로 결정할 수 있습니다. 이 효과의 지속시간은 대상의 의지 내성에 따라 달라집니다.</p><hr /><p><strong>대성공</strong> 주문이 아무 효과도 없습니다.</p>\n<p><strong>성공</strong> 지속시간이 1라운드입니다.</p>\n<p><strong>실패</strong> 지속시간이 2라운드입니다.</p>\n<p><strong>대실패</strong> 지속시간이 4라운드입니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 2d8 증가합니다.</p>",
+  "_desc_ko": "<p>대상의 몸과 마음을 한껏 달아오르게 해, 가만있지 못하고 들뜨게 합니다. 지속 시간 동안 대상은 턴마다 적어도 한 번 보폭, 비행, 수영 가운데 하나를 해야 하며, 그러지 않으면 자신의 턴이 끝날 때 정신 피해 2d8을 받습니다. 색다른 방식으로만 움직이는 크리처라면 GM이 다른 이동 행동을 목록에 더할 수 있습니다. 이 효과가 얼마나 이어지는지는 대상의 의지 내성에 달려 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 주문은 아무 효과가 없습니다.</p>\n<p><strong>성공</strong> 지속 시간은 1라운드입니다.</p>\n<p><strong>실패</strong> 지속 시간은 2라운드입니다.</p>\n<p><strong>대실패</strong> 지속 시간은 4라운드입니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 2d8 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -116714,9 +116714,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Eject Soul",
-  "name_ko": "영혼 추방",
+  "name_ko": "영혼 축출",
   "_desc_en": "<p>Your touch disrupts the connection between body and soul, possibly forcing the soul out of the body altogether. The target must attempt a Fortitude save. You can allow allies to choose the degree of success instead of rolling a saving throw.</p><hr /><p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1} as its soul briefly loses its connection to their body.</p>\n<p><strong>Critical Failure</strong> The target's soul exits its body and the target's body becomes stunned for 1 round. While their body is stunned in this way, the target remains fully aware in soul form; they simply can't consciously move their body (though the body makes basic instinctual defensive movements). The target's soul has the incorporeal trait, is @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{Invisible}, and has a fly Speed of 60 feet. It can't attack, cast spells, or attempt any skill checks that require a physical body, and it must always maintain line of effect to the target's body. When the target's body ceases being stunned, the target's soul instantly returns to their body as the target wakes.</p><hr /><p><strong>Heightened (+3)</strong> If a willing ally chooses to critically fail, they can stay in soul form for 1 additional round.</p>",
-  "_desc_ko": "<p>당신의 손길이 육체와 영혼 사이의 연결을 교란하며, 어쩌면 영혼을 육체 밖으로 완전히 밀어낼 수도 있습니다. 대상은 인내 내성을 시도해야 합니다. 당신은 아군에게 내성 굴림을 굴리는 대신 성공 등급을 직접 고르게 할 수 있습니다.</p><hr /><p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상의 영혼이 잠시 육체와의 연결을 잃으면서 대상은 @link[conditions.stunned]{1}이 됩니다.</p>\n<p><strong>대실패</strong> 대상의 영혼이 육체를 빠져나가고 대상의 육체는 1라운드 동안 기절합니다. 이런 식으로 육체가 기절해 있는 동안, 대상은 영혼 형태로 완전한 의식을 유지합니다. 다만 자신의 육체를 의식적으로 움직일 수 없습니다(육체는 기본적인 본능적 방어 동작은 취합니다). 대상의 영혼은 비물질 특성을 지니며, @link[conditions.invisible] 상태이고, 비행 속도 60피트를 지닙니다. 영혼은 공격하거나 주문을 시전하거나 물리적 육체가 필요한 어떠한 기술 판정도 시도할 수 없으며, 항상 대상의 육체까지의 효과 시선을 유지해야 합니다. 대상의 육체가 기절 상태에서 벗어나면, 대상이 깨어나면서 그 영혼이 즉시 육체로 돌아옵니다.</p><hr /><p><strong>고양 (+3)</strong> 자발적인 아군이 대실패를 선택하면, 영혼 형태로 1라운드 더 머무를 수 있습니다.</p>",
+  "_desc_ko": "<p>손길로 몸과 영혼의 이음을 흐트러뜨려, 때로는 영혼을 몸 밖으로 완전히 밀어냅니다. 대상은 인내 내성을 굴려야 합니다. 아군에게는 내성을 굴리는 대신 성공 단계를 고르게 할 수 있습니다.</p>\n<hr />\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 영혼이 잠깐 몸과의 이음을 잃어 @link[conditions.stunned]{기절 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상의 영혼이 몸을 빠져나가고, 몸은 1라운드 동안 기절 상태가 됩니다. 몸이 이렇게 기절한 동안 대상은 영혼의 모습으로 온전히 의식이 있습니다. 다만 몸을 뜻대로 움직이지 못할 뿐입니다(몸은 본능적인 기본 방어 동작을 합니다). 대상의 영혼은 비실체 특성이 있고 @link[conditions.invisible]{투명} 상태이며 60피트 비행 이동 속도를 지닙니다. 영혼은 공격하거나 주문을 시전하거나 육체가 필요한 기술 판정을 할 수 없고, 항상 자신의 몸까지 효과선을 유지해야 합니다. 몸의 기절 상태가 끝나면 영혼은 즉시 몸으로 돌아가고 대상은 깨어납니다.</p>\n<hr />\n<p><strong>고양 (+3)</strong> 동의하는 아군이 대실패를 고르면, 영혼의 모습으로 1라운드 더 머물 수 있습니다.</p>",
   "_target_ko": "영혼이 있는 살아 있는 크리처 1명"
  },
  {
@@ -117362,7 +117362,7 @@
   "name_en": "Acidic Burst",
   "name_ko": "산성 폭발",
   "_desc_en": "<p>You create a shell of acid around yourself that immediately bursts outward, dealing 2d6 acid damage to each creature in the area with a basic Reflex save.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 2d6.</p>",
-  "_desc_ko": "<p>당신은 자신 주위에 산성의 껍질을 만들어 내고, 그것이 즉시 바깥으로 터지며 범위 내의 각 크리처에게 기본 반사 내성으로 2d6 산성 피해를 입힙니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 2d6만큼 증가합니다.</p>"
+  "_desc_ko": "<p>산으로 된 껍질을 몸에 두르고 곧바로 밖으로 터뜨려, 범위 안의 각 크리처에게 산성 피해 2d6을 줍니다(기본 반사 내성).</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 2d6 늘어납니다.</p>"
  },
  {
   "_id": "ro0omoBKiJiMuDRa",
@@ -117517,7 +117517,7 @@
   "name_en": "Accelerated Decomposition",
   "name_ko": "가속된 부패",
   "_desc_en": "<p>You speed the natural process of a creature's decline and debilitation. As its body withers, the target takes 9d6 void damage and must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target takes half damage and is your choice of @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1}, @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{Drained 1}, or @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{Enfeebled 1} for 1 round.</p>\n<p><strong>Failure</strong> The target takes full damage and is clumsy 1, drained 1, and enfeebled 1 for 1 round.</p>\n<p><strong>Critical Failure</strong> The creature takes double damage and is clumsy 1, drained 1, and enfeebled 1 for 1 minute.</p><hr /><p><strong>Heightened (+1)</strong> The void damage increases by 1d6.</p>",
-  "_desc_ko": "<p>당신은 크리처의 쇠퇴와 쇠약이라는 자연스러운 과정을 가속합니다. 그 몸이 시들어가면서, 대상은 9d6 공허 피해를 입고 인내 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 피해를 절반만 입고, 1라운드 동안 @link[conditions.clumsy]{1}, @link[conditions.drained]{1}, @link[conditions.enfeebled]{1} 중 당신이 선택한 하나의 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 피해를 전부 입고, 1라운드 동안 서투름 1, 탈력 1, 약화 1 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 피해를 두 배로 입고, 1분 동안 서투름 1, 탈력 1, 약화 1 상태가 됩니다.</p><hr /><p><strong>고양 (+1)</strong> 공허 피해가 1d6만큼 증가합니다.</p>",
+  "_desc_ko": "<p>크리처가 쇠하고 약해지는 자연의 과정을 앞당깁니다. 몸이 시들며 대상은 공허 피해 9d6을 받고 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 피해를 절반만 받고, 1라운드 동안 @link[conditions.clumsy]{서투름 1}, @link[conditions.drained]{탈력 1}, @link[conditions.enfeebled]{약화 1} 가운데 당신이 고른 하나의 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 피해를 모두 받고, 1라운드 동안 서투름 1, 탈력 1, 약화 1 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 피해를 두 배로 받고, 1분 동안 서투름 1, 탈력 1, 약화 1 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 공허 피해가 1d6 늘어납니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -119907,9 +119907,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Feast of Ashes",
-  "name_ko": "재의 잔치",
+  "name_ko": "재의 만찬",
   "_desc_en": "<p>You curse the target with a hunger no food can sate. You can Dismiss the spell. The target must attempt a Fortitude save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected and is temporarily immune for 1 hour.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{Fatigued} for 1 round.</p>\n<p><strong>Failure</strong> The creature is immediately afflicted by hunger as if it hadn't eaten food in days. It becomes fatigued and takes 1d4 damage each day that can't be healed until it sates its hunger. No amount of eating can sate the creature's hunger during the spell's duration.</p>\n<p><strong>Critical Failure</strong> As failure, but the creature takes 2d4 damage each day from unbearable hunger.</p><hr /><p><strong>Heightened (+1)</strong> The hunger becomes more intolerable, increasing the damage each day by 1d4, or by 2d4 on a critical failure.</p>",
-  "_desc_ko": "<p>당신은 어떤 음식으로도 채울 수 없는 굶주림으로 대상을 저주합니다. 당신은 이 주문을 해제할 수 있습니다. 대상은 인내 내성을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.fatigued] 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 며칠간 음식을 먹지 못한 것처럼 즉시 굶주림에 시달립니다. 피로 상태가 되며, 굶주림을 채울 때까지 치유될 수 없는 1d4 피해를 매일 입습니다. 주문의 지속시간 동안 아무리 먹어도 크리처의 굶주림을 채울 수 없습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 참을 수 없는 굶주림으로 매일 2d4 피해를 입습니다.</p><hr /><p><strong>고양 (+1)</strong> 굶주림이 더욱 견디기 어려워져, 매일 입는 피해가 1d4, 대실패 시에는 2d4 증가합니다.</p>",
+  "_desc_ko": "<p>어떤 음식으로도 채울 수 없는 굶주림으로 대상을 저주합니다. 이 주문은 해제할 수 있습니다. 대상은 인내 내성을 굴려야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않으며 1시간 동안 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.fatigued]{피로} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 며칠을 굶은 듯한 굶주림에 바로 시달립니다. 피로 상태가 되고, 굶주림을 채울 때까지 치유할 수 없는 피해를 매일 1d4 받습니다. 주문이 지속되는 동안에는 아무리 먹어도 굶주림이 가시지 않습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 견딜 수 없는 굶주림 때문에 매일 피해 2d4를 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 굶주림이 더 견디기 힘들어져, 매일 받는 피해가 1d4(대실패하면 2d4) 늘어납니다.</p>",
   "_target_ko": "살아 있는 크리처 1명"
  },
  {
@@ -123576,9 +123576,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Radiant Field",
-  "name_ko": "광휘의 영역",
+  "name_ko": "광휘의 장",
   "_desc_en": "<p>You create an area of bright light. Creatures with @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.I0HYG0ctCLP5JRsW]{Light Blindness} that are @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} by <em>radiant field</em> and remain in the area must attempt a Fortitude save at the start of their turns. On a failure, a creature remains blinded for 1 round; this is an incapacitation effect.</p>\n<p>This spell also suppresses magical darkness of your <em>radiant field</em> spell's rank or lower.</p><hr /><p><strong>Heightened (4th)</strong> Creatures seen through the area are @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} to creatures outside the area. Creatures with light blindness can continue to be blinded by the field as long as the field is visible, even when outside of the field.</p>",
-  "_desc_ko": "<p>당신은 밝은 빛의 영역을 만듭니다. <em>광휘의 영역</em>에 의해 @link[conditions.blinded]되고 영역 안에 남아 있는 @link[actions.light-blindness]을 지닌 크리처는 자신의 턴이 시작될 때 인내 내성을 시도해야 합니다. 실패하면 그 크리처는 1라운드 동안 계속 실명 상태로 남으며, 이는 무력화 효과입니다.</p>\n<p>이 주문은 또한 당신의 <em>광휘의 영역</em> 주문과 등급이 같거나 그 이하인 마법 어둠을 억제합니다.</p><hr /><p><strong>고양 (4랭크)</strong> 영역을 통해 보이는 크리처는 영역 밖의 크리처에게 @link[conditions.concealed]됩니다. 빛 실명을 지닌 크리처는 영역이 보이는 한, 영역 밖에 있을 때에도 그 영역에 의해 계속 실명될 수 있습니다.</p>"
+  "_desc_ko": "<p>밝은 빛의 범위를 만듭니다. @link[actions.light-blindness]{빛 실명}이 있어 <em>광휘의 장</em> 때문에 @link[conditions.blinded]{실명} 상태가 되고 범위 안에 머물러 있는 크리처는, 자신의 턴이 시작될 때 인내 내성을 굴려야 합니다. 실패하면 1라운드 동안 계속 실명 상태입니다. 이것은 무력화 효과입니다.</p>\n<p>이 주문은 <em>광휘의 장</em> 주문의 랭크 이하인 마법 어둠도 억누릅니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 범위 밖의 크리처에게, 범위를 통해 보이는 크리처는 @link[conditions.concealed]{은폐} 상태입니다. 빛 실명이 있는 크리처는 장의 밖에 있더라도 장이 보이는 한 계속 실명 상태일 수 있습니다.</p>"
  },
  {
   "_id": "v4KzRPol5XQOOmk0",
@@ -125207,7 +125207,7 @@
   "name_en": "Fear the Sun",
   "name_ko": "태양을 두려워하라",
   "_desc_en": "<p>You cause the creature's vision to become particularly sensitive. The creature must attempt a Fortitude save. The creature is then temporarily immune for 1 minute.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature is @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} for 1 round.</p>\n<p><strong>Failure</strong> The creature is dazzled for 1 minute.</p>\n<p><strong>Critical Failure</strong> The creature gains @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.I0HYG0ctCLP5JRsW]{Light Blindness} for 1 minute. If the creature is already exposed to bright light, it immediately becomes @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{Blinded} until the end of its next turn, as it isn't acclimated to its newly acquired light blindness.</p><hr /><p><strong>Heightened (6th)</strong> You can target up to 10 creatures.</p>",
-  "_desc_ko": "<p>당신은 크리처의 시야를 유난히 예민하게 만듭니다. 크리처는 인내 내성을 시도해야 합니다. 그런 다음 크리처는 1분 동안 일시적으로 면역이 됩니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.dazzled] 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 1분 동안 눈부심 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 1분 동안 @link[actions.light-blindness]을 얻습니다. 크리처가 이미 밝은 빛에 노출되어 있다면, 새로 얻은 광원 실명에 적응하지 못한 상태이므로 즉시 자신의 다음 턴이 끝날 때까지 @link[conditions.blinded] 상태가 됩니다.</p><hr /><p><strong>고양 (6랭크)</strong> 최대 10명의 크리처를 대상으로 삼을 수 있습니다.</p>",
+  "_desc_ko": "<p>크리처의 눈을 유난히 예민하게 만듭니다. 크리처는 인내 내성을 굴려야 하며, 그 뒤 1분 동안 일시적으로 면역이 됩니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.dazzled]{눈부심} 상태가 됩니다.</p>\n<p><strong>실패</strong> 크리처는 1분 동안 눈부심 상태가 됩니다.</p>\n<p><strong>대실패</strong> 크리처는 1분 동안 @link[actions.light-blindness]{빛 실명}을 얻습니다. 이미 밝은 빛에 노출되어 있다면, 새로 생긴 빛 실명에 눈이 익숙하지 않아 즉시 자신의 다음 턴이 끝날 때까지 @link[conditions.blinded]{실명} 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (6랭크)</strong> 크리처를 10명까지 대상으로 삼을 수 있습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -125606,9 +125606,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Ghostly Transcription",
-  "name_ko": "유령의 기록",
+  "name_ko": "유령의 받아쓰기",
   "_desc_en": "<p>Glowing letters assemble in the air, providing a transcription of the target's speech in all languages you speak. For the spell's duration, any words spoken aloud by the target are spelled out in letters in front of them.</p>\n<p>When you Cast the Spell, you can choose whether these letters are visible to all creatures or only certain creatures you specify. Any words the target mouths silently are similarly spelled out, allowing the target to communicate silently or in areas where sound doesn't carry. This even allows the target to utter the incantations necessary for spells in such areas, but only if you choose to make the letters visible to all creatures.</p>\n<p>Furthermore, any of the target's auditory abilities can affect creatures even in areas where sound doesn't carry as long as you have made the glyphs visible to them and they have line of sight to the target; in this case, they gain the visual trait. You can Dismiss the spell.</p>",
-  "_desc_ko": "<p>빛나는 글자들이 공중에 모여, 당신이 구사하는 모든 언어로 대상의 말을 기록해 보여줍니다. 주문 지속 시간 동안, 대상이 소리 내어 말하는 모든 단어가 대상 앞에 글자로 표기됩니다.</p>\n<p>주문을 시전할 때, 이 글자들을 모든 크리처에게 보이게 할지 아니면 당신이 지정한 특정 크리처에게만 보이게 할지 선택할 수 있습니다. 대상이 소리 없이 입 모양으로 말하는 단어 역시 마찬가지로 표기되어, 대상이 소리 없이 또는 소리가 전달되지 않는 지역에서도 의사소통할 수 있게 합니다. 이는 심지어 그러한 지역에서 대상이 주문에 필요한 주문 영창을 발할 수 있게 해주지만, 오직 당신이 그 글자를 모든 크리처에게 보이게 하기로 선택한 경우에만 그렇습니다.</p>\n<p>또한, 당신이 대상에게 문양을 보이게 했고 그 크리처가 대상을 볼 시선을 확보하고 있는 한, 대상의 청각 기반 능력은 소리가 전달되지 않는 지역에서도 그 크리처에게 영향을 미칠 수 있습니다. 이 경우 해당 능력은 시각 특성을 얻습니다. 당신은 이 주문을 해제할 수 있습니다.</p>",
+  "_desc_ko": "<p>빛나는 글자가 허공에 모여, 대상의 말을 당신이 아는 모든 언어로 받아 적습니다. 주문이 지속되는 동안 대상이 소리 내어 한 말은 모두 대상 앞에 글자로 나타납니다.</p>\n<p>주문을 시전할 때, 이 글자를 모든 크리처에게 보이게 할지 당신이 정한 크리처에게만 보이게 할지 고를 수 있습니다. 대상이 소리 없이 입 모양으로만 한 말도 마찬가지로 글자로 나타나므로, 대상은 조용히 또는 소리가 전해지지 않는 곳에서도 뜻을 나눌 수 있습니다. 글자를 모든 크리처에게 보이게 했다면, 그런 곳에서도 시전에 필요한 영창을 읊을 수 있습니다.</p>\n<p>또한 글자가 보이게 해 두었고 대상까지 시선이 닿는 크리처에게는, 소리가 전해지지 않는 곳에서도 대상의 청각 능력이 영향을 줄 수 있으며 이때 그 능력은 시각 특성을 얻습니다. 이 주문은 해제할 수 있습니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
@@ -127651,9 +127651,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Diamond Dust",
-  "name_ko": "다이아몬드 더스트",
+  "name_ko": "세빙",
   "_desc_en": "<p>You supercool the nearby air, forming a cloud of dancing ice crystals in an emanation around you. A creature other than you that enters the area or ends its turn within the area takes 2d6 cold damage. A creature can take this damage only once per turn. The crystals scatter and refract light; if a light effect enters diamond dust's area, any creatures targeted by that effect gain a +2 status bonus to AC and saves against it. While the spell persists, you can activate or deactivate this aura by Sustaining the spell. You can Dismiss this spell.</p><hr /><p><strong>Heightened (+2)</strong> The damage increases by 1d6.</p>",
-  "_desc_ko": "<p>당신은 주변 공기를 극도로 냉각시켜, 자신을 중심으로 한 발산 범위에 춤추는 얼음 결정 구름을 형성합니다. 당신을 제외하고 범위에 들어오거나 범위 안에서 턴을 마치는 크리처는 2d6 냉기 피해를 받습니다. 크리처는 턴당 한 번만 이 피해를 받습니다. 결정들은 빛을 흩뜨리고 굴절시킵니다. 빛 효과가 다이아몬드 더스트의 범위에 들어오면, 그 효과의 대상이 되는 모든 크리처는 그에 대한 AC와 내성에 +2 상태 보너스를 받습니다. 주문이 지속되는 동안, 당신은 주문을 유지하여 이 오라를 켜거나 끌 수 있습니다. 이 주문은 해제할 수 있습니다.</p><hr /><p><strong>고양 (+2)</strong> 피해가 1d6 증가합니다.</p>"
+  "_desc_ko": "<p>가까운 공기를 급격히 식혀, 당신 주위 발산 안에 춤추는 얼음 결정의 구름을 만듭니다. 당신을 제외하고 범위에 들어오거나 범위 안에서 턴을 끝낸 크리처는 냉기 피해 2d6을 받습니다. 크리처는 이 피해를 턴마다 한 번만 받습니다. 결정은 빛을 흩뜨리고 꺾습니다. 빛 효과가 세빙의 범위에 들어오면, 그 효과의 대상이 된 크리처는 그 효과에 대한 AC와 내성 굴림에 +2 상태 보너스를 얻습니다. 주문이 이어지는 동안 주문을 유지해 이 오라를 켜거나 끌 수 있습니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d6 늘어납니다.</p>"
  },
  {
   "_id": "wneYzMFUWreyqWHD",
@@ -131753,7 +131753,7 @@
   "name_en": "Font of Serenity",
   "name_ko": "평온의 샘",
   "_desc_en": "<p>A divine beacon radiates serenity, soothing nearby allies.</p>\n<p>Allies within the area gain a +1 status bonus to saving throws against emotion effects.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Bc2Bwuan3716eAyY]{Spell Effect: Font of Serenity}</p>\n<p>An ally can touch the font at the center of the burst as an Interact action; if they do so, the spell attempts to counteract one emotion effect affecting the ally of the ally's choice, after which that emotion effect is temporarily immune for 1 day. If the spell succeeds at the counteract check, it removes the emotion effect from your ally, though not from any other creatures the effect might be affecting.</p><hr /><p><strong>Heightened (+4)</strong> The bonus increases by 1.</p>",
-  "_desc_ko": "<p>신성한 봉화가 평온함을 발산하여 근처의 아군을 진정시킵니다.</p>\n<p>범위 내의 아군은 감정 효과에 대한 내성에 +1 상태 보너스를 얻습니다.</p>\n<p>아군은 상호작용 행동으로 폭발 중심에 있는 샘을 만질 수 있습니다. 그렇게 하면, 주문은 그 아군이 선택한, 아군에게 영향을 미치는 감정 효과 하나를 상쇄하려 시도하며, 그 이후 그 감정 효과는 1일 동안 일시적으로 면역이 됩니다. 주문이 상쇄 판정에 성공하면, 그 감정 효과가 당신의 아군에게서 제거되지만, 그 효과가 영향을 미치고 있을 수 있는 다른 크리처에게서는 제거되지 않습니다.</p><hr /><p><strong>고양 (+4)</strong> 보너스가 1 증가합니다.</p>"
+  "_desc_ko": "<p>신성한 등대가 평온을 내뿜어 가까운 아군을 달랩니다.</p>\n<p>범위 안의 아군은 감정 효과에 대한 내성 굴림에 +1 상태 보너스를 얻습니다.</p>\n<p>아군은 상호작용 행동으로 폭발의 중심에 있는 샘을 만질 수 있습니다. 그러면 주문은 그 아군에게 영향을 주는 감정 효과 가운데 아군이 고른 하나를 상쇄하려고 시도하며, 그 뒤 그 감정 효과는 1일 동안 일시적으로 면역이 됩니다. 상쇄 판정에 성공하면 아군에게서 그 감정 효과가 사라지지만, 그 효과를 받고 있는 다른 크리처에게서는 사라지지 않습니다.</p>\n<hr />\n<p><strong>고양 (+4)</strong> 보너스가 1 늘어납니다.</p>"
  },
  {
   "_id": "yafsV0ni7rFgqJBj",
@@ -132329,9 +132329,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Spirit Object",
-  "name_ko": "영혼의 물체",
+  "name_ko": "깨어난 물건",
   "_desc_en": "<p>Using a sliver of Baba Yaga's power, you briefly bring a nearby object to life. The object gains a means of locomotion if it does not already have one, such as sprouting chicken legs, and Strides up to 25 feet to a space you decide within range. Once per round, you can Sustain the spell to command the object further, either prompting it to move again or to Strike. If prompted to move, the object Strides up to 25 feet again to a space within 30 feet of you. If prompted to Strike, the object attacks one creature of your choice adjacent to its space. Make a melee spell attack roll against the creature. On a success, the creature takes 2d4 damage. The damage is either bludgeoning, piercing, or slashing damage, as appropriate for the object. The object doesn't do anything if it doesn't receive further commands from you. If you cast spirit object again, any previously affected object reverts back to normal. You can Dismiss the spell.</p><hr /><p><strong>Heightened (+1)</strong> Increase the maximum Bulk of the target by 1 and the damage by 2d4.</p>",
-  "_desc_ko": "<p>바바 야가 권능의 한 조각을 사용하여, 당신은 근처의 물체 하나에 잠시 생명을 불어넣습니다. 그 물체는 아직 이동 수단이 없다면 닭다리가 돋아나는 등 이동 수단을 얻으며, 사거리 내에서 당신이 정한 공간으로 최대 25피트까지 이동합니다. 라운드당 한 번, 당신은 주문을 유지하여 물체에게 추가 명령을 내려, 다시 이동하게 하거나 타격하게 할 수 있습니다. 이동을 명령받으면, 물체는 당신으로부터 30피트 이내의 공간으로 다시 최대 25피트까지 이동합니다. 타격을 명령받으면, 물체는 자신의 공간에 인접한 당신이 선택한 크리처 하나를 공격합니다. 그 크리처를 상대로 근접 주문 명중 굴림을 하세요. 성공 시, 크리처는 2d4 피해를 입습니다. 이 피해는 물체에 알맞게 타격, 관통, 참격 피해 중 하나입니다. 물체는 당신으로부터 추가 명령을 받지 못하면 아무것도 하지 않습니다. 당신이 영혼의 물체를 다시 시전하면, 이전에 영향을 받은 물체는 모두 원래대로 되돌아갑니다. 당신은 이 주문을 해제할 수 있습니다.</p><hr /><p><strong>고양 (+1)</strong> 대상의 최대 부피를 1, 피해를 2d4 증가시킵니다.</p>",
+  "_desc_ko": "<p>바바 야가의 힘 한 조각을 빌려 가까운 물체에 잠시 생명을 불어넣습니다. 움직일 방법이 없던 물체라면 닭다리가 돋는 식으로 움직일 수단이 생기며, 사거리 안에서 당신이 정한 공간까지 25피트까지 보폭합니다. 라운드마다 한 번, 이 주문을 유지해 물체에 다시 움직이거나 타격하라고 명령할 수 있습니다. 움직이라고 하면, 물체는 당신에게서 30피트 안의 공간까지 다시 25피트까지 보폭합니다. 타격하라고 하면, 물체는 자신의 공간에 인접한 크리처 가운데 당신이 고른 하나를 공격합니다. 그 크리처에게 근접 주문 명중 굴림을 하세요. 성공하면 크리처는 피해 2d4를 받습니다. 피해는 물체에 어울리게 타격, 관통, 참격 가운데 하나입니다. 물체는 당신에게 다른 명령을 받지 않으면 아무것도 하지 않습니다. 깨어난 물건을 다시 시전하면, 앞서 영향을 받은 물체는 평범한 물체로 돌아갑니다. 이 주문은 해제할 수 있습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 대상의 최대 부피가 1, 피해가 2d4 늘어납니다.</p>",
   "_target_ko": "부피 1 이하의 방치된 물체 1개"
  },
  {
@@ -134891,9 +134891,9 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Penumbral Shroud",
-  "name_ko": "반음영의 장막",
+  "name_ko": "반그림자 장막",
   "_desc_en": "<p>You envelop the target in a shroud of shadow. The target perceives light as one step lower than it actually is (bright light becomes dim light, for example), affecting their ability to sense creatures and objects accordingly.</p>\n<p>The shroud also provides the target a +1 status bonus to saving throws against light effects. This effect is helpful to creatures sensitive to light, and a creature can willingly choose to be subject to the failure effect of the spell.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The effect lasts for 1 round.</p>\n<p><strong>Failure</strong> The effect lasts its normal duration.</p>",
-  "_desc_ko": "<p>당신은 대상을 그림자의 장막으로 감쌉니다. 대상은 빛을 실제보다 한 단계 낮게 인식하며(예를 들어 밝은 빛은 희미한 빛이 됩니다), 그에 따라 크리처와 물체를 감지하는 능력이 영향을 받습니다.</p>\n<p>이 장막은 또한 대상에게 빛 효과에 대한 내성에 +1 상태 보너스를 부여합니다. 이 효과는 빛에 민감한 크리처에게 이로우며, 크리처는 자발적으로 이 주문의 실패 효과를 받기로 선택할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 효과가 1라운드 동안 지속됩니다.</p>\n<p><strong>실패</strong> 효과가 정상 지속시간 동안 지속됩니다.</p>",
+  "_desc_ko": "<p>그림자 장막으로 대상을 감쌉니다. 대상은 빛을 실제보다 한 단계 어둡게 느끼며(예를 들어 밝은 빛은 희미한 빛이 됩니다), 크리처와 물체를 감지하는 능력도 그에 따라 달라집니다.</p>\n<p>장막은 빛 효과에 대한 내성 굴림에 +1 상태 보너스도 줍니다. 이 효과는 빛에 약한 크리처에게 도움이 되며, 크리처는 원한다면 주문의 실패 효과를 스스로 받아들일 수 있습니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 효과가 1라운드 동안 이어집니다.</p>\n<p><strong>실패</strong> 효과가 원래 지속 시간 동안 이어집니다.</p>",
   "_target_ko": "크리처 1명"
  },
  {
