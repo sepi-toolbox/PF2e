@@ -8623,7 +8623,7 @@
    "slug": "trackless-journey",
    "class": "ranger",
    "name_en": "Trackless Journey",
-   "name_ko": "흔적 없는 여정",
+   "name_ko": "무흔의 룬 여정",
    "level": 5,
    "desc": "<p>자연 지형을 지날 때 당신을 추적하기는 어렵습니다. 자연 지형에서는 이동 속도를 절반으로 줄이지 않아도 언제나 @link[actions.cover-tracks] 행동의 혜택을 받습니다.</p>",
    "is_subclass": "",
