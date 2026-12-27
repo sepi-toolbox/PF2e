@@ -4630,7 +4630,7 @@
   "name_en": "Carrion Mire",
   "name_ko": "시체 수렁",
   "_desc_en": "<p>The ground opens into a seemingly endless mass of corpse limbs, grasping at all creatures within the area to drag them down. Creatures in the area when the spell is cast or beginning their turn in the area must succeed at a Reflex save or fall @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}. When a creature in the spell's area would be healed by a vitality effect, the carrion mire attempts to counteract that effect, preventing that healing but not otherwise preventing the effect if it's counteracted.</p>",
-  "_desc_ko": "<p>땅이 열리며 끝없어 보이는 시체의 팔다리 더미가 드러나, 범위 안의 모든 크리처를 움켜쥐고 끌어내리려 합니다. 주문을 시전할 때 범위 안에 있거나 범위 안에서 턴을 시작한 크리처는 반사 내성에 성공해야 하며, 그러지 못하면 @link[conditions.prone]{넘어짐} 상태가 됩니다. 범위 안의 크리처가 생명 효과로 치유받게 되면, 시체 수렁이 그 효과를 상쇄하려고 합니다. 상쇄하면 그 치유만 막고, 효과의 나머지는 막지 않습니다.</p>"
+  "_desc_ko": "<p>땅이 열리며 끝없어 보이는 시체의 팔다리 더미가 드러나, 범위 안의 모든 크리처를 움켜쥐고 끌어내리려 합니다. 주문을 시전할 때 범위 안에 있거나 범위 안에서 턴을 시작한 크리처는 반사 내성에 성공해야 하며, 그러지 못하면 @link[conditions.prone]{넘어짐} 상태가 됩니다. 범위 안의 크리처가 활력 효과로 치유받게 되면, 시체 수렁이 그 효과를 상쇄하려고 합니다. 상쇄하면 그 치유만 막고, 효과의 나머지는 막지 않습니다.</p>"
  },
  {
   "_id": "24U1b9K4Lj94cgaj",
@@ -24596,7 +24596,7 @@
   "name_en": "Invoke the Crimson Oath",
   "name_ko": "진홍의 맹세 외치기",
   "_desc_en": "<p>Brandishing your weapon and shouting the final line of the Crimson Oath, you unleash a blast of destructive ruby energy. You must be wielding a melee weapon, and you perform this spell's somatic component by swinging the weapon in a downward arc. You deal normal melee damage for your weapon, including all appropriate bonuses, penalties, modifiers, and properties, to each creature in the spell's area; they must each attempt a basic Fortitude save. A creature that critically fails this save also suffers any additional effect you would normally inflict with your weapon on a critical hit; if the creature that critically fails its save is also immune to critical hits, it merely fails the save instead.</p>\n<p>You can convert all the physical damage from this spell into vitality damage against all undead creatures in the area.</p>",
-  "_desc_ko": "<p>무기를 휘두르며 진홍의 맹세 마지막 구절을 외쳐, 파괴적인 루비빛 에너지를 터뜨립니다. 근접 무기를 들고 있어야 하며, 무기를 아래로 호를 그리며 휘두르는 것으로 이 주문의 동작 요소를 수행합니다. 주문의 범위 안에 있는 각 크리처에게 해당하는 보너스, 페널티, 수정치, 속성을 모두 포함한 무기의 보통 근접 피해를 줍니다. 각 크리처는 기본 인내 내성을 굴려야 합니다. 내성에 대실패한 크리처는 치명타로 명중했을 때 무기가 보통 주는 추가 효과도 받습니다. 대실패한 크리처가 치명타에 면역이라면 대신 실패한 것으로 취급합니다.</p>\n<p>범위 안의 모든 언데드 크리처에게는 이 주문의 물리 피해를 전부 생명 피해로 바꿀 수 있습니다.</p>"
+  "_desc_ko": "<p>무기를 휘두르며 진홍의 맹세 마지막 구절을 외쳐, 파괴적인 루비빛 에너지를 터뜨립니다. 근접 무기를 들고 있어야 하며, 무기를 아래로 호를 그리며 휘두르는 것으로 이 주문의 동작 요소를 수행합니다. 주문의 범위 안에 있는 각 크리처에게 해당하는 보너스, 페널티, 수정치, 속성을 모두 포함한 무기의 보통 근접 피해를 줍니다. 각 크리처는 기본 인내 내성을 굴려야 합니다. 내성에 대실패한 크리처는 치명타로 명중했을 때 무기가 보통 주는 추가 효과도 받습니다. 대실패한 크리처가 치명타에 면역이라면 대신 실패한 것으로 취급합니다.</p>\n<p>범위 안의 모든 언데드 크리처에게는 이 주문의 물리 피해를 전부 활력 피해로 바꿀 수 있습니다.</p>"
  },
  {
   "_id": "AsRd1gNRSkHDq2Jx",
@@ -44810,7 +44810,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Necromancer's Generosity",
-  "name_ko": "강령술사의 아량",
+  "name_ko": "네크로맨서의 아량",
   "_desc_en": "<p>You channel void energy through your magical connection to your undead minion to strengthen the creature. The target regains 1d8+4 Hit Points when you Cast the Spell, and it gains a +2 status bonus to saves against vitality effects for the duration.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.cwetyC5o4dRyFWJZ]{Spell Effect: Necromancer's Generosity}</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The amount of healing increases by 1d8+4.</p>",
   "_desc_ko": "<p>언데드 하수인과 이어진 마법의 연결로 공허 에너지를 흘려보내 그 크리처를 강하게 합니다. 주문을 시전할 때 대상은 HP를 1d8+4 회복하고, 지속 시간 동안 활력 효과에 대한 내성에 +2 상태 보너스를 얻습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이 1d8+4 늘어납니다.</p>",
   "_target_ko": "당신이 조종하는 언데드 하수인 1명"
@@ -90703,7 +90703,7 @@
   "name_en": "Mind of Menace",
   "name_ko": "위협의 정신",
   "_desc_en": "<p>This spell wards against those who attempt to subvert your mind and turns mental magic back on them. When the spell is complete, you gain the @UUID[Compendium.pf2e.actionspf2e.Item.hi56uHG1aAb84Zzu]{Fight with Fear} reaction; once you use the reaction, the spell ends.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.7IUPl6dQUktXZh5t]{Spell Effect: Mind of Menace}</p>",
-  "_desc_ko": "<p>정신을 무너뜨리려는 이들에게서 자신을 지키고, 정신 마법을 그들에게 되돌립니다. 주문을 마치면 공포와 싸우기 반응을 얻으며, 이 반응을 쓰면 주문이 끝납니다.</p>\n"
+  "_desc_ko": "<p>정신을 무너뜨리려는 이들에게서 자신을 지키고, 정신 마법을 그들에게 되돌립니다. 주문을 마치면 공포로 맞서기 반응을 얻으며, 이 반응을 쓰면 주문이 끝납니다.</p>\n"
  },
  {
   "_id": "fRUxp4G9kG816XAt",
@@ -110200,7 +110200,7 @@
   "effects": [],
   "_pack": "spells",
   "name_en": "Runic Impression",
-  "name_ko": "룬 새기기",
+  "name_ko": "룬 각인",
   "_desc_en": "<p>Your unarmed attacks or weapon gain the benefits of a weapon rune you choose when you cast this spell: @UUID[Compendium.pf2e.equipment-srd.Item.Wm0X7Pfd1bfocPSv]{Corrosive}, @UUID[Compendium.pf2e.equipment-srd.Item.XszNvxnymWYRaoTp]{Flaming}, @UUID[Compendium.pf2e.equipment-srd.Item.M5M1WJ5KzbYfRGsY]{Frost}, @UUID[Compendium.pf2e.equipment-srd.Item.JQdwHECogcTzdd8R]{Ghost Touch}, @UUID[Compendium.pf2e.equipment-srd.Item.qlunQzfnzPQpMG6U]{Returning}, @UUID[Compendium.pf2e.equipment-srd.Item.NVst7e69agGG9Qwd]{Shock}, or @UUID[Compendium.pf2e.equipment-srd.Item.dTxbaa7HSiJbIuNN]{Thundering}. If you cast runic impression on a weapon, this spell ends if you cease holding the weapon, with the exception of throwing a <em>returning</em> weapon. If this spell would give a weapon more property runes than its normal maximum, one of the existing property runes (you choose) is suppressed until the spell ends. For unarmed attacks, if this spell would give you more property runes than you could have from <em>handwraps of mighty blows</em>, one of the existing property runes is similarly suppressed.</p><hr /><p><strong>Heightened (8th)</strong> Add keen to the list of runes you can choose as well as the greater types of @UUID[Compendium.pf2e.equipment-srd.Item.vQUIUAFOTOWj3ohh]{Corrosive}, @UUID[Compendium.pf2e.equipment-srd.Item.RSZwUlCzUX7Nb4UA]{Flaming}, @UUID[Compendium.pf2e.equipment-srd.Item.Sexud7FdxIrg50vU]{Frost}, @UUID[Compendium.pf2e.equipment-srd.Item.TEa1oKZbwsOvC6TZ]{Shock}, and @UUID[Compendium.pf2e.equipment-srd.Item.Lb7F2BR9X9TF1vjX]{Thundering}.</p>\n<p>@UUID[Compendium.pf2e.spell-effects.Item.Vc97f8ChfcZzprlZ]{Spell Effect: Runic Impression}</p>",
   "_desc_ko": "<p>이 주문을 시전할 때 고른 무기 룬의 이점을 비무장 공격이나 무기에 줍니다. @link[equipment.corrosive]{부식성}, @link[equipment.flaming]{화염}, @link[equipment.frost]{서리}, @link[equipment.ghost-touch]{고스트 터치}, @link[equipment.returning]{귀환}, @link[equipment.shock]{전기충격}, @link[equipment.thundering]{천둥} 가운데 고릅니다. 무기에 <em>룬 새기기</em>를 시전했다면, 무기를 더는 들고 있지 않을 때 주문이 끝납니다. 다만 <em>귀환</em> 무기를 던지는 것은 예외입니다. 이 주문으로 무기의 특성 룬이 본래 한도보다 많아지면, 이미 있던 특성 룬 가운데 당신이 고른 하나가 주문이 끝날 때까지 억제됩니다. 비무장 공격도 마찬가지로, 이 주문으로 특성 룬이 @link[equipment.handwraps-of-mighty-blows]{강력한 주먹의 핸드랩}으로 얻을 수 있는 수보다 많아지면 이미 있던 특성 룬 하나가 억제됩니다.</p>\n<hr />\n<p><strong>고양 (8랭크)</strong> 고를 수 있는 룬 목록에 예리함과, 상급 @link[equipment.corrosive-greater]{부식성 (중급)}, @link[equipment.flaming-greater]{화염 (중급)}, @link[equipment.frost-greater]{서리 (중급)}, @link[equipment.shock-greater]{전기충격 (중급)}, @link[equipment.thundering-greater]{천둥 (중급)}을 더합니다.</p>\n",
   "_target_ko": "자신이나 들고 있는 무기 1개"
@@ -112076,7 +112076,7 @@
   "name_en": "Sun Blade",
   "name_ko": "태양검",
   "_desc_en": "<p>You fire a ray of burning sunlight from your weapon. You must be wielding a sword or spear to cast <em>sun blade</em>, and you perform this spell's somatic component with the weapon. Make a spell attack roll. The ray deals 1d4 fire damage. If the target is unholy, the ray deals an additional 1d4 spirit damage, and if the target is undead, the ray deals an additional 1d4 vitality damage (both effects apply against creatures that are both unholy and undead). If you are in an area of bright natural sunlight, increase the die size of each damage die by one step (from d4 to d6).</p>\n<hr />\n<p><strong>Critical Success</strong> The ray deals double damage.</p>\n<p><strong>Success</strong> The ray deals full damage.</p>\n<hr />\n<p><strong>Heightened (+1)</strong> The damage increases by 1d4 fire, 1d4 spirit, and 1d4 vitality (or 1d6 of each type of damage in bright natural sunlight).</p>",
-  "_desc_ko": "<p>무기에서 불타는 햇빛 광선을 쏩니다. <em>태양검</em>을 시전하려면 검이나 창을 들고 있어야 하며, 그 무기로 이 주문의 동작 요소를 수행합니다. 주문 명중 굴림을 합니다. 광선은 화염 피해 1d4를 줍니다. 대상이 불경하다면 영혼 피해 1d4를, 대상이 언데드라면 생명 피해 1d4를 추가로 줍니다(불경하면서 언데드인 크리처에게는 둘 다 적용됩니다). 당신이 밝은 자연 햇빛 속에 있다면 각 피해 주사위의 크기가 한 단계 커집니다(d4에서 d6으로).</p>\n<hr />\n<p><strong>대성공</strong> 광선은 피해를 두 배로 줍니다.</p>\n<p><strong>성공</strong> 광선은 피해를 모두 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 화염 1d4, 영혼 1d4, 생명 1d4 늘어납니다(밝은 자연 햇빛 속에서는 유형마다 1d6).</p>",
+  "_desc_ko": "<p>무기에서 불타는 햇빛 광선을 쏩니다. <em>태양검</em>을 시전하려면 검이나 창을 들고 있어야 하며, 그 무기로 이 주문의 동작 요소를 수행합니다. 주문 명중 굴림을 합니다. 광선은 화염 피해 1d4를 줍니다. 대상이 불경하다면 영혼 피해 1d4를, 대상이 언데드라면 활력 피해 1d4를 추가로 줍니다(불경하면서 언데드인 크리처에게는 둘 다 적용됩니다). 당신이 밝은 자연 햇빛 속에 있다면 각 피해 주사위의 크기가 한 단계 커집니다(d4에서 d6으로).</p>\n<hr />\n<p><strong>대성공</strong> 광선은 피해를 두 배로 줍니다.</p>\n<p><strong>성공</strong> 광선은 피해를 모두 줍니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 화염 1d4, 영혼 1d4, 활력 1d4 늘어납니다(밝은 자연 햇빛 속에서는 유형마다 1d6).</p>",
   "_target_ko": "크리처 1명"
  },
  {
