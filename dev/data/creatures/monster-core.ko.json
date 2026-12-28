@@ -10999,7 +10999,7 @@
    },
    "propel-sphere": {
     "name": "구체 밀어 보내기",
-    "description": "<p><strong>요구 사항</strong> 플레로마가 창조 구 또는 망각 구를 활성화한 상태입니다</p>\n<hr />\n<p><strong>효과</strong> 플레로마는 자신의 구 중 하나를 어떤 방향으로든 10피트 날아갑니다. 어려운 지형과 더 어려운 지형을 무시합니다. 창조의 구체는 그 경로에 새로운 물질을 생성하며, 플레로마는 이 물질을 일반 지형, 어려운 지형, 더 어려운 지형 또는 단단한 물질(예: 점토, 나무, 돌)의 큐브로 창조할 수 있습니다. 망각의 구체는 접촉한 무인 물체를 파괴하지만, 더 큰 물체는 접촉한 1 라운드당 10피트 큐브의 비율로 파괴됩니다. 구체는 생물의 공간에 들어갈 수 있습니다. 이 경우, 생물은 @Check[fortitude|dc:43] 내성 판정에 실패하면 20d6의 피해를 받습니다. </p>\n<p>이는 무력화 효과입니다. </p>\n<p><strong>성공</strong> 생물은 피해를 받지 않고 GM이 선택한 가장 가까운 열린 공간으로 밀려납니다.</p>\n<p><strong>실패</strong> 생물은 전체 피해를 받습니다. 생성 구체의 경우 @Damage[20d6[vitality]]{생명력}의 피해, 망각의 구체의 경우 @Damage[20d6[void]]{공허}의 피해이지만, 일반적인 면역에 상관없이 모든 유형의 생물에게 피해를 줄 수 있습니다. 그런 다음 생물은 성공한 경우와 마찬가지로 구체에서 밀려납니다. HP가 0으로 감소한 생물은 밀려나지 않고 대신 창조 구의 경우 새로운 물질과 합쳐지거나 망각의 공허의 경우 완전히 파괴됩니다. 이 생물은 @UUID[Compendium.pf2e.spells-srd.Item.6dDtGIUerazSHIOu]{소원} 의식이나 유사한 강력한 효과로만 복원될 수 있습니다. 이것은 죽음 효과입니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 생물은 두 배의 피해를 받습니다.",
+    "description": "<p><strong>요구 사항</strong> 플레로마가 창조 구 또는 망각 구를 활성화한 상태입니다</p>\n<hr />\n<p><strong>효과</strong> 플레로마는 자신의 구 중 하나를 어떤 방향으로든 10피트 날아갑니다. 어려운 지형과 매우 어려운 지형을 무시합니다. 창조의 구체는 그 경로에 새로운 물질을 생성하며, 플레로마는 이 물질을 일반 지형, 어려운 지형, 더 어려운 지형 또는 단단한 물질(예: 점토, 나무, 돌)의 큐브로 창조할 수 있습니다. 망각의 구체는 접촉한 무인 물체를 파괴하지만, 더 큰 물체는 접촉한 1 라운드당 10피트 큐브의 비율로 파괴됩니다. 구체는 생물의 공간에 들어갈 수 있습니다. 이 경우, 생물은 @Check[fortitude|dc:43] 내성 판정에 실패하면 20d6의 피해를 받습니다. </p>\n<p>이는 무력화 효과입니다. </p>\n<p><strong>성공</strong> 생물은 피해를 받지 않고 GM이 선택한 가장 가까운 열린 공간으로 밀려납니다.</p>\n<p><strong>실패</strong> 생물은 전체 피해를 받습니다. 생성 구체의 경우 @Damage[20d6[vitality]]{생명력}의 피해, 망각의 구체의 경우 @Damage[20d6[void]]{공허}의 피해이지만, 일반적인 면역에 상관없이 모든 유형의 생물에게 피해를 줄 수 있습니다. 그런 다음 생물은 성공한 경우와 마찬가지로 구체에서 밀려납니다. HP가 0으로 감소한 생물은 밀려나지 않고 대신 창조 구의 경우 새로운 물질과 합쳐지거나 망각의 공허의 경우 완전히 파괴됩니다. 이 생물은 @UUID[Compendium.pf2e.spells-srd.Item.6dDtGIUerazSHIOu]{소원} 의식이나 유사한 강력한 효과로만 복원될 수 있습니다. 이것은 죽음 효과입니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 생물은 두 배의 피해를 받습니다.",
     "src": "L1"
    },
    "disintegrate": {
@@ -24909,7 +24909,7 @@
    },
    "inexorable": {
     "name": "막을 수 없음",
-    "description": "<p>마그마 웜은 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐}, 및 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복됩니다. 또한 속도 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 더 어려운 지형을 무시합니다.</p>",
+    "description": "<p>마그마 웜은 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐}, 및 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복됩니다. 또한 속도 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 매우 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    },
    "body": {
@@ -31389,7 +31389,7 @@
    },
    "inexorable": {
     "name": "막을 수 없음",
-    "description": "<p>저서성 벌레는 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐} 상태에서 회복하고, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복합니다. 또한 속도에 대한 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 더 어려운 지형을 무시합니다.</p>",
+    "description": "<p>저서성 벌레는 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비}, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐} 상태에서 회복하고, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복합니다. 또한 속도에 대한 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 매우 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    },
    "swallow-whole": {
@@ -31604,7 +31604,7 @@
    },
    "inexorable": {
     "name": "막을 수 없음",
-    "description": "<p>동굴 벌레는 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비} 상태에서 회복되며, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐} 및 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복합니다. 또한 속도 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 더 어려운 지형을 무시합니다.</p>",
+    "description": "<p>동굴 벌레는 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비} 상태에서 회복되며, @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐} 및 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 상태에서 회복합니다. 또한 속도 페널티와 @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{이동 불가} 상태에 면역이며, 어려운 지형과 매우 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    },
    "improved-grab": {
