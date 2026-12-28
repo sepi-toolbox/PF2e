@@ -424,7 +424,7 @@
    },
    "deathly-inquisition": {
     "name": "죽음의 심문",
-    "description": "<p>닉테사는 하루 한 번, @link[conditions.immobilized]{이동 불가} 상태이거나 자원하는 언데드 크리처에게 @link[spells.talking-corpse]{시체와 대화}를 선천 오컬트 주문으로 시전할 수 있습니다(DC 21). 시전 시간은 1분입니다. 언데드가 아닌 시체와 이야기할 때보다 더 자세한 답을 얻습니다.</p>",
+    "description": "<p>닉테사는 하루 한 번, @link[conditions.immobilized]{이동 불가} 상태이거나 자원하는 언데드 크리처에게 @link[spells.talking-corpse]{시체와 대화}를 오컬트 선천 주문으로 시전할 수 있습니다(DC 21). 시전 시간은 1분입니다. 언데드가 아닌 시체와 이야기할 때보다 더 자세한 답을 얻습니다.</p>",
     "src": "L1"
    },
    "runic-weapon": {

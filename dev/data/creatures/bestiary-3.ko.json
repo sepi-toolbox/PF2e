@@ -5734,7 +5734,7 @@
    },
    "sudden-charge": {
     "name": "급습 돌격",
-    "description": "<p>키시는 두 번 큰 걸음을 내딛습니다. 적어도 한 명의 적의 근접 공격 범위 내에서 이동을 끝낸 경우, 그 적에게 근접 공격을 할 수 있습니다.",
+    "description": "<p>키시가 보폭으로 두 번 이동합니다. 이동을 마쳤을 때 근접 간격 안에 적이 하나 이상 있으면 그 적에게 근접 타격을 할 수 있습니다.</p>",
     "src": "L1"
    },
    "arcane-innate-spells": {
@@ -5749,12 +5749,12 @@
    },
    "constrict": {
     "name": "조이기",
-    "description": "<p>@Damage[(1d10+9)[piercing]], @Check[fortitude|dc:26|basic](@UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{붙잡힌} 턱만으로)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Constrict]</p>",
+    "description": "<p>관통 2d10+13, DC 26 기본 인내 내성 (턱으로 @link[conditions.grabbed]{붙잡은} 대상만)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Constrict]</p>",
     "src": "L1"
    },
    "head-spin": {
-    "name": "머리 회전",
-    "description": "<p>키시는 매력적인 인간의 얼굴과 으르렁거리는 하이에나 얼굴을 번갈아 보여줍니다. 키시는 인간의 얼굴을 드러낸 상태에서만 타고난 주문과 속임수 및 외교 기술을 사용할 수 있으며, 하이에나 얼굴을 드러낸 상태에서만 턱으로 공격할 수 있습니다.",
+    "name": "머리 돌리기",
+    "description": "<p>키시가 매력적인 인간의 얼굴과 으르렁거리는 하이에나의 얼굴을 바꿔 보입니다. 키시는 인간 얼굴이 보일 때만 선천 주문과 기만, 외교 기술을 쓸 수 있고, 하이에나 얼굴이 보일 때만 턱 타격을 할 수 있습니다.</p>",
     "src": "L1"
    },
    "charm": {
@@ -5764,7 +5764,7 @@
    },
    "vicelike-jaws": {
     "name": "바이스 같은 턱",
-    "description": "<p>키시의 턱에 잡힌 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{붙잡힌}는 거의 말을 할 수 없습니다. 생물은 @Check[flat|dc:8] 판정에 성공해야만 주문을 발동할 수 있는 음성 요소를 제공할 수 있으며, 목이 막힌 속삭임으로 말해야 합니다.",
+    "description": "<p>키시의 턱에 @link[conditions.grabbed]{붙잡힌} 크리처는 거의 말을 하지 못합니다. 주문의 음성 구성 요소를 제공하려면 DC 8 플랫 판정에 성공해야 하며, 그때도 목 졸린 속삭임으로 겨우 냅니다.</p>",
     "src": "L1"
    },
    "claw": {
