@@ -30,7 +30,7 @@
    },
    "sportlebore-infestation": {
     "name": "스포틀보어 감염",
-    "description": "<p><strong>내성 굴림</strong> DC 22 기본 인내 내성</p>\n<p><strong>1단계</strong> 이상 효과 없는 보균 상태 (1일)</p>\n<p><strong>단계 2</strong> @link[conditions.enfeebled]{약화 1}(1시간)</p>\n<p><strong>단계 3</strong> @link[conditions.enfeebled]{약화 2}(1시간)</p>\n<p><strong>단계 4</strong> 숙주가 고통스럽게 스포틀보어 떼를 토해 내며 4d6 타격 피해를 받고(DC 25 기본 인내 내성) 단계 1로 돌아감</p>",
+    "description": "<p><strong>내성 굴림</strong> DC 22 기본 인내 내성</p>\n<p><strong>1단계</strong> 이상 효과 없는 보균 상태 (1일)</p>\n<p><strong>2단계</strong> @link[conditions.enfeebled]{약화 1}(1시간)</p>\n<p><strong>3단계</strong> @link[conditions.enfeebled]{약화 2}(1시간)</p>\n<p><strong>4단계</strong> 숙주가 고통스럽게 스포틀보어 떼를 토해 내며 4d6 타격 피해를 받고(DC 25 기본 인내 내성) 단계 1로 돌아감</p>",
     "src": "L1"
    }
   },
@@ -338,7 +338,7 @@
   "items": {
    "submerge": {
     "name": "빠뜨리기",
-    "description": "<p><strong>발동 조건</strong> 초대형 이하 크리처가 모래 수렁 위로 걸어 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처가 허리까지 모래 수렁에 빠집니다. 모래 수렁이 아직 우선권 굴림을 하지 않았다면 우선권 굴림을 합니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 거대형 이하 크리처가 모래 수렁 위로 걸어 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처가 허리까지 모래 수렁에 빠집니다. 모래 수렁이 아직 우선권 굴림을 하지 않았다면 우선권 굴림을 합니다.</p>",
     "src": "L1"
    }
   },
@@ -710,7 +710,7 @@
   "items": {
    "rend-magic": {
     "name": "마법 찢기",
-    "description": "<p><strong>발동 조건</strong> 이로운 주문의 영향을 받고 있는 크리처가 방호술사에게서 30피트 안으로 다가옵니다.</p>\n<hr />\n<p><strong>효과</strong> 남의 명성과 마법 솜씨를 시기하는 질투하는 방호술사가, 대상이 지금 받고 있는 이로운 주문 가운데 레벨이 가장 높은 것에 처참한 실패를 일으키려 합니다. 수정치 +26으로 상쇄 판정을 합니다. 성공하면 주문이 무효화되며 격렬하게 안으로 터져, 그 주문의 영향을 받던 크리처가 4d12+30 역장 피해를 받습니다(DC 32 기본 반사 내성).</p>",
+    "description": "<p><strong>발동 조건</strong> 이로운 주문의 영향을 받고 있는 크리처가 방호술사에게서 30피트 안으로 다가옵니다.</p>\n<hr />\n<p><strong>효과</strong> 남의 명성과 마법 솜씨를 시기하는 질투하는 방호술사가, 대상이 지금 받고 있는 이로운 주문 가운데 레벨이 가장 높은 것에 처참한 실패를 일으키려 합니다. 수정치 +26으로 상쇄 판정을 합니다. 성공하면 주문이 상쇄되며 격렬하게 안으로 터져, 그 주문의 영향을 받던 크리처가 4d12+30 역장 피해를 받습니다(DC 32 기본 반사 내성).</p>",
     "src": "L1"
    }
   },
@@ -738,7 +738,7 @@
    },
    "flesset-poison": {
     "name": "플레셋 독",
-    "description": "<p><strong>내성 굴림</strong> DC 22 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 6라운드</p>\n<p><strong>단계 1</strong> 1d6 독 피해 및 @link[conditions.clumsy]{서투름 1}(1라운드)</p>\n<p><strong>단계 2</strong> 2d6 독 피해 및 @link[conditions.clumsy]{서투름 2}(1라운드)</p>\n<p><strong>단계 3</strong> 3d6 독 피해 및 @link[conditions.clumsy]{서투름 3}(1라운드)</p>",
+    "description": "<p><strong>내성 굴림</strong> DC 22 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 6라운드</p>\n<p><strong>1단계</strong> 1d6 독 피해 및 @link[conditions.clumsy]{서투름 1}(1라운드)</p>\n<p><strong>2단계</strong> 2d6 독 피해 및 @link[conditions.clumsy]{서투름 2}(1라운드)</p>\n<p><strong>3단계</strong> 3d6 독 피해 및 @link[conditions.clumsy]{서투름 3}(1라운드)</p>",
     "src": "L1"
    },
    "continuous-barrage": {
@@ -763,7 +763,7 @@
   "items": {
    "filth-fever": {
     "name": "오물열",
-    "description": "<p>오물열로 생긴 메스꺼움과 @link[conditions.unconscious]{무의식} 상태는 질병이 나을 때까지 저절로 나아지지 않습니다.</p>\n<p><strong>내성 굴림</strong> DC 20 인내 내성</p>\n<p><strong>단계 1</strong> 해로운 효과가 없는 보균자(1d4시간)</p>\n<p><strong>단계 2</strong> @link[conditions.sickened]{메스꺼움 1}(1일)</p>\n<p><strong>단계 3</strong> 메스꺼움 1 및 메스꺼움 상태인 동안 @link[conditions.slowed]{둔화 1}(1일)</p>\n<p><strong>단계 4</strong> 무의식(1일)</p>\n<p><strong>단계 5</strong> 사망</p>",
+    "description": "<p>오물열로 생긴 메스꺼움과 @link[conditions.unconscious]{무의식} 상태는 질병이 나을 때까지 저절로 나아지지 않습니다.</p>\n<p><strong>내성 굴림</strong> DC 20 인내 내성</p>\n<p><strong>1단계</strong> 해로운 효과가 없는 보균자(1d4시간)</p>\n<p><strong>2단계</strong> @link[conditions.sickened]{메스꺼움 1}(1일)</p>\n<p><strong>3단계</strong> 메스꺼움 1 및 메스꺼움 상태인 동안 @link[conditions.slowed]{둔화 1}(1일)</p>\n<p><strong>4단계</strong> 무의식(1일)</p>\n<p><strong>5단계</strong> 사망</p>",
     "src": "L1"
    },
    "burst-free": {
@@ -979,7 +979,7 @@
    },
    "cladis-poison": {
     "name": "클라디스 독",
-    "description": "<p><strong>내성 굴림</strong> DC 19 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 4시간</p>\n<p><strong>단계 1</strong> 1d6 독 피해 및 @link[conditions.drained]{탈력 1}(1시간)</p>\n<p><strong>단계 2</strong> 2d6 독 피해 및 @link[conditions.drained]{탈력 2}(1시간)</p>\n<p><strong>단계 3</strong> 3d6 독 피해 및 탈력 2(1시간)</p>",
+    "description": "<p><strong>내성 굴림</strong> DC 19 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 4시간</p>\n<p><strong>1단계</strong> 1d6 독 피해 및 @link[conditions.drained]{탈력 1}(1시간)</p>\n<p><strong>2단계</strong> 2d6 독 피해 및 @link[conditions.drained]{탈력 2}(1시간)</p>\n<p><strong>3단계</strong> 3d6 독 피해 및 탈력 2(1시간)</p>",
     "src": "L1"
    },
    "spine": {
@@ -1040,7 +1040,7 @@
    }
   },
   "disable": "<p>위험 요소가 우선권 굴림을 하기 전에 DC 24 도둑질 판정(전문가)로 마법 발동 장치를 망가뜨리거나, DC 18 종교학 판정(숙련)으로 구역을 활력 에너지로 압도해 위험 요소가 1라운드 동안 일과를 하지 못하게 합니다. 종교학 판정에 세 번째로 성공하면 사령술 에너지가 흩어지고 위험 요소가 파괴됩니다.</p>",
-  "routine": "<p>(1행동) 언데드의 주먹이 복도 안의 모든 크리처를 두들겨 4d6 타격 피해를 줍니다. 복도 안의 크리처는 DC 21 반사 내성을 해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 절반의 피해를 입습니다.</p>\n<p><strong>실패</strong> 대상은 피해를 온전히 받고, 1라운드 동안 모든 이동 속도가 10피트 줄어듭니다(최소 5피트).</p>\n<p><strong>대실패</strong> 대상은 피해를 두 배로 받고, 1라운드 동안 @link[conditions.immobilized]{이동 불가} 상태가 됩니다.</p>"
+  "routine": "<p>(1행동) 언데드의 주먹이 복도 안의 모든 크리처를 두들겨 4d6 타격 피해를 줍니다. 복도 안의 크리처는 DC 21 반사 내성을 해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 절반의 피해를 받습니다.</p>\n<p><strong>실패</strong> 대상은 피해를 온전히 받고, 1라운드 동안 모든 이동 속도가 10피트 줄어듭니다(최소 5피트).</p>\n<p><strong>대실패</strong> 대상은 피해를 두 배로 받고, 1라운드 동안 @link[conditions.immobilized]{이동 불가} 상태가 됩니다.</p>"
  },
  "Bottomless Pit": {
   "name": "바닥 없는 구덩이",

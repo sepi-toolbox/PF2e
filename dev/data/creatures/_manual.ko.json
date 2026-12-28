@@ -1205,7 +1205,7 @@
   "Giant Leech": {
    "blood-drain": {
     "name": "피 흡수",
-    "description": "<p><strong>요구조건</strong> 거대 거머리가 살아있는 생물을 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{잡힘} 또는 @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{구속} 상태로 만들고 있다.</p><hr /><p><strong>효과</strong> 거대 거머리가 붙잡거나 구속한 생물의 피를 빨아들인다. 이는 @Damage[2d4[piercing]] 피해를 입힌다(@Check[fortitude|dc:18|basic] 내성). 거대 거머리에게 피를 빨려 피해를 입은 생물은 어떤 종류나 양이든 치유를 받을 때까지 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{탈진 1} 상태가 된다.</p>"
+    "description": "<p><strong>요구조건</strong> 거대 거머리가 살아있는 생물을 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{잡힘} 또는 @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{구속} 상태로 만들고 있다.</p><hr /><p><strong>효과</strong> 거대 거머리가 붙잡거나 구속한 생물의 피를 빨아들인다. 이는 @Damage[2d4[piercing]] 피해를 입힌다(@Check[fortitude|dc:18|basic] 내성). 거대 거머리에게 피를 빨려 피해를 받은 생물은 어떤 종류나 양이든 치유를 받을 때까지 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{탈진 1} 상태가 된다.</p>"
    }
   },
   "Thousand Thieves": {

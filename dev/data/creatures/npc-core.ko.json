@@ -24,27 +24,27 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 90 (3 세그먼트), 45 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 90(3구획), 45(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "trailblazing-stride": {
-    "name": "선구자의 걸음",
+    "name": "길을 여는 걸음",
     "description": "<p>지상에서 이동할 때, 헬나이트 기병 부대는 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "stab-from-the-saddle": {
-    "name": "안장에서 휘두르기",
-    "description": "<p><span class=\"action-glyph\">1</span> ~ <span class=\"action-glyph\">3</span></p>\n<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 여단은 @Template[type:emanation|distance:10]에 있는 각 적에게 @Check[reflex|dc:23|basic|options:area-effect] 내성. 피해는 행동 횟수에 따라 달라집니다. </p>\n<p><span class=\"action-glyph\">1</span> @Damage[(1d6+3)[piercing]|options:area-damage] 피해\narea-damage] 피해</p>\n<p><span class=\"action-glyph\">2</span> @Damage[(2d6+10)[piercing]|options:area-damage] 피해</p>\n<p><span class=\"action-glyph\">3</span> @Damage[(3d6+14)[piercing]|options:area-damage] 피해</p>",
+    "name": "안장 위에서 찌르기",
+    "description": "<p><span class=\"action-glyph\">1</span>에서 <span class=\"action-glyph\">3</span>까지</p>\n<p><strong>빈도</strong> 라운드당 한 번</p><hr /><p><strong>효과</strong> 여단이 손발을 맞춰 10피트 발산 안의 적을 저마다 랜스로 공격합니다(DC 23 기본 반사 내성). 피해는 쓴 행동 수에 따라 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> 1d6+3 관통 피해</p>\n<p><span class=\"action-glyph\">2</span> 2d6+10 관통 피해</p>\n<p><span class=\"action-glyph\">3</span> 3d6+14 관통 피해</p>",
     "src": "L1"
    },
    "arrow-volley": {
-    "name": "화살 연발 사격",
-    "description": "<p>헬나이트들은 장궁을 당기거나 재장전한 후, 연발 사격 형태의 원거리 공격을 발사합니다. 이 화살은 100피트 이내의 @Template[burst|distance:10] 범위 내에서 @Damage[3d8[piercing]|options:area-damage]의 피해를 입힙니다 (@Check[reflex|dc:23|basic|options:area-effect] 내성). 부대가 2개 이하로 줄어들면 이 영역은 @Template[burst|distance:5]로 줄어듭니다. </p>",
+    "name": "화살 일제 사격",
+    "description": "<p>헬나이트들이 롱보우를 꺼내거나 재장전한 다음 일제히 원거리 공격을 퍼붓습니다. 100피트 안의 10피트 폭발에 3d8 관통 피해를 줍니다(DC 23 기본 반사 내성). 부대가 구획 2개 이하로 줄어들면 범위는 5피트 폭발로 줄어듭니다.</p>",
     "src": "L1"
    }
   }
@@ -78,7 +78,7 @@
     "src": "spell"
    },
    "healing-hands": {
-    "name": "치유 손",
+    "name": "치유의 손",
     "description": "<p>비할 데 없는 치료사가 @UUID[Compendium.pf2e.spells-srd.Item.rfZpqmj0AIIdkVIs]{치유}를 시전할 때, d8 대신 d10을 굴립니다.",
     "src": "L1"
    },
@@ -104,7 +104,7 @@
    },
    "sure-footing": {
     "name": "확고한 발디딤",
-    "description": "<p>대상의 팔다리에서 움직임을 막는 것을 없앱니다. 대상에게 @link[conditions.clumsy]{서투름}, @link[conditions.grabbed]{붙잡힘}, @link[conditions.paralyzed]{마비} 상태 가운데 하나를 일으키는 효과를 하나 골라 상쇄하려 합니다. 상쇄에 실패했지만 그 효과의 상쇄 랭크가 2 낮았다면 성공했을 경우, 대신 당신의 다음 턴이 시작될 때까지 효과를 억제합니다. 억제된 동안에는 효과의 지속 시간이 흐르지 않습니다.</p>\n<p>이 주문은 저주나 질병, 대상의 자연스러운 상태인 것은 상쇄하거나 억제할 수 없습니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 고를 수 있는 상태에 @link[conditions.immobilized]{이동 불가}, @link[conditions.slowed]{둔화}, @link[conditions.restrained]{포박} 상태를 추가합니다.</p>\n<p><strong>고랭크 시전 (6랭크)</strong> 상태 목록에 @link[conditions.petrified]{석화}를 더합니다.</p>\n<p><strong>고랭크 시전 (8랭크)</strong> 상태 목록에 @link[conditions.stunned]{기절}을 더합니다.</p>",
+    "description": "<p>대상의 팔다리에서 움직임을 막는 것을 없앱니다. 대상에게 @link[conditions.clumsy]{서투름}, @link[conditions.grabbed]{붙잡힘}, @link[conditions.paralyzed]{마비} 상태 가운데 하나를 일으키는 효과를 하나 골라 상쇄하려 합니다. 상쇄에 실패했지만 그 효과의 상쇄 랭크가 2 낮았다면 성공했을 경우, 대신 당신의 다음 턴이 시작될 때까지 효과를 억제합니다. 억제된 동안에는 효과의 지속 시간이 흐르지 않습니다.</p>\n<p>이 주문은 저주나 질병, 대상의 자연스러운 상태인 것은 상쇄하거나 억제할 수 없습니다.</p>\n<hr />\n<p><strong>고양 (4랭크)</strong> 고를 수 있는 상태에 @link[conditions.immobilized]{이동 불가}, @link[conditions.slowed]{둔화}, @link[conditions.restrained]{포박} 상태를 추가합니다.</p>\n<p><strong>고양 (6랭크)</strong> 상태 목록에 @link[conditions.petrified]{석화}를 더합니다.</p>\n<p><strong>고양 (8랭크)</strong> 상태 목록에 @link[conditions.stunned]{기절}을 더합니다.</p>",
     "src": "spell"
    },
    "talking-corpse": {
@@ -304,7 +304,7 @@
    },
    "smith-s-fury": {
     "name": "대장장이의 분노",
-    "description": "<p>대장장이는 자신이 만든 무기로 적을 명중시킬 때 1d6의 추가 피해를 입힙니다.",
+    "description": "<p>대장장이는 자신이 만든 무기로 명중시키면 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "light-hammer": {
@@ -403,7 +403,7 @@
     "src": "spell"
    },
    "drain-bonded-item": {
-    "name": "결속된 아이템 흡수",
+    "name": "결합된 아이템 흡수",
     "description": "<p><strong>사용 빈도</strong> 하루에 한 번</p>\n<p><strong>요구 조건</strong> 마법 기사 이 턴에 아직 행동하지 않았습니다</p><hr /><p><strong>효과</strong> 마법 기사는 결합된 아이템(일반적으로 방패)에 저장된 힘을 소모합니다. 이를 통해 마법사는 오늘 준비한 주문 중 이미 시전한 주문 하나를 슬롯을 소모하지 않고 시전할 수 있습니다.",
     "src": "L1"
    },
@@ -513,7 +513,7 @@
     "src": "spell"
    },
    "bespell-strikes": {
-    "name": "주문 공격",
+    "name": "마법 주입 타격",
     "description": "<p><strong>사용 빈도</strong> 턴당 1회</p>\n<p><strong>요건</strong> 메이지 나이트의 가장 최근 행동이 캔트립이 아닌 주문을 시전한 것</p><hr /><p><strong>효과</strong> 메이지 나이트는 자신이 휘두르는 무기 중 하나 또는 비무장 공격 중 하나에 주문 에너지를 흡수합니다. 턴이 끝날 때까지, 무기나 비무장 공격은 추가 2d6의 역장 피해를 주고, 아직 가지고 있지 않다면 비전 특성을 얻습니다. 주문이 다른 유형의 피해를 입힌 경우, 공격은 대신 이 유형의 피해를 입힙니다.",
     "src": "L1"
    }
@@ -528,7 +528,7 @@
   "speeds": null,
   "items": {
    "swear-vengeance": {
-    "name": "복수 맹세",
+    "name": "복수의 맹세",
     "description": "<p><strong>트리거</strong> 광신자가 볼 수 있는 생물이 @UUID[Compendium.pf2e.deities.Item.QRkcFciCOmFoxF1B]{Asmodeus}의 추종자에게 피해를 입힙니다. </p><hr /><p><strong>효과</strong> 광신도는 @UUID[Compendium.pf2e.spells-srd.Item.Gb7SeieEvd0pL2Eh]{확실한 타격} 주문에 영향을 받습니다. 열성자가 트리거한 생물 이외의 다른 대상에게 명중 굴림을 하면, <em>확실한 타격</em>은 아무 효과도 없이 종료됩니다.",
     "src": "L1"
    },
@@ -593,7 +593,7 @@
     "src": "spell"
    },
    "channel-smite": {
-    "name": "채널 스마이트",
+    "name": "채널 징벌",
     "description": "<p><strong>비용</strong> 열성자는 @UUID[Compendium.pf2e.spells-srd.Item.wdA52JJnsuQWeyqz]{해악} 주문을 사용합니다. 명중하면, 대상에게 1 액션의 <em>해악</em> 주문을 가해 피해를 입힙니다. 대상은 자동으로 실패를 받습니다 (공격이 치명타인 경우 대실패를 받습니다). 이 방법으로 시전된 주문은 조작 특성이 없습니다.",
     "src": "L1"
    },
@@ -718,7 +718,7 @@
     "src": "strike"
    },
    "flurry-of-blows": {
-    "name": "연타",
+    "name": "몰아치는 타격",
     "description": "<p><strong>사용 빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 무술 수련생은 두 번의 주먹 공격을 합니다. 두 공격이 모두 같은 생물에게 명중하면, 저항 및 약점에 대한 피해는 합산됩니다.",
     "src": "L1"
    },
@@ -763,7 +763,7 @@
     "src": "spell"
    },
    "placate": {
-    "name": "진정",
+    "name": "달래기",
     "description": "<p>고문은 흥분한 귀족들을 달래는 데 능숙합니다. 그들의 차분한 목소리는 귀족을 상대할 때 속임수 및 외교 판정에 +2의 상황 보너스를 제공합니다.",
     "src": "L1"
    },
@@ -933,7 +933,7 @@
     "src": "L1"
    },
    "verdant-burst": {
-    "name": "초록의 폭발",
+    "name": "푸른 폭발",
     "description": "<p>옥수수 레시 무리가 죽으면, 그들의 몸에서 원초적인 에너지가 폭발하여 @Damage[3d8[healing,vitality]|shortLabel] 체력을 @Template[type:emanation|distance:30] 내의 모든 식물 생물에게 회복시킵니다. 이 지역은 즉시 옥수수 줄기로 가득 차며, 어려운 지형이 됩니다. 이 지형이 이 식물들에게 적합한 환경이 아니라면, 24시간 후에 시들게 됩니다.</p>",
     "src": "L1"
    },
@@ -944,12 +944,12 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 36 (3 세그먼트), 18 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 36(3구획), 18(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "boxing-ears": {
@@ -993,7 +993,7 @@
     "src": "L1"
    },
    "interposition": {
-    "name": "개입",
+    "name": "막아서기",
     "description": "<p><strong>트리거</strong> 경비병으로부터 15 피트 이내의 아군이 피해를 받습니다. </p><hr /><p><strong>효과</strong> 경비병이 이동합니다. 이 이동은 반응을 유발하지 않으며, 경비병은 아군과 인접한 공간에서 이동를 종료해야 합니다. 그런 다음 경비병은 아군과 위치를 바꾸고, 아군 대신 모든 피해와 관련 효과를 받습니다.",
     "src": "L1"
    },
@@ -1028,7 +1028,7 @@
   "speeds": null,
   "items": {
    "hobble": {
-    "name": "호블",
+    "name": "절름거림",
     "description": "<p><strong>요구 사항</strong> 생물이 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{붙잡힌} 또는 @UUID[Compendium.pf2e.conditionitems.Item.VcDeM8A5oI6VqhbM]{구속} interrogator에 의해 잡히거나 제압된 경우</p><hr /><p><strong>효과</strong> interrogator에 의해 잡히거나 제압된 크리처는 @Damage[2d6[bludgeoning]]의 피해를 받고 @Check[fortitude|dc:23|basic] 내성을 판정합니다. 생물이 내성을 실패하면 심문자가 선택한 상태도 얻습니다: @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{서투른 2} 1분 동안, @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 2} 1분 동안, 또는 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 1}.</p>",
     "src": "L1"
    },
@@ -1183,7 +1183,7 @@
     "src": "L1"
    },
    "bardic-lore": {
-    "name": "Bardic 지식",
+    "name": "바드의 지식",
     "description": null,
     "src": "lore"
    },
@@ -1348,7 +1348,7 @@
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -1373,7 +1373,7 @@
     "src": "equip"
    },
    "reel-in": {
-    "name": "릴 인",
+    "name": "줄 감아 당기기",
     "description": "<p>조수 경비대는 삼지창으로 원거리 공격을 합니다. 공격이 명중하면 경비대는 연결된 줄을 당겨서 대상을 직선으로 최대 30피트까지 이루키 쪽으로 이동시킬 수 있습니다.",
     "src": "L1"
    }
@@ -1473,7 +1473,7 @@
     "src": "manual"
    },
    "extend-legs": {
-    "name": "다리 확장",
+    "name": "다리 늘이기",
     "description": "<p>다이나모는 10피트 높이의 확장형 강철 다리로 공중으로 떠오릅니다. 다리가 확장된 동안, 다이나모는 지상 이동 속도에 +10피트의 상태 보너스를 받고, 높이가 10피트 미만의 장벽이 제공하는 모든 엄폐를 무시합니다. 그러나 다이나모는 @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{서투른 1}이 상태가 되며, Climb, @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk]{Leap}, Swim, 또는 @UUID[Compendium.pf2e.actionspf2e.Item.21WIfSu7Xd7uKqV8]{Tumble Through} 행동을 사용할 수 없습니다. 다이나모는 이 능력을 해제할 수 있습니다.</p>",
     "src": "L1"
    }
@@ -1488,8 +1488,8 @@
   "speeds": null,
   "items": {
    "bodyguard-s-reprisal": {
-    "name": "보디가드의 보복",
-    "description": "<p><strong>트리거</strong> 생물이 경호 대상자를 공격합니다. </p><hr /><p><strong>효과</strong> 경호원은 트리거를 발동한 생물에게 공격을 합니다.",
+    "name": "호위병의 응징",
+    "description": "<p><strong>발동 조건</strong> 크리처가 호위병의 방어로 지키는 대상을 공격합니다.</p><hr /><p><strong>효과</strong> 경호원이 발동 조건이 된 크리처를 타격합니다.</p>",
     "src": "L1"
    },
    "greatclub": {
@@ -1513,8 +1513,8 @@
     "src": "equip"
    },
    "bodyguard-s-defense": {
-    "name": "경호원의 방어",
-    "description": "<p>경호원은 인접한 아군에게 AC에 +2의 상황 보너스를 부여합니다. 이 효과는 보디가드의 다음 턴이 시작될 때까지 또는 아군이 인접하지 않게 될 때까지 지속됩니다. 둘 중 먼저 발생하는 시점까지입니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.IfUod2VxNmZMGGPq]{Effect: Bodyguard's Defense}</p>",
+    "name": "호위병의 방어",
+    "description": "<p>경호원이 인접한 아군 하나에게 AC에 +2 상황 보너스를 줍니다. 이 효과는 경호원의 다음 턴이 시작될 때까지, 또는 아군이 더는 인접하지 않을 때까지 지속됩니다(둘 가운데 먼저 일어나는 때까지).</p>\n<p>Effect: Bodyguard's Defense</p>",
     "src": "L1"
    },
    "fist": {
@@ -1593,8 +1593,8 @@
     "src": "equip"
    },
    "favored-game": {
-    "name": "선호하는 사냥감",
-    "description": "<p>몬스터 사냥꾼은 특정 비인간형 생물을 사냥하는 데 특화되어 있습니다. 선호하는 사냥감은 일반적으로 동물과 야수이지만, 드래곤, 식물, 또는 호랑이나 만티코어와 같은 더 특화된 생물을 사냥하는 사람도 있습니다.",
+    "name": "전문 사냥감",
+    "description": "<p>몬스터 사냥꾼은 인간형이 아닌 특정 크리처를 쓰러뜨리는 데 특화되어 있습니다. 전문 사냥감은 보통 동물과 야수이지만, 드래곤이나 식물을 사냥하는 이도 있고 호랑이나 만티코어처럼 더 특정한 크리처를 사냥하는 이도 있습니다.</p>",
     "src": "L1"
    },
    "composite-longbow": {
@@ -1608,13 +1608,13 @@
     "src": "lore"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
-    "description": "<p><strong>트리거</strong> 당신의 도달 범위 내에 있는 생물이 조작 행동이나 이동 행동을 사용하거나, 원거리 공격을 하거나, 이동 행동 중에 칸을 떠납니다. 트리거링 생물에게 근접 공격을 합니다. 당신의 공격이 대성공이고 트리거가 조작 행동인 경우, 그 행동을 방해합니다. 이 공격은 다중 공격 페널티에 포함되지 않으며, 다중 공격 페널티는 이 공격에 적용되지 않습니다.",
+    "name": "반응 타격",
+    "description": "<p><strong>발동 조건</strong> 당신의 도달 거리 안에 있는 크리처가 조작 행동이나 이동 행동을 하거나, 원거리 공격을 하거나, 이동 행동 중에 칸을 벗어납니다.</p>\n<hr />\n<p>빈틈을 보인 적을 후려칩니다. 이 반응을 유발한 크리처에게 근접 타격을 합니다. 공격이 치명타이고 발동 조건이 조작 행동이었다면 그 행동을 방해합니다. 이 타격은 다중 공격 페널티에 포함되지 않으며, 다중 공격 페널티를 받지도 않습니다.</p>",
     "src": "L1"
    },
    "sudden-charge": {
-    "name": "갑작스런 돌격",
-    "description": "<p>몬스터 사냥꾼은 두 번 이동를 하고 근접 공격을 합니다.",
+    "name": "급습 돌격",
+    "description": "<p>몬스터 사냥꾼이 보폭으로 두 번 이동하고 근접 타격을 합니다.</p>",
     "src": "L1"
    },
    "arrows": {
@@ -1628,13 +1628,13 @@
     "src": "equip"
    },
    "primal-fear": {
-    "name": "원시적 공포",
-    "description": "<p>몬스터 헌터가 자신의 선호하는 사냥감으로 분류되는 생물을 공격할 때, 해당 생물은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{공포 1} 상태가 됩니다. (또는 치명타의 경우 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}로 변경됩니다).</p>",
+    "name": "원초적 공포",
+    "description": "<p>몬스터 사냥꾼이 전문 사냥감에 해당하는 크리처에게 명중하면, 그 크리처는 @link[conditions.frightened]{공포 1} 상태가 됩니다(치명타면 @link[conditions.frightened]{공포 2}).</p>",
     "src": "L1"
    },
    "hunter-s-onslaught": {
-    "name": "사냥꾼의 맹공격",
-    "description": "<p><strong>발동 조건</strong> 시간당 1회</p>\n<p><strong>요구 조건</strong> 몬스터 헌터는 @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{피로 상태}가 아니어야 합니다.</p><hr /><p><strong>효과</strong> 몬스터 헌터는 자신의 몬스터 적에게 공격을 이끌어냅니다. 몬스터 사냥꾼은 자신이 선호하는 사냥감으로 적합한, 자신이 볼 수 있는 적을 선택합니다. 몬스터 사냥꾼은 그 생물에게 @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{매료됨} 상태가 되고, 맹공격이 지속되는 동안 10의 임시 체력을 얻습니다. 공격이 진행되는 동안 사냥꾼은 지정된 적에 대한 피해 굴림에 +8의 상태 보너스를 얻고, 사냥꾼을 중심으로 30피트 반경의 아우라에 있는 아군들은 그 보너스의 절반을 얻습니다. 공격은 1분 동안 지속되거나 몬스터 사냥꾼이나 지정된 생물이 @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{의식 잃음} 상태가 될 때까지 지속됩니다.",
+    "name": "사냥꾼의 맹공",
+    "description": "<p><strong>빈도</strong> 시간당 한 번</p>\n<p><strong>요구 사항</strong> 몬스터 사냥꾼이 @link[conditions.fatigued]{피로} 상태가 아니어야 합니다.</p><hr /><p><strong>효과</strong> 몬스터 사냥꾼이 괴물 같은 적을 향한 공격을 이끕니다. 자신이 볼 수 있고 전문 사냥감에 해당하는 적 하나를 고릅니다. 몬스터 사냥꾼은 그 크리처에게 @link[conditions.fascinated]{매혹} 상태가 되고, 맹공이 이어지는 동안 유지되는 임시 HP 10점을 얻습니다. 맹공 동안 사냥꾼은 지정한 적에 대한 피해 굴림에 +8 상태 보너스를 받고, 사냥꾼 둘레 30피트 오라 안의 아군은 그 절반의 보너스를 받습니다. 맹공은 1분 동안, 또는 몬스터 사냥꾼이나 지정한 크리처가 @link[conditions.unconscious]{무의식} 상태가 될 때까지 이어집니다.</p>",
     "src": "L1"
    }
   }
@@ -1663,13 +1663,13 @@
     "src": "spell"
    },
    "troop-spellcasting": {
-    "name": "부대 마법 사용",
+    "name": "부대 주문시전",
     "description": "<p>감시 마법사 부대가 마법을 사용할 때, 개별 구성원들은 힘을 합쳐 한 명만 사용할 때보다 더 강력한 버전의 마법을 사용합니다. 폭발, 원뿔, 또는 선 형태의 범위와 지속 시간이 없는 마법을 사용할 때, 해당 마법의 범위를 증가시킵니다. 폭발의 반경이 10피트 이상인 경우 반경에 5피트를 추가합니다(반경이 더 작은 폭발은 영향을 받지 않습니다). 원뿔이나 선의 길이가 15피트 이하인 경우 길이에 5피트를 추가하며, 더 큰 원뿔이나 선의 길이는 10피트를 추가합니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 120 (3 세그먼트), 60 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 120(3구획), 60(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "arcane-prepared-spells": {
@@ -1724,7 +1724,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "bash-heads": {
@@ -1748,8 +1748,8 @@
   "speeds": null,
   "items": {
    "technically-correct": {
-    "name": "기술적으로 정확함",
-    "description": "<p>지옥의 등록관은 모든 속임수 판정에 법적 지식 수정자를 사용하여 @UUID[Compendium.pf2e.actionspf2e.Item.ewwCglB7XOPLUz72]{거짓말}을 합니다.",
+    "name": "엄밀히 말하면 맞는 말",
+    "description": "<p>지옥의 등기관은 거짓말 (legal 지식)을 하는 모든 기만 판정에 법률 지식 수정치를 씁니다.</p>",
     "src": "L1"
    },
    "suggestion": {
@@ -1759,12 +1759,12 @@
    },
    "contract-specialist": {
     "name": "계약 전문가",
-    "description": "<p>계약 및 지옥과의 거래와 관련된 전투에서, 지옥의 등록관은 18레벨의 도전 과제입니다.",
+    "description": "<p>계약이나 지옥과의 거래에 얽힌 조우에서 지옥의 등기관은 18레벨 난관입니다.</p>",
     "src": "L1"
    },
    "request-document": {
-    "name": "문서 요청",
-    "description": "<p>지옥의 등록관은 특정 생물이 서명한 지옥 계약서의 복사본을 소환하기 위해 요청을 합니다. 그들은 해당 계약을 서명한 개인을 구체적으로 식별할 수 있는 충분한 정보를 알아야 합니다. 지옥의 등록관은 해당 생물의 레벨에 해당하는 어려운 DC와 동일한 DC로 법률 지식 판정을 시도합니다. 지옥의 등록관은 그들이 맺는 계약에서 이 능력의 성공을 약속하지 않습니다. 각 계약은 일반적으로 한 번의 시도에 한합니다. 소환된 사본은 단순한 사본에 불과하며, 파기되거나 변경되어도 원본 계약에 아무런 영향을 미치지 않으며, 지옥의 등록관으로부터 20피트 이상 떨어져 있으면 사라집니다.</p><hr /><p><strong>대성공</strong> 10분 후에 계약서 사본이 지옥의 등록관 앞에 나타납니다.</p>\n<p><strong>대실패 시도는 실패하고, 지옥의 등록관은 1년 동안 지명된 생물에게 다시 시도할 수 없습니다. ",
+    "name": "문서 청구",
+    "description": "<p>지옥의 등기관이 특정한 크리처가 서명한 지옥 계약서의 사본을 불러 달라고 청구합니다. 서명한 이가 누구인지 콕 집어 알 만큼 정보를 갖고 있어야 합니다. 해당 크리처의 레벨에 맞는 어려운 DC로 법률 지식 판정을 합니다. 등기관은 자신이 맺는 합의에서 이 능력이 성공한다고는 절대 약속하지 않습니다. 합의 하나는 대개 시도 한 번을 뜻합니다. 불러낸 사본은 어디까지나 사본이므로 파괴하거나 고쳐도 원래 계약에는 영향이 없으며, 등기관에게서 20피트 넘게 떨어지면 사라집니다.</p><hr /><p><strong>대성공</strong> 10분 뒤 지옥의 등기관 앞에 계약서 사본이 나타납니다.</p>\n<p><strong>성공</strong> 1시간 뒤 지옥의 등기관 앞에 계약서 사본이 나타납니다.</p>\n<p><strong>실패</strong> 시도가 실패하지만, 지옥의 등기관은 24시간 뒤에 다시 시도할 수 있습니다.</p>\n<p><strong>대실패</strong> 시도가 실패하며, 지옥의 등기관은 그 크리처에 대해 1년 동안 다시 시도할 수 없습니다.</p>",
     "src": "L1"
    },
    "staff": {
@@ -1778,13 +1778,13 @@
     "src": "spell"
    },
    "14-to-sense-motive": {
-    "name": "감지 능력 +14",
+    "name": "의도 파악에 +14",
     "description": null,
     "src": "L1"
    },
    "friends-in-low-places": {
-    "name": "낮은 자들의 친구",
-    "description": "<p>악마는 대부분의 인간을 존중하지 않지만, 지옥의 등록관 직분은 존중합니다. 18레벨 이하의 악마 특성을 가진 생물은 지옥의 등록관을 고의로, 그리고 기꺼이 공격하지 않습니다.",
+    "name": "낮은 곳의 친구들",
+    "description": "<p>데빌은 필멸자 대부분을 존중하지 않지만, 지옥의 등기관이라는 직책은 존중합니다. 데빌 특성을 지닌 18레벨 이하의 크리처는 알면서 스스로 지옥의 등기관을 공격하지 않습니다.</p>",
     "src": "L1"
    },
    "divine-innate-spells": {
@@ -1813,13 +1813,13 @@
     "src": "spell"
    },
    "death-is-a-promotion": {
-    "name": "죽음은 승진입니다",
-    "description": "<p>지옥의 등록관은 죽음을 두려워하지 않습니다. 지옥에 도착한 영혼은 즉시 중급 악마로 승진할 수 있는 지옥의 계약에 서명했기 때문입니다. 그들은 죽음의 위협이 포함된 모든 협박 판정에 면역입니다. @UUID[Compendium.pf2e.actionspf2e.Item.tHCqgwjtQtzNqVvd]{Coerce}",
+    "name": "죽음은 곧 승진",
+    "description": "<p>지옥의 등기관은 죽음을 두려워하지 않습니다. 영혼이 지옥에 닿는 즉시 중간 계급 데빌로 승진한다는 지옥 계약서에 서명해 두었기 때문입니다. 죽음으로 위협하며 @link[actions.coerce]{강요}하려는 모든 위협 판정에 면역입니다.</p>",
     "src": "L1"
    },
    "a-favor-for-a-favor": {
-    "name": "호의에 대한 호의",
-    "description": "<p>지옥의 등록관은 다른 인간과 제한된 지옥 계약을 맺을 권한을 가지고 있습니다. 그들은 원하는 법적 언어로 계약을 소환합니다. 계약에서 @UUID[Compendium.pf2e.conditionitems.Item.iU0fEDdBp3rXpTMC]{Hidden} 조항을 감지하려면 @Check[society|dc:43] 또는 @Check[Legal Lore|dc:38] 판정에 성공해야 합니다. 계약이 체결되면 계약서는 지옥의 지옥의 파일 시스템으로 사라집니다. 지옥의 등록관은 자신의 개인적 능력(일반적으로 정보, 조언, 또는 지옥의 관료제 요소에의 접근 권한으로 제한됨)을 넘어서는 어떤 혜택도 부여할 수 없습니다.</p>",
+    "name": "부탁에는 부탁으로",
+    "description": "<p>지옥의 등기관은 다른 필멸자와 제한된 지옥 계약을 맺을 권한이 있습니다. 자신이 바라는 법률 문구가 담긴 계약서를 불러냅니다. 계약서에서 @link[conditions.hidden]{숨겨짐} 상태인 조항을 알아채려면 DC 43 사회 판정이나 DC 38 법률 지식 판정에 성공해야 합니다. 서명하면 계약서는 지옥의 문서 보관소로 사라집니다. 등기관은 자기 힘을 넘어서는 혜택은 줄 수 없습니다(대개 정보나 조언, 지옥 관료 조직의 일부에 다가갈 기회 정도입니다).</p>",
     "src": "L1"
    },
    "scribe-lore": {
@@ -1853,7 +1853,7 @@
     "src": "spell"
    },
    "2-circumstance-to-all-saves-vs-fear": {
-    "name": "두려움에 대한 모든 내성에 +2의 상황 보너스",
+    "name": "공포에 대한 모든 내성에 +2 상황 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1893,13 +1893,13 @@
     "src": "equip"
    },
    "efficient-capture": {
-    "name": "효율적인 체포",
+    "name": "능숙한 포박",
     "description": "<p><strong>요구 조건</strong> 감옥 관리자가 손에 수갑을 들고 있으며, 생물과 인접해 있습니다</p>\n<hr />\n<p><strong>효과</strong> 감옥 관리자는 수갑으로 생물의 손목이나 발목을 묶으려고 시도합니다. 감옥 관리자가 대상의 AC에 대해 [[/r 1d20+9 #수갑]]{+9 수정자}로 명중 굴림에 성공하면 수갑을 채웁니다. ",
     "src": "L1"
    },
    "intimidating-strike": {
-    "name": "위협적인 공격",
-    "description": "<p>감옥 관리자가 근접 공격을 합니다. 타격이 적중하고 피해를 입히면, 대상은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}이 되고, 치명타를 입으면 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}이 됩니다.",
+    "name": "위협의 타격",
+    "description": "<p>간수가 근접 타격을 합니다. 명중해 피해를 주면 대상은 @link[conditions.frightened]{공포 1} 상태가 되고, 치명타라면 @link[conditions.frightened]{공포 2} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "fist": {
@@ -1908,13 +1908,13 @@
     "src": "strike"
    },
    "1-bonus-on-perception-to-find-concealed-objects": {
-    "name": "+1 숨겨진 물건을 찾는 지각력 보너스",
+    "name": "감춰진 물건을 찾는 지각 판정에 +1 보너스",
     "description": null,
     "src": "L1"
    },
    "subdue-prisoners": {
-    "name": "수감자 제압",
-    "description": "<p>감옥 관리자는 클럽으로 공격할 때 비치명적 공격에 대한 일반적인 페널티를 받지 않습니다.</p>",
+    "name": "죄수 제압",
+    "description": "<p>간수는 곤봉으로 공격할 때 비살상 공격을 해도 평소의 페널티를 받지 않습니다.</p>",
     "src": "L1"
    },
    "bolts": {
@@ -1943,7 +1943,7 @@
     "src": "manual"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -1964,7 +1964,7 @@
    },
    "bravery": {
     "name": "용기",
-    "description": "<p>해적이 공포 효과에 대한 의지 내성 굴림에 성공하면, 대신 대성공을 얻습니다. 또한, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태를 얻는 때마다 그 값이 1 감소합니다.",
+    "description": "<p>해적이 공포 효과에 대한 의지 내성에 성공하면 대신 대성공으로 칩니다. 또한 @link[conditions.frightened]{공포} 상태가 될 때마다 그 수치를 1 줄입니다.</p>",
     "src": "L1"
    },
    "dagger": {
@@ -1988,8 +1988,8 @@
     "src": "manual"
    },
    "boarding-action": {
-    "name": "승선 행동",
-    "description": "<p>해적은 밧줄을 휘두르거나 이동를 사용하여 이동 속도의 2배까지 이동할 수 있습니다. 이 이동 중에 해적이 배에 탑승하거나 하선한 경우, 이동이 끝날 때 근접 공격을 수행하여 명중 시 추가 피해 주사위 1개를 추가할 수 있습니다.",
+    "name": "배 넘나들기",
+    "description": "<p>해적이 밧줄을 타거나 보폭으로 이동해 속도의 두 배까지 움직입니다. 이 이동 중에 배에 오르거나 배에서 내렸다면, 이동을 마칠 때 근접 타격을 할 수 있으며 명중하면 피해 주사위를 하나 더 굴립니다.</p>",
     "src": "L1"
    },
    "reactive-strike": {
@@ -2073,7 +2073,7 @@
     "src": "equip"
    },
    "bardic-lore": {
-    "name": "바드 지식",
+    "name": "바드의 지식",
     "description": "<p>트루바두르는 모든 주제에 대해 +7 수정자를 사용하여 @UUID[Compendium.pf2e.actionspf2e.Item.1OagaWtBpVXExToo]{지식 회상}을 사용할 수 있습니다.",
     "src": "L1"
    },
@@ -2143,7 +2143,7 @@
     "src": "strike"
    },
    "nimble-dodge": {
-    "name": "민첩 회피",
+    "name": "날렵한 회피",
     "description": "<p><strong>트리거</strong> 곡예사는 자신이 볼 수 있는 공격자의 근접 또는 원거리 공격을 받습니다. </p><hr /><p><strong>효과</strong> 곡예사는 트리거 공격에 대해 AC에 +2의 상황 보너스를 받습니다. </p>",
     "src": "L1"
    },
@@ -2158,7 +2158,7 @@
     "src": "L1"
    },
    "cat-fall": {
-    "name": "고양이 낙하",
+    "name": "고양이 착지",
     "description": "<p>아크로바트는 모든 추락을 25피트 더 짧은 것으로 처리합니다.</p>",
     "src": "L1"
    },
@@ -2173,7 +2173,7 @@
     "src": "equip"
    },
    "swinging-strike": {
-    "name": "스윙 공격",
+    "name": "줄 타고 타격",
     "description": "<p>곡예사는 로프나 공중 그네를 휘두르며, 자신의 속도의 2배까지 이동합니다. 휘두르는 동안 언제든지 근접 공격을 할 수 있습니다.",
     "src": "L1"
    },
@@ -2244,7 +2244,7 @@
    },
    "demonbane": {
     "name": "데몬베인",
-    "description": "<p>악마의 저주 전사는 악마에 대한 피해 굴림에 +1의 상황 보너스를 받습니다. 자신의 행동으로 악마가 자신의 죄의 취약성으로 피해를 입게 되면, 그 취약성으로 인한 피해가 2 증가합니다.",
+    "description": "<p>악마의 저주 전사는 악마에 대한 피해 굴림에 +1의 상황 보너스를 받습니다. 자신의 행동으로 악마가 자신의 죄의 취약성으로 피해를 받게 되면, 그 취약성으로 인한 피해가 2 증가합니다.",
     "src": "L1"
    }
   }
@@ -2363,8 +2363,8 @@
     "src": "spell"
    },
    "succumb-to-the-void": {
-    "name": "공허에 굴복",
-    "description": "<p>영혼의 결속자는 공허의 더 사악한 영혼을 이용해서 병적이고 잔인한 존재가 됩니다. [[/gmr 1d4 #rounds]]{1d4 라운드} 동안, 이 영혼의 결속자의 저항력, 영혼의 기운, 공격, 영혼 주문은 피해 유형이 영혼 피해에서 공허 피해로 변경되고 영혼 특성이 공허 특성으로 대체됩니다.",
+    "name": "공허에 몸 맡기기",
+    "description": "<p>영혼 결속자가 공허의 더 사악한 영혼들에게서 힘을 끌어내 섬뜩하고 잔혹한 존재가 됩니다. 1d4라운드 동안 저항, 영혼의 오라, 타격, 영혼 주문의 피해 종류가 영혼에서 공허로 바뀌고, 영혼 특성이 공허 특성으로 바뀝니다.</p>",
     "src": "L1"
    },
    "clairvoyance": {
@@ -2379,7 +2379,7 @@
    },
    "spiritsense": {
     "name": "영혼 감지",
-    "description": "<p>영혼 바인더는 살아있는 생물, 대부분의 무의식적인 언데드, 그리고 지정된 범위 내의 유령을 포함한 생물의 영혼을 감지할 수 있습니다. 영혼 감지 능력은 영적 본질을 감지하며 물리적 몸을 감지하지 않기 때문에, 주문을 통해 투사된 영혼(예: @UUID[Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O]{Project Image})이나 영혼이 없는 물체를 차지한 영혼을 감지할 수 있습니다. 영혼이 없는 신체, 구조물, 또는 물체를 감지할 수 없으며, 대부분의 감각과 마찬가지로 고체 물체를 관통하지 않습니다.</p>",
+    "description": "<p>영혼 결속자는 적힌 범위 안에 있는 크리처의 영혼을 감지할 수 있습니다. 살아 있는 크리처, 무지성이 아닌 대부분의 언데드, 귀신 들린 현상이 모두 해당합니다. 영혼 감지는 몸이 아니라 영적인 정수를 감지하므로, @link[spells.project-image]{환영 투사} 같은 주문으로 투사한 영혼이나 영혼 없는 물체에 빙의한 영혼도 감지할 수 있습니다. 영혼 없는 몸, 구조물, 물체는 감지할 수 없으며, 대부분의 감각처럼 단단한 물체를 꿰뚫지 못합니다.</p>",
     "src": "L1"
    },
    "darkness": {
@@ -2403,8 +2403,8 @@
     "src": "spell"
    },
    "spirit-scrying": {
-    "name": "영혼의 투시",
-    "description": "<p>영혼의 결속자의 투시 주문은 다른 차원의 영혼을 마치 우주에 있는 것처럼 대상으로 삼거나 감지할 수 있습니다.",
+    "name": "영혼 염탐",
+    "description": "<p>영혼 결속자의 염탐 주문은 다른 세계에 있는 영혼도 우주에 있는 것처럼 대상으로 삼거나 감지할 수 있습니다.</p>",
     "src": "L1"
    },
    "invoke-spirits": {
@@ -2444,7 +2444,7 @@
    },
    "ghostly-weapon": {
     "name": "유령 무기",
-    "description": "<p>대상 무기가 반투명한 유령 같은 모습이 되어, 물질적인 크리처와 물체뿐 아니라 비물질 크리처와 물체에도 영향을 줄 수 있습니다. 무기는 @link[equipment.ghost-touch] 특성 룬의 효과를 얻습니다. 곧 마법 무기가 아니었다면 마법 무기가 되고, 비물질 크리처에게 특히 잘 통하며, 물질적인 크리처도 비물질 크리처도 다룰 수 있습니다.</p>",
+    "description": "<p>대상 무기가 반투명한 유령 같은 모습이 되어, 물질적인 크리처와 물체뿐 아니라 비물질 크리처와 물체에도 영향을 줄 수 있습니다. 무기는 @link[equipment.ghost-touch] 속성 룬의 효과를 얻습니다. 곧 마법 무기가 아니었다면 마법 무기가 되고, 비물질 크리처에게 특히 잘 통하며, 물질적인 크리처도 비물질 크리처도 다룰 수 있습니다.</p>",
     "src": "spell"
    },
    "spirits-lore": {
@@ -2463,8 +2463,8 @@
     "src": "spell"
    },
    "haunting-spirits": {
-    "name": "유령의 영혼",
-    "description": "<p>30 피트. 영혼 결속자에 의해 결속된 영혼들이 회전하며 적들에게 공격을 가합니다. 오라에 들어오거나 턴을 시작하는 적은 @Check[will|dc:27|options:area-effect,damaging-effect] 내성 판정에 성공하지 않으면 @Damage[3d6[spirit]|options:area-damage]의 피해를 받고 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}(대실패 시에는 두 배의 피해와 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}를 받습니다).</p>",
+    "name": "떠도는 영혼들",
+    "description": "<p>30피트. 영혼 결속자에게 묶인 영혼들이 둘레를 소용돌이치며 적을 후려칩니다. 오라에 들어오거나 오라 안에서 턴을 시작하는 적은 DC 27 의지 내성에 성공해야 하며, 실패하면 3d6 영혼 피해를 받고 @link[conditions.frightened]{공포 1} 상태가 됩니다(대실패하면 피해가 두 배이고 @link[conditions.frightened]{공포 2}).</p>",
     "src": "L1"
    }
   }
@@ -2529,7 +2529,7 @@
    },
    "overambitious-spell": {
     "name": "과도한 야망의 주문",
-    "description": "<p><strong>사용 빈도</strong> 하루에 한 번</p><hr /><p><strong>효과</strong> 활기 넘치는 견습생은 스승으로부터 이 주문을 사용하기에는 아직 준비가 부족하다고 들었지만, 절박한 상황에는 과감한 조치가 필요합니다. 과잉 열정적인 제자는 @UUID[Compendium.pf2e.spells-srd.Item.sxQZ6yqTn0czJxVd]{Fireball}을 3랭크의 비전 마법으로 시전하려고 하지만, 먼저 @Check[flat|dc:11]을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 주문은 완벽하게 시전되고 4랭크으로 강화됩니다. 제자는 충격으로 인해 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 2} 상태가 됩니다.</p>\n<p><strong>실패</strong> 주문이 실패하고 무해한 연기가 나기만 합니다. </p>\n<p><strong>대실패</strong> 학자가 불에 탔습니다! 마법이 역효과를 내며, 견습생은 @Damage[6d6[fire]]의 피해를 입습니다. </p>",
+    "description": "<p><strong>사용 빈도</strong> 하루에 한 번</p><hr /><p><strong>효과</strong> 활기 넘치는 견습생은 스승으로부터 이 주문을 사용하기에는 아직 준비가 부족하다고 들었지만, 절박한 상황에는 과감한 조치가 필요합니다. 과잉 열정적인 제자는 @UUID[Compendium.pf2e.spells-srd.Item.sxQZ6yqTn0czJxVd]{Fireball}을 3랭크의 비전 마법으로 시전하려고 하지만, 먼저 @Check[flat|dc:11]을 시도해야 합니다.</p><hr /><p><strong>대성공</strong> 주문은 완벽하게 시전되고 4랭크으로 강화됩니다. 제자는 충격으로 인해 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 2} 상태가 됩니다.</p>\n<p><strong>실패</strong> 주문이 실패하고 무해한 연기가 나기만 합니다. </p>\n<p><strong>대실패</strong> 학자가 불에 탔습니다! 마법이 역효과를 내며, 견습생은 @Damage[6d6[fire]]의 피해를 받습니다. </p>",
     "src": "L1"
    },
    "frostbite": {
@@ -2609,7 +2609,7 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 90 (3 세그먼트), 45 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 90(3구획), 45(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "coordinated-step": {
@@ -2629,7 +2629,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재조정할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    }
   }
@@ -2693,7 +2693,7 @@
   "speeds": null,
   "items": {
    "rugged-travel": {
-    "name": "거친 여행",
+    "name": "험지 이동",
     "description": "<p>콜로는 @UUID[Compendium.pf2e.actionspf2e.Item.UHpkTuCtyaPqiCAB]{신중한 발걸음}이나 이동를 할 때마다, 어려운 지형에 들어가는 첫 번째 칸을 무시합니다.",
     "src": "L1"
    },
@@ -2873,7 +2873,7 @@
     "src": "cast"
    },
    "messenger-s-amnesty": {
-    "name": "메신저의 사면",
+    "name": "전령의 불가침",
     "description": "<p>전달할 메시지를 가진 여행하는 사제는 DC 25 @UUID[Compendium.pf2e.spells-srd.Item.8xRzLhwGL7Dgy3EZ]{Sanctuary} 주문의 지속적인 보호를 받습니다. 여행하는 사제가 <em>sanctuary</em>를 깨면, 여행하는 사제가 10분 동안 적대 행위를 중단하면 효과가 복원됩니다.</p>",
     "src": "L1"
    },
@@ -2988,7 +2988,7 @@
     "src": "strike"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -3028,13 +3028,13 @@
     "src": "strike"
    },
    "2-to-perception-to-initiative": {
-    "name": "지각에 +2",
+    "name": "우선권을 굴리는 지각에 +2",
     "description": null,
     "src": "L1"
    },
    "crowd-control": {
-    "name": "군중 제어",
-    "description": "<p><strong>요구 사항</strong> 궁전 경비병의 마지막 행동이 성공적인 할버드 공격이었습니다. </p><hr /><p><strong>효과</strong> 궁전 경비병은 할버드의 도달 거리 내에서 자신이 공격한 생물을 @UUID[Compendium.pf2e.actionspf2e.Item.lOE4yjUnETTdaf2T]{재위치}하려고 시도합니다. 이 시도는 경비병의 다중 공격 페널티에 적용되거나 계산되지 않습니다.",
+    "name": "군중 통제",
+    "description": "<p><strong>요구 사항</strong> 궁전 경비병의 직전 행동이 성공한 할버드 타격이어야 합니다.</p><hr /><p><strong>효과</strong> 궁전 경비병이 할버드의 간격을 이용해 명중시킨 크리처에게 @link[actions.reposition]{재배치}를 합니다. 이 판정은 경비병의 다중 공격 페널티를 받지도 않고 거기에 포함되지도 않습니다.</p>",
     "src": "L1"
    },
    "manacles-simple": {
@@ -3043,13 +3043,13 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
    "guard-s-parry": {
-    "name": "경비병의 방어",
-    "description": "<p><strong>트리거</strong> 생물이 궁전 경비병의 영주를 공격하고, 영주가 경비병의 근접 공격 범위 내에 있는 경우</p><hr /><p><strong>효과</strong> 영주는 트리거 공격에 대해 AC에 +2의 상황 보너스를 받고, 궁전 경비병은 다음 턴이 끝날 때까지 공격 및 피해 굴림에 +2의 상황 보너스를 받습니다.</p><hr /><p>@UUID[Compendium.pf2e.bestiary-effects.Item.vGW3GPd2HO2ecgJX]{효과: 경비병의 막기 (경비병)}</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.57gVKu4lxbGhBpQf]{효과: 경비병의 막기 (영주)}</p>",
+    "name": "경비병의 받아넘기기",
+    "description": "<p><strong>발동 조건</strong> 크리처가 궁전 경비병의 주군을 공격하고, 그 주군이 경비병의 근접 도달 거리 안에 있습니다.</p><hr /><p><strong>효과</strong> 주군은 발동 조건이 된 공격에 대해 AC에 +2 상황 보너스를 얻고, 궁전 경비병은 자기 다음 턴이 끝날 때까지 명중 굴림과 피해 굴림에 +2 상황 보너스를 얻습니다.</p><hr /><p>Effect: Guard's Parry (Guard)</p>\n<p>Effect: Guard's Parry (Liege)</p>",
     "src": "L1"
    },
    "chain-mail": {
@@ -3288,7 +3288,7 @@
     "src": "L1"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    }
@@ -3334,12 +3334,12 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 해당 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라 이동합니다. 이동이 완료되면 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재조정할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 60 (3 세그먼트), 30 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 60(3구획), 30(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "firecracker-salvo": {
@@ -3493,7 +3493,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -3533,7 +3533,7 @@
     "src": "L1"
    },
    "versatile-performance": {
-    "name": "다재다능한 연기",
+    "name": "다재다능한 공연",
     "description": "<p>여행 배우는 외교 대신 공연을 사용하여 [[/act make-an-impression statistic=performance]]를, 협박 대신 [[/act demoralize statistic=performance]]를 사용할 수 있습니다.",
     "src": "L1"
    },
@@ -3608,7 +3608,7 @@
     "src": "L1"
    },
    "manifest-eidolon": {
-    "name": "에이돌론 창조",
+    "name": "에이돌론 현현",
     "description": "<p>신 소환자는 자신의 에이돌론이 아직 창조되지 않은 경우, 자신의 인접한 공간에 창조하거나, 이미 창조된 경우, 물리적 현실에서 사라지게 할 수 있습니다.",
     "src": "L1"
    },
@@ -3673,7 +3673,7 @@
   "speeds": null,
   "items": {
    "swarming": {
-    "name": "군집",
+    "name": "떼 짓기",
     "description": "<p>이소키는 이 능력을 가진 아군과 같은 칸에서 이동을 마칠 수 있습니다. 그런 생물은 최대 둘까지만 같은 공간을 공유할 수 있습니다.</p>",
     "src": "manual"
    },
@@ -3748,7 +3748,7 @@
     "src": "spell"
    },
    "rattling-bones": {
-    "name": "삐걱거리는 뼈",
+    "name": "덜그럭거리는 뼈",
     "description": "<p>뼈의 어머니나 그 칸에 있는 다른 쥐족이 근접 공격으로 피해를 받습니다. </p><hr /><p><strong>효과</strong> 뼈에서 영혼이 나타나 @Damage[2d6[spirit]]의 피해를 공격자에게 입힙니다. @Check[will|dc:24|basic] 내성을 통과해야 합니다.",
     "src": "L1"
    },
@@ -3808,7 +3808,7 @@
     "src": "manual"
    },
    "power-of-the-mob": {
-    "name": "폭도의 힘",
+    "name": "군중의 힘",
     "description": "<p>3명 이상의 평민이 서로 인접해 있을 때, 각 평민은 [[/act 밀기]], 명중 굴림, 피해 굴림에 +1의 상황 보너스를 받습니다.",
     "src": "L1"
    },
@@ -3858,8 +3858,8 @@
     "src": "equip"
    },
    "evasive-reflexes": {
-    "name": "회피 반사 신경",
-    "description": "<p>갱 리더가 반사 내성 굴림에 성공하면, 대신 대성공을 얻습니다.",
+    "name": "날쌘 반사 신경",
+    "description": "<p>갱단 두목이 반사 내성에 성공하면 대신 대성공으로 칩니다.</p>",
     "src": "L1"
    },
    "studded-leather-armor": {
@@ -3873,7 +3873,7 @@
     "src": "equip"
    },
    "quick-draw": {
-    "name": "빠른 무기 뽑기",
+    "name": "빠른 뽑기",
     "description": "<p>갱단 리더 @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{상호작용}는 무기를 꺼낸 다음, 그 무기로 공격을 합니다.",
     "src": "L1"
    },
@@ -3888,23 +3888,23 @@
     "src": "lore"
    },
    "gang-up": {
-    "name": "갱의 집결",
-    "description": "<p>모든 적들은 갱단의 리더와 그 동료 중 한 명에게 근접 공격 범위 내에 있는 동안, 측면 공격으로 인해 갱단의 리더의 근접 공격에 대해 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.",
+    "name": "합동 공격",
+    "description": "<p>적이 갱단 두목의 근접 도달 거리 안에 있으면서 두목의 아군 가운데 하나의 근접 도달 거리 안에도 있으면, 그 적은 협공을 받아 두목의 근접 공격에 @link[conditions.off-guard]{무방비} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "nimble-dodge": {
-    "name": "민첩한 회피",
-    "description": "<p><strong>트리거</strong> 갱단 리더는 자신이 볼 수 있는 공격자의 공격을 받습니다. </p>\n<hr />\n<p><strong>효과</strong> 갱단 리더는 트리거링 공격에 대해 AC에 +2의 상황 보너스를 얻습니다. </p>",
+    "name": "날렵한 회피",
+    "description": "<p><strong>발동 조건</strong> 갱단 두목이 볼 수 있는 공격자의 공격 대상이 됩니다.</p>\n<hr />\n<p><strong>효과</strong> 갱단 두목이 발동 조건이 된 공격에 대한 AC에 +2 상황 보너스를 얻습니다.</p>",
     "src": "L1"
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>갱 리더는 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 추가 2d6의 정밀 피해를 입힙니다.",
+    "description": "<p>갱단 두목은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
    "deny-advantage": {
     "name": "이점 거부",
-    "description": "<p>갱단은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 7레벨 이하의 @UUID[Compendium.pf2e.conditionitems.Item.iU0fEDdBp3rXpTMC]{Hidden}, @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{탐지 불가} 상태이거나 측면 공격을 시도하거나 기습 공격을 사용하는 생물에게 적용됩니다.</p>",
+    "description": "<p>갱단 두목은 7레벨 이하인 @link[conditions.hidden]{숨겨짐}, @link[conditions.undetected]{미탐지}, 협공 중인 크리처나 기습 공격을 쓰는 크리처에게 @link[conditions.off-guard]{무방비} 상태가 되지 않습니다.</p>",
     "src": "L1"
    },
    "surprise-attacker": {
@@ -3913,8 +3913,8 @@
     "src": "L1"
    },
    "brutal-rally": {
-    "name": "잔인한 집결",
-    "description": "<p><strong>트리거</strong> 갱 리더가 생물에게 대성공을 굴림</p><hr /><p><strong>효과</strong> 갱 리더를 볼 수 있는 모든 아군은 갱 리더의 다음 턴이 시작될 때까지 명중 굴림에 +1의 상황 보너스를 받습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.7x0O2GqWBJiAk5PF]{효과: 잔인한 집결}</p>",
+    "name": "잔혹한 독려",
+    "description": "<p><strong>발동 조건</strong> 갱단 두목이 크리처에게 대성공으로 명중합니다.</p><hr /><p><strong>효과</strong> 두목을 볼 수 있는 모든 아군은 두목의 다음 턴이 시작될 때까지 명중 굴림에 +1 상황 보너스를 얻습니다.</p>\n<p>Effect: Brutal Rally</p>",
     "src": "L1"
    }
   }
@@ -3933,7 +3933,7 @@
     "src": "equip"
    },
    "rugged-travel": {
-    "name": "거친 여행",
+    "name": "험지 이동",
     "description": "<p>콜로는 @UUID[Compendium.pf2e.actionspf2e.Item.UHpkTuCtyaPqiCAB]{신중한 발걸음} 또는 이동를 할 때마다 이동하는 첫 번째 칸의 어려운 지형을 무시합니다.",
     "src": "L1"
    },
@@ -3953,7 +3953,7 @@
     "src": "L1"
    },
    "pack-attack": {
-    "name": "패키지 공격",
+    "name": "무리 사냥",
     "description": "<p>콜로 실용주의자는 콜로 실용주의자의 아군 중 적어도 두 명이 도달할 수 있는 거리에 있는 모든 생물에게 1d4의 추가 피해를 입힙니다.",
     "src": "L1"
    },
@@ -3983,7 +3983,7 @@
   "speeds": null,
   "items": {
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -4008,7 +4008,7 @@
     "src": "equip"
    },
    "1-bonus-on-perception-to-find-concealed-objects": {
-    "name": "숨겨진 물건을 찾을 때 지각에 +1 보너스",
+    "name": "감춰진 물건을 찾는 지각 판정에 +1 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4148,7 +4148,7 @@
   "speeds": null,
   "items": {
    "group-impression": {
-    "name": "그룹 인상",
+    "name": "집단에게 인상 남기기",
     "description": "<p>매춘부가 @UUID[Compendium.pf2e.actionspf2e.Item.OX4fy22hQgUHDr0q]{인상을 남길 때}, 외교 판정 결과를 한 명의 대상이 아닌 최대 네 명의 대상의 의지 DC와 비교할 수 있습니다.",
     "src": "L1"
    },
@@ -4193,7 +4193,7 @@
     "src": "L1"
    },
    "4-to-sense-motive": {
-    "name": "지각에 +4 보너스",
+    "name": "의도 감지에 +4 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4323,7 +4323,7 @@
     "src": "L1"
    },
    "scurry": {
-    "name": "달리기",
+    "name": "잽싸게 달아나기",
     "description": "<p>토디는 Stride를 사용한 후 [[/act hide]]를 사용할 수 있습니다. 그들은 커버가 없거나 @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} 상태가 아닌 생물로부터 숨을 수 있지만, –2 상황 페널티를 받습니다.</p>",
     "src": "L1"
    },
@@ -4428,7 +4428,7 @@
     "src": "spell"
    },
    "versatile-performance": {
-    "name": "다재다능한 연기",
+    "name": "다재다능한 공연",
     "description": "<p>사기꾼은 연기 스킬을 사용하여 [[/act make-an-impression skill=performance]], [[/act demoralize skill=performance]], 그리고 연기 연기를 사용하여 [[/act impersonate skill=performance]]를 할 수 있습니다.",
     "src": "L1"
    },
@@ -4454,7 +4454,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>사기꾼은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 추가 1d6의 정밀 피해가 적용됩니다.",
+    "description": "<p>사기꾼은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    }
   }
@@ -4473,7 +4473,7 @@
     "src": "cast"
    },
    "undead-attack": {
-    "name": "언데드, 공격하라!",
+    "name": "언데드여, 공격하라!",
     "description": "<p><strong>요건</strong> 네크로맨서가 적어도 하나의 언데드 엔티티를 활성화한 상태입니다. </p><hr /><p><strong>효과</strong> 네크로맨서는 자신의 모든 언데드 엔티티에게 공격을 명령합니다. 각 엔티티는 빈 칸으로 최대 20피트까지 이동하여 공격을 할 수 있습니다. 공격은 +15의 공격 수정자를 가지며 @Damage[2d12[bludgeoning]|traits:magical]의 피해를 입힙니다 (또는 엔티티가 영혼인 경우 @Damage[2d12[spirit]|traits:magical]{spirit}의 피해를 입힙니다). 공격은 마법 특성을 가지며, 다중 공격 페널티는 적용되지 않습니다.",
     "src": "L1"
    },
@@ -4489,7 +4489,7 @@
    },
    "stench-of-decay": {
     "name": "부패의 악취",
-    "description": "<p>네크로맨서는 @Template[type:emanation|distance:5] 범위 내에 부패한 썩은 냄새를 발산합니다. 이 오라에 들어오거나 턴을 시작하는 생명체는 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1} 상태가 됩니다.",
+    "description": "<p>네크로맨서가 5피트 방사 구역에 썩은 내를 풍깁니다. 오라에 들어오거나 오라 안에서 턴을 시작한 살아 있는 크리처는 @link[conditions.sickened]{메스꺼움 1} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "light-mace": {
@@ -4503,13 +4503,13 @@
     "src": "strike"
    },
    "undead-arise": {
-    "name": "언데드, 일어나라!",
-    "description": "<p>네크로맨서는 최대 30피트 떨어진 빈 칸에 두 개의 중형 언데드 엔티티를 소환합니다. 이 언데드 엔티티는 네크로맨서가 선택한 좀비, 해골, 유령의 형태를 취할 수 있습니다. 이 엔티티는 마치 생물처럼 이동을 막고, 공격을 받을 수 있습니다. 각 엔티티는 체력이 1이고, 네크로맨서와 동일한 AC와 내성을 가지고 있습니다. 이들은 스스로 행동을 할 수 없으며, 네크로맨서의 체력이 0이 되면 소멸합니다. 네크로맨서는 한 번에 최대 4개의 언데드 유령을 소환할 수 있습니다. 또 다른 유령을 소환하면 가장 오래된 언데드 유령이 소멸합니다.",
+    "name": "언데드여, 일어나라!",
+    "description": "<p>네크로맨서가 최대 30피트 떨어진 서로 다른 빈 칸에 중형 언데드 개체 둘을 소환합니다. 이 언데드 개체는 네크로맨서가 고른 대로 좀비, 스켈레톤, 유령의 모습을 합니다. 개체는 크리처처럼 이동을 막으며 공격할 수 있습니다. 개체는 저마다 HP가 1이고 AC와 내성은 네크로맨서와 같습니다. 스스로 행동할 수 없으며, 네크로맨서의 HP가 0이 되면 허물어집니다. 네크로맨서는 한 번에 언데드 개체를 최대 넷까지 둘 수 있습니다. 더 불러내면 가장 오래된 개체가 허물어집니다.</p>",
     "src": "L1"
    },
    "wave-of-death": {
-    "name": "죽음의 파도",
-    "description": "<p><strong>요건</strong> 네크로맨서는 흡수되지 않았고, 적어도 하나의 언데드 엔티티가 활성화되어 있습니다. 각 엔티티는 파괴되며, @Template[type:emanation|distance:10] 내에 있는 모든 생물에게 @Damage[4d12[void]|options:area-damage]의 피해를 입히고, @Check[fortitude|dc:23|basic|options:area-effect] 내성을 적용합니다. 두 개 이상의 폭발에 노출된 생물은 한 번만 피해를 입습니다. 네크로맨서는 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 1}이 됩니다. </p>",
+    "name": "죽음의 물결",
+    "description": "<p><strong>요구 사항</strong> 네크로맨서가 탈력 상태가 아니고, 활성 언데드 개체가 하나 이상 있어야 합니다.</p><hr /><p><strong>효과</strong> 네크로맨서가 언데드 개체에게 공허 에너지를 넘치도록 불어넣어 모두 폭발시킵니다. 개체는 저마다 파괴되며 10피트 발산 구역 안의 크리처마다 4d12 공허 피해를 줍니다(DC 23 기본 인내 내성). 여러 폭발에 걸친 크리처도 피해는 한 번만 받습니다. 네크로맨서는 @link[conditions.drained]{탈력 1} 상태가 됩니다.</p>",
     "src": "L1"
    }
   }
@@ -4579,7 +4579,7 @@
    },
    "wind-up-soldier": {
     "name": "태엽 병사",
-    "description": "<p>장난감 제작자는 15피트 직선으로 달리는 바람개비 병사를 풀어 놓습니다. 병사가 생물 옆으로 이동하거나 생물이 병사 옆으로 이동할 때마다, 병사가 칼을 마구 휘두르며 @Damage[2d8[slashing]]의 피해를 입으며, @Check[reflex|dc:20|basic] 내성을 통과해야 합니다. 생물은 한 라운드에 한 번만 바람개비 병사로부터 피해를 입을 수 있습니다. 장난감 제작자의 턴이 시작될 때마다, 병사는 같은 경로를 따라 15피트 더 이동합니다. 병사는 세 번 이동한 후 무너집니다.",
+    "description": "<p>장난감 제작자는 15피트 직선으로 달리는 바람개비 병사를 풀어 놓습니다. 병사가 생물 옆으로 이동하거나 생물이 병사 옆으로 이동할 때마다, 병사가 칼을 마구 휘두르며 @Damage[2d8[slashing]]의 피해를 받으며, @Check[reflex|dc:20|basic] 내성을 통과해야 합니다. 생물은 한 라운드에 한 번만 바람개비 병사로부터 피해를 받을 수 있습니다. 장난감 제작자의 턴이 시작될 때마다, 병사는 같은 경로를 따라 15피트 더 이동합니다. 병사는 세 번 이동한 후 무너집니다.",
     "src": "L1"
    },
    "fist": {
@@ -4629,17 +4629,17 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "chant-of-dominance": {
     "name": "지배의 노래",
-    "description": "<p><strong>효과</strong> 오크 전쟁 북 치는 자들은 다른 스컬 크러셔들을 이끌고 전투에서 그들의 우월성을 찬양하는 신성한 노래를 부릅니다. 이 턴에 스컬 크러셔들에게 피해를 입은 모든 생물은 1d6의 지속적 정신 피해도 받습니다.",
+    "description": "<p><strong>효과</strong> 오크 전쟁 북 치는 자들은 다른 스컬 크러셔들을 이끌고 전투에서 그들의 우월성을 찬양하는 신성한 노래를 부릅니다. 이 턴에 스컬 크러셔들에게 피해를 받은 모든 생물은 1d6의 지속적 정신 피해도 받습니다.",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 80 (3 세그먼트), 40 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 80(3구획), 40(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "sacred-salvo": {
@@ -4678,7 +4678,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -4698,7 +4698,7 @@
     "src": "equip"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -4753,8 +4753,8 @@
     "src": "lore"
    },
    "master-tracker": {
-    "name": "마스터 추적자",
-    "description": "<p>추적자는 이동 중 최대 속도로 이동하며 @UUID[Compendium.pf2e.actionspf2e.Item.EA5vuSgJfiHH7plD]{Track}을 사용할 수 있습니다.</p>",
+    "name": "추적의 달인",
+    "description": "<p>추적자는 최고 속도로 이동하면서도 @link[actions.track]{추적}을 할 수 있습니다.</p>",
     "src": "L1"
    },
    "on-the-hunt": {
@@ -4868,7 +4868,7 @@
     "src": "strike"
    },
    "bombard": {
-    "name": "폭격",
+    "name": "포격",
     "description": "<p>포병은 어깨에 장착된 포병 무기를 활성화하여 최대 120피트 떨어진 곳에 폭발하는 폭발성 포탄을 발사합니다. 이 포탄은 @Template[burst|distance:10] 범위 내에서 폭발합니다. 폭발 범위 내의 생물은 @Damage[2d6[piercing],2d6[fire]|options:area-damage]의 피해를 받고 @Check[reflex|dc:19|basic|options:area-effect] 내성을 판정합니다. 내성에 실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}으로 쓰러집니다. 포병은 2회의 상호 작용 행동으로 포병을 재장전할 때까지 폭격기를 다시 사용할 수 없습니다. 이 행동은 연속으로 수행할 필요는 없습니다.",
     "src": "L1"
    },
@@ -5158,7 +5158,7 @@
     "src": "spell"
    },
    "steady-spellcasting": {
-    "name": "안정된 주문 시전",
+    "name": "흔들림 없는 주문시전",
     "description": "<p>다른 생물의 반응이 사제의 주문 시전 행동을 방해하는 경우, 사제는 @Check[flat|dc:15]를 시도합니다. 사제가 성공하면, 그 행동은 방해받지 않습니다.",
     "src": "L1"
    },
@@ -5204,7 +5204,7 @@
    },
    "healing-hands": {
     "name": "치유의 손",
-    "description": "<p>사제가 @UUID[Compendium.pf2e.spells-srd.Item.rfZpqmj0AIIdkVIs]{치유}를 시전할 때, d8 대신 d10을 굴립니다.",
+    "description": "<p>사제가 @link[spells.heal]{치유}를 시전할 때 d8 대신 d10을 굴립니다.</p>",
     "src": "L1"
    },
    "spirit-link": {
@@ -5238,7 +5238,7 @@
     "src": "lore"
    },
    "quick-draw": {
-    "name": "빠른 무기 꺼내기",
+    "name": "빠른 뽑기",
     "description": "<p>원정대장은 상호 작용을 통해 마체테나 단궁을 꺼낸 다음, 그 무기로 공격을 합니다.",
     "src": "L1"
    },
@@ -5298,7 +5298,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -5418,13 +5418,13 @@
     "src": "L1"
    },
    "swarming": {
-    "name": "군집",
+    "name": "떼 짓기",
     "description": "<p>이소키는 이 능력을 가진 아군과 같은 칸에서 이동을 마칠 수 있습니다. 그런 생물은 최대 둘까지만 같은 공간을 공유할 수 있습니다.</p>",
     "src": "manual"
    },
    "caltrops": {
     "name": "마름쇠",
-    "description": "<p>크리처의 발을 다치게 하는, 가시가 네 개 달린 쇠붙이입니다. 상호작용 행동으로 인접한 빈칸에 마름쇠를 뿌릴 수 있습니다. 그 칸에 처음 들어온 크리처는 DC 14 곡예 판정에 성공하지 못하면 관통 피해 1d4와 지속 출혈 피해 1을 입습니다. 마름쇠로 지속 출혈 피해를 입고 있는 크리처는 이동 속도에 -5피트 페널티를 받습니다. 상호작용 행동으로 마름쇠를 뽑아내면 출혈을 멈추는 DC가 낮아집니다. 한 크리처가 피해를 입고 나면 마름쇠가 많이 망가져, 그 뒤에 그 칸에 들어오는 크리처는 안전합니다. 아무도 피해를 입지 않았다면 뿌린 마름쇠를 거두어 다시 쓸 수 있습니다. 피해를 입혔다면 너무 많이 망가져 다시 쓸 수 없습니다.</p>",
+    "description": "<p>크리처의 발을 다치게 하는, 가시가 네 개 달린 쇠붙이입니다. 상호작용 행동으로 인접한 빈칸에 마름쇠를 뿌릴 수 있습니다. 그 칸에 처음 들어온 크리처는 DC 14 곡예 판정에 성공하지 못하면 관통 피해 1d4와 지속 출혈 피해 1을 입습니다. 마름쇠로 지속 출혈 피해를 받고 있는 크리처는 이동 속도에 -5피트 페널티를 받습니다. 상호작용 행동으로 마름쇠를 뽑아내면 출혈을 멈추는 DC가 낮아집니다. 한 크리처가 피해를 받고 나면 마름쇠가 많이 망가져, 그 뒤에 그 칸에 들어오는 크리처는 안전합니다. 아무도 피해를 받지 않았다면 뿌린 마름쇠를 거두어 다시 쓸 수 있습니다. 피해를 입혔다면 너무 많이 망가져 다시 쓸 수 없습니다.</p>",
     "src": "equip"
    },
    "scale-mail": {
@@ -5464,7 +5464,7 @@
    },
    "flying-attack": {
     "name": "비행 공격",
-    "description": "<p>토너먼트 전투원은 @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk]{Leap}, @UUID[Compendium.pf2e.actionspf2e.Item.2HJ4yuEFY1Cast4h]{High Jump}, 또는 @UUID[Compendium.pf2e.actionspf2e.Item.JUvAvruz7yRQXfz2]{Long Jump}를 사용합니다. 점프 중 어느 시점에서든, 적과 인접해 있다면 공중에서라도 주먹이나 쌍절곤으로 적을 공격할 수 있습니다. 공격 후 전투원은 땅에 떨어집니다. 떨어지는 거리가 점프 높이보다 짧으면 똑바로 착지하여 피해를 입지 않습니다.",
+    "description": "<p>토너먼트 전투원은 @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk]{Leap}, @UUID[Compendium.pf2e.actionspf2e.Item.2HJ4yuEFY1Cast4h]{High Jump}, 또는 @UUID[Compendium.pf2e.actionspf2e.Item.JUvAvruz7yRQXfz2]{Long Jump}를 사용합니다. 점프 중 어느 시점에서든, 적과 인접해 있다면 공중에서라도 주먹이나 쌍절곤으로 적을 공격할 수 있습니다. 공격 후 전투원은 땅에 떨어집니다. 떨어지는 거리가 점프 높이보다 짧으면 똑바로 착지하여 피해를 받지 않습니다.",
     "src": "L1"
    },
    "work-the-crowd": {
@@ -5589,7 +5589,7 @@
    },
    "dread-striker": {
     "name": "공포의 타격자",
-    "description": "<p>@UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태의 생물은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.",
+    "description": "<p>@link[conditions.frightened]{공포} 상태인 크리처는 강도에게 @link[conditions.off-guard]{무방비} 상태입니다.</p>",
     "src": "L1"
    },
    "sling-bullets": {
@@ -5598,7 +5598,7 @@
     "src": "equip"
    },
    "forest-passage": {
-    "name": "숲의 통로",
+    "name": "숲길 걷기",
     "description": "<p>강도는 식물(덤불, 덩굴, 잡초 등)로 인해 발생한 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    }
@@ -5638,7 +5638,7 @@
     "src": "strike"
    },
    "reactive-strike": {
-    "name": "반응 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>\n<p>대심문관의 공격이 적중하고 이 반응이 두려움에 빠진 생물에 의해 유발된 경우, 유발된 행동이 방해받습니다.</p>",
     "src": "L1"
    },
@@ -5853,7 +5853,7 @@
     "src": "equip"
    },
    "forest-passage": {
-    "name": "숲의 통로",
+    "name": "숲길 걷기",
     "description": "<p>카무플뢰르는 관목, 덩굴, 잡초 등으로 인한 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    },
@@ -5883,7 +5883,7 @@
     "src": "equip"
    },
    "4-to-sense-motive": {
-    "name": "+4 지각에 대한 보너스, 의도 감지",
+    "name": "의도 감지에 +4 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5908,7 +5908,7 @@
     "src": "lore"
    },
    "shocking-reveal": {
-    "name": "충격적인 폭로",
+    "name": "충격적인 정체",
     "description": "<p>변장의 대가는 극적인 제스처로 변장을 해제합니다. 이전에 변장을 알아차리지 못한 모든 생물은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 되어, 그 턴이 끝날 때까지 변장의 대가에게 취약해집니다.",
     "src": "L1"
    },
@@ -6149,7 +6149,7 @@
   "items": {
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 60 (3 세그먼트), 30 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 60(3구획), 30(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "coordinated-strikes": {
@@ -6163,7 +6163,7 @@
     "src": "lore"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -6174,7 +6174,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 해당 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재조정할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "focused-volley": {
@@ -6223,8 +6223,8 @@
     "src": "strike"
    },
    "fanatical-frenzy": {
-    "name": "광적인 분노",
-    "description": "<p><strong>요건</strong> 컬티스트는 피해를 입었고, @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{피로} 상태가 아니며, 이미 광란 상태에 있지 않습니다. 광란 상태에 있는 동안 컬티스트는 명중 굴림에 +1의 상태 보너스를 받고, 피해 굴림에 +2의 상태 보너스를 받으며, AC에 -2의 페널티를 받습니다. 컬티스트는 자발적으로 광란을 멈출 수 없습니다. 광란이 끝나면 컬티스트는 피로 상태가 됩니다.",
+    "name": "광신의 광란",
+    "description": "<p><strong>요구 사항</strong> 광신도가 피해를 받았고, @link[conditions.fatigued]{피로} 상태가 아니며 이미 광란에 빠져 있지 않아야 합니다.</p><hr /><p><strong>효과</strong> 광신도가 1분 동안 지속되는 광란에 빠집니다. 광란에 빠진 동안 명중 굴림에 +1 상태 보너스, 피해 굴림에 +2 상태 보너스를 받고 AC에 -2 페널티를 받습니다. 광신도는 스스로 광란을 멈출 수 없습니다. 광란이 끝나면 광신도는 피로 상태가 됩니다.</p>",
     "src": "L1"
    }
   }
@@ -6383,12 +6383,12 @@
     "src": "lore"
    },
    "fence-s-eye": {
-    "name": "암거래상의 눈",
+    "name": "장물아비의 눈썰미",
     "description": "<p>암거래상은 @Check[underworld-lore|traits:action:identify-magic]을 사용하여 아이템의 가치를 파악하고, 아이템에 @UUID[Compendium.pf2e.actionspf2e.Item.eReSHVEPCsdkSL4G]{Identify Magic}을 사용할 수 있습니다. 이렇게 하면 지하 세계 지식 판정에 +2의 상황 보너스를 받고, 도난 아이템과 관련된 모든 지하 세계 지식 판정에 +2의 상황 보너스를 받습니다.",
     "src": "L1"
    },
    "quick-rummage": {
-    "name": "빠른 수색",
+    "name": "재빨리 뒤지기",
     "description": "<p>암거래상은 항상 몇 가지 아이템을 가까이에 두고 있습니다. 암거래상은 상호 작용을 통해 무기나 한 번의 행동으로 활성화되는 아이템을 꺼낸 다음, 그 무기로 공격하거나 아이템을 활성화합니다.",
     "src": "L1"
    },
@@ -6399,7 +6399,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>암거래상은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 추가 2d6의 정밀 피해가 적용됩니다.",
+    "description": "<p>장물아비는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
    "disguise-kit": {
@@ -6573,7 +6573,7 @@
   "speeds": null,
   "items": {
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -6703,7 +6703,7 @@
     "src": "lore"
    },
    "forest-passage": {
-    "name": "숲의 통로",
+    "name": "숲길 걷기",
     "description": "<p>숲 정찰병은 식물과 곰팡이로 인한 어려운 지형(예: 관목, 덩굴, 잡초 등)을 무시합니다.</p>",
     "src": "L1"
    },
@@ -6719,7 +6719,7 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 80 (3 세그먼트), 40 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 80(3구획), 40(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "thicket-of-blades": {
@@ -6734,7 +6734,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 해당 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    }
   }
@@ -6764,17 +6764,17 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "trample": {
-    "name": "Trample",
+    "name": "짓밟기",
     "description": "<p>중형 이하, @Damage[(2d8+7)[bludgeoning]], @Check[reflex|dc:22|basic]; 내성에 실패한 생물은 또한 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 상태가 됩니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 70 (3 세그먼트), 35 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 70(3구획), 35(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "mounted-troop": {
@@ -7233,7 +7233,7 @@
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -7268,17 +7268,17 @@
     "src": "L1"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
    "pack-attack": {
-    "name": "무리 공격",
+    "name": "무리 사냥",
     "description": "<p>사냥개의 공격은 사냥개의 아군 중 적어도 두 마리가 도달할 수 있는 거리에 있는 생물에게 2d6의 추가 피해를 입힙니다.",
     "src": "L1"
    },
    "drag": {
-    "name": "끌기",
+    "name": "끌고 가기",
     "description": "<p><strong>요건</strong> 숙련된 사냥개는 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 생물체에 인접해 있습니다. 경험 많은 사냥개는 그 후 대상에서 물러날 수 있습니다. 대상이 사냥개에 의해 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{붙잡힌} 상태인 경우, 사냥개의 이전 칸으로 이동하고 잡힌 상태가 유지됩니다.",
     "src": "L1"
    },
@@ -7453,7 +7453,7 @@
     "src": "equip"
    },
    "borrow-time": {
-    "name": "시간을 빌리다",
+    "name": "시간 빌리기",
     "description": "<p>그릇은 공허의 덩굴손 오라에 있는 두 개의 다른 생물을 선택합니다. 각 생물은 언데드이거나 그릇 자신이어야 합니다. 한 대상은 @Damage[25[유형이 지정되지 않음]] HP를 잃고, 다른 대상은 그만큼의 HP를 회복합니다. 대상이 원하지 않는 경우, @Check[fortitude|dc:39] 내성 판정에 성공하면 이전을 무효화할 수 있습니다.",
     "src": "L1"
    },
@@ -7584,7 +7584,7 @@
   "items": {
    "fishhooked": {
     "name": "낚시 바늘에 걸린",
-    "description": "<p>어부의 낚싯줄 공격으로 지속적인 출혈 피해를 입은 동안, 생물에는 낚시 바늘이 박혀 있습니다. 생물은 어부로부터 더 멀리 이동할 수 없습니다 (하지만 옆으로 이동은 가능합니다). 어부는 공격과 조작 특성을 사용하여 단일 행동으로 생물을 끌어당길 수 있으며, 생물의 체력 DC에 대해 @Check[athletics|대항:체력] 판정을 시도할 수 있습니다. 성공하면, 생물은 @Damage[2d4[slashing]]의 피해를 받고 어부에게 10피트 더 가까이 끌려갑니다 (대성공의 경우 피해와 거리가 두 배가 됩니다).</p>",
+    "description": "<p>어부의 낚싯줄 공격으로 지속적인 출혈 피해를 받은 동안, 생물에는 낚시 바늘이 박혀 있습니다. 생물은 어부로부터 더 멀리 이동할 수 없습니다 (하지만 옆으로 이동은 가능합니다). 어부는 공격과 조작 특성을 사용하여 단일 행동으로 생물을 끌어당길 수 있으며, 생물의 체력 DC에 대해 @Check[athletics|대항:체력] 판정을 시도할 수 있습니다. 성공하면, 생물은 @Damage[2d4[slashing]]의 피해를 받고 어부에게 10피트 더 가까이 끌려갑니다 (대성공의 경우 피해와 거리가 두 배가 됩니다).</p>",
     "src": "L1"
    },
    "net": {
@@ -7759,7 +7759,7 @@
    },
    "protect-the-master": {
     "name": "주인을 보호하라!",
-    "description": "<p><strong>트리거</strong> 컬트 지도자가 공격을 받고, 그 옆에 하급 컬트원이 있습니다</p><hr /><p><strong>효과</strong> 컬트 지도자는 컬트원에게 공격 앞쪽으로 뛰어들어 보호하라고 명령합니다. 교단원과 교단 지도자가 위치를 바꾸고, 교단원이 공격의 대상이 됩니다. 교단원이 광적인 광기 또는 이와 유사한 능력을 가지고 있는 경우, 트리거링 공격으로 피해를 입으면 반응으로 해당 능력을 발동할 수 있습니다.",
+    "description": "<p><strong>트리거</strong> 컬트 지도자가 공격을 받고, 그 옆에 하급 컬트원이 있습니다</p><hr /><p><strong>효과</strong> 컬트 지도자는 컬트원에게 공격 앞쪽으로 뛰어들어 보호하라고 명령합니다. 교단원과 교단 지도자가 위치를 바꾸고, 교단원이 공격의 대상이 됩니다. 교단원이 광적인 광기 또는 이와 유사한 능력을 가지고 있는 경우, 트리거링 공격으로 피해를 받으면 반응으로 해당 능력을 발동할 수 있습니다.",
     "src": "L1"
    },
    "daze": {
@@ -7798,7 +7798,7 @@
   "speeds": null,
   "items": {
    "brutal-beating": {
-    "name": "잔혹한 폭행",
+    "name": "무자비한 구타",
     "description": "<p>러피안의 잔혹함은 적의 자신감을 흔들습니다.</p>\n<p>폭력이 대성공로 피해를 입힐 때, 대상은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}이 되고, 폭력은 대상을 최대 10피트까지 밀어낼 수 있습니다.",
     "src": "L1"
    },
@@ -7819,7 +7819,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>루피안은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태인 생물에게 추가 1d6의 정밀 피해가 적용됩니다.",
+    "description": "<p>불한당은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "studded-leather-armor": {
@@ -7828,12 +7828,12 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응적 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
    "combat-grab": {
-    "name": "전투 잡기",
+    "name": "전투 붙잡기",
     "description": "<p><strong>트리거</strong> 러피안이 한 손이 자유롭습니다</p><hr /><p><strong>효과</strong> 러피안은 한 손을 자유롭게 유지한 채 근접 공격을 합니다. 이 공격이 적중하면, 러피안은 자유로운 손으로 대상을 잡습니다. 생물은 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{붙잡힌}로 유지되며, 러피안의 다음 턴이 끝날 때까지 또는 @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{탈출}할 때까지 지속됩니다. 둘 중 먼저 발생하는 경우까지.</p>",
     "src": "L1"
    },
@@ -8054,12 +8054,12 @@
    },
    "champion-s-courage": {
     "name": "챔피언의 용기",
-    "description": "<p>챔피언이 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{겁에 질린} 상태가 되면, 상태 값이 1 감소합니다 (최소 0까지).</p>",
+    "description": "<p>챔피언은 @link[conditions.frightened]{공포} 상태가 될 때 그 수치를 1 줄입니다(최소 0).</p>",
     "src": "L1"
    },
    "exalted-retributive-strike": {
-    "name": "고귀한 보복의 공격",
-    "description": "<p><strong>트리거</strong> 적이 신성한 챔피언의 아군에게 피해를 주고, 둘 다 신성한 챔피언의 오라에 있는 경우</p><hr /><p><strong>효과</strong> 아군은 트리거된 피해에 대해 모든 피해에 대해 저항력 14를 얻습니다. 적이 도달 가능한 거리에 있는 경우, 신성한 챔피언은 적에게 근접 공격을 합니다. 챔피언의 오라에 있는 각 아군은 반응으로 -5 페널티를 받고 대상에게 공격을 할 수 있습니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.KzwcLwJ4c6hon0pu]{효과: 고귀한 보복의 공격}</p>",
+    "name": "고양된 응징의 타격",
+    "description": "<p><strong>발동 조건</strong> 적이 신격의 챔피언의 아군에게 피해를 주며, 둘 다 신격의 챔피언의 오라 안에 있습니다.</p><hr /><p><strong>효과</strong> 아군이 발동시킨 피해에 대해 모든 피해에 저항 14를 얻습니다. 적이 도달 거리 안에 있으면 신격의 챔피언이 그 적에게 근접 타격을 합니다. 챔피언의 오라 안에 있는 아군은 저마다 반응을 써서 -5 페널티를 받고 대상에게 타격을 할 수 있습니다.</p>\n<p>Effect: Exalted Retributive Strike</p>",
     "src": "L1"
    },
    "fist": {
@@ -8073,13 +8073,13 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
    "will-not-falter": {
-    "name": "흔들리지 않음",
-    "description": "<p><strong>효과</strong> 신성한 챔피언은 신과 자신의 대의에 대한 헌신을 선언합니다. 그들은 큰 걸음으로 이동한 다음 근접 공격을 합니다. 공격이 적을 명중하면, 챔피언의 오라 내에 있는 모든 아군은 신성한 챔피언의 다음 턴이 시작될 때까지 공포에 대한 명중 굴림과 내성 굴림에 +2의 상태 보너스를 받습니다.",
+    "name": "흔들리지 않으리라",
+    "description": "<p><strong>효과</strong> 신격의 챔피언이 자신의 신과 대의에 헌신하겠다고 선언합니다. 보폭으로 이동한 다음 근접 타격을 합니다. 타격이 적에게 명중하면, 신격의 챔피언의 다음 턴이 시작할 때까지 챔피언 오라 안의 모든 아군이 명중 굴림과 공포에 대한 내성 굴림에 +2 상태 보너스를 받습니다.</p>\n<p>Effect: Will Not Falter</p>",
     "src": "L1"
    },
    "shield-block": {
@@ -8088,12 +8088,12 @@
     "src": "L1"
    },
    "deific-reactions": {
-    "name": "신성한 반응",
-    "description": "<p>신성한 챔피언은 자신의 턴이 시작될 때마다 반응 공격을 하거나 방패 막기만 사용할 수 있는 추가 반응을 얻습니다.",
+    "name": "신격의 반응",
+    "description": "<p>자기 턴이 시작할 때마다 신격의 챔피언은 반응 타격이나 방패 막기에만 쓸 수 있는 반응을 하나 더 얻습니다.</p>",
     "src": "L1"
    },
    "champion-s-aura": {
-    "name": "챔피언의 오라",
+    "name": "챔피언 오라",
     "description": "<p>15 피트.</p>\n<p>오라 내에 있는 @UUID[Compendium.pf2e.deities.Item.eErEiVmBqltYXFJ6]{Iomedae}의 추종자는 챔피언이 Iomedae의 챔피언임을 알고 있습니다. 챔피언의 턴이 끝날 때, 오라 내의 모든 동맹은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{공포} 값을 1씩 감소시킵니다. 오라(aura)는 집중(concentrate) 특성을 가진 단일 행동으로 억제되거나 재개될 수 있으며, 챔피언이 @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{의식 상실} 상태가 되면 종료됩니다. </p>",
     "src": "L1"
    },
@@ -8119,12 +8119,12 @@
    },
    "blessed-shield": {
     "name": "축복받은 방패",
-    "description": "<p>신성한 챔피언의 손에 들린 방패는 <em>@UUID[Compendium.pf2e.equipment-srd.Item.bvROhtzAez0KP7Vt]{중간 강화 룬}</em>을 얻어 경도 8, HP 84, BT 42를 얻습니다.",
+    "description": "<p>신격의 챔피언이 들고 있는 동안 방패는 <em>@link[equipment.reinforcing-rune-moderate]{방패 강화 룬 (보통)}</em>을 얻어 경도 8, HP 84, BT 42가 됩니다.</p>",
     "src": "L1"
    },
    "will-not-fall": {
-    "name": "넘어지지 않음",
-    "description": "<p><strong>트리거</strong> 신의 챔피언의 체력이 그날 처음으로 0으로 감소합니다. </p><hr /><p><strong>효과</strong> 챔피언은 신을 배신하지 않고 계속 전진합니다. 체력이 25로 감소한 상태로 서 있습니다. </p>",
+    "name": "쓰러지지 않으리라",
+    "description": "<p><strong>발동 조건</strong> 신격의 챔피언의 HP가 그날 처음으로 0이 됩니다.</p><hr /><p><strong>효과</strong> 챔피언이 자신의 신을 저버리지 않으려고 버팁니다. HP 25점으로 그대로 서 있습니다.</p>",
     "src": "L1"
    }
   }
@@ -8328,7 +8328,7 @@
     "src": "L1"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    }
@@ -8398,7 +8398,7 @@
   "speeds": null,
   "items": {
    "skittish": {
-    "name": "겁많음",
+    "name": "겁 많음",
     "description": "<p><strong>발동</strong> 표류자가 타격으로 피해를 받는다. <strong>효과</strong> 표류자가 타격의 근원에서 멀어지는 쪽으로 이동(Step)합니다.</p>",
     "src": "manual"
    },
@@ -8463,13 +8463,13 @@
     "src": "equip"
    },
    "sudden-charge": {
-    "name": "갑작스런 돌진",
-    "description": "<p>마법사 살해자는 두 번의 이동를 합니다. 적어도 한 명의 적의 근접 공격 범위 내에서 이동을 끝낸 경우, 그 적에게 근접 공격을 할 수 있습니다.",
+    "name": "급습 돌격",
+    "description": "<p>마법사 살해자가 보폭으로 이동을 두 번 합니다. 이동을 마쳤을 때 근접 도달 거리 안에 적이 하나 이상 있으면, 그 적에게 근접 타격을 할 수 있습니다.</p>",
     "src": "L1"
    },
    "spell-dodge": {
     "name": "주문 회피",
-    "description": "<p><strong>트리거</strong> 마법사 살해자가 주문의 대상이 됩니다. </p><hr /><p><strong>효과</strong> 마법사 살해자는 트리거된 주문에 대해 AC와 내성 굴림에 +2의 상황 보너스를 얻습니다. </p>",
+    "description": "<p><strong>발동 조건</strong> 마법사 살해자가 주문의 대상이 됩니다.</p><hr /><p><strong>효과</strong> 마법사 살해자는 발동시킨 주문에 대해 AC와 내성 굴림에 +2 상황 보너스를 받습니다.</p>",
     "src": "L1"
    },
    "fist": {
@@ -8478,17 +8478,17 @@
     "src": "strike"
    },
    "shift-energy-runes": {
-    "name": "Shift Energy Runes",
-    "description": "<p><strong>Frequency</strong> 1시간에 한 번</p><hr /><p><strong>Effect</strong> 마법사 살해자는 갑옷에 새겨진 룬의 마법 대책을 변경합니다. 자신이 선택한 에너지 유형(산, 냉기, 전기, 불, 힘, 음파, 생명력, 공허)에 대한 저항력을 변경합니다.",
+    "name": "에너지 룬 바꾸기",
+    "description": "<p><strong>빈도</strong> 시간당 한 번</p><hr /><p><strong>효과</strong> 마법사 살해자가 갑옷 룬에 깃든 마법 대항책을 조정합니다. 저항하는 에너지 종류를 원하는 것으로 바꿉니다(산성, 냉기, 전기, 화염, 역장, 음파, 활력, 공허 가운데 하나).</p>",
     "src": "L1"
    },
    "spell-interception": {
-    "name": "주문 차단",
-    "description": "<p><strong>트리거</strong> 마법사 살해자의 10피트 이내의 생물이 주문을 시전합니다. </p><hr /><p><strong>효과</strong> 마법사 살해자는 트리거한 생물에게 근접 공격 또는 던지는 단검 공격을 합니다. 명중하면 주문이 중단됩니다.",
+    "name": "주문 가로채기",
+    "description": "<p><strong>발동 조건</strong> 마법사 살해자에게서 10피트 안에 있는 크리처가 주문을 시전합니다.</p><hr /><p><strong>효과</strong> 마법사 살해자가 발동시킨 크리처에게 근접 타격이나 단검 투척 타격을 합니다. 명중하면 주문이 끊깁니다.</p>",
     "src": "L1"
    },
    "magical-static": {
-    "name": "마법의 정전기",
+    "name": "마법 잡음",
     "description": "<p>마법사 살해자의 공격은 지난 라운드에 주문을 시전(또는 시전 시도)한 생물에게 1d8의 추가 정신 피해를 입히고, 치명타를 맞으면 해당 생물은 1분 동안 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 1} 상태가 됩니다.",
     "src": "L1"
    }
@@ -8538,8 +8538,8 @@
     "src": "manual"
    },
    "focused-thinker": {
-    "name": "집중된 사상가",
-    "description": "<p>숙련자는 지식과 지혜를 모으기 위해 집중합니다. 집중하는 동안, 지식 회상 판정에 +2의 상태 보너스를 받지만, 지각에 -2의 페널티를 받습니다. 이 집중 상태는 해제할 수 있습니다.",
+    "name": "집중해서 생각하기",
+    "description": "<p>숙련자가 정신을 집중해 지식과 지혜를 끌어모읍니다. 집중하는 동안 @link[actions.recall-knowledge]{지식 회상} 판정에 +2 상태 보너스를 받지만 지각에 -2 페널티를 받습니다. 이 집중 상태는 해제할 수 있습니다.</p>",
     "src": "L1"
    },
    "writing-set": {
@@ -8593,7 +8593,7 @@
     "src": "equip"
    },
    "noble-s-ally": {
-    "name": "귀족의 동맹",
+    "name": "귀족의 벗",
     "description": "<p>스파이는 신뢰할 수 있는 동맹으로 보일 수 있는 위치를 차지하여, 그 궁정의 귀족들 사이에서 [[/act gather-information options=nobles-ally]] 또는 [[/act make-an-impression options=nobles-ally]]에 +2의 상황 보너스를 얻습니다.",
     "src": "L1"
    },
@@ -8613,7 +8613,7 @@
     "src": "equip"
    },
    "hidden-blade": {
-    "name": "숨겨진 칼",
+    "name": "숨긴 칼날",
     "description": "<p><strong>빈도</strong> 라운드당 1회</p>\n<hr />\n<p><strong>효과</strong> 스파이는 무기를 꺼내서 공격합니다. 공격의 대상은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태입니다.",
     "src": "L1"
    },
@@ -8648,7 +8648,7 @@
     "src": "equip"
    },
    "shock-and-awe": {
-    "name": "충격과 공포",
+    "name": "충격과 경외",
     "description": "<p><strong>트리거</strong> 홉고블린 선봉대가 연금술 수류탄 공격으로 생물에게 치명타를 입힙니다. </p><hr /><p><strong>효과</strong> 홉고블린 선봉대는 그 생물을 눈으로만 [[/act 사기를 저하]] 시키려고 시도합니다. 트리거링 공격으로 대상 생물의 체력이 0이 되면, 홉고블린 선봉대는 대신 30피트 내의 모든 적을 사기 저하시키려고 시도할 수 있습니다. 한 번 굴림하고 그 결과를 각 대상의 의지 DC와 비교합니다.",
     "src": "L1"
    },
@@ -8713,7 +8713,7 @@
     "src": "equip"
    },
    "leader-of-the-pack": {
-    "name": "Leader of the Pack",
+    "name": "무리의 우두머리",
     "description": "<p>사냥감 관리자는 자신의 지역을 순찰하기 위해 환경에 적합한 작은 개 무리나 다른 무리 동물에 의존합니다. 적대적인 동물에 인접한 생물은 사냥감 관리자에게 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비}로 간주됩니다. </p>",
     "src": "L1"
    },
@@ -8774,7 +8774,7 @@
    },
    "champion-s-courage": {
     "name": "챔피언의 용기",
-    "description": "<p>챔피언이 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{공포} 상태가 되면 조건 값을 1 감소시킵니다 (최소 0까지).</p>",
+    "description": "<p>챔피언은 @link[conditions.frightened]{공포} 상태가 될 때 그 수치를 1 줄입니다(최소 0).</p>",
     "src": "L1"
    },
    "liberating-step": {
@@ -8798,12 +8798,12 @@
     "src": "spell"
    },
    "smite": {
-    "name": "타격",
+    "name": "징벌",
     "description": "<p>챔피언은 볼 수 있는 적 중 하나를 선택합니다. 그 적에 대한 공격은 피해에 +4의 상태 보너스를 받으며, 대상이 부정한 경우 +8을 받습니다. 이 효과는 챔피언의 다음 턴이 시작될 때까지 지속되지만, 대상이 챔피언이나 그 아군에게 적대적인 행동을 하면 대상의 다음 턴이 끝날 때까지 지속 시간이 연장됩니다 (대상은 다음 라운드에도 적대적인 행동을 계속하면 이 효과가 무한정 연장될 수 있습니다).",
     "src": "L1"
    },
    "champion-s-aura": {
-    "name": "챔피언의 오라",
+    "name": "챔피언 오라",
     "description": "<p>15 피트.</p>\n<p>Shelyn의 아우라 내에 있는 모든 추종자는 챔피언이 Shelyn의 챔피언임을 알고 있습니다. 챔피언의 턴이 끝날 때, 오라 내의 모든 동맹은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{공포} 값을 1씩 감소시킵니다. 오라 효과는 집중 특성을 가진 단일 행동으로 억제되거나 재개될 수 있으며, 챔피언이 @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{의식 상실} 상태가 되면 종료됩니다. </p>",
     "src": "L1"
    }
@@ -8868,7 +8868,7 @@
     "src": "equip"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>중형 이하, 갑옷으로 덮인 주먹, @Check[reflex|dc:33|basic]</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
@@ -8968,13 +8968,13 @@
     "src": "cast"
    },
    "counter-escape": {
-    "name": "탈출 차단",
-    "description": "<p><strong>트리거</strong> @UUID[Compendium.pf2e.actionspf2e.Item.aBQ8ajvEBByv45yz]{마법을 사용합니다} 전송 특성을 가진, 또는 반응으로</p><hr /><p><strong>효과</strong> 감시 마법사는 트리거 생물의 주문과 같은 랭크 이상의 주문 슬롯을 소모하고 트리거 주문을 무효화하려고 시도합니다 (무효화 수정자 +11).</p>",
+    "name": "도주 차단",
+    "description": "<p><strong>발동 조건</strong> 크리처가 순간이동 특성이 있는 주문을 시전하거나 반응으로 주문을 시전합니다.</p><hr /><p><strong>효과</strong> 경비 마법사가 발동시킨 크리처의 주문과 랭크가 같거나 더 높은 주문 슬롯을 소모하고, 발동시킨 주문을 상쇄하려 합니다(상쇄 수정치 +11).</p>",
     "src": "L1"
    },
    "eldritch-arms": {
-    "name": "엘드리치 무기",
-    "description": "<p>10분 동안의 짧은 의식을 통해, 감시 마법사는 자신의 마법을 집중할 수 있는 무기 하나 또는 비무장 공격을 선택합니다. 감시 마법사가 해당 무기로 가하는 공격은 마법이며, 1d6의 추가 역장 피해를 입힙니다.",
+    "name": "비술의 무기",
+    "description": "<p>경비 마법사가 10분이 걸리는 짧은 의식을 치러, 마법을 집중할 무기나 비무장 공격 하나를 고릅니다. 그 무기로 하는 타격은 마법적이며 역장 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "slow": {
@@ -9033,13 +9033,13 @@
     "src": "equip"
    },
    "arcane-watch": {
-    "name": "아케인 워치",
-    "description": "<p>워치메이지(Watchmage)는 ‘마법 탐지(Detect Magic)’ 탐색 활동을 수행할 때 @UUID[Compendium.pf2e.actionspf2e.Item.EwgTZBWsc8qKaViP]{조사(Investigate)} 또는 @UUID[Compendium.pf2e.actionspf2e.Item.TiNDYUGlMmxzxBYU]{검색(Search)}를 사용할 수 있습니다.</p>",
+    "name": "비전 경계",
+    "description": "<p>경비 마법사는 @link[actions.detect-magic]{마법 탐지} 탐험 활동을 하면서 @link[actions.investigate]{조사}나 @link[actions.search]{수색}도 할 수 있습니다.</p>",
     "src": "L1"
    },
    "spellbound-strike": {
-    "name": "주문 공격",
-    "description": "<p><strong>요건</strong> 감시 마법사는 엘드리치 무기로 선택한 무기를 휘두르고 있습니다. </p><hr /><p><strong>효과</strong> 감시 마법사는 1~2 행동으로 시전하는 주문을 시전하여 그 주문을 무기에 부여합니다. 감시 마법사는 필요한 무기로 공격합니다. 이는 감시 마법사의 다중 공격 페널티에 대해 두 번의 공격으로 간주됩니다. 타격 시 대상은 해당 마법에 영향을 받지만, 마법이 허용하는 일반 방어는 적용됩니다.</p>\n<p>마법이 대상 지정형인 경우, 타격받은 생물만 대상이 됩니다. 마법이 영역형인 경우, 대상은 해당 영역 내에 있어야 합니다. 버스트는 대상이 중형 이하인 경우 대상의 칸 모서리를 중심으로, 대상이 대형 이상인 경우 생물체의 중심에 가장 가까운 칸 모서리를 중심으로 발생합니다. 원뿔이나 선은 감시 마법사가 선택한 대상에 인접한 칸에서 방출됩니다.",
+    "name": "주문이 깃든 타격",
+    "description": "<p><strong>요구 사항</strong> 경비 마법사가 비술의 무기로 고른 무기를 들고 있어야 합니다.</p><hr /><p><strong>효과</strong> 경비 마법사가 시전에 행동 1개나 2개가 드는 주문을 시전해 그 주문을 무기에 불어넣고, 요구 사항의 무기로 타격을 합니다. 다중 공격 페널티를 계산할 때 공격 두 번으로 칩니다. 명중하면 대상은 주문의 영향도 받지만, 그 주문에 대해 평소에 할 수 있는 방어는 그대로 할 수 있습니다.</p>\n<p>대상을 정하는 주문이면 타격에 맞은 크리처만 대상으로 삼습니다. 범위가 있는 주문이면 대상이 그 범위 안에 있어야 합니다. 폭발의 중심은 대상이 중형 이하면 대상이 있는 칸의 한 모서리, 대형 이상이면 크리처의 중심에 가장 가까운 칸의 모서리입니다. 원뿔이나 직선은 대상과 인접한 칸 가운데 경비 마법사가 고른 칸에서 뻗어 나갑니다.</p>",
     "src": "L1"
    },
    "see-the-unseen": {
@@ -9263,8 +9263,8 @@
     "src": "spell"
    },
    "third-contingent-sequencer": {
-    "name": "제3차 조건부 시퀀서",
-    "description": "<p><strong>발동 빈도</strong> 하루에 한 번</p>\n<p><strong>트리거</strong> 생물이 엘드리치 에메리트에게 영향을 미치는 공격을 하거나 주문을 사용하거나 능력을 사용합니다</p><hr /><p><strong>효과</strong> 복잡한 주문 작업의 걸작이 즉시 형태를 갖추며, @UUID[Compendium.pf2e.spells-srd.Item.YrzBLPLd3r9m6t1p]{Fire Shield}, @UUID[Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi]{Mislead}, 그리고 @UUID[Compendium.pf2e.spells-srd.Item.2BV2yYPfVJ5zirZt]{산맥의 저항력}을 엘드리치 에메리트에게 각각 8랭크 마법 주문으로 발동합니다.</p>",
+    "name": "세 번째 조건부 연속 주문",
+    "description": "<p><strong>빈도</strong> 하루에 한 번</p>\n<p><strong>발동 조건</strong> 크리처가 엘드리치 명예교수를 공격하거나, 명예교수에게 영향을 줄 주문이나 능력을 씁니다.</p><hr /><p><strong>효과</strong> 복잡한 주문술의 걸작이 순식간에 짜여, 엘드리치 명예교수에게 @link[spells.fire-shield]{화염 방패}, @link[spells.mislead]{유인 환영}, @link[spells.mountain-resilience]{산의 강인함}을 각각 8랭크 비전 주문으로 시전합니다.</p>",
     "src": "L1"
    },
    "telekinetic-hand": {
@@ -9293,12 +9293,12 @@
     "src": "spell"
    },
    "steady-spellcasting": {
-    "name": "꾸준한 주문 시전",
-    "description": "<p>반응이 엘드리치 명예의 주문 시전 행동을 방해할 경우, 엘드리치 명예는 @Check[flat|dc:15]를 시도합니다. 성공하면 행동은 방해받지 않습니다.",
+    "name": "흔들림 없는 주문시전",
+    "description": "<p>반응이 엘드리치 명예교수의 주문시전 행동을 방해하려 하면 엘드리치 명예교수는 DC 15 플랫 판정을 합니다. 성공하면 행동이 방해받지 않습니다.</p>",
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -9323,13 +9323,13 @@
     "src": "strike"
    },
    "counterspell": {
-    "name": "반주문",
-    "description": "<p><strong>트리거</strong> 엘드리치 은퇴자가 준비한 주문을 생물이 사용합니다.</p><hr /><p><strong>효과</strong> 은퇴자는 준비한 주문을 소모하여 트리거된 생물의 해당 주문 사용을 차단합니다. 은퇴자는 트리거된 주문을 사용한 것처럼 주문 슬롯을 잃습니다. 은퇴자는 이후 트리거된 주문을 차단하려고 시도합니다.</p>",
+    "name": "주문 맞받아치기",
+    "description": "<p><strong>발동 조건</strong> 크리처가 엘드리치 명예교수가 준비해 둔 주문을 시전합니다.</p><hr /><p><strong>효과</strong> 명예교수가 준비 주문을 소모해, 이 반응을 유발한 크리처가 시전하는 같은 주문을 맞받아칩니다. 그 주문을 시전한 것처럼 주문 슬롯을 잃고, 그 주문을 상쇄하려 합니다.</p>",
     "src": "L1"
    },
    "didactic-arcanism": {
-    "name": "교훈적인 비전",
-    "description": "<p><span class=\"action-glyph\">1</span> ~ <span class=\"action-glyph\">3</span></p>\n<p><strong>요건</strong> 엘드리치 명예는 이전 라운드에서 7랭크 이하의 주문을 시전하는 생물을 보았으며, 그 주문은 1~3회의 행동으로 시전되고 그 주문은 비전 주문 목록에 있습니다. </p><hr /><p><strong>효과</strong> 엘드리치 명예는 30년 전에 그 주문을 마스터했으며, 진정한 마스터가 어떻게 하는지 기꺼이 보여줍니다. 명예는 동일한 주문을 시전하지만, 8랭크으로 강화합니다. 교훈적인 비전술은 원래 주문이 시전하는 데 필요한 행동 수와 동일한 수의 행동을 사용합니다.",
+    "name": "가르치는 비전술",
+    "description": "<p><span class=\"action-glyph\">1</span>에서 <span class=\"action-glyph\">3</span>까지</p>\n<p><strong>요구 사항</strong> 엘드리치 명예교수가 지난 라운드 동안 크리처가 7랭크 이하의 주문을 시전하는 모습을 보았어야 합니다. 그 주문은 시전에 행동 1~3개가 들고 비전 주문 목록에 있어야 합니다.</p><hr /><p><strong>효과</strong> 엘드리치 명예교수는 그 주문을 30년 전에 통달했으며, 진짜 대가는 어떻게 하는지 기꺼이 보여 줍니다. 명예교수가 같은 주문을 8랭크로 고양하여 시전합니다. 가르치는 비전술에는 원래 주문의 시전에 든 것과 같은 수의 행동이 듭니다.</p>",
     "src": "L1"
    },
    "staff-of-fire-major": {
@@ -9433,7 +9433,7 @@
     "src": "strike"
    },
    "sudden-charge": {
-    "name": "갑작스런 돌격",
+    "name": "급습 돌격",
     "description": "<p><strong>발동 빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 드워프 장군은 두 번 전진합니다. 적어도 한 명의 적의 근접 공격 범위 내에서 이동을 끝낸 경우, 그 적에게 근접 공격을 할 수 있습니다.",
     "src": "L1"
    },
@@ -9448,7 +9448,7 @@
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응형 공격",
+    "name": "반응 타격",
     "description": "<p>드워프 장군은 각 턴의 시작에 반응형 공격에만 사용할 수 있는 추가 반응을 얻습니다. </p>\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -9524,12 +9524,12 @@
   "items": {
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 36 (3 세그먼트), 18 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 36(3구획), 18(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "untrained-rabble": {
@@ -9688,7 +9688,7 @@
   "speeds": null,
   "items": {
    "warden-s-protection": {
-    "name": "워든의 보호",
+    "name": "파수꾼의 수호",
     "description": "<p>워든은 자신이 보호하는 영토에 침입한 모든 생물에게 추가 1d8의 피해를 입힙니다.",
     "src": "L1"
    },
@@ -10008,7 +10008,7 @@
   "speeds": null,
   "items": {
    "4-to-sense-motive": {
-    "name": "감정 파악에 +4",
+    "name": "의도 감지에 +4 보너스",
     "description": null,
     "src": "L1"
    },
@@ -10099,7 +10099,7 @@
    },
    "fireworks-barrage": {
     "name": "불꽃놀이 폭격",
-    "description": "<p><strong>요건</strong> 고블린 쓰레기꾼이 손이 자유롭습니다. </p><hr /><p><strong>효과</strong> 고블린 쓰레기꾼은 불꽃놀이를 한 묶음 꺼내 60피트 이내의 지점을 향해 발사합니다. 불꽃놀이는 폭발하여 @Damage[1d10[fire],1d10[sonic]|options:area-damage]의 피해를 입습니다. 이 영역에 있는 모든 생물은 @Check[reflex|dc:21|options:area-effect,damaging-effect] 내성 굴림을 시도해야 합니다. </p><hr /><p><strong>대성공</strong> 생물은 영향을 받지 않습니다. 고블린 청소부는 그 이유가 발밑에 불꽃놀이가 떨어졌기 때문이라는 것을 깨닫고, 불꽃이 얼굴에서 폭발하면서 @Damage[2[fire]]의 피해를 입습니다.</p>\n<p><strong>실패</strong> 생물은 전체 피해를 받고 1 라운드 동안 @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{눈부심} 및 @UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{귀가 먼} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 생물은 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1} 상태가 됩니다. </p>",
+    "description": "<p><strong>요건</strong> 고블린 쓰레기꾼이 손이 자유롭습니다. </p><hr /><p><strong>효과</strong> 고블린 쓰레기꾼은 불꽃놀이를 한 묶음 꺼내 60피트 이내의 지점을 향해 발사합니다. 불꽃놀이는 폭발하여 @Damage[1d10[fire],1d10[sonic]|options:area-damage]의 피해를 받습니다. 이 영역에 있는 모든 생물은 @Check[reflex|dc:21|options:area-effect,damaging-effect] 내성 굴림을 시도해야 합니다. </p><hr /><p><strong>대성공</strong> 생물은 영향을 받지 않습니다. 고블린 청소부는 그 이유가 발밑에 불꽃놀이가 떨어졌기 때문이라는 것을 깨닫고, 불꽃이 얼굴에서 폭발하면서 @Damage[2[fire]]의 피해를 받습니다.</p>\n<p><strong>실패</strong> 생물은 전체 피해를 받고 1 라운드 동안 @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{눈부심} 및 @UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{귀가 먼} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 생물은 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1} 상태가 됩니다. </p>",
     "src": "L1"
    },
    "jaws": {
@@ -10203,7 +10203,7 @@
     "src": "spell"
    },
    "overwhelming-energy": {
-    "name": "압도적인 에너지",
+    "name": "압도하는 기운",
     "description": "<p>월드 엔더가 다음 행동으로 주문을 시전하는 경우, 그 주문은 에너지 피해에 대한 20의 저항을 무시합니다. 이는 지속 피해와 주문의 지속적인 효과로 인한 피해를 포함한 주문의 모든 피해에 적용됩니다. 생물의 면역은 영향을 받지 않습니다.",
     "src": "L1"
    },
@@ -10258,7 +10258,7 @@
     "src": "spell"
    },
    "unyielding-purpose": {
-    "name": "불굴의 의지",
+    "name": "굽히지 않는 목적",
     "description": "<p><strong>트리거</strong> 세계 종말자가 HP 0으로 감소됩니다</p>\n<p><strong>요구 조건</strong> 세계 종말자가 화산 폭발 마법을 남아 있습니다</p><hr /><p><strong>효과</strong> 세계 종말자는 파괴적인 꿈을 실현하지 못하게 거부하며, 1 HP로 안정화되어 @UUID[Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv]{화산 폭발}을 자신 중심으로 발동합니다. 그들은 폭발에 의해 불타 죽습니다.</p>",
     "src": "L1"
    },
@@ -10328,7 +10328,7 @@
     "src": "L1"
    },
    "hurl-javelins": {
-    "name": "창을 던지다",
+    "name": "투창 던지기",
     "description": "<p>부대원들이 창을 일제히 던집니다. 부대에서 30피트 이내의 @Template[burst|distance:10] 내에 있는 모든 생물은 @Damage[(2d6+5)[piercing]|options:area-damage]의 피해를 받고 @Check[reflex|dc:21|basic|options:area-effect] 내성 굴림을 합니다. 파란스 형성이 2개 이하의 세그먼트로 줄어들면 이 영역은 @Template[burst|distance:5]로 축소됩니다.</p>",
     "src": "L1"
    },
@@ -10339,7 +10339,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "warfare-lore": {
@@ -10349,7 +10349,7 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 66 (3 세그먼트), 33 (2 세그먼트)</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 66(3구획), 33(2구획)</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    }
   }
@@ -10423,8 +10423,8 @@
     "src": "lore"
    },
    "swig": {
-    "name": "Swig",
-    "description": "<p>선원 도크핸드는 @UUID[Compendium.pf2e.equipment-srd.Item.UMAXLDpI6YLSfYX1]{알코올} 병을 뽑거나 근처에 있는 무인 알코올 병을 집어 들고, 그 전체를 마십니다. 1분 동안, 부두 노동자는 근접 피해 굴림과 공포에 대한 내성 굴림에 +2 아이템 보너스를 얻지만, @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다. </p>",
+    "name": "들이켜기",
+    "description": "<p>부두 일꾼이 상호작용을 해서 알코올 한 병을 꺼내거나 근처에 놓인 임자 없는 술병을 집어 들고 통째로 들이켭니다. 1분 동안 부두 일꾼은 근접 피해 굴림과 공포에 대한 내성 굴림에 +2 아이템 보너스를 얻지만 @link[conditions.off-guard]{무방비} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "bottle": {
@@ -10443,8 +10443,8 @@
     "src": "manual"
    },
    "heft-crate": {
-    "name": "무거운 상자",
-    "description": "<p><strong>요구 조건</strong> 도크 노동자가 상자 옆에 있습니다</p><hr /><p><strong>효과</strong> 도크 노동자가 상자를 들어 올려 최대 15피트까지 던집니다. 상자가 땅에 떨어지면 @Template[burst|distance:5] 범위 내에서 폭발합니다. 이 영역에 있는 모든 생물은 @Damage[2d6[bludgeoning]|options:area-damage]의 피해를 받고, @Check[reflex|dc:13|basic|options:area-effect] 내성을 판정해야 합니다. 이 영역은 정리될 때까지 어려운 지형이 됩니다.",
+    "name": "나무 상자 던지기",
+    "description": "<p><strong>요구 사항</strong> 부두 일꾼이 나무 상자와 인접해 있어야 합니다.</p><hr /><p><strong>효과</strong> 부두 일꾼이 나무 상자를 들어 최대 15피트까지 내던집니다. 떨어진 상자는 5피트 폭발로 부서져 터집니다. 구역 안의 크리처마다 2d6 타격 피해를 받으며(DC 13 기본 반사 내성), 구역은 치울 때까지 어려운 지형이 됩니다.</p>",
     "src": "L1"
    },
    "alcohol": {
@@ -10463,17 +10463,17 @@
   "speeds": null,
   "items": {
    "stampeding-shove": {
-    "name": "돌진 밀기",
+    "name": "짓밟고 밀어내기",
     "description": "<p>다리 부러뜨리는 자 [[/act shove options=stampeding-shove]]{밀기} 생물을 밀고, 대상이 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}인 경우 운동 판정에 +2의 상황 보너스를 얻습니다. 밀기가 성공하면, 대상은 @Damage[2d10[bludgeoning]]의 피해를 받습니다 (대성공 시 피해는 두 배로 증가합니다).</p>",
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응성 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
    "break-legs": {
-    "name": "다리를 부러뜨려라!",
+    "name": "다리를 분질러!",
     "description": "<p>레그브레이커는 인접한 생물에게 망치 공격을 합니다. 타격이 적중하면, 그 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 상태가 되고 1분 동안 @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} 상태가 됩니다. 이 둔함 상태가 지속되는 동안, 이 생물은 속도가 -5 피트 감소하고 레그브레이커의 공격에 대해 약점 5를 받습니다.",
     "src": "L1"
    },
@@ -10493,7 +10493,7 @@
     "src": "equip"
    },
    "rushing-strike": {
-    "name": "돌진 공격",
+    "name": "달려들어 타격",
     "description": "<p>레그브레이커는 두 번의 보폭으로 달립니다. 적의 근접 공격 범위 내에서 이동을 끝낸 경우, 그 적에게 근접 공격을 할 수 있습니다.",
     "src": "L1"
    }
@@ -10538,7 +10538,7 @@
     "src": "equip"
    },
    "forest-passage": {
-    "name": "숲의 통로",
+    "name": "숲길 걷기",
     "description": "<p>정찰병은 관목, 덩굴, 잡초 등으로 인한 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    }
@@ -10568,7 +10568,7 @@
     "src": "spell"
    },
    "steady-spellcasting": {
-    "name": "꾸준한 주문 시전",
+    "name": "흔들림 없는 주문시전",
     "description": "<p>반응이 인도주의적인 은둔자의 주문 시전 행동을 방해할 경우, 은둔자는 @Check[flat|dc:15]를 시도합니다. 성공하면, 행동은 방해받지 않습니다.",
     "src": "L1"
    },
@@ -10739,7 +10739,7 @@
    },
    "vehicle-block": {
     "name": "차량 차단",
-    "description": "<p><strong>요건</strong> 운전자가 차량을 운전하고 있습니다</p>\n<p><strong>트리거</strong> 운전자가 반사 내성이 필요한 공격이나 피해 효과로 피해를 입을 것입니다</p><hr /><p><strong>효과</strong> 빠른 조향으로 운전자는 차량의 대부분을 자신과 문제 사이로 이동시켜 운전자가 아닌 차량이 피해를 받도록 합니다.",
+    "description": "<p><strong>요건</strong> 운전자가 차량을 운전하고 있습니다</p>\n<p><strong>트리거</strong> 운전자가 반사 내성이 필요한 공격이나 피해 효과로 피해를 받을 것입니다</p><hr /><p><strong>효과</strong> 빠른 조향으로 운전자는 차량의 대부분을 자신과 문제 사이로 이동시켜 운전자가 아닌 차량이 피해를 받도록 합니다.",
     "src": "L1"
    },
    "piloting-lore": {
@@ -10838,7 +10838,7 @@
     "src": "L1"
    },
    "forest-walker": {
-    "name": "숲의 행자",
+    "name": "숲길을 걷는 자",
     "description": "<p>사냥꾼은 숲 환경에서 어려운 지형의 영향을 무시합니다.</p>",
     "src": "L1"
    }
@@ -10853,7 +10853,7 @@
   "speeds": null,
   "items": {
    "pike-and-strike": {
-    "name": "파이크와 공격",
+    "name": "파이크로 찌르고 치기",
     "description": "<p>보선장은 해군 파이크로 공격합니다. </p>\n<p>이 공격이 적중하면, 보선장은 파이크의 도달 범위 내에서 대상을 5피트 이동시키거나, 주먹 공격을 할 수 있으며, 주먹 공격을 할 때까지 다중 공격 페널티는 증가하지 않습니다. </p>",
     "src": "L1"
    },
@@ -10883,8 +10883,8 @@
     "src": "manual"
    },
    "bosun-s-command": {
-    "name": "보선장의 명령",
-    "description": "<p><strong>사용 빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 보선장은 아군에게 공격하거나 위치를 잡으라고 명령합니다. 동료의 다음 턴이 끝날 때까지, 동료는 보선장이 선택한 +2의 명중 굴림 보너스 또는 +10피트의 속도 보너스를 얻습니다.",
+    "name": "갑판장의 명령",
+    "description": "<p><strong>빈도</strong> 라운드당 한 번</p><hr /><p><strong>효과</strong> 갑판장이 아군에게 공격하거나 자리를 잡으라고 명령합니다. 그 아군은 자신의 다음 턴이 끝날 때까지 명중 굴림에 +2 상태 보너스나 모든 속도에 +10피트 상태 보너스 가운데 갑판장이 고른 하나를 받습니다.</p>\n<p>Effect: Bosun's Command</p>",
     "src": "L1"
    }
   }
@@ -11038,8 +11038,8 @@
     "src": "spell"
    },
    "reject-myth": {
-    "name": "신화 거부",
-    "description": "<p><strong>트리거</strong> 30 피트 이내의 생물이 행운 또는 불행 특성을 가진 주문을 시전하거나 능력을 사용합니다. </p><hr /><p><strong>효과</strong> 천문학자의 그러한 환상을 거부하는 마음이 창조됩니다. 천문학자는 [[/r 1d20+9 #Counteract]]{+9}의 무효화 수정자와 1의 무효화 랭크으로 무효화 효과를 무효화하려고 시도합니다.",
+    "name": "신화 부정",
+    "description": "<p><strong>발동 조건</strong> 30피트 안의 크리처가 행운이나 불운 특성이 있는 주문을 시전하거나 그런 능력을 씁니다.</p><hr /><p><strong>효과</strong> 그런 허황된 것을 부정하는 천문학자의 신념이 힘으로 나타납니다. 천문학자는 상쇄 수정치 +9, 상쇄 랭크 1로 이 반응을 유발한 효과를 상쇄하려 합니다.</p>",
     "src": "L1"
    },
    "read-aura": {
@@ -11048,8 +11048,8 @@
     "src": "spell"
    },
    "living-sextant": {
-    "name": "살아있는 육분의",
-    "description": "<p>천문학자가 밤하늘을 볼 수 있다면, 그들은 [[/act sense-direction skill=astronomy-lore]]{방향 감지}를 천문학 지식을 사용하여 사용할 수 있습니다.</p>",
+    "name": "살아 있는 육분의",
+    "description": "<p>밤하늘을 볼 수 있으면, 천문학자는 천문학 지식으로 방향 감지를 할 수 있습니다.</p>",
     "src": "L1"
    },
    "astrolabe": {
@@ -11098,7 +11098,7 @@
     "src": "lore"
    },
    "reactive-strike": {
-    "name": "반격 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -11123,7 +11123,7 @@
     "src": "strike"
    },
    "nimble-dodge": {
-    "name": "민첩한 회피",
+    "name": "날렵한 회피",
     "description": "<p><strong>트리거</strong> 텀블위드 레시 쿠리어는 자신이 볼 수 있는 공격자의 공격을 받습니다.",
     "src": "L1"
    },
@@ -11158,7 +11158,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>텀블위드 레시 쿠리어는 작은 텀블위드로 변신합니다. 이 능력은 @UUID[Compendium.pf2e.spells-srd.Item.dileJ0Yxqg76LMvu]{One with Plants}의 효과를 사용합니다. 또한 레시가 형태 변경 능력을 사용할 때, 탐험 모드 중 이동을 위해 속도 10피트를 유지합니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    }
@@ -11213,7 +11213,7 @@
     "src": "equip"
    },
    "hazard-spotter": {
-    "name": "위험 감지기",
+    "name": "위험 간파",
     "description": "<p>무덤 약탈자가 @UUID[Compendium.pf2e.actionspf2e.Item.TiNDYUGlMmxzxBYU]{검색 중}이 아니더라도, 일반적으로 검색이 필요한 함정을 찾기 위해 판정을 받습니다.",
     "src": "L1"
    }
@@ -11238,7 +11238,7 @@
     "src": "equip"
    },
    "flurry-of-blows": {
-    "name": "연속 타격",
+    "name": "몰아치는 타격",
     "description": "<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 블랙 벨트는 두 번의 주먹 공격을 합니다. 두 공격이 모두 같은 생물에게 적중하면, 저항 및 약점에 대한 피해는 합산됩니다.",
     "src": "L1"
    },
@@ -11269,7 +11269,7 @@
    },
    "powerful-fists": {
     "name": "강력한 주먹",
-    "description": "<p>검은 벨트의 주먹 공격은 치명적인 공격을 할 때 페널티를 받지 않으며, 주먹 공격은 차가운 철과 은으로 취급됩니다.",
+    "description": "<p>검은 벨트의 주먹 공격은 치명적인 공격을 할 때 페널티를 받지 않으며, 주먹 공격은 냉철과 은으로 취급됩니다.",
     "src": "L1"
    },
    "bands-of-force": {
@@ -11323,7 +11323,7 @@
     "src": "L1"
    },
    "underwater-awareness": {
-    "name": "수중 인식",
+    "name": "물속 감지",
     "description": "<p><strong>트리거</strong> 적의 공격이 수중에 있는 다이버를 공격합니다. </p><hr /><p><strong>효과</strong> 다이버는 물속에서 적의 움직임을 감지하고 제 시간에 뒤로 물러납니다. 다이버는 트리거 공격에 대해 AC에 +2의 상황 보너스를 얻습니다. </p>",
     "src": "L1"
    },
@@ -11333,7 +11333,7 @@
     "src": "L1"
    },
    "dive": {
-    "name": "다이빙",
+    "name": "잠수",
     "description": "<p>잠수사는 수영 속도의 두 배까지 아래로 이동합니다.</p>",
     "src": "L1"
    },
@@ -11958,7 +11958,7 @@
     "src": "equip"
    },
    "dual-disarm": {
-    "name": "이중 무장 해제",
+    "name": "양손 무장 해제",
     "description": "<p>선장은 레이피어와 메인 가우치로 두 번의 공격을 합니다 (순서는 상관없습니다). 두 공격이 모두 적중하면 선장은 대상의 무기를 @UUID[Compendium.pf2e.actionspf2e.Item.Dt6B1slsBy8ipJu9]{Disarm} 할 수 있습니다. </p>\n<p>다중 공격 페널티는 모든 공격이 끝난 후에만 증가합니다. </p>",
     "src": "L1"
    },
@@ -11974,7 +11974,7 @@
    },
    "bravery": {
     "name": "용기",
-    "description": "<p>선장이 공포 효과에 대한 의지 내성 굴림에 성공하면, 대신 대성공을 얻습니다. 또한, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태를 획득할 때마다 그 값이 1 감소합니다.",
+    "description": "<p>선장이 공포 효과에 대한 의지 내성에 성공하면 대신 대성공으로 칩니다. 또한 @link[conditions.frightened]{공포} 상태가 될 때마다 그 수치를 1 줄입니다.</p>",
     "src": "L1"
    },
    "bolts": {
@@ -11988,8 +11988,8 @@
     "src": "equip"
    },
    "no-quarter": {
-    "name": "No Quarter!",
-    "description": "<p>선장은 선원들에게 자비 없이 싸우라고 명령합니다. 선장으로부터 20 피트 이내의 동급 이하의 모든 아군 생물들은 선장의 다음 턴이 끝날 때까지 명중 굴림과 피해 굴림에 +1의 상태 보너스를 받습니다.",
+    "name": "자비는 없다!",
+    "description": "<p>선장이 선원들에게 자비 없이 싸우라고 명령합니다. 선장에게서 20피트 안에 있는, 레벨이 같거나 낮은 모든 동료 크리처는 선장의 다음 턴이 끝날 때까지 명중 굴림과 피해 굴림에 +1 상태 보너스를 받습니다.</p>\n<p>Effect: No Quarter!</p>",
     "src": "L1"
    },
    "leather-armor": {
@@ -12048,7 +12048,7 @@
     "src": "equip"
    },
    "forest-passage": {
-    "name": "숲의 통로",
+    "name": "숲길 걷기",
     "description": "<p>악마 수호자는 관목, 덩굴, 잡초 등으로 인한 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    }
@@ -12138,7 +12138,7 @@
     "src": "lore"
    },
    "nerves-of-steel": {
-    "name": "강철 같은 신경",
+    "name": "강철 같은 배짱",
     "description": "<p>경비병이 공포 효과에 성공하면, 대신 대성공을 얻습니다.",
     "src": "L1"
    },
@@ -12148,7 +12148,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응적 공격",
+    "name": "반응 타격",
     "description": "<p>경비병은 공격 대신 무장 해제를 할 수 있습니다.",
     "src": "L1"
    },
@@ -12239,12 +12239,12 @@
   "items": {
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 더 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 선택한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 50 (3 세그먼트), 25 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 50(3구획), 25(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "irrational": {
@@ -12323,7 +12323,7 @@
     "src": "equip"
    },
    "precision-edge": {
-    "name": "정밀의 우위",
+    "name": "정밀 사냥",
     "description": "<p>현상금 사냥꾼이 한 라운드에 처음으로 사냥감을 명중시키면, 추가 1d8의 정밀 피해를 입힙니다.",
     "src": "L1"
    },
@@ -12343,12 +12343,12 @@
     "src": "equip"
    },
    "running-reload": {
-    "name": "달리면서 재장전",
+    "name": "달리며 재장전",
     "description": "<p>현상금 사냥꾼은 큰 걸음, 작은 걸음, 또는 몰래 걸음으로 이동한 다음, 상호 작용을 통해 재장전합니다.",
     "src": "L1"
    },
    "hunt-prey": {
-    "name": "사냥감 추적",
+    "name": "먹잇감 사냥",
     "description": "<p>보상금 사냥꾼은 볼 수 있고 들을 수 있는 단일 생물, 또는 추적 중이거나 정보를 수집 중인 생물을 사냥감으로 지정합니다. 현상금 사냥꾼은 @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{사냥감을 찾기 위한} 지각 판정에 +2의 상황 보너스를 받고, @UUID[Compendium.pf2e.actionspf2e.Item.EA5vuSgJfiHH7plD]{사냥감을 추적하기 위한} 생존 판정에 사냥감에 대한 @UUID[Compendium.pf2e.actionspf2e.Item.plBGdZhqq5JBl1D8]{정보 수집} 외교 판정에 +2 상황 보너스를 받습니다. 이 효과는 사냥감을 다시 사용할 때까지 지속됩니다. ",
     "src": "L1"
    },
@@ -12358,7 +12358,7 @@
     "src": "equip"
    },
    "posse-s-edge": {
-    "name": "포스의 가장자리",
+    "name": "추격대의 우세",
     "description": "<p>현상금 사냥꾼과 그 동맹들은 상대편에 사냥감의 먹이가 포함된 경우, 이니셔티브 굴림에 +1의 상황 보너스를 받습니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.m1Vd997DEVoOeaJu]{효과: 포스의 우위}</p>",
     "src": "L1"
    }
@@ -12524,7 +12524,7 @@
    },
    "ghostly-weapon": {
     "name": "유령 무기",
-    "description": "<p>대상 무기가 반투명한 유령 같은 모습이 되어, 물질적인 크리처와 물체뿐 아니라 비물질 크리처와 물체에도 영향을 줄 수 있습니다. 무기는 @link[equipment.ghost-touch] 특성 룬의 효과를 얻습니다. 곧 마법 무기가 아니었다면 마법 무기가 되고, 비물질 크리처에게 특히 잘 통하며, 물질적인 크리처도 비물질 크리처도 다룰 수 있습니다.</p>",
+    "description": "<p>대상 무기가 반투명한 유령 같은 모습이 되어, 물질적인 크리처와 물체뿐 아니라 비물질 크리처와 물체에도 영향을 줄 수 있습니다. 무기는 @link[equipment.ghost-touch] 속성 룬의 효과를 얻습니다. 곧 마법 무기가 아니었다면 마법 무기가 되고, 비물질 크리처에게 특히 잘 통하며, 물질적인 크리처도 비물질 크리처도 다룰 수 있습니다.</p>",
     "src": "spell"
    },
    "religious-text": {
@@ -12608,7 +12608,7 @@
     "src": "strike"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>호박 레시 마녀는 작은 호박으로 변신합니다. 이 능력은 @UUID[Compendium.pf2e.spells-srd.Item.dileJ0Yxqg76LMvu]{식물과의 일체감}의 효과를 사용합니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -12633,7 +12633,7 @@
     "src": "spell"
    },
    "verdant-burst": {
-    "name": "Verdant Burst",
+    "name": "푸른 폭발",
     "description": "<p>호리병 레시가 죽으면, 원초적인 에너지가 몸에서 폭발하여 @Damage[4d8[healing,vitality]|shortLabel] 체력을 @Template[type:emanation|distance:30] 내의 모든 식물 생물에게 회복시킵니다. 이 지역은 즉시 호박으로 가득 차고, 이동이 어려운 지형이 됩니다. 이 지형이 이 식물들에게 적합한 환경이 아닌 경우, 24시간 후에 시들게 됩니다.</p>",
     "src": "L1"
    },
@@ -12728,7 +12728,7 @@
   "speeds": null,
   "items": {
    "nimble-dodge": {
-    "name": "민첩한 회피",
+    "name": "날렵한 회피",
     "description": "<p><strong>트리거</strong> 화려한 도둑이 볼 수 있는 공격자가 근접 또는 원거리 공격을 합니다. </p><hr /><p><strong>효과</strong> 화려한 도둑은 트리거 공격에 대해 AC에 +2의 상황 보너스를 얻습니다. </p>",
     "src": "L1"
    },
@@ -13108,8 +13108,8 @@
     "src": "equip"
    },
    "shared-confidence": {
-    "name": "공유된 자신감",
-    "description": "<p>마녀회 지망자가 적어도 두 명의 아군과 30피트 이내의 거리에 있을 때, 그와 그의 아군은 의지 내성에 +1의 상태 보너스를 받습니다.",
+    "name": "함께하는 자신감",
+    "description": "<p>마녀회 지망생에게서 30피트 발산 안에 아군이 둘 이상 있으면, 지망생과 그 아군들은 의지 내성에 +1 상태 보너스를 받습니다.</p>\n<p>Effect: Shared Confidence</p>",
     "src": "L1"
    },
    "occult-prepared-spells": {
@@ -13138,8 +13138,8 @@
     "src": "manual"
    },
    "forge-pact": {
-    "name": "계약을 맺다",
-    "description": "<p>마녀회 지망자는 30 피트 이내의 의지가 있는 두 명 이상의 생물과 임시 마녀회를 형성하며, 이 생물들은 모두 주문을 시전할 수 있어야 합니다.</p>\n<p>임시 마녀회의 구성원은 @UUID[Compendium.pf2e.spells-srd.Item.vLA0q0WOK2YPuJs6]{매력}, @UUID[Compendium.pf2e.spells-srd.Item.J6vNvrUT3b1hx2iA]{얽히는 식물}, @UUID[Compendium.pf2e.spells-srd.Item.i35dpZFI7jZcRoBo]{Illusory Disguise}를 2랭크의 오컬트 타고난 주문으로 DC 17 또는 주문 시전 DC 중 더 높은 쪽을 사용하여 마음대로 시전할 수 있습니다. 한 생물은 한 번에 하나의 임시 마녀회에만 가입할 수 있으며, 24시간 동안 한 번만 임시 마녀회에 가입할 수 있습니다.",
+    "name": "맹약 맺기",
+    "description": "<p>마녀회 지망생이 30피트 안에 있는 원하는 크리처 둘 이상과 임시 마녀회를 이룹니다. 모두 주문을 시전할 수 있어야 합니다.</p>\n<p>임시 마녀회의 일원은 @link[spells.charm]{매혹}, @link[spells.entangling-flora]{얽어매는 식물}, @link[spells.illusory-disguise]{환영 변장} 주문을 2랭크 오컬트 선천 주문으로 제한 없이 시전할 수 있습니다. DC는 17과 자신의 주문시전 DC 가운데 높은 쪽을 씁니다.</p>\n<p>3라운드가 지나거나 한 명만 남고 모두 죽으면 마녀회는 흩어집니다(둘 가운데 먼저 일어나는 때). 크리처는 한 번에 한 임시 마녀회에만 속할 수 있으며, 24시간에 한 번만 임시 마녀회에 들어갈 수 있습니다.</p>",
     "src": "L1"
    },
    "void-warp": {
@@ -13224,7 +13224,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>이 생물의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태인 생물에게 1d6의 추가 정밀 피해가 적용됩니다.",
+    "description": "<p>흑막은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "prestidigitation": {
@@ -13293,7 +13293,7 @@
     "src": "spell"
    },
    "versatile-performance": {
-    "name": "다재다능한 연기",
+    "name": "다재다능한 공연",
     "description": "<p>마스터마인드는 외교 대신 공연를 사용하여 [[/act make-an-impression skill=performance]]{인상 남기기}를 수행할 수 있으며, 속임수 대신 공연를 사용하여 [[/act impersonate skill=performance]]{변장}을 수행할 수 있습니다.</p>",
     "src": "L1"
    },
@@ -13308,7 +13308,7 @@
     "src": "strike"
    },
    "scoundrel-s-feint": {
-    "name": "사기꾼의 속임수",
+    "name": "악당의 견제",
     "description": "<p>마스터마인드가 페인트를 성공적으로 사용하면, 대상은 마스터마인드의 다음 턴이 끝날 때까지 마스터마인드의 근접 공격에 대해 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다. 대성공 시, 대상은 그 시간 동안 마스터마인드의 근접 공격뿐만 아니라 모든 근접 공격에 대해 무방비 상태가 됩니다.",
     "src": "L1"
    },
@@ -13423,7 +13423,7 @@
   "speeds": null,
   "items": {
    "reactive-strike": {
-    "name": "반격 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -13443,7 +13443,7 @@
     "src": "equip"
    },
    "intimidating-strike": {
-    "name": "위협적인 공격",
+    "name": "위협의 타격",
     "description": "<p>기사가 근접 공격을 합니다. 타격이 적중하고 피해를 입히면, 대상은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}이 되고, 치명타를 입으면 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}가 됩니다.",
     "src": "L1"
    },
@@ -13459,11 +13459,11 @@
    },
    "shield-block": {
     "name": "방패 막기",
-    "description": "<p>기사는 인접한 아군을 위해 방패 막기를 사용할 수 있으며, 이 경우 그 아군이 대신 피해를 입게 됩니다. </p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ShieldBlock]</p>",
+    "description": "<p>기사는 인접한 아군을 위해 방패 막기를 사용할 수 있으며, 이 경우 그 아군이 대신 피해를 받게 됩니다. </p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ShieldBlock]</p>",
     "src": "L1"
    },
    "warding-shift": {
-    "name": "방어 이동",
+    "name": "지키며 자리 바꾸기",
     "description": "<p><strong>요건</strong> 기사가 기꺼이 협력할 동맹과 인접해 있습니다. </p><hr /><p><strong>효과</strong> 기사는 인접한 기꺼이 협력할 동맹을 모든 방향으로 5피트 이동시키고, 동맹이 비워둔 공간으로 들어갈 수 있습니다. </p>",
     "src": "L1"
    },
@@ -13668,7 +13668,7 @@
     "src": "spell"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -13743,7 +13743,7 @@
     "src": "strike"
    },
    "commanding-aura": {
-    "name": "지휘의 기운",
+    "name": "지휘하는 오라",
     "description": "<p>60 피트. 오라에서 턴을 시작하는 아군은 8의 임시 체력을 얻습니다. 이 효과는 해당 생물의 다음 턴이 시작될 때까지 지속됩니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.S7CMUc27ClPBvyVS]{효과: 지휘의 오라}</p>",
     "src": "L1"
    },
@@ -13758,7 +13758,7 @@
     "src": "equip"
    },
    "chastising-enforcement": {
-    "name": "징벌적인 집행",
+    "name": "따끔한 채찍질",
     "description": "<p>훈련소 상사는 흔들리는 동료에게 엄한 말로 훈계하고, 30피트 이내의 한 아군의 의지 DC에 대해 @Check[intimidation|against:will] 판정을 시도합니다. 성공하면 대상의 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태가 2 감소하고 훈련 교관은 [[/r 1d20+18 #Counteract]]{+18} 반격 수정자로 그 아군이 받고 있는 정신 효과 중 하나를 무효화할 수 있습니다. 대성공 시, 훈련 교관은 대상 주변 @Template[type:emanation|distance:10] 내에 있는 다른 아군들의 겁에 질린 상태를 1씩 감소시킵니다.",
     "src": "L1"
    },
@@ -13808,7 +13808,7 @@
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -13998,7 +13998,7 @@
     "src": "spell"
    },
    "foresight": {
-    "name": "예지력",
+    "name": "예지",
     "description": "<p><strong>트리거</strong> 시빌은 감지, 예측, 계시, 또는 투시 특성을 가진 주문의 대상이 됩니다. </p><hr /><p><strong>효과</strong> 시빌의 신탁의 인식이 그들에게 위험을 알려줍니다. 그들은 주문의 내성 굴림 또는 AC에 +2의 상황 보너스를 얻습니다. </p>",
     "src": "L1"
    },
@@ -14248,8 +14248,8 @@
     "src": "spell"
    },
    "demonic-temptation": {
-    "name": "악마의 유혹",
-    "description": "<p>악마에 대한 연구는 적어도 한 명의 악마의 관심을 끌었고, 이 악마는 악마학자를 적극적으로 지배하려고 합니다. 악마학자가 악마의 힘의 이점을 공개적으로 지지할 때 (그것이 좋은 것이라고 믿든 믿지 않든 상관없이), 1일 동안 스킬 판정, AC, 내성에 +1의 상태 보너스를 얻습니다. 이 보너스는 악마에게는 적용되지 않습니다. 하루가 끝날 때, 악마학자는 @Check[will|dc:20] 내성을 시도해야 하며, 실패하면 1일 동안 (대실패의 경우 영구적으로) 악마에 소유당합니다. </p>",
+    "name": "데몬의 유혹",
+    "description": "<p>데몬 연구는 데몬학자를 빙의하려고 적극적으로 노리는 데몬의 눈길을 적어도 하나는 끌었습니다. 데몬학자가 (그것이 좋은 일이라고 믿든 아니든) 데몬의 힘이 주는 이점을 공공연히 떠받들면, 1일 동안 기술 판정과 AC, 내성에 +1 상태 보너스를 받습니다. 이 보너스는 데몬을 상대로는 적용되지 않습니다. 그날이 끝날 때 데몬학자는 DC 20 의지 내성을 시도해야 하며, 실패하면 1일 동안(대실패하면 영구적으로) 빙의됩니다.</p>",
     "src": "L1"
    },
    "clairvoyance": {
@@ -14303,8 +14303,8 @@
     "src": "manual"
    },
    "breach-the-outer-rifts": {
-    "name": "외부 균열을 뚫기",
-    "description": "<p><strong>요건</strong> 악마학자의 마지막 행동은 캔트립이 아닌 주문을 시전하는 것이었습니다. 1d20을 굴려 유형을 결정합니다. 1~7은 산, 8~9는 냉기, 10~11은 전기, 12~18은 불, 19~20은 공허입니다.",
+    "name": "외곽 균열 열기",
+    "description": "<p><strong>요구 사항</strong> 데몬학자의 마지막 행동이 캔트립이 아닌 주문을 시전하는 것이어야 합니다.</p><hr /><p><strong>효과</strong> 데몬학자가 외곽 균열에서 끌어온 힘을 자기 무기에 흘려 넣습니다. 턴이 끝날 때까지 그 무기는 피해를 2d6 더 줍니다.</p>\n<p>1d20을 굴려 피해 종류를 정합니다.</p><ul><li>1~7 산성</li><li>8–9 냉기</li><li>10~11 전기</li><li>12–18 화염</li><li>19–20 공허</li></ul>",
     "src": "L1"
    },
    "arcane-prepared-spells": {
@@ -14328,8 +14328,8 @@
     "src": "spell"
    },
    "demon-summoning": {
-    "name": "악마 소환",
-    "description": "<p>악마학자는 5랭크 @UUID[Compendium.pf2e.spells-srd.Item.29ytKctjg7qSW2ff]{Summon Fiend} 마법 주문을 사용하여 악마를 소환할 수 있습니다. 이를 위해, 그들은 4랭크의 준비된 주문 2개를 희생하고, 감소나 방지가 불가능한 @Damage[4d12[정신]]의 피해를 자발적으로 받아야 합니다. 악마학자가 주문을 유지할 수 없는 경우(기절하거나 사망한 경우 포함), 주문은 계속 진행되지만, GM은 매 라운드마다 @Check[flat|dc:10]을 굴림, 실패하면 주문이 종료됩니다.",
+    "name": "데몬 소환",
+    "description": "<p>데몬학자는 5랭크 비전 주문 @link[spells.summon-fiend]{악마 소환}을 시전해 데몬을 소환할 수 있습니다. 그러려면 준비한 4랭크 주문 두 개를 희생하고, 줄이거나 막을 수 없는 4d12 정신 피해를 스스로 받아들여야 합니다. 의식을 잃거나 죽는 경우를 포함해 데몬학자가 주문을 유지할 수 없으면 주문은 이어지지만, GM이 라운드마다 DC 10 플랫 판정을 굴려 실패하면 주문이 끝납니다.</p>",
     "src": "L1"
    },
    "see-the-unseen": {
@@ -14548,7 +14548,7 @@
     "src": "manual"
    },
    "retract": {
-    "name": "Retract",
+    "name": "움츠리기",
     "description": "<p><strong>요구 사항</strong> 머라우더의 마지막 행동이 성공적인 창 공격이었습니다. </p><hr /><p><strong>효과</strong> 머라우더는 창에 연결된 사슬을 당겨서 대상을 최대 10피트 가까이 끌어당깁니다. 그런 다음 상호 작용을 통해 창을 손으로 되돌립니다. </p>",
     "src": "L1"
    },
@@ -14598,7 +14598,7 @@
     "src": "lore"
    },
    "flurry-of-blows": {
-    "name": "연타",
+    "name": "몰아치는 타격",
     "description": "<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 그랜드 마스터는 두 번의 주먹 공격을 합니다. 두 공격이 모두 같은 생물에게 적중하면, 저항 및 약점에 대한 피해는 합산됩니다. 그랜드 마스터는 템플 소드 공격이나 [[/act grapple]], [[/act reposition]], [[/act shove]], [[/act trip]] 시도를 원하는 횟수만큼 대체할 수 있습니다. ",
     "src": "L1"
    },
@@ -14619,7 +14619,7 @@
    },
    "one-millimeter-punch": {
     "name": "1밀리미터 펀치",
-    "description": "<p><span class=\"action-glyph\">2</span> 또는 <span class=\"action-glyph\">3</span></p>\n<p>그랜드 마스터는 신중하게 제어된 비무장 공격을 한 번 행하여 2개의 추가 주사위 피해를 입힙니다. 그랜드 마스터가 3개의 행동을 사용한 경우, 4개의 추가 주사위 피해를 입힙니다. 이 공격이 대상에게 피해를 입힌 경우, 그랜드 마스터는 대상이 @Check[fortitude|dc:38] 내성 굴림을 시도하도록 할 수 있습니다.</p>\n<p><strong>대실패</strong> 대상은 그랜드 마스터가 1밀리미터 펀치에 사용한 액션 수만큼 10피트 뒤로 밀려납니다.",
+    "description": "<p><span class=\"action-glyph\">2</span> 또는 <span class=\"action-glyph\">3</span></p><hr /><p>대사부가 정밀하게 다스린 비무장 타격을 한 번 합니다. 이 타격은 피해 주사위 2개를 추가로 주며, 행동 3개를 썼다면 4개를 추가로 줍니다. 대상에게 피해를 주면, 대사부는 대상이 DC 38 인내 내성을 하게 할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상이 5피트 밀려납니다.</p>\n<p><strong>실패</strong> 대상이 10피트 밀려납니다.</p>\n<p><strong>대실패</strong> 대상이 1밀리미터 펀치에 쓴 행동 하나마다 10피트씩 밀려납니다.</p>",
     "src": "L1"
    },
    "powerful-fists": {
@@ -14648,13 +14648,13 @@
     "src": "equip"
    },
    "disrupt-qi": {
-    "name": "기력 방해",
+    "name": "기 흐트러뜨리기",
     "description": "<p>그랜드 마스터는 무기 없이 살아있는 생물에게 무기 공격을 시도합니다. 명중 시, 생물은 3d6의 지속 피해와 @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 2}를 받으며, 지속 피해가 끝날 때까지 @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7] 상태가 됩니다.",
     "src": "L1"
    },
    "forbidden-palm": {
-    "name": "금지된 손바닥",
-    "description": "<p><strong>요건</strong> 그랜드 마스터는 최소 1의 포커스 포인트를 가지고 있습니다. 대상 이 <em>죽음의 손길</em>에 대해 체력 저항을 시도할 때마다, 그랜드 마스터는 @Damage[40]의 피해를 받고 영구적으로 @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 1}이 됩니다. 대상이 대성공을 하면 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1}이 되고, 성공 또는 실패를 하면 기절 상태가 1 증가하고, 받는 피해가 40 증가합니다.",
+    "name": "금단의 장법",
+    "description": "<p><strong>요구 사항</strong> 대사부에게 집중 점수가 1점 이상 있어야 합니다.</p><hr /><p><strong>효과</strong> 대사부가 (평소처럼 집중 점수 1점을 써서) @link[spells.touch-of-death]{죽음의 손길}을 시전합니다. 대상이 이 <em>죽음의 손길</em>에 대한 인내 내성을 할 때마다 대사부는 피해 40점을 받고 영구히 @link[conditions.enfeebled]{약화 1} 상태가 됩니다. 대상은 대성공하면 @link[conditions.stunned]{기절 1} 상태가 되고, 성공이나 실패하면 얻는 기절 수치가 1 늘어나고 받는 피해도 40점 늘어납니다.</p>",
     "src": "L1"
    },
    "qi-blast": {
@@ -14678,32 +14678,32 @@
     "src": "lore"
    },
    "bolt-salvo": {
-    "name": "화살 발사",
+    "name": "볼트 일제 사격",
     "description": "<p>선형 보병은 석궁을 꺼내 장전하고 일제 사격을 합니다. 일제 사격은 120피트 이내의 @Template[burst|distance:10] 범위에서 @Damage[2d8[piercing]|options:area-damage]의 피해를 입힙니다 (@Check[reflex|dc:21|basic|options:area-effect] 내성). 보병 부대가 2개 이하의 세그먼트로 줄어들면 이 영역은 @Template[burst|distance:5]로 줄어듭니다.</p>",
     "src": "L1"
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동하지 않기로 선택한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "clash-of-steel": {
-    "name": "강철의 충돌",
+    "name": "강철의 격돌",
     "description": "<p><span class=\"action-glyph\">1</span> ~ <span class=\"action-glyph\">3</span></p><hr /><p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 선 보병은 @Template[type:emanation|distance:5] 내에 있는 각 적에게 @Check[reflex|dc:21|basic|options:area-effect] 세이브를 사용합니다. @Check[reflex|dc:21|basic|options:area-effect] 내성 굴림을 합니다. 피해는 행동 횟수에 따라 달라집니다.area-damage] 피해</p>\n<p><span class=\"action-glyph\">2</span> @Damage[(2d6+7)[slashing]|options:area-damage] 피해</p>\n<p><span class=\"action-glyph\">3</span> @Damage[(3d6+10)[slashing]|options:area-damage] 피해</p>",
     "src": "L1"
    },
    "drilled-in-formations": {
-    "name": "형성된 부대",
+    "name": "대형 훈련",
     "description": "<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 선형 보병은 @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.USyDPcSdzcm024zT]{형태 변경}을 사용합니다. 선형 보병 부대는 일반적으로 행진 열과 삼각형 형태를 알고 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 64 (3 세그먼트), 32 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 64(3구획), 32(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "no-retreat": {
-    "name": "후퇴 금지",
+    "name": "후퇴는 없다",
     "description": "<p>이 병사들은 어떤 상황에서도 자신의 위치를 지킬 수 있도록 광범위한 훈련을 받았습니다. 어떤 효과로 인해 보병이 이동해야 하는 경우, 거리를 5피트 줄입니다. @UUID[Compendium.pf2e.conditionitems.Item.sDPxOjQ9kx2RZE8D]{도주} 상태의 영향을 받을 때마다, 보병은 대신 @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐 2} 상태가 같은 시간 동안 적용됩니다.",
     "src": "L1"
    }
@@ -14818,7 +14818,7 @@
   "speeds": null,
   "items": {
    "seek-quarry": {
-    "name": "사냥감 찾기",
+    "name": "표적 찾기",
     "description": "<p>도시 경비대는 1분 동안 자신의 육체적 특징을 알고 있는 한 명의 생물을 사냥감으로 지정할 수 있습니다. 사냥감에 대한 지각 판정에 +2의 상황 보너스를 받습니다.",
     "src": "L1"
    },
@@ -14844,12 +14844,12 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 50 (3 세그먼트), 25 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 50(3구획), 25(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "troop-movement": {
-    "name": "군대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 그 중 어느 것도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "name": "부대 이동",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    }
   }
@@ -14868,8 +14868,8 @@
     "src": "equip"
    },
    "swift-sneak": {
-    "name": "빠른 몰래",
-    "description": "<p>암살자는 @UUID[Compendium.pf2e.actionspf2e.Item.VMozDqMMuK5kpoX4]{몰래 움직이기} 상태일 때 최대 속도로 이동할 수 있습니다.",
+    "name": "신속 잠행",
+    "description": "<p>암살자는 @link[actions.sneak]{잠행}을 할 때 자기 속도만큼 모두 이동할 수 있습니다.</p>",
     "src": "L1"
    },
    "giant-centipede-venom": {
@@ -14914,17 +14914,17 @@
    },
    "assassin-s-poison": {
     "name": "암살자의 독",
-    "description": "<p><strong>요구 조건</strong> 암살자는 관통 또는 절단 무기를 들고 있으며 자유로운 손이 있습니다</p><hr /><p><strong>효과</strong> 암살자는 무기에 독을 바릅니다. 해당 독의 DC는 이전에 더 낮았다면 24로 증가합니다.</p>",
+    "description": "<p><strong>요구 사항</strong> 암살자가 관통이나 참격 무기를 들고 있고 빈손이 하나 있어야 합니다.</p><hr /><p><strong>효과</strong> 암살자가 무기에 독을 바릅니다. 독의 DC가 24보다 낮았다면 24으로 늘어납니다.</p>",
     "src": "L1"
    },
    "quick-draw": {
     "name": "빠른 뽑기",
-    "description": "<p>암살자 @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F]{상호작용}는 무기를 뽑은 다음, 그 무기로 @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR]{공격}합니다.",
+    "description": "<p>암살자가 @link[actions.interact]{상호작용}으로 무기를 꺼낸 다음 그 무기로 @link[actions.strike]{타격}을 합니다.</p>",
     "src": "L1"
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>암살자는 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 추가 2d6의 정밀 피해가 적용됩니다.",
+    "description": "<p>암살자는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
    "leather-armor": {
@@ -14934,17 +14934,17 @@
    },
    "surprise-attack": {
     "name": "기습 공격",
-    "description": "<p>전투의 첫 번째 라운드에서 아직 행동하지 않은 생물은 암살자에게 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.",
+    "description": "<p>전투 첫 라운드에, 아직 행동하지 않은 크리처는 암살자에게 @link[conditions.off-guard]{무방비} 상태입니다.</p>",
     "src": "L1"
    },
    "nimble-dodge": {
-    "name": "민첩한 회피",
-    "description": "<p><strong>트리거</strong> 암살자는 자신이 볼 수 있는 공격자의 근접 또는 원거리 공격을 받습니다. </p>\n<hr />\n<p><strong>효과</strong> 암살자는 트리거 공격에 대해 AC에 +2의 상황 보너스를 받습니다. </p>",
+    "name": "날렵한 회피",
+    "description": "<p><strong>발동 조건</strong> 암살자가 자신이 볼 수 있는 공격자의 근접 공격이나 원거리 공격의 대상이 됩니다.</p>\n<hr />\n<p><strong>효과</strong> 암살자는 발동시킨 공격에 대해 AC에 +2 상황 보너스를 받습니다.</p>",
     "src": "L1"
    },
    "deny-advantage": {
     "name": "이점 거부",
-    "description": "<p>암살자는 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 아닌 8레벨 이하의 @UUID[Compendium.pf2e.conditionitems.Item.iU0fEDdBp3rXpTMC]{숨겨진} 생물에게는 @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{탐지 불가} 상태이거나, 측면 공격을 가하거나 @UUID[Compendium.pf2e.classfeatures.Item.w6rMqmGzhUahdnA7]{Surprise Attack}을 사용하는 경우.",
+    "description": "<p>암살자는 8레벨 이하의 크리처가 @link[conditions.hidden]{숨겨짐} 또는 @link[conditions.undetected]{미탐지} 상태이거나, 협공하거나, @link[feats.surprise-attack]{기습}을 쓰더라도 그 크리처에게 @link[conditions.off-guard]{무방비} 상태가 되지 않습니다.</p>",
     "src": "L1"
    }
   }
@@ -15018,8 +15018,8 @@
     "src": "manual"
    },
    "conduct-the-experiment": {
-    "name": "실험을 진행하세요",
-    "description": "<p>플레시워퍼는 생물의 해부학적 취약점을 평가합니다. 그들은 60 피트 이내에서 볼 수 있는 한 명의 살아있는 생물의 체력 DC에 대해 @Check[medicine|against:fortitude] 판정을 시도합니다. 성공하면, 플레시워퍼의 근접 공격은 1분 동안 또는 플레시워퍼가 해당 생물에게 치명타를 입힐 때까지, 그 생물에게 2d8의 추가 정밀 피해가 추가됩니다. 플레시워퍼는 이 능력으로 하루에 한 개체에게만 한 번만 표적으로 지정할 수 있습니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.m3bDBF65IMjaUlo1]{효과: 실험 수행}</p>",
+    "name": "실험 진행",
+    "description": "<p>플레시워프 제작자가 크리처의 신체 구조에서 약점을 살핍니다. 60피트 안의 볼 수 있는 살아 있는 크리처 하나의 인내 DC를 상대로 의학 판정을 합니다. 성공하면 1분 동안 또는 그 크리처에게 치명타를 낼 때까지(둘 가운데 먼저 일어나는 때까지) 플레시워프 제작자의 근접 타격이 그 크리처에게 정밀 피해를 2d8 추가로 줍니다.</p>\n<p>이 행동을 다시 하면 새 대상을 지정하고 이전 대상에 대한 효과는 끝납니다. 플레시워프 제작자는 이 능력으로 한 상대를 하루에 한 번만 대상으로 삼을 수 있습니다.</p>\n<p>Effect: Conduct the Experiment</p>",
     "src": "L1"
    },
    "healers-toolkit": {
@@ -15048,8 +15048,8 @@
     "src": "strike"
    },
    "flesh-mutation": {
-    "name": "육체 변이",
-    "description": "<p>육체를 변형시키는 혼합물에 공격을 받은 육체로 만들어진 생물은 [[/r 1d4 #Flesh Mutation]]을 굴림으로 결정된 무작위 육체 변형에 영향을 받습니다. 생물은 각 턴이 끝날 때마다 @Check[fortitude|dc:25] 내성 굴림을 시도하며, 성공하면 변형이 종료됩니다. 변이된 생물은 그 후 1일 동안 일시적으로 육체 변이에 면역이 됩니다. </p>\n<p><strong>1 스펀지 같은 육체</strong> 이 생물은 물리 피해에 대해 약점 5를 갖습니다. </p>\n<p><strong>2 부식성 피</strong> 이 생물은 @Damage[2d4[persistent,acid]]의 피해를 받으며, 이 피해는 정상적으로 제거할 수 없지만, 변이가 끝날 때 함께 사라집니다.</p>\n<p><strong>3 눈이 돋아나는 생물은 @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{눈부심} 상태가 되지만, 측면 공격에 면역입니다.</p>\n<p><strong>4 변이된 정신</strong> 생물은 @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{혼란} 상태가 됩니다. 상태에 명시된 대로 회복될 수 있지만, 회복된 후에도 돌연변이가 끝날 때까지 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 유지됩니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.5w675gmnZqbND0mt]{효과: 육체 변이}</p>",
+    "name": "살의 변이",
+    "description": "<p>플레시워프 조제약 타격에 맞은 살로 된 크리처는 무작위 플레시워프 변이를 겪습니다. 1d4를 굴려 아래 목록에서 정합니다. 크리처는 자기 턴이 끝날 때마다 DC 25 인내 내성을 하며, 성공하면 변이가 끝납니다. 변이를 겪은 크리처는 그 뒤 1일 동안 살의 변이에 일시적으로 면역이 됩니다.</p>\n<p><strong>1 물렁한 살</strong> 크리처가 물리 피해 약점 5를 얻습니다.</p>\n<p><strong>2 부식성 피</strong> 크리처가 지속 산성 피해 2d4를 받습니다. 이 피해는 보통 방법으로 없앨 수 없지만 변이가 끝나면 함께 끝납니다.</p>\n<p><strong>3 돋아나는 눈</strong> 크리처가 @link[conditions.dazzled]{눈부심} 상태가 되지만 협공에도 면역이 됩니다.</p>\n<p><strong>4 변이된 정신</strong> 크리처가 @link[conditions.confused]{혼란} 상태가 됩니다. 이 상태의 설명대로 회복할 수는 있지만, 회복하더라도 변이가 끝날 때까지 @link[conditions.off-guard]{무방비} 상태로 남습니다.</p>\n<p>Effect: Flesh Mutation</p>",
     "src": "L1"
    }
   }
@@ -15178,12 +15178,12 @@
     "src": "L1"
    },
    "noble-s-ruse": {
-    "name": "귀족의 계략",
+    "name": "귀족의 계책",
     "description": "<p><strong>빈도</strong> 라운드당 한 번</p>\n<hr />\n<p><strong>효과</strong> 귀족은 [[/act feint]]{Feints}를 사용합니다. 성공하면 귀족은 대상을 공격합니다.",
     "src": "L1"
    },
    "lip-reader": {
-    "name": "독순술",
+    "name": "입술 읽기",
     "description": "<p>수년 동안 다른 사람의 일에 참견하면서, 귀족은 멀리서 입술을 읽는 법을 배웠습니다. 만남에서 입술을 읽으려고 하거나 어려운 독순술 피트를 시도하는 경우, 그들은 @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{매료됨} @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 되고, GM이 정한 DC의 @Check[society] 판정에 성공해야 할 수도 있습니다.",
     "src": "L1"
    },
@@ -15283,7 +15283,7 @@
     "src": "lore"
    },
    "quick-draw": {
-    "name": "빠른 무기 사용",
+    "name": "빠른 뽑기",
     "description": "<p>등산가는 상호 작용을 통해 손도끼나 곡괭이를 꺼낸 다음, 그 무기로 공격을 합니다.",
     "src": "L1"
    },
@@ -15458,7 +15458,7 @@
     "src": "equip"
    },
    "swarming": {
-    "name": "군집",
+    "name": "떼 짓기",
     "description": "<p>이소키는 이 능력을 가진 아군과 같은 칸에서 이동을 마칠 수 있습니다. 그런 생물은 최대 둘까지만 같은 공간을 공유할 수 있습니다.</p>",
     "src": "manual"
    },
@@ -15748,7 +15748,7 @@
     "src": "equip"
    },
    "echolocation": {
-    "name": "에코로케이션",
+    "name": "반향정위",
     "description": "<p>박쥐는 나열된 범위 내에서 청각을 정밀한 감각으로 사용할 수 있습니다.",
     "src": "L1"
    },
@@ -15758,7 +15758,7 @@
     "src": "strike"
    },
    "wing-thrash": {
-    "name": "날개 날리기",
+    "name": "날개 휘두르기",
     "description": "<p>훈련된 박쥐는 날개를 마구 휘두르며, 인접한 최대 3명의 적에게 날개 공격을 합니다. 각 공격은 박쥐의 다중 공격 페널티에 포함되지만, 페널티는 모든 공격이 끝난 후에만 증가합니다.",
     "src": "L1"
    },
@@ -16053,7 +16053,7 @@
     "src": "strike"
    },
    "quick-catch": {
-    "name": "빠른 잡기",
+    "name": "재빨리 받기",
     "description": "<p><strong>트리거</strong> 종이 한 손으로 잡을 수 있는 물체가 종의 범위 내에 떨어집니다</p>\n<p><strong>요구 사항</strong> 종은 한 손이 자유로워야 합니다</p><hr /><p><strong>효과</strong> 종은 물체가 바닥에 닿기 전에 또는 범위 밖으로 벗어나기 전에 잡습니다.</p>",
     "src": "L1"
    },
@@ -16063,8 +16063,8 @@
     "src": "manual"
    },
    "raise-a-shield": {
-    "name": "방패를 들어 올리다",
-    "description": "<p><strong>요건</strong> 당신은 방패를 들고 있습니다.</p>\n<hr />\n<p>당신은 자신을 보호하기 위해 방패를 위치시킵니다. 방패를 들어 올리면, 그 방패에 기재된 상황 보너스를 AC에 얻습니다. 방패는 다음 턴이 시작될 때까지 들어진 상태로 유지됩니다.",
+    "name": "방패 들기",
+    "description": "<p><strong>요구 사항</strong> 방패를 들고 있습니다.</p>\n<hr />\n<p>몸을 지키도록 방패를 듭니다. 방패를 들고 있는 동안 방패에 적힌 상황 보너스를 AC에 받습니다. 다음 턴이 시작될 때까지 방패를 들어 올린 상태가 유지됩니다.</p>",
     "src": "L1"
    },
    "lore-any-one-subcategory-related-to-their-job-such-as-alcohol-lore-baking-lore-or-household-lore": {
@@ -16393,12 +16393,12 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반응적 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -16488,7 +16488,7 @@
     "src": "L1"
    },
    "spoils-of-war": {
-    "name": "전쟁의 전리품",
+    "name": "전리품",
     "description": "<p><strong>요건</strong> 밴드가 마지막으로 행한 행동이 Let 'em Have It이고, 적어도 한 명의 생물이 내성 굴림에 실패한 경우</p><hr /><p><strong>효과</strong> 용병 밴드는 내성 굴림에 실패한 각 적에게서 [[/act steal]] 한 가지 물건을 훔치려 합니다. 적이 전투 중이거나 경계 중이더라도 마찬가지입니다.",
     "src": "L1"
    },
@@ -16499,12 +16499,12 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 120 (3 세그먼트), 60 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 120(3구획), 60(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동 종료 시, 이동한 세그먼트에 인접한 다른 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동하지 않기로 결정한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "military-lore": {
@@ -16618,12 +16618,12 @@
     "src": "equip"
    },
    "guiding-words": {
-    "name": "지도하는 말",
+    "name": "길잡이의 조언",
     "description": "<p>가이드는 30 피트 이내의 생물의 약점을 지적합니다. 가이드의 다음 턴이 시작될 때까지, 가이드와 안내의 말을 들을 수 있는 모든 아군은 해당 생물에 대한 명중 굴림에 +1의 상황 보너스를 받고, 가이드의 공격은 해당 생물에게 1d4의 추가 정밀 피해를 입힙니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.wxu8CmL75ZxhCJmG]{효과: 안내의 말 (가이드)}</p>",
     "src": "L1"
    },
    "guide-s-warning": {
-    "name": "가이드의 경고",
+    "name": "길잡이의 경고",
     "description": "<p><strong>트리거</strong> 가이드가 지각력 또는 생존력 판정을 굴려 이니셔티브를 결정하려고 합니다. 이 보너스는 가이드가 @UUID[Compendium.pf2e.actionspf2e.Item.kV3XM0YJeS2KCSOb]{Scouting} 상태일 경우 +2로 증가합니다. 가이드가 아군에게 경고를 하는 방식에 따라 이 행동은 청각 또는 시각 특성을 갖습니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.UiISDbCjK6AUDsll]{효과: 가이드의 경고}</p>",
     "src": "L1"
    },
@@ -16649,7 +16649,7 @@
    },
    "false-blessing": {
     "name": "거짓 축복",
-    "description": "<p>신성 모독자는 @Check[religion|dc:15] 판정을 시도하여 자신의 신이 성직자에게 부여한 1랭크 주문(@UUID[Compendium.pf2e.spells-srd.Item.R8bqnYiThB6MYTxD]{Phantom Pain} for Zon-Kuthon)을 시전합니다. 이 주문을 발동하려면 1, 2, 또는 3개의 행동이 필요합니다. 신성 모독자는 증인이 있는 경우 평소와 같이 @Check[deception|dc:15]를 굴릴 수 있습니다. </p><hr /><p><strong>대성공</strong> 신성 모독자는 주문을 성공적으로 시전하고, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 가 주문을 시전하는 데 걸리는 행동 수 - 1과 같은 값을 받습니다.</p>\n<p><strong>대실패</strong> 신성 모독자는 주문을 시전하지 못하고 @Damage[2d6[정신]]의 피해를 입으며 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1} 상태가 됩니다. </p>",
+    "description": "<p>신성 모독자는 @Check[religion|dc:15] 판정을 시도하여 자신의 신이 성직자에게 부여한 1랭크 주문(@UUID[Compendium.pf2e.spells-srd.Item.R8bqnYiThB6MYTxD]{Phantom Pain} for Zon-Kuthon)을 시전합니다. 이 주문을 발동하려면 1, 2, 또는 3개의 행동이 필요합니다. 신성 모독자는 증인이 있는 경우 평소와 같이 @Check[deception|dc:15]를 굴릴 수 있습니다. </p><hr /><p><strong>대성공</strong> 신성 모독자는 주문을 성공적으로 시전하고, @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절} 가 주문을 시전하는 데 걸리는 행동 수 - 1과 같은 값을 받습니다.</p>\n<p><strong>대실패</strong> 신성 모독자는 주문을 시전하지 못하고 @Damage[2d6[정신]]의 피해를 받으며 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1} 상태가 됩니다. </p>",
     "src": "L1"
    },
    "spiked-chain": {
@@ -16713,7 +16713,7 @@
     "src": "equip"
    },
    "chart-a-course": {
-    "name": "항로 계획",
+    "name": "항로 짜기",
     "description": "<p>10분의 작업 시간을 소비하고 @Check[sailing-lore|dc:22]{항해 지식} 판정에 성공하면, 항해사는 최적의 항로를 계획합니다. 이로 인해 중상 피해는 경상으로 변경되고, 더 어려운 지형을 만드는 바람은 어려운 지형만 유발하는 등 환경 조건이 완화됩니다.",
     "src": "L1"
    },
@@ -16803,12 +16803,12 @@
     "src": "L1"
    },
    "you-re-next": {
-    "name": "당신이 다음입니다",
+    "name": "다음은 너다",
     "description": "<p><strong>트리거</strong> 포로가 생물의 체력을 0으로 감소시킵니다. </p><hr /><p><strong>효과</strong> 포로는 +2의 상황 보너스를 받고, 자신이 볼 수 있고 자신을 볼 수 있는 단일 생물에 대해 [[/act demoralize options=youre-next]] 협박 판정을 시도합니다. </p>",
     "src": "L1"
    },
    "surprise-attack": {
-    "name": "기습",
+    "name": "기습 공격",
     "description": "<p>전투의 첫 번째 라운드에서, 아직 행동하지 않은 생물들은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.",
     "src": "L1"
    },
@@ -16863,7 +16863,7 @@
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응적 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -16969,12 +16969,12 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있지만, 그 중 어느 것도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 선택한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 60 (3 세그먼트), 30 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 60(3구획), 30(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "goblins-bound-and-goblins-swing": {
@@ -17178,8 +17178,8 @@
     "src": "L1"
    },
    "intimidating-strike": {
-    "name": "위협적인 공격",
-    "description": "<p>집행자가 근접 공격을 합니다. 타격이 적중하고 피해를 입힌 경우, 대상은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 1}이 되거나, 치명타의 경우 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}이 됩니다.",
+    "name": "위협의 타격",
+    "description": "<p>집행인이 근접 타격을 합니다. 명중해 피해를 주면 대상은 @link[conditions.frightened]{공포 1} 상태가 되고, 치명타라면 @link[conditions.frightened]{공포 2} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "greataxe": {
@@ -17284,7 +17284,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>사보타주는 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 추가 1d6의 정밀 피해가 적용됩니다.",
+    "description": "<p>파괴 공작원은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "thieves-toolkit": {
@@ -17333,8 +17333,8 @@
     "src": "equip"
    },
    "prepared-trapper": {
-    "name": "준비된 사냥꾼",
-    "description": "<p>영웅 사냥꾼은 두 개의 @UUID[Compendium.pf2e.equipment-srd.Item.AFX1V0Go9DqPWBlN]{경보 올가미}를 제작하기 위한 재료, 두 개의 @UUID[Compendium.pf2e.equipment-srd.Item.TFnr9Gq7VXPJu0GQ]{Grasping Snares}, 한 개의 @UUID[Compendium.pf2e.equipment-srd.Item.j9G3tnrKQ1N1dLzN]{Snagging Hook Snare}, 그리고 하나 @UUID[Compendium.pf2e.equipment-srd.Item.a2XaerM1KkPyLIPM]{기절 덫}. 영웅 사냥꾼은 매일 준비를 할 때마다 사용한 모든 물품을 보충합니다.</p>",
+    "name": "준비된 덫 사냥꾼",
+    "description": "<p>영웅 사냥꾼은 @link[equipment.alarm-snare]{경보 올가미} 두 개, @link[equipment.grasping-snare]{붙잡는 올가미} 두 개, @link[equipment.snagging-hook-snare]{갈고리 올가미} 하나, @link[equipment.stunning-snare]{기절 올가미} 하나를 제작할 재료를 지니고 다닙니다. 매일의 준비를 할 때마다 쓴 재료를 다시 채웁니다.</p>",
     "src": "L1"
    },
    "greataxe": {
@@ -17343,8 +17343,8 @@
     "src": "equip"
    },
    "hunter-s-precision": {
-    "name": "헌터의 정밀도",
-    "description": "<p>영웅 사냥꾼은 모든 사냥감을 사냥하고 죽이는 방법을 알고 있습니다. 이 자세를 취하고 있는 동안, 영웅 사냥꾼의 모든 공격은 추가 2d8의 정밀 피해를 입히고, 원거리 무기의 공격 범위는 평소보다 20 피트 더 길어집니다. 사냥꾼이 무기로 치명타를 입히면, 대상은 @Damage[2d6[persistent,bleed]]의 피해를 추가로 입습니다.",
+    "name": "사냥꾼의 정밀함",
+    "description": "<p>영웅 사냥꾼은 어떤 사냥감이든 사냥하고 죽일 줄 압니다. 이 자세를 취하고 있는 동안 영웅 사냥꾼의 모든 타격은 정밀 피해를 2d8 더 주고, 원거리 무기 타격의 사거리 단위가 평소보다 20피트 길어집니다. 무기 타격이 치명타면 대상은 지속 출혈 피해도 2d6 받습니다.</p>",
     "src": "L1"
    },
    "studded-leather-armor": {
@@ -17353,18 +17353,18 @@
     "src": "equip"
    },
    "deadly-snares": {
-    "name": "치명적인 덫",
-    "description": "<p>영웅 사냥꾼은 일반적으로 1분 이내에 제작할 수 있는 덫을 제작합니다. 올가미를 찾기 위한 은신 DC와 도둑질로 올가미를 무력화하기 위한 DC는 올가미의 DC보다 높은 경우 영웅 사냥꾼의 제작 DC와 동일합니다.",
+    "name": "치명적인 올가미",
+    "description": "<p>영웅 사냥꾼이 평소 제작에 1분 이하가 걸리는 올가미를 제작합니다. 올가미를 찾아내는 은신 DC와 도둑질로 해체하는 DC는 영웅 사냥꾼의 제작 DC와 올가미의 DC 가운데 높은 쪽을 씁니다.</p>",
     "src": "L1"
    },
    "nimble-dodge": {
-    "name": "민첩한 회피",
-    "description": "<p><strong>트리거</strong> 영웅 사냥꾼이 볼 수 있는 공격자가 근접 또는 원거리 공격을 합니다. </p><hr /><p><strong>효과</strong> 영웅 사냥꾼은 트리거 공격에 대해 AC에 +2의 상황 보너스를 받습니다. </p>",
+    "name": "날렵한 회피",
+    "description": "<p><strong>발동 조건</strong> 영웅 사냥꾼이 자신이 볼 수 있는 공격자의 근접 공격이나 원거리 공격의 대상이 됩니다.</p><hr /><p><strong>효과</strong> 영웅 사냥꾼은 발동시킨 공격에 대해 AC에 +2 상황 보너스를 받습니다.</p>",
     "src": "L1"
    },
    "felling-shot": {
-    "name": "타격",
-    "description": "<p>영웅 사냥꾼은 원거리 공격을 합니다. 이 공격이 적중하여 비행 중인 대상에게 피해를 입히면, 대상은 최대 120피트까지 떨어지지만 추락으로 인한 피해는 받지 않습니다. 해당 생물은 영웅 사냥꾼의 다음 턴이 끝날 때까지 비행, @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk]{Leap}, 부유 또는 기타 방법으로 지면을 떠날 수 없습니다.</p>",
+    "name": "격추 사격",
+    "description": "<p>영웅 사냥꾼이 원거리 타격을 합니다. 날고 있는 대상에게 명중해 피해를 주면, 대상은 최대 120피트를 떨어지지만 떨어지면서 피해를 받지는 않습니다. 그 크리처는 영웅 사냥꾼의 다음 턴이 끝날 때까지 비행, @link[actions.leap]{도약}, 공중 부양을 비롯해 어떤 방법으로도 땅에서 떠오를 수 없습니다.</p>",
     "src": "L1"
    },
    "bolts": {
@@ -17378,7 +17378,7 @@
     "src": "strike"
    },
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -17643,7 +17643,7 @@
     "src": "spell"
    },
    "swiftness": {
-    "name": "속도",
+    "name": "신속",
     "description": "<p>폭풍의 화신은 움직임으로 인해 반응을 유발하지 않습니다.</p>",
     "src": "L1"
    },
@@ -17864,7 +17864,7 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계점</strong> 80 (3 세그먼트), 40 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 80(3구획), 40(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "sudden-ambush": {
@@ -17874,7 +17874,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 그 중 어느 것도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 선택한 경우, 한 세그먼트가 제자리에 남아 있는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "stand-and-deliver": {
@@ -17883,7 +17883,7 @@
     "src": "L1"
    },
    "forest-passage": {
-    "name": "숲길",
+    "name": "숲길 걷기",
     "description": "<p>강도 무리는 식물(덤불, 덩굴, 잡초 등)로 인해 발생한 어려운 지형을 무시합니다.</p>",
     "src": "L1"
    }
@@ -17919,17 +17919,17 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>도둑은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 1d6의 추가 정밀 피해가 적용됩니다.",
+    "description": "<p>도둑은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
    "surprise-attack": {
     "name": "기습 공격",
-    "description": "<p>전투의 첫 번째 라운드에서, 도둑이 기동력으로 속임수 또는 은신에 굴림, 아직 행동하지 않은 생물들은 그에게 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.",
+    "description": "<p>전투의 첫 라운드에, 도둑이 우선권을 기만이나 은신으로 굴렸다면 아직 행동하지 않은 크리처는 도둑에게 @link[conditions.off-guard]{무방비} 상태입니다.</p>",
     "src": "L1"
    },
    "mobility": {
     "name": "기동력",
-    "description": "<p>도둑이 자신의 속도의 절반 이하로 이동할 때, 그 이동은 반응을 유발하지 않습니다.",
+    "description": "<p>도둑이 속도의 절반 이하만 보폭으로 이동하면 그 이동은 반응을 발동시키지 않습니다.</p>",
     "src": "L1"
    },
    "arrows": {
@@ -17943,7 +17943,7 @@
     "src": "equip"
    },
    "1-circumstance-to-all-saves-vs-traps": {
-    "name": "모든 함정에 대한 내성 +1",
+    "name": "함정에 대한 모든 내성에 +1 상황 보너스",
     "description": null,
     "src": "L1"
    },
@@ -17978,8 +17978,8 @@
     "src": "L1"
    },
    "nimble-dodge": {
-    "name": "민첩한 회피",
-    "description": "<p><strong>트리거</strong> 도둑이 볼 수 있는 공격자가 근접 또는 원거리 공격을 도둑을 대상으로 합니다. </p>\n<hr />\n<p><strong>효과</strong> 도둑은 트리거 공격에 대해 AC에 +2의 상황 보너스를 얻습니다. </p>",
+    "name": "날렵한 회피",
+    "description": "<p><strong>발동 조건</strong> 도둑이 자신이 볼 수 있는 공격자의 근접 공격이나 원거리 공격의 대상이 됩니다.</p>\n<hr />\n<p><strong>효과</strong> 도둑이 발동 조건이 된 공격에 대한 AC에 +2 상황 보너스를 얻습니다.</p>",
     "src": "L1"
    }
   }
@@ -18133,7 +18133,7 @@
     "src": "equip"
    },
    "champion-s-aura": {
-    "name": "챔피언의 오라",
+    "name": "챔피언 오라",
     "description": "<p>15 피트. 로바구그의 @UUID[Compendium.pf2e.deities.Item.Bhxji0kxIbMKqdkw]{Rovagug}를 따르는 모든 추종자는 챔피언이 로바구그의 챔피언임을 알고 있습니다. 오라에 있는 적들은 공포에 대한 내성에서 -1의 상황 페널티를 받고, 오라에서 턴을 끝낸 적은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태의 값을 1 이하로 낮출 수 없습니다. 오라는 집중 특성을 가진 단일 행동으로 억제되거나 재개될 수 있으며, 챔피언이 @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{의식 상실} 상태가 되면 종료됩니다. </p>",
     "src": "L1"
    },
@@ -18143,7 +18143,7 @@
     "src": "L1"
    },
    "destructive-vengeance": {
-    "name": "파괴적인 복수",
+    "name": "파괴의 복수",
     "description": "<p><strong>트리거</strong> 챔피언의 오라에 있는 적이 챔피언에게 피해를 줍니다. 또한 챔피언의 다음 턴이 끝날 때까지 챔피언이 트리거한 적에게 가하는 공격은 영혼 피해가 2 추가됩니다.",
     "src": "L1"
    },
@@ -18163,7 +18163,7 @@
     "src": "equip"
    },
    "axe-swipe": {
-    "name": "도끼 휘두르기",
+    "name": "도끼 휩쓸기",
     "description": "<p>챔피언은 공격 롤에 +1의 상황 보너스를 받고 근접 공격을 하고, 그 굴림을 도달 범위 내에 있고 서로 인접한 최대 두 명의 적의 AC와 비교합니다. 챔피언은 피해를 한 번만 굴리고, 명중한 각 생물에게 그 피해를 적용합니다. 이는 다중 공격 페널티에 대해 두 번의 공격으로 간주됩니다.",
     "src": "L1"
    }
@@ -18404,7 +18404,7 @@
    },
    "art-specialist": {
     "name": "예술 전문가",
-    "description": "<p>예술품 제작이나 평가와 관련된 전투에서, 버림받은 예술가는 4레벨의 도전 과제입니다.",
+    "description": "<p>예술품을 만들거나 평가하는 조우에서 쓸쓸한 예술가는 4레벨 도전입니다.</p>",
     "src": "L1"
    },
    "art-supplies": {
@@ -18533,8 +18533,8 @@
   "speeds": null,
   "items": {
    "air-of-authority": {
-    "name": "권위의 기운",
-    "description": "<p>10 피트. 감시관과 같은 레벨이거나 그보다 낮은 레벨의 오라에 있는 생물은 감시관이 @UUID[Compendium.pf2e.actionspf2e.Item.tHCqgwjtQtzNqVvd]{강요} 또는 @UUID[Compendium.pf2e.actionspf2e.Item.2u915NdUyQan6uKF]{Demoralize}를 시도할 때 -2 상태 페널티를 받습니다.</p>",
+    "name": "권위 있는 분위기",
+    "description": "<p>10피트. 오라 안에 있는 크리처 가운데 경비대 장교와 레벨이 같거나 더 낮은 크리처는 경비대 장교가 자신에게 하는 강요나 사기 꺾기에 대한 의지 DC에 -2 상태 페널티를 받습니다.</p>",
     "src": "L1"
    },
    "steel-shield": {
@@ -18558,8 +18558,8 @@
     "src": "equip"
    },
    "sudden-charge": {
-    "name": "갑작스러운 돌진",
-    "description": "<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 감시관은 두 번의 이동를 합니다. 적어도 한 명의 적의 근접 공격 범위 내에서 이동을 끝낸 경우, 그 적에게 근접 공격을 할 수 있습니다.",
+    "name": "급습 돌격",
+    "description": "<p><strong>빈도</strong> 라운드당 한 번</p><hr /><p><strong>효과</strong> 경비대 장교가 보폭으로 이동을 두 번 합니다. 이동을 마쳤을 때 근접 도달 거리 안에 적이 하나 이상 있으면, 그 적에게 근접 타격을 할 수 있습니다.</p>",
     "src": "L1"
    },
    "crossbow": {
@@ -18579,7 +18579,7 @@
    },
    "bravery": {
     "name": "용기",
-    "description": "<p>감시관이 공포 효과에 대한 의지 내성 굴림에 성공하면, 대신 대성공을 얻습니다. 또한, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태를 획득할 때마다 그 값이 1 감소합니다.",
+    "description": "<p>경비대 장교가 공포 효과에 대한 의지 내성에 성공하면 대신 대성공이 됩니다. 또 @link[conditions.frightened]{공포} 상태가 될 때마다 그 수치를 1 줄입니다.</p>",
     "src": "L1"
    },
    "dagger": {
@@ -18593,7 +18593,7 @@
     "src": "equip"
    },
    "1-to-sense-motive": {
-    "name": "감정 판단에 +1",
+    "name": "의도 파악에 +1",
     "description": null,
     "src": "L1"
    },
@@ -18603,7 +18603,7 @@
     "src": "lore"
    },
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -18908,7 +18908,7 @@
     "src": "equip"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -18929,7 +18929,7 @@
    },
    "sneak-attack": {
     "name": "쇠약한 암습",
-    "description": "<p>고발자 에이전트의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 생물에게 추가 3d6 정밀 피해가 적용됩니다. 이 추가 정밀 피해를 받은 대상은 @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 1}이 되거나, 요원의 다음 턴이 끝날 때까지 속도에 -10 피트의 상태 페널티를 받습니다.",
+    "description": "<p>고발자 요원의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 3d6 더 줍니다. 이 추가 정밀 피해를 받은 대상은 요원의 다음 턴이 끝날 때까지 @link[conditions.enfeebled]{약화 1} 상태가 되거나 모든 이동 속도에 -10피트 상태 페널티를 받습니다.</p>\n<p>Effect: Debilitating Sneak Attack</p>",
     "src": "L1"
    },
    "writing-set": {
@@ -18968,7 +18968,7 @@
     "src": "equip"
    },
    "2-to-sense-motive": {
-    "name": "동기 간파 +2",
+    "name": "의도 파악 +2",
     "description": null,
     "src": "manual"
    },
@@ -19093,13 +19093,13 @@
     "src": "spell"
    },
    "troop-spellcasting": {
-    "name": "부대 마법 사용",
+    "name": "부대 주문시전",
     "description": "<p>분노의 사제단이 마법을 사용할 때, 그 구성원들은 힘을 합쳐 각 구성원이 단독으로 사용할 수 있는 것보다 더 강력한 버전의 마법을 사용합니다. 폭발, 원뿔, 또는 선 형태의 영역을 가진 마법을 사용할 때 지속 시간이 없는 경우, 해당 마법의 영역을 증가시킵니다. 폭발의 반경이 10피트 이상인 경우 반경에 5피트를 추가합니다(반경이 더 작은 폭발은 영향을 받지 않습니다). 원뿔이나 선의 길이가 15피트 이하인 경우 길이에 5피트를 추가하며, 더 큰 원뿔이나 선의 길이에 10피트를 추가합니다.</p>",
     "src": "L1"
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계점</strong> 130 (3 세그먼트), 65 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 130(3구획), 65(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "detect-magic": {
@@ -19153,13 +19153,13 @@
     "src": "spell"
    },
    "wild-swing": {
-    "name": "야생 스윙",
+    "name": "마구 휘두르기",
     "description": "<p><span class=\"action-glyph\">1</span> ~ <span class=\"action-glyph\">3</span></p>\n<p><strong>빈도</strong> 라운드당 1회</p><hr /><p><strong>효과</strong> 폭도들은 @Template[type:emanation|distance:5] @Check[reflex|dc:25|basic|options:area-effect] 내성. 피해는 행동 횟수에 따라 달라집니다.area-damage] 피해</p>\n<p><span class=\"action-glyph\">2</span> @Damage[(2d12+9)[slashing]|options:area-damage] 피해</p>\n<p><span class=\"action-glyph\">3</span> @Damage[(3d12+9)[slashing]|options:area-damage] 피해</p>",
     "src": "L1"
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 그 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 더 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 결정한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재구성할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "blight": {
@@ -19243,8 +19243,8 @@
     "src": "strike"
    },
    "shield-warden": {
-    "name": "방패 수호자",
-    "description": "<p>대장이 방패를 든 상태에서 인접한 아군이 공격을 받으면 @UUID[Compendium.pf2e.bestiary-ability-glossary-srd.Item.m4HQ2o5aPxjXf2kY]{방패 막기}를 사용할 수 있습니다. 이 능력을 사용하면 대장이 대신 아군의 피해를 막아줍니다.",
+    "name": "방패 수호",
+    "description": "<p>경비대장이 방패를 들고 있으면, 인접한 아군이 공격받을 때 @link[actions.shield-block]{방패 막기}를 쓸 수 있습니다. 그러면 방패가 경비대장 대신 그 아군이 받을 피해를 막아 줍니다.</p>",
     "src": "L1"
    },
    "longsword": {
@@ -19254,12 +19254,12 @@
    },
    "bravery": {
     "name": "용기",
-    "description": "<p>경비대장이 공포 효과에 대한 의지력 저항 굴림에 성공하면, 대신 대성공을 얻습니다. 또한, @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened} 상태를 획득할 때마다 그 값이 1 감소합니다.",
+    "description": "<p>경비대장이 공포 효과에 대한 의지 내성에 성공하면 대신 대성공으로 칩니다. 또한 @link[conditions.frightened]{공포} 상태가 될 때마다 그 수치를 1 줄입니다.</p>",
     "src": "L1"
    },
    "aura-of-command": {
-    "name": "명령의 오라",
-    "description": "<p>30 피트. 경비대장은 자신의 지휘 아래 있는 하급 경비대원들을 지원하여, 그들의 명중 굴림에 +1의 상태 보너스와 의지 내성에 +2의 상태 보너스를 부여합니다. 명령 하에}</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.OxOMYmlPtjsEkRtY]{효과: 명령의 오라}</p>",
+    "name": "지휘의 오라",
+    "description": "<p>30피트. 경비대장이 자기 지휘를 받는, 자기보다 레벨이 낮은 경비병들의 사기를 북돋아 명중 굴림에 +1 상태 보너스, 의지 내성에 +2 상태 보너스를 줍니다.</p>\n<p>Effect: Under Command</p>\n<p>Effect: Aura of Command</p>",
     "src": "L1"
    },
    "dagger": {
@@ -19278,7 +19278,7 @@
     "src": "L1"
    },
    "shielded-advance": {
-    "name": "방패 보호 진격",
+    "name": "방패 전진",
     "description": "<p><strong>요건</strong> 경비대장이 방패를 들어올린 상태</p><hr /><p><strong>효과</strong> 경비대장은 방패를 사용해 적을 밀어내며 전진합니다. 대장은 이동와 밀기를 순서에 상관없이 사용합니다. 다중 공격 페널티는 이 @UUID[Compendium.pf2e.actionspf2e.Item.7blmbDrQFNfdT731]{밀기}에는 적용되지 않지만, 밀기는 대장의 다중 공격 페널티에 포함됩니다.",
     "src": "L1"
    },
@@ -19298,7 +19298,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -19378,7 +19378,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "형태 변화",
+    "name": "모습 바꾸기",
     "description": "<p>뿌리 레시 지킴이는 작은 뿌리 채소로 변신합니다. 이 능력은 @UUID[Compendium.pf2e.spells-srd.Item.dileJ0Yxqg76LMvu]{One with Plants}의 효과를 사용합니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -19408,7 +19408,7 @@
     "src": "lore"
    },
    "verdant-burst": {
-    "name": "Verdant Burst",
+    "name": "푸른 폭발",
     "description": "<p>뿌리 레시가 죽으면, 원초적인 에너지가 몸에서 폭발하여 @Damage[1d4[healing,vitality]|shortLabel] 체력을 @Template[type:emanation|distance:30] 내의 모든 식물 생물에게 회복시킵니다. 이 지역은 즉시 뿌리와 덩굴로 가득 차 어려운 지형이 됩니다. 이 지형이 이 식물들에게 적합한 환경이 아니라면, 24시간 후에 시들게 됩니다.</p>",
     "src": "L1"
    },
@@ -19433,7 +19433,7 @@
     "src": "manual"
    },
    "group-impression": {
-    "name": "그룹 인상",
+    "name": "집단에게 인상 남기기",
     "description": "<p>판사가 @UUID[Compendium.pf2e.actionspf2e.Item.OX4fy22hQgUHDr0q]{인상을 남기다}를 수행할 때, 외교 판정 결과를 한 명의 대상이 아닌 최대 네 명의 대상의 의지 DC와 비교할 수 있습니다.",
     "src": "L1"
    },
@@ -19513,12 +19513,12 @@
     "src": "strike"
    },
    "rugged-travel": {
-    "name": "거친 여행",
+    "name": "험지 이동",
     "description": "<p>콜로는 걸음 또는 일반 이동(Stride)을 할 때마다, 이동하는 첫 번째 칸의 어려운 지형을 무시합니다.",
     "src": "L1"
    },
    "reactive-strike": {
-    "name": "반응 공격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -19773,12 +19773,12 @@
     "src": "L1"
    },
    "furious-charge": {
-    "name": "격노의 돌격",
+    "name": "맹렬한 돌격",
     "description": "<p>에이돌론은 두 번 이동를 한 다음 공격을 합니다. 20피트 이상 이동한 경우, 공격 롤에 +2의 상황 보너스를 얻습니다.",
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -19828,7 +19828,7 @@
     "src": "equip"
    },
    "torch-combatant": {
-    "name": "횃불 전투원",
+    "name": "횃불 싸움꾼",
     "description": "<p>횃불병은 횃불로 공격하는 데 능숙하며, @UUID[Compendium.pf2e.equipment-srd.Item.8Jdw4yAzWYylGePS]{횃불}로 치명타를 입힐 경우 1의 지속 피해가 발생합니다.",
     "src": "L1"
    },
@@ -19863,7 +19863,7 @@
   "speeds": null,
   "items": {
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    },
@@ -19874,7 +19874,7 @@
    },
    "troop-defenses": {
     "name": "부대 방어",
-    "description": "<p><strong>임계값</strong> 70 (3 세그먼트), 35 (2 세그먼트)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
+    "description": "<p><strong>한계치</strong> 70(3구획), 35(2구획)</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.TroopDefenses]</p>",
     "src": "L1"
    },
    "bombing-barrage": {
@@ -19904,7 +19904,7 @@
    },
    "troop-movement": {
     "name": "부대 이동",
-    "description": "<p>부대가 이동할 때마다 해당 부대의 세그먼트 중 하나를 이동시키고 나머지 세그먼트는 그 뒤를 따라갑니다. 이동이 끝난 후, 이동한 세그먼트와 인접한 나머지 세그먼트를 원하는 대로 그룹화할 수 있습니다. 단, 어떤 세그먼트도 이동한 세그먼트보다 멀리 이동하지 않아야 합니다. 부대를 이동시키지 않기로 선택한 경우, 한 세그먼트가 제자리에 머무는 한 모든 세그먼트의 위치를 재조정할 수 있습니다.</p>",
+    "description": "<p>부대가 이동할 때는 구획 하나를 움직이고 나머지 구획이 그 뒤를 따릅니다. 이동을 마칠 때 나머지 구획을 움직인 구획에 인접하게 원하는 대로 배치할 수 있지만, 어느 구획도 움직인 구획보다 멀리 이동해서는 안 됩니다. 부대를 이동시키지 않기로 하면, 구획 하나가 제자리에 남아 있는 한 대신 모든 구획의 위치를 다시 배치할 수 있습니다.</p>",
     "src": "L1"
    },
    "shields-up": {
@@ -19923,13 +19923,13 @@
   "speeds": null,
   "items": {
    "no-peeking": {
-    "name": "엿보지 마!",
-    "description": "<p>광대는 인접한 적의 얼굴에 분필이나 얼굴 가루를 불어넣습니다. 대상은 @Check[fortitude|dc:29] 내성 굴림을 해야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 1 라운드 동안 눈부심과 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 1 라운드 동안 @UUID[Compendium.pf2e.conditionitems.Item.XgEqL1kFApUbl5Z2]{실명} 상태가 됩니다. </p>",
+    "name": "훔쳐보기 없기!",
+    "description": "<p>어릿광대가 인접한 적의 얼굴에 분필 가루나 분을 불어 뿌립니다. 대상은 DC 29 인내 내성을 해야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 목표는 1라운드 동안 @link[conditions.dazzled]{눈부심} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상이 1라운드 동안 눈부심 상태와 @link[conditions.off-guard]{무방비} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 1라운드 동안 @link[conditions.blinded]{실명} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "pointed-joke": {
-    "name": "날카로운 농담",
-    "description": "<p>궁정 광대는 협박 대신 공연을 사용하여 [[/act demoralize statistic=performance]]를 사용할 수 있습니다.</p>",
+    "name": "뼈 있는 농담",
+    "description": "<p>궁정 어릿광대는 위협 대신 공연으로 사기 꺾기 (공연)를 할 수 있습니다.</p>",
     "src": "L1"
    },
    "dagger": {
@@ -19988,7 +19988,7 @@
     "src": "manual"
    },
    "drunken-rage": {
-    "name": "술에 취한 분노",
+    "name": "취중 분노",
     "description": "<p><strong>요구 조건</strong> 술에 취한 자는 취해 있으며, @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{피로한} 상태가 아니며 분노하지 않습니다</p><hr /><p><strong>효과</strong> 술에 취한 자는 술에 취한 분노에 휩싸입니다. 술에 취한 분노가 끝날 때까지 6의 임시 체력을 얻습니다. 분노 상태에서는 근접 공격으로 4의 추가 피해를 주고 AC에 -1의 페널티를 받습니다. 술에 취한 사람은 @UUID[Compendium.pf2e.actionspf2e.Item.BlAOM2X92SI6HMtJ]{Seek}를 제외한 집중 행동을 사용할 수 없습니다. 분노는 1분 동안 지속되며, 술에 취한 자가 @UUID[Compendium.pf2e.conditionitems.Item.fBnFDH2MTzgFijKf]{의식 상실} 상태가 되거나 술에서 깨어날 때까지 지속됩니다. 술에 취한 자는 자발적으로 분노를 멈출 수 없습니다. 분노가 끝난 후, 술에 취한 자는 이 행동으로 인해 1분 동안 임시 HP를 얻을 수 없습니다.</p>",
     "src": "L1"
    },
@@ -20023,7 +20023,7 @@
     "src": "L1"
    },
    "quick-grenadier": {
-    "name": "빠른 수류탄병",
+    "name": "재빠른 척탄병",
     "description": "<p>공성 파괴자는 상호 작용을 통해 수류탄을 꺼낸 다음, 그 수류탄으로 공격합니다.",
     "src": "L1"
    },
@@ -20043,7 +20043,7 @@
     "src": "lore"
    },
    "expanded-splash": {
-    "name": "확장된 방사",
+    "name": "넓게 튀는 파편",
     "description": "<p>공성 파괴자의 수류탄은 @Template[burst|distance:10]{10피트 반경}에 방사 피해를 입힙니다.",
     "src": "L1"
    },
@@ -20088,7 +20088,7 @@
   "speeds": null,
   "items": {
    "buck": {
-    "name": "벅",
+    "name": "날뛰기",
     "description": "<p>@Check[reflex|dc:21]</p>\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Buck]</p>",
     "src": "L1"
    },
@@ -20098,7 +20098,7 @@
     "src": "strike"
    },
    "into-the-fray": {
-    "name": "전투에 돌입하다",
+    "name": "싸움 속으로",
     "description": "<p>경험이 풍부한 전쟁 말은 [[/act demoralize]]{Demoralizes} 인접한 중간 크기 또는 더 작은 생물을 공격합니다. 이 공격 시 Demoralize는 청각적 특성을 잃고 시각적 특성을 얻으며, 경험이 풍부한 전쟁 말이 해당 언어에 익숙하지 않아도 페널티를 받지 않습니다.</p>",
     "src": "L1"
    },
@@ -20163,7 +20163,7 @@
     "src": "equip"
    },
    "reactive-strike": {
-    "name": "반격",
+    "name": "반응 타격",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ReactiveStrike]</p>",
     "src": "L1"
    }
@@ -20358,8 +20358,8 @@
     "src": "manual"
    },
    "unstable-collection": {
-    "name": "불안정한 컬렉션",
-    "description": "<p>무모한 과학자가 부실하게 보관된 연금술 아이템 컬렉션을 가지고 다닙니다. 생명 엘릭서 3개와 연금술 수류탄 6개. 과학자는 매일 주워 모은 재료로 이 아이템들을 보충합니다. 연금술 수류탄은 산, 냉기, 또는 화염 피해를 주고, 2의 지속 피해와 같은 유형의 2의 방사 피해를 추가합니다 (일반적으로 컬렉션에는 각 수류탄이 2개씩 들어 있습니다).</p>",
+    "name": "불안정한 소장품",
+    "description": "<p>무모한 과학자는 아무렇게나 챙겨 넣은 연금술 아이템인 생명의 엘릭서 3개와 연금술 수류탄 6개를 지니고 다닙니다. 과학자는 날마다 주워 모은 재료로 이 아이템을 다시 채웁니다. 연금술 수류탄은 산성, 냉기, 화염 피해 가운데 하나에 더해 같은 종류의 지속 피해 2와 방사 피해 2를 줍니다(대개 종류마다 수류탄이 두 개씩 있습니다).</p>",
     "src": "L1"
    },
    "fist": {
@@ -20369,7 +20369,7 @@
    },
    "unstable-explosion": {
     "name": "불안정한 폭발",
-    "description": "<p>무모한 과학자가 대성공을 당하면, 과학자의 연금술 아이템 중 하나가 폭발합니다. GM이 아이템을 무작위로 결정합니다. 폭탄인 경우, 연금술사는 폭탄의 피해를 받고, 연금술사에게 인접한 모든 생물은 방사 피해를 받습니다. 그 밖의 다른 아이템은 소모됩니다.",
+    "description": "<p>공격자가 무모한 과학자에게 치명타를 내면 과학자의 연금술 아이템 하나가 터집니다. 어떤 아이템인지는 GM이 무작위로 정합니다. 폭탄이었다면 과학자는 그 폭탄의 피해를 받고, 과학자에게 인접한 크리처는 방사 피해를 받습니다. 다른 아이템이면 버려집니다.</p>",
     "src": "L1"
    },
    "underworld-lore": {
@@ -20383,8 +20383,8 @@
     "src": "equip"
    },
    "quick-grenadier": {
-    "name": "빠른 수류탄병",
-    "description": "<p>무모한 과학자는 상호 작용을 통해 연금술 수류탄을 꺼내 원거리 공격으로 던집니다.",
+    "name": "재빠른 척탄병",
+    "description": "<p>무모한 과학자가 상호작용 행동으로 연금술 수류탄을 꺼내 던져 원거리 타격을 합니다.</p>",
     "src": "L1"
    },
    "leather-armor": {
@@ -20404,7 +20404,7 @@
    },
    "reckless-alchemy": {
     "name": "무모한 연금술",
-    "description": "<p>무모한 과학자는 두 개의 연금술 수류탄 또는 두 개의 생명 엘릭서를 하나의 아이템으로 합치려고 시도합니다. 필요한 경우 상호 작용을 통해 아이템을 꺼낼 수 있습니다. @Check[crafting|dc:22] 판정을 시도하여 두 구성 아이템을 모두 파괴하고 하나의 새로운 아이템을 만듭니다. 그들의 턴이 끝나기 전에 활성화하지 않으면, 아이템은 폭발합니다 (대실패).</p>\n<p><strong>실패</strong> 새로운 아이템은 무반응입니다.",
+    "description": "<p>무모한 과학자가 연금술 수류탄 두 개나 생명의 엘릭서 두 개를 하나로 합치려 합니다. 필요하면 상호작용으로 아이템을 꺼낼 수 있습니다. DC 22 제작 판정 판정을 하며, 재료가 된 두 아이템을 없애고 새 아이템 하나를 만듭니다.</p><hr /><p><strong>성공</strong> 새 아이템은 두 재료의 효과를 모두 온전히 지니며, 무모한 과학자가 활성화할 수 있습니다. 자기 턴이 끝나기 전에 활성화하지 않으면 아이템이 폭발합니다(대실패와 같음).</p>\n<p><strong>실패</strong> 새 아이템은 아무 효과도 없습니다.</p>\n<p><strong>대실패</strong> 불안정한 아이템이 폭발해 무모한 과학자에게 3d6 관통 피해를 줍니다.</p>",
     "src": "L1"
    }
   }
