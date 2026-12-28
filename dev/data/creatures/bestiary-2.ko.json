@@ -2498,7 +2498,7 @@
   "speeds": null,
   "items": {
    "tremorsense": {
-    "name": "진동 감지 60 피트",
+    "name": "진동 감지 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -2968,7 +2968,7 @@
     "src": "strike"
    },
    "improved-push": {
-    "name": "향상된 밀기",
+    "name": "개선된 밀치기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ImprovedPush]</p>",
     "src": "L1"
    }
@@ -7358,7 +7358,7 @@
     "src": "L1"
    },
    "regeneration": {
-    "name": "재생 10 (냉철한 철에 의해 비활성화됨)",
+    "name": "재생 10 (냉철로 비활성화)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Regeneration]</p>",
     "src": "L1"
    },
@@ -7953,7 +7953,7 @@
     "src": "cast"
    },
    "regeneration": {
-    "name": "재생 10 (냉철한 철에 의해 비활성화됨)",
+    "name": "재생 10 (냉철로 비활성화)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Regeneration]</p>",
     "src": "L1"
    },

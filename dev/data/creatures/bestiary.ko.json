@@ -553,7 +553,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -1243,7 +1243,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -7543,7 +7543,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -7993,7 +7993,7 @@
     "src": "strike"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -10428,7 +10428,7 @@
     "src": "spell"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -13338,7 +13338,7 @@
     "src": "spell"
    },
    "tremorsense": {
-    "name": "진동 감지 (불확실) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -13368,7 +13368,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "감정에 대한 내성 +2",
+    "name": "감정 효과에 대한 의지 내성에 +2",
     "description": null,
     "src": "L1"
    },
@@ -13573,7 +13573,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 60 피트",
+    "name": "진동 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
