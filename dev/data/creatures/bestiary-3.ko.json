@@ -1258,7 +1258,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (정확) 40피트, (불확실) 80피트",
+    "name": "진동 감지 (정확) 40피트, (부정확) 80피트",
     "description": "<p>자갈 진드기 떼의 진동 감지는 40피트까지는 정확한 감각이고 80피트까지는 부정확한 감각입니다. 자갈 진드기 떼는 진동 감지 거리 너머의 것은 아무것도 감지하지 못합니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },

@@ -1,5 +1,8 @@
 // 업데이트 로그 데이터 — index.html·GMSheet.html 공유(gear-shell.js가 렌더). 최신 항목이 [0].
 window.CHANGELOG = [
+  { v: '0.477', date: '2026-12-28', items: [
+    '단편 모험(PFS) 몬스터 능력과 이름을 영문에서 새로 옮김',
+  ] },
   { v: '0.476', date: '2026-12-28', items: [
     '모험 경로 두 편(Hellbreakers, Hell\'s Destiny) 몬스터 능력을 영문에서 새로 번역',
   ] },

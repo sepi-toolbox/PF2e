@@ -5154,7 +5154,7 @@
    },
    "kneecapper": {
     "name": "무릎 부수기",
-    "description": "<p><strong>트리거</strong> 너글럽의 도달 범위 내에 있는 중형 크리처가 이동 액션으로 칸을 떠납니다</p>\n<hr />\n<p><strong>효과</strong> 너글럽은 트리거를 발동한 크리처의무릎을 강타하고 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}으로 쓰러뜨리려고 합니다. 누글루브는 생물의 반사 DC에 대해 @Check[acrobatics] 판정을 합니다. 성공하면, 대상은 쓰러져 넘어짐 상태가 됩니다.",
+    "description": "<p><strong>발동 조건</strong> 너글럽의 간격 안에 있는 중형 크리처가 이동 행동을 하는 중에 칸을 벗어납니다.</p>\n<hr />\n<p><strong>효과</strong> 너글럽이 발동시킨 크리처의 무릎을 후려쳐 @link[conditions.prone]{넘어짐} 상태로 만들려 합니다. 크리처의 반사 DC를 상대로 곡예 판정을 합니다. 성공하면 대상은 넘어집니다.</p>",
     "src": "L1"
    },
    "grease": {
@@ -5164,7 +5164,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>누글럽의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 대상을 공격하거나, 대상이 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}인 경우 1d10의 정밀 피해를 입힙니다.",
+    "description": "<p>너글럽의 타격은 @link[conditions.off-guard]{무방비} 상태인 대상에게 정밀 피해를 1d6 더 줍니다. 대상이 @link[conditions.prone]{넘어짐} 상태라면 대신 1d10 더 줍니다.</p>",
     "src": "L1"
    },
    "primal-innate-spells": {
