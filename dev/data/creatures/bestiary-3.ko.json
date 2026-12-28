@@ -748,7 +748,7 @@
     "src": "spell"
    },
    "speak-with-bats": {
-    "name": "박쥐와 대화",
+    "name": "박쥐와 대화하기",
     "description": "<p>니크테라는 박쥐와 소통할 수 있으며, 외교 기술을 사용하여 박쥐에게 @UUID[Compendium.pf2e.actionspf2e.Item.OX4fy22hQgUHDr0q]{인상을 남기기}하고 @UUID[Compendium.pf2e.actionspf2e.Item.DCb62iCBrJXy0Ik6]{요청} 박쥐에게서 무언가를 요청할 수 있습니다.",
     "src": "L1"
    },
@@ -763,8 +763,8 @@
     "src": "cast"
    },
    "wrath-of-spurned-hospitality": {
-    "name": "거부당한 환대의 분노",
-    "description": "<p>환대를 배신당한 니크테라는 자신의 요정 본성의 근본적인 측면이 침해된 것에 분노합니다. @Check[will|dc:20] 내성 판정에 성공하지 못하면 배신자를 무의식적으로 공격하기 시작합니다. 각 턴이 끝날 때마다, 니크테라는 의지 내성 굴림을 다시 시도하여 효과를 끝낼 수 있습니다. 그렇지 않으면, 배신자가 제압되거나 니크테라의 존재에서 사라질 때까지 효과가 지속됩니다. 의로운 분노가 지속되는 동안, nyktera는 주먹 공격의 공격 및 피해 굴림에 +2 상태 보너스를 얻습니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.he0QiJSgJWNeIoxt]{효과: 배반당한 환대의 분노}</p>",
+    "name": "짓밟힌 환대의 분노",
+    "description": "<p>베푼 환대를 배신당한 닉테라는 페이 본성의 근본이 짓밟힌 데 격분합니다. DC 20 의지 내성에 성공해야 하며, 실패하면 자기 뜻과 상관없이 배신자를 공격하기 시작합니다. 자기 턴이 끝날 때마다 원하면 이 효과를 끝내는 의지 내성을 다시 할 수 있으며, 그러지 않으면 효과는 배신자가 제압되거나 닉테라의 앞을 떠날 때까지 지속됩니다. 이 의로운 분노가 지속되는 동안 닉테라는 주먹 타격의 명중 굴림과 피해 굴림에 +2 상태 보너스를 얻습니다.</p>\n<p>Effect: Wrath of Spurned Hospitality</p>",
     "src": "L1"
    },
    "heal": {
@@ -1783,7 +1783,7 @@
   "speeds": null,
   "items": {
    "thoughtsense": {
-    "name": "생각 감지 (부정확) 60 피트",
+    "name": "생각 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Thoughtsense]</p>",
     "src": "L1"
    },
@@ -7293,7 +7293,7 @@
     "src": "spell"
    },
    "thoughtsense": {
-    "name": "생각 감지 (불확실) 60 피트",
+    "name": "생각 감지 (부정확) 60피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Thoughtsense]</p>",
     "src": "L1"
    },
@@ -8053,7 +8053,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 30 피트",
+    "name": "텔레파시 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
