@@ -194,7 +194,7 @@
    },
    "heal": {
     "name": "치유",
-    "description": "<p>활력 에너지를 흘려보내 살아 있는 이를 치유하거나 언데드에게 피해를 줍니다. 대상이 원하는 살아 있는 크리처면 HP를 1d8 회복시킵니다. 대상이 언데드면 그만큼 활력 피해를 주며, 대상은 기본 인내 내성을 합니다. 이 주문을 시전할 때 쓰는 행동 수에 따라 대상, 거리, 범위와 그 밖의 요소가 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 살아 있는 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 동작, 음성)</strong> 30피트 방사로 활력 에너지를 퍼뜨립니다. 폭발 안의 모든 살아 있는 크리처와 언데드 크리처가 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
+    "description": "<p>활력 에너지를 흘려보내 살아 있는 이를 치유하거나 언데드에게 피해를 줍니다. 대상이 원하는 살아 있는 크리처면 HP를 1d8 회복시킵니다. 대상이 언데드면 그만큼 활력 피해를 주며, 대상은 기본 인내 내성을 굴립니다. 이 주문을 시전할 때 쓰는 행동 수에 따라 대상, 거리, 범위와 그 밖의 요소가 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 살아 있는 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 동작, 음성)</strong> 30피트 방사로 활력 에너지를 퍼뜨립니다. 폭발 안의 모든 살아 있는 크리처와 언데드 크리처가 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
     "src": "spell"
    },
    "consecrate": {
@@ -254,7 +254,7 @@
    },
    "heal": {
     "name": "치유",
-    "description": "<p>활력 에너지를 흘려보내 살아 있는 이를 치유하거나 언데드에게 피해를 줍니다. 대상이 원하는 살아 있는 크리처면 HP를 1d8 회복시킵니다. 대상이 언데드면 그만큼 활력 피해를 주며, 대상은 기본 인내 내성을 합니다. 이 주문을 시전할 때 쓰는 행동 수에 따라 대상, 거리, 범위와 그 밖의 요소가 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 살아 있는 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 동작, 음성)</strong> 30피트 방사로 활력 에너지를 퍼뜨립니다. 폭발 안의 모든 살아 있는 크리처와 언데드 크리처가 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
+    "description": "<p>활력 에너지를 흘려보내 살아 있는 이를 치유하거나 언데드에게 피해를 줍니다. 대상이 원하는 살아 있는 크리처면 HP를 1d8 회복시킵니다. 대상이 언데드면 그만큼 활력 피해를 주며, 대상은 기본 인내 내성을 굴립니다. 이 주문을 시전할 때 쓰는 행동 수에 따라 대상, 거리, 범위와 그 밖의 요소가 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 살아 있는 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 동작, 음성)</strong> 30피트 방사로 활력 에너지를 퍼뜨립니다. 폭발 안의 모든 살아 있는 크리처와 언데드 크리처가 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
     "src": "spell"
    },
    "cry-of-destruction": {
@@ -269,7 +269,7 @@
    },
    "harm": {
     "name": "해악",
-    "description": "<p>공허 에너지를 흘려보내 산 자를 해치거나 언데드를 치유합니다. 대상이 살아 있는 크리처라면 공허 1d8 피해를 주며, 대상은 기본 인내 내성을 합니다. 대상이 동의한 언데드 크리처라면 그만큼 HP를 회복시킵니다. 이 주문을 시전할 때 쓴 행동 수에 따라 대상, 거리, 범위와 그 밖의 사항이 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 언데드 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 음성, 동작)</strong> 30피트 방사로 공허 에너지를 퍼뜨립니다. 범위 안의 살아 있는 크리처와 언데드 크리처가 모두 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
+    "description": "<p>공허 에너지를 흘려보내 산 자를 해치거나 언데드를 치유합니다. 대상이 살아 있는 크리처라면 공허 1d8 피해를 주며, 대상은 기본 인내 내성을 굴립니다. 대상이 동의한 언데드 크리처라면 그만큼 HP를 회복시킵니다. 이 주문을 시전할 때 쓴 행동 수에 따라 대상, 거리, 범위와 그 밖의 사항이 정해집니다.</p>\n<p><span class=\"action-glyph\">1</span> <strong>(동작)</strong> 주문의 거리가 접촉입니다.</p>\n<p><span class=\"action-glyph\">2</span> <strong>(음성, 동작)</strong> 주문의 거리가 30피트입니다. 언데드 크리처를 치유한다면 회복하는 HP가 8 늘어납니다.</p>\n<p><span class=\"action-glyph\">3</span> <strong>(물질, 음성, 동작)</strong> 30피트 방사로 공허 에너지를 퍼뜨립니다. 범위 안의 살아 있는 크리처와 언데드 크리처가 모두 대상이 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 치유량이나 피해가 1d8 늘어나고, 2행동으로 시전할 때의 추가 치유가 8 늘어납니다.</p>",
     "src": "spell"
    },
    "read-aura": {
@@ -304,7 +304,7 @@
   "items": {
    "grim-tendrils": {
     "name": "음산한 촉수",
-    "description": "<p>손끝에서 어둠의 촉수가 뻗어 나와 허공을 내달립니다. 직선 안의 살아 있는 크리처에게 공허 피해 2d4와 지속 출혈 피해 1을 줍니다. 직선 안의 살아 있는 크리처는 각자 인내 내성을 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 공허 피해를 절반만 받고 지속 출혈 피해는 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 공허 피해와 지속 출혈 피해를 모두 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 공허 피해가 2d4, 지속 출혈 피해가 1 늘어납니다.</p>",
+    "description": "<p>손끝에서 어둠의 촉수가 뻗어 나와 허공을 내달립니다. 직선 안의 살아 있는 크리처에게 공허 피해 2d4와 지속 출혈 피해 1을 줍니다. 직선 안의 살아 있는 크리처는 각자 인내 내성을 굴립니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 공허 피해를 절반만 받고 지속 출혈 피해는 받지 않습니다.</p>\n<p><strong>실패</strong> 크리처는 피해를 모두 받습니다.</p>\n<p><strong>대실패</strong> 크리처는 공허 피해와 지속 출혈 피해를 모두 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 공허 피해가 2d4, 지속 출혈 피해가 1 늘어납니다.</p>",
     "src": "spell"
    },
    "staff-of-power": {
@@ -339,7 +339,7 @@
    },
    "fear": {
     "name": "공포",
-    "description": "<p>대상의 마음에 두려움을 심습니다. 대상은 의지 내성을 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.frightened]{1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.frightened]{2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 @link[conditions.frightened]{3} 상태가 되고 1라운드 동안 @link[conditions.fleeing] 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 크리처를 5명까지 대상으로 삼을 수 있습니다.</p>",
+    "description": "<p>대상의 마음에 두려움을 심습니다. 대상은 의지 내성을 굴립니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 @link[conditions.frightened]{1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상은 @link[conditions.frightened]{2} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 대상은 @link[conditions.frightened]{3} 상태가 되고 1라운드 동안 @link[conditions.fleeing] 상태가 됩니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 크리처를 5명까지 대상으로 삼을 수 있습니다.</p>",
     "src": "spell"
    },
    "lightning-bolt": {
@@ -369,7 +369,7 @@
    },
    "daze": {
     "name": "정신 혼란",
-    "description": "<p>대상의 정신에 충격을 주어 멍하게 만듭니다. 정신 피해 1d6을 주며, 대상은 기본 의지 내성을 합니다. 대실패하면 대상은 @link[conditions.stunned]{1} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d6 늘어납니다.</p>",
+    "description": "<p>대상의 정신에 충격을 주어 멍하게 만듭니다. 정신 피해 1d6을 주며, 대상은 기본 의지 내성을 굴립니다. 대실패하면 대상은 @link[conditions.stunned]{1} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 피해가 1d6 늘어납니다.</p>",
     "src": "spell"
    },
    "ray-of-frost": {
@@ -379,7 +379,7 @@
    },
    "electric-arc": {
     "name": "전기 아크",
-    "description": "<p>번개 줄기가 한 대상에게서 다른 대상에게로 튑니다. 각 대상은 전기 피해를 2d4 받으며 기본 반사 내성을 합니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
+    "description": "<p>번개 줄기가 한 대상에게서 다른 대상에게로 튑니다. 각 대상은 전기 피해를 2d4 받으며 기본 반사 내성을 굴립니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
     "src": "spell"
    },
    "taste-blood": {
@@ -389,7 +389,7 @@
    },
    "void-warp": {
     "name": "공허 왜곡",
-    "description": "<p>공허를 불러 생명력을 해칩니다. 대상은 공허 피해를 2d4 받으며 기본 인내 내성을 합니다. 대실패하면 당신의 다음 턴이 시작될 때까지 @link[conditions.enfeebled]{1} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
+    "description": "<p>공허를 불러 생명력을 해칩니다. 대상은 공허 피해를 2d4 받으며 기본 인내 내성을 굴립니다. 대실패하면 당신의 다음 턴이 시작될 때까지 @link[conditions.enfeebled]{1} 상태도 됩니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 피해가 1d4 늘어납니다.</p>",
     "src": "spell"
    },
    "explorers-clothing": {
@@ -414,7 +414,7 @@
    },
    "oil-of-unlife-lesser": {
     "name": "불사의 기름 (하급)",
-    "description": "<p><strong>활성화</strong> <span class=\"action-glyph\">1</span> (조작)</p><hr /><p>이 묽고 검은 액체는 뼛속까지 시린 한기를 안기면서 언데드 크리처의 육신이나 영적 형체를 빠르게 되돌립니다. <em>죽음의 기름</em>을 언데드 크리처나 공허 치유가 있는 살아 있는 크리처에게 끼얹으면, 기름이 몸에 금세 스며들어 크리처가 HP를 2d8+5 회복 회복합니다. 무형 언데드에게 <em>죽음의 기름</em>을 부을 수도 있으며, 이 경우 크리처가 기름을 자기 안으로 흡수합니다.</p>",
+    "description": "<p><strong>활성화</strong> <span class=\"action-glyph\">1</span> (조작)</p><hr /><p>이 묽고 검은 액체는 뼛속까지 시린 한기를 안기면서 언데드 크리처의 육신이나 영적 형체를 빠르게 되돌립니다. <em>죽음의 기름</em>을 언데드 크리처나 공허 치유가 있는 살아 있는 크리처에게 끼얹으면, 기름이 몸에 금세 스며들어 크리처가 HP를 2d8+5 회복 회복합니다. 비실체 언데드에게 <em>죽음의 기름</em>을 부을 수도 있으며, 이 경우 크리처가 기름을 자기 안으로 흡수합니다.</p>",
     "src": "equip"
    },
    "create-undead": {
@@ -439,7 +439,7 @@
    },
    "blood-vendetta": {
     "name": "피의 복수",
-    "description": "<p><strong>요구 사항</strong> 당신이 피를 흘릴 수 있어야 합니다.</p>\n<p><strong>발동 조건</strong> 크리처가 당신에게 관통 피해, 참격 피해, 지속 출혈 피해를 줍니다.</p>\n<hr />\n<p>감히 당신의 피를 흘리게 한 대상을 저주해 벌합니다. 대상은 지속 출혈 피해를 2d6 받으며 의지 내성을 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 지속 출혈 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 대상은 지속 출혈 피해를 모두 받습니다. 출혈이 멈출 때까지 관통 피해와 참격 피해에 대한 약점 1을 얻습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 지속 출혈 피해를 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 지속 출혈 피해가 2d6 늘어납니다.</p>",
+    "description": "<p><strong>요구 사항</strong> 당신이 피를 흘릴 수 있어야 합니다.</p>\n<p><strong>발동 조건</strong> 크리처가 당신에게 관통 피해, 참격 피해, 지속 출혈 피해를 줍니다.</p>\n<hr />\n<p>감히 당신의 피를 흘리게 한 대상을 저주해 벌합니다. 대상은 지속 출혈 피해를 2d6 받으며 의지 내성을 굴립니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 지속 출혈 피해를 절반만 받습니다.</p>\n<p><strong>실패</strong> 대상은 지속 출혈 피해를 모두 받습니다. 출혈이 멈출 때까지 관통 피해와 참격 피해에 대한 약점 1을 얻습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 지속 출혈 피해를 두 배로 받습니다.</p>\n<hr />\n<p><strong>고양 (+2)</strong> 지속 출혈 피해가 2d6 늘어납니다.</p>",
     "src": "spell"
    },
    "bind-undead": {
