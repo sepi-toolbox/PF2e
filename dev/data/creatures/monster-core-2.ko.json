@@ -360,7 +360,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "돌과 대화하기",
-  "speeds": null,
+  "speeds": "돌에서만 등반",
   "items": {
    "nymph-queen-tied-to-the-land": {
     "name": "땅에 매인 몸",
@@ -1279,7 +1279,7 @@
    },
    "painsight": {
     "name": "고통 감지",
-    "description": "<p>벨스트렉들은 자신이 보는 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{Wounded} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
+    "description": "<p>벨스트렉들은 자신이 보는 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{부상} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
     "src": "L1"
    },
    "sound-body": {
@@ -1430,7 +1430,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "정글 통과",
   "items": {
    "staff": {
     "name": "지팡이",
@@ -2824,7 +2824,7 @@
    },
    "painsight": {
     "name": "고통 감지",
-    "description": "<p>벨스트렉들은 시야에 들어온 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{Wounded} 상태 여부와 해당 상태의 수치도 자동으로 파악한다.</p>",
+    "description": "<p>벨스트렉들은 시야에 들어온 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{부상} 상태 여부와 해당 상태의 수치도 자동으로 파악한다.</p>",
     "src": "L1"
    },
    "reactive-strike": {
@@ -3395,7 +3395,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "무장 해제에 대해 +2",
   "items": {
    "halberd": {
     "name": "할버드",
@@ -3520,7 +3520,7 @@
   "hpdetails": "재생, 공허 치유, 역치 70(3단계), 35(2단계)",
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "부대 이동",
   "items": {
    "troop-defenses": {
     "name": "부대 방어",
@@ -4335,7 +4335,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "어떤 언어도 구사할 수 없음",
-  "speeds": null,
+  "speeds": "식물 사이로 걷기",
   "items": {
    "pounce": {
     "name": "덮치기",
@@ -4545,7 +4545,7 @@
   "hpdetails": null,
   "perception": "폭풍 시야",
   "languages": "폭풍의 목소리",
-  "speeds": null,
+  "speeds": "폭풍 통과",
   "items": {
    "clairvoyance": {
     "name": "투시",
@@ -5430,7 +5430,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "물을 머금은 동안 15피트",
   "items": {
    "consume-lake": {
     "name": "호수 흡수",
@@ -5464,7 +5464,7 @@
    },
    "spray-water": {
     "name": "물 분사",
-    "description": "<p><strong>요구 사항</strong> 베르베로카가 물에 잠겼다.</p><hr /><p><strong>효과</strong> 베르베로카가 @Template[line|distance:60] 범위의 물기둥을 분출한다. 직선 상의 모든 생물은 @Damage[6d8[bludgeoning]|options:area-damage]의 피해를 받는다 (@Check[reflex|dc:35|basic|options:area-effect,forced-movement,inflicts:prone] 내성). 내성에 실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 상태가 되고 5피트(대실패 시 10피트) 뒤로 밀려난다.</p>",
+    "description": "<p><strong>요구 사항</strong> 베르베로카가 물에 잠겼다.</p><hr /><p><strong>효과</strong> 베르베로카가 @Template[line|distance:60] 범위의 물기둥을 분출한다. 직선 상의 모든 생물은 @Damage[6d8[bludgeoning]|options:area-damage]의 피해를 받는다 (@Check[reflex|dc:35|basic|options:area-effect,forced-movement,inflicts:prone] 내성). 내성에 실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{넘어짐} 상태가 되고 5피트(대실패 시 10피트) 뒤로 밀려난다.</p>",
     "src": "L1"
    },
    "grab": {
@@ -6438,7 +6438,7 @@
     "src": "L1"
    },
    "warfare-lore": {
-    "name": "전쟁 지식(Warfare Lore)",
+    "name": "전쟁 지식",
     "description": null,
     "src": "L1"
    },
@@ -6765,7 +6765,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "정글 통과",
   "items": {
    "sickle": {
     "name": "낫",
@@ -6925,7 +6925,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "정신감응 100피트",
-  "speeds": null,
+  "speeds": "비행",
   "items": {
    "claw": {
     "name": "발톱",
@@ -6969,7 +6969,7 @@
    },
    "isolate-foes": {
     "name": "적 격리",
-    "description": "<p><strong>발동 빈도</strong> 하루에 한 번 </p>\n<hr />\n<p><strong>효과</strong> 싯탈은 적의 동료들을 고립시키려 시도하며, 각 생물에게 친구와 동맹이 사라지고 자신만 극복할 수 없는 위협에 맞서고 있다는 인상을 강요한다. 심탈은 최대 네 마리의 생물을 선택하며, 각 대상은 서로 인접해 있어야 한다. 모든 대상은 @Check[will|dc:38] 내성 굴림을 시도해야 한다. 실패 시 대상은 모든 아군과 위상이 어긋난다. 영향을 받은 생물은 아군을 인지하거나 상호작용할 수 없으며, 아군이 존재하지 않는 것처럼 아군의 공간으로 이동할 수 있다. 동료 역시 영향을 받은 생물을 인지하거나 상호작용할 수 없으나, 한 가지 예외가 있다: 동료는 @UUID[Compendium.pf2e.spells-srd.Item.SUKaxVZW2TlM8lu0]{Cleanse Affliction}으로 영향을 받은 생물을 표적하여 효과를 제거할 수 있다. 영향을 받은 생물은 24시간마다 새로운 내성 굴림을 시도하여 이 효과를 종료할 수 있다.</p>",
+    "description": "<p><strong>발동 빈도</strong> 하루에 한 번 </p>\n<hr />\n<p><strong>효과</strong> 싯탈은 적의 동료들을 고립시키려 시도하며, 각 생물에게 친구와 동맹이 사라지고 자신만 극복할 수 없는 위협에 맞서고 있다는 인상을 강요한다. 심탈은 최대 네 마리의 생물을 선택하며, 각 대상은 서로 인접해 있어야 한다. 모든 대상은 @Check[will|dc:38] 내성 굴림을 시도해야 한다. 실패 시 대상은 모든 아군과 위상이 어긋난다. 영향을 받은 생물은 아군을 인지하거나 상호작용할 수 없으며, 아군이 존재하지 않는 것처럼 아군의 공간으로 이동할 수 있다. 동료 역시 영향을 받은 생물을 인지하거나 상호작용할 수 없으나, 한 가지 예외가 있다: 동료는 @UUID[Compendium.pf2e.spells-srd.Item.SUKaxVZW2TlM8lu0]{고통 정화}로 영향을 받은 생물을 표적하여 효과를 제거할 수 있다. 영향을 받은 생물은 24시간마다 새로운 내성 굴림을 시도하여 이 효과를 종료할 수 있다.</p>",
     "src": "L1"
    },
    "despoiler": {
@@ -7020,7 +7020,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "돌 딛기",
   "items": {
    "shape-stone": {
     "name": "돌 빚기 (자유 사용)",
@@ -7380,7 +7380,7 @@
   "hpdetails": "빠른 치유 5",
   "perception": "엔트로피 감지 (불확실) 60피트",
   "languages": "트루스피치",
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "inflict-warpwave": {
     "name": "왜곡파 일으키기",
@@ -7399,7 +7399,7 @@
    },
    "warpwaves": {
     "name": "왜곡파",
-    "description": "<p>많은 프로테안은 왜곡파라고 하는 불안정한 현실의 물결을 주위에 일으켜, 시간과 공간이 어지럽게 뒤바뀌는 느낌을 적에게 줄 수 있습니다.</p>\n<p>크리처가 내성 굴림에 실패해 왜곡파의 영향을 받으면 1d8을 굴리고 아래 표에서 그 크리처에게 나타나는 효과를 확인합니다.</p>\n<p>따로 정하지 않는 한 왜곡파 효과는 1d4라운드 동안 지속되며, 새 왜곡파 효과는 크리처에게 이미 작용하던 이전 왜곡파 효과를 없앱니다.</p>\n<hr />\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>d8</th>\n<th>왜곡파 효과</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>@link[conditions.clumsy]{서투름 2} (대실패하면 @link[conditions.clumsy]{서투름 3})</td>\n</tr>\n<tr>\n<td>2</td>\n<td>@link[conditions.confused]{혼란} 상태가 되고 임시 HP 4d6점을 얻음</td>\n</tr>\n<tr>\n<td>3</td>\n<td>@link[conditions.dazzled]{눈부심} (대실패하면 영구히)</td>\n</tr>\n<tr>\n<td>4</td>\n<td>@link[conditions.enfeebled]{약화 2} (대실패하면 @link[conditions.enfeebled]{약화 3})</td>\n</tr>\n<tr>\n<td>5</td>\n<td>에너지 가닥에 묶여 @link[conditions.immobilized]{이동 불가}</td>\n</tr>\n<tr>\n<td>6</td>\n<td>@link[conditions.quickened]{가속} (보폭, 타격, 걸음에만)</td>\n</tr>\n<tr>\n<td>7</td>\n<td>@link[conditions.slowed]{Slowed 1}</td>\n</tr>\n<tr>\n<td>8</td>\n<td>@link[conditions.stupefied]{현기증 2} (대실패하면 @link[conditions.stupefied]{현기증 3})</td>\n</tr>\n</tbody>\n</table>",
+    "description": "<p>많은 프로테안은 왜곡파라고 하는 불안정한 현실의 물결을 주위에 일으켜, 시간과 공간이 어지럽게 뒤바뀌는 느낌을 적에게 줄 수 있습니다.</p>\n<p>크리처가 내성 굴림에 실패해 왜곡파의 영향을 받으면 1d8을 굴리고 아래 표에서 그 크리처에게 나타나는 효과를 확인합니다.</p>\n<p>따로 정하지 않는 한 왜곡파 효과는 1d4라운드 동안 지속되며, 새 왜곡파 효과는 크리처에게 이미 작용하던 이전 왜곡파 효과를 없앱니다.</p>\n<hr />\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>d8</th>\n<th>왜곡파 효과</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>@link[conditions.clumsy]{서투름 2} (대실패하면 @link[conditions.clumsy]{서투름 3})</td>\n</tr>\n<tr>\n<td>2</td>\n<td>@link[conditions.confused]{혼란} 상태가 되고 임시 HP 4d6점을 얻음</td>\n</tr>\n<tr>\n<td>3</td>\n<td>@link[conditions.dazzled]{눈부심} (대실패하면 영구히)</td>\n</tr>\n<tr>\n<td>4</td>\n<td>@link[conditions.enfeebled]{약화 2} (대실패하면 @link[conditions.enfeebled]{약화 3})</td>\n</tr>\n<tr>\n<td>5</td>\n<td>에너지 가닥에 묶여 @link[conditions.immobilized]{이동 불가}</td>\n</tr>\n<tr>\n<td>6</td>\n<td>@link[conditions.quickened]{가속} (보폭, 타격, 걸음에만)</td>\n</tr>\n<tr>\n<td>7</td>\n<td>@link[conditions.slowed]{둔화 1}</td>\n</tr>\n<tr>\n<td>8</td>\n<td>@link[conditions.stupefied]{현기증 2} (대실패하면 @link[conditions.stupefied]{현기증 3})</td>\n</tr>\n</tbody>\n</table>",
     "src": "L1"
    },
    "truespeech": {
@@ -8369,7 +8369,7 @@
    },
    "solar-flare": {
     "name": "태양 섬광",
-    "description": "<p>30 feet. When a creature ends its turn in the aura, it takes @Damage[2d6[fire]|options:area-damage] damage (@Check[fortitude|dc:33|basic|options:area-effect,inflicts:dazzled] save). On a failed save, it also becomes @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{Dazzled} until the end of its next turn. The anguished fame can activate or deactivate this aura by using a single action with the concentrate trait.</p>",
+    "description": "<p>30 feet. When a creature ends its turn in the aura, it takes @Damage[2d6[fire]|options:area-damage] damage (@Check[fortitude|dc:33|basic|options:area-effect,inflicts:dazzled] save). On a failed save, it also becomes @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{눈부심} until the end of its next turn. The anguished fame can activate or deactivate this aura by using a single action with the concentrate trait.</p>",
     "src": "L1"
    },
    "fireball": {
@@ -8474,7 +8474,7 @@
    },
    "scroll-of-1st-rank-spell": {
     "name": "정신 연결 두루마리",
-    "description": "<p>@link[spells.mindlink]{Mindlink}</p><hr /><p>두루마리로 주문을 시전하려면 한 손에 두루마리를 들고, 그 주문의 평소 행동 수로 주문 시전 활동을 해서 두루마리를 작동해야 합니다.</p>\n<p>그 주문이 자신의 주문 목록에 있어야 합니다. 주문을 시전하는 것은 자신이므로 자신의 주문 명중 수정치와 주문 DC를 씁니다. 주문은 자신의 전통에 맞는 특성(비전, 신성, 오컬트, 원시)도 얻습니다.</p>\n<p>물질적인 비용은 두루마리를 만들 때 이미 치렀으므로 두루마리로 시전할 때는 필요 없습니다. 주문에 집중 도구가 필요하다면, 두루마리로 시전할 때도 그 집중 도구를 지니고 있어야 합니다.</p>\n<hr />\n<p><em>참고: 특정 주문의 두루마리나 완드를 만들려면, 컴펜디움이나 컴펜디움 브라우저에서 주문을 끌어 PC, NPC, 전리품 액터의 소지품에 놓으십시오.</em></p>",
+    "description": "<p>@link[spells.mindlink]{정신 연결}</p><hr /><p>두루마리로 주문을 시전하려면 한 손에 두루마리를 들고, 그 주문의 평소 행동 수로 주문 시전 활동을 해서 두루마리를 작동해야 합니다.</p>\n<p>그 주문이 자신의 주문 목록에 있어야 합니다. 주문을 시전하는 것은 자신이므로 자신의 주문 명중 수정치와 주문 DC를 씁니다. 주문은 자신의 전통에 맞는 특성(비전, 신성, 오컬트, 원시)도 얻습니다.</p>\n<p>물질적인 비용은 두루마리를 만들 때 이미 치렀으므로 두루마리로 시전할 때는 필요 없습니다. 주문에 집중 도구가 필요하다면, 두루마리로 시전할 때도 그 집중 도구를 지니고 있어야 합니다.</p>\n<hr />\n<p><em>참고: 특정 주문의 두루마리나 완드를 만들려면, 컴펜디움이나 컴펜디움 브라우저에서 주문을 끌어 PC, NPC, 전리품 액터의 소지품에 놓으십시오.</em></p>",
     "src": "equip"
    },
    "frostbite": {
@@ -8669,7 +8669,7 @@
    },
    "ground-pound": {
     "name": "지면 강타",
-    "description": "<p>아르고스가 거대한 벌크를 들어 올린 뒤 힘차게 내리꽂는다. @Template[type:emanation|distance:10] 내 모든 생물은 @Damage[5d8[bludgeoning]|options:area-damage]의 피해를 받는다 (@Check[reflex|dc:27|basic|options:area-effect,inflicts:prone] 내성). 이 내성에 대실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 상태가 된다. </p>",
+    "description": "<p>아르고스가 거대한 벌크를 들어 올린 뒤 힘차게 내리꽂는다. @Template[type:emanation|distance:10] 내 모든 생물은 @Damage[5d8[bludgeoning]|options:area-damage]의 피해를 받는다 (@Check[reflex|dc:27|basic|options:area-effect,inflicts:prone] 내성). 이 내성에 대실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{넘어짐} 상태가 된다. </p>",
     "src": "L1"
    },
    "unnatural-shriek": {
@@ -8850,7 +8850,7 @@
   "hpdetails": null,
   "perception": "엔트로피 감지 (불확실) 30피트",
   "languages": null,
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "grab": {
     "name": "움켜잡기",
@@ -10045,7 +10045,7 @@
   "hpdetails": "공허 치유",
   "perception": null,
   "languages": "정신감응 100피트",
-  "speeds": null,
+  "speeds": "비행",
   "items": {
    "truesight": {
     "name": "진시야",
@@ -10560,7 +10560,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "납작해지기",
   "items": {
    "spade": {
     "name": "삽",
@@ -10615,7 +10615,7 @@
   "hpdetails": null,
   "perception": "눈 속 시야",
   "languages": null,
-  "speeds": null,
+  "speeds": "얼음에서만 등반",
   "items": {
    "illusory-disguise": {
     "name": "환영 변장",
@@ -10965,7 +10965,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "어떤 언어도 구사할 수 없음, 정신감응 100, 트루스피치",
-  "speeds": null,
+  "speeds": "신속",
   "items": {
    "slithering-whisper": {
     "name": "미끄러지는 속삭임",
@@ -12060,7 +12060,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "신속",
   "items": {
    "swiftness": {
     "name": "신속",
@@ -14265,7 +14265,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "unfettered-movement": {
     "name": "자유 이동 (상시)",
@@ -14355,7 +14355,7 @@
   "hpdetails": "재생 30 (산, 냉기, 불에 의해 비활성화됨)",
   "perception": null,
   "languages": "동물과 대화",
-  "speeds": null,
+  "speeds": "늪 걸음",
   "items": {
    "entangling-flora": {
     "name": "얽어매는 식물",
@@ -14460,7 +14460,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "정신감응 100피트",
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "occult-innate-spells": {
     "name": "오컬트 선천 주문",
@@ -14725,7 +14725,7 @@
   "hpdetails": "빠른 치유 20",
   "perception": "엔트로피 감지 (불확실) 120피트",
   "languages": "정신감응 100피트, 트루스피치",
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "improved-grab": {
     "name": "개선된 움켜잡기",
@@ -14929,7 +14929,7 @@
    },
    "painsight": {
     "name": "고통 감지",
-    "description": "<p>벨스트렉들은 시야에 들어온 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{Wounded} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
+    "description": "<p>벨스트렉들은 시야에 들어온 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{부상} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
     "src": "L1"
    },
    "staggering-servitude": {
@@ -15245,7 +15245,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "신속",
   "items": {
    "swiftness": {
     "name": "신속",
@@ -15280,7 +15280,7 @@
   "hpdetails": "임계값 50 (3 세그먼트), 25 (2 세그먼트)",
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "부대 이동",
   "items": {
    "raptor-leap": {
     "name": "랩터 도약",
@@ -15315,7 +15315,7 @@
   "hpdetails": null,
   "perception": "눈 속 시야",
   "languages": null,
-  "speeds": null,
+  "speeds": "얼음에서만 굴착",
   "items": {
    "ice-claw": {
     "name": "얼음 발톱",
@@ -16165,7 +16165,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "대지 활주",
   "items": {
    "lance-arm": {
     "name": "창 팔",
@@ -17670,7 +17670,7 @@
   "hpdetails": "빠른 치유 1",
   "perception": "엔트로피 감지 (불명확) 30피트",
   "languages": "정신감응 (접촉 전용)",
-  "speeds": null,
+  "speeds": "자유 이동",
   "items": {
    "divine-innate-spells": {
     "name": "신성 선천 주문",
@@ -18535,7 +18535,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "대지 활주",
   "items": {
    "earth-glide": {
     "name": "대지 활주",
@@ -20999,7 +20999,7 @@
    },
    "steal-bearings": {
     "name": "방향 감지",
-    "description": "<p><strong>발동</strong> 30피트 내 생물 이동</p><hr /><p> <strong>효과</strong> 라크리데이몬은 발동한 생물을 재지향하여 결국 자신처럼 길을 잃게 하려 한다. 발동한 생물은 @Check[will|dc:17] 저항 검사를 시도한다. 결과와 상관없이, 해당 생물은 1분 동안 모든 @UUID[Compendium.pf2e.actionspf2e.Item.RDXXE7wMrSPCLv5k]{Steal} 방향 감각을 1분 동안.</p>\n<p><strong> 성공</strong> 생물은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 생물은 자신의 이동에 대해 모든 칸을 어려운 지형으로 간주합니다. </p>\n<p><strong>대실패</strong> 실패와 동일하나, 이동 동안 대상이 이동할 위치를 라크리데이몬이 결정한다. 단, 위험 지형이나 서 있을 수 없는 장소로 이동시킬 수는 없다.</p>",
+    "description": "<p><strong>발동</strong> 30피트 내 생물 이동</p><hr /><p> <strong>효과</strong> 라크리데이몬은 발동한 생물을 재지향하여 결국 자신처럼 길을 잃게 하려 한다. 발동한 생물은 @Check[will|dc:17] 저항 검사를 시도한다. 결과와 상관없이, 해당 생물은 1분 동안 모든 @UUID[Compendium.pf2e.actionspf2e.Item.RDXXE7wMrSPCLv5k]{훔치기} 방향 감각을 1분 동안.</p>\n<p><strong> 성공</strong> 생물은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 생물은 자신의 이동에 대해 모든 칸을 어려운 지형으로 간주합니다. </p>\n<p><strong>대실패</strong> 실패와 동일하나, 이동 동안 대상이 이동할 위치를 라크리데이몬이 결정한다. 단, 위험 지형이나 서 있을 수 없는 장소로 이동시킬 수는 없다.</p>",
     "src": "L1"
    },
    "vanishing-tracks": {
@@ -21390,7 +21390,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "얼음 뚫고 나아가기",
   "items": {
    "furious-carve": {
     "name": "격노의 조각",
@@ -21413,7 +21413,7 @@
     "src": "L1"
    },
    "regeneration": {
-    "name": "재생 15 (불이나 [sonic]에 의해 비활성화됨)",
+    "name": "재생 15 (화염이나 음파로 비활성화)",
     "description": null,
     "src": "L1"
    },
@@ -21470,7 +21470,7 @@
   "hpdetails": "부대 방어",
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "부대 이동",
   "items": {
    "lower-spears": {
     "name": "창을 내리쳐라!",
@@ -21875,7 +21875,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "정신감응 100피트",
-  "speeds": null,
+  "speeds": "대지 활주",
   "items": {
    "consecration-vulnerability": {
     "name": "축성에 취약",
@@ -23822,7 +23822,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "어떤 언어도 구사할 수 없음",
-  "speeds": null,
+  "speeds": "식물 사이로 걷기",
   "items": {
    "walk-through-plants": {
     "name": "식물 통과",
@@ -23862,7 +23862,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "돌에서만 등반",
   "items": {
    "light-wisp": {
     "name": "빛의 위습",
@@ -25432,7 +25432,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": "정신감응 100피트",
-  "speeds": null,
+  "speeds": "물 위 걷기",
   "items": {
    "greatclub": {
     "name": "그레이트 클럽",
@@ -25767,7 +25767,7 @@
   "hpdetails": null,
   "perception": "직기에 얹힌 손가락 (정확한) 60피트",
   "languages": "트루스피치",
-  "speeds": null,
+  "speeds": "하늘을 가로지르는 무용수, 자유 이동",
   "items": {
    "fingers-upon-the-loom": {
     "name": "직기에 얹힌 손가락",
@@ -27407,7 +27407,7 @@
   "hpdetails": null,
   "perception": "가지 위치 (정확) 30피트",
   "languages": "어떤 언어도 구사할 수 없음",
-  "speeds": null,
+  "speeds": "식물 사이로 걷기",
   "items": {
    "jaws": {
     "name": "턱",
@@ -27462,7 +27462,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "대지 활주",
   "items": {
    "tail": {
     "name": "꼬리",
@@ -28011,7 +28011,7 @@
    },
    "graveknight-graveknights-curse": {
     "name": "무덤 기사의 저주",
-    "description": "<p> 이 저주는 무덤 기사 갑옷을 최소 1시간 이상 착용한 모든 이에게 영향을 미칩니다.</p><hr /><p><strong>내성 굴림</strong> @Check[will|dc:40] 내성 성공 </p>\n<p><strong>발현</strong> 1시간</p>\n<p><strong>1단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸 1}이며 갑옷을 벗을 수 없음 (1일)</p>\n<p><strong>2단계 </strong> @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸 2}, 이동 속도 -10피트 페널티, 갑옷을 벗을 수 없음(1일)</p>\n<p><strong>3단계 </strong> 사망하며 갑옷의 무덤기사(Graveknight)로 변신.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.6rnB7nK6J6zF4vea]{효과: 무덤기사의 저주(Graveknight's Curse)}</p>",
+    "description": "<p> 이 저주는 무덤 기사 갑옷을 최소 1시간 이상 착용한 모든 이에게 영향을 미칩니다.</p><hr /><p><strong>내성 굴림</strong> @Check[will|dc:40] 내성 성공 </p>\n<p><strong>발현</strong> 1시간</p>\n<p><strong>1단계</strong> @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸 1}이며 갑옷을 벗을 수 없음 (1일)</p>\n<p><strong>2단계 </strong> @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸 2}, 이동 속도 -10피트 페널티, 갑옷을 벗을 수 없음(1일)</p>\n<p><strong>3단계 </strong> 사망하며 갑옷의 무덤기사(Graveknight)로 변신.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.6rnB7nK6J6zF4vea]{효과: 무덤기사의 저주}</p>",
     "src": "L1"
    },
    "shield": {
@@ -29167,7 +29167,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "물 위 걷기",
   "items": {
    "tresses": {
     "name": "머리카락",
@@ -30347,7 +30347,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "재빠른 걸음, 어둠의 형태",
   "items": {
    "void-warp": {
     "name": "공허 왜곡",
@@ -30725,7 +30725,7 @@
     "src": "cast"
    },
    "aura-of-renunciation": {
-    "name": "포기(Renunciation)의 오라",
+    "name": "단념의 오라",
     "description": "<p>100피트. 사마나의 오라 안에 있는 진정으로 참회하는 생물은 DC 35 @UUID[Compendium.pf2e.spells-srd.Item.8xRzLhwGL7Dgy3EZ]{성역} 주문 효과를 받습니다. 오라 내 생물이 적대적 행동을 취하면, 해당 생물에게만 성역 효과가 종료되며 오라 내 다른 생물에게는 유지됩니다. </p>\n<p>또한, 오라 내의 영혼 보석은 삼키거나 소비하거나 다른 방식으로 사용할 수 없다. 이를 시도하는 생물은 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{병약 1} 상태가 되며, @Check[fortitude|dc:37] 내성에 성공해야만 이를 피할 수 있다. </p>",
     "src": "L1"
    },
@@ -31482,7 +31482,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "대지 활주",
   "items": {
    "fist": {
     "name": "주먹",
@@ -31760,7 +31760,7 @@
     "src": "L1"
    },
    "regeneration": {
-    "name": "재생 20 (산성 또는 [sonic]에 의해 비활성화됨)",
+    "name": "재생 20 (산성 또는 소닉으로 비활성화됨)",
     "description": null,
     "src": "L1"
    },
@@ -32117,7 +32117,7 @@
   "hpdetails": null,
   "perception": null,
   "languages": null,
-  "speeds": null,
+  "speeds": "얼음에서만 굴착",
   "items": {
    "jaws": {
     "name": "턱",
@@ -32281,7 +32281,7 @@
    },
    "painsight": {
     "name": "고통 감지",
-    "description": "<p>벨스트렉들은 시야 내 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{Wounded} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
+    "description": "<p>벨스트렉들은 시야 내 생물이 @UUID[Compendium.pf2e.conditionitems.Item.3uh1r86TzbQvosxv]{파멸}, @UUID[Compendium.pf2e.conditionitems.Item.yZRUzMqrMmfLu0V1]{죽어감}, @UUID[Compendium.pf2e.conditionitems.Item.Yl48xTdMh3aeQYL2]{부상} 상태 여부와 해당 상태의 수치를 자동으로 파악한다.</p>",
     "src": "L1"
    },
    "truesight": {
