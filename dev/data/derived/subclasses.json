@@ -375,7 +375,7 @@
    "subclass_type": "대의",
    "name_ko": "정의",
    "name_en": "Justice",
-   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>신의 이름으로 정의를 좇아, 법을 따르고 법을 어긴 자를 벌합니다.</p>\n<p><strong>계율</strong> 법을 따르기, 정당한 권위나 지도자를 존중하기.</p>\n<p><strong>금기</strong> 남을 이용하기, 속임수 쓰기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.retributive-strike\">보복적 타격</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 타격이 명중하면 대상은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안에서 대상이 근접 <span class=\"ref-link rule-link\" data-rule=\"reach\">도달 거리</span> 안에 있는 아군은 각자 반응을 써서 -5 페널티를 받고 대상을 타격할 수 있습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>신의 이름으로 정의를 좇아, 법을 따르고 법을 어긴 자를 벌합니다.</p>\n<p><strong>계율</strong> 법을 따르기, 정당한 권위나 지도자를 존중하기.</p>\n<p><strong>금기</strong> 남을 이용하기, 속임수 쓰기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.retributive-strike\">보복적 타격</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 타격이 명중하면 대상은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안에서 대상이 근접 <span class=\"ref-link rule-link\" data-rule=\"reach\">도달 거리</span> 안에 있는 아군은 각자 반응을 써서 –5 페널티를 받고 대상을 타격할 수 있습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -1593,7 +1593,7 @@
      "slug": "blood-magic-aberrant",
      "name_ko": "혈통 마법: 기괴한 장막",
      "name_en": "Blood Magic: Eerie Veil",
-     "desc": "<p>불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
+     "desc": "<p>불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
      "kind": "feature"
     }
    ],
@@ -1789,7 +1789,7 @@
      "slug": "blood-magic-demonic",
      "name_ko": "혈통 마법: 죄의 타락",
      "name_en": "Blood Magic: Corruption of Sin",
-     "desc": "<p>마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
+     "desc": "<p>마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
      "kind": "feature"
     }
    ],
@@ -2669,9 +2669,9 @@
    "granted_familiar": {
     "slug": "familiar-of-balanced-luck",
     "name": "행운의 균형을 맞추는 사역마",
-    "desc": "사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 -1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다."
+    "desc": "사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 –1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다."
    },
-   "desc": "<p>아직 오지 않은 만남의 기억이나 오래전에 지나간 일의 예감 속에서, 시간과 운명의 태피스트리를 풀고 다시 짜는 후원자를 만났습니다. 노른이었을까요? 파라스마나 알세타, 할머니 거미 같은 신의 전령이었을까요? 혹시 한 존재가 자기 시간의 세 지점 이상에서 동시에 나타난 것, 같은 존재의 여러 모습이 나란한 실처럼 한순간에 모인 것은 아니었을까요?</p>\n<p><strong>주문 목록</strong> 오컬트</p>\n<p><strong>후원자 기술</strong> 오컬티즘</p>\n<p><strong>변덕스러운 운명의 교훈</strong> 후원자의 가혹한 교훈은 운명이 누구도 봐주지 않으며, 모두에게 번갈아 오르막과 내리막을 준다는 것입니다. <span class=\"ref-link\" data-ref=\"spells.nudge-fate\">운명 조정</span> 주술 캔트립을 얻고, 사역마가 <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span> 주문을 배웁니다.</p>\n<p><strong>행운의 균형을 맞추는 사역마</strong> 사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 -1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다.</p>",
+   "desc": "<p>아직 오지 않은 만남의 기억이나 오래전에 지나간 일의 예감 속에서, 시간과 운명의 태피스트리를 풀고 다시 짜는 후원자를 만났습니다. 노른이었을까요? 파라스마나 알세타, 할머니 거미 같은 신의 전령이었을까요? 혹시 한 존재가 자기 시간의 세 지점 이상에서 동시에 나타난 것, 같은 존재의 여러 모습이 나란한 실처럼 한순간에 모인 것은 아니었을까요?</p>\n<p><strong>주문 목록</strong> 오컬트</p>\n<p><strong>후원자 기술</strong> 오컬티즘</p>\n<p><strong>변덕스러운 운명의 교훈</strong> 후원자의 가혹한 교훈은 운명이 누구도 봐주지 않으며, 모두에게 번갈아 오르막과 내리막을 준다는 것입니다. <span class=\"ref-link\" data-ref=\"spells.nudge-fate\">운명 조정</span> 주술 캔트립을 얻고, 사역마가 <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span> 주문을 배웁니다.</p>\n<p><strong>행운의 균형을 맞추는 사역마</strong> 사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 –1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다.</p>",
    "grants": 2,
    "rules_n": 0
   },

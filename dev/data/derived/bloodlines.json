@@ -82,7 +82,7 @@
     "name_en": "Eerie Veil",
     "name_ko": "기괴한 장막",
     "text": "An ominous pall spills from your mind. Either one target takes a –1 status penalty to Will saving throws for 1 round or you gain a +2 status bonus to Will saving throws for 1 round.",
-    "text_ko": "불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다."
+    "text_ko": "불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -340,7 +340,7 @@
     "name_en": "Corruption of Sin",
     "name_ko": "죄의 타락",
     "text": "You mentally broadcast brief glimpses into the darkest desires of the mind. Either a target takes a –1 status penalty to AC for 1 round, or you gain a +2 status bonus to Intimidation checks for 1 round.",
-    "text_ko": "마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다."
+    "text_ko": "마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다."
    },
    "exemplars": null
   },
@@ -1017,7 +1017,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Your spellcasting warps reality and distracts your foes. Either you gain a +1 status bonus to Deception checks for 1 round, or a target takes a -1 status penalty to Perception for 1 round.",
-    "text_ko": "주문시전이 현실을 뒤틀어 적의 주의를 흩뜨립니다. 1라운드 동안 기만 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 지각에 -1 상태 페널티를 받습니다."
+    "text_ko": "주문시전이 현실을 뒤틀어 적의 주의를 흩뜨립니다. 1라운드 동안 기만 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 지각에 –1 상태 페널티를 받습니다."
    },
    "exemplars": [
     {
@@ -1497,7 +1497,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Nymph grace accentuates your movements and distracts your foes, either granting you a +1 status bonus to Diplomacy checks for 1 round or imposing a -1 status penalty on one target's Will saves for 1 round.",
-    "text_ko": "님프의 우아함이 움직임에 깃들어 적의 주의를 흩뜨립니다. 1라운드 동안 외교 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 -1 상태 페널티를 받습니다."
+    "text_ko": "님프의 우아함이 움직임에 깃들어 적의 주의를 흩뜨립니다. 1라운드 동안 외교 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 –1 상태 페널티를 받습니다."
    },
    "exemplars": null
   },
@@ -1755,7 +1755,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Shadows grow deeper around you or one target, either granting a +1 status bonus to Stealth or imposing a -1 status penalty to Perception for 1 round.",
-    "text_ko": "당신이나 대상 하나를 둘러싼 그림자가 짙어집니다. 1라운드 동안 은신에 +1 상태 보너스를 주거나, 지각에 -1 상태 페널티를 줍니다."
+    "text_ko": "당신이나 대상 하나를 둘러싼 그림자가 짙어집니다. 1라운드 동안 은신에 +1 상태 보너스를 주거나, 지각에 –1 상태 페널티를 줍니다."
    },
    "exemplars": null
   },
@@ -1927,7 +1927,7 @@
     "name_en": "",
     "name_ko": "",
     "text": "Draconic might carries in your voice. Either you gain a +1 status bonus to Intimidation checks for 1 round, or a target takes a -1 status penalty to Will saves for 1 round.",
-    "text_ko": "목소리에 용의 위엄이 실립니다. 1라운드 동안 위협 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 -1 상태 페널티를 받습니다."
+    "text_ko": "목소리에 용의 위엄이 실립니다. 1라운드 동안 위협 판정에 +1 상태 보너스를 얻거나, 대상 하나가 1라운드 동안 의지 내성에 –1 상태 페널티를 받습니다."
    },
    "exemplars": null
   }
