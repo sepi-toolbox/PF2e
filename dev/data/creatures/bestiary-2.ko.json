@@ -33,7 +33,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -98,7 +98,7 @@
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "향상된 암흑 시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -118,7 +118,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -158,7 +158,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "그랩",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -198,7 +198,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -258,7 +258,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -348,7 +348,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -693,7 +693,7 @@
     "src": "L1"
    },
    "knockdown": {
-    "name": "Knockdown",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -743,7 +743,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -1178,7 +1178,7 @@
     "src": "L1"
    },
    "knockdown": {
-    "name": "Knockdown",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -1828,7 +1828,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -2458,7 +2458,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2668,7 +2668,7 @@
   "speeds": null,
   "items": {
    "bramble-jump": {
-    "name": "브램블 점프",
+    "name": "덤불 도약",
     "description": "<p><strong>요구 사항</strong> 트위그잭이 덤불 속에 있습니다</p>\n<hr />\n<p><strong>효과</strong> 트위그잭은 덤불 속으로 뛰어들어 60피트 이내의 덤불 칸으로 즉시 순간 이동합니다. 이 이동은 반응을 유발하지 않습니다.",
     "src": "L1"
    },
@@ -2678,7 +2678,7 @@
     "src": "manual"
    },
    "splinter-spray": {
-    "name": "파편 분사",
+    "name": "나무 파편 분사",
     "description": "<p>트위그잭은 @Template[cone|distance:15] 범위 내에 있는 대상에게 파편과 가시덤불을 분사하여 @Damage[4d6[piercing]|options:area-damage]의 피해를 입힙니다 (@Check[reflex|dc:20|basic|options:area-effect] 내성).</p>\n<p>이 몬스터는 [[/gmr 1d4 #Recharge Splinter Spray]]{1d4 라운드} 동안 Splinter Spray를 다시 사용할 수 없습니다.</p>",
     "src": "L1"
    },
@@ -2853,7 +2853,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -2893,7 +2893,7 @@
     "src": "spell"
    },
    "greater-darkvision": {
-    "name": "향상된 암흑 시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -3083,7 +3083,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -3128,7 +3128,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -3378,7 +3378,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3448,7 +3448,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3508,7 +3508,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3633,7 +3633,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3728,7 +3728,7 @@
     "src": "lore"
    },
    "greater-darkvision": {
-    "name": "대암흑시력",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]",
     "src": "L1"
    },
@@ -3848,7 +3848,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3878,7 +3878,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -3893,7 +3893,7 @@
   "speeds": null,
   "items": {
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -4048,7 +4048,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p><strong>요구 사항</strong> 곰의 마지막 행동이 피해 항목에 움켜잡기가 적힌 타격의 성공이었거나, 이 행동으로 크리처를 붙잡고 있습니다.</p>\n<hr />\n<p><strong>효과</strong> 곰이 자동으로 대상을 붙잡아 자신의 다음 턴이 끝날 때까지 유지합니다. 크리처는 곰이 공격에 쓴 신체 부위에 @link[conditions.grabbed]{붙잡힘} 상태가 되며, 붙잡기가 끝날 때까지 그 부위로는 타격을 할 수 없습니다. 움켜잡기를 쓰면 붙잡고 있는 모든 크리처에 대한 붙잡기의 지속 시간이 자신의 다음 턴이 끝날 때까지 늘어납니다. 붙잡힌 크리처는 @link[actions.escape]{탈출} 행동으로 벗어날 수 있으며, 곰이 멀어지면 붙잡힌 크리처에 대한 붙잡기가 끝납니다.</p>",
     "src": "L1"
    }
@@ -4078,7 +4078,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -4409,7 +4409,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "squirming-embrace": {
@@ -4578,7 +4578,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -4703,7 +4703,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -4773,7 +4773,7 @@
     "src": "spell"
    },
    "greater-darkvision": {
-    "name": "더 강력한 암흑 시력",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -4808,7 +4808,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5173,7 +5173,7 @@
     "src": "cast"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -5623,7 +5623,7 @@
     "src": "spell"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    }
@@ -6033,7 +6033,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -6304,7 +6304,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "telekinetic-maneuver": {
@@ -6558,7 +6558,7 @@
     "src": "equip"
    },
    "greater-darkvision": {
-    "name": "Greater Darkvision",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -6638,7 +6638,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -6808,7 +6808,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -6918,7 +6918,7 @@
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "향상된 암흑 시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -7473,7 +7473,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7493,7 +7493,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -7613,7 +7613,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8083,12 +8083,12 @@
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8488,7 +8488,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8593,7 +8593,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -8608,7 +8608,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8648,7 +8648,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8698,7 +8698,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -8718,7 +8718,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -8853,7 +8853,7 @@
     "src": "spell"
    },
    "greater-darkvision": {
-    "name": "향상된 암흑 시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -9123,7 +9123,7 @@
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "고급 암시력",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -9178,7 +9178,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -9193,7 +9193,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]",
     "src": "L1"
    },
@@ -9263,7 +9263,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -9303,7 +9303,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },

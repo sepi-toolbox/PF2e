@@ -108,7 +108,7 @@
     "src": "spell"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -318,7 +318,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -433,7 +433,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -638,7 +638,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -933,7 +933,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -1403,7 +1403,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -1448,7 +1448,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -1463,7 +1463,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -1539,7 +1539,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "chain-lightning": {
@@ -2148,7 +2148,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2658,7 +2658,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -2713,7 +2713,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2893,7 +2893,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3158,7 +3158,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3188,7 +3188,7 @@
     "src": "strike"
    },
    "knockdown": {
-    "name": "Knockdown",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -3378,7 +3378,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3803,7 +3803,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -4383,7 +4383,7 @@
     "src": "equip"
    },
    "raise-a-shield": {
-    "name": "방패 들어올리기",
+    "name": "방패 들기",
     "description": "<p><strong>요구 사항</strong> 방패를 들고 있습니다.</p>\n<hr />\n<p>몸을 지키도록 방패를 듭니다. 방패를 들고 있는 동안 방패에 적힌 상황 보너스를 AC에 받습니다. 다음 턴이 시작될 때까지 방패를 들어 올린 상태가 유지됩니다.</p>\n<p>Effect: Raise a Shield</p>",
     "src": "L1"
    },
@@ -4604,7 +4604,7 @@
    },
    "werecreature-change-shape": {
     "name": "모습 바꾸기",
-    "description": "<ul><li><p><strong>인간</strong></p><ul><li><strong>근접</strong> 주먹 +10 <strong>피해</strong> 1d4+2</li><li>비행 이동 속도 없음</li></ul></li><li><p><strong>거대 박쥐</strong></p><ul><li><strong>이동 속도</strong> 15피트, 비행 30피트</li></ul></li></ul><hr /><p>웨어크리처가 인간형, 혼성, 동물 모습 가운데 하나로 바뀝니다. 각 모습은 정해진 생김새가 있으며 늘 같습니다. 진정한 웨어크리처의 본모습은 혼성 모습입니다.</p>\n<p>인간형 모습일 때 웨어크리처는 원래 인간형 크기를 쓰고, 턱 타격과 발톱 타격을 잃으며, 발톱이 주는 참격 피해와 같은 양의 타격 피해를 주는 근접 주먹 타격을 얻습니다.</p>\n<p>동물 모습일 때는 이동 속도와 크기가 그 동물의 것으로 바뀌고, 원래 없던 그 동물의 특별한 타격 효과(움켜잡기 등)를 얻으며, 무기 타격을 잃습니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
+    "description": "<ul><li><p><strong>인간</strong></p><ul><li><strong>근접</strong> 주먹 +10 <strong>피해</strong> 1d4+2</li><li>비행 이동 속도 없음</li></ul></li><li><p><strong>거대 박쥐</strong></p><ul><li><strong>이동 속도</strong> 15피트, 비행 30피트</li></ul></li></ul><hr /><p>웨어크리처가 인간형, 혼합, 동물 모습 가운데 하나로 바뀝니다. 각 모습은 정해진 생김새가 있으며 늘 똑같습니다. 진짜 웨어크리처의 본모습은 혼합 형태입니다.</p>\n<p>인간형 모습일 때 웨어크리처는 본래 인간형의 크기를 쓰고, 턱과 발톱 타격을 잃으며, 발톱의 참격 피해와 같은 양의 타격 피해를 주는 근접 주먹 타격을 얻습니다.</p>\n<p>동물 모습일 때 속도와 크기는 그 동물의 것으로 바뀌고, 아직 없던 그 동물의 (움켜잡기 같은) 특별한 타격 효과를 얻으며, 무기 타격을 잃습니다.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "abil"
    },
    "werecreature-curse-of-the-werecreature": {
@@ -4748,12 +4748,12 @@
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -4838,7 +4838,7 @@
     "src": "strike"
    },
    "greater-darkvision": {
-    "name": "향상된 암흑 시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -4848,7 +4848,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5258,7 +5258,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -5348,7 +5348,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -5398,7 +5398,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -5553,7 +5553,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -5564,7 +5564,7 @@
    },
    "ghost-rejuvenation": {
     "name": "재형성",
-    "description": "<p>네마이스를 만드는 데 쓴 의식의 물건이나 장소를 파괴하면 네마이스가 파괴되고, 묶인 영혼들은 풀려나 사후 세계로 갑니다.</p>\n<hr />\n<p>유령은 파괴되면 2d4일 뒤 자신이 묶인 장소에서 완전히 회복한 채 다시 나타납니다. 유령을 완전히 없애려면, 유령이 존재하는 까닭을 알아내고 영혼이 안식에 들지 못하게 막는 일을 바로잡아야 합니다.</p>",
+    "description": "<p>네마이스를 만드는 데 쓴 의식의 물건이나 장소를 파괴하면 네마이스가 파괴되고, 묶인 영혼들은 풀려나 사후 세계로 갑니다.</p>\n<hr />\n<p>유령이 파괴되면 2d4일 뒤 자신이 묶인 장소 안에서 완전히 치유된 채 다시 모습을 이룹니다. 누군가 유령이 존재하는 까닭을 알아내고 영혼이 안식하지 못하게 막는 것을 바로잡아야만 영구적으로 파괴할 수 있습니다.</p>",
     "src": "L1"
    },
    "divine-innate-spells": {
@@ -5578,7 +5578,7 @@
     "src": "spell"
    },
    "ghost-site-bound": {
-    "name": "장소 바운드",
+    "name": "장소에 묶임",
     "description": "<p>네마이스는 한 장소나 움직이지 않는 큰 물체에 묶여 있어, 그 중심에서 500피트 넘게 벗어날 수 없습니다.</p>\n<hr />\n<p>유령은 대개 자신이 죽은 자리나 출몰하는 장소에서 멀리 벗어나지 못합니다. 보통 120피트가 한계입니다. 장소가 아니라 자신에게 특별했던 방, 건물, 물건, 크리처에 묶인 유령도 있습니다.</p>",
     "src": "L1"
    },
@@ -5728,7 +5728,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -5958,7 +5958,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -6003,7 +6003,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -6014,7 +6014,7 @@
    },
    "werecreature-change-shape": {
     "name": "모습 바꾸기",
-    "description": "<ul>\n<li><strong>인간</strong><ul>\n<li><strong>근접</strong> 주먹 +10/+6/+2(기민한, 비살상), <strong>피해</strong> 1d4+2 타격</li>\n</ul>\n</li>\n<li><strong>악어</strong><ul>\n<li><strong>근접</strong> 턱 +10/+5/+0, <strong>피해</strong> 2d6+4 관통</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p>웨어크리처가 인간형, 혼성, 동물 모습 가운데 하나로 바뀝니다. 각 모습은 정해진 생김새가 있으며 늘 같습니다. 진정한 웨어크리처의 본모습은 혼성 모습입니다.</p>\n<p>인간형 모습일 때 웨어크리처는 원래 인간형 크기를 쓰고, 턱 타격과 발톱 타격을 잃으며, 발톱이 주는 참격 피해와 같은 양의 타격 피해를 주는 근접 주먹 타격을 얻습니다.</p>\n<p>동물 모습일 때는 이동 속도와 크기가 그 동물의 것으로 바뀌고, 원래 없던 그 동물의 특별한 타격 효과(움켜잡기 등)를 얻으며, 무기 타격을 잃습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
+    "description": "<ul>\n<li><strong>인간</strong><ul>\n<li><strong>근접</strong> 주먹 +10/+6/+2(기민한, 비살상), <strong>피해</strong> 1d4+2 타격</li>\n</ul>\n</li>\n<li><strong>악어</strong><ul>\n<li><strong>근접</strong> 턱 +10/+5/+0, <strong>피해</strong> 2d6+4 관통</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p>웨어크리처가 인간형, 혼합, 동물 모습 가운데 하나로 바뀝니다. 각 모습은 정해진 생김새가 있으며 늘 똑같습니다. 진짜 웨어크리처의 본모습은 혼합 형태입니다.</p>\n<p>인간형 모습일 때 웨어크리처는 본래 인간형의 크기를 쓰고, 턱과 발톱 타격을 잃으며, 발톱의 참격 피해와 같은 양의 타격 피해를 주는 근접 주먹 타격을 얻습니다.</p>\n<p>동물 모습일 때 속도와 크기는 그 동물의 것으로 바뀌고, 아직 없던 그 동물의 (움켜잡기 같은) 특별한 타격 효과를 얻으며, 무기 타격을 잃습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
    "werecreature-moon-frenzy": {
@@ -6348,7 +6348,7 @@
     "src": "equip"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -6433,7 +6433,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -6478,7 +6478,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -6554,7 +6554,7 @@
    },
    "ghost-rejuvenation": {
     "name": "재형성",
-    "description": "<p>행운 포식자에게 영웅적인 위업을 이루는 데 힘을 보탤 기회를 주면, 행운 포식자를 이루는 영혼들이 풀려나 사후 세계로 떠납니다.</p>\n<hr />\n<p>유령은 파괴되면 2d4일 뒤 자신이 묶인 장소에서 완전히 회복한 채 다시 나타납니다. 유령을 완전히 없애려면, 유령이 존재하는 까닭을 알아내고 영혼이 안식에 들지 못하게 막는 일을 바로잡아야 합니다.</p>",
+    "description": "<p>행운 포식자에게 영웅적인 위업을 이루는 데 힘을 보탤 기회를 주면, 행운 포식자를 이루는 영혼들이 풀려나 사후 세계로 떠납니다.</p>\n<hr />\n<p>유령이 파괴되면 2d4일 뒤 자신이 묶인 장소 안에서 완전히 치유된 채 다시 모습을 이룹니다. 누군가 유령이 존재하는 까닭을 알아내고 영혼이 안식하지 못하게 막는 것을 바로잡아야만 영구적으로 파괴할 수 있습니다.</p>",
     "src": "L1"
    },
    "languages": {
@@ -6893,7 +6893,7 @@
     "src": "strike"
    },
    "greater-darkvision": {
-    "name": "고급 암흑 시력",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -6918,7 +6918,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -7103,7 +7103,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -7154,7 +7154,7 @@
    },
    "acid-splash": {
     "name": "산성 비말",
-    "description": "<p>대상과 가까운 크리처에게 튀는 산 덩어리를 뿌립니다. 주문 공격을 합니다. 명중하면 산성 피해 1d6과 산성 방사 피해 1을 줍니다. 대성공하면 대상은 산성 피해도 받습니다.</p><hr /><p><strong>고양 (3랭크)</strong> 처음 피해가 2d6, 지속 피해가 2로 늘어납니다.</p>\n<p><strong>고양 (5랭크)</strong> 처음 피해가 3d6, 지속 피해가 3, 방사 피해가 2로 늘어납니다.</p>\n<p><strong>고양 (7랭크)</strong> 처음 피해가 4d6, 지속 피해가 4, 방사 피해가 3으로 늘어납니다.</p>\n<p><strong>고양 (9랭크)</strong> 처음 피해가 5d6, 지속 피해가 5, 방사 피해가 4로 늘어납니다.</p>",
+    "description": "<p>산 덩어리를 던져 대상과 가까운 크리처에게 튀깁니다. 주문 명중 굴림을 합니다. 명중하면 산성 피해 1d6과 산성 방사 피해 1을 줍니다. 대성공하면 대상은 산성 피해도 받습니다.</p><hr /><p><strong>고랭크 시전 (3랭크)</strong> 처음 피해가 2d6으로 늘어나고, 지속 피해가 2로 늘어납니다.</p>\n<p><strong>고랭크 시전 (5랭크)</strong> 처음 피해가 3d6으로 늘어나고, 지속 피해가 3으로 늘어나며, 방사 피해가 2로 늘어납니다.</p>\n<p><strong>고랭크 시전 (7랭크)</strong> 처음 피해가 4d6으로 늘어나고, 지속 피해가 4으로 늘어나며, 방사 피해가 3로 늘어납니다.</p>\n<p><strong>고랭크 시전 (9랭크)</strong> 처음 피해가 5d6으로 늘어나고, 지속 피해가 5으로 늘어나며, 방사 피해가 4로 늘어납니다.</p>",
     "src": "spell"
    },
    "haste": {
@@ -7318,7 +7318,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -7473,7 +7473,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7593,7 +7593,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7644,7 +7644,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "detect-magic": {
@@ -7763,7 +7763,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7788,7 +7788,7 @@
     "src": "L1"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -8028,7 +8028,7 @@
     "src": "spell"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -8038,7 +8038,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -8143,7 +8143,7 @@
     "src": "strike"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -8518,7 +8518,7 @@
     "src": "L1"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -8628,7 +8628,7 @@
     "src": "equip"
    },
    "knockdown": {
-    "name": "넉다운",
+    "name": "쓰러뜨리기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Knockdown]</p>",
     "src": "L1"
    },
@@ -8703,7 +8703,7 @@
     "src": "spell"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },

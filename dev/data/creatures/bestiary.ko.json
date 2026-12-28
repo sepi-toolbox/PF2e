@@ -794,7 +794,7 @@
    },
    "acid-splash": {
     "name": "산성 비말",
-    "description": "<p>대상과 가까운 크리처에게 튀는 산 덩어리를 뿌립니다. 주문 공격을 합니다. 명중하면 산성 피해 1d6과 산성 방사 피해 1을 줍니다. 대성공하면 대상은 산성 피해도 받습니다.</p>\n<hr />\n<p><strong>고양 (3랭크)</strong> 처음 피해가 2d6, 지속 피해가 2로 늘어납니다.</p>\n<p><strong>고양 (5랭크)</strong> 처음 피해가 3d6, 지속 피해가 3, 방사 피해가 2로 늘어납니다.</p>\n<p><strong>고양 (7랭크)</strong> 처음 피해가 4d6, 지속 피해가 4, 방사 피해가 3으로 늘어납니다.</p>\n<p><strong>고양 (9랭크)</strong> 처음 피해가 5d6, 지속 피해가 5, 방사 피해가 4로 늘어납니다.</p>",
+    "description": "<p>산 덩어리를 던져 대상과 가까운 크리처에게 튀깁니다. 주문 명중 굴림을 합니다. 명중하면 산성 피해 1d6과 산성 방사 피해 1을 줍니다. 대성공하면 대상은 산성 피해도 받습니다.</p>\n<hr />\n<p><strong>고랭크 시전 (3랭크)</strong> 처음 피해가 2d6으로 늘어나고, 지속 피해가 2로 늘어납니다.</p>\n<p><strong>고랭크 시전 (5랭크)</strong> 처음 피해가 3d6으로 늘어나고, 지속 피해가 3으로 늘어나며, 방사 피해가 2로 늘어납니다.</p>\n<p><strong>고랭크 시전 (7랭크)</strong> 처음 피해가 4d6으로 늘어나고, 지속 피해가 4으로 늘어나며, 방사 피해가 3로 늘어납니다.</p>\n<p><strong>고랭크 시전 (9랭크)</strong> 처음 피해가 5d6으로 늘어나고, 지속 피해가 5으로 늘어나며, 방사 피해가 4로 늘어납니다.</p>",
     "src": "spell"
    },
    "ghost-sound": {
@@ -1198,7 +1198,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -1428,7 +1428,7 @@
   "speeds": null,
   "items": {
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]",
     "src": "L1"
    },
@@ -1878,7 +1878,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2114,7 +2114,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "prestidigitation": {
@@ -2653,7 +2653,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -2698,7 +2698,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -2818,7 +2818,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -3283,7 +3283,7 @@
     "src": "equip"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -3298,8 +3298,8 @@
     "src": "equip"
    },
    "rope-snare": {
-    "name": "로프 올가미",
-    "description": "<p>에리니스는 자신의 머리카락으로 엮은 로프의 코일을 들고 있습니다(통계는 @UUID[Compendium.pf2e.equipment-srd.Item.fyYnQf1NAx9fWFaS]{Rope}를 사용합니다). 이 로프는 그들의 손에서 움직입니다.</p>\n<p>에리니스의 로프에 맞은 생물은 로프의 일부가 찢어져 떨어져 나와 생물을 감싸며 속도에 10피트 상황 페널티를 부과합니다. 떨어진 부분은 중간 크기 이하의 생물에게는 10피트 길이로, 중간 크기보다 큰 생물마다 길이가 두 배로 늘어납니다.</p>\n<p>생물이 @UUID[Compendium.pf2e.actionspf2e.Item.SkZAQRkLLkmBQNB9]{Escapes} 효과를 벗어나면(DC 26), 분리된 로프 조각은 무용지물의 검은 찌꺼기로 변해 사라집니다.</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.o0zqsH5kYopRanav]{효과: 로프 올가미}</p>",
+    "name": "밧줄 올가미",
+    "description": "<p>에리니스는 자기 머리카락으로 꼰 밧줄 타래를 지니고 다니며(능력치는 @link[equipment.rope]{밧줄}을 씁니다), 이 밧줄은 에리니스의 손에서 살아 움직입니다.</p>\n<p>크리처가 에리니스의 밧줄에 맞으면 밧줄 한 토막이 떨어져 나와 크리처를 휘감고, 속도에 10피트 상황 페널티를 줍니다. 떨어져 나온 토막의 길이는 중형 이하 크리처라면 10피트이며, 중형보다 한 단계 클 때마다 두 배가 됩니다.</p>\n<p>크리처가 이 효과에서 탈출 (DC 26)하면, 떨어져 나온 밧줄 토막은 쓸모없는 검은 진흙으로 시들어 버립니다.</p>\n<p>Effect: Rope Snare</p>",
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
@@ -3309,7 +3309,7 @@
    },
    "rope": {
     "name": "밧줄",
-    "description": "<p>50피트 길이의 밧줄.</p>",
+    "description": "<p>100피트 길이의 밧줄입니다.</p>",
     "src": "equip"
    },
    "illusory-disguise": {
@@ -3323,7 +3323,7 @@
     "src": "spell"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -3348,8 +3348,8 @@
     "src": "spell"
    },
    "furious-fusillade": {
-    "name": "격렬한 연사",
-    "description": "<p>에리니스는 비행 중일 때 제자리에 떠서 @Template[cone|distance:30] 범위 내의 모든 생물에게 화살을 한 발씩 발사합니다. 각 공격은 별도로 굴림됩니다. 이 공격은 에리니스의 다중 공격 페널티를 계산할 때 한 번의 공격으로 간주됩니다.",
+    "name": "분노의 일제 사격",
+    "description": "<p>에리니스가 비행하고 있다면 제자리에 뜬 채, 30피트 원뿔 안에 있는 크리처 몇이든 저마다 화살을 한 발씩 쏩니다. 공격은 따로따로 굴립니다. 에리니스의 다중 공격 페널티에는 공격 한 번으로 칩니다.</p>",
     "src": "L1"
    },
    "longsword": {
@@ -3359,7 +3359,7 @@
    },
    "retributive-pain": {
     "name": "보복적 고통",
-    "description": "<p><strong>발동 조건</strong> 범위 내 생물이 당신에게 피해를 입힙니다.</p>\n<hr />\n<p> 당신은 고통을 가한 자에게 복수심에 찬 고통을 되돌려줍니다. 대상은 유발 피해의 절반에 해당하는 정신 피해를 입습니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 사거리 안의 크리처가 당신에게 피해를 줍니다.</p>\n<hr />\n<p>앙심을 품고 자신이 받은 고통을 괴롭힌 자에게 되돌립니다. 대상은 이 주문을 발동시킬 때 자신에게 준 피해의 절반만큼 정신 피해를 받습니다.</p>",
     "src": "spell"
    },
    "flaming-longsword": {
@@ -3369,7 +3369,7 @@
    },
    "flames-of-fury": {
     "name": "분노의 불길",
-    "description": "<p>에리니스가 들고 있는 모든 무기는 들고 있는 동안 <em>@UUID[Compendium.pf2e.equipment-srd.Item.XszNvxnymWYRaoTp]{Flaming}</em> 룬의 효과를 얻습니다.",
+    "description": "<p>에리니스가 든 무기는 들고 있는 동안 <em>@link[equipment.flaming]{화염}</em> 룬의 효과를 얻습니다.</p>",
     "src": "L1"
    }
   }
@@ -3568,12 +3568,12 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -4108,7 +4108,7 @@
     "src": "lore"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -4153,7 +4153,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -4503,7 +4503,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -4748,7 +4748,7 @@
     "src": "strike"
    },
    "fast-healing": {
-    "name": "빠른 치유 2 (물속에서)",
+    "name": "빠른 치유 2 (물속에 있는 동안)",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.FastHealing]</p>",
     "src": "L1"
    },
@@ -4768,7 +4768,7 @@
   "speeds": null,
   "items": {
    "ghoul-consume-flesh": {
-    "name": "고기 섭취",
+    "name": "살 먹기",
     "description": "<p><strong>요구 사항</strong> 구울이 지난 1시간 안에 죽은 크리처의 시체에 인접해 있습니다.</p><hr /><p><strong>효과</strong> 구울이 시체의 살점을 뜯어 먹고 HP를 1d6 회복 회복합니다.</p>\n<p>시체 하나로는 한 번만 HP를 회복할 수 있습니다.</p>",
     "src": "L1"
    },
@@ -5298,7 +5298,7 @@
     "src": "spell"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -6043,7 +6043,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -6533,7 +6533,7 @@
     "src": "L1"
    },
    "golem-inexorable-march": {
-    "name": "무자비한 행진",
+    "name": "멈출 수 없는 행진",
     "description": "<p>DC 34 인내 내성</p>\n<p>대성공하면 막아선 크리처는 피해를 받지 않습니다. 그러지 않으면 골렘의 주먹에 맞은 것처럼 피해를 받습니다.</p>\n<hr />\n<p>골렘이 자신의 속도만큼 이동하며, 자신이 진입하는 칸에 있는 각 크리처를 밀어내고, 그들이 골렘의 이동을 막으려 하면 피해를 입힙니다. 크리처는 인내 내성에 성공하여 길을 막으려 시도할 수 있습니다.</p>",
     "src": "L1"
    },
@@ -6708,7 +6708,7 @@
     "src": "L1"
    },
    "ghast-consume-flesh": {
-    "name": "육체 섭취",
+    "name": "살 먹기",
     "description": "<p><strong>요구 사항</strong> 가스트가 지난 한 시간 이내에 죽은 크리처의 시체와 인접해 있어야 합니다.</p><hr /><p><strong>효과</strong> 가스트가 시체의 살점을 뜯어 먹고 HP를 3d6 회복 회복합니다.</p>\n<p>시체 하나로는 한 번만 HP를 회복할 수 있습니다.</p>",
     "src": "L1"
    },
@@ -7243,7 +7243,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7353,7 +7353,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7513,7 +7513,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -7683,7 +7683,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -8348,7 +8348,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -10073,7 +10073,7 @@
     "src": "strike"
    },
    "greater-darkvision": {
-    "name": "향상된 암시야",
+    "name": "상급 암시야",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterDarkvision]</p>",
     "src": "L1"
    },
@@ -10143,7 +10143,7 @@
     "src": "cast"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    }
@@ -10188,7 +10188,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    }
@@ -10488,7 +10488,7 @@
     "src": "L1"
    },
    "destructive-strike": {
-    "name": "파괴적인 타격",
+    "name": "멈출 수 없는 행진",
     "description": "<p>DC 45 인내 내성</p>\n<p><strong>대성공</strong> 크리처와 그 방어구는 피해를 받지 않습니다.</p>\n<p><strong>성공</strong> 골렘은 이동을 멈추고 크리처의 칸에 들어갈 수 없습니다.</p>\n<p><strong>실패</strong> 저항하는 크리처와 그 방어구는 아다만틴 골렘의 주먹에 맞은 것처럼 피해를 받습니다.</p>\n<hr />\n<p>골렘이 자신의 속도만큼 이동하며, 자신이 진입하는 칸에 있는 각 크리처를 밀어내고, 그들이 골렘의 이동을 막으려 하면 피해를 입힙니다. 크리처는 인내 내성에 성공하여 길을 막으려 시도할 수 있습니다.</p>",
     "src": "L1"
    },
@@ -11588,7 +11588,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 90 피트",
+    "name": "진동 감지 (부정확) 90피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -11669,7 +11669,7 @@
    },
    "black-tentacles": {
     "name": "검은 촉수",
-    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>번들거리는 검은 촉수가 솟아올라 범위 안의 크리처를 붙들려고 합니다. 범위 안 각 크리처의 인내 DC에 대해 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려고 시도하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
+    "description": "<p><strong>범위</strong> 평평한 표면에 인접한 20피트 폭발</p>\n<hr />\n<p>기름진 검은 촉수들이 솟아올라 범위 안의 크리처를 붙잡으려 합니다. 범위 안에 있는 크리처마다 인내 DC에 주문 명중 굴림을 합니다. 성공한 크리처는 @link[conditions.grabbed]{붙잡힘} 상태가 되고 타격 피해 3d6을 받습니다. 크리처가 범위 안에서 턴을 끝낼 때마다, 촉수는 아직 붙잡지 않은 크리처라면 붙잡으려 하고, 이미 붙잡힌 크리처에게는 1d6 타격 피해를 줍니다.</p>\n<p>촉수에서 탈출하는 DC는 당신의 주문 DC와 같습니다. 크리처는 풀려나려고 촉수를 공격할 수 있습니다. 촉수의 AC는 당신의 주문 DC와 같으며, 피해를 12 이상 받으면 파괴됩니다. 파괴되더라도 지속 시간이 끝날 때까지 범위 안에 촉수가 계속 자라납니다. 이 주문은 해제할 수 있습니다.</p>",
     "src": "spell"
    },
    "claw": {
@@ -12313,7 +12313,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -12488,7 +12488,7 @@
     "src": "strike"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -12618,7 +12618,7 @@
     "src": "equip"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
@@ -13068,7 +13068,7 @@
     "src": "L1"
    },
    "grab": {
-    "name": "붙잡기",
+    "name": "움켜잡기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Grab]</p>",
     "src": "L1"
    },
@@ -13353,7 +13353,7 @@
     "src": "L1"
    },
    "telepathy": {
-    "name": "정신감응 100 피트",
+    "name": "텔레파시 100피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Telepathy]</p>",
     "src": "L1"
    },
