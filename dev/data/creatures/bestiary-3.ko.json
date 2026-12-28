@@ -3608,7 +3608,7 @@
     "src": "L1"
    },
    "push": {
-    "name": "밀기",
+    "name": "밀치기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Push]</p>",
     "src": "L1"
    },
@@ -4293,7 +4293,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 생명력에 대한 내성 +1",
+    "name": "활력에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7828,7 +7828,7 @@
   "speeds": null,
   "items": {
    "push": {
-    "name": "밀기",
+    "name": "밀치기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Push]</p>",
     "src": "L1"
    },

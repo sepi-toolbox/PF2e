@@ -4798,7 +4798,7 @@
     "src": "L1"
    },
    "ghoul-swift-leap": {
-    "name": "빠른 도약",
+    "name": "재빠른 도약",
     "description": "<p>구울이 이동 속도의 절반까지 뛰어오릅니다. 이 이동은 반응 행동을 발동시키지 않습니다.</p>",
     "src": "L1"
    }
@@ -6203,7 +6203,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 생명력에 대한 내성 +1",
+    "name": "활력에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6703,7 +6703,7 @@
     "src": "L1"
    },
    "ghoul-swift-leap": {
-    "name": "빠른 도약",
+    "name": "재빠른 도약",
     "description": "<p>가스트가 속도의 절반까지 뛰어오릅니다. 이 이동은 반응의 발동 조건이 되지 않습니다.</p>",
     "src": "L1"
    },
@@ -6849,7 +6849,7 @@
    },
    "energy-aegis": {
     "name": "에너지 이지스",
-    "description": "<p>오래가는 강력한 에너지 장벽으로 대상을 보호합니다. 대상은 산성, 냉기, 전기, 화염, 역장, 음파, 활력, 공허 피해에 대한 저항 5를 얻습니다.</p>\n<p>Spell Effect: Energy Aegis</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 10으로 늘어납니다.</p>",
+    "description": "<p>강력하고 오래가는 에너지 방벽으로 대상을 보호합니다. 대상은 산성, 냉기, 전기, 화염, 역장, 음파, 활력, 공허 피해에 저항 5을 얻습니다.</p>\n<p>Spell Effect: Energy Aegis</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 10으로 늘어납니다.</p>",
     "src": "spell"
    },
    "discern-lies": {
@@ -9764,7 +9764,7 @@
   "items": {
    "energy-aegis": {
     "name": "에너지 이지스",
-    "description": "<p>오래가는 강력한 에너지 장벽으로 대상을 보호합니다. 대상은 산성, 냉기, 전기, 화염, 역장, 음파, 활력, 공허 피해에 대한 저항 5를 얻습니다.</p>\n<p>Spell Effect: Energy Aegis</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 10으로 늘어납니다.</p>",
+    "description": "<p>강력하고 오래가는 에너지 방벽으로 대상을 보호합니다. 대상은 산성, 냉기, 전기, 화염, 역장, 음파, 활력, 공허 피해에 저항 5을 얻습니다.</p>\n<p>Spell Effect: Energy Aegis</p>\n<hr />\n<p><strong>고양 (9랭크)</strong> 저항이 10으로 늘어납니다.</p>",
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
