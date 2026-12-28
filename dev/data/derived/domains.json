@@ -654,7 +654,7 @@
       "name_en": "Water",
       "name_ko": "물",
       "initialSpell": "tidal-surge",
-      "initialSpell_ko": "조류 파도",
+      "initialSpell_ko": "밀려드는 조수",
       "advancedSpell": "downpour",
       "advancedSpell_ko": "폭우",
       "desc_ko": "물과 물이 고인 곳을 다룹니다.",

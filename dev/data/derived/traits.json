@@ -109,7 +109,7 @@
  },
  "affixed-to-armor-or-aweapon": {
   "name_en": "Affixed To Armor Or Aweapon",
-  "name_ko": "방어구 또는 무기에 부착됨",
+  "name_ko": "갑옷 또는 무기에 부착됨",
   "desc_ko": "",
   "has_desc": false
  },
@@ -259,7 +259,7 @@
  },
  "affixed-to-nmarmor-or-aweapon": {
   "name_en": "Affixed To Nmarmor Or Aweapon",
-  "name_ko": "비금속 방어구 또는 무기에 부착된",
+  "name_ko": "비금속 갑옷 또는 무기에 부착된",
   "desc_ko": "",
   "has_desc": false
  },
@@ -745,7 +745,7 @@
  },
  "blight": {
   "name_en": "Blight",
-  "name_ko": "병해",
+  "name_ko": "병폐",
   "desc_ko": "병해는 자연의 분노가 타락한 것입니다.",
   "has_desc": true
  },
@@ -841,25 +841,25 @@
  },
  "capacity-2": {
   "name_en": "Capacity 2",
-  "name_ko": "용량 2",
+  "name_ko": "장탄 2",
   "desc_ko": "",
   "has_desc": false
  },
  "capacity-3": {
   "name_en": "Capacity 3",
-  "name_ko": "용량 3",
+  "name_ko": "장탄 3",
   "desc_ko": "",
   "has_desc": false
  },
  "capacity-4": {
   "name_en": "Capacity 4",
-  "name_ko": "용량 4",
+  "name_ko": "장탄 4",
   "desc_ko": "",
   "has_desc": false
  },
  "capacity-5": {
   "name_en": "Capacity 5",
-  "name_ko": "용량 5",
+  "name_ko": "장탄 5",
   "desc_ko": "",
   "has_desc": false
  },
@@ -1111,7 +1111,7 @@
  },
  "contingency": {
   "name_en": "Contingency",
-  "name_ko": "비상 대비",
+  "name_ko": "우발 대비",
   "desc_ko": "이 특성이 있는 주문은 주문의 효과가 이어지는 동안 행동을 하나 줍니다. 대개 특별한 발동 조건이 있는 반응입니다. 보통 24시간처럼 지속 시간이 깁니다. 컨틴전시 특성이 있는 주문이나 컨틴전시 주문은 한 번에 하나만 활성화할 수 있습니다. 컨틴전시 특성이 있는 다른 주문이나 컨틴전시를 시전하면 새 시전이 이전 것을 대체합니다.",
   "has_desc": true
  },
@@ -1273,25 +1273,25 @@
  },
  "deflecting-bludgeoning": {
   "name_en": "Deflecting Bludgeoning",
-  "name_ko": "타격 튕겨내기",
+  "name_ko": "타격 빗겨 내기",
   "desc_ko": "",
   "has_desc": false
  },
  "deflecting-physical-ranged": {
   "name_en": "Deflecting Physical Ranged",
-  "name_ko": "물리 원거리 튕겨내기",
+  "name_ko": "물리 원거리 빗겨 내기",
   "desc_ko": "",
   "has_desc": false
  },
  "deflecting-piercing": {
   "name_en": "Deflecting Piercing",
-  "name_ko": "관통 튕겨내기",
+  "name_ko": "관통 빗겨 내기",
   "desc_ko": "",
   "has_desc": false
  },
  "deflecting-slashing": {
   "name_en": "Deflecting Slashing",
-  "name_ko": "참격 튕겨내기",
+  "name_ko": "참격 빗겨 내기",
   "desc_ko": "",
   "has_desc": false
  },
@@ -2461,7 +2461,7 @@
  },
  "description-grippli": {
   "name_en": "Description Grippli",
-  "name_ko": "그리플리는 개구리를 닮은 휴머노이드입니다.",
+  "name_ko": "그립플리는 개구리를 닮은 휴머노이드입니다.",
   "desc_ko": "",
   "has_desc": false
  },
@@ -4333,7 +4333,7 @@
  },
  "etched-onto-armor": {
   "name_en": "Etched Onto Armor",
-  "name_ko": "방어구에 각인",
+  "name_ko": "갑옷에 각인",
   "desc_ko": "",
   "has_desc": false
  },
@@ -4417,7 +4417,7 @@
  },
  "etched-onto-metal-armor": {
   "name_en": "Etched Onto Metal Armor",
-  "name_ko": "금속 방어구에 각인",
+  "name_ko": "금속 갑옷에 각인",
   "desc_ko": "",
   "has_desc": false
  },
@@ -4796,7 +4796,7 @@
  "grippli": {
   "name_en": "Grippli",
   "name_ko": "트립키",
-  "desc_ko": "그리플리는 개구리를 닮은 휴머노이드입니다.",
+  "desc_ko": "그립플리는 개구리를 닮은 휴머노이드입니다.",
   "has_desc": true
  },
  "guardian": {
@@ -5071,13 +5071,13 @@
  },
  "installed-in-armor": {
   "name_en": "Installed In Armor",
-  "name_ko": "방어구에 설치됨",
+  "name_ko": "갑옷에 설치됨",
   "desc_ko": "",
   "has_desc": false
  },
  "installed-in-armor-with-the-energy-shielding-upgrade": {
   "name_en": "Installed In Armor With The Energy Shielding Upgrade",
-  "name_ko": "에너지 차폐 개조를 한 방어구에 장착",
+  "name_ko": "에너지 차폐 개조를 한 갑옷에 장착",
   "desc_ko": "",
   "has_desc": false
  },
@@ -5479,7 +5479,7 @@
  },
  "modular": {
   "name_en": "Modular",
-  "name_ko": "모듈형 B, P 또는 S",
+  "name_ko": "모듈형 (타격, 관통, 참격)",
   "desc_ko": "이 무기에는 상호작용 행동으로 바꿀 수 있는 여러 형태가 있습니다. 보통 모듈형 무기의 형태를 바꾸면 다른 유형의 피해를 줄 수 있으며(「모듈형 B, P 또는 S」처럼 특성에 적혀 있습니다), 무기 설명에 더 복잡한 형태가 적혀 있을 수도 있습니다.",
   "has_desc": true
  },
@@ -6637,7 +6637,7 @@
  },
  "tattooed-on-the-body": {
   "name_en": "Tattooed On The Body",
-  "name_ko": "몸에 새긴 타투",
+  "name_ko": "몸에 새긴 문신",
   "desc_ko": "",
   "has_desc": false
  },
@@ -6991,7 +6991,7 @@
  },
  "versatile-b": {
   "name_en": "Versatile B",
-  "name_ko": "다용도 B",
+  "name_ko": "다용도 타격",
   "desc_ko": "",
   "has_desc": false
  },
@@ -7027,7 +7027,7 @@
  },
  "versatile-p": {
   "name_en": "Versatile P",
-  "name_ko": "다용도 P",
+  "name_ko": "다용도 관통",
   "desc_ko": "",
   "has_desc": false
  },
@@ -7039,7 +7039,7 @@
  },
  "versatile-s": {
   "name_en": "Versatile S",
-  "name_ko": "다용도 S",
+  "name_ko": "다용도 참격",
   "desc_ko": "",
   "has_desc": false
  },

@@ -285,7 +285,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "armor-mastery",
-   "owner_name": "방어구 숙련",
+   "owner_name": "갑옷 숙련",
    "owner_level": 13,
    "category": "classfeature",
    "src": "rule",

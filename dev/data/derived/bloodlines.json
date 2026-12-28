@@ -440,7 +440,7 @@
    ],
    "variable_skill": true,
    "initial": "flurry-of-claws",
-   "initial_ko": "발톱의 연타",
+   "initial_ko": "발톱 연타",
    "advanced": "dragon-breath",
    "advanced_ko": "드래곤의 숨결",
    "greater": "dragon-wings",
@@ -1772,7 +1772,7 @@
    "initial": "undeaths-blessing",
    "initial_ko": "언데드의 축복",
    "advanced": "drain-life",
-   "advanced_ko": "생명 흡수",
+   "advanced_ko": "생명력 흡수",
    "greater": "grasping-grave",
    "greater_ko": "움켜쥐는 무덤",
    "granted": [
@@ -1856,7 +1856,7 @@
    ],
    "variable_skill": false,
    "initial": "flurry-of-claws",
-   "initial_ko": "발톱의 연타",
+   "initial_ko": "발톱 연타",
    "advanced": "dragon-breath",
    "advanced_ko": "드래곤의 숨결",
    "greater": "dragon-wings",
@@ -1890,7 +1890,7 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "reflective-scales",
-     "ko": "되돌리는 비늘"
+     "ko": "반사하는 비늘"
     },
     {
      "rank": 5,

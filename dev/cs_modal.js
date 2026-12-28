@@ -3472,8 +3472,8 @@ function openModal(type, ctx) {
   const titles = {
     class:'클래스 선택', ancestry:'혈통 선택', background:'배경 선택',
     heritage:'유산 선택', subclass:'서브클래스 선택', feat:'재주 선택', spell:'주문 선택',
-    weapon:'무기 선택', armor:'방어구 선택', shield:'방패 선택',
-    'equip-weapon':'무기 추가 (인벤토리)', 'equip-armor':'방어구 추가 (인벤토리)', 'equip-shield':'방패 추가 (인벤토리)', 'equip-gear':'장비 추가 (인벤토리)'
+    weapon:'무기 선택', armor:'갑옷 선택', shield:'방패 선택',
+    'equip-weapon':'무기 추가 (인벤토리)', 'equip-armor':'갑옷 추가 (인벤토리)', 'equip-shield':'방패 추가 (인벤토리)', 'equip-gear':'장비 추가 (인벤토리)'
   };
   document.getElementById('modal-title').textContent = titles[type]||type;
 
@@ -4165,7 +4165,7 @@ function renderOptions(data) {
     if (equipBrowseTab === 'all') {
       grouped = {};
       data.forEach(item => {
-        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'방어구':'장비';
+        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'갑옷':'장비';
         if (!grouped[key]) grouped[key] = [];
         grouped[key].push(item);
       });
@@ -6355,7 +6355,7 @@ function confirmModal() {
 }
 
 function closeModal() {
-  // 방어구 옵션 모달: ✕/바깥클릭 = 취소(스냅샷 복원) + 표준 body 복원 후 종료
+  // 갑옷 옵션 모달: ✕/바깥클릭 = 취소(스냅샷 복원) + 표준 body 복원 후 종료
   if (modalType === 'armor-opt' && typeof closeArmorOptions === 'function') { closeArmorOptions(true); return; }
   const wasBoost = (modalType === 'boost');
   // ⚠ 모든 .modal* / .btn-confirm 셀렉터는 메인 오버레이(#modal-overlay)로 스코프한다.

@@ -99,7 +99,7 @@ function syncAllProfRanks() {
   if (typeof SKILLS !== 'undefined') {
     SKILLS.forEach(sk => syncProfRankBadge('rank-sk-'+sk.id, 'sk-prof-'+sk.id));
   }
-  // 무기/방어구 숙련 요약
+  // 무기/갑옷 숙련 요약
   updateWeaponProfSummary();
   updateArmorProfSummary();
   if (typeof syncSheetTools === 'function') syncSheetTools();
@@ -686,7 +686,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.491').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.492').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1378,7 +1378,7 @@ function infoCardHtml(item, type, showHeading) {
     metaBlock += _spellMetaHtml(item);   // 공용 주문 메타 블록(9필드 정본 — 구 6필드 subset 통일)
     desc = _stripSpellMetaFromDesc(desc);
   } else {
-    // 장비(무기/방어구/방패/장비/룬): 특성 + 수치 메타
+    // 장비(무기/갑옷/방패/장비/룬): 특성 + 수치 메타
     const tr = item.traits || [];
     if (tr.length) metaBlock += `<div style="margin-bottom:6px;">${tr.map(_tt).join('')}</div>`;
     let ml = '';
@@ -1386,7 +1386,7 @@ function infoCardHtml(item, type, showHeading) {
     if (item.damage !== undefined || item.group !== undefined) {            // 무기
       addm('피해', item.damage); addm('무기군', item.group); addm('분류', item.category);
       addm('손', item.hands); addm('사거리', item.range ? item.range + ' ft.' : ''); addm('재장전', item.reload);
-    } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 방어구
+    } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 갑옷
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('민첩 상한', item.dex_cap !== undefined ? '+' + item.dex_cap : '');
       addm('판정 페널티', item.check_penalty); addm('이동 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
     } else if (item.hardness !== undefined || item.bt !== undefined) {       // 방패
@@ -1411,7 +1411,7 @@ function showInfo(type, name) {
   if (!name) return;
   const item = _infoResolveItem(type, name);
 
-  const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'방어구 정보', shield:'방패 정보', gear:'장비 정보'};
+  const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'갑옷 정보', shield:'방패 정보', gear:'장비 정보'};
   document.getElementById('modal-overlay').classList.remove('hidden');
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
@@ -2754,7 +2754,7 @@ function _resolveResistFormula(f, lv, halfLv) {
   return 0;
 }
 
-// 저항 = 출처 기반 재파생(recalc마다). 출처 = 유산 + 착용 방어구 속성 룬(에너지 저항 등).
+// 저항 = 출처 기반 재파생(recalc마다). 출처 = 유산 + 착용 갑옷 속성 룬(에너지 저항 등).
 // PF2e: 같은 피해 유형은 합산하지 않고 최댓값만 적용.
 function renderResistances() {
   const wrap = document.getElementById('resistances-display');
@@ -2777,14 +2777,14 @@ function renderResistances() {
     _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
     _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
   }
-  // 착용(_equipped) 방어구에 부착된 속성 룬의 저항 — 출처 기반, 방어구/룬 제거 시 자동 소멸
+  // 착용(_equipped) 갑옷에 부착된 속성 룬의 저항 — 출처 기반, 갑옷/룬 제거 시 자동 소멸
   if (typeof _getAttachedRunes === 'function' && Array.isArray(state.equip)) {
     state.equip.forEach((e, i) => {
       if (e._type !== 'armor' || !e._equipped) return;
       _getAttachedRunes(i).forEach(rune => {
         const res = rune._runeData && rune._runeData.resist;
         const val = res ? _resolveResistFormula(res.value, lv, halfLv) : 0;
-        if (res && res.type && val > 0) collected.push({ type: res.type, value: val, source: rune.name || '방어구 룬' });
+        if (res && res.type && val > 0) collected.push({ type: res.type, value: val, source: rune.name || '갑옷 룬' });
       });
     });
   }

@@ -111,7 +111,7 @@
     },
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -258,7 +258,7 @@
    "features": [
     {
      "slug": "performers-heart",
-     "name_ko": "연주자의 심장",
+     "name_ko": "공연자의 심장",
      "name_en": "Performer's Heart",
      "kind": "feature",
      "rules_n": 1,
@@ -5151,7 +5151,7 @@
    "features": [
     {
      "slug": "mighty-rage",
-     "name_ko": "강대한 분노",
+     "name_ko": "강력한 분노",
      "name_en": "Mighty Rage",
      "kind": "feature",
      "rules_n": 2,
@@ -5216,7 +5216,7 @@
     },
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 달인",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -6067,7 +6067,7 @@
    "features": [
     {
      "slug": "heros-defiance",
-     "name_ko": "영웅의 저항",
+     "name_ko": "영웅의 항거",
      "name_en": "Hero's Defiance",
      "kind": "feature",
      "rules_n": 0,
@@ -7443,7 +7443,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -8040,7 +8040,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -8602,7 +8602,7 @@
     },
     {
      "slug": "confident-finisher",
-     "name_ko": "자신감 넘치는 마무리",
+     "name_ko": "자신만만한 마무리",
      "name_en": "Confident Finisher",
      "kind": "feature",
      "rules_n": 1,
@@ -10274,7 +10274,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 달인",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12185,7 +12185,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 달인",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12193,7 +12193,7 @@
     },
     {
      "slug": "perfected-mind",
-     "name_ko": "완전한 정신",
+     "name_ko": "완벽한 정신",
      "name_en": "Perfected Mind",
      "kind": "feature",
      "rules_n": 2,
@@ -13229,7 +13229,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -15395,7 +15395,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 달인",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16006,7 +16006,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 달인",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,

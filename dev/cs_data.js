@@ -847,7 +847,7 @@ const TRAIT_DB = [
   },
   {
     "id": "blight",
-    "name_ko": "병해",
+    "name_ko": "병폐",
     "name_en": "blight",
     "type": "mechanic",
     "desc": "병해는 자연의 분노가 타락한 것입니다."
@@ -1113,7 +1113,7 @@ const TRAIT_DB = [
   },
   {
     "id": "contingency",
-    "name_ko": "비상 대비",
+    "name_ko": "우발 대비",
     "name_en": "contingency",
     "type": "mechanic",
     "desc": "이 특성이 있는 주문은 주문의 효과가 이어지는 동안 행동을 하나 줍니다. 대개 특별한 발동 조건이 있는 반응입니다. 보통 24시간처럼 지속 시간이 깁니다. 컨틴전시 특성이 있는 주문이나 컨틴전시 주문은 한 번에 하나만 활성화할 수 있습니다. 컨틴전시 특성이 있는 다른 주문이나 컨틴전시를 시전하면 새 시전이 이전 것을 대체합니다."
@@ -1620,7 +1620,7 @@ const TRAIT_DB = [
     "name_ko": "트립키",
     "name_en": "grippli",
     "type": "mechanic",
-    "desc": "그리플리는 개구리를 닮은 휴머노이드입니다."
+    "desc": "그립플리는 개구리를 닮은 휴머노이드입니다."
   },
   {
     "id": "gunslinger",
@@ -2016,7 +2016,7 @@ const TRAIT_DB = [
   },
   {
     "id": "modular",
-    "name_ko": "모듈형 B, P 또는 S",
+    "name_ko": "모듈형 (타격, 관통, 참격)",
     "name_en": "modular",
     "type": "mechanic",
     "desc": "이 무기에는 상호작용 행동으로 바꿀 수 있는 여러 형태가 있습니다. 보통 모듈형 무기의 형태를 바꾸면 다른 유형의 피해를 줄 수 있으며(「모듈형 B, P 또는 S」처럼 특성에 적혀 있습니다), 무기 설명에 더 복잡한 형태가 적혀 있을 수도 있습니다."
