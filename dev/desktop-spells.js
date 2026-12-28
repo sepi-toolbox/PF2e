@@ -24,7 +24,7 @@ const DesktopSpells = (() => {
       .replace(/until the end of your next turn/gi,'다음 턴 종료까지')
       .replace(/until the end of (the|your) target's next turn/gi,'대상의 다음 턴 종료까지')
       .replace(/until the end of your turn/gi,'이번 턴 종료까지')
-      .replace(/until (your next|the next time you make your) daily preparations/gi,'다음 일일 준비까지')
+      .replace(/until (your next|the next time you make your) daily preparations/gi,'다음 매일 준비까지')
       .replace(/until you leave the stance/gi,'자세 해제까지').replace(/unlimited/gi,'무제한')
       .replace(/see text/gi,'설명 참조').replace(/until (expended|discharged)/gi,'소모까지').replace(/until dismissed/gi,'해제까지')
       .replace(/ or /gi,' 또는 ').replace(/until your next turn/gi,'다음 턴까지').replace(/sustained/gi,'유지').replace(/varies/gi,'가변');

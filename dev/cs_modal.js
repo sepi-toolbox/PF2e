@@ -2838,7 +2838,7 @@ function growthFullTraditionCardHTML() {
     <div class="growth-slot-icon"><pf-icon name=book></pf-icon></div>
     <div class="growth-slot-body">
       <div class="growth-slot-label">준비형 주문시전 Prepared Casting</div>
-      <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 일일 준비하세요.</div>
+      <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 매일 준비를 하세요.</div>
     </div>
   </div>`;
 }
@@ -3144,7 +3144,7 @@ function openMemorizeModal() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'memorize';
-  document.getElementById('modal-title').textContent = '주문 기억 — 일일 준비';
+  document.getElementById('modal-title').textContent = '주문 기억 — 매일 준비';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -3427,7 +3427,7 @@ function longRest() {
   const fpCur = document.getElementById('fp-cur');
   const fpMax = document.getElementById('fp-max');
   if (fpCur && fpMax) fpCur.value = fpMax.value;
-  // 선천적 주문 사용 초기화
+  // 선천 주문 사용 초기화
   state.innateSpellsUsed = {};
   renderSpells();
   save();
@@ -5979,7 +5979,7 @@ function resetFromAncestry() {
   state.size = '중형';
   const speedEl = document.getElementById('speed');
   if (speedEl) speedEl.value = 25;
-  // 유산 부여 선천적 주문 + 임시 재주 제거 (공용 정본)
+  // 유산 부여 선천 주문 + 임시 재주 제거 (공용 정본)
   _cleanHeritageInnateSpells();
   if (state.feats.other) state.feats.other = state.feats.other.filter(f => !f._heritageCantrip);
   // Clear languages/traits textarea

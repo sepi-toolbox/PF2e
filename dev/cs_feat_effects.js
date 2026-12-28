@@ -1245,7 +1245,7 @@ function _applyFeatChoice(choiceId) {
 
   state.feats[featType][featIndex].choice = choiceId;
 
-  // spell_cantrip 선택 시 선천적 주문에 추가
+  // spell_cantrip 선택 시 선천 주문에 추가
   if (choiceDef?.type === 'spell_cantrip' || choiceDef?.type === 'spell_rank') {
     const tradition = choiceDef.tradition || 'arcane';
     const tradKo = {arcane:'비전',divine:'신성',occult:'오컬트',primal:'원시'}[tradition] || tradition;
@@ -1261,7 +1261,7 @@ function _applyFeatChoice(choiceId) {
     const _spCh = getSpell(choiceId);
     state.spells.innate.push({id: _spCh?.id || null, name: choiceId, tradition: tradKo, type: spType, uses: spUses, _sourceFeat: _pk, _source: featName});
     if (typeof renderSpells === 'function') renderSpells();
-    // 선천적 주문 탭으로 자동 전환
+    // 선천 주문 탭으로 자동 전환
     if (typeof switchSpellSubtab === 'function') switchSpellSubtab('innate');
   }
 

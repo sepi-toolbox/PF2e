@@ -686,7 +686,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.490').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.491').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1274,7 +1274,7 @@ function _infoResolveItem(type, name) {
   if (item && brokenEquip) {
     item = {...item}; // 원본 보존을 위해 복사
     item.name_ko = '파손된 ' + item.name_ko;
-    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 -2 페널티.';
+    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 –2 페널티.';
     if (item.ac_bonus !== undefined) {
       const original = item.ac_bonus;
       item.ac_bonus = Math.floor(original / 2);
@@ -2476,7 +2476,7 @@ function _recalcAllBody() {
   _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
   if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
-  // 주문 탭 렌더링 (선천적 주문 포함)
+  // 주문 탭 렌더링 (선천 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();
   // 행동 탭이 활성화된 경우에만 재렌더
   if (document.getElementById('panel-actions')?.classList.contains('active')) renderActions();
