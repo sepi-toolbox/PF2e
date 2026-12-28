@@ -208,7 +208,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "마법에 대한 모든 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -993,12 +993,12 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "형태 변화",
+    "name": "모습 바꾸기",
     "description": "<p>오니도시가 오우거의 모습을 취합니다. 속도나 타격의 명중과 피해는 바뀌지 않습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1158,7 +1158,7 @@
     "src": "lore"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1403,7 +1403,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1538,7 +1538,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "Change Shape",
+    "name": "모습 바꾸기",
     "description": "<p>해바라기 레시가 소형 꽃으로 변합니다. 그 밖에는 @link[spells.one-with-plants]{식물과의 일체화}의 효과를 씁니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -1968,7 +1968,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2148,7 +2148,7 @@
     "src": "equip"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2463,7 +2463,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2578,7 +2578,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3253,7 +3253,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3778,7 +3778,7 @@
     "src": "cast"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>바오반 시스는 @UUID[Compendium.pf2e.spells-srd.Item.NzXpEzcZAjuDTZjK]{공중 형태} 주문에서 새 옵션의 효과를 가진 큰 까마귀로 변신할 수 있습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -3968,7 +3968,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4193,7 +4193,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4503,7 +4503,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4748,7 +4748,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4823,7 +4823,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4938,7 +4938,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4948,7 +4948,7 @@
     "src": "equip"
    },
    "change-shape": {
-    "name": "형태 변화",
+    "name": "모습 바꾸기",
     "description": "<p>하운드 아콘은 소형에서 대형까지 어떤 개과 동물의 모습으로든 변할 수 있습니다. 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않지만, 그 개과 동물의 물기 공격에 쓰러뜨리기 능력이 있다면 하운드 아콘의 물기 공격도 그 모습인 동안 그 능력을 얻습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -5203,7 +5203,7 @@
   "speeds": null,
   "items": {
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>솔라가 원하는 소형이나 중형 인간형의 모습을 취할 수 있습니다. 속도나 타격은 바뀌지 않습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -5318,7 +5318,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5768,7 +5768,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5788,7 +5788,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>플라네타르가 원하는 소형이나 중형 인간형의 모습을 취할 수 있습니다. 속도나 타격은 바뀌지 않습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -5903,7 +5903,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6008,7 +6008,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>고대 브리콜라카스는 @link[spells.humanoid-form]{인간형 형태}의 효과로 살아 있을 때의 몸을 닮은 모습으로 변할 수 있지만, 지속 시간에 제한이 없습니다. 이 형태에서는 송곳니와 발톱 타격을 잃지만, 사칭: 기만을 위한 기만 판정에 +2 상황 보너스를 얻습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -6083,7 +6083,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6623,7 +6623,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6683,7 +6683,7 @@
     "src": "strike"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>브리콜라카스 마스터는 @link[spells.humanoid-form]{인간형 형태}의 효과로 살아 있을 때의 몸을 닮은 모습으로 변할 수 있지만, 지속 시간에 제한이 없습니다. 이 형태에서는 송곳니와 발톱 타격을 잃지만, 사칭: 기만을 위한 기만 판정에 +2 상황 보너스를 얻습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -6798,7 +6798,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7103,7 +7103,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    }
@@ -7313,7 +7313,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7378,7 +7378,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7453,7 +7453,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7538,7 +7538,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>블로데우웨드는 고유한 인간형 한 명의 모습이나 초원 올빼미의 모습이 될 수 있습니다.</p>\n<p>인간형 모습일 때 블로데우웨드는 발톱 공격을 잃습니다.</p>\n<p>올빼미 모습일 때는 능력치가 다음과 같이 바뀝니다.</p>\n<ul>\n<li><strong>크기</strong> 소형</li>\n<li><strong>속도</strong> 비행 60피트</li>\n<li><strong>근접</strong> <a> 갈고리발톱 +15, 피해 1d3+1 참격</li>\n</ul>\n<p>블로데우웨드는 자유 행동으로 원래 모습으로 돌아올 수 있습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -7603,7 +7603,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7713,7 +7713,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7933,7 +7933,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8053,7 +8053,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8408,7 +8408,7 @@
   "speeds": null,
   "items": {
    "change-shape": {
-    "name": "Change Shape ",
+    "name": "모습 바꾸기",
     "description": "<p>파리지옥 레시가 소형 파리지옥으로 변합니다. 그 밖에는 @link[spells.one-with-plants]{식물과의 일체화}의 효과를 씁니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -8548,7 +8548,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>수인이 인간형, 혼종, 동물 형태 가운데 하나로 변합니다. 각 형태의 겉모습은 저마다 정해져 있습니다. 진정한 수인의 본래 형태는 혼종 형태입니다. 인간형 형태일 때 수인은 원래 인간형 크기가 되고, 턱과 발톱 타격을 잃으며, 발톱의 참격 피해와 같은 타격 피해를 주는 주먹 근접 타격을 얻습니다. 동물 형태일 때는 속도와 크기가 그 동물의 것으로 바뀌고, 이미 지니지 않은 그 동물의 타격 특수 효과(@link[actions.grab]{움켜잡기} 등)를 얻으며, 무기 타격을 잃습니다.</p>\n<p>주먹 +10, 1d4+2 타격 피해의 인간, 또는 이동 속도 40피트에 엄니로 2d6+4 관통 피해를 주는 멧돼지.</p><hr /><p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -8668,7 +8668,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8778,7 +8778,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8908,7 +8908,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9163,7 +9163,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },

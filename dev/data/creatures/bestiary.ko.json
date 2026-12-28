@@ -38,7 +38,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -123,7 +123,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -314,7 +314,7 @@
    },
    "wall-of-fire": {
     "name": "불의 벽",
-    "description": "<p>지나가는 크리처를 태우는 불길의 벽을 세웁니다. 두께 5피트, 길이 60피트까지, 높이 10피트의 곧은 불벽이나, 두께 5피트, 반경 10피트에 높이가 같은 고리 모양 불벽 가운데 하나를 만듭니다. 어느 쪽이든 벽은 수직으로 서며, 원한다면 더 짧거나 낮게 만들 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나, 자신의 턴이 시작될 때 벽의 범위 안에 있는 크리처는 화염 피해를 4d6 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
+    "description": "<p>지나가는 크리처를 태우는 불타는 벽을 세웁니다. 두께 5피트, 최대 길이 60피트, 높이 10피트의 일직선 불꽃 벽이나, 두께 5피트, 반지름 10피트에 높이가 같은 불꽃 고리를 만듭니다. 어느 모양이든 벽은 수직으로 서며, 원한다면 길이나 높이를 더 줄일 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나 벽의 범위 안에서 턴을 시작하는 크리처는 화염 피해 4d6을 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
     "src": "spell"
    },
    "arcane-spontaneous-spells": {
@@ -343,7 +343,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -489,7 +489,7 @@
    },
    "wall-of-fire": {
     "name": "불의 벽",
-    "description": "<p>지나가는 크리처를 태우는 불길의 벽을 세웁니다. 두께 5피트, 길이 60피트까지, 높이 10피트의 곧은 불벽이나, 두께 5피트, 반경 10피트에 높이가 같은 고리 모양 불벽 가운데 하나를 만듭니다. 어느 쪽이든 벽은 수직으로 서며, 원한다면 더 짧거나 낮게 만들 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나, 자신의 턴이 시작될 때 벽의 범위 안에 있는 크리처는 화염 피해를 4d6 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
+    "description": "<p>지나가는 크리처를 태우는 불타는 벽을 세웁니다. 두께 5피트, 최대 길이 60피트, 높이 10피트의 일직선 불꽃 벽이나, 두께 5피트, 반지름 10피트에 높이가 같은 불꽃 고리를 만듭니다. 어느 모양이든 벽은 수직으로 서며, 원한다면 길이나 높이를 더 줄일 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나 벽의 범위 안에서 턴을 시작하는 크리처는 화염 피해 4d6을 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
     "src": "spell"
    },
    "redirect-fire": {
@@ -698,7 +698,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -753,7 +753,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -823,7 +823,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>녹색 해그는 중형 여성 인간형의 모습이 될 수 있습니다. 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다).</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -893,7 +893,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1083,7 +1083,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1178,7 +1178,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1623,7 +1623,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -1694,7 +1694,7 @@
    },
    "wall-of-fire": {
     "name": "불의 벽",
-    "description": "<p>지나가는 크리처를 태우는 불길의 벽을 세웁니다. 두께 5피트, 길이 60피트까지, 높이 10피트의 곧은 불벽이나, 두께 5피트, 반경 10피트에 높이가 같은 고리 모양 불벽 가운데 하나를 만듭니다. 어느 쪽이든 벽은 수직으로 서며, 원한다면 더 짧거나 낮게 만들 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나, 자신의 턴이 시작될 때 벽의 범위 안에 있는 크리처는 화염 피해를 4d6 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
+    "description": "<p>지나가는 크리처를 태우는 불타는 벽을 세웁니다. 두께 5피트, 최대 길이 60피트, 높이 10피트의 일직선 불꽃 벽이나, 두께 5피트, 반지름 10피트에 높이가 같은 불꽃 고리를 만듭니다. 어느 모양이든 벽은 수직으로 서며, 원한다면 길이나 높이를 더 줄일 수 있습니다. 벽 양쪽에 있는 것은 모두 반대쪽 크리처에게 @link[conditions.concealed]{은폐} 상태입니다. 벽을 지나가거나 벽의 범위 안에서 턴을 시작하는 크리처는 화염 피해 4d6을 받습니다.</p>\n<hr />\n<p><strong>고양 (+1)</strong> 화염 피해가 1d6 늘어납니다.</p>",
     "src": "spell"
    },
    "redirect-fire": {
@@ -1793,7 +1793,7 @@
     "src": "L1"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<ul>\n<li><strong>박쥐</strong><ul>\n<li><strong>감각</strong> 반향정위 40피트</li>\n<li><strong>이동 속도</strong> 15피트, 비행 30피트</li>\n<li><strong>근접</strong> 송곳니 +7, <strong>피해</strong> 관통 1d4-1</li>\n<li><strong>근접</strong> 날개 +7(기민한), <strong>피해</strong> 타격 1d4-1</li>\n</ul>\n</li>\n<li><strong>지네</strong><ul>\n<li><strong>이동 속도</strong> 10피트, 등반 10피트</li>\n<li><strong>근접</strong> 큰턱 +7(독), <strong>피해</strong> 관통 1 + 독 1d4</li>\n</ul>\n</li>\n<li><strong>두꺼비</strong><ul>\n<li><strong>감각</strong> @link[actions.scent]{후각}(부정확) 30피트</li>\n<li><strong>이동 속도</strong> 5피트</li>\n<li><strong>근접</strong> 턱 +7, <strong>피해</strong> 타격 1</li>\n</ul>\n</li>\n<li><strong>늑대</strong><ul>\n<li><strong>크기</strong> 중형</li>\n<li><strong>감각</strong> @link[actions.scent]{후각}(부정확) 30피트</li>\n<li><strong>이동 속도</strong> 40피트, 등반 10피트</li>\n<li><strong>근접</strong> 턱 +7, <strong>피해</strong> 관통 1d10-1 + @link[actions.knockdown]{쓰러뜨리기}</li>\n</ul>\n</li>\n</ul>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    }
@@ -1833,7 +1833,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2028,7 +2028,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2083,7 +2083,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2258,7 +2258,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2298,7 +2298,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "형태 변화",
+    "name": "모습 바꾸기",
     "description": "<p>도플갱어는 본 적이 있고 생김새를 기억하는 소형이나 중형 인간형의 모습을 그대로 취합니다. 도플갱어의 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다).</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -2453,7 +2453,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2528,7 +2528,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2693,7 +2693,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "마법에 대한 모든 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2788,7 +2788,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -2963,7 +2963,7 @@
     "src": "strike"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>바게스트가 고블린류(고블린, 홉고블린, 버그베어)나 늑대의 모습을 취하거나 본모습으로 돌아갑니다. 고블린류일 때는 턱과 발톱 타격을 잃고, 고블린이라면 소형이 되며, 속도가 20피트로 바뀝니다. 늑대일 때는 속도가 40피트로 바뀌고 턱이 @link[actions.knockdown]{쓰러뜨리기}를 얻습니다. 바게스트마다 고블린류 모습 하나와 늑대 모습 하나만 있습니다.</p>\n<p>Effect: Wolf Shape</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -3068,7 +3068,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3148,7 +3148,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3303,7 +3303,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3368,7 +3368,7 @@
     "src": "equip"
    },
    "flames-of-fury": {
-    "name": "분노의 불꽃",
+    "name": "분노의 불길",
     "description": "<p>에리니스가 들고 있는 모든 무기는 들고 있는 동안 <em>@UUID[Compendium.pf2e.equipment-srd.Item.XszNvxnymWYRaoTp]{Flaming}</em> 룬의 효과를 얻습니다.",
     "src": "L1"
    }
@@ -3403,7 +3403,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "마법에 대한 모든 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3563,7 +3563,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3608,7 +3608,7 @@
     "src": "equip"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -3838,7 +3838,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4048,7 +4048,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4178,7 +4178,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4458,7 +4458,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    }
@@ -4563,7 +4563,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4623,7 +4623,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "마법에 대한 모든 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -4868,7 +4868,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5103,7 +5103,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5178,7 +5178,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5463,7 +5463,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5603,7 +5603,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -5763,7 +5763,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6048,7 +6048,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6343,7 +6343,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6603,7 +6603,7 @@
   "speeds": null,
   "items": {
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 정신 내성에 +2",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -6908,7 +6908,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7178,7 +7178,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>나이트 해그가 원하는 중형 여성 인간형의 모습을 취할 수 있습니다. 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다).</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    }
@@ -7618,7 +7618,7 @@
     "src": "cast"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -7998,7 +7998,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8288,7 +8288,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "형태 변화",
+    "name": "모습 바꾸기",
     "description": "<p>마리드가 원하는 물 원소나 인간형의 모습을 취할 수 있습니다. 마리드의 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -8388,7 +8388,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 정신 내성 +2",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -8858,7 +8858,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9088,7 +9088,7 @@
     "src": "manual"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9173,7 +9173,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>단다수카가 아무 소형 인간형의 모습으로나 변합니다. 단다수카의 속도나 타격의 명중 수정치와 피해 수정치는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다). 인간형 모습에 송곳니나 비슷한 비무장 공격이 없다면 보통 송곳니 타격을 잃습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -9223,7 +9223,7 @@
   "speeds": null,
   "items": {
    "change-shape": {
-    "name": "모양 변경",
+    "name": "모습 바꾸기",
     "description": "<p>라자 락샤사가 원하는 중형 인간형의 모습을 취합니다. 속도나 타격의 명중 수정치와 피해 수정치는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다). 인간형 모습에 송곳니나 비슷한 비무장 공격이 없으면 보통 송곳니 타격을 잃습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -9393,7 +9393,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1의 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9513,7 +9513,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9598,7 +9598,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -9743,7 +9743,7 @@
   "speeds": null,
   "items": {
    "force-body": {
-    "name": "힘의 몸",
+    "name": "역장 몸",
     "description": "<p>환상적 부하의 몸은 마법적 힘으로 이루어져 있습니다. 공격 행동을 사용할 수 없습니다. 물리적 무게는 없지만, 물건을 가져오거나, 막히지 않은 문을 열거나, 잠기지 않은 문을 열거나, 의자를 잡거나, 청소를 하는 등 상호작용 행동을 통해 물건을 다루거나 움직일 수 있습니다. 단단한 물체를 통과할 수 없습니다.</p>",
     "src": "L1"
    },
@@ -9768,7 +9768,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -10103,7 +10103,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -10408,7 +10408,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -10658,7 +10658,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -10808,7 +10808,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11028,7 +11028,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11198,7 +11198,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11278,7 +11278,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11518,7 +11518,7 @@
     "src": "strike"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11638,7 +11638,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11808,7 +11808,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -11913,7 +11913,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -12088,7 +12088,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -12478,7 +12478,7 @@
     "src": "spell"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>해그는 중형 여성 인간형의 모습이 될 수 있습니다. 속도나 타격의 명중 보너스와 피해 보너스는 바뀌지 않지만, 타격이 주는 피해의 종류는 바뀔 수 있습니다(보통 타격 피해가 됩니다).</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -12533,7 +12533,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -12713,7 +12713,7 @@
     "src": "spell"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -12998,7 +12998,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -13103,7 +13103,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -13248,7 +13248,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    },
@@ -13453,7 +13453,7 @@
     "src": "strike"
    },
    "change-shape": {
-    "name": "모양 변화",
+    "name": "모습 바꾸기",
     "description": "<p>바게스트가 고블린류(고블린, 홉고블린, 버그베어)나 늑대의 모습을 취하거나 본모습으로 돌아갑니다. 고블린류일 때는 턱과 발톱 타격을 잃고, 고블린이라면 소형이 되며, 속도가 20피트로 바뀝니다. 늑대일 때는 속도가 40피트로 바뀌고 턱이 @link[actions.knockdown]{쓰러뜨리기}를 얻습니다. 바게스트마다 고블린류 모습 하나와 늑대 모습 하나만 있습니다.</p>\n<p>Effect: Wolf Shape</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ChangeShape]</p>",
     "src": "L1"
    },
@@ -13708,7 +13708,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1",
+    "name": "마법에 대한 모든 내성에 +1 상태 보너스",
     "description": null,
     "src": "L1"
    }
