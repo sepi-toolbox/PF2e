@@ -1,5 +1,8 @@
 // 업데이트 로그 데이터 — index.html·GMSheet.html 공유(gear-shell.js가 렌더). 최신 항목이 [0].
 window.CHANGELOG = [
+  { v: '0.471', date: '2026-12-28', items: [
+    '모험 경로 세 편(게이트워커, 도둑맞은 운명, 하늘 왕의 무덤)의 몬스터 능력과 이름을 영문에서 새로 번역했습니다.',
+  ] },
   { v: '0.470', date: '2026-12-28', items: [
     '모험 경로 「Strength of Thousands」와 「Blood Lords」의 몬스터 능력을 영문에서 새로 번역',
   ] },

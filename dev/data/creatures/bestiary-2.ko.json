@@ -104,7 +104,7 @@
    },
    "rupturing-venom": {
     "name": "파열시키는 독",
-    "description": "<p>체르노부에가 주입하는 두꺼운 주황색 맹독은 반쯤 살아 있으며, 생물의 몸에서 끓어오르면서 육체를 파열하면서 타격 피해에 추가하여 독 피해를 입힙니다. 피해와 @Damage[2d6[bludgeoning]] 피해 (1 라운드)</p>\n<p><strong>2단계</strong> @Damage[2d6[poison]] 피해, @Damage[2d6[bludgeoning]] 피해, 그리고 @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 2}(1 라운드)</p>",
+    "description": "<p>체르노부가 주입하는 걸쭉한 주황색 독은 반쯤 살아 있어, 크리처의 몸속에서 끓어오르며 살을 터뜨려 독 피해와 함께 타격 피해도 줍니다.</p>\n<p><strong>내성 굴림</strong> DC 32 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 6라운드</p>\n<p><strong>1단계</strong> 2d6 독 피해와 2d6 타격 피해(1라운드)</p>\n<p><strong>2단계</strong> 2d6 독 피해, 2d6 타격 피해, @link[conditions.enfeebled]{약화 2} (1라운드)</p>",
     "src": "L1"
    },
    "paralyzing-display": {
