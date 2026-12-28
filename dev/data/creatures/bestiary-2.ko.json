@@ -93,7 +93,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -233,12 +233,12 @@
     "src": "strike"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
    "swallow-whole": {
-    "name": "스왈로우 홀",
+    "name": "통째로 삼키기",
     "description": "<p>거대형, 4d10 타격 피해와 @link[conditions.drained]{탈력 2}, 파열 43</p>\n<p>올레트로데이몬에게는 미로 같은 소화 기관으로 이어진 위가 수없이 많습니다. 삼켜진 크리처는 탈출할 수 없지만, 1d6을 굴려 몸을 가르고 나오려 할 수 있습니다. 1~3이 나오면 또 다른 위로 들어가고, 4~6이 나오면 올레트로데이몬의 몸을 가르고 밖으로 나옵니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.SwallowWhole]</p>",
     "src": "L1"
    },
@@ -538,7 +538,7 @@
     "src": "equip"
    },
    "throw-rock": {
-    "name": "돌 던지기",
+    "name": "바위 던지기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },
@@ -548,7 +548,7 @@
     "src": "equip"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -583,7 +583,7 @@
     "src": "lore"
    },
    "catch-rock": {
-    "name": "바위 잡기",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -698,7 +698,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -808,7 +808,7 @@
     "src": "spell"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -928,7 +928,7 @@
     "src": "spell"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>빛 속의 잠복자의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 생물에게 2d6의 추가 정밀 피해를 입힙니다.",
     "src": "L1"
    },
@@ -1188,7 +1188,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]",
     "src": "L1"
    },
@@ -1343,7 +1343,7 @@
   "speeds": null,
   "items": {
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -1603,7 +1603,7 @@
     "src": "manual"
    },
    "throw-rock": {
-    "name": "돌 던지기",
+    "name": "바위 던지기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },
@@ -1623,7 +1623,7 @@
     "src": "L1"
    },
    "catch-rock": {
-    "name": "바위 잡기",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -1893,7 +1893,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>몰록의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -1973,7 +1973,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2183,7 +2183,7 @@
     "src": "lore"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2323,7 +2323,7 @@
     "src": "spell"
    },
    "swallow-whole": {
-    "name": "Swallow Whole",
+    "name": "통째로 삼키기",
     "description": "<p>거대형, 3d12+9 타격 피해, 파열 35</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.SwallowWhole]</p>",
     "src": "L1"
    },
@@ -2373,7 +2373,7 @@
     "src": "spell"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>거대형 이하, 꼬리, DC 32 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
@@ -2383,7 +2383,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2443,7 +2443,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2623,7 +2623,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2738,7 +2738,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>30피트. DC 22 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -2763,7 +2763,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    }
@@ -3143,7 +3143,7 @@
   "speeds": null,
   "items": {
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>스프리건 워로드의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 2d6의 추가 정밀 피해를 입힙니다.",
     "src": "L1"
    },
@@ -3223,7 +3223,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -3963,7 +3963,7 @@
   "speeds": null,
   "items": {
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -3973,7 +3973,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "Sneak Attack",
+    "name": "암습",
     "description": "<p>바바우의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -4033,7 +4033,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>북극곰의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -4143,7 +4143,7 @@
     "src": "strike"
    },
    "catch-rock": {
-    "name": "바위 잡기",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -4533,7 +4533,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4618,7 +4618,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>100피트. DC 43 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -4658,7 +4658,7 @@
     "src": "strike"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4813,7 +4813,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4928,7 +4928,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -5038,7 +5038,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    }
@@ -5063,7 +5063,7 @@
     "src": "L1"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>대형 이하, 발, DC 25 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
@@ -5093,7 +5093,7 @@
     "src": "strike"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -5163,7 +5163,7 @@
     "src": "spell"
    },
    "sneak-attack": {
-    "name": "Sneak Attack",
+    "name": "암습",
     "description": "<p>누글럽의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 대상을 공격하거나, 대상이 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}인 경우 1d10의 정밀 피해를 입힙니다.",
     "src": "L1"
    },
@@ -5263,7 +5263,7 @@
     "src": "equip"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -5388,7 +5388,7 @@
     "src": "strike"
    },
    "negative-healing": {
-    "name": "보이드 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -5443,7 +5443,7 @@
     "src": "L1"
    },
    "throw-rock": {
-    "name": "돌 던지기",
+    "name": "바위 던지기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },
@@ -5453,7 +5453,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>60피트. DC 38 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5743,7 +5743,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -6138,7 +6138,7 @@
     "src": "spell"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>거대하거나 그보다 작은, 뿌리, @Check[reflex|dc:39|basic]</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    }
@@ -6633,7 +6633,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>10피트. DC 34 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -7058,7 +7058,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7213,7 +7213,7 @@
     "src": "L1"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>거대형 이하, 발, DC 28 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    }
@@ -7308,7 +7308,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7363,7 +7363,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7458,7 +7458,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7543,7 +7543,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7653,7 +7653,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7758,7 +7758,7 @@
     "src": "spell"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>스프리건 불리의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 상태의 생물에게 1d6의 추가 정밀 피해가 적용됩니다.",
     "src": "L1"
    },
@@ -7943,7 +7943,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8268,7 +8268,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8323,7 +8323,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>스컬크의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -8343,7 +8343,7 @@
   "speeds": null,
   "items": {
    "sneak-attack": {
-    "name": "Sneak Attack",
+    "name": "암습",
     "description": "<p>퀵링의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -8753,7 +8753,7 @@
     "src": "L1"
    },
    "swallow-whole": {
-    "name": "전부 삼키기",
+    "name": "통째로 삼키기",
     "description": "<p>대형, 타격 2d10+10 + 산성 2d6, 파열 21</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.SwallowWhole]</p>",
     "src": "L1"
    }
@@ -9083,7 +9083,7 @@
     "src": "manual"
    },
    "throw-rock": {
-    "name": "돌 던지기",
+    "name": "바위 던지기",
     "description": "<p>레리탄은 몸에서 돌 비늘을 떼어 던질 수 있습니다. 이 비늘은 라운드가 끝날 때마다 다시 생기므로 레리탄에게는 던질 돌이 떨어지는 법이 없습니다.</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },

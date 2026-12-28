@@ -193,7 +193,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -248,7 +248,7 @@
   "speeds": null,
   "items": {
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -598,7 +598,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -698,7 +698,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]",
     "src": "L1"
    },
@@ -1023,7 +1023,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -1148,7 +1148,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -1363,7 +1363,7 @@
     "src": "strike"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>대형 이하, 발, DC 28 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
@@ -1513,7 +1513,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -1588,7 +1588,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -1858,7 +1858,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>사라지는 여우는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -2028,7 +2028,7 @@
     "src": "strike"
    },
    "pungent-aura": {
-    "name": "강렬한 냄새",
+    "name": "코를 찌르는 악취",
     "description": "<p>10 피트. 이조부스나 홉고블린이 아닌 생물이 이조부스의 오라에 들어오거나 그 오라에서 턴을 시작하면 @Check[fortitude|dc:14] 내성 판정에 성공하지 않으면 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1}이 됩니다. 또는 @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 2}가 됩니다. 내성에 성공한 생물은 1분 동안 일시적으로 면역이 됩니다.",
     "src": "L1"
    },
@@ -2093,7 +2093,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2378,7 +2378,7 @@
     "src": "cast"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2808,7 +2808,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2908,7 +2908,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2963,7 +2963,7 @@
     "src": "equip"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -3073,7 +3073,7 @@
   "speeds": null,
   "items": {
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4088,7 +4088,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4328,7 +4328,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "기습 공격",
+    "name": "암습",
     "description": "<p>렝 구울은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    }
@@ -4453,7 +4453,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4663,7 +4663,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4708,7 +4708,7 @@
   "speeds": null,
   "items": {
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4923,7 +4923,7 @@
     "src": "strike"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    }
@@ -4983,7 +4983,7 @@
     "src": "cast"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -5093,7 +5093,7 @@
   "speeds": null,
   "items": {
    "catch-rock": {
-    "name": "캐치 록",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -5143,7 +5143,7 @@
     "src": "spell"
    },
    "throw-rock": {
-    "name": "Throw Rock",
+    "name": "바위 던지기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },
@@ -5288,7 +5288,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -5308,7 +5308,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>120피트. DC 25 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5433,7 +5433,7 @@
     "src": "strike"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    }
@@ -5513,7 +5513,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "기습 공격",
+    "name": "암습",
     "description": "<p>코코기악의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -5603,7 +5603,7 @@
     "src": "lore"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    }
@@ -5898,7 +5898,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -6093,7 +6093,7 @@
     "src": "equip"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>120피트. DC 42 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -6168,7 +6168,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -6293,7 +6293,7 @@
     "src": "equip"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>안드로이드 침투자는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -6388,7 +6388,7 @@
     "src": "equip"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -6638,7 +6638,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -6678,7 +6678,7 @@
   "speeds": null,
   "items": {
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -6728,7 +6728,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -6813,7 +6813,7 @@
   "speeds": null,
   "items": {
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7058,7 +7058,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -7228,7 +7228,7 @@
     "src": "spell"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    }
@@ -7418,7 +7418,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7503,7 +7503,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7708,7 +7708,7 @@
     "src": "equip"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8268,7 +8268,7 @@
     "src": "L1"
    },
    "catch-rock": {
-    "name": "캐치 록",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -8443,7 +8443,7 @@
     "src": "L1"
    },
    "negative-healing": {
-    "name": "공허의 치유",
+    "name": "공허 치유",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.NegativeHealing]</p>",
     "src": "L1"
    },
@@ -8688,7 +8688,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8728,7 +8728,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -8768,7 +8768,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8813,7 +8813,7 @@
     "src": "strike"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>중형 이하, 발굽, DC 20 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },

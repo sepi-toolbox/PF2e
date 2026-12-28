@@ -13,7 +13,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -173,7 +173,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 37 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -513,7 +513,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 40 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -608,7 +608,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 20 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -728,7 +728,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -818,7 +818,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -898,7 +898,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -1138,7 +1138,7 @@
     "src": "cast"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 39 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -1373,7 +1373,7 @@
     "src": "cast"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 24 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -1573,7 +1573,7 @@
     "src": "equip"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>드래곤 메이지는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -1708,7 +1708,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 40 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -1823,7 +1823,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2033,7 +2033,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -2143,7 +2143,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -2213,7 +2213,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2318,7 +2318,7 @@
   "speeds": null,
   "items": {
    "catch-rock": {
-    "name": "바위 잡기",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -2328,7 +2328,7 @@
     "src": "manual"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2368,7 +2368,7 @@
     "src": "spell"
    },
    "throw-rock": {
-    "name": "돌 던지기",
+    "name": "바위 던지기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ThrowRock]</p>",
     "src": "L1"
    },
@@ -2523,7 +2523,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -2613,7 +2613,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -2738,12 +2738,12 @@
     "src": "strike"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 38 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -2898,7 +2898,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "스니크 어택",
+    "name": "암습",
     "description": "<p>드래곤 메이지는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -3073,7 +3073,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -3218,7 +3218,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 32 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -3288,7 +3288,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -3398,7 +3398,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -3433,7 +3433,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -3788,7 +3788,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 29 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -3873,7 +3873,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4068,12 +4068,12 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4094,7 +4094,7 @@
   "items": {
    "greater-constrict": {
     "name": "그레이터 콘스트릭트",
-    "description": "<p>@Damage[(2d12+13)[bludgeoning]] 피해, @Check[fortitude|dc:39|basic] 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterConstrict]</p>",
+    "description": "<p>2d12+13 타격 피해, DC 39 기본 인내 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterConstrict]</p>",
     "src": "L1"
    },
    "infuse-weapons": {
@@ -4168,7 +4168,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4268,7 +4268,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4413,7 +4413,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -4583,7 +4583,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -4618,7 +4618,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -4633,7 +4633,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -4893,7 +4893,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5023,12 +5023,12 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 38 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5138,7 +5138,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5303,7 +5303,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -5338,7 +5338,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -5653,7 +5653,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 34 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    }
@@ -5883,7 +5883,7 @@
     "src": "spell"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>드래곤 메이지는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -5923,7 +5923,7 @@
     "src": "L1"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>드래곤 메이지는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -6168,7 +6168,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -6393,7 +6393,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 40 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -6648,7 +6648,7 @@
     "src": "spell"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>드로우 로그는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -6878,7 +6878,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 39 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -6984,7 +6984,7 @@
    },
    "greater-constrict": {
     "name": "강력한 조임",
-    "description": "<p>@Damage[15[bludgeoning]] 피해, @Check[fortitude|dc:45|basic] 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterConstrict]</p>",
+    "description": "<p>15 타격 피해, DC 45 기본 인내 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.GreaterConstrict]</p>",
     "src": "L1"
    },
    "swallow-whole": {
@@ -7093,7 +7093,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -7298,7 +7298,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -7528,7 +7528,7 @@
     "src": "strike"
    },
    "swallow-whole": {
-    "name": "전체 삼키기",
+    "name": "통째로 삼키기",
     "description": "<p>대형, 타격 2d8+5 + 화염 2d6, 파열 12</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.SwallowWhole]</p>",
     "src": "L1"
    },
@@ -7563,7 +7563,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -7833,7 +7833,7 @@
     "src": "equip"
    },
    "catch-rock": {
-    "name": "바위 잡기",
+    "name": "바위 받기",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.CatchRock]</p>",
     "src": "L1"
    },
@@ -7873,7 +7873,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 26 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -7953,7 +7953,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -7973,7 +7973,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8058,7 +8058,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8118,7 +8118,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 20 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -8233,7 +8233,7 @@
     "src": "equip"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8478,7 +8478,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -8593,7 +8593,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -8603,7 +8603,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -8728,7 +8728,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 26 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -8843,12 +8843,12 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 26 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -9183,7 +9183,7 @@
     "src": "strike"
    },
    "sneak-attack": {
-    "name": "기습 공격",
+    "name": "암습",
     "description": "<p>단다수카는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -9428,7 +9428,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 32 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -9518,7 +9518,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -9633,7 +9633,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 28 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -9878,7 +9878,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 40 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -9998,7 +9998,7 @@
     "src": "strike"
    },
    "sneak-attack": {
-    "name": "몰래 공격",
+    "name": "암습",
     "description": "<p>드래곤 메이지는 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 1d6 더 줍니다.</p>",
     "src": "L1"
    },
@@ -10118,7 +10118,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -10133,7 +10133,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>10피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -10243,7 +10243,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -10318,7 +10318,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -10378,7 +10378,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -10528,7 +10528,7 @@
     "src": "strike"
    },
    "trample": {
-    "name": "트램플",
+    "name": "짓밟기",
     "description": "<p>중형 이하, 발굽, DC 18 기본 반사 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.Trample]</p>",
     "src": "L1"
    },
@@ -10688,7 +10688,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 34 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    }
@@ -10803,7 +10803,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 39 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -10928,7 +10928,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    }
@@ -11063,7 +11063,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11073,7 +11073,7 @@
     "src": "spell"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -11103,7 +11103,7 @@
   "speeds": null,
   "items": {
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 29 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11393,7 +11393,7 @@
     "src": "L1"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 37 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11543,7 +11543,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11703,7 +11703,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11833,7 +11833,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "공포의 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -11903,7 +11903,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 35 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -12133,7 +12133,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -12293,7 +12293,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 27 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    }
@@ -12658,7 +12658,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -12868,12 +12868,12 @@
     "src": "cast"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -13028,7 +13028,7 @@
     "src": "cast"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 39 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -13093,12 +13093,12 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "공포의 존재",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 26 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -13188,7 +13188,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 23 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -13223,7 +13223,7 @@
     "src": "strike"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 33 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
@@ -13348,7 +13348,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -13528,7 +13528,7 @@
     "src": "cast"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 24 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    }
@@ -13568,7 +13568,7 @@
     "src": "L1"
    },
    "constant-spells": {
-    "name": "지속 주문",
+    "name": "상시 주문",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.ConstantSpells]</p>",
     "src": "L1"
    },
@@ -13668,7 +13668,7 @@
     "src": "spell"
    },
    "frightful-presence": {
-    "name": "무서운 존재감",
+    "name": "공포스러운 존재",
     "description": "<p>90피트. DC 31 의지 내성</p>\n<hr />\n<p>@Localize[PF2E.NPC.Abilities.Glossary.FrightfulPresence]</p>",
     "src": "L1"
    },
