@@ -8244,7 +8244,7 @@
    },
    "tengu-feather-fan": {
     "name": "텐구 깃털 부채",
-    "description": "<p><strong>활성화-부채 흔들기</strong> (조작)</p>\n<p><strong>사용 빈도</strong> 하루에 한 번</p><hr /><p><strong>효과</strong> <em>텐구 깃털 부채</em>에 담긴 주문 중 하나를 선택하여 시전한다. 대신 혈통 또는 조상 피트로 얻은 캔트립을 시전할 수도 있다. 이 경우 부채의 일일 사용 횟수를 소모하지 않는다. 이 사용은 해당 주문의 정상적인 행동 횟수를 소모한다.</p>\n<p>주문의 난이도(DC)는 네 직업 난이도(DC)와 주문 DC 중 더 높은 쪽으로 적용된다.</p>",
+    "description": "<p><strong>활성화</strong> 상호작용</p>\n<p><strong>빈도</strong> 하루에 한 번</p>\n<hr />\n<p><strong>효과</strong> <em>텐구 깃털 부채</em>에 담긴 주문 하나를 시전합니다. 부채를 활성화하는 데는 그 주문의 평소 행동 수가 듭니다. 유산이나 혈통 재주로 얻은 캔트립을 시전하려고 부채를 활성화할 수도 있으며, 이 활성화는 부채의 하루 사용 횟수에 들지 않습니다.</p>\n<p><em>텐구 깃털 부채</em>로 시전하는 주문의 DC는 당신의 클래스 DC와 주문 DC 가운데 높은 쪽입니다.</p>\n<p><em>텐구 깃털 부채</em>를 활성화해 1랭크 @link[spells.gust-of-wind]{돌풍} 주문을 시전할 수 있습니다. Fortitude saving throw</p>",
     "src": "equip"
    },
    "wakizashi": {
@@ -19619,7 +19619,7 @@
    },
    "bolts": {
     "name": "볼트",
-    "description": "<p>화살보다 짧지만 비슷하게 만든, 석궁에 쓰는 탄약입니다.</p>",
+    "description": "<p>이 사격은 피해를 주지 않습니다. 대신 명중하면 대상은 DC 16 반사 내성에 성공하지 못하면 @link[conditions.prone]{넘어짐} 상태와 @link[conditions.immobilized]{이동 불가} 상태가 되며, DC 15 탈출 (DC 15) 판정에 성공해 풀려날 때까지 이동 불가 상태가 이어집니다. 이 판정은 대상이나 대상과 인접한 크리처가 할 수 있습니다.</p>",
     "src": "manual"
    },
    "blood-vendetta": {
