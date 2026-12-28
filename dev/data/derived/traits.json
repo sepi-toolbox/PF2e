@@ -2221,7 +2221,7 @@
  },
  "description-fey": {
   "name_en": "Description Fey",
-  "name_ko": "제1세계의 생명체는 페이라고 불립니다.",
+  "name_ko": "첫 번째 세계의 생명체는 페이라고 불립니다.",
   "desc_ko": "",
   "has_desc": false
  },
@@ -4526,7 +4526,7 @@
  "fey": {
   "name_en": "Fey",
   "name_ko": "페이",
-  "desc_ko": "제1세계의 생명체는 페이라고 불립니다.",
+  "desc_ko": "첫 번째 세계의 생명체는 페이라고 불립니다.",
   "has_desc": true
  },
  "fiend": {
