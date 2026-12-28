@@ -3154,7 +3154,7 @@
    },
    "warlord-s-training": {
     "name": "워로드의 훈련",
-    "description": "<p>스프링간 워로드(Spriggan Warlord)는 크로스보우와 모닝스타에 대한 치명타 전문 효과에 접근할 수 있으며, 그들이 사용하는 크로스보우의 재장전 시간이 1 감소합니다(최소 0까지).</p>",
+    "description": "<p>스프리건 워로드는 석궁과 모닝스타의 치명타 특화 효과를 쓸 수 있고, 자신이 드는 모든 석궁의 재장전 수치가 1 줄어듭니다(최소 0).</p>",
     "src": "L1"
    },
    "shatter": {
@@ -3173,8 +3173,8 @@
     "src": "equip"
    },
    "enraged-growth": {
-    "name": "분노의 성장",
-    "description": "<p><strong>발동 조건</strong> 스프리간 워로드가 피해를 받습니다. 스프리건 워로드의 도달 거리가 5 피트 증가합니다. 그들은 @Damage[15[healing]] 체력을 회복하고 근접 공격 및 피해 굴림에 +2 상태 보너스를 얻습니다.</p>\n<p>이 효과는 스프리건 워로드의 다음 턴이 끝날 때까지 지속되지만, 스프리건 워로드가 다른 생물에게 피해를 주고 @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{피로] 상태가 아닌 턴이 있는 경우, 효과는 다음 턴이 끝날 때까지 연장됩니다.</p>\n<p>분노의 성장이 끝나면 스프리건 워로드는 1시간 동안 피로 상태가 됩니다.",
+    "name": "분노의 거대화",
+    "description": "<p><strong>발동 조건</strong> 스프리건 워로드가 피해를 받습니다.</p><hr /><p><strong>효과</strong> 스프리건 워로드가 장비와 함께 대형으로 커집니다(장비는 몸에서 떨어지면 원래 크기로 돌아갑니다). 간격이 5피트 늘어나고, HP를 15 회복점 회복하며, 근접 명중 굴림과 피해 굴림에 +2 상태 보너스를 얻습니다.</p>\n<p>이 효과는 스프리건 워로드의 다음 턴이 끝날 때까지 지속됩니다. 다만 다른 크리처에게 피해를 주었고 @link[conditions.fatigued]{피로} 상태가 아닌 턴마다, 효과가 그다음 턴이 끝날 때까지 이어집니다.</p>\n<p>분노의 거대화가 끝나면 스프리건 워로드는 1시간 동안 피로 상태가 됩니다.</p>",
     "src": "L1"
    },
    "blur": {
@@ -3183,8 +3183,8 @@
     "src": "spell"
    },
    "bully-s-bludgeon": {
-    "name": "불량배의 몽둥이",
-    "description": "<p>스프리건 워로드는 모닝스타로 공격 롤에 +2의 상황 보너스를 받고 공격을 합니다. 이 공격은 치명적이지 않습니다.",
+    "name": "불량배의 몽둥이질",
+    "description": "<p>스프리건 워로드가 명중 굴림에 +2 상황 보너스를 받고 모닝스타 타격을 합니다. 이 공격은 비살상입니다.</p>",
     "src": "L1"
    },
    "dispel-magic": {
@@ -3789,12 +3789,12 @@
    },
    "drink-blood": {
     "name": "피 마시기",
-    "description": "<p><strong>요건</strong> 피를 흘리는 생물이 바오반 시스의 도달 범위 내에 있습니다. </p><hr /><p><strong>효과</strong> 바오반 시스는 피를 흘리는 생물의 상처에서 피를 마시려고 합니다. 바오반 시스는 피해자의 체력 DC에 대해 @Check[athletics|defense:체력] 판정을 시도합니다. 성공하면, 피해자는 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흠수됨 1}이 되고, 바오반 시스는 @Damage[10[healing]] HP를 회복하고, 최대 체력을 초과하는 체력은 임시 체력으로 얻습니다. 이미 피를 흡수한 희생자의 피를 마셔도 바오반 시스의 체력은 회복되지 않지만, 희생자의 흡수 값이 1 증가합니다. 희생자의 흡수 상태는 매주 1씩 감소합니다. 10분, @Check[medicine|dc:20] 판정의 성공, 그리고 충분한 혈액 또는 혈액 기증자가 필요한 수혈을 받으면 흡수된 값이 1 감소합니다.",
+    "description": "<p><strong>요구 사항</strong> 바오반 시스의 간격 안에 출혈 중인 크리처가 있어야 합니다.</p><hr /><p><strong>효과</strong> 바오반 시스가 출혈 중인 크리처의 상처에서 피를 마시려 합니다. 희생자의 인내 DC에 대해 운동 판정을 합니다. 성공하면 희생자는 @link[conditions.drained]{탈력 1} 상태가 되고 바오반 시스는 HP를 10 회복점 회복하며, 최대 HP를 넘는 만큼은 임시 HP로 얻습니다.</p>\n<p>이미 탈력 상태인 희생자의 피를 마시면 바오반 시스의 HP는 회복되지 않지만 희생자의 탈력 수치가 1 늘어납니다. 희생자의 탈력 수치는 일주일에 1씩 줄어듭니다. 수혈을 하면 탈력 수치가 1 줄어드는데, 10분의 시간과 DC 20 의학 판정 성공, 그리고 충분한 피나 피를 내줄 이가 필요합니다.</p>",
     "src": "L1"
    },
    "captivating-dance": {
-    "name": "매혹적인 춤",
-    "description": "<p>바오반 시스는 리드미컬하게 흔들며 자신의 속도로 다가갑니다. 바오반 시스의 이동이 끝날 때 바오반 시스로부터 30피트 이내의 모든 생물은 @Check[will|dc:25] 내성 굴림을 시도해야 합니다.</p>\n<p><strong>성공</strong> 생물은 1 라운드 동안 @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐 1} 상태가 되고 24시간 동안 매혹의 춤에 일시적으로 면역이 됩니다.</p>\n<p><strong>실패 생물은 @UUID[Compendium.pf2e.conditionitems.Item.AdPVz7rbaVSRxHFg]{매료됨} 상태가 되며, 각 턴마다 행동 중 최소 1개를 사용하여 가능한 한 빨리 바오반 시스에게 접근해야 하며, 명백한 위험을 피해야 합니다. 생물이 페이의 인접한 위치에서 이동이나 턴을 종료하면, 다음 턴이 끝날 때까지 @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{느려짐 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 이 생물은 모든 행동을 바오반 시스에 더 가까이 이동하는 데 사용해야 하며, 이동이나 턴이 페이에 인접한 상태로 종료되면 다음 턴이 끝날 때까지 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비} 상태가 됩니다.</p>",
+    "name": "홀리는 춤",
+    "description": "<p>바오반 시스가 박자에 맞춰 몸을 흔들며 자신의 속도까지 보폭으로 이동합니다. 이동을 마쳤을 때 바오반 시스에게서 30피트 안에 있는 각 크리처는 DC 25 의지 내성을 해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 영향받지 않으며, 24시간 동안 홀리는 춤에 일시적으로 면역이 됩니다.</p>\n<p><strong>성공</strong> 크리처는 1라운드 동안 @link[conditions.slowed]{둔화 1} 상태가 되며, 24시간 동안 홀리는 춤에 일시적으로 면역이 됩니다.</p>\n<p><strong>실패</strong> 크리처는 @link[conditions.fascinated]{매혹} 상태가 되며, 자기 턴마다 행동을 1개 이상 써서 뻔한 위험을 피하면서 되도록 빨리 바오반 시스에게 다가가야 합니다. 바오반 시스에게 인접한 곳에서 이동이나 턴을 마치면 자신의 다음 턴이 끝날 때까지 @link[conditions.slowed]{둔화 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 모든 행동을 바오반 시스에게 다가가는 데 써야 하고, 바오반 시스에게 인접한 곳에서 이동이나 턴을 마치면 자신의 다음 턴이 끝날 때까지 @link[conditions.paralyzed]{마비} 상태가 됩니다.</p>",
     "src": "L1"
    }
   }
@@ -4598,8 +4598,8 @@
     "src": "strike"
    },
    "vorpal-fear": {
-    "name": "보팔의 공포",
-    "description": "<p>보팔 무기로 피해를 입은 재버웁은 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{Frightened 2}(또는 @UUID[Compendium.pf2e.conditionitems.Item.TBSHQspnbcqxsmjL]{공포 4} 상태가 됩니다).</p>",
+    "name": "보팔 공포",
+    "description": "<p>보팔 무기에 피해를 받은 자버워크는 @link[conditions.frightened]{공포 2} 상태가 됩니다(대성공이면 @link[conditions.frightened]{공포 4}).</p>",
     "src": "L1"
    },
    "wing": {
@@ -4609,7 +4609,7 @@
    },
    "planar-acclimation": {
     "name": "차원 적응",
-    "description": "<p>자버워크는 현재 위치한 차원을 항상 자신의 고향 차원으로 간주합니다.</p>",
+    "description": "<p>자버워크는 현재 있는 계를 언제나 자신의 고향 계로 취급합니다.</p>",
     "src": "L1"
    },
    "improved-grab": {
@@ -4623,7 +4623,7 @@
     "src": "L1"
    },
    "burble": {
-    "name": "버블",
+    "name": "웅얼거림",
     "description": "<p>자버워크는 알고 있는 다양한 언어(그리고 어김없이 모르는 언어들도 포함)로 이상한 소리와 의미 없는 말을 내지르며 폭발을 일으켜 두 가지 효과 중 하나를 생성합니다.</p>\n<p>자버워크는 [[/gmr 1d4 #Recharge Burble]]{1d4 라운드} 동안 다시 버블을 사용할 수 없습니다.</p>\n<ul>\n<li><strong>혼란</strong> 60 피트. 방출 영역에 있는 모든 생물은 @Check[will|dc:46] 내성 판정에 성공하지 않으면 [[/gmr 1d4 #라운드]] 동안 @UUID[Compendium.pf2e.conditionitems.Item.yblD8fOR1J8rDwEQ]{혼란} 상태가 됩니다.{1d4 라운드}.</li>\n<li><strong>음파 광선</strong> 재버웁은 버블링을 60피트 선으로 집중시켜, 그 영역에 있는 생물들에게 @Damage[24d6[sonic]]의 피해를 입힙니다 (@Check[reflex|dc:46|basic] 내성).</li>\n</ul>",
     "src": "L1"
    },
@@ -4633,7 +4633,7 @@
     "src": "L1"
    },
    "whiffling": {
-    "name": "휘파람",
+    "name": "휘몰아치는 날갯짓",
     "description": "<p><strong>트리거</strong> 재버웍이 날거나 날개 공격을 합니다</p>\n<hr />\n<p><strong>효과</strong> 재버웍의 날개가 휘날리며 @Template[emanation|distance:30] 범위 내에 강한 바람을 일으킵니다. 이 바람은 Jabberwock에서 바깥쪽으로 이동하며 Jabberwock의 다음 턴이 시작될 때까지 지속됩니다. 이 시간 동안, 발산 범위 내에서 모든 종류의 비행은 @UUID[Compendium.pf2e.actionspf2e.Item.Qf]에 대한 <span data-pf2-action=“maneuverInFlight” data-pf2-dc=“43” data-pf2-glyph=“A” data-pf2-show-dc=“gm”>Acrobatics</span> 판정을 @UUID[Compendium.pf2e.actionspf2e.Item.Qf1ylAbdVi1rkc8M]{Maneuver in Flight}에 성공해야 하며, 재버웍을 향해 비행하는 생물들은 더 어려운 지형을 통과하게 됩니다. 발산 영역에 있는 지상의 생물들은 @Check[athletics|dc:43|name:Approach Jabberwock] 판정에 성공해야만 재버웍에 접근할 수 있습니다.",
     "src": "L1"
    },
@@ -4643,8 +4643,8 @@
     "src": "L1"
    },
    "jaws-that-bite": {
-    "name": "물기",
-    "description": "<p>재버웁이 턱 공격을 하고 d20 굴림에서 자연수 19를 굴린 경우, 그 공격은 대실패입니다. 19가 실패인 경우에는 이 효과는 적용되지 않습니다.",
+    "name": "물어뜯는 턱",
+    "description": "<p>자버워크가 턱 공격을 하여 d20에서 19가 나오면 그 공격은 대성공이 됩니다. 19가 나와도 실패인 경우에는 효과가 없습니다.</p>",
     "src": "L1"
    },
    "primal-innate-spells": {
@@ -4663,8 +4663,8 @@
     "src": "L1"
    },
    "claws-that-catch": {
-    "name": "잡는 발톱",
-    "description": "<p><strong>트리거</strong> 재버웡의 도달 범위 내에 있는 생물이 조작 행동이나 이동 행동을 사용하거나, 이동 행동 중에 칸을 떠나거나, 원거리 공격을 하거나, 집중 행동을 사용합니다. 공격이 적중하면, 재버웁은 트리거링 행동을 방해합니다. ",
+    "name": "낚아채는 발톱",
+    "description": "<p><strong>발동 조건</strong> 자버워크의 간격 안에 있는 크리처가 조작 행동이나 이동 행동을 쓰거나, 이동 행동 중에 칸을 벗어나거나, 원거리 공격을 하거나, 집중 행동을 씁니다.</p>\n<hr />\n<p><strong>효과</strong> 자버워크가 발동 조건이 된 크리처에게 발톱 타격을 합니다. 타격이 명중하면 자버워크는 발동 조건이 된 행동을 끊습니다.</p>",
     "src": "L1"
    },
    "claw": {
@@ -6073,7 +6073,7 @@
     "src": "L1"
    },
    "planar-acclimation": {
-    "name": "평면 적응",
+    "name": "차원 적응",
     "description": "<p>사드는 자신이 위치한 평면을 자신의 고향 평면으로 취급합니다.",
     "src": "L1"
    },
@@ -7748,7 +7748,7 @@
     "src": "spell"
    },
    "bully-s-bludgeon": {
-    "name": "불리의 몽둥이",
+    "name": "불량배의 몽둥이질",
     "description": "<p>스프리건 불리는 공격 롤에 +2의 상황 보너스를 받고 모닝스타 공격을 합니다. 이 공격은 치명적이지 않습니다.",
     "src": "L1"
    },
@@ -7768,7 +7768,7 @@
     "src": "equip"
    },
    "enraged-growth": {
-    "name": "분노의 성장",
+    "name": "분노의 거대화",
     "description": "<p><strong>트리거</strong> 스프리건 괴롭힘꾼이 피해를 받습니다. 스프리건 불리의 도달 거리가 5 피트 증가합니다. 그들은 @Damage[5[healing]] 체력을 회복하고 근접 공격 및 피해 굴림에 +2 상태 보너스를 얻습니다. 이 효과는 스프리건 불리의 다음 턴이 끝날 때까지 지속되지만, 스프리건 불리가 다른 생물에게 피해를 주고 @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{피로] 상태가 아닌 턴이 있는 경우, 효과는 다음 턴이 끝날 때까지 연장됩니다.</p>\n<p>Enraged Growth가 종료되면 스프리건 불리는 1시간 동안 피로 상태가 됩니다.",
     "src": "L1"
    },
@@ -8543,7 +8543,7 @@
     "src": "strike"
    },
    "werecreature-moon-frenzy": {
-    "name": "달의 광기",
+    "name": "달의 광란",
     "description": "<p>밤하늘에 보름달이 뜨면 수인은 혼종 형태가 되어야 하고, 그 뒤로 모습 바꾸기를 할 수 없으며, 크기가 한 단계 커지고, 도달 거리가 5피트 늘어나며, 턱 타격(또는 비슷한 타격)의 피해가 2 늘어납니다.</p>\n<p>달이 지거나 해가 뜨면 수인은 인간형 형태로 돌아가고 2d4시간 동안 @link[conditions.fatigued]{피로} 상태가 됩니다.</p>\n<p>Effect: Moon Frenzy</p>",
     "src": "L1"
    },

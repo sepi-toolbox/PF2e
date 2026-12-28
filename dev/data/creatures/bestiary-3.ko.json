@@ -4583,7 +4583,7 @@
     "src": "equip"
    },
    "werecreature-moon-frenzy": {
-    "name": "달의 광기",
+    "name": "달의 광란",
     "description": "<p>밤하늘에 보름달이 뜨면 수인은 혼종 형태가 되어야 하고, 그 뒤로 모습 바꾸기를 할 수 없으며, 크기가 한 단계 커지고, 도달 거리가 5피트 늘어나며, 턱 타격(또는 비슷한 타격)의 피해가 2 늘어납니다.</p>\n<p>달이 지거나 해가 뜨면 수인은 인간형 형태로 돌아가고 2d4시간 동안 @link[conditions.fatigued]{피로} 상태가 됩니다.</p>\n<p>Effect: Moon Frenzy</p>",
     "src": "L1"
    },
@@ -6018,7 +6018,7 @@
     "src": "L1"
    },
    "werecreature-moon-frenzy": {
-    "name": "달의 광기",
+    "name": "달의 광란",
     "description": "<p>밤하늘에 보름달이 뜨면 수인은 혼종 형태가 되어야 하고, 그 뒤로 모습 바꾸기를 할 수 없으며, 크기가 한 단계 커지고, 도달 거리가 5피트 늘어나며, 턱 타격(또는 비슷한 타격)의 피해가 2 늘어납니다.</p>\n<p>달이 지거나 해가 뜨면 수인은 인간형 형태로 돌아가고 2d4시간 동안 @link[conditions.fatigued]{피로} 상태가 됩니다.</p>\n<p>Effect: Moon Frenzy</p>",
     "src": "L1"
    },
