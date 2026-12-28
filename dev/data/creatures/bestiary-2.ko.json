@@ -463,7 +463,7 @@
   "speeds": null,
   "items": {
    "tremorsense": {
-    "name": "진동 감지 (부정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -3043,7 +3043,7 @@
     "src": "L1"
    },
    "1-status-to-all-saves-vs-magic": {
-    "name": "모든 마법 내성에 +1 상태",
+    "name": "마법에 대한 모든 내성에 +1",
     "description": null,
     "src": "L1"
    },
@@ -5433,7 +5433,7 @@
     "src": "manual"
    },
    "ferocity": {
-    "name": "잔혹함",
+    "name": "사나움",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Ferocity]</p>",
     "src": "L1"
    },
@@ -6028,7 +6028,7 @@
   "speeds": null,
   "items": {
    "tremorsense": {
-    "name": "진동 감지 (부정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -6503,7 +6503,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (불확실) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    }
@@ -7068,7 +7068,7 @@
     "src": "strike"
    },
    "rider-s-bond": {
-    "name": "라이더의 유대",
+    "name": "기수와의 유대",
     "description": "<p>트라스파이어는 발톱으로 라이더를 만져서 한 생물을 라이더로 지정합니다. 트라스파이어와 라이더는 같은 평면에서 어떤 거리에서도 정신감응으로 서로 소통할 수 있으며, 서로의 현재 상태, 서로의 방향, 서로의 거리, 그리고 서로에게 영향을 미치는 모든 조건을 인식합니다. ",
     "src": "L1"
    },
@@ -9318,7 +9318,7 @@
     "src": "L1"
    },
    "ferocity": {
-    "name": "잔혹성",
+    "name": "사나움",
     "description": "<p><strong>발동 조건</strong> 몬스터의 HP가 0이 됩니다.</p>\n<hr />\n<p><strong>효과</strong> 몬스터가 의식을 잃지 않고 HP 1로 버티지만, @link[conditions.wounded]{부상} 수치가 1 늘어납니다. @link[conditions.wounded]{부상 3} 상태가 되면 더는 이 능력을 쓸 수 없습니다.</p>",
     "src": "L1"
    },

@@ -1,5 +1,8 @@
 // 업데이트 로그 데이터 — index.html·GMSheet.html 공유(gear-shell.js가 렌더). 최신 항목이 [0].
 window.CHANGELOG = [
+  { v: '0.473', date: '2026-12-28', items: [
+    '모험 경로 세 편(와일드우드의 수호자들, 엄니의 승리, 포자 전쟁) 몬스터 능력 새 번역',
+  ] },
   { v: '0.472', date: '2026-12-28', items: [
     '모험 경로 두 편(불사조의 주먹, Seven Dooms for Sandpoint) 몬스터 능력 번역, 감각 용어 통일',
   ] },

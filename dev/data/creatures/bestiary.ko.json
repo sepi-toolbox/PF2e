@@ -3443,7 +3443,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (불정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -4643,7 +4643,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (불확실) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -7663,7 +7663,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -8648,7 +8648,7 @@
     "src": "spell"
    },
    "tremorsense": {
-    "name": "진동 감지 (불정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -11573,8 +11573,8 @@
   "speeds": null,
   "items": {
    "frenzy-pheromone": {
-    "name": "광란 페로몬",
-    "description": "<p>벌집 모친은 페로몬을 방출하여 @Template[emanation|distance:100] 범위 내의 모든 안크라브가 @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{Quickened 1} 상태가 됩니다. 까지 @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]{Quickened 1} 상태가 되고, 추가 행동은 Burrow, Stride, 또는 Strike 행동에만 사용할 수 있습니다.",
+    "name": "광란의 페로몬",
+    "description": "<p>군락 여왕이 페로몬을 내뿜어 100피트 발산 안에 있는 다른 모든 안크라브를 자기 다음 턴이 시작될 때까지 @link[conditions.quickened]{가속} 상태로 만듭니다. 추가 행동은 굴착, 보폭 이동, 타격에만 쓸 수 있습니다.</p>\n<p>군락 여왕은 1d4라운드 동안 페로몬을 다시 내뿜을 수 없습니다.</p>",
     "src": "L1"
    },
    "mandibles": {
@@ -11584,7 +11584,7 @@
    },
    "armor-rending-bite": {
     "name": "갑옷 찢는 물기",
-    "description": "<p>하이브 마더는 턱으로 공격을 합니다. 공격이 명중하면, 대상의 갑옷이 피해를 받고 산성 피해는 갑옷의 경도를 무시합니다.",
+    "description": "<p>군락 여왕이 큰턱 타격을 합니다. 명중하면 대상의 갑옷이 피해를 받으며, 산성 피해는 갑옷의 경도를 무시합니다.</p>",
     "src": "L1"
    },
    "tremorsense": {
@@ -11604,7 +11604,7 @@
    },
    "spray-acid": {
     "name": "산 뿌리기",
-    "description": "<p>하이브 마더는 @Template[cone|distance:60] 범위 내에 산을 분사하여 @Damage[8d6[acid],1d6[persistent,acid]]{8d6 산 피해와 1d6 지속 산 피해}(@Check[reflex|dc:26|basic] 내성).</p>\n<p>[[/gmr 1d4 #Recharge spew acid]]{1d4 라운드} 동안 다시 산을 분출할 수 없습니다.",
+    "description": "<p>군락 여왕이 산을 60피트 원뿔로 뿜어 산성 피해 8d6과 지속 산성 피해 1d6을 줍니다(DC 26 기본 반사 내성).</p>\n<p>군락 여왕은 1d4라운드 동안 산을 다시 뿜을 수 없습니다.</p>",
     "src": "L1"
    }
   }
@@ -12888,7 +12888,7 @@
     "src": "spell"
    },
    "tremorsense": {
-    "name": "진동 감지 (불정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },
@@ -13308,7 +13308,7 @@
     "src": "spell"
    },
    "tremorsense": {
-    "name": "진동 감지 (불정확) 30피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    },

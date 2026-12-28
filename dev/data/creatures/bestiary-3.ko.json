@@ -2663,7 +2663,7 @@
     "src": "L1"
    },
    "tremorsense": {
-    "name": "진동 감지 (부정확) 30 피트",
+    "name": "진동 감지 (부정확) 30피트",
     "description": "<p>@Localize[PF2E.NPC.Abilities.Glossary.Tremorsense]</p>",
     "src": "L1"
    }
