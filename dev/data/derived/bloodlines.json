@@ -11,11 +11,11 @@
    ],
    "variable_skill": false,
    "initial": "tentacular-limbs",
-   "initial_ko": "촉수 사지",
+   "initial_ko": "촉수 팔",
    "advanced": "aberrant-whispers",
-   "advanced_ko": "이형체 속삭임",
+   "advanced_ko": "기형체의 속삭임",
    "greater": "unusual-anatomy",
-   "greater_ko": "특이한 해부학적 구조",
+   "greater_ko": "기이한 신체",
    "granted": [
     {
      "rank": 0,
@@ -27,7 +27,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "phantom-pain",
-     "ko": "환상 통증"
+     "ko": "환상통"
     },
     {
      "rank": 2,
@@ -39,7 +39,7 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "vampiric-feast",
-     "ko": "뱀파이어의 잔치"
+     "ko": "흡혈 잔치"
     },
     {
      "rank": 4,
@@ -51,13 +51,13 @@
      "rank": 5,
      "charLevel": 9,
      "slug": "slither",
-     "ko": "미끄러짐"
+     "ko": "우글거리는 뱀"
     },
     {
      "rank": 6,
      "charLevel": 11,
      "slug": "never-mind",
-     "ko": "무뇌화"
+     "ko": "망각"
     },
     {
      "rank": 7,
@@ -69,7 +69,7 @@
      "rank": 8,
      "charLevel": 15,
      "slug": "uncontrollable-dance",
-     "ko": "통제 불가능한 춤"
+     "ko": "억제할 수 없는 춤"
     },
     {
      "rank": 9,
@@ -97,7 +97,7 @@
    ],
    "variable_skill": false,
    "initial": "barbed-spear",
-   "initial_ko": "가시 창",
+   "initial_ko": "미늘 창",
    "advanced": "wings-of-the-valkyrie",
    "advanced_ko": "발키리의 날개",
    "greater": "let-not-the-fallen-rest",
@@ -113,7 +113,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "mystic-armor",
-     "ko": "신비한 갑옷"
+     "ko": "신비 갑옷"
     },
     {
      "rank": 2,
@@ -143,7 +143,7 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "blinding-fury",
-     "ko": "맹렬한 분노"
+     "ko": "눈멀게 하는 격분"
     },
     {
      "rank": 7,
@@ -161,7 +161,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "massacre",
-     "ko": "학살"
+     "ko": "대학살"
     }
    ],
    "blood_magic": {
@@ -217,37 +217,37 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "divine-wrath",
-     "ko": "신성한 분노"
+     "ko": "신의 분노"
     },
     {
      "rank": 5,
      "charLevel": 9,
      "slug": "divine-immolation",
-     "ko": "신성한 화형"
+     "ko": "신의 불길"
     },
     {
      "rank": 6,
      "charLevel": 11,
      "slug": "blessed-boundary",
-     "ko": "축복의 경계"
+     "ko": "축복받은 경계"
     },
     {
      "rank": 7,
      "charLevel": 13,
      "slug": "divine-decree",
-     "ko": "신성한 칙령"
+     "ko": "신의 칙령"
     },
     {
      "rank": 8,
      "charLevel": 15,
      "slug": "moment-of-renewal",
-     "ko": "재생의 순간"
+     "ko": "회복의 한순간"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "foresight",
-     "ko": "예지력"
+     "ko": "예지"
     }
    ],
    "blood_magic": {
@@ -273,13 +273,13 @@
    "advanced": "swamp-of-sloth",
    "advanced_ko": "나태의 늪",
    "greater": "chthonian-wrath",
-   "greater_ko": "지하의 분노",
+   "greater_ko": "지저의 분노",
    "granted": [
     {
      "rank": 0,
      "charLevel": 1,
      "slug": "caustic-blast",
-     "ko": "부식성 폭발"
+     "ko": "부식 폭발"
     },
     {
      "rank": 1,
@@ -297,13 +297,13 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "slow",
-     "ko": "느려짐"
+     "ko": "감속"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "divine-wrath",
-     "ko": "신성한 분노"
+     "ko": "신의 분노"
     },
     {
      "rank": 5,
@@ -321,7 +321,7 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "divine-decree",
-     "ko": "신성한 칙령"
+     "ko": "신의 칙령"
     },
     {
      "rank": 8,
@@ -357,7 +357,7 @@
    "initial": "diabolic-edict",
    "initial_ko": "데빌의 칙령",
    "advanced": "embrace-the-pit",
-   "advanced_ko": "심연 포옹",
+   "advanced_ko": "지옥의 형상",
    "greater": "hellfire-plume",
    "greater_ko": "지옥불 기둥",
    "granted": [
@@ -383,13 +383,13 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "enthrall",
-     "ko": "매혹"
+     "ko": "청중 사로잡기"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "suggestion",
-     "ko": "제안"
+     "ko": "암시"
     },
     {
      "rank": 5,
@@ -407,7 +407,7 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "divine-decree",
-     "ko": "신성한 칙령"
+     "ko": "신의 칙령"
     },
     {
      "rank": 8,
@@ -419,7 +419,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "falling-stars",
-     "ko": "유성"
+     "ko": "유성 낙하"
     }
    ],
    "blood_magic": {
@@ -462,7 +462,7 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "haste",
-     "ko": "신속"
+     "ko": "가속"
     },
     {
      "rank": 4,
@@ -474,7 +474,7 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "dragon-form",
-     "ko": "드래곤 형태"
+     "ko": "용 형태"
     },
     {
      "rank": 7,
@@ -486,7 +486,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "overwhelming-presence",
-     "ko": "압도적인 위엄"
+     "ko": "압도적 존재감"
     }
    ],
    "blood_magic": {
@@ -507,19 +507,19 @@
        "rank": 2,
        "charLevel": 3,
        "slug": "blazing-bolt",
-       "ko": "불타는 화살"
+       "ko": "타오르는 화살"
       },
       {
        "rank": 5,
        "charLevel": 9,
        "slug": "subconscious-suggestion",
-       "ko": "잠재의식적 암시"
+       "ko": "잠재의식 암시"
       },
       {
        "rank": 8,
        "charLevel": 15,
        "slug": "quandary",
-       "ko": "딜레마"
+       "ko": "난제"
       }
      ]
     },
@@ -540,7 +540,7 @@
        "rank": 5,
        "charLevel": 9,
        "slug": "divine-immolation",
-       "ko": "신성한 화형"
+       "ko": "신의 불길"
       },
       {
        "rank": 8,
@@ -567,13 +567,13 @@
        "rank": 5,
        "charLevel": 9,
        "slug": "slither",
-       "ko": "미끄러짐"
+       "ko": "우글거리는 뱀"
       },
       {
        "rank": 8,
        "charLevel": 15,
        "slug": "unrelenting-observation",
-       "ko": "끊임없는 관찰"
+       "ko": "끊임없는 감시"
       }
      ]
     },
@@ -588,7 +588,7 @@
        "rank": 2,
        "charLevel": 3,
        "slug": "shatter",
-       "ko": "산산조각"
+       "ko": "분쇄"
       },
       {
        "rank": 5,
@@ -633,7 +633,7 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "unfettered-movement",
-     "ko": "자유로운 이동"
+     "ko": "자유 이동"
     },
     {
      "rank": 5,
@@ -645,7 +645,7 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "energy-aegis",
-     "ko": "에너지 이지스"
+     "ko": "에너지 방벽"
     },
     {
      "rank": 8,
@@ -684,13 +684,13 @@
        "rank": 1,
        "charLevel": 1,
        "slug": "tailwind",
-       "ko": "뒤바람"
+       "ko": "순풍"
       },
       {
        "rank": 3,
        "charLevel": 5,
        "slug": "wall-of-wind",
-       "ko": "바람의 벽"
+       "ko": "바람 벽"
       },
       {
        "rank": 6,
@@ -711,7 +711,7 @@
        "rank": 0,
        "charLevel": 1,
        "slug": "scatter-scree",
-       "ko": "산사태"
+       "ko": "돌무더기 흩뿌리기"
       },
       {
        "rank": 1,
@@ -723,7 +723,7 @@
        "rank": 3,
        "charLevel": 5,
        "slug": "earthbind",
-       "ko": "대지 결박"
+       "ko": "대지 포박"
       },
       {
        "rank": 6,
@@ -750,7 +750,7 @@
        "rank": 1,
        "charLevel": 1,
        "slug": "breathe-fire",
-       "ko": "불기"
+       "ko": "불 뿜기"
       },
       {
        "rank": 3,
@@ -783,13 +783,13 @@
        "rank": 1,
        "charLevel": 1,
        "slug": "thunderstrike",
-       "ko": "천둥의 일격"
+       "ko": "뇌격"
       },
       {
        "rank": 3,
        "charLevel": 5,
        "slug": "lightning-bolt",
-       "ko": "번개 화살"
+       "ko": "번개줄기"
       },
       {
        "rank": 6,
@@ -816,7 +816,7 @@
        "rank": 1,
        "charLevel": 1,
        "slug": "hydraulic-push",
-       "ko": "수압 밀기"
+       "ko": "수류 밀기"
       },
       {
        "rank": 3,
@@ -828,7 +828,7 @@
        "rank": 6,
        "charLevel": 11,
        "slug": "scintillating-safeguard",
-       "ko": "반짝이는 보호막"
+       "ko": "찬란한 보호막"
       }
      ]
     },
@@ -843,7 +843,7 @@
        "rank": 0,
        "charLevel": 1,
        "slug": "tangle-vine",
-       "ko": "엉킴덩굴"
+       "ko": "덩굴 묶기"
       },
       {
        "rank": 1,
@@ -855,13 +855,13 @@
        "rank": 3,
        "charLevel": 5,
        "slug": "wall-of-thorns",
-       "ko": "가시덤불 벽"
+       "ko": "가시 벽"
       },
       {
        "rank": 6,
        "charLevel": 11,
        "slug": "tangling-creepers",
-       "ko": "얽히는 덩굴"
+       "ko": "뒤엉키는 덩굴"
       }
      ]
     }
@@ -880,9 +880,9 @@
    "initial": "faerie-dust",
    "initial_ko": "요정 가루",
    "advanced": "fey-disappearance",
-   "advanced_ko": "페이 소멸",
+   "advanced_ko": "페이의 은신술",
    "greater": "fey-glamour",
-   "greater_ko": "페이 환상",
+   "greater_ko": "페이의 환혹",
    "granted": [
     {
      "rank": 0,
@@ -900,19 +900,19 @@
      "rank": 2,
      "charLevel": 3,
      "slug": "laughing-fit",
-     "ko": "폭소 발작"
+     "ko": "웃음 발작"
     },
     {
      "rank": 3,
      "charLevel": 5,
      "slug": "enthrall",
-     "ko": "매혹"
+     "ko": "청중 사로잡기"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "suggestion",
-     "ko": "제안"
+     "ko": "암시"
     },
     {
      "rank": 5,
@@ -936,7 +936,7 @@
      "rank": 8,
      "charLevel": 15,
      "slug": "uncontrollable-dance",
-     "ko": "통제 불가능한 춤"
+     "ko": "억제할 수 없는 춤"
     },
     {
      "rank": 9,
@@ -966,9 +966,9 @@
    "initial": "genies-veil",
    "initial_ko": "지니의 베일",
    "advanced": "hearts-desire",
-   "advanced_ko": "마음의 소망",
+   "advanced_ko": "마음속 소망",
    "greater": "wish-twisted-form",
-   "greater_ko": "소원-뒤틀린 형태",
+   "greater_ko": "소원에 뒤틀린 몸",
    "granted": [
     {
      "rank": 0,
@@ -980,13 +980,13 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "illusory-disguise",
-     "ko": "환상 변장"
+     "ko": "환영 변장"
     },
     {
      "rank": 3,
      "charLevel": 5,
      "slug": "enthrall",
-     "ko": "매혹"
+     "ko": "청중 사로잡기"
     },
     {
      "rank": 4,
@@ -1004,13 +1004,13 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "energy-aegis",
-     "ko": "에너지 이지스"
+     "ko": "에너지 방벽"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "resplendent-mansion",
-     "ko": "화려한 저택"
+     "ko": "웅장한 저택"
     }
    ],
    "blood_magic": {
@@ -1064,13 +1064,13 @@
        "rank": 5,
        "charLevel": 9,
        "slug": "illusory-scene",
-       "ko": "환상 장면"
+       "ko": "환영 풍경"
       },
       {
        "rank": 8,
        "charLevel": 15,
        "slug": "punishing-winds",
-       "ko": "벌하는 바람"
+       "ko": "징벌의 바람"
       }
      ]
     },
@@ -1097,13 +1097,13 @@
        "rank": 8,
        "charLevel": 15,
        "slug": "quandary",
-       "ko": "딜레마"
+       "ko": "난제"
       }
      ]
     },
     {
      "name_en": "Faydhaan",
-     "name_ko": "파이드한",
+     "name_ko": "페이드한",
      "tradition": null,
      "skill": null,
      "damage": null,
@@ -1112,19 +1112,19 @@
        "rank": 2,
        "charLevel": 3,
        "slug": "water-walk",
-       "ko": "물 위 걷기"
+       "ko": "수상 보행"
       },
       {
        "rank": 5,
        "charLevel": 9,
        "slug": "control-water",
-       "ko": "물 제어"
+       "ko": "물 다스리기"
       },
       {
        "rank": 8,
        "charLevel": 15,
        "slug": "desiccate",
-       "ko": "건조화"
+       "ko": "탈수"
       }
      ]
     },
@@ -1168,7 +1168,7 @@
    ],
    "variable_skill": false,
    "initial": "jealous-hex",
-   "initial_ko": "질투의 저주",
+   "initial_ko": "시샘의 주술",
    "advanced": "horrific-visage",
    "advanced_ko": "끔찍한 얼굴",
    "greater": "youre-mine",
@@ -1184,7 +1184,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "illusory-disguise",
-     "ko": "환상 변장"
+     "ko": "환영 변장"
     },
     {
      "rank": 2,
@@ -1208,13 +1208,13 @@
      "rank": 5,
      "charLevel": 9,
      "slug": "mariners-curse",
-     "ko": "항해자의 저주"
+     "ko": "뱃사람의 저주"
     },
     {
      "rank": 6,
      "charLevel": 11,
      "slug": "cursed-metamorphosis",
-     "ko": "저주받은 변형"
+     "ko": "저주받은 변신"
     },
     {
      "rank": 7,
@@ -1226,13 +1226,13 @@
      "rank": 8,
      "charLevel": 15,
      "slug": "quandary",
-     "ko": "딜레마"
+     "ko": "난제"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "phantasmagoria",
-     "ko": "환상극"
+     "ko": "환상의 소용돌이"
     }
    ],
    "blood_magic": {
@@ -1254,11 +1254,11 @@
    ],
    "variable_skill": false,
    "initial": "unraveling-blast",
-   "initial_ko": "잠재력 폭발 해제",
+   "initial_ko": "가능성을 푸는 폭발",
    "advanced": "invoke-the-harrow",
-   "advanced_ko": "해로우 카드",
+   "advanced_ko": "해로우 부르기",
    "greater": "rewrite-possibility",
-   "greater_ko": "재작성 가능성",
+   "greater_ko": "가능성 고쳐 쓰기",
    "granted": [
     {
      "rank": 0,
@@ -1270,7 +1270,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "ill-omen",
-     "ko": "불길한 징조"
+     "ko": "흉조"
     },
     {
      "rank": 2,
@@ -1288,7 +1288,7 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "suggestion",
-     "ko": "제안"
+     "ko": "암시"
     },
     {
      "rank": 5,
@@ -1306,19 +1306,19 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "retrocognition",
-     "ko": "과거 인식"
+     "ko": "과거 인지"
     },
     {
      "rank": 8,
      "charLevel": 15,
      "slug": "unrelenting-observation",
-     "ko": "끊임없는 관찰"
+     "ko": "끊임없는 감시"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "weird",
-     "ko": "기이함"
+     "ko": "악몽의 형상"
     }
    ],
    "blood_magic": {
@@ -1342,9 +1342,9 @@
    "initial": "ancestral-memories",
    "initial_ko": "선조의 기억",
    "advanced": "extend-blood-magic",
-   "advanced_ko": "혈마법 연장",
+   "advanced_ko": "혈통 마법 연장",
    "greater": "arcane-countermeasure",
-   "greater_ko": "비전 대응",
+   "greater_ko": "비전 대응책",
    "granted": [
     {
      "rank": 0,
@@ -1356,7 +1356,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "force-barrage",
-     "ko": "포스 포격"
+     "ko": "역장 포격"
     },
     {
      "rank": 2,
@@ -1368,13 +1368,13 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "haste",
-     "ko": "신속"
+     "ko": "가속"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "translocate",
-     "ko": "점멸"
+     "ko": "공간 도약"
     },
     {
      "rank": 5,
@@ -1392,13 +1392,13 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "retrocognition",
-     "ko": "과거 인식"
+     "ko": "과거 인지"
     },
     {
      "rank": 8,
      "charLevel": 15,
      "slug": "quandary",
-     "ko": "딜레마"
+     "ko": "난제"
     },
     {
      "rank": 9,
@@ -1426,17 +1426,17 @@
    ],
    "variable_skill": false,
    "initial": "nymphs-token",
-   "initial_ko": "요정의 증표",
+   "initial_ko": "님프의 정표",
    "advanced": "blinding-beauty",
    "advanced_ko": "눈부신 아름다움",
    "greater": "establish-ward",
-   "greater_ko": "수호부 구축",
+   "greater_ko": "수호 구역 세우기",
    "granted": [
     {
      "rank": 0,
      "charLevel": 1,
      "slug": "tangle-vine",
-     "ko": "엉킴덩굴"
+     "ko": "덩굴 묶기"
     },
     {
      "rank": 1,
@@ -1460,7 +1460,7 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "vital-beacon",
-     "ko": "생명 신호"
+     "ko": "생명의 등대"
     },
     {
      "rank": 5,
@@ -1472,25 +1472,25 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "repulsion",
-     "ko": "반발"
+     "ko": "척력"
     },
     {
      "rank": 7,
      "charLevel": 13,
      "slug": "unfettered-pack",
-     "ko": "속박 없는 무리"
+     "ko": "거침없는 무리"
     },
     {
      "rank": 8,
      "charLevel": 15,
      "slug": "moment-of-renewal",
-     "ko": "재생의 순간"
+     "ko": "회복의 한순간"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "overwhelming-presence",
-     "ko": "압도적인 위엄"
+     "ko": "압도적 존재감"
     }
    ],
    "blood_magic": {
@@ -1512,9 +1512,9 @@
    ],
    "variable_skill": false,
    "initial": "rejuvenating-flames",
-   "initial_ko": "재생 불꽃",
+   "initial_ko": "회춘의 불꽃",
    "advanced": "shroud-of-flame",
-   "advanced_ko": "불꽃의 장막",
+   "advanced_ko": "불꽃 장막",
    "greater": "cleansing-flames",
    "greater_ko": "정화의 불꽃",
    "granted": [
@@ -1528,7 +1528,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "breathe-fire",
-     "ko": "불기"
+     "ko": "불 뿜기"
     },
     {
      "rank": 2,
@@ -1546,7 +1546,7 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "cleanse-affliction",
-     "ko": "질병 정화"
+     "ko": "고통 정화"
     },
     {
      "rank": 5,
@@ -1564,19 +1564,19 @@
      "rank": 7,
      "charLevel": 13,
      "slug": "contingency",
-     "ko": "컨틴전시"
+     "ko": "우발 대비"
     },
     {
      "rank": 8,
      "charLevel": 15,
      "slug": "moment-of-renewal",
-     "ko": "재생의 순간"
+     "ko": "회복의 한순간"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "falling-stars",
-     "ko": "유성"
+     "ko": "유성 낙하"
     }
    ],
    "blood_magic": {
@@ -1632,13 +1632,13 @@
      "rank": 4,
      "charLevel": 7,
      "slug": "planar-tether",
-     "ko": "평면 구속"
+     "ko": "차원 묶기"
     },
     {
      "rank": 5,
      "charLevel": 9,
      "slug": "death-ward",
-     "ko": "죽음의 수호부"
+     "ko": "죽음 막이"
     },
     {
      "rank": 6,
@@ -1662,7 +1662,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "massacre",
-     "ko": "학살"
+     "ko": "대학살"
     }
    ],
    "blood_magic": {
@@ -1684,11 +1684,11 @@
    ],
    "variable_skill": false,
    "initial": "dim-the-light",
-   "initial_ko": "빛을 어둡게 하다",
+   "initial_ko": "빛 흐리기",
    "advanced": "steal-shadow",
    "advanced_ko": "그림자 훔치기",
    "greater": "consuming-darkness",
-   "greater_ko": "삼켜지는 어둠",
+   "greater_ko": "집어삼키는 어둠",
    "granted": [
     {
      "rank": 0,
@@ -1700,19 +1700,19 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "grim-tendrils",
-     "ko": "암흑의 촉수"
+     "ko": "음산한 촉수"
     },
     {
      "rank": 2,
      "charLevel": 3,
      "slug": "darkness",
-     "ko": "암흑"
+     "ko": "어둠"
     },
     {
      "rank": 3,
      "charLevel": 5,
      "slug": "chilling-darkness",
-     "ko": "차가운 어둠"
+     "ko": "냉기의 어둠"
     },
     {
      "rank": 4,
@@ -1730,7 +1730,7 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "collective-transposition",
-     "ko": "집단 변위"
+     "ko": "집단 위치 이동"
     },
     {
      "rank": 7,
@@ -1742,13 +1742,13 @@
      "rank": 8,
      "charLevel": 15,
      "slug": "disappearance",
-     "ko": "소멸"
+     "ko": "자취 감추기"
     },
     {
      "rank": 9,
      "charLevel": 17,
      "slug": "weird",
-     "ko": "기이함"
+     "ko": "악몽의 형상"
     }
    ],
    "blood_magic": {
@@ -1772,9 +1772,9 @@
    "initial": "undeaths-blessing",
    "initial_ko": "언데드의 축복",
    "advanced": "drain-life",
-   "advanced_ko": "흡수",
+   "advanced_ko": "생명 흡수",
    "greater": "grasping-grave",
-   "greater_ko": "움켜잡는 무덤",
+   "greater_ko": "움켜쥐는 무덤",
    "granted": [
     {
      "rank": 0,
@@ -1798,13 +1798,13 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "bind-undead",
-     "ko": "언데드 구속"
+     "ko": "언데드 포박"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "talking-corpse",
-     "ko": "말하는 시체"
+     "ko": "시체와 대화"
     },
     {
      "rank": 5,
@@ -1816,7 +1816,7 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "vampiric-exsanguination",
-     "ko": "뱀파이어의 흡혈"
+     "ko": "흡혈 방혈"
     },
     {
      "rank": 7,
@@ -1834,7 +1834,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "wails-of-the-damned",
-     "ko": "저주받은 자들의 통곡"
+     "ko": "저주받은 자의 울부짖음"
     }
    ],
    "blood_magic": {
@@ -1872,7 +1872,7 @@
      "rank": 1,
      "charLevel": 1,
      "slug": "mystic-armor",
-     "ko": "신비한 갑옷"
+     "ko": "신비 갑옷"
     },
     {
      "rank": 2,
@@ -1884,13 +1884,13 @@
      "rank": 3,
      "charLevel": 5,
      "slug": "haste",
-     "ko": "신속"
+     "ko": "가속"
     },
     {
      "rank": 4,
      "charLevel": 7,
      "slug": "reflective-scales",
-     "ko": "반사 비늘"
+     "ko": "되돌리는 비늘"
     },
     {
      "rank": 5,
@@ -1902,7 +1902,7 @@
      "rank": 6,
      "charLevel": 11,
      "slug": "repulsion",
-     "ko": "반발"
+     "ko": "척력"
     },
     {
      "rank": 7,
@@ -1920,7 +1920,7 @@
      "rank": 9,
      "charLevel": 17,
      "slug": "overwhelming-presence",
-     "ko": "압도적인 위엄"
+     "ko": "압도적 존재감"
     }
    ],
    "blood_magic": {

@@ -24,13 +24,13 @@
      "rank": 2,
      "char_level": 3,
      "spell": "ghostly-carrier",
-     "name_ko": "유령 운반자"
+     "name_ko": "유령 전달자"
     },
     {
      "rank": 5,
      "char_level": 9,
      "spell": "dreaming-potential",
-     "name_ko": "꿈의 잠재력"
+     "name_ko": "꿈속의 잠재력"
     }
    ],
    "revelation": {
@@ -373,7 +373,7 @@
      "rank": 5,
      "char_level": 9,
      "spell": "grisly-growths",
-     "name_ko": "끔찍한 성장"
+     "name_ko": "끔찍한 증식"
     }
    ],
    "revelation": {
@@ -465,7 +465,7 @@
      "rank": 4,
      "char_level": 7,
      "spell": "hydraulic-torrent",
-     "name_ko": "수압 급류"
+     "name_ko": "물의 격류"
     },
     {
      "rank": 6,
@@ -520,7 +520,7 @@
      "rank": 7,
      "char_level": 13,
      "spell": "time-beacon",
-     "name_ko": "시간 등대"
+     "name_ko": "시간의 등대"
     }
    ],
    "revelation": {

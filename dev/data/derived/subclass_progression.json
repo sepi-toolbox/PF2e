@@ -3,7 +3,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 1,
    "features": [],
    "grant_feats": [],
@@ -30,7 +30,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 2,
    "features": [],
    "grant_feats": [],
@@ -57,7 +57,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 3,
    "features": [],
    "grant_feats": [],
@@ -84,7 +84,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 4,
    "features": [],
    "grant_feats": [],
@@ -111,7 +111,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 5,
    "features": [
     "field-discovery-bomber"
@@ -140,7 +140,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 6,
    "features": [],
    "grant_feats": [],
@@ -167,7 +167,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 7,
    "features": [
     "perpetual-infusions-bomber"
@@ -196,7 +196,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 8,
    "features": [],
    "grant_feats": [],
@@ -223,7 +223,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 9,
    "features": [],
    "grant_feats": [],
@@ -250,7 +250,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 10,
    "features": [],
    "grant_feats": [],
@@ -277,7 +277,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 11,
    "features": [
     "advanced-vials-bomber",
@@ -307,7 +307,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 12,
    "features": [],
    "grant_feats": [],
@@ -334,7 +334,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 13,
    "features": [
     "greater-field-discovery-bomber"
@@ -363,7 +363,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 14,
    "features": [],
    "grant_feats": [],
@@ -390,7 +390,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 15,
    "features": [],
    "grant_feats": [],
@@ -417,7 +417,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 16,
    "features": [],
    "grant_feats": [],
@@ -444,7 +444,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 17,
    "features": [
     "perpetual-perfection-bomber"
@@ -473,7 +473,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 18,
    "features": [],
    "grant_feats": [],
@@ -500,7 +500,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 19,
    "features": [],
    "grant_feats": [],
@@ -527,7 +527,7 @@
   {
    "subclass": "bomber",
    "class": "alchemist",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "level": 20,
    "features": [],
    "grant_feats": [],

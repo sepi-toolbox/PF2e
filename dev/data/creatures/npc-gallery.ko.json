@@ -18,17 +18,17 @@
     "src": "L1"
    },
    "mug": {
-    "name": "백랍 잔",
+    "name": "백랍 머그잔",
     "description": null,
     "src": "manual"
    },
    "pewter-mug": {
-    "name": "백랍 잔",
+    "name": "백랍 머그잔",
     "description": null,
     "src": "manual"
    },
    "alcohol-lore": {
-    "name": "알코올 지식",
+    "name": "주류 지식",
     "description": null,
     "src": "L1"
    },
@@ -54,7 +54,7 @@
   "items": {
    "javelin": {
     "name": "자벨린",
-    "description": "<p>던지기 좋게 균형을 잡은 가는 창입니다. 근접 전투용으로 만든 것은 아닙니다.</p>",
+    "description": "<p>이 가느다란 창은 던지기 좋게 균형이 잡혀 있지만, 근접전에 쓰도록 만든 것은 아닙니다.</p>",
     "src": "equip"
    },
    "half-plate": {
@@ -63,7 +63,7 @@
     "src": "equip"
    },
    "destructive-vengeance": {
-    "name": "파괴의 복수",
+    "name": "파괴적 복수",
     "description": "<p><strong>발동 조건</strong> 15피트 안의 적이 안티팔라딘에게 피해를 줍니다.</p>\n<hr />\n<p><strong>효과</strong> 안티팔라딘은 자신이 받는 피해를 2d6만큼 늘리고, 발동 조건이 된 적에게 2d6 영혼 피해나 2d6 공허 피해 가운데 하나를 골라 2d6을 줍니다. 또한 안티팔라딘은 자신의 다음 턴이 끝날 때까지 발동 조건이 된 크리처에 대한 타격으로 고른 종류의 피해를 2 더 줍니다.</p>",
     "src": "L1"
    },
@@ -98,7 +98,7 @@
   "speeds": null,
   "items": {
    "pewter-mug": {
-    "name": "백랍 잔",
+    "name": "백랍 머그잔",
     "description": null,
     "src": "manual"
    },
@@ -108,7 +108,7 @@
     "src": "L1"
    },
    "mug": {
-    "name": "백랍 잔",
+    "name": "백랍 머그잔",
     "description": null,
     "src": "manual"
    },
@@ -128,7 +128,7 @@
   "speeds": null,
   "items": {
    "steady-spellcasting": {
-    "name": "흔들림 없는 주문시전",
+    "name": "안정된 주문 시전",
     "description": "<p>다른 크리처의 반응이 사제의 주문시전 행동을 방해하려 하면, 사제는 DC 15 단순 판정을 합니다. 성공하면 행동이 방해받지 않습니다.</p>",
     "src": "L1"
    },
@@ -203,7 +203,7 @@
     "src": "spell"
    },
    "religious-symbol-silver": {
-    "name": "파라스마의 종교 상징",
+    "name": "파라스마의 종교적 상징",
     "description": "<p>이 나무나 은 조각에는 신을 나타내는 그림이 새겨져 있습니다. 클레릭 같은 일부 신성 주문시전자는 자기 신의 종교 상징을 신성 집중구로 써서 특정 능력을 쓰고 일부 주문을 시전할 수 있습니다. 종교 상징을 쓰려면 한 손에 들고 있어야 합니다.</p>",
     "src": "manual"
    },
@@ -309,7 +309,7 @@
    },
    "staff-of-power": {
     "name": "닉테사의 지팡이",
-    "description": "<p>이 섬뜩한 지팡이는 번들거리는 흰 뼈로 만들었으며, 밑동에서 척추가 나선을 그리며 뻗고 그 끝에 두개골이 매달려 흔들립니다. 강력한 혈군주인 닉테사의 아버지가 닉테사의 필멸자 어머니의 뼈로 딸을 위해 손수 만들었습니다.</p>\n<p>닉테사의 지팡이로 크리처에게 피해를 주면, 그 크리처는 당신의 다음 턴이 끝날 때까지 공허 피해에 약점 2를 얻습니다.</p>\n<p><strong>활성화</strong> 주문 시전</p>\n<hr />\n<p><strong>효과</strong> 지팡이의 충전을 소모해 목록에 있는 주문 하나를 시전합니다.</p>\n<ul>\n<li><strong>캔트립</strong> @link[spells.void-warp]{공허 왜곡}</li>\n<li><strong>1랭크</strong> @link[spells.summon-undead]{언데드 소환}, @link[spells.fear]{공포}</li>\n</ul>",
+    "description": "<p>이 섬뜩한 지팡이는 번들거리는 흰 뼈로 만들었으며, 밑동에서 척추가 나선을 그리며 뻗고 그 끝에 두개골이 매달려 흔들립니다. 강력한 혈군주인 닉테사의 아버지가 닉테사의 필멸자 어머니의 뼈로 딸을 위해 손수 만들었습니다.</p>\n<p>닉테사의 지팡이로 크리처에게 피해를 주면, 그 크리처는 당신의 다음 턴이 끝날 때까지 공허 피해에 약점 2를 얻습니다.</p>\n<p>효과: 무덤의 흡수</p>\n<p><strong>활성화</strong> 주문 시전</p>\n<hr />\n<p><strong>효과</strong> 지팡이의 충전을 소모해 목록에 있는 주문 하나를 시전합니다.</p>\n<ul>\n<li><strong>캔트립</strong> @link[spells.void-warp]{공허 왜곡}</li>\n<li><strong>1랭크</strong> @link[spells.summon-undead]{언데드 소환}, @link[spells.fear]{공포}</li>\n</ul>",
     "src": "L1"
    },
    "vampiric-feast": {
@@ -324,7 +324,7 @@
    },
    "sepulchral-drain": {
     "name": "무덤의 흡수",
-    "description": "<p><em>닉테사의 지팡이</em>가 타격으로 살아 있는 크리처에게 피해를 주면, 그 크리처는 닉테사의 다음 턴이 끝날 때까지 공허 피해 약점 2를 얻습니다.</p>\n<p>Effect: Sepulchral Drain</p>",
+    "description": "<p><em>닉테사의 지팡이</em>가 타격으로 살아 있는 크리처에게 피해를 주면, 그 크리처는 닉테사의 다음 턴이 끝날 때까지 공허 피해 약점 2를 얻습니다.</p>\n<p>효과: 무덤의 흡수</p>",
     "src": "L1"
    },
    "void-healing": {
@@ -363,7 +363,7 @@
     "src": "equip"
    },
    "fangs": {
-    "name": "이빨",
+    "name": "송곳니",
     "description": null,
     "src": "L1"
    },

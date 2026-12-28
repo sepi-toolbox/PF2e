@@ -14,11 +14,11 @@
      },
      {
       "spell": "disguise-magic",
-      "name_ko": "변장 마법"
+      "name_ko": "마법 위장"
      },
      {
       "spell": "runic-body",
-      "name_ko": "룬 문양의 몸"
+      "name_ko": "룬의 몸"
      },
      {
       "spell": "runic-weapon",
@@ -38,73 +38,73 @@
     "3": [
      {
       "spell": "enthrall",
-      "name_ko": "매혹"
+      "name_ko": "청중 사로잡기"
      },
      {
       "spell": "veil-of-privacy",
-      "name_ko": "사생활의 베일"
+      "name_ko": "사생활 장막"
      }
     ],
     "4": [
      {
       "spell": "dispelling-globe",
-      "name_ko": "해제 구슬"
+      "name_ko": "해제 구체"
      },
      {
       "spell": "suggestion",
-      "name_ko": "제안"
+      "name_ko": "암시"
      }
     ],
     "5": [
      {
       "spell": "sending",
-      "name_ko": "송신"
+      "name_ko": "전송"
      },
      {
       "spell": "truespeech",
-      "name_ko": "진실의 언어"
+      "name_ko": "만능 언어"
      }
     ],
     "6": [
      {
       "spell": "repulsion",
-      "name_ko": "반발"
+      "name_ko": "척력"
      },
      {
       "spell": "spellwrack",
-      "name_ko": "주문파괴"
+      "name_ko": "주문 붕괴"
      }
     ],
     "7": [
      {
       "spell": "contingency",
-      "name_ko": "컨틴전시"
+      "name_ko": "우발 대비"
      },
      {
       "spell": "planar-seal",
-      "name_ko": "평면 봉인"
+      "name_ko": "차원 봉인"
      }
     ],
     "8": [
      {
       "spell": "quandary",
-      "name_ko": "딜레마"
+      "name_ko": "난제"
      },
      {
       "spell": "unrelenting-observation",
-      "name_ko": "끊임없는 관찰"
+      "name_ko": "끊임없는 감시"
      }
     ],
     "9": [
      {
       "spell": "detonate-magic",
-      "name_ko": "마법 폭발"
+      "name_ko": "마법 폭파"
      }
     ],
     "cantrip": [
      {
       "spell": "message",
-      "name_ko": "메시지"
+      "name_ko": "전언"
      },
      {
       "spell": "sigil",
@@ -127,15 +127,15 @@
     "1": [
      {
       "spell": "breathe-fire",
-      "name_ko": "불기"
+      "name_ko": "불 뿜기"
      },
      {
       "spell": "force-barrage",
-      "name_ko": "포스 포격"
+      "name_ko": "역장 포격"
      },
      {
       "spell": "mystic-armor",
-      "name_ko": "신비한 갑옷"
+      "name_ko": "신비 갑옷"
      }
     ],
     "2": [
@@ -151,7 +151,7 @@
     "3": [
      {
       "spell": "earthbind",
-      "name_ko": "대지 결박"
+      "name_ko": "대지 포박"
      },
      {
       "spell": "fireball",
@@ -161,7 +161,7 @@
     "4": [
      {
       "spell": "wall-of-fire",
-      "name_ko": "불의 벽"
+      "name_ko": "화염 벽"
      },
      {
       "spell": "weapon-storm",
@@ -175,7 +175,7 @@
      },
      {
       "spell": "impaling-spike",
-      "name_ko": "관통 스파이크"
+      "name_ko": "꿰뚫는 말뚝"
      }
     ],
     "6": [
@@ -191,27 +191,27 @@
     "7": [
      {
       "spell": "energy-aegis",
-      "name_ko": "에너지 이지스"
+      "name_ko": "에너지 방벽"
      },
      {
       "spell": "true-target",
-      "name_ko": "진정한 대상"
+      "name_ko": "정확한 표적"
      }
     ],
     "8": [
      {
       "spell": "arctic-rift",
-      "name_ko": "북극 균열"
+      "name_ko": "극지 균열"
      },
      {
       "spell": "desiccate",
-      "name_ko": "건조화"
+      "name_ko": "탈수"
      }
     ],
     "9": [
      {
       "spell": "falling-stars",
-      "name_ko": "유성"
+      "name_ko": "유성 낙하"
      }
     ],
     "cantrip": [
@@ -221,7 +221,7 @@
      },
      {
       "spell": "telekinetic-projectile",
-      "name_ko": "염력 투사체"
+      "name_ko": "염동 투사체"
      }
     ]
    },
@@ -240,11 +240,11 @@
     "1": [
      {
       "spell": "grim-tendrils",
-      "name_ko": "암흑의 촉수"
+      "name_ko": "음산한 촉수"
      },
      {
       "spell": "phantasmal-minion",
-      "name_ko": "환상 하수인"
+      "name_ko": "환영 하수인"
      },
      {
       "spell": "summon-undead",
@@ -254,7 +254,7 @@
     "2": [
      {
       "spell": "darkness",
-      "name_ko": "암흑"
+      "name_ko": "어둠"
      },
      {
       "spell": "see-the-unseen",
@@ -264,7 +264,7 @@
     "3": [
      {
       "spell": "bind-undead",
-      "name_ko": "언데드 구속"
+      "name_ko": "언데드 포박"
      },
      {
       "spell": "ghostly-weapon",
@@ -278,7 +278,7 @@
      },
      {
       "spell": "translocate",
-      "name_ko": "점멸"
+      "name_ko": "공간 도약"
      }
     ],
     "5": [
@@ -298,13 +298,13 @@
      },
      {
       "spell": "vampiric-exsanguination",
-      "name_ko": "뱀파이어의 흡혈"
+      "name_ko": "흡혈 방혈"
      }
     ],
     "7": [
      {
       "spell": "eclipse-burst",
-      "name_ko": "이클립스 버스트"
+      "name_ko": "일식 폭발"
      },
      {
       "spell": "interplanar-teleport",
@@ -314,23 +314,23 @@
     "8": [
      {
       "spell": "quandary",
-      "name_ko": "딜레마"
+      "name_ko": "난제"
      },
      {
       "spell": "unrelenting-observation",
-      "name_ko": "끊임없는 관찰"
+      "name_ko": "끊임없는 감시"
      }
     ],
     "9": [
      {
       "spell": "massacre",
-      "name_ko": "학살"
+      "name_ko": "대학살"
      }
     ],
     "cantrip": [
      {
       "spell": "telekinetic-hand",
-      "name_ko": "텔레키네틱 핸드"
+      "name_ko": "염동 손"
      },
      {
       "spell": "void-warp",
@@ -353,7 +353,7 @@
     "1": [
      {
       "spell": "hydraulic-push",
-      "name_ko": "수압 밀기"
+      "name_ko": "수류 밀기"
      },
      {
       "spell": "pummeling-rubble",
@@ -361,7 +361,7 @@
      },
      {
       "spell": "summon-construct",
-      "name_ko": "구조체 소환"
+      "name_ko": "구조물 소환"
      }
     ],
     "2": [
@@ -371,7 +371,7 @@
      },
      {
       "spell": "water-walk",
-      "name_ko": "물 위 걷기"
+      "name_ko": "수상 보행"
      }
     ],
     "3": [
@@ -381,7 +381,7 @@
      },
      {
       "spell": "safe-passage",
-      "name_ko": "안전한 통행"
+      "name_ko": "안전 통행"
      }
     ],
     "4": [
@@ -391,13 +391,13 @@
      },
      {
       "spell": "unfettered-movement",
-      "name_ko": "자유로운 이동"
+      "name_ko": "자유 이동"
      }
     ],
     "5": [
      {
       "spell": "control-water",
-      "name_ko": "물 제어"
+      "name_ko": "물 다스리기"
      },
      {
       "spell": "wall-of-stone",
@@ -417,11 +417,11 @@
     "7": [
      {
       "spell": "planar-palace",
-      "name_ko": "평면 궁전"
+      "name_ko": "차원 궁전"
      },
      {
       "spell": "retrocognition",
-      "name_ko": "과거 인식"
+      "name_ko": "과거 인지"
      }
     ],
     "8": [
@@ -431,19 +431,19 @@
      },
      {
       "spell": "pinpoint",
-      "name_ko": "정확한 위치"
+      "name_ko": "위치 특정"
      }
     ],
     "9": [
      {
       "spell": "foresight",
-      "name_ko": "예지력"
+      "name_ko": "예지"
      }
     ],
     "cantrip": [
      {
       "spell": "prestidigitation",
-      "name_ko": "간단마술"
+      "name_ko": "요술"
      },
      {
       "spell": "read-aura",
@@ -466,7 +466,7 @@
     "1": [
      {
       "spell": "dizzying-colors",
-      "name_ko": "현기증 나는 색채"
+      "name_ko": "현란한 색채"
      },
      {
       "spell": "sleep",
@@ -480,7 +480,7 @@
     "2": [
      {
       "spell": "illusory-creature",
-      "name_ko": "환상 생물"
+      "name_ko": "환영 크리처"
      },
      {
       "spell": "stupefy",
@@ -490,7 +490,7 @@
     "3": [
      {
       "spell": "dream-message",
-      "name_ko": "꿈 속 메시지"
+      "name_ko": "꿈의 전언"
      },
      {
       "spell": "mind-reading",
@@ -504,7 +504,7 @@
      },
      {
       "spell": "vision-of-death",
-      "name_ko": "죽음의 환상"
+      "name_ko": "죽음의 환시"
      }
     ],
     "5": [
@@ -514,23 +514,23 @@
      },
      {
       "spell": "illusory-scene",
-      "name_ko": "환상 장면"
+      "name_ko": "환영 풍경"
      }
     ],
     "6": [
      {
       "spell": "never-mind",
-      "name_ko": "무뇌화"
+      "name_ko": "망각"
      },
      {
       "spell": "phantasmal-calamity",
-      "name_ko": "환상의 재앙"
+      "name_ko": "환영 재앙"
      }
     ],
     "7": [
      {
       "spell": "project-image",
-      "name_ko": "이미지 투사"
+      "name_ko": "환영 투사"
      },
      {
       "spell": "warp-mind",
@@ -540,17 +540,17 @@
     "8": [
      {
       "spell": "disappearance",
-      "name_ko": "소멸"
+      "name_ko": "자취 감추기"
      },
      {
       "spell": "uncontrollable-dance",
-      "name_ko": "통제 불가능한 춤"
+      "name_ko": "억제할 수 없는 춤"
      }
     ],
     "9": [
      {
       "spell": "phantasmagoria",
-      "name_ko": "환상극"
+      "name_ko": "환상의 소용돌이"
      }
     ],
     "cantrip": [
@@ -603,17 +603,17 @@
     "3": [
      {
       "spell": "feet-to-fins",
-      "name_ko": "발에서 지느러미로"
+      "name_ko": "발을 지느러미로"
      },
      {
       "spell": "vampiric-feast",
-      "name_ko": "뱀파이어의 잔치"
+      "name_ko": "흡혈 잔치"
      }
     ],
     "4": [
      {
       "spell": "mountain-resilience",
-      "name_ko": "산악의 강인함"
+      "name_ko": "산의 강인함"
      },
      {
       "spell": "vapor-form",
@@ -627,13 +627,13 @@
      },
      {
       "spell": "toxic-cloud",
-      "name_ko": "독성 구름"
+      "name_ko": "독구름"
      }
     ],
     "6": [
      {
       "spell": "cursed-metamorphosis",
-      "name_ko": "저주받은 변형"
+      "name_ko": "저주받은 변신"
      },
      {
       "spell": "petrify",
@@ -647,13 +647,13 @@
      },
      {
       "spell": "fiery-body",
-      "name_ko": "불꽃 몸"
+      "name_ko": "불꽃의 몸"
      }
     ],
     "8": [
      {
       "spell": "desiccate",
-      "name_ko": "건조화"
+      "name_ko": "탈수"
      },
      {
       "spell": "monstrosity-form",
@@ -669,11 +669,11 @@
     "cantrip": [
      {
       "spell": "gouging-claw",
-      "name_ko": "갈기 발톱"
+      "name_ko": "할퀴는 발톱"
      },
      {
       "spell": "tangle-vine",
-      "name_ko": "엉킴덩굴"
+      "name_ko": "덩굴 묶기"
      }
     ]
    },

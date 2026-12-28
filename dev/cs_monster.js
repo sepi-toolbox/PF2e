@@ -59,7 +59,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.488';
+  const _IIMG_VER = '0.489';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',
@@ -219,7 +219,7 @@
 
   // ─── 헬퍼 ──────────────────────────────────────────────────────
   const _koOf = c => _koById[c.id] || null;                        // 생물 오버레이 (id 기준)
-  const _koItem = (ent, slug) => (ent && ent.items && ent.items[slug]) || null;
+  const _koItem = (ent, it) => (ent && ent.items && (ent.items[it.slug+'~'+it._id] || ent.items[it.slug])) || null;   // 같은 slug가 둘이면 '~번호' 칸을 먼저
   const _txt = (ko, en) => (ko && ko.trim()) ? ko : (en || '');   // KO 우선
   const SIZE_KO = { tiny: '초소형', sm: '소형', med: '중형', lg: '대형', huge: '거대형', grg: '초대형' };
   const SAVE_KO = { fortitude: '인내', reflex: '반사', will: '의지' };
@@ -284,7 +284,7 @@
     return _items(c, 'melee').map(it => {
       const s = it.system || {};
       const damage = Object.values(s.damageRolls || {}).map(d => ({ formula: d.damage, type: d.damageType }));
-      const ko = _koItem(e, it.slug);
+      const ko = _koItem(e, it);
       return {
         id: it._id, slug: it.slug,
         name: { ko: (ko && ko.name) || it.name, en: it.name },
@@ -302,7 +302,7 @@
   function abilitiesList(c) {
     const e = _koOf(c);
     return _items(c, 'action').map(it => {
-      const s = it.system || {}; const ko = _koItem(e, it.slug);
+      const s = it.system || {}; const ko = _koItem(e, it);
       return {
         id: it._id, slug: it.slug,
         name: { ko: (ko && ko.name) || it.name, en: it.name },
@@ -318,7 +318,7 @@
   function spellcasting(c) {
     const e = _koOf(c);
     const entries = _items(c, 'spellcastingEntry').map(en => {
-      const s = en.system || {}; const ko = _koItem(e, en.slug);
+      const s = en.system || {}; const ko = _koItem(e, en);
       return {
         id: en._id, slug: en.slug,
         name: { ko: (ko && ko.name) || en.name, en: en.name },
@@ -335,7 +335,7 @@
       const s = it.system || {}; const loc = s.location?.value;
       const target = byEntry[loc] || entries[0];
       if (!target) continue;
-      const ko = _koItem(e, it.slug);
+      const ko = _koItem(e, it);
       target.spells.push({
         id: it._id, slug: it.slug,
         name: { ko: (ko && ko.name) || it.name, en: it.name },

@@ -3949,7 +3949,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "affix-a-talisman",
-   "name": "부적 부착하기",
+   "name": "탈리스만 부착하기",
    "condition": "",
    "cond_value": ""
   },
