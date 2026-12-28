@@ -898,8 +898,8 @@
   "speeds": null,
   "items": {
    "lurkers-glow": {
-    "name": "Lurker's Glow",
-    "description": "<p>빛 속의 잠복자의 빛의 입자로 피해를 입은 생물은 @Check[will|dc:22] 내성 굴림을 시도해야 합니다.</p>\n<p><strong>실패 생물은 1분 동안 황금빛으로 감싸여 @UUID[Compendium.pf2e.conditionitems.Item.DmAIPqOBomZ7H95W]{Concealed} 상태가 됩니다. 생물이 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{Invisible} 상태가 되면, @UUID[Compendium.pf2e.conditionitems.Item.VRSef5y1LmL2Hkjf]{탐지 불가}가 아닌 숨겨진 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만, 효과 지속 시간 동안 크리처는 20피트 반경에 밝은 빛을 발산합니다. 또한, 이 생물은 이 내성을 실패한 후 첫 번째 턴에 @UUID[Compendium.pf2e.conditionitems.Item.TkIyaNPgTZFBCCuh]{눈부심} 상태가 됩니다. </p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.6E8bOkwFzFuQ3ZAw]{효과: Lurker's Glow (대실패)}</p>",
+    "name": "잠복자의 빛",
+    "description": "<p>빛 속의 잠복자가 쏜 빛의 티끌에 피해를 받은 크리처는 DC 22 의지 내성을 시도해야 합니다.</p>\n<hr />\n<p><strong>성공</strong> 크리처는 영향을 받지 않으며, 24시간 동안 잠복자의 빛에 일시적으로 면역이 됩니다.</p>\n<p><strong>실패</strong> 크리처는 1분 동안 금빛 테두리에 둘러싸이며, 그동안 @link[conditions.concealed]{은폐} 상태가 될 수 없습니다. 크리처가 @link[conditions.invisible]{투명} 상태가 되면 @link[conditions.undetected]{미탐지} 상태가 되는 대신 은폐 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 크리처는 효과가 지속되는 동안 20피트 방사 구역으로 밝은 빛을 냅니다. 또한 이 내성에 실패한 뒤 자신의 첫 턴 동안 @link[conditions.dazzled]{눈부심} 상태가 됩니다.</p>\n<p>Effect: Lurker's Glow (Critical Failure)</p>",
     "src": "L1"
    },
    "claw": {
@@ -909,12 +909,12 @@
    },
    "summon-fey": {
     "name": "페이 소환",
-    "description": "<p> 페이 특성을 지닌 생물 중 레벨이 -1인 것을 소환하여 당신을 위해 싸우게 합니다.</p>\n<hr />\n<p><strong>강화</strong> @UUID[Compendium.pf2e.journals.JournalEntry.S55aqwWIzpQRFhcq.JournalEntryPage.8gcp880pEWZ9VPnF]{소환} 특성에 명시된 대로.</p>",
+    "description": "<p>페이를 불러내 자신을 위해 싸우게 합니다. 동물 소환과 같지만, 페이 특성이 있고 레벨이 -1인 일반 등급 크리처를 소환합니다.</p>\n<hr />\n<p><strong>고양 (2랭크)</strong> 1레벨</p>\n<p><strong>고양 (3랭크)</strong> 2레벨</p>\n<p><strong>고양 (4랭크)</strong> 3레벨</p>\n<p><strong>고양 (5랭크)</strong> 5레벨</p>\n<p><strong>고양 (6랭크)</strong> 7레벨</p>\n<p><strong>고양 (7랭크)</strong> 9레벨</p>\n<p><strong>고양 (8랭크)</strong> 11레벨</p>\n<p><strong>고양 (9랭크)</strong> 13레벨</p>\n<p><strong>고양 (10랭크)</strong> 15레벨</p>",
     "src": "spell"
    },
    "blend-with-light": {
-    "name": "빛과 혼합",
-    "description": "<p><strong>트리거</strong> 빛 속의 숨은 존재는 이동 행동을 사용합니다</p>\n<p><strong>요구 조건</strong> 빛 속의 숨은 존재는 밝은 빛의 영역에 있습니다</p>\n<hr />\n<p><strong>효과</strong> 빛 속의 숨은 존재는 @UUID[Compendium.pf2e.conditionitems.Item.zJxUflt9np0q4yML]{투명} 상태가 됩니다. 이 상태는 어두운 빛이나 어둠의 영역에 들어갈 때까지, 또는 적대적인 행동을 사용할 때까지 지속됩니다.</p>",
+    "name": "빛에 녹아들기",
+    "description": "<p><strong>발동 조건</strong> 빛 속의 잠복자가 이동 행동을 씁니다.</p>\n<p><strong>요구 사항</strong> 빛 속의 잠복자가 밝은 빛이 비치는 구역에 있어야 합니다.</p>\n<hr />\n<p><strong>효과</strong> 빛 속의 잠복자는 어둑한 빛이나 어둠이 깔린 구역에 들어가거나 적대적인 행동을 할 때까지 @link[conditions.invisible]{투명} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "primal-innate-spells": {
@@ -929,7 +929,7 @@
    },
    "sneak-attack": {
     "name": "암습",
-    "description": "<p>빛 속의 잠복자의 공격은 @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{무방비} 생물에게 2d6의 추가 정밀 피해를 입힙니다.",
+    "description": "<p>빛 속의 잠복자의 타격은 @link[conditions.off-guard]{무방비} 상태인 크리처에게 정밀 피해를 2d6 더 줍니다.</p>",
     "src": "L1"
    },
    "blindness": {
@@ -943,8 +943,8 @@
     "src": "spell"
    },
    "ritual-gate": {
-    "name": "Ritual Gate",
-    "description": "<p><strong>요구 사항</strong> 빛 속의 잠복자는 이번 턴 또는 이전 턴에 생명체의 체력을 0으로 감소시켰고, @UUID[Compendium.pf2e.spells-srd.Item.hs7h8f4Z1ZNdUt3s]{요정 소환} 내재 마법 사용 가능</p>\n<hr />\n<p><strong>효과</strong> 빛 속의 잠복자는 <em>summon fey</em>를 발동하며, 마법의 정상적인 물질 및 신체적 구성 요소를 살육 행위로 대체하여 발동합니다. 소환된 페이 생물이 빛 속의 잠복자와 같은 성향을 가지고 있다면, 빛 속의 잠복자는 1분이 아닌 최대 1시간 동안 <em>페이 소환</em> 주문을 유지할 수 있습니다.",
+    "name": "의식의 관문",
+    "description": "<p><strong>요구 사항</strong> 빛 속의 잠복자가 이번 턴이나 이전 턴에 살아 있는 크리처의 HP를 0으로 만들었고, 선천 주문 @link[spells.summon-fey]{페이 소환}을 쓸 수 있어야 합니다.</p>\n<hr />\n<p><strong>효과</strong> 빛 속의 잠복자가 음성 요소만으로 <em>페이 소환</em>을 시전합니다. 살육 행위가 주문에 보통 필요한 물질 요소와 동작 요소를 대신합니다. 소환한 페이의 가치관이 빛 속의 잠복자와 같으면, 빛 속의 잠복자는 <em>페이 소환</em> 주문을 1분이 아니라 1시간까지 유지할 수 있습니다.</p>",
     "src": "L1"
    }
   }
@@ -2679,7 +2679,7 @@
    },
    "splinter-spray": {
     "name": "나무 파편 분사",
-    "description": "<p>트위그잭은 @Template[cone|distance:15] 범위 내에 있는 대상에게 파편과 가시덤불을 분사하여 @Damage[4d6[piercing]|options:area-damage]의 피해를 입힙니다 (@Check[reflex|dc:20|basic|options:area-effect] 내성).</p>\n<p>이 몬스터는 [[/gmr 1d4 #Recharge Splinter Spray]]{1d4 라운드} 동안 Splinter Spray를 다시 사용할 수 없습니다.</p>",
+    "description": "<p>트위그잭이 몸에서 나무 파편과 가시덤불을 15피트 원뿔로 퍼부어 4d6 관통 피해를 줍니다(DC 20 기본 반사 내성).</p>\n<p>트위그잭은 1d4라운드 동안 나무 파편 분사를 다시 쓸 수 없습니다.</p>",
     "src": "L1"
    },
    "claw": {

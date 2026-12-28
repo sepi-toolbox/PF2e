@@ -4608,7 +4608,7 @@
     "src": "abil"
    },
    "werecreature-curse-of-the-werecreature": {
-    "name": "늑대 인간 저주",
+    "name": "박쥐인간의 저주",
     "description": "<p>이 저주는 인간형에게만 영향을 줍니다.</p>\n<hr />\n<p><strong>내성 굴림</strong> DC 15 인내 내성</p>\n<p>보름달이 뜰 때마다 저주받은 크리처는 다시 인내 내성에 성공해야 하며, 실패하면 새벽까지 수인으로 변합니다. 크리처는 GM이 조종하며, 밤의 절반 동안 날뛰다가 새벽까지 의식을 잃습니다.</p>",
     "src": "L1"
    }
