@@ -1,6 +1,6 @@
 {
  "Web Lurker Deadfall": {
-  "name": "숨겨진 거미줄 바위 함정",
+  "name": "거미줄 잠복자의 낙석 함정",
   "description": "<p>거미줄 인계철선을 건드리면 바위 묶음이 풀려나 가로세로 10피트 안의 모든 표적에게 떨어집니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -8,14 +8,15 @@
   "speeds": null,
   "items": {
    "deadfall": {
-    "name": "함정",
-    "description": "<p><strong>트리거</strong> 생물이 거미줄 트립와이어가 있는 칸에 들어섭니다.</p>\n<hr />\n<p><strong>효과</strong> 함정 내 10피트 칸에 있는 모든 생물이 @Damage[2d6[bludgeoning]] 피해를 입습니다 (@Check[reflex|dc:20|basic] 내성).</p>",
+    "name": "떨어지는 바위",
+    "description": "<p><strong>발동 조건</strong> 크리처가 거미줄 인계 철선이 있는 칸에 들어섭니다.</p>\n<hr />\n<p><strong>효과</strong> 함정의 10피트 정사각형 안에 있는 모든 크리처가 2d6 타격 피해를 받습니다(DC 20 기본 반사 내성).</p>",
     "src": "L1"
    }
-  }
+  },
+  "disable": "<p>생존(숙련)이나 도둑질(전문가) DC 20으로 거미줄을 다시 배치합니다.</p>"
  },
  "Sportlebore": {
-  "name": "스포트레보어",
+  "name": "스포틀보어",
   "description": "<p>스포틀보어는 접시에 담긴 음식이나 여행 식량 꾸러미 사이에 숨습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -23,20 +24,21 @@
   "speeds": null,
   "items": {
    "mimic-food": {
-    "name": "Mimic Food",
-    "description": "<p><strong>트리거</strong> 생물이 스포츠보어가 숨어 있는 음식을 먹습니다.</p>\n<hr />\n<p><strong>효과</strong> 스포트레보어가 숙주의 위장에서 급속히 증식하여 숙주를 스포트레보어 감염에 노출시킵니다</p>",
+    "name": "음식 흉내",
+    "description": "<p><strong>발동 조건</strong> 크리처가 스포틀보어가 숨은 음식을 먹습니다.</p>\n<hr />\n<p><strong>효과</strong> 스포틀보어가 숙주의 배 속에서 빠르게 불어나 숙주를 스포틀보어 감염에 노출시킵니다.</p>",
     "src": "L1"
    },
    "sportlebore-infestation": {
-    "name": "스포트레보어 감염",
-    "description": "<p><strong>내성 굴림</strong> @Check[fortitude|dc:22|basic]</p>\n<p><strong>단계 1</strong> 증상 없이 숙주 (1일)</p>\n<p><strong>단계 2</strong> @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 1}(1시간)</p>\n<p><strong>단계 3</strong> @UUID[Compendium.pf2e.conditionitems.Item.MIRkyAjyBeXivMa7]{약화된 2}(1시간)</p>\n<p><strong>단계 4</strong> @Damage[4d6[bludgeoning]] 피해 (@Check[fortitude|dc:25|basic] 내성) 호스트가 고통스럽게 스포츠볼레 스웜을 토해내고 단계 1로 돌아갑니다</p>",
+    "name": "스포틀보어 감염",
+    "description": "<p><strong>내성 굴림</strong> DC 22 기본 인내 내성</p>\n<p><strong>1단계</strong> 이상 효과 없는 보균 상태 (1일)</p>\n<p><strong>단계 2</strong> @link[conditions.enfeebled]{약화 1}(1시간)</p>\n<p><strong>단계 3</strong> @link[conditions.enfeebled]{약화 2}(1시간)</p>\n<p><strong>단계 4</strong> 숙주가 고통스럽게 스포틀보어 떼를 토해 내며 4d6 타격 피해를 받고(DC 25 기본 인내 내성) 단계 1로 돌아감</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(전문가)</p>"
+  "stealth": "<p>(전문가)</p>",
+  "disable": "<p>스포틀보어를 알아차린 크리처는 상호작용 행동으로 숨어 있는 음식에서 자동으로 떼어 낼 수 있습니다.</p>"
  },
  "Fireball Rune": {
-  "name": "불꽃 구슬 룬",
+  "name": "화염구 룬",
   "description": "<p>보이지 않는 룬이 반경 20피트의 보이지 않는 구형 마법 감지기를 만듭니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -53,7 +55,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Electric Latch Rune": {
-  "name": "전기 잠금 룬",
+  "name": "전기 걸쇠 룬",
   "description": "<p>문 걸쇠에 새겨진 보이지 않는 룬이 강력한 전기를 방출합니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -62,7 +64,7 @@
   "items": {
    "electrocution": {
     "name": "감전",
-    "description": "<p><strong>트리거</strong> 생물이 문 손잡이를 직접 또는 도구를 사용하여 잡는다</p>\n<hr />\n<p><strong>효과</strong> 함정은 트리거링 생물에게 @Damage[3d12[electricity]]의 피해를 입힙니다 (@Check[reflex|dc:22|basic] 내성).</p>",
+    "description": "<p><strong>발동 조건</strong> 크리처가 문 걸쇠를 직접 또는 도구로 잡습니다.</p>\n<hr />\n<p><strong>효과</strong> 함정이 발동시킨 크리처에게 3d12 전기 피해를 줍니다(DC 22 기본 반사 내성).</p>",
     "src": "L1"
    }
   },
@@ -70,7 +72,7 @@
   "stealth": "<p>(숙련)</p>"
  },
  "Slamming Door": {
-  "name": "문이 강하게 닫히는 장치",
+  "name": "쾅 닫히는 문",
   "description": "<p>바닥의 압력 감지판이 복도 천장에 숨은 석판에 연결되어 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -79,14 +81,15 @@
   "items": {
    "slam-shut": {
     "name": "쾅 닫히기",
-    "description": "<p><strong>트리거</strong> 어떤 바닥 타일에 압력이 가해집니다.</p>\n<hr />\n<p><strong>효과</strong> 문이 떨어져 복도를 막습니다. 돌 슬래브가 떨어질 때 아래나 옆에 있는 모든 대상에게 @Damage[3d8[bludgeoning]]의 피해를 입히고, 무작위 방향으로 밀어냅니다. @Check[reflex|dc:17|traits:damaging-effect] 내성에 성공한 생물은 피해를 입지 않고 무작위 방향으로 굴림합니다. 대성공 시 방향을 선택할 수 있습니다.</p>\n<p>떨어진 돌판을 들어올리려면 @Check[athletics|dc:25|name:Lift a Slab Athletics|showDC:all] 체커에 성공해야 합니다.</p>\n<p> 바닥 패널을 치면 함정이 발동됩니다. 슬래브는 함정과 동일한 AC와 내성을 사용하지만, 경도 12, HP 48 (BT 24)를 가지고 있습니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 바닥 타일 중 하나에 압력이 가해집니다.</p>\n<hr />\n<p><strong>효과</strong> 문이 떨어져 복도를 막습니다. 석판은 떨어질 때 아래나 인접한 곳에 있는 이에게 3d8 타격 피해를 주고, 석판의 공간에서 무작위 방향으로 밀어냅니다. DC 17 반사 내성에 성공한 크리처는 피해를 받지 않고 무작위 방향으로 굴러 피합니다. 대성공하면 방향을 고를 수 있습니다.</p>\n<p>떨어진 석판을 들어 올리려면 DC 25 운동 판정에 성공해야 합니다.</p>\n<p>바닥 판을 치면 함정이 발동합니다. 석판의 AC와 내성은 함정과 같지만, 경도는 12이고 HP는 48(BT 24)입니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>석판이 떨어지기 전에 바닥 판에 DC 15 도둑질 판정(숙련)를 합니다.</p>"
  },
  "Malevolent Mannequins": {
-  "name": "악의적인 마네킨",
+  "name": "사악한 마네킹",
   "description": "<p>난폭한 영혼의 무리가 시계장치 마네킹 셋에 빙의해 있으며, 감히 가까이 걸어오는 크리처를 저마다 후려칩니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -94,7 +97,7 @@
   "speeds": null,
   "items": {
    "awaken": {
-    "name": "Awaken",
+    "name": "깨어남",
     "description": "<p><strong>발동 조건</strong> 크리처가 마네킹에서 30피트 안으로 다가옵니다.</p>\n<hr />\n<p><strong>효과</strong> 마네킹들이 모두 발동시킨 크리처 쪽으로 비틀거리며 50피트까지 보폭을 한 다음, 우선권 굴림을 합니다.</p>",
     "src": "L1"
    },
@@ -109,7 +112,7 @@
   "reset": "<p>귀신 들림은 대상 크리처가 없게 되면 멈추고, 마네킹들이 원래 자리로 돌아가면서 보통 1라운드에 걸쳐 재설정됩니다. 마네킹이 원래 자리에서 150피트보다 멀리 있으면 라운드마다 150피트씩 돌아가므로 재설정에 시간이 더 걸립니다.</p>"
  },
  "Titanic Flytrap": {
-  "name": "티타닉 플라이트랩",
+  "name": "거대 파리지옥",
   "description": "<p>겉보기에 거대 파리지옥은 흔한 파리지옥이 모여 난 것 같지만, 탁한 물 밑에는 너비 10피트에 이르는 훨씬 큰 턱이 숨어 있습니다. 턱은 나무 같은 가지로 보강되어 있고 마비를 일으키는 털이 줄지어 나 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -122,22 +125,24 @@
     "src": "L1"
    },
    "devour": {
-    "name": "삼키기",
-    "description": "<p>목표는 파리잡이 식물의 턱에 갇혀 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{잡힘} 상태를 얻으며, 탈출할 때까지(DC 21) 유지됩니다. 또한, 잎 안쪽을 덮고 있는 수백 개의 작은 털에서 나오는 티타닉 파리잡이 식물의 독에 노출됩니다. 파리잡이 식물의 턱 공격이 대성공이었다면, 대상은 이 독에 대한 내성 굴림에서 -2 상황 페널티를 받습니다. 대상이 잡힌 상태로 남아 있는 각 턴의 끝마다, 대상은 @Damage[3d6[acid]] damage.</p>",
+    "name": "집어삼키기",
+    "description": "<p>대상은 파리지옥의 턱에 갇혀 탈출 DC 21 (DC 21)에 성공할 때까지 @link[conditions.grabbed]{붙잡힘} 상태가 됩니다. 또한 잎 안쪽에 늘어선 수백 개의 작은 털에서 나오는 거대 파리지옥 독소에 노출됩니다. 파리지옥의 턱 타격이 대성공이었다면, 대상은 이 독에 대한 내성에 -2 상황 페널티를 받습니다. 대상은 붙잡힌 채로 자신의 턴을 마칠 때마다 3d6 산성 피해를 받습니다.</p>",
     "src": "L1"
    },
    "snap-shut": {
-    "name": "Snap Shut",
-    "description": "<p><strong>트리거</strong> 작은 또는 중간 크기의 생물이 파리잡이 식물의 숨겨진 턱 범위 내의 칸으로 이동합니다</p>\n<hr />\n<p><strong>효과</strong> 파리잡이 식물의 턱이 닫히며, 트리거링 생물에게 턱 공격을 가합니다.</p>",
+    "name": "덥석 닫기",
+    "description": "<p><strong>발동 조건</strong> 소형이나 중형 크리처가 파리지옥의 숨겨진 턱이 닿는 칸으로 이동합니다.</p>\n<hr />\n<p><strong>효과</strong> 파리지옥의 턱이 덥석 닫히며 발동시킨 크리처에게 턱 타격을 합니다.</p>",
     "src": "L1"
    },
    "titanic-flytrap-toxin": {
-    "name": "Titanic Flytrap Toxin",
-    "description": "<p><strong>Saving Throw</strong> @Check[fortitude|dc:21]</p>\n<p><strong>Maximum Duration</strong> 4 rounds</p>\n<p><strong>단계 1</strong> @Damage[2d6[poison]] 피해와 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 1}(1 round)</p>\n<p><strong>단계 2</strong> @Damage[3d6[poison]] 피해와 @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{기절 2}(1 라운드)</p>\n<p><strong>단계 3</strong> @Damage[4d6[poison]] 피해와 @UUID[Compendium.pf2e.conditionitems.Item.6uEgoh53GbXuHpTF]{마비}(1 라운드)</p>",
+    "name": "거대 파리지옥 독소",
+    "description": "<p><strong>내성 굴림</strong> DC 21 인내 내성</p>\n<p><strong>최대 지속 시간</strong> 4라운드</p>\n<p><strong>1단계</strong> 2d6 독 피해와 @link[conditions.stunned]{기절 1}(1라운드)</p>\n<p><strong>2단계</strong> 3d6 독 피해와 @link[conditions.stunned]{기절 2}(1라운드)</p>\n<p><strong>3단계</strong> 4d6 독 피해와 @link[conditions.paralyzed]{마비}(1라운드)</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 22 생존 판정(숙련)으로 파리지옥이 무게와 압력을 잘못 느끼게 합니다.</p>",
+  "reset": "<p>1시간(배불리 먹은 뒤에는 더 오래)</p>"
  },
  "Scythe Blades": {
   "name": "낫 칼날",
@@ -148,17 +153,19 @@
   "speeds": null,
   "items": {
    "falling-scythes": {
-    "name": "Falling Scythes",
-    "description": "<p><strong>트리거</strong> 트립 와이어가 당겨지거나 끊어집니다.</p>\n<hr />\n<p><strong>효과</strong> 두 개의 칼날이 아래로 휘둘러지며, 각각 천장 홈 아래의 모든 생물을 공격합니다.</p>",
+    "name": "떨어지는 낫",
+    "description": "<p><strong>발동 조건</strong> 인계 철선이 당겨지거나 끊어집니다.</p>\n<hr />\n<p><strong>효과</strong> 두 칼날이 모두 휘둘려 내려와, 저마다 천장의 홈 아래에 있는 모든 크리처를 타격합니다.</p>",
     "src": "L1"
    },
    "scythe": {
     "name": "낫",
-    "description": null,
+    "description": "<p>다중 공격 페널티 없음</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 21 도둑질 판정(숙련)로 칼날을 하나씩 무력화합니다.</p>",
+  "reset": "<p>함정은 15분 뒤에 재설정됩니다.</p>"
  },
  "Second Chance": {
   "name": "두 번째 기회",
@@ -169,15 +176,16 @@
   "speeds": null,
   "items": {
    "in-the-beginning": {
-    "name": "시작",
-    "description": "<p><strong>트리거</strong> 생물이 물건을 훔치거나 장소에 침입하려고 시도합니다. 누군가가 대리인이나 복제체를 사용하여 도둑질이나 침입을 시도하면, 함정은 거리나 차원을 초월해 진정한 범인이나 범인들을 정확히 표적으로 삼습니다.</p>\n<hr />\n<p><strong>효과</strong> 트리거를 발동한 생물과 최대 5명의 공범은 즉시 영아로 변환되며, 생애 동안 획득한 모든 기억, 직업 능력, 기타 기술이 상실됩니다 (@Check[fortitude|dc:44] 무효화). 이 효과를 역전시키는 것은 거의 불가능하며, 다음과 같은 강력한 마법이 필요합니다 @UUID[Compendium.pf2e.spells-srd.Item.6dDtGIUerazSHIOu]{Wish}.</p>",
+    "name": "태초로",
+    "description": "<p><strong>발동 조건</strong> 크리처가 물건을 훔치거나 장소에 침입하려 합니다. 누군가 도둑질이나 침입에 대리인이나 속아 넘어간 이를 쓰면, 함정은 다른 차원에 있더라도 거리와 상관없이 진짜 범인이나 범인들을 어김없이 노립니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처와 공모자 다섯까지가 순식간에 갓난아기로 되돌아가, 살면서 얻은 모든 기억과 클래스 능력, 그 밖의 기술을 잃습니다(DC 44 인내 내성에 성공하면 무효). 이 효과를 되돌리기는 거의 불가능하며, @link[spells.wish]{소원}처럼 강력한 마법이 필요합니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(전설)</p>"
+  "stealth": "<p>(전설)</p>",
+  "disable": "<p>DC 46 도둑질 판정(전설)로 눈을 감은 채 가장 어린 시절의 기억부터 차례대로 삶의 생생한 기억을 모두 떠올리며, 주문을 아주 작은 조각 하나씩 분해합니다.</p>"
  },
  "Frozen Moment": {
-  "name": "동결된 순간",
+  "name": "얼어붙은 순간",
   "description": "<p>수호 마법이 침입자나 도둑을 어그러진 시간의 흐름에 가두려 합니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -220,19 +228,20 @@
   "items": {
    "spore-explosion": {
     "name": "포자 폭발",
-    "description": "<p><strong>트리거</strong> 생물이 곰팡이의 공간으로 이동하거나 곰팡이를 피해시킵니다. 곰팡이는 이 반응을 사용할 수 없습니다.직사광선에 노출되어 있거나, 입은 피해가 fire damage인 경우 이 반응을 사용할 수 없습니다.</p>\n<hr />\n<p><strong>효과</strong> 트리거링 생물과 @Template[emanation|distance:10]{10 피트} 내의 모든 생물들은 노란 곰팡이 포자에 노출됩니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 크리처가 곰팡이의 공간으로 이동하거나 곰팡이에 피해를 줍니다. 곰팡이가 직사광선을 받고 있거나 그 피해가 화염 피해였다면 이 반응을 쓸 수 없습니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처와 10피트 발산 안의 모든 크리처가 노란 곰팡이 포자에 노출됩니다.</p>",
     "src": "L1"
    },
    "yellow-mold-spores": {
     "name": "노란 곰팡이 포자",
-    "description": "<p>포자의 영향으로 인한 모든 흡수 상태는 독의 지속 시간이 끝나더라도 유지됩니다.</p>\n<p><strong>내성 굴림</strong> @Check[fortitude|dc:26]</p>\n<hr />\n<p><strong>Maximum Duration</strong> 6 rounds</p>\n<p><strong>단계 1</strong> @Damage[1d8[poison]] 피해와 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흡수 1}(1 라운드)</p>\n<p><strong>단계 2</strong> @Damage[2d8[poison]] 피해와 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흡수 2}(1 라운드)</p>\n<p><strong>단계 3</strong> @Damage[3d8[poison]] 피해 및 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흡수 3}(1 라운드)</p>",
+    "description": "<p>포자 때문에 생긴 탈력 상태는 독의 지속 시간이 끝난 뒤에도 남습니다.</p>\n<p><strong>내성 굴림</strong> DC 26 인내 내성</p>\n<hr />\n<p><strong>최대 지속 시간</strong> 6라운드</p>\n<p><strong>1단계</strong> 1d8 독 피해와 @link[conditions.drained]{탈력 1} (1라운드)</p>\n<p><strong>2단계</strong> 2d8 독 피해와 @link[conditions.drained]{탈력 2} (1라운드)</p>\n<p><strong>3단계</strong> 3d8 독 피해와 @link[conditions.drained]{탈력 3} (1라운드)</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 26 생존 판정(전문가)으로 포자를 일으키지 않고 곰팡이를 제거합니다.</p>"
  },
  "Telekinetic Swarm Trap": {
-  "name": "텔레키네틱 스웜 트랩",
+  "name": "염동력 떼 함정",
   "description": "<p>염동력 마법이 깃든 아무 문제 없어 보이는 장식 세 개가 물건과 방의 조각들을 끌어당겨, 빙빙 도는 잔해 구름으로 만들어 방 안의 모든 크리처를 공격합니다.</p>",
   "hpdetails": "텔레키네틱 구름당",
   "perception": null,
@@ -240,8 +249,8 @@
   "speeds": null,
   "items": {
    "agitate": {
-    "name": "Agitate",
-    "description": "<p><strong>트리거</strong> 방 안에 생물이 6초 이상 머무릅니다.</p>\n<hr />\n<p><strong>효과</strong> 각 텔레키네틱 장식은 방 안에 물체 구름을 생성합니다(총 3개). 함정은 이니셔티브를 굴림합니다. 함정이 발동될 때 방 안에 있는 생물은 함정의 목표물이 되며, 방을 떠나거나 나중에 다른 생물이 들어오더라도 이 상태는 유지됩니다. 각 장식은 가능한 경우 다른 생물을 목표로 합니다. 표적 생물이 함정에서 1마일 이상 이동하면 표적에서 제외되며, 이 시점에 장식품은 새로운 표적을 지정합니다.</p>",
+    "name": "휘젓기",
+    "description": "<p><strong>발동 조건</strong> 크리처가 방에 6초 이상 머무릅니다.</p>\n<hr />\n<p><strong>효과</strong> 염동 장식물이 저마다 방 안에 물건 구름을 만들고(구름은 모두 셋) 함정이 우선권 굴림을 합니다. 함정이 발동할 때 방 안에 있던 크리처가 함정의 대상이 되며, 그 크리처가 방을 떠나거나 다른 크리처가 나중에 들어와도 바뀌지 않습니다. 장식물은 가능하면 저마다 다른 크리처를 대상으로 삼습니다. 대상 크리처가 함정에서 1마일 이상 벗어나면 더는 대상이 아니며, 그때 장식물은 새 대상을 정합니다.</p>",
     "src": "L1"
    },
    "objects": {
@@ -250,7 +259,11 @@
     "src": "L1"
    }
   },
-  "stealth": "<p>(전문가)</p>"
+  "stealth": "<p>(전문가)</p>",
+  "disable": "<p>DC 27 도둑질 판정(전문가)로 염동 구름 하나를 분해하거나, DC 32 도둑질 판정(달인)로 염동 장식물을 하나씩 무력화하거나, @link[spells.dispel-magic]{마법 해제}(6랭크, 상쇄 DC 30)로 염동 장식물을 하나씩 상쇄합니다.</p>",
+  "routine": "<p>(9행동) 장식물은 저마다 매 턴 함정의 행동 가운데 3행동을 쓰며, 무력화된 장식물 하나마다 함정은 매 턴 3행동을 잃습니다. 장식물은 첫 번째 행동으로 자신의 물건 구름을 200피트까지 이동시키고, 두 번째 행동으로 물건들이 타격을 하게 하며, 세 번째 행동으로 구름에 물건을 더해 피해를 1d12 늘립니다(최대 4d12+10). 장식물의 구름이 이미 최대 피해에 이르렀으면 세 번째 행동으로는 아무것도 하지 않습니다.</p>\n<p>장식물의 구름이 파괴되었다면, 장식물은 대신 첫 번째 행동으로 방 안에 새 물건 구름을 만들고(처음 피해 값을 씁니다) 두 번째와 세 번째 행동으로 구름을 이동시키고 공격하게 합니다.</p>",
+  "reset": "<p>대상 크리처가 (너무 멀리 갔거나 죽어서) 남아 있지 않으면 10분 뒤에 함정이 멈추고 재설정됩니다.</p>",
+  "hp": "염동 구름마다"
  },
  "Poisonous Mold": {
   "name": "독성 곰팡이",
@@ -289,7 +302,7 @@
   "speeds": null,
   "items": {
    "pitfall": {
-    "name": "함정",
+    "name": "함정 구덩이",
     "description": "<p><strong>발동 조건</strong> 크리처가 바닥 문 위로 걸어 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처가 떨어져 추락 피해(보통 10 타격 피해)를 받습니다. 그 크리처는 @link[actions.grab-an-edge]{가장자리 붙잡기} 반응으로 추락을 피할 수 있습니다.</p>",
     "src": "L1"
    }
@@ -299,7 +312,7 @@
   "stealth": "<p>(바닥 문이 무력화되었거나 부서졌다면 0)</p>"
  },
  "Armageddon Orb": {
-  "name": "아머게돈 오브",
+  "name": "아마겟돈 구체",
   "description": "<p>신 로바구그의 피 한 방울로 벼린, 들끓는 붉은 구체입니다. 정해진 조건이 갖추어지면 하늘에서 불비를 내립니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -316,7 +329,7 @@
   "stealth": "또는 <em>마법 탐지</em>"
  },
  "Quicksand": {
-  "name": "모래늪",
+  "name": "모래 수렁",
   "description": "<p>너비 15피트의 물과 모래 웅덩이가 발을 디딘 크리처를 가라앉히려 합니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -324,11 +337,15 @@
   "speeds": null,
   "items": {
    "submerge": {
-    "name": "잠수",
-    "description": "<p><strong>트리거</strong> 거대하거나 더 작은 생물이 모래사장에 들어섭니다</p>\n<hr />\n<p><strong>효과</strong> 트리거링 생물이 허리까지 모래사장에 침수됩니다. 모래사장은 이미 이니셔티브를 결정하지 않았다면 이니셔티브를 굴림합니다.</p>",
+    "name": "빠뜨리기",
+    "description": "<p><strong>발동 조건</strong> 초대형 이하 크리처가 모래 수렁 위로 걸어 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처가 허리까지 모래 수렁에 빠집니다. 모래 수렁이 아직 우선권 굴림을 하지 않았다면 우선권 굴림을 합니다.</p>",
     "src": "L1"
    }
-  }
+  },
+  "disable": "<p>DC 18 생존 판정(숙련)으로 표면을 흐트러뜨립니다.</p>",
+  "routine": "<p>(1행동) 자신의 우선권 차례에 모래 수렁은 안에 있는 크리처를 저마다 끌어 내립니다. 허리까지 잠겼던 크리처는 목까지 잠기고, 목까지 잠겼던 크리처는 완전히 빨려 들어가 질식하지 않으려면 숨을 참아야 합니다. 모래 수렁 속의 크리처는 DC 20 운동 판정으로 수영을 시도해, 목까지나 그보다 깊이 잠겼다면 한 단계 올라오고, 허리까지만 잠겼다면 5피트 이동할 수 있습니다. 대실패하면 한 단계 더 끌려 내려갑니다. 헤엄쳐서 모래 수렁을 빠져나온 크리처는 위험 요소에서 벗어나 모래 수렁에 인접한 공간에 @link[conditions.prone]{넘어짐} 상태로 있게 됩니다. 다른 크리처는 보통 밧줄 같은 도구로 그 크리처를 지원할 수 있고, 자신의 DC 20 운동 판정으로 끌어내려 할 수도 있습니다. 이때 결과는 그 크리처가 판정한 것과 같습니다.</p>",
+  "reset": "<p>위험 요소는 여전히 걸어 들어오는 이를 빠뜨리지만, 24시간에 걸쳐 가라앉을 때까지 표면이 다시 숨겨지지 않습니다.</p>",
+  "stealth": "<p>(숙련) (표면이 흐트러졌다면 -10이며, 알아차리는 데 필요한 최소 숙련 등급이 없음)</p>"
  },
  "Wheel Of Misery": {
   "name": "고통의 바퀴",
@@ -340,15 +357,17 @@
   "items": {
    "wheel-spin": {
     "name": "바퀴 돌리기",
-    "description": "<p><strong>트리거</strong> 생물이 센서의 감지 영역에 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 바퀴가 회전하기 시작하고 이니셔티브를 굴림합니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 크리처가 감지기의 탐지 구역에 들어옵니다.</p>\n<hr />\n<p><strong>효과</strong> 바퀴가 돌기 시작하고 우선권 굴림을 합니다.</p>",
     "src": "L1"
    }
   },
   "reset": "<p>감지기 범위 안으로 이동하는 크리처가 없는 채로 1분이 지나면 함정은 멈추고 재설정됩니다.</p>",
-  "stealth": "<p>(전문가) 마법 감지기를 감지합니다. 바퀴를 알아차리는 DC는 0입니다.</p>"
+  "stealth": "<p>(전문가) 마법 감지기를 감지합니다. 바퀴를 알아차리는 DC는 0입니다.</p>",
+  "disable": "<p>바퀴에 DC 26 도둑질 판정(전문가)를 해서 돌지 못하게 하거나, DC 22 도둑질 판정(달인)로 룬을 하나씩 지우거나, @link[spells.dispel-magic]{마법 해제}(4랭크, 상쇄 DC 22)로 룬을 하나씩 상쇄합니다.</p>",
+  "routine": "<p>(2행동) 자신의 우선권 차례에 함정은 첫 번째 행동으로 돌다가 멈춥니다. 1d6을 굴려 바퀴가 멈췄을 때 어느 칸이 맨 위에 오는지 정합니다. 바퀴는 두 번째 행동으로 그 칸에 적힌 주문을 재현합니다(3랭크, DC 24, 주문 명중 수정치 +14). 이 주문은 구역에서 가장 가까운 크리처를 중심으로 하거나 그 크리처가 들어가도록 대상을 정합니다. 필요하면 주문의 거리가 100피트로 늘어납니다. 이 함정이 시전하는 주문은 모두 비전 주문입니다.</p>\n<p><strong>1</strong> @link[spells.sleep]{Sleep}</p>\n<p><strong>2</strong> @link[spells.paralyze]{Paralyze}</p>\n<p><strong>3</strong> @link[spells.lightning-bolt]{번개줄기}(100피트 직선)</p>\n<p><strong>4</strong> @link[spells.blindness]{Blindness}</p>\n<p><strong>5</strong> @link[spells.caustic-blast]{Caustic Blast}</p>\n<p><strong>6</strong> @link[spells.enfeeble]{Enfeeble}</p>"
  },
  "Polymorph Trap": {
-  "name": "변형 함정",
+  "name": "변이 함정",
   "description": "<p>드루이드 문양이 침입자를 동물로 바꾸려 합니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -374,12 +393,12 @@
   "items": {
    "speed": {
     "name": "이동 속도",
-    "description": "<p>10 피트</p>",
+    "description": "<p>10피트</p>",
     "src": "L1"
    },
    "rising-pillar": {
-    "name": "상승하는 기둥",
-    "description": "<p><strong>트리거</strong> 생물이 함정 바닥 타일 중 하나를 밟습니다</p>\n<hr />\n<p><strong>효과</strong> 함정이 격자 교차점에서 튀어나와 회전하는 칼날로 인접한 생물 한 마리(있는 경우)를 공격한 후 이니셔티브를 굴림합니다.</p>",
+    "name": "솟아오르는 기둥",
+    "description": "<p><strong>발동 조건</strong> 크리처가 함정이 설치된 바닥 타일 중 하나를 밟습니다.</p>\n<hr />\n<p><strong>효과</strong> 함정이 칸들의 교차점에서 솟아올라 인접한 크리처 하나에게(있다면) 회전 칼날 타격을 한 다음, 우선권 굴림을 합니다.</p>",
     "src": "L1"
    },
    "spinning-blade": {
@@ -388,10 +407,14 @@
     "src": "L1"
    }
   },
-  "reset": "<p>함정은 1분 뒤에 멈추고 재설정됩니다.</p>"
+  "reset": "<p>함정은 1분 뒤에 멈추고 재설정됩니다.</p>",
+  "disable": "<p>기둥에 DC 21 도둑질 판정(숙련)를 두 번 성공하거나, 제어판에 DC 19 도둑질 판정(전문가)를 한 번 성공하면 함정 전체가 멈춥니다. 제어판을 부수면 아무도 제어판으로 함정을 해체할 수 없고, 함정이 저절로 멈추지도 않게 됩니다.</p>",
+  "routine": "<p>(3행동) 함정은 첫 행동으로 인접한 크리처마다 회전 칼날 타격을 하고, 두 번째 행동으로 무작위 방향으로 곧게 이동하며(1d4를 굴려 방향을 정함), 세 번째 행동으로 인접한 크리처마다 회전 칼날 타격을 합니다. 함정은 다중 공격 페널티를 받지 않습니다.</p>",
+  "stealth": "<p>(숙련) 또는 DC 26 지각 판정(전문가)으로 제어판을 알아차림</p>",
+  "hp": "제어판 경도: 5, 제어판 HP: 20(BT 10)"
  },
  "Vorpal Executioner": {
-  "name": "보랄 집행자",
+  "name": "보팔 처형자",
   "description": "<p>섬뜩하게 날카로운 톱날이 내려와 방 곳곳의 홈을 따라 복잡하게 움직이며, 안에 있는 모두의 목을 베려 합니다.</p>",
   "hpdetails": "각 교차점마다",
   "perception": null,
@@ -399,25 +422,28 @@
   "speeds": null,
   "items": {
    "total-decapitation": {
-    "name": "완전한 참수",
-    "description": "<p><strong>트리거</strong> 생물이 방을 벗어나려고 시도합니다.</p>\n<hr />\n<p><strong>효과</strong> 톱날이 경로를 따라 이동하며 방 내의 각 생물에게 한 번의 공격을 가합니다. 톱날은 회전하며 높이를 변환하여 목표물을 참수된 최대 확률을 높입니다.</p>",
+    "name": "모조리 참수",
+    "description": "<p><strong>발동 조건</strong> 크리처가 방에서 나가려 합니다.</p>\n<hr />\n<p><strong>효과</strong> 톱날이 길을 따라 움직이며 방 안의 크리처마다 타격을 한 번씩 합니다. 톱날은 대상의 목을 벨 가능성을 최대로 높이려고 비틀리며 높이를 바꿉니다.</p>",
     "src": "L1"
    },
    "saw-blade": {
     "name": "톱날",
-    "description": null,
+    "description": "<p>다중 공격 페널티 없음</p>",
     "src": "L1"
    },
    "decapitation": {
     "name": "참수",
-    "description": "<p>대성공 시, 대상은 @Check[fortitude|dc:39|traits:damaging-effect] 저항 내성에 성공하지 못하면 참수되어 즉시 사망합니다. 머리가 없어도 생존할 수 있는 경우를 제외합니다.</p>",
+    "description": "<p>대성공하면 대상은 DC 39 인내 내성에 성공해야 하며, 실패하면 목이 잘려 머리 없이 살아남을 수 없는 한 즉시 죽습니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(전문가)</p>"
+  "stealth": "<p>(전문가)</p>",
+  "disable": "<p>서로 다른 접합부 네 곳에 DC 41 도둑질 판정(전문가)를 해서 톱날이 지날 수 있는 길을 모두 막아 톱날이 방을 지나가지 못하게 합니다.</p>",
+  "reset": "<p>함정은 한 라운드에 걸쳐 재설정되며 1라운드 뒤에 다시 발동할 수 있습니다.</p>",
+  "hp": "접합부마다"
  },
  "Green Slime": {
-  "name": "녹색 점액",
+  "name": "초록 점액",
   "description": "<p>부식성 녹색 막이 위쪽 천장에 달라붙어, 먹잇감이 밑을 지나가기를 기다립니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -435,7 +461,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Eternal Flame": {
-  "name": "영원한 불꽃",
+  "name": "꺼지지 않는 불길",
   "description": "<p>유령 같은 맹렬한 불길이 허공에서 일어나 범위 안의 모든 언데드 크리처를 강하게 합니다. 이 귀신 들림은 대개 끔찍한 사고나 고의적인 처형으로 불타 죽은 세 사람의 숯이 된 유해에서 일어나며, 원수를 갚지 못한 영혼이 분노로 타오릅니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -454,7 +480,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Steam Vents": {
-  "name": "증기 통풍구",
+  "name": "증기 분출구",
   "description": "<p>인계철선에 연결된 큰 압력관이 침입자에게 증기를 내뿜도록 꾸며져 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -462,12 +488,13 @@
   "speeds": null,
   "items": {
    "steam-blast": {
-    "name": "Steam Blast",
-    "description": "<p><strong>트리거</strong> 트립 와이어가 당겨지거나 끊어집니다. 일반적으로 생물이 트립 와이어가 설치된 칸 영역을 통과할 때 발생합니다.</p>\n<hr />\n<p><strong>효과</strong> 파이프에서 증기가 분출되어 @Damage[3d6[bludgeoning],3d6[fire]]{3d6 둔기 피해와 3d6 fire 피해}(@Check[reflex|dc:24|basic|name:Avoid the erupting steam|traits:mechanical,trap,hazard])를 15피트 이내의 모든 생물에게 입힙니다. 내성 굴림에서 대실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone} 상태가 됩니다.</p>",
+    "name": "증기 분출",
+    "description": "<p><strong>발동 조건</strong> 인계 철선이 당겨지거나 끊어집니다. 대개 크리처가 인계 철선이 있는 칸을 걸어 지나가기 때문입니다.</p>\n<hr />\n<p><strong>효과</strong> 관에서 증기가 뿜어져 나와 15피트 안의 모든 크리처에게 3d6 타격 피해 및 3d6 화염 피해를 줍니다(DC 24 기본 반사 내성). 내성에 대실패한 크리처는 @link[conditions.prone]{넘어짐} 상태가 됩니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>도둑질(숙련)로 인계 철선을 떼어 내거나, 제작(전문가)으로 조심스럽게 압력을 낮춰 분출을 막습니다.</p>"
  },
  "Drowning Pit": {
   "name": "익사 구덩이",
@@ -478,7 +505,7 @@
   "speeds": null,
   "items": {
    "pitfall": {
-    "name": "함정",
+    "name": "함정 구덩이",
     "description": "<p><strong>발동 조건</strong> 크리처가 바닥 문 위로 걸어 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 발동시킨 크리처가 떨어져 추락 피해를 받습니다. 물에 떨어지므로 추락 거리는 5피트 줄어듭니다(보통 12 타격 피해). 크리처는 추락을 피하려고 @link[actions.grab-an-edge]{가장자리 붙잡기}를 할 수 있습니다. 그런 다음 바닥 문이 쾅 닫히고 위험 요소가 우선권 굴림을 합니다.</p>",
     "src": "L1"
    }
@@ -490,7 +517,7 @@
   "hp": "물구멍 경도 8, 물구멍 HP 32(BT 16)"
  },
  "Web Lurker Noose": {
-  "name": "웹 루커 노즈",
+  "name": "거미줄 잠복자의 올가미",
   "description": "<p>목 높이에 눈에 띄지 않게 친 거미줄이 걸어 들어오는 크리처를 옭아맵니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -499,15 +526,16 @@
   "items": {
    "web-noose": {
     "name": "거미줄 올가미",
-    "description": "<p><strong>트리거</strong> 생물이 거미줄 트립와이어가 있는 칸에 들어갑니다.</p>\n<hr />\n<p><strong>효과</strong> 거미줄 루커 노즈가 트리거링 생물에게 노즈 스트라이크를 가합니다.</p>",
+    "description": "<p><strong>발동 조건</strong> 크리처가 거미줄 인계 철선이 있는 칸에 들어섭니다.</p>\n<hr />\n<p><strong>효과</strong> 거미줄 잠복자의 올가미가 발동시킨 크리처에게 올가미 타격을 합니다.</p>",
     "src": "L1"
    },
    "noose": {
     "name": "올가미",
-    "description": "<p>공격에 성공하면 대상은 @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei]{잡힌} 상태가 되고 땅에서 끌어내려집니다 ([[/act escape dc=22]]).</p>\n<p>목표는 노스에 걸려 있는 동안 각 턴의 끝마다 @Damage[1d6[bludgeoning]]의 피해를 받습니다.</p>",
+    "description": "<p>타격이 성공하면 대상은 @link[conditions.grabbed]{붙잡힘} 상태가 되고 땅에서 끌어 올려집니다(탈출 DC 22 (DC 22)).</p>\n<p>대상은 올가미에 걸려 있는 동안 자신의 턴이 끝날 때마다 1d6 타격 피해를 받습니다.</p>",
     "src": "L1"
    }
-  }
+  },
+  "disable": "<p>DC 18 생존 판정(숙련)이나 DC 18 도둑질 판정(전문가)로 거미줄을 다시 배치합니다.</p>"
  },
  "Brown Mold": {
   "name": "갈색 곰팡이",
@@ -533,7 +561,7 @@
   "stealth": "<p>(숙련)</p>"
  },
  "Spectral Reflection": {
-  "name": "스펙트럼 반사",
+  "name": "거울 속 유령",
   "description": "<p>거울 속 모습이 미묘하게 뒤틀리고 일그러지며, 표정이 섬뜩한 악의의 비웃음으로 바뀝니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -541,18 +569,18 @@
   "speeds": null,
   "items": {
    "sap-vitality": {
-    "name": "생명력 흡수",
-    "description": "<p>반사된 그림자의 그림자 가시에 맞은 생물은 유령이 그 생물의 생명력 일부를 거울로 끌어들이려고 시도할 때 @Check[fortitude|dc:22] 내성 굴림을 시도해야 합니다. 대상은 내성 굴림 실패 시 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흡수 1}, 대실패 시 @UUID[Compendium.pf2e.conditionitems.Item.4D2KBtexWXa6oUMR]{흡수 2}를 받습니다.</p>",
+    "name": "생명력 빼앗기",
+    "description": "<p>귀신 들림이 생명 정수 일부를 거울 속으로 끌어당기려 하므로, 비친 모습의 그림자 가시에 맞은 크리처는 DC 22 인내 내성을 해야 합니다. 내성 굴림에 실패하면 대상은 @link[conditions.drained]{탈력 1} 상태, 대실패하면 @link[conditions.drained]{탈력 2} 상태가 됩니다.</p>",
     "src": "L1"
    },
    "special": {
     "name": "특수",
-    "description": "<p>영적 반사체는 종종 전체 건물을 침투해 충분히 큰 거울에 창조됩니다. 예시된 체력과 경도는 유령에 의해 강화된 일반적인 거울을 나타냅니다. 유령은 파괴하기 어려운 반사 표면에 나타날 수도 있습니다. 피해로 현현을 물리치면 표면이 파괴되어 유령이 다시 사용하지 못합니다. 이 유령이 많은 거울이 있는 지역에 나타난다면, 일반적인 단순 위험보다 두 배 또는 세 배의 XP를 플레이어 캐릭터에게 부여하는 것을 고려하세요.</p>",
+    "description": "<p>거울 속 유령은 흔히 건물 전체에 깃들어, 충분히 큰 거울이면 어디에나 나타납니다. 여기 적힌 HP와 경도는 귀신 들림으로 단단해진 보통 거울의 것이며, GM의 판단에 따라 더 파괴하기 어려운 반사면에 나타날 수도 있습니다. 피해를 주어 나타난 유령을 물리치면 반사면이 파괴되어 귀신 들림이 다시 쓸 수 없습니다. 거울이 많은 구역에 이 귀신 들림이 나타난다면, PC들에게 보통 단순 위험 요소의 두 배나 세 배까지 XP를 주는 것도 고려해 보세요.</p>",
     "src": "L1"
    },
    "spectral-impale": {
-    "name": "Spectral Impale",
-    "description": "<p><strong>트리거</strong> 살아있는 생물이 거울로부터 15피트 이내에 접근하고, 거울이 어두운 빛이나 더 밝은 빛으로 비춰질 때.</p>\n<hr />\n<p><strong>효과</strong> 그림자 가시가 반사된 생물의 몸을 찌르며, 유령이 그림자 가시 공격을 수행합니다.</p>",
+    "name": "유령의 꿰뚫기",
+    "description": "<p><strong>발동 조건</strong> 거울에 약한 빛 이상의 빛이 비치고, 살아 있는 크리처가 거울에서 15피트 안으로 다가옵니다.</p>\n<hr />\n<p><strong>효과</strong> 귀신 들림이 그림자 가시 타격을 하면서, 그림자 같은 가시가 거울에 비친 크리처의 몸을 꿰뚫습니다.</p>",
     "src": "L1"
    },
    "shadow-barbs": {
@@ -561,10 +589,12 @@
     "src": "L1"
    }
   },
-  "stealth": "<p>(전문가)</p>"
+  "stealth": "<p>(전문가)</p>",
+  "disable": "<p>DC 23 종교학 판정(숙련)으로 영혼을 몰아내거나, DC 23 도둑질 판정(숙련)로 재빨리 거울을 덮습니다.</p>",
+  "reset": "<p>귀신 들림은 1분 뒤에 다시 생겨나며, 깃든 구역 안의 아무 거울에나 나타납니다(아래 특수 참조).</p>"
  },
  "Snowfall": {
-  "name": "눈보라",
+  "name": "눈사태",
   "description": "<p>나뭇가지나 지붕처럼 높은 곳에 푸석한 눈과 얼음이 쌓여 있습니다. 겨우 붙어 있는 정도라 그 표면이 움직이면 떨어지기 쉽습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -572,12 +602,13 @@
   "speeds": null,
   "items": {
    "snowdrop": {
-    "name": "Snowdrop",
-    "description": "<p><strong>트리거</strong> 생물이 눈이 쌓인 아래로 이동합니다.</p>\n<hr />\n<p><strong>효과</strong> 얼음과 눈이 트리거링 생물에게 떨어지며 @Damage[(2d6+3)[bludgeoning]]의 피해를 입히고 (@Check[reflex|dc:18|basic] 내성)이며, 그들의 옷을 적신다. 그들이 신선한 옷으로 갈아입거나 정상 온도나 그 이상의 지역에서 최소 1시간을 보내기 전까지, 그들은 추운 환경을 한 단계 더 추운 환경으로 간주한다(예: 온화한 추위를 극한 추위로).</p>",
+    "name": "눈 떨어짐",
+    "description": "<p><strong>발동 조건</strong> 크리처가 쌓인 눈 아래로 이동합니다.</p>\n<hr />\n<p><strong>효과</strong> 얼음과 눈이 발동시킨 크리처 위로 떨어져 2d6+3 타격 피해를 주고(DC 18 기본 반사 내성) 옷을 흠뻑 적십니다. 마른 옷으로 갈아입거나 보통 이상의 기온인 곳에서 적어도 1시간을 보낼 때까지, 크리처는 추운 환경을 한 단계 더 추운 것으로 취급합니다(예: 약한 추위를 심한 추위로).</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 19 생존 판정(숙련)으로 눈을 안전하게 떨어뜨리거나, 화염 피해를 조금이라도 주어 위험 요소를 발동시키지 않고 파괴합니다.</p>"
  },
  "Dance Of Death": {
   "name": "죽음의 춤",
@@ -599,7 +630,7 @@
   "stealth": "<p>(달인)</p>"
  },
  "Ghostly Choir": {
-  "name": "유령의 합창단",
+  "name": "유령 합창단",
   "description": "<p>길 잃은 영혼의 합창단이 바닥에서 솟아올라 으스스한 성가를 부릅니다. 노래는 듣는 이를 공포에 떨게 하고, 소리의 벽으로 몸을 후려칩니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -616,7 +647,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Flensing Blades": {
-  "name": "플렌싱 블레이드",
+  "name": "살을 발라내는 칼날",
   "description": "<p>유령의 힘으로 움직이는 유리와 강철의 회오리가 닿는 것마다 갈가리 찢습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -653,7 +684,7 @@
   "stealth": "<p>(달인) 먼 곳의 물체가 땅에 부딪쳐 부서지는 메아리를 들음</p>"
  },
  "Treacherous Scree": {
-  "name": "위험한 자갈길",
+  "name": "위험한 돌비탈",
   "description": "<p>이 비탈의 발 디딜 곳은 언뜻 단단해 보이지만, 덮인 자갈이 느슨하게 쌓여 있어 미끄러지기 쉽습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -661,15 +692,16 @@
   "speeds": null,
   "items": {
    "rockslide": {
-    "name": "Rockslide",
-    "description": "<p><strong>트리거</strong> 생물이 불안정한 지면에 발을 딛습니다.</p>\n<hr />\n<p><strong>효과</strong> 바위가 굴러떨어지고 발 아래로 미끄러집니다. 트리거링 생물은 바위와 충돌하며 굴러떨어지는 동안 @Check[reflex|dc:21|traits:damaging-effect] 내성을 시도해야 하며, 바위는 @Damage[(2d10+13)[bludgeoning]]의 피해를 입힙니다.</p>\n<hr />\n<p><strong>Critical Success</strong> The creature takes no damage.</p>\n<p><strong>성공</strong> 생물은 반의 피해를 받고 자신의 공간에서 넘어집니다.</p>\n<p><strong>실패</strong> 생물은 전체 피해를 받고 자신의 공간에서 넘어져 경사면의 바닥으로 굴러떨어집니다.</p>\n<p><strong>대실패</strong> 실패와 동일하지만 피해가 두 배입니다.</p>",
+    "name": "낙석",
+    "description": "<p><strong>발동 조건</strong> 크리처가 불안정한 땅을 밟습니다.</p>\n<hr />\n<p><strong>효과</strong> 발밑에서 바위들이 구르고 미끄러집니다. 발동시킨 크리처는 바위에 부딪치며 굴러 2d10+13 타격 피해를 받으며, DC 21 반사 내성을 해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 크리처는 피해를 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 절반의 피해를 받고 자신의 공간에서 넘어집니다.</p>\n<p><strong>실패</strong> 크리처는 온전한 피해를 받고, 자신의 공간에서 넘어진 다음, 비탈 아래까지 굴러떨어집니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 피해를 두 배로 받습니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 20 생존 판정(숙련)으로 안전한 길을 찾아 지나갑니다.</p>"
  },
  "Jealous Abjurer": {
-  "name": "질투의 추방자",
+  "name": "질투하는 방호술사",
   "description": "<p>로브를 걸친 영혼이 바닥에서 솟아올라 손가락질하며 꾸짖습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -687,7 +719,7 @@
   "stealth": "<p>(달인)</p>"
  },
  "Poisoned Dart Gallery": {
-  "name": "독 화살 갤러리",
+  "name": "독 다트 회랑",
   "description": "<p>독 다트를 쏘는 구멍이 긴 복도를 따라 셀 수 없이 늘어서 있고, 맨 끝에 숨겨진 조작판이 있습니다.</p>",
   "hpdetails": "제어 패널을 파괴하고 함정을 무력화합니다",
   "perception": null,
@@ -696,7 +728,7 @@
   "items": {
    "poisoned-dart": {
     "name": "Poisoned Dart",
-    "description": null,
+    "description": "<p>다중 공격 페널티 없음</p>",
     "src": "L1"
    },
    "dart-volley": {
@@ -722,7 +754,7 @@
   "hp": "이면 제어판이 파괴되고 함정이 해체됨"
  },
  "Perilous Flash Flood": {
-  "name": "위험한 홍수",
+  "name": "위험한 돌발 홍수",
   "description": "<p>거리를 휩쓸며 위험한 잔해를 쓸어 담는 물이든, 용기를 터뜨리고 쏟아진 덜 자연스러운 물질이든, 이 가차 없는 홍수는 앞길의 모든 것을 두들깁니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -745,7 +777,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Pharaoh's Ward": {
-  "name": "파라오의 병동",
+  "name": "파라오의 수호부",
   "description": "<p>입구 문턱에 저주가 깃들어 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -763,7 +795,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Banshee's Symphony": {
-  "name": "밴시의 교향곡",
+  "name": "반시의 교향곡",
   "description": "<p>마법으로 전염되는 <em>밴시의 통곡</em> 주문이 보이지 않는 엘프 미라의 후두에 갇혀 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -771,7 +803,7 @@
   "speeds": null,
   "items": {
    "scream": {
-    "name": "비명",
+    "name": "절규",
     "description": "<p><strong>발동 조건</strong> 살아 있는 크리처가 셋 이상 함정에서 100피트 안에 6초 이상 머무릅니다.</p>\n<hr />\n<p><strong>효과</strong> 함정이 비전 <em>반시의 통곡</em>(DC 40)을 터뜨리고 우선권 굴림을 합니다. 방사 범위는 40피트가 아니라 반경 100피트이며, 범위 안의 모든 살아 있는 크리처가 대상입니다.</p>",
     "src": "L1"
    }
@@ -782,7 +814,7 @@
   "stealth": "<p>(전설)</p>"
  },
  "Insistent Privacy Fence": {
-  "name": "집요한 사생활 보호 울타리",
+  "name": "고집스러운 사생활 보호 울타리",
   "description": "<p>숨겨진 스타시안 코일이 울타리 한 구간에 전기를 흘립니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -808,15 +840,17 @@
   "speeds": null,
   "items": {
    "summon-monster": {
-    "name": "Summon Monster",
-    "description": "<p><strong>트리거</strong> 마법 센서 구름에 생물이 들어갑니다</p>\n<hr />\n<p><strong>효과</strong> 이 함정은 함정이 생성될 때 결정된 특정 1레벨 생물을 소환합니다. 해당 생물은 이니셔티브를 굴리고 [[/br 2d6 #라운드]]{2d6 라운드} 동안 머무르며, 그 후 주문이 종료되고 생물이 사라집니다. 함정이 지속 시간 종료 전에 누군가에 의해 무력화되면 생물은 즉시 사라집니다. 소환된 생물은 대부분의 소환 생물과 달리 각 라운드에 3개의 행동을 사용할 수 있으며 반응을 사용할 수 있습니다.</p>",
+    "name": "몬스터 소환",
+    "description": "<p><strong>발동 조건</strong> 크리처가 마법 감지기 구름 속으로 들어옵니다.</p>\n<hr />\n<p><strong>효과</strong> 이 함정은 함정을 만들 때 정해 둔 1레벨 크리처 하나를 소환합니다. 크리처는 우선권 굴림을 하고 2d6라운드 동안 남아 있으며, 그 뒤 주문이 끝나면서 사라집니다. 지속 시간이 끝나기 전에 누군가 함정을 해체해도 사라집니다. 소환된 크리처는 대부분의 소환된 크리처와 달리 라운드마다 3행동을 쓸 수 있고 반응도 쓸 수 있습니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>DC 15 곡예 판정로 함정을 발동시키지 않고 다가간 다음 DC 17 도둑질 판정(숙련)로 룬을 지우거나, @link[spells.dispel-magic]{마법 해제}(1랭크, 상쇄 DC 15)로 룬을 상쇄합니다.</p>",
+  "reset": "<p>함정은 매일 새벽에 재설정됩니다.</p>"
  },
  "Lava Flume Tube": {
-  "name": "용암 터널",
+  "name": "용암 수로관",
   "description": "<p>돌에 새긴 수문 달린 물길 네 개로 높이 15피트의 방에 용암이 흘러듭니다. 바닥은 물러날 수 있어, 굳은 용암을 아래 방으로 떨어뜨립니다.</p>",
   "hpdetails": "채널 게이트를 파괴하기 위해 (이것은 해당 채널이 무력화되는 것을 방지하고 함정이 재설정되는 것을 막습니다); <strong>바닥 경도</strong> 18; <strong>바닥 HP</strong> 72 (BT 36)",
   "perception": null,
@@ -836,7 +870,7 @@
   "hp": "이면 수로 문 하나가 파괴됨(그 수로는 더는 해체할 수 없고 함정이 재설정되지 않음), <strong>바닥 경도</strong> 18, <strong>바닥 HP</strong> 72(BT 36)"
  },
  "Confounding Betrayal": {
-  "name": "혼란스러운 배신",
+  "name": "혼란을 부르는 배신",
   "description": "<p>아군들이 변장을 벗고 악의에 찬 괴물의 정체를 드러내는 것처럼 보입니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -855,7 +889,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Grasp Of The Damned": {
-  "name": "저주받은 자의 움켜짐",
+  "name": "저주받은 자들의 손아귀",
   "description": "<p>이 절박한 영혼은 악한 신의 이름으로 큰 만행을 저지른 이들의 메아리입니다. 이제 남은 것은 자기 영혼이 저주받았다는 사실과, 악마 주인에게 강력한 제물을 바치면 운명을 바꿀 수 있다는 흔들림 없는 믿음뿐입니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -890,7 +924,7 @@
   "stealth": "<p>(숙련)</p>"
  },
  "Hammer Of Forbiddance": {
-  "name": "금지망치",
+  "name": "금지의 망치",
   "description": "<p>건물 입구에 달린 거대한 망치가 내리 휘둘려, 들어오는 크리처에게 피해를 주고 뒤로 밀어내 더 나아가지 못하게 합니다.</p>",
   "hpdetails": "관절 경도: 16, 관절 HP: 64 (BT 32)",
   "perception": null,
@@ -931,7 +965,7 @@
   "stealth": "<p>(전문가)</p>"
  },
  "Poisoned Lock": {
-  "name": "독이 묻은 잠금장치",
+  "name": "독 자물쇠",
   "description": "<p>자물쇠의 열쇠 구멍 근처에 용수철이 달린 독 가시가 숨어 있습니다. 함정을 해제하거나 부숴도 자물쇠는 해제되거나 부서지지 않습니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -958,7 +992,7 @@
   "stealth": "<p>(숙련)</p>"
  },
  "Shrieker": {
-  "name": "울부짖는 자",
+  "name": "비명버섯",
   "description": "<p>사람만 한 이 보라색 버섯은 건드리면 귀청을 찢는 비명을 냅니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -966,12 +1000,13 @@
   "speeds": null,
   "items": {
    "shriek": {
-    "name": "Shriek",
-    "description": "<p><strong>Trigger</strong> 생물이나 빛의 원천이 비명 지르는 자로부터 10피트 이내로 접근하거나 비명 지르는 자가 피해를 입으면.</p>\n<hr />\n<p><strong>효과</strong> 시리커가 귀를 찢는 비명을 내지르며, @Damage[1d6[sonic]]의 피해를 입힙니다. 이 피해는 @Template[emanation|distance:30]{30 피트} 이내의 생물에게 적용됩니다 (@Check[fortitude|dc:16|basic|traits:auditory] 내성; 이 내성 굴림에 대실패한 생물은 @UUID[Compendium.pf2e.conditionitems.Item.9PR9y0bi4JPKnHPR]{귀머거리} 상태가 1분 동안 지속됩니다).</p>",
+    "name": "비명",
+    "description": "<p><strong>발동 조건</strong> 크리처나 광원이 비명버섯에서 10피트 안으로 다가오거나, 비명버섯이 피해를 받습니다.</p>\n<hr />\n<p><strong>효과</strong> 비명버섯이 귀청이 터질 듯한 소리를 질러 30피트 발산 안의 크리처에게 1d6 음파 피해를 줍니다(DC 16 기본 인내 내성, 이 내성 굴림에 대실패한 크리처는 1분 동안 @link[conditions.deafened]{실청} 상태가 됨).</p>",
     "src": "L1"
    }
   },
-  "reset": "<p>1분</p>"
+  "reset": "<p>1분</p>",
+  "disable": "<p>DC 18 생존 판정으로 비명버섯을 발동시키지 않고 조심스럽게 다가가 버섯의 공기주머니를 자릅니다.</p>"
  },
  "Spear Launcher": {
   "name": "창 발사기",
@@ -983,14 +1018,15 @@
   "items": {
    "spear": {
     "name": "창",
-    "description": null,
+    "description": "<p><strong>발동 조건</strong> 바닥 타일에 압력이 가해집니다.</p>\n<hr />\n<p><strong>효과</strong> 함정이 창을 쏘아 바닥 타일 위에 있는 크리처나 물체에 타격을 합니다.</p>",
     "src": "L1"
    }
   },
-  "stealth": "<p>(숙련)</p>"
+  "stealth": "<p>(숙련)</p>",
+  "disable": "<p>바닥 타일이나 벽의 구멍에 DC 18 도둑질 판정(숙련)를 합니다.</p>"
  },
  "Gravehall Trap": {
-  "name": "무덤 홀 함정",
+  "name": "무덤 복도 함정",
   "description": "<p>산 크리처가 함정이 설치된 굴의 중간 지점을 지나면, 사령술 마법이 벽과 천장에 묻힌 시체를 일부 움직이게 합니다.</p>",
   "hpdetails": null,
   "perception": null,
@@ -1007,7 +1043,7 @@
   "routine": "<p>(1행동) 언데드의 주먹이 복도 안의 모든 크리처를 두들겨 4d6 타격 피해를 줍니다. 복도 안의 크리처는 DC 21 반사 내성을 해야 합니다.</p>\n<hr />\n<p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 절반의 피해를 입습니다.</p>\n<p><strong>실패</strong> 대상은 피해를 온전히 받고, 1라운드 동안 모든 이동 속도가 10피트 줄어듭니다(최소 5피트).</p>\n<p><strong>대실패</strong> 대상은 피해를 두 배로 받고, 1라운드 동안 @link[conditions.immobilized]{이동 불가} 상태가 됩니다.</p>"
  },
  "Bottomless Pit": {
-  "name": "무한한 구덩이",
+  "name": "바닥 없는 구덩이",
   "description": "<p>쇠 뚜껑문이 가로세로 10피트의 끝없이 깊은 구덩이를 덮고 있습니다.</p>",
   "hpdetails": null,
   "perception": null,
