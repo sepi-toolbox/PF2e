@@ -67,7 +67,7 @@ const LANGUAGES = [
   { "id": "sakvroth",    "name_ko": "삭브로스어", "old_ko": "사크리어",    "name_en": "Sakvroth", "category": "rare" },
   { "id": "osiriani",    "name_ko": "오시리안어",  "name_en": "Osiriani", "category": "rare" },
   { "id": "jotun",       "name_ko": "요툰어", "old_ko": "요티아어",    "name_en": "Jotun", "category": "rare" },
-  { "id": "kelish",      "name_ko": "켈리쉬어",    "name_en": "Kelish", "category": "rare" },
+  { "id": "kelish",      "name_ko": "켈리시어",    "name_en": "Kelish", "category": "rare" },
   { "id": "varisian",    "name_ko": "바리시아어", "old_ko": "바알간어",    "name_en": "Varisian", "category": "rare" },
   { "id": "taldane",     "name_ko": "탈다네어",    "name_en": "Taldane", "category": "rare" },
   { "id": "shoanti",     "name_ko": "쇼안티어",    "name_en": "Shoanti", "category": "rare" },

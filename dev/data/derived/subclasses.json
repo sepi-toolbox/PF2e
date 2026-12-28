@@ -710,8 +710,8 @@
    "name_ko": "폭풍",
    "name_en": "Storm",
    "flavor": "폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.",
-   "anathema": "공기를 오염시키기, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 두기. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)",
-   "desc": "<p>폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.</p>\n<p><strong>교단 기술</strong> 곡예</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.storm-born\">폭풍의 아이</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.tempest-surge\">폭풍 쇄도</span></p>\n<p><strong>금기</strong> 공기를 오염시키기, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 두기. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)</p>",
+   "anathema": "공기를 오염시킨다, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 둔다. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)",
+   "desc": "<p>폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.</p>\n<p><strong>교단 기술</strong> 곡예</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.storm-born\">폭풍의 아이</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.tempest-surge\">폭풍 쇄도</span></p>\n<p><strong>금기</strong> 공기를 오염시킨다, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 둔다. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)</p>",
    "granted_skills": [
     "acrobatics"
    ],
@@ -2525,7 +2525,7 @@
    "subclass_type": "스워시버클러의 스타일",
    "name_ko": "악동",
    "name_en": "Rascal",
-   "desc": "<p>적보다 유리해지려면 비열한 수도 거리낌 없이 씁니다. 도둑질에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.dirty-trick\">더러운 속임수</span> 일반 재주를 얻습니다. 비열한 수를 쓰면 그 행동에 브라바도 특성이 붙습니다.</p>",
+   "desc": "<p>적보다 유리해지려면 비열한 수도 거리낌 없이 씁니다. 도둑질에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.dirty-trick\">더러운 속임수</span> 일반 재주를 얻습니다. 더러운 속임수를 쓰면 그 행동에 브라바도 특성이 붙습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
