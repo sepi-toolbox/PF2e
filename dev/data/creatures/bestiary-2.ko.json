@@ -5153,7 +5153,7 @@
     "src": "spell"
    },
    "kneecapper": {
-    "name": "무릎을 부러뜨리는 자",
+    "name": "무릎 부수기",
     "description": "<p><strong>트리거</strong> 너글럽의 도달 범위 내에 있는 중형 크리처가 이동 액션으로 칸을 떠납니다</p>\n<hr />\n<p><strong>효과</strong> 너글럽은 트리거를 발동한 크리처의무릎을 강타하고 @UUID[Compendium.pf2e.conditionitems.Item.j91X7x0XSomq8d60]{Prone}으로 쓰러뜨리려고 합니다. 누글루브는 생물의 반사 DC에 대해 @Check[acrobatics] 판정을 합니다. 성공하면, 대상은 쓰러져 넘어짐 상태가 됩니다.",
     "src": "L1"
    },

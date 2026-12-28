@@ -8198,7 +8198,7 @@
   "speeds": null,
   "items": {
    "befuddling-lash": {
-    "name": "혼란의 채찍",
+    "name": "어리둥절하게 하는 채찍질",
     "description": "<p>훌드라가 꼬리로 생물에게 피해를 입히면, 혼란의 파도가 대상의 생각을 흐릿하게 만듭니다. 생물은 @Check[will|dc:19] 내성 판정에 성공하지 않으면 @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 1}(@UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{혼미 2} 대실패 시) 1분 동안.",
     "src": "L1"
    },
@@ -8213,7 +8213,7 @@
     "src": "strike"
    },
    "manipulate-luck": {
-    "name": "행운 조작",
+    "name": "운 조종",
     "description": "<p><strong>빈도</strong> 하루에 한 번</p>\n<hr />\n<p><strong>효과</strong> 훌드라는 다른 생물을 만져 그 생물의 운을 조작합니다. 생물은 @Check[will|dc:21] 내성을 시도해야 합니다. 실패하면, 훌드라는 행운을 선택하거나 불행을 선택합니다. 훌드라가 행운을 선택하면, 영향을 받은 생물은 다음 1분 동안 d20 주사위를 두 번 굴리고 더 높은 결과를 사용할 수 있습니다. 훌드라가 불운을 선택하면, 그 생물은 두 번 굴림하고 다음 d20 굴림에서 낮은 결과를 사용해야 합니다. 이것은 불행 효과입니다. 운명 조작 (좋은)}</p>\n<p>@UUID[Compendium.pf2e.bestiary-effects.Item.zzdOof9hHUf9s13H]{효과: 운명 조작 (나쁜)}</p>",
     "src": "L1"
    },
