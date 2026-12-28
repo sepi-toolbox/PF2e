@@ -243,7 +243,7 @@
  "Telekinetic Swarm Trap": {
   "name": "염동력 떼 함정",
   "description": "<p>염동력 마법이 깃든 아무 문제 없어 보이는 장식 세 개가 물건과 방의 조각들을 끌어당겨, 빙빙 도는 잔해 구름으로 만들어 방 안의 모든 크리처를 공격합니다.</p>",
-  "hpdetails": "텔레키네틱 구름당",
+  "hpdetails": "염동 구름마다",
   "perception": null,
   "languages": null,
   "speeds": null,
@@ -416,7 +416,7 @@
  "Vorpal Executioner": {
   "name": "보팔 처형자",
   "description": "<p>섬뜩하게 날카로운 톱날이 내려와 방 곳곳의 홈을 따라 복잡하게 움직이며, 안에 있는 모두의 목을 베려 합니다.</p>",
-  "hpdetails": "각 교차점마다",
+  "hpdetails": "교차점마다",
   "perception": null,
   "languages": null,
   "speeds": null,
@@ -721,7 +721,7 @@
  "Poisoned Dart Gallery": {
   "name": "독 다트 회랑",
   "description": "<p>독 다트를 쏘는 구멍이 긴 복도를 따라 셀 수 없이 늘어서 있고, 맨 끝에 숨겨진 조작판이 있습니다.</p>",
-  "hpdetails": "제어 패널을 파괴하고 함정을 무력화합니다",
+  "hpdetails": "제어판을 파괴해 함정을 무력화하려면",
   "perception": null,
   "languages": null,
   "speeds": null,
@@ -852,7 +852,7 @@
  "Lava Flume Tube": {
   "name": "용암 수로관",
   "description": "<p>돌에 새긴 수문 달린 물길 네 개로 높이 15피트의 방에 용암이 흘러듭니다. 바닥은 물러날 수 있어, 굳은 용암을 아래 방으로 떨어뜨립니다.</p>",
-  "hpdetails": "채널 게이트를 파괴하기 위해 (이것은 해당 채널이 무력화되는 것을 방지하고 함정이 재설정되는 것을 막습니다); <strong>바닥 경도</strong> 18; <strong>바닥 HP</strong> 72 (BT 36)",
+  "hpdetails": "수로 문 하나를 파괴하려면(그 수로는 무력화할 수 없게 되고 함정이 재설정되지 않습니다), 바닥 경도 18, 바닥 HP 72(BT 36)",
   "perception": null,
   "languages": null,
   "speeds": null,
@@ -957,7 +957,7 @@
   "items": {
    "powder-burst": {
     "name": "가루 폭발",
-    "description": "<p><strong>발동 조건</strong> 걸쇠가 열리거나 관이 깨집니다.</p>\n<hr />\n<p><strong>효과</strong> 관이 폭발하며 환각 가루를 30피트 원뿔로 뿌립니다. 원뿔 안의 크리처는 DC 24 의지 내성에 성공해야 하며, 실패하면 1라운드 동안 혼란 상태가 되고 1d4시간 동안 지각 판정과 정신 효과에 대한 내성에 –2 상태 페널티를 받습니다. 대실패하면 페널티가 대신 -4가 됩니다.</p>\n<p>효과: 가루 폭발</p>",
+    "description": "<p><strong>발동 조건</strong> 걸쇠가 열리거나 관이 깨집니다.</p>\n<hr />\n<p><strong>효과</strong> 관이 폭발하며 환각 가루를 30피트 원뿔로 뿌립니다. 원뿔 안의 크리처는 DC 24 의지 내성에 성공해야 하며, 실패하면 1라운드 동안 혼란 상태가 되고 1d4시간 동안 지각 판정과 정신 효과에 대한 내성에 –2 상태 페널티를 받습니다. 대실패하면 페널티가 대신 -4가 됩니다.</p>\n",
     "src": "L1"
    }
   },
@@ -1019,6 +1019,11 @@
    "spear": {
     "name": "창",
     "description": "<p>긴 자루 끝에 쇠촉이 달린 무기로, 한 손으로 쥐고 근접 무기로 쓰거나 던질 수 있습니다.</p>",
+    "src": "L1"
+   },
+   "spear~0KrOaCLFSEcIdcej": {
+    "name": "창",
+    "description": "<p><strong>발동 조건</strong> 바닥 타일에 압력이 가해집니다.</p>\n<hr />\n<p><strong>효과</strong> 함정이 창을 쏘아 바닥 타일 위에 있는 크리처나 물체에 타격을 합니다.</p>",
     "src": "L1"
    }
   },

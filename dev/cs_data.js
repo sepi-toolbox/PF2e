@@ -28,7 +28,7 @@ const VISION_DEFS = [
   { "id": "none",                "name_ko": "없음",        "name_en": "",                    "rank": 0, "desc": "" },
   { "id": "low-light",           "name_ko": "저조도 시야",   "name_en": "Low-Light Vision",    "rank": 1, "desc": "어두운 빛 속에서도 밝은 빛에서처럼 볼 수 있어, 어두운 빛으로 인한 가려짐(은폐) 상태를 무시합니다." },
   { "id": "darkvision",          "name_ko": "암시야",      "name_en": "Darkvision",          "rank": 2, "desc": "어둠과 어두운 빛 속에서도 밝은 빛에서처럼 잘 볼 수 있지만, 어둠 속에서 보는 모든 것은 흑백으로만 보입니다. 마법적 어둠 속의 일부 대상은 여전히 가려져 보일 수 있습니다." },
-  { "id": "greater-darkvision",  "name_ko": "상위 암시야", "name_en": "Greater Darkvision",  "rank": 3, "desc": "암시야와 같지만, 마법으로 만들어진 어둠조차 꿰뚫어 볼 수 있습니다. 마법적 어둠 속에서도 대상이 가려지지 않습니다." }
+  { "id": "greater-darkvision",  "name_ko": "상급 암시야", "name_en": "Greater Darkvision",  "rank": 3, "desc": "암시야와 같지만, 마법으로 만들어진 어둠조차 꿰뚫어 볼 수 있습니다. 마법적 어둠 속에서도 대상이 가려지지 않습니다." }
 ];
 // 코드 호환을 위한 매핑 (VISION_DEFS에서 자동 빌드)
 const VISION_TYPES = VISION_DEFS.map(v => v.id);
@@ -2478,7 +2478,7 @@ const TRAIT_DB = [
   },
   {
     "id": "reflection",
-    "name_ko": "리플렉션",
+    "name_ko": "반영",
     "name_en": "reflection",
     "type": "mechanic",
     "desc": "이 특성이 있는 크리처는 리플렉션 다재다능한 유산을 지닙니다. 리플렉션은 복제, 차원 복사 같은 방식으로 살아 있는 사람을 본뜬 존재입니다. 이 특성이 있는 능력은 리플렉션만 쓰거나 고를 수 있습니다."

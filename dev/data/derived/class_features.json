@@ -8441,7 +8441,7 @@
    "slug": "major-curse",
    "class": "oracle",
    "name_en": "Major Curse",
-   "name_ko": "깊어진 저주",
+   "name_ko": "대저주",
    "level": 11,
    "desc": "<p>몸을 뒤흔드는 상충하는 힘을 더 잘 견디게 되었습니다. @link[conditions.cursebound] 상태의 최대 수치가 2에서 3으로 늘어납니다.</p>",
    "is_subclass": "",

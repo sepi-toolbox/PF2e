@@ -19,6 +19,8 @@
   // 시스템 통합 용어 사전(PF2e-KR lang 기반): skill/sense/condition/ability/save/trait slug→한글.
   // tools/rebase/build_glossary.mjs 로 생성. 미로드 시 slug 폴백(graceful).
   let _gloss = { skill: {}, sense: {}, condition: {}, ability: {}, save: {}, trait: {}, attackEffect: {} };
+  let _locDesc = {};                      // @Localize 키→한글 공통 능력 설명(derived/localize.ko.json)
+  let _spMeta = {};                       // 주문 시전·거리·대상·지속 영문값→한글(_spell_meta.ko.json)
   let _traitDesc = {};                     // PascalKey→한글 특성 설명(_trait_desc.ko.json). 칩 클릭 팝오버용.
   const RARITY_KO = { uncommon: '고급', rare: '희귀', unique: '고유', common: '일반' };
   function _g(cat, slug) { const m = _gloss[cat]; const v = m && m[slug]; return v != null ? v : slug; }
@@ -59,7 +61,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.495';
+  const _IIMG_VER = '0.496';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',
@@ -185,6 +187,14 @@
       else { try { td = JSON.parse(require('fs').readFileSync(`${dir}_trait_desc.ko.json`, 'utf8')); } catch (e) {} }
       if (td) _traitDesc = td;
     } catch (e) { console.warn('[MonsterDB] 특성 설명 로드 실패:', e && e.message); }
+    // 공통 능력 설명·주문 표기 사전 1회 로드(실패하면 설명 생략·영문값)
+    try {
+      const ld = async (u) => useFetch ? fetch(`${u}?v=${_IIMG_VER}`).then(r => r.ok ? r.json() : null).catch(() => null)
+        : (() => { try { return JSON.parse(require('fs').readFileSync(u, 'utf8')); } catch (e) { return null; } })();
+      const [lo, sm] = await Promise.all([ld(`${dir.replace(/creatures\/?$/, '')}derived/localize.ko.json`), ld(`${dir}_spell_meta.ko.json`)]);
+      if (lo) _locDesc = lo;
+      if (sm) _spMeta = sm;
+    } catch (e) { console.warn('[MonsterDB] 공통 설명 로드 실패:', e && e.message); }
     // 크리처 토큰 아이콘 맵 1회 로드(실패해도 아이콘만 생략)
     try {
       const base = dir.replace(/creatures\/?$/, '');          // 'data/creatures/' → 'data/'
@@ -372,6 +382,9 @@
   function resolveFoundryRefs(html){
     if(!html) return '';
     let s = String(html);
+    // 공통 능력(잡기·정신감응 등) 설명을 사전에서 채운다
+    s = s.replace(/<p>\s*@Localize\[([^\]]+)\]\s*<\/p>/g, (m,k)=> _locDesc[k]!=null?String(_locDesc[k]):'')
+         .replace(/@Localize\[([^\]]+)\]/g, (m,k)=> _locDesc[k]!=null?String(_locDesc[k]):'');
     // FVTT 전용 '효과 부여'·저널 링크·@Embed 문단 제거(패스포지에 해당 기능 없음 → 죽은 텍스트)
     s = s.replace(/(<hr\s*\/?>\s*)?<p>(?:\s*@UUID\[Compendium\.pf2e\.(?:[a-z-]*-effects\.Item|journals\.JournalEntry)[^\]]*\](?:\{[^}]*\})?\s*[,;·]?)+\s*<\/p>\s*/g, '');
     s = s.replace(/(<hr\s*\/?>\s*)?<p>\s*@Embed\[[^\]]+\](?:\{[^}]*\})?\s*<\/p>\s*/g, '');
@@ -408,20 +421,21 @@
     return ch?`<span class="action-glyph">${ch}</span>`:'';
   }
   // 주문 메타 한 줄(시전/사거리/영역/대상/지속/방어) — 플레이어 시트 주문 상세와 동형. 값 있는 항목만.
-  const _AREA_KO={emanation:'발산',burst:'폭발',cone:'원뿔',line:'직선',square:'사각',cube:'정육면체',aura:'오라'};
+  const _AREA_KO={emanation:'발산',burst:'폭발',cone:'원뿔',line:'직선',square:'사각',cube:'정육면체',cylinder:'원기둥',aura:'오라'};
   function _spellMetaLine(sp){
-    const m=[];
-    if(sp.time){ const ch=_glyph(sp.time); m.push(`<b>시전</b> ${ch?`<span class="action-glyph">${ch}</span>`:_esc(sp.time)}`); }
-    if(sp.range) m.push(`<b>사거리</b> ${_esc(sp.range)}`);
+    const m=[], ko=(n,v)=>(_spMeta[n]&&_spMeta[n][v])||v;
+    if(sp.time){ const ch=_glyph(sp.time); m.push(`<b>시전</b> ${ch?`<span class="action-glyph">${ch}</span>`:_esc(ko('time',sp.time))}`); }
+    if(sp.range) m.push(`<b>사거리</b> ${_esc(ko('range',sp.range))}`);
     if(sp.area && sp.area.value!=null) m.push(`<b>영역</b> ${_esc(String(sp.area.value))}피트 ${_esc(_AREA_KO[sp.area.type]||sp.area.type||'')}`);
-    if(sp.target) m.push(`<b>대상</b> ${_esc(sp.target)}`);
-    if(sp.duration) m.push(`<b>지속</b> ${_esc(sp.duration)}`);
+    if(sp.target) m.push(`<b>대상</b> ${_esc(ko('target',sp.target))}`);
+    if(sp.duration) m.push(`<b>지속</b> ${_esc(ko('duration',sp.duration))}`);
     if(sp.defense && sp.defense.save && sp.defense.save.statistic) m.push(`<b>방어</b> ${sp.defense.save.basic?'기본 ':''}${_esc(_g('save',sp.defense.save.statistic))}`);
     return m.length?`<div class="mon-spell-meta">${m.join(' · ')}</div>`:'';
   }
   // 면역/저항/약점 enum 한글화 (피해형 → 상태이상 → 특성 → slug)
   function _resName(slug){
     if(DMG_KO[slug]!==undefined && DMG_KO[slug]) return DMG_KO[slug];
+    if(_spMeta.iwr && _spMeta.iwr[slug]) return _spMeta.iwr[slug];
     if(_gloss.condition[slug]) return _gloss.condition[slug];
     return _g('trait',slug);
   }
@@ -433,7 +447,7 @@
     const imm=(sys.attributes?.immunities||[]).map(x=>_resName(x.type));
     const res=(sys.attributes?.resistances||[]).map(x=>`${_resName(x.type)}${x.value!=null?' '+x.value:''}`);
     const wk=(sys.attributes?.weaknesses||[]).map(x=>`${_resName(x.type)}${x.value!=null?' '+x.value:''}`);
-    const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴파기 '};
+    const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴파기 ','Air Walk':'공중 걷기 '};
     const sign=n=>`${n>=0?'+':''}${n}`;
     const _ico = creatureIcon(c);
 
@@ -483,14 +497,14 @@
     if(v.skills.length) h+=`<div class="mon-skills">${v.skills.map(s=>{const ko=_g('skill',s.key);return `<span class="mon-skill">${_esc(ko)} <b>${sign(s.mod)}</b></span>`;}).join('')}</div>`;
 
     // 라이더 효과 한글화 준비
-    const _abMap={}; (v.abilitiesList||[]).forEach(a=>{ if(a.slug) _abMap[a.slug]=a.name.ko; });
+    const _abMap={}; (c.items||[]).forEach(i=>{ const k=_koItem(e,i); if(i.slug&&k&&k.name) _abMap[i.slug]=_abMap[i.slug.replace(/-s-/g,'s-')]=k.name; }); (v.abilitiesList||[]).forEach(a=>{ if(a.slug) _abMap[a.slug]=a.name.ko; });
     const _effKo=s=> _abMap[s] || _gloss.attackEffect[s] || _gloss.condition[s] || _g('trait',s);
 
     // ── 공격(타격) 카드 ──
     if(v.strikes.length){
       h+=`<div class="mon-sec"><div class="mon-sec-hd">공격</div>`;
       for(const st of v.strikes){
-        const dmg=st.damage.map(d=>`${d.formula} ${DMG_KO[d.type]!==undefined&&DMG_KO[d.type]?DMG_KO[d.type]:d.type}`).join(' + ');
+        const dmg=st.damage.map(d=>`${d.formula} ${DMG_KO[d.type]!==undefined&&DMG_KO[d.type]?DMG_KO[d.type]:(d.type==='untyped'?'피해':d.type)}`).join(' + ');
         const eff=(st.effects||[]).map(s=>_esc(_effKo(s)));
         const lbl=_esc(st.name.ko);
         h+=`<div class="mon-strike">`;
