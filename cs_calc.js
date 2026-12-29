@@ -99,7 +99,7 @@ function syncAllProfRanks() {
   if (typeof SKILLS !== 'undefined') {
     SKILLS.forEach(sk => syncProfRankBadge('rank-sk-'+sk.id, 'sk-prof-'+sk.id));
   }
-  // 무기/방어구 숙련 요약
+  // 무기/갑옷 숙련 요약
   updateWeaponProfSummary();
   updateArmorProfSummary();
   if (typeof syncSheetTools === 'function') syncSheetTools();
@@ -432,7 +432,16 @@ function _findInDb(db, key, fields) {
 
 // 주문 카탈로그 = FVTT 단일 소스(PF2eSpell). 미로드 시 빈 목록(로딩 게이트가 커버).
 function _allSpells() {
-  return (typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready()) ? PF2eSpell.spellList() : [];
+  if (!(typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready())) return [];
+  // 섬기는 신격이 내리는 주문은 그 책이 닫혀 있어도 고를 수 있다
+  const list = PF2eSpell.spellList(), granted = deitySpellSlugSet();
+  if (granted.size) { const have = new Set(list.map(s => s.id)); for (const slug of granted) { if (have.has(slug)) continue; const s = getSpell(slug); if (s) list.push(s); } }
+  return list;
+}
+// 섬기는 신격의 선호 무기(책이 닫혀 있어도 장비 목록에 넣는다)
+function deityWeaponSlug() {
+  const d = state.deity && typeof _getDeity === 'function' ? _getDeity(state.deity) : null;
+  return (d && d.weapon) || '';
 }
 function getSpell(key) {
   return (typeof PF2eSpell !== 'undefined' && PF2eSpell.ready && PF2eSpell.ready()) ? PF2eSpell.getSpellLegacy(key) : null;
@@ -520,7 +529,7 @@ function getTrait(key) {
 // LANGUAGES v526~ array 형식. id/name_ko/name_en 매칭
 function getLanguage(key) {
   if (typeof LANGUAGES === 'undefined' || !key) return null;
-  return _findInDb(LANGUAGES, key, ['id','name_ko','name_en']);
+  return _findInDb(LANGUAGES, key, ['id','name_ko','name_en','old_ko']);
 }
 
 // 사용자 텍스트(prereq 등)가 DB 객체의 name_ko/name_en/id 중 하나와 일치하는지
@@ -677,7 +686,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.422').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.499').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -1265,7 +1274,7 @@ function _infoResolveItem(type, name) {
   if (item && brokenEquip) {
     item = {...item}; // 원본 보존을 위해 복사
     item.name_ko = '파손된 ' + item.name_ko;
-    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 -2 페널티.';
+    if (item.damage) item.summary = (item.summary||'') + '<br><br><strong style="color:var(--red-light);"><pf-icon name=alert></pf-icon> 파손:</strong> 명중 굴림 –2 페널티.';
     if (item.ac_bonus !== undefined) {
       const original = item.ac_bonus;
       item.ac_bonus = Math.floor(original / 2);
@@ -1369,7 +1378,7 @@ function infoCardHtml(item, type, showHeading) {
     metaBlock += _spellMetaHtml(item);   // 공용 주문 메타 블록(9필드 정본 — 구 6필드 subset 통일)
     desc = _stripSpellMetaFromDesc(desc);
   } else {
-    // 장비(무기/방어구/방패/장비/룬): 특성 + 수치 메타
+    // 장비(무기/갑옷/방패/장비/룬): 특성 + 수치 메타
     const tr = item.traits || [];
     if (tr.length) metaBlock += `<div style="margin-bottom:6px;">${tr.map(_tt).join('')}</div>`;
     let ml = '';
@@ -1377,7 +1386,7 @@ function infoCardHtml(item, type, showHeading) {
     if (item.damage !== undefined || item.group !== undefined) {            // 무기
       addm('피해', item.damage); addm('무기군', item.group); addm('분류', item.category);
       addm('손', item.hands); addm('사거리', item.range ? item.range + ' ft.' : ''); addm('재장전', item.reload);
-    } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 방어구
+    } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 갑옷
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('민첩 상한', item.dex_cap !== undefined ? '+' + item.dex_cap : '');
       addm('판정 페널티', item.check_penalty); addm('이동 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
     } else if (item.hardness !== undefined || item.bt !== undefined) {       // 방패
@@ -1402,7 +1411,7 @@ function showInfo(type, name) {
   if (!name) return;
   const item = _infoResolveItem(type, name);
 
-  const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'방어구 정보', shield:'방패 정보', gear:'장비 정보'};
+  const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'갑옷 정보', shield:'방패 정보', gear:'장비 정보'};
   document.getElementById('modal-overlay').classList.remove('hidden');
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
@@ -2410,14 +2419,14 @@ function _syncCoreInnateSpells() {
   if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
   const cur = state.spells.innate || (state.spells.innate = []);
   const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
-  const usesKo = u => { if (u === 'at-will') return '자유'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
+  const usesKo = u => { if (u === 'at-will') return '자유'; if (u === '1/hour') return '1시간에 1회'; if (u === '1/10min') return '10분에 1회'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
   const keyOf = g => g.source + '>' + g.slug;
   const want = new Map(S.grantedInnate.map(g => [keyOf(g), g]));
   let changed = false;
   for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(x._core + '>' + x.id)) { cur.splice(i, 1); changed = true; if (state.innateSpellsUsed) state.innateSpellsUsed = {}; } }
   const have = new Set(cur.filter(x => x._core).map(x => x._core + '>' + x.id));
   for (const [k, g] of want) {
-    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
+    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either === 'many' ? ' (이 가운데 하나)' : g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
     if (have.has(k)) { const x = cur.find(y => y._core === g.source && y.id === g.slug); if (x && (x.uses !== rec.uses || x.tradition !== rec.tradition || x.rank !== rec.rank || x._source !== rec._source)) { Object.assign(x, rec); changed = true; } continue; }
     cur.push(rec); changed = true;
   }
@@ -2467,7 +2476,7 @@ function _recalcAllBody() {
   _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
   if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
-  // 주문 탭 렌더링 (선천적 주문 포함)
+  // 주문 탭 렌더링 (선천 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();
   // 행동 탭이 활성화된 경우에만 재렌더
   if (document.getElementById('panel-actions')?.classList.contains('active')) renderActions();
@@ -2745,7 +2754,7 @@ function _resolveResistFormula(f, lv, halfLv) {
   return 0;
 }
 
-// 저항 = 출처 기반 재파생(recalc마다). 출처 = 유산 + 착용 방어구 속성 룬(에너지 저항 등).
+// 저항 = 출처 기반 재파생(recalc마다). 출처 = 유산 + 착용 갑옷 속성 룬(에너지 저항 등).
 // PF2e: 같은 피해 유형은 합산하지 않고 최댓값만 적용.
 function renderResistances() {
   const wrap = document.getElementById('resistances-display');
@@ -2768,14 +2777,14 @@ function renderResistances() {
     _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
     _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
   }
-  // 착용(_equipped) 방어구에 부착된 속성 룬의 저항 — 출처 기반, 방어구/룬 제거 시 자동 소멸
+  // 착용(_equipped) 갑옷에 부착된 속성 룬의 저항 — 출처 기반, 갑옷/룬 제거 시 자동 소멸
   if (typeof _getAttachedRunes === 'function' && Array.isArray(state.equip)) {
     state.equip.forEach((e, i) => {
       if (e._type !== 'armor' || !e._equipped) return;
       _getAttachedRunes(i).forEach(rune => {
         const res = rune._runeData && rune._runeData.resist;
         const val = res ? _resolveResistFormula(res.value, lv, halfLv) : 0;
-        if (res && res.type && val > 0) collected.push({ type: res.type, value: val, source: rune.name || '방어구 룬' });
+        if (res && res.type && val > 0) collected.push({ type: res.type, value: val, source: rune.name || '갑옷 룬' });
       });
     });
   }

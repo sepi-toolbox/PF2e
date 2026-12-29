@@ -35,16 +35,68 @@
   }
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
   function _openBooks(a, list) { for (const t of (Array.isArray(list) ? list : [])) if (typeof t === 'string' && t && !a.books.has(t)) a.extra.add(t); return a; }
-  function _ensureAllowedSync() { if (_allowed) return _allowed; _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed; }
-  async function loadAllowed() { if (_allowed) return _allowed; const [j, open] = await Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.422`), (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => []) : []]); if (!_allowed) _allowed = _openBooks(_prepAllowed(j), open); return _allowed; }
+  function _ensureAllowedSync() {
+    if (_allowed) return _allowed;
+    if (isNode) _setWorld(_readJSON(`${_dataRoot}/derived/world_dnd.json`), process.env.PF_WORLD === 'dnd');
+    _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed;
+  }
+  let _allowedP = null;
+  function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
+    if (_allowed) return Promise.resolve(_allowed);
+    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.499`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.499`).catch(() => null),
+      (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
+        set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
+        return (_allowed = _openBooks(_prepAllowed(j), set.open)); }).catch(e => { _allowedP = null; throw e; });
+    return _allowedP;
+  }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.422`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.499`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
+  // ---- 디앤디 모드(세션별, GM 로비): 규칙·수치는 그대로 두고 이름·서술만 포가튼 렐름으로 보여 준다 ----
+  //   자료 = data/derived/world_dnd.json(생성: tools/derive/build_world_dnd.mjs). 원본 자료와 저장된 캐릭터는 바뀌지 않는다.
+  //   자료는 늘 읽어 둔다: 모드를 꺼도 디앤디 신격을 고른 캐릭터가 그대로 있어야 한다(닫힌 책과 같은 취급).
+  let _world = null, _worldOn = false, _worldRe = null, _worldNameRe = null;
+  const _JOSA = '이라면|라면|이라는|라는|이라고|라고|으로|로|이나|나|이며|며|이|가|을|를|은|는|과|와';
+  function _setWorld(j, on) {
+    _world = j || null; _worldOn = !!(on && _world); if (!_worldOn) return;
+    const re = keys => new RegExp('(?<![가-힣])(' + keys.slice().sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(</span>)?(?:(' + _JOSA + ')(?=(?:의|는|도|만|부터)?(?![가-힣]))|(?=$|[^가-힣]|(?:의|이|가|을|를|은|는|과|와|에|에서|에게|로|으로|도|만|나|이나|들|처럼|같은|보다|까지|부터|일|였|이었|이란|란|조차)))', 'g');
+    _worldRe = re(Object.keys(_world.words)); _worldNameRe = re(_world.names);
+    if (typeof LANGUAGES !== 'undefined') for (const l of LANGUAGES) { const n = _world.languages[l.id]; if (n && n !== l.name_ko) { l.old_ko = l.name_ko; l.name_ko = n; } }
+    if (typeof TRAIT_DB !== 'undefined') for (const t of TRAIT_DB) { t.name_ko = worldName(t.name_ko); if (t.desc) t.desc = worldText(t.desc); }
+  }
+  function _swap(s, re) { return !_worldOn || typeof s !== 'string' ? s : s.replace(re, (m, k, tag, jp) => { const v = _world.words[k]; return v + (tag || '') + (jp ? _josaFor(v, jp) : ''); }); }
+  function worldText(s) { return _swap(s, _worldRe); }
+  function worldName(s) { return _swap(s, _worldNameRe); }
+  function worldRows(o) { if (!_worldOn || !o || typeof o !== 'object') return o; for (const k in o) { if (typeof o[k] === 'string') { if (/[가-힣]/.test(o[k]) && !/^(id|slug)$/.test(k)) o[k] = worldText(o[k]); } else worldRows(o[k]); } return o; }
+  function worldLang(slug) { return (_worldOn && _world.languages[slug]) || null; }
+  function world() { return _worldOn ? 'dnd' : ''; }
+  // 디앤디 신격 = 짝이 되는 신격의 문서를 베끼고 이름·서술만 바꾼 것
+  function _worldDocs(cat, raw) {
+    if (cat !== 'deities' || !_world) return raw;
+    const m = new Map(raw.map(d => [_slugOf(d), d]));
+    return raw.concat(_world.deities.map(w => { const s = m.get(w.source); return s && Object.assign({}, s, { _id: w.id, name: w.name_en, name_en: w.name_en, name_ko: w.name_ko, _desc_ko: w.desc, _desc_en: `<p><strong>Title</strong> ${w.title}</p>`, img: 'systems/pf2e/icons/default-icons/deity.svg', _world: 'dnd', system: Object.assign({}, s.system, { slug: w.id }) }); }).filter(Boolean));
+  }
+  function _worldHides(cat, d) {
+    if (d._world) return !_worldOn;
+    if (!_worldOn) return false;
+    if (cat === 'deities') return true;
+    const s = d.system || {}, h = _world.hide;
+    if (cat === 'ancestries') return h.includes(s.slug);
+    if (cat === 'heritages') return !!(s.ancestry && h.includes(s.ancestry.slug));
+    if (cat === 'feats') return ((s.traits && s.traits.value) || []).some(t => h.includes(t));
+    return false;
+  }
+  function _josaFor(name, p) {
+    const c = String(name).replace(/<[^>]*>/g, '').trim().slice(-1).charCodeAt(0); if (!(c >= 0xAC00 && c <= 0xD7A3)) return p;
+    const jong = (c - 0xAC00) % 28, P = [['이', '가'], ['을', '를'], ['은', '는'], ['과', '와'], ['이나', '나'], ['이며', '며'], ['이라면', '라면'], ['이라는', '라는'], ['이라고', '라고']].find(x => x.includes(p));
+    if (P) return jong ? P[0] : P[1];
+    return p === '으로' || p === '로' ? (jong && jong !== 8 ? '으로' : '로') : p;
+  }
   function _pubOf(d) {
     const s = d.system || {}; const p = s.publication || {};
     let t = p.title;
@@ -52,6 +104,8 @@
     return t || '';
   }
   function _isAllowedDoc(cat, d) {
+    if (_worldHides(cat, d)) return false;
+    if (d._world) return true;
     const a = _allowed; if (!a || !a.enabled) return true;         // 미로드/비활성 = 전부 허용(안전 폴백)
     if (a.books.has(_pubOf(d)) || a.extra.has(_pubOf(d))) return true;
     const r = a.rescue[cat];
@@ -81,8 +135,9 @@
   //   과거 어댑터(equip/feat/spell/action/anc)마다 개별 fetch(5회 중복) + 동일한 _traitKo를 각자 정의했음.
   //   → PF 단일 로더+캐시로 통합(fetch 1회). traitKo도 단일 소스. 각 어댑터는 이 API로 위임.
   let _glossary = null;
-  function _ensureGlossarySync() { if (_glossary) return _glossary; if (isNode) _glossary = _readJSON(`${STORE_DIR}/_glossary.json`) || { traits: {} }; return _glossary || { traits: {} }; }
-  async function loadGlossary() { if (!_rules && !isNode) loadRules(); if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); _glossary = (await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }; return _glossary; }
+  function _ensureGlossarySync() { if (_glossary) return _glossary; if (isNode) _glossary = _worldTraits(_readJSON(`${STORE_DIR}/_glossary.json`) || { traits: {} }); return _glossary || { traits: {} }; }
+  function _worldTraits(g) { if (_worldOn && g && g.traits) for (const k in g.traits) g.traits[k] = worldName(g.traits[k]); return g; }
+  async function loadGlossary() { if (!_rules && !isNode) loadRules(); if (_glossary) return _glossary; if (isNode) return _ensureGlossarySync(); await loadAllowed(); _glossary = _worldTraits((await _fetchJSON(`${STORE_DIR}/_glossary.json`)) || { traits: {} }); return _glossary; }
   // 규칙 퀵레퍼런스 사전(data/derived/rules_glossary.json) — 설명문의 규칙 용어 링크(data-rule)와 툴팁이 쓴다
   let _rules = null, _rulesRe = null;
   function _setRules(j) {
@@ -121,7 +176,7 @@
     if (_index[cat]) return _index[cat];
     _ensureAllowedSync();
     // 단일 소스: data/store/{cat}.json (materialized — name_ko/_desc_ko 및 기계데이터 baked).
-    const rawAll = _readJSON(`${STORE_DIR}/${cat}.json`) || [];
+    const rawAll = _worldDocs(cat, _readJSON(`${STORE_DIR}/${cat}.json`) || []);
     const store = _filterAllowed(cat, rawAll);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
     _buildRef(cat, rawAll, store);
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = {};
@@ -152,6 +207,7 @@
         }
       }
     } else rawAll = (await _fetchJSON(path)) || [];
+    rawAll = _worldDocs(cat, rawAll);
     const store = _filterAllowed(cat, rawAll);
     if (cat === 'equipment' && !store.length) throw new Error('장비 목록을 구성할 수 없습니다.');
     _buildRef(cat, rawAll, store);
@@ -175,12 +231,13 @@
 
   // 참조 전용 색인: 정본 필터가 걸러 낸 문서. 고를 수 있는 목록(all/get)에는 안 나오지만,
   // 클래스·재주가 가리키는 항목(예: 여러 클래스가 함께 쓰는 「지각 전문가」, 출처 표기는 다른 책)은 따라와야 한다.
+  const _NAMED = new Set(['ancestries', 'heritages', 'feats']);   // 디앤디 모드에서 이름도 바꾸는 카테고리(모두 id로 저장된다)
   const _ref = {};         // cat → Map(slug|_id → doc)
   function _buildRef(cat, rawAll, kept) {
     const m = new Map();
     if (rawAll.length !== kept.length) {
       const keep = new Set(kept);
-      for (const d of rawAll) { if (keep.has(d)) continue; if (d.name_en == null) d.name_en = d.name; if (d.name_ko == null) d.name_ko = d.name; const slug = _slugOf(d); if (!m.has(slug)) m.set(slug, d); m.set(d._id, d); }
+      for (const d of rawAll) { if (keep.has(d)) continue; if (d.name_en == null) d.name_en = d.name; if (d.name_ko == null) d.name_ko = d.name; if (_worldOn && _NAMED.has(cat)) d.name_ko = worldName(d.name_ko); const slug = _slugOf(d); if (!m.has(slug)) m.set(slug, d); m.set(d._id, d); }
     }
     _ref[cat] = m;
   }
@@ -193,6 +250,17 @@
 
   // 닫힌 책의 항목. 고르는 목록에는 안 나오지만, 책이 열려 있을 때 이미 고른 캐릭터는 닫힌 뒤에도 그대로 써야 한다.
   //   key = slug | _id | 영어 이름 | 「한글 (English)」 | 하나뿐인 한글 이름
+  // 책이 다시 나오며 영어 이름이 바뀐 항목: 옛 영어 이름(또는 「한글 (옛 영어)」)으로 저장돼 있으면 slug 로 바꿔 준다.
+  const _oldEn = {};
+  function alias(cat, key) {
+    if (typeof key !== 'string' || !key) return key;
+    let m = _oldEn[cat]; const n = all(cat).length;
+    if (!m || m.n !== n) { m = _oldEn[cat] = { n, by: new Map() }; for (const d of whole(cat)) for (const o of d.old_en || []) m.by.set(o.toLowerCase(), _slugOf(d)); }
+    if (!m.by.size) return key;
+    const lc = key.toLowerCase(); if (m.by.has(lc)) return m.by.get(lc);
+    if (lc.charAt(lc.length - 1) === ')') for (const [o, s] of m.by) if (lc.endsWith(' (' + o + ')')) return s;
+    return key;
+  }
   const _closedNames = {};
   function closed(cat, key) {
     const m = _ref[cat]; if (!m || !m.size || !key) return null;
@@ -215,6 +283,7 @@
       // store 문서는 materialize 시 name_ko/name_en/_desc_ko/_desc_en가 이미 baked됨(base⊕overlay⊕file-override 해소).
       if (d.name_en == null) d.name_en = d.name;
       if (d.name_ko == null) d.name_ko = d.name;
+      if (_worldOn && _NAMED.has(cat)) d.name_ko = worldName(d.name_ko);
       // L4 클라우드 override(DataManager 라이브 편집)만 store 위에 적용. base/overlay/file-override는 store에 흡수됨.
       _applyOverride(d, ovr[slug]);
       m.set(slug, d);
@@ -262,7 +331,16 @@
   const _SAVE_KO = { fortitude: '인내', reflex: '반사', will: '의지' };
   const _SKILL_KO = { acrobatics: '곡예', arcana: '주문학', athletics: '운동', crafting: '제작', deception: '기만', diplomacy: '외교', intimidation: '위협', medicine: '의학', nature: '자연학', occultism: '오컬티즘', performance: '공연', religion: '종교학', society: '사회', stealth: '은신', survival: '생존', thievery: '도둑질' };
   const _CHECK_KO = Object.assign({ perception: '지각', flat: '플랫', spell: '주문' }, _SAVE_KO, _SKILL_KO);
-  function _checkTypeKo(t) { if (_CHECK_KO[t]) return _CHECK_KO[t]; const m = /^(.*)-lore$/.exec(t); if (m) return m[1].replace(/-/g, ' ') + ' 지식'; return t; }
+  // 왕국·부대전 판정과 지식 기술 이름
+  Object.assign(_CHECK_KO, { agriculture: '농업', arts: '예술', boating: '보트', defense: '방어', engineering: '공학', exploration: '탐험', folklore: '민속', industry: '산업', intrigue: '음모', magic: '마법', politics: '정치', scholarship: '학문', statecraft: '국가 경영', trade: '무역', warfare: '전쟁', wilderness: '야생', morale: '사기', maneuver: '기동', scouting: '정찰' });
+  const _LORE_KO = { engineering: '공학', warfare: '전쟁', sailing: '항해', astronomy: '천문학', esoteric: '에소테리카', 'pathfinder-society': '패스파인더 협회', demon: '데몬', scouting: '정찰', cooking: '요리', ocean: '바다', architecture: '건축', jungle: '정글', river: '강', astrology: '점성술', weather: '날씨', mountain: '산', explosives: '폭발물', explosive: '폭발물', mzali: '므잘리', andoran: '안도란', guild: '길드', mathematics: '수학', farming: '농사', underworld: '암흑가', driving: '운전', fireworks: '불꽃놀이', dwarven: '드워프', legal: '법률', games: '놀이', thassilon: '타실론', herbalism: '약초학', mining: '채광' };
+  function _checkTypeKo(t) { if (_CHECK_KO[t]) return _CHECK_KO[t]; if (t === 'lore') return '지식'; const m = /^(.*)-lore$/.exec(t); if (m) return (_LORE_KO[m[1]] || m[1].replace(/-/g, ' ')) + ' 지식'; return t; }
+  // 매크로 첫 토막이 판정 이름이면 그 이름(왕국 기술·지식), 아니면 ''
+  function _checkHead(body) { const t = (/^\s*([a-z][a-z-]*)/.exec(body) || [])[1] || ''; return _CHECK_KO[t] || t === 'lore' || /-lore$/.test(t) ? t : ''; }
+  // @Damage 본문에서 |options·traits·name 꼬리를 뗀다(괄호 밖 첫 | 부터)
+  function _dmgBody(b) { let d = 0; for (let i = 0; i < b.length; i++) { const c = b[i]; if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === '|' && d === 0) return b.slice(0, i); } return b; }
+  // 회복 식 뒤에 '회복'이 이어지면 겹치지 않게 유형을 뗀다
+  function _healDup(txt, str, end) { return /^\s*(?:만큼\s*)?(?:더\s*)?회복/.test(str.slice(end)) ? txt.replace(/ 회복$/, '') : txt; }
   // @Check 렌더용: 내성='X 내성', 그 외(단순/지각/기술/지식)='X 판정'. 자연스러운 한글 표기.
   const _SAVE_TYPES = new Set(['fortitude', 'reflex', 'will']);
   function _checkPhrase(t) { const ko = _checkTypeKo(t); if (!t || t === 'spell') return ko; return ko + (_SAVE_TYPES.has(t) ? ' 내성' : ' 판정'); }
@@ -290,20 +368,21 @@
       return `<span class="ref-link">${_escDesc(name)}${extra ? ` (${extra})` : ''}</span>`;
     });
     // 인라인 굴림 매크로 [[/r 2d6[fire]]]{라벨} / [[/gmr …]] / [[/br …]] → 라벨, 없으면 주사위식+피해유형 한글
-    s = s.replace(/\[\[\/[a-z]+\s+((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label) => {
+    s = s.replace(/\[\[\/[a-z]+\s+((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label, off, str) => {
       if (label) return `<span class="ref-roll">${_escDesc(label)}</span>`;
-      let f = body.replace(/#[^\s\]]*/g, '').replace(/\{([^}]*)\}/g, '$1');
+      let f = body.replace(/#.*$/, '').replace(/\{([^}]*)\}/g, '$1');
       f = f.replace(/\[([a-z, -]+)\]/g, (mm, tys) => ' ' + tys.split(',').map(t => _DMG_KO[t.trim()] !== undefined ? _DMG_KO[t.trim()] : t.trim()).filter(Boolean).join(' '));
-      return `<span class="ref-roll">${_escDesc(f.replace(/\s+/g, ' ').trim())}</span>`;
+      return `<span class="ref-roll">${_escDesc(_healDup(f.replace(/ 회복 활력$| 활력 회복$/, ' 회복').replace(/\s+/g, ' ').trim(), str, off + m.length))}</span>`;
     });
     // 잔여 [[…]]{라벨} 폴백
     s = s.replace(/\[\[((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label) => `<span class="ref-roll">${_escDesc(label || body.replace(/^\s*\/[a-z]+\s*/i, '').replace(/#.*$/, '').trim())}</span>`);
-    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](\{[^}]*\})?/g, (m, body, lb) => {
+    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](\{[^}]*\})?/g, (m, body, lb, off, str) => {
+      body = _dmgBody(body);
       if (/@/.test(body)) { // 수식형: 라벨이 있으면 라벨이 정본 표기, 없으면 수식을 한글로 푼다
         if (lb && lb.length > 2) return `<span class="ref-dmg">${_escDesc(lb.slice(1, -1))}</span>`;
-        const fparts = _splitTop(body.replace(/\|[^\[\]()]*$/, '')).map(p => {
+        const fparts = _splitTop(body).map(p => {
           const mm = p.match(/^(.*?)(?:\[([^\]]+)\])?$/); const types = (mm[2] || '').split(',').map(t => t.trim()).filter(Boolean);
-          const persistent = types.includes('persistent'); const dts = types.filter(t => t !== 'persistent' && t !== 'healing' || types.length === 1).map(t => _DMG_KO[t] !== undefined ? _DMG_KO[t] : t).filter(Boolean);
+          const persistent = types.includes('persistent'); const dts = types.filter(t => !/^@/.test(t) && (t !== 'persistent' && t !== 'healing' || types.length === 1)).map(t => _DMG_KO[t] !== undefined ? _DMG_KO[t] : t).filter(Boolean);
           return `${humanizeFormula(mm[1].trim())} ${persistent ? '지속 ' : ''}${dts.join(' ')}`.replace(/\s+/g, ' ').trim();
         });
         return `<span class="ref-dmg">${_escDesc(fparts.join(' + '))}</span>`;
@@ -311,13 +390,13 @@
       const parts = body.split(/,(?![^\[]*\])/).map(p => {
         const mm = p.match(/\(?\s*([0-9dD()+\-* ]+?)\s*\)?\s*\[([^\]]+)\]/);
         if (!mm) return p.replace(/[\[\]]/g, ' ').trim();
-        const types = mm[2].split(',').map(t => t.trim()); const persistent = types.includes('persistent');
+        let types = mm[2].split(',').map(t => t.trim()); if (types.includes('healing')) types = types.filter(t => t !== 'vitality'); const persistent = types.includes('persistent');
         const dts = types.filter(t => t !== 'persistent').map(t => _DMG_KO[t] !== undefined ? _DMG_KO[t] : t).filter(Boolean);
         return `${mm[1].trim()} ${persistent ? '지속 ' : ''}${dts.join(' ')}`.replace(/\s+/g, ' ').trim();
       });
-      return `<span class="ref-dmg">${parts.join(' + ')}</span>`;
+      return `<span class="ref-dmg">${_healDup(parts.join(' + '), str, off + m.length)}</span>`;
     });
-    s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; const rl = basic ? 'basic-save' : type === 'flat' ? 'flat-check' : ''; return rl && rule(rl) ? `<span class="ref-check ref-link rule-link" data-rule="${rl}">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>` : `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
+    s = s.replace(/@Check\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = _checkHead(body) || (tm ? tm[1] : ''); const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; const rl = basic ? 'basic-save' : type === 'flat' ? 'flat-check' : ''; return rl && rule(rl) ? `<span class="ref-check ref-link rule-link" data-rule="${rl}">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>` : `<span class="ref-check">${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}</span>`; });
     // 링크가 정본 이름으로 바뀌므로 뒤 조사를 그 이름의 받침에 맞춘다(라벨 기준으로 적힌 조사 → 의도 파악을 같은 어긋남 방지)
     const JP = '((?:이라면|라면|이라는|라는|이라고|라고|으로|로|이나|나|이며|며|이|가|을|를|은|는|과|와)(?![가-힣]))?';
     const josa = (name, p) => {
@@ -356,11 +435,11 @@
     s = s.replace(new RegExp('@UUID\\[([^\\]]+)\\](?:\\{([^}]*)\\})?' + JP, 'g'), (m, uuid, label, jp) => { let name = ''; try { const t = getByUuid((uuid || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = name || label; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` + (name ? josa(name, jp) : (jp || '')) : (jp || ''); });
     // @Embed: 인라인 임베드 → 참조 엔티티 정본명(전체 임베드 대신 명칭 링크)
     s = s.replace(/@Embed\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { let name = ''; try { const t = getByUuid((body || '').trim().split(/\s+/)[0]); if (t) name = t.name_ko || t.name; } catch (e) {} const shown = label || name; return shown ? `<span class="ref-link">${_escDesc(shown)}</span>` : ''; });
-    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
+    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `<span class="ref-area">${d || ''}피트 ${SH[ty] || ty || ''}</span>`; });
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m, l) => l || '');
     s = humanizeFormulasInText(s);
     s = linkRuleTerms(s);
-    return s;
+    return worldText(s);
   }
   // 설명문 속 규칙 용어에 사전 링크를 단다: 항목마다 처음 한 번만, 태그·기존 링크·머리말(<strong>, <h*>) 안은 건드리지 않는다
   function linkRuleTerms(html) {
@@ -400,38 +479,41 @@
       return `${name}${extra ? ` (${extra})` : ''}`;
     });
     // [[/r|gmr|br|roll …]]{label} → label 또는 주사위식+피해유형 한글
-    s = s.replace(/\[\[\/[a-z]+\s+((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label) => {
+    s = s.replace(/\[\[\/[a-z]+\s+((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label, off, str) => {
       if (label) return label;
-      let f = body.replace(/#[^\s\]]*/g, '').replace(/\{([^}]*)\}/g, '$1');
+      let f = body.replace(/#.*$/, '').replace(/\{([^}]*)\}/g, '$1');
       f = f.replace(/\[([a-z, -]+)\]/g, (mm, tys) => ' ' + tys.split(',').map(t => _DMG_KO[t.trim()] !== undefined ? _DMG_KO[t.trim()] : t.trim()).filter(Boolean).join(' '));
-      return f.replace(/\s+/g, ' ').trim();
+      return _healDup(f.replace(/ 회복 활력$| 활력 회복$/, ' 회복').replace(/\s+/g, ' ').trim(), str, off + m.length);
     });
     // 잔여 [[…]]{label}
     s = s.replace(/\[\[((?:[^\[\]]|\[[^\]]*\])*)\]\](?:\{([^}]*)\})?/g, (m, body, label) => label || body.replace(/^\s*\/[a-z]+\s*/i, '').replace(/#.*$/, '').trim());
     // @Damage → 라벨 있으면 라벨(수식형은 라벨이 정본 표기), 없으면 주사위식 + 한글 피해유형
-    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](?:\{([^}]*)\})?/g, (m, body, label) => {
+    s = s.replace(/@Damage\[((?:[^\[\]]|\[[^\]]*\])*)\](?:\{([^}]*)\})?/g, (m, body, label, off, str) => {
       if (label) return label;
+      body = _dmgBody(body);
       const _dtKo = t => { t = t.trim(); if (t === 'persistent' || /^@/.test(t)) return ''; return _DMG_KO[t] !== undefined ? _DMG_KO[t] : t; };
       // 수식(@actor/ceil/ternary…)이 섞이면 주사위 정적표기 불가 → comma-split 없이 모든 [유형]의 한글만(주사위 생략)
       if (/@|ceil|floor|ternary|round|\bmax\(|\bmin\(|abs\(/.test(body)) {
         const types = []; body.replace(/\[([^\]]+)\]/g, (mm, t) => { t.split(',').forEach(x => { const k = _dtKo(x); if (k) types.push(k); }); return mm; });
-        return [...new Set(types)].join(' ');
+        const lit = /^\(?(\d+d\d+)\)?\[/.exec(body);
+        return ((lit ? lit[1] + ' ' : '') + [...new Set(types)].join(' ')).trim();
       }
       const parts = body.split(/,(?![^\[]*\])/).map(p => {
         const typeM = p.match(/\[([^\]]+)\]\s*$/) || p.match(/\[([^\]]+)\]/);
         if (!typeM) return p.replace(/[\[\]]/g, ' ').trim();
-        const types = typeM[1].split(',').map(t => t.trim()); const persistent = types.includes('persistent');
+        let types = typeM[1].split(',').map(t => t.trim()); if (types.includes('healing')) types = types.filter(t => t !== 'vitality'); const persistent = types.includes('persistent');
         const dts = types.map(_dtKo).filter(Boolean);
         const dm = p.match(/\(?\s*([0-9dD()+\-* ]+?)\s*\)?\s*\[/);
         const dice = dm ? dm[1].trim() : '';
         return `${dice} ${persistent ? '지속 ' : ''}${dts.join(' ')}`.replace(/\s+/g, ' ').trim();
       });
-      return parts.filter(Boolean).join(' + ');
+      return _healDup(parts.filter(Boolean).join(' + '), str, off + m.length);
     });
     // @Check → 라벨 있으면 라벨, 없으면 (DC) (기본) 한글 판정명
-    s = s.replace(/@Check\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { if (label) return label; const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = tm ? tm[1] : ''; const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}`.trim(); });
+    s = s.replace(/@Check\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label, off, str) => { if (label) { const d = (body.match(/dc:(\d+)/) || [])[1]; return d && !/\d/.test(label) && !/DC ?\d* ?$/.test(str.slice(Math.max(0, off - 8), off)) ? `DC ${d} ${label}` : label; } const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = _checkHead(body) || (tm ? tm[1] : ''); const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}`.trim(); });
     // @Template → N피트 형태
-    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || [])[1]; return `${d || ''}피트 ${SH[ty] || ty || ''}`.trim(); });
+    s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `${d || ''}피트 ${SH[ty] || ty || ''}`.trim(); });
+    s = s.replace(/(내성|판정)((?:<\/[a-z]+>)?) \1(?![가-힣]*자)/g, '$1$2');
     return s;
   }
 
@@ -673,7 +755,7 @@
   }
 
   const API = {
-    CATEGORIES, loadCategory, loadCategorySync, get, ref, closed, whole, isClosed, openedBooks, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },

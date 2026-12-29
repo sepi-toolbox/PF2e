@@ -111,7 +111,7 @@
     },
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -258,7 +258,7 @@
    "features": [
     {
      "slug": "performers-heart",
-     "name_ko": "연주자의 심장",
+     "name_ko": "공연자의 심장",
      "name_en": "Performer's Heart",
      "kind": "feature",
      "rules_n": 1,
@@ -1515,7 +1515,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -2100,7 +2100,7 @@
    "features": [
     {
      "slug": "armor-expertise",
-     "name_ko": "갑옷 숙련",
+     "name_ko": "갑옷 전문가",
      "name_en": "Armor Expertise",
      "kind": "feature",
      "rules_n": 10,
@@ -2225,7 +2225,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -2786,7 +2786,7 @@
    "features": [
     {
      "slug": "martial-weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "군용 무기 달인",
      "name_en": "Martial Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -2837,7 +2837,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -3492,7 +3492,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -3964,7 +3964,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -4546,7 +4546,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -5216,7 +5216,7 @@
     },
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -5604,7 +5604,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -5660,7 +5660,7 @@
    "features": [
     {
      "slug": "armor-expertise",
-     "name_ko": "갑옷 숙련",
+     "name_ko": "갑옷 전문가",
      "name_en": "Armor Expertise",
      "kind": "feature",
      "rules_n": 10,
@@ -5894,7 +5894,7 @@
    "features": [
     {
      "slug": "martial-weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "군용 무기 달인",
      "name_en": "Martial Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -5955,7 +5955,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -6244,7 +6244,7 @@
    "features": [
     {
      "slug": "expert-strikes",
-     "name_ko": "전문가의 공격",
+     "name_ko": "전문가 타격",
      "name_en": "Expert Strikes",
      "kind": "feature",
      "rules_n": 1,
@@ -6569,7 +6569,7 @@
     },
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -7443,7 +7443,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -7653,7 +7653,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -8040,7 +8040,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -8251,7 +8251,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -8280,7 +8280,7 @@
     },
     {
      "slug": "major-curse",
-     "name_ko": "깊어진 저주",
+     "name_ko": "대저주",
      "name_en": "Major Curse",
      "kind": "feature",
      "rules_n": 0,
@@ -8763,7 +8763,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -8892,7 +8892,7 @@
     },
     {
      "slug": "swashbuckler-expertise",
-     "name_ko": "스워시버클러 Expertise",
+     "name_ko": "스워시버클러 전문가",
      "name_en": "Swashbuckler Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -9015,7 +9015,7 @@
     },
     {
      "slug": "martial-weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "군용 무기 달인",
      "name_en": "Martial Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -9077,7 +9077,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -9400,7 +9400,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -9656,7 +9656,7 @@
     },
     {
      "slug": "martial-weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "군용 무기 달인",
      "name_en": "Martial Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -9715,7 +9715,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -9912,7 +9912,7 @@
     },
     {
      "slug": "arcane-spellcasting-magus",
-     "name_ko": "비전 주문 시전 (메이거스)",
+     "name_ko": "메이거스 주문 시전",
      "name_en": "Arcane Spellcasting (Magus)",
      "kind": "feature",
      "rules_n": 0,
@@ -10024,7 +10024,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -10151,7 +10151,7 @@
    "features": [
     {
      "slug": "resolve",
-     "name_ko": "결의",
+     "name_ko": "두 겹의 의지",
      "name_en": "Resolve",
      "kind": "feature",
      "rules_n": 1,
@@ -10161,7 +10161,7 @@
     },
     {
      "slug": "alertness",
-     "name_ko": "경계 감각",
+     "name_ko": "경계심",
      "name_en": "Alertness",
      "kind": "feature",
      "rules_n": 0,
@@ -10274,7 +10274,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -10325,7 +10325,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -10528,7 +10528,7 @@
     },
     {
      "slug": "summoner-spellcasting",
-     "name_ko": "소환사의 주문 시전",
+     "name_ko": "소환사 주문 시전",
      "name_en": "Summoner Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -10598,7 +10598,7 @@
    "features": [
     {
      "slug": "shared-vigilance",
-     "name_ko": "공유된 각성",
+     "name_ko": "함께하는 경계",
      "name_en": "Shared Vigilance",
      "kind": "feature",
      "rules_n": 0,
@@ -10606,7 +10606,7 @@
     },
     {
      "slug": "unlimited-signature-spells",
-     "name_ko": "무제한 시그니처 주문",
+     "name_ko": "무제한 대표 주문",
      "name_en": "Unlimited Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -10657,7 +10657,7 @@
    "features": [
     {
      "slug": "eidolon-unarmed-expertise",
-     "name_ko": "에이돌론 무장 공격 숙련",
+     "name_ko": "에이돌론 비무장 공격 전문가",
      "name_en": "Eidolon Unarmed Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -10767,7 +10767,7 @@
    "features": [
     {
      "slug": "shared-reflexes",
-     "name_ko": "공유 반사 신경",
+     "name_ko": "함께하는 반사 신경",
      "name_en": "Shared Reflexes",
      "kind": "feature",
      "rules_n": 0,
@@ -10829,7 +10829,7 @@
    "features": [
     {
      "slug": "simple-weapon-expertise",
-     "name_ko": "단순 무기 숙련",
+     "name_ko": "단순 무기 전문가",
      "name_en": "Simple Weapon Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -10850,7 +10850,7 @@
     },
     {
      "slug": "eidolon-defensive-expertise",
-     "name_ko": "에이돌론 방어 전문성",
+     "name_ko": "에이돌론 방어 전문가",
      "name_en": "Eidolon Defensive Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -10921,7 +10921,7 @@
     },
     {
      "slug": "eidolon-unarmed-mastery",
-     "name_ko": "에이돌론 무장 숙련",
+     "name_ko": "에이돌론 비무장 공격 달인",
      "name_en": "Eidolon Unarmed Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -10972,7 +10972,7 @@
    "features": [
     {
      "slug": "shared-resolve",
-     "name_ko": "공유된 결의",
+     "name_ko": "함께하는 결의",
      "name_en": "Shared Resolve",
      "kind": "feature",
      "rules_n": 1,
@@ -10982,7 +10982,7 @@
     },
     {
      "slug": "greater-eidolon-specialization",
-     "name_ko": "중급 에이돌론 특화",
+     "name_ko": "상급 에이돌론 특화",
      "name_en": "Greater Eidolon Specialization",
      "kind": "feature",
      "rules_n": 0,
@@ -11095,7 +11095,7 @@
    "features": [
     {
      "slug": "instant-manifestation",
-     "name_ko": "순간적 창조",
+     "name_ko": "즉시 현현",
      "name_en": "Instant Manifestation",
      "kind": "feature",
      "rules_n": 0,
@@ -11103,7 +11103,7 @@
     },
     {
      "slug": "eidolon-defensive-mastery",
-     "name_ko": "에이돌론 방어 숙련",
+     "name_ko": "에이돌론 방어 달인",
      "name_en": "Eidolon Defensive Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -11154,7 +11154,7 @@
    "features": [
     {
      "slug": "gunslingers-way",
-     "name_ko": "건슬링어의 길",
+     "name_ko": "건슬링거의 길",
      "name_en": "Gunslinger's Way",
      "kind": "subclass",
      "rules_n": 2,
@@ -11165,7 +11165,7 @@
     },
     {
      "slug": "slingers-precision",
-     "name_ko": "슬링거의 정밀도",
+     "name_ko": "슬링거의 정밀함",
      "name_en": "Slinger's Precision",
      "kind": "feature",
      "rules_n": 7,
@@ -11275,7 +11275,7 @@
    "features": [
     {
      "slug": "gunslinger-weapon-mastery",
-     "name_ko": "건슬링어 무기 숙련",
+     "name_ko": "건슬링거 무기 달인",
      "name_en": "Gunslinger Weapon Mastery",
      "kind": "feature",
      "rules_n": 4,
@@ -11397,7 +11397,7 @@
    "features": [
     {
      "slug": "gunslinger-expertise",
-     "name_ko": "건슬링어 전문성",
+     "name_ko": "건슬링거 전문가",
      "name_en": "Gunslinger Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -11516,7 +11516,7 @@
    "features": [
     {
      "slug": "gunslinging-legend",
-     "name_ko": "총잡이 전설",
+     "name_ko": "총잡이의 전설",
      "name_en": "Gunslinging Legend",
      "kind": "feature",
      "rules_n": 3,
@@ -11579,7 +11579,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -11589,7 +11589,7 @@
     },
     {
      "slug": "greater-deed",
-     "name_ko": "위대한 업적",
+     "name_ko": "상급 업적",
      "name_en": "Greater Deed",
      "kind": "feature",
      "rules_n": 6,
@@ -11647,7 +11647,7 @@
    "features": [
     {
      "slug": "lead-constitution",
-     "name_ko": "납 같은 체질",
+     "name_ko": "납빛 체질",
      "name_en": "Lead Constitution",
      "kind": "feature",
      "rules_n": 1,
@@ -11657,7 +11657,7 @@
     },
     {
      "slug": "shootists-edge",
-     "name_ko": "사격의 날카로움",
+     "name_ko": "사수의 경지",
      "name_en": "Shootist's Edge",
      "kind": "feature",
      "rules_n": 1,
@@ -11769,7 +11769,7 @@
    "features": [
     {
      "slug": "first-implement-and-esoterica",
-     "name_ko": "첫 번째 도구와 비전",
+     "name_ko": "첫 번째 도구와 에소테리카",
      "name_en": "First Implement and Esoterica",
      "kind": "subclass",
      "rules_n": 3,
@@ -11781,7 +11781,7 @@
     },
     {
      "slug": "implements-empowerment",
-     "name_ko": "도구 강화",
+     "name_ko": "도구의 힘",
      "name_en": "Implement's Empowerment",
      "kind": "feature",
      "rules_n": 2,
@@ -11918,7 +11918,7 @@
     },
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -12051,7 +12051,7 @@
    "features": [
     {
      "slug": "thaumaturgic-expertise",
-     "name_ko": "쏘마터지 숙련",
+     "name_ko": "쏘마터지 전문가",
      "name_en": "Thaumaturgic Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -12059,7 +12059,7 @@
     },
     {
      "slug": "intensify-vulnerability",
-     "name_ko": "약점 강화",
+     "name_ko": "취약점 심화",
      "name_en": "Intensify Vulnerability",
      "kind": "feature",
      "rules_n": 1,
@@ -12185,7 +12185,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12258,7 +12258,7 @@
     },
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -12268,7 +12268,7 @@
     },
     {
      "slug": "earned-resilience",
-     "name_ko": "체득한 회복력",
+     "name_ko": "단련된 회복력",
      "name_en": "Earned Resilience",
      "kind": "feature",
      "rules_n": 1,
@@ -12321,7 +12321,7 @@
    "features": [
     {
      "slug": "implement-paragon",
-     "name_ko": "도구 파라곤",
+     "name_ko": "도구의 귀감",
      "name_en": "Implement Paragon",
      "kind": "choice",
      "rules_n": 2,
@@ -12332,7 +12332,7 @@
     },
     {
      "slug": "thaumaturgic-mastery",
-     "name_ko": "쏘마터지 숙련",
+     "name_ko": "쏘마터지 달인",
      "name_en": "Thaumaturgic Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12383,7 +12383,7 @@
    "features": [
     {
      "slug": "unlimited-esoterica",
-     "name_ko": "무한한 비전",
+     "name_ko": "한계 없는 에소테리카",
      "name_en": "Unlimited Esoterica",
      "kind": "feature",
      "rules_n": 0,
@@ -12442,7 +12442,7 @@
    "features": [
     {
      "slug": "kinetic-gate",
-     "name_ko": "키네틱 에너지의 문",
+     "name_ko": "키네틱 게이트",
      "name_en": "Kinetic Gate",
      "kind": "subclass",
      "rules_n": 7,
@@ -12470,7 +12470,7 @@
     },
     {
      "slug": "kinetic-aura",
-     "name_ko": "키네틱 에너지 오라",
+     "name_ko": "키네틱 오라",
      "name_en": "Kinetic Aura",
      "kind": "feature",
      "rules_n": 2,
@@ -12585,7 +12585,7 @@
    "features": [
     {
      "slug": "gates-threshold",
-     "name_ko": "게이트의 이정표",
+     "name_ko": "게이트의 문턱",
      "name_en": "Gate's Threshold",
      "kind": "choice",
      "rules_n": 7,
@@ -12644,7 +12644,7 @@
    "features": [
     {
      "slug": "kinetic-durability",
-     "name_ko": "키네틱 내구성",
+     "name_ko": "키네틱의 강인함",
      "name_en": "Kinetic Durability",
      "kind": "feature",
      "rules_n": 1,
@@ -12654,7 +12654,7 @@
     },
     {
      "slug": "kinetic-expertise",
-     "name_ko": "키네틱 에너지 숙련",
+     "name_ko": "키네틱 전문가",
      "name_en": "Kinetic Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -12705,7 +12705,7 @@
    "features": [
     {
      "slug": "second-gates-threshold",
-     "name_ko": "제2의 게이트 이정표",
+     "name_ko": "두 번째 게이트의 문턱",
      "name_en": "Second Gate's Threshold",
      "kind": "choice",
      "rules_n": 7,
@@ -12772,7 +12772,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -12785,7 +12785,7 @@
     },
     {
      "slug": "reflow-elements",
-     "name_ko": "유동적인 키네틱 원소",
+     "name_ko": "원소 재정렬",
      "name_en": "Reflow Elements",
      "kind": "feature",
      "rules_n": 0,
@@ -12793,7 +12793,7 @@
     },
     {
      "slug": "kinetic-quickness",
-     "name_ko": "키네틱 에너지 신속성",
+     "name_ko": "키네틱의 기민함",
      "name_en": "Kinetic Quickness",
      "kind": "feature",
      "rules_n": 1,
@@ -12846,7 +12846,7 @@
    "features": [
     {
      "slug": "third-gates-threshold",
-     "name_ko": "제3의 이정표",
+     "name_ko": "세 번째 게이트의 문턱",
      "name_en": "Third Gate's Threshold",
      "kind": "choice",
      "rules_n": 7,
@@ -12925,7 +12925,7 @@
    "features": [
     {
      "slug": "greater-kinetic-durability",
-     "name_ko": "고급 키네틱 내구성",
+     "name_ko": "상급 키네틱의 강인함",
      "name_en": "Greater Kinetic Durability",
      "kind": "feature",
      "rules_n": 2,
@@ -12936,7 +12936,7 @@
     },
     {
      "slug": "kinetic-mastery",
-     "name_ko": "키네틱 마스터리",
+     "name_ko": "키네틱 달인",
      "name_en": "Kinetic Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -12987,7 +12987,7 @@
    "features": [
     {
      "slug": "fourth-gates-threshold",
-     "name_ko": "제4의 이정표",
+     "name_ko": "네 번째 게이트의 문턱",
      "name_en": "Fourth Gate's Threshold",
      "kind": "choice",
      "rules_n": 7,
@@ -13003,7 +13003,7 @@
     },
     {
      "slug": "double-reflow",
-     "name_ko": "이중 재유동",
+     "name_ko": "이중 재정렬",
      "name_en": "Double Reflow",
      "kind": "feature",
      "rules_n": 0,
@@ -13062,7 +13062,7 @@
     },
     {
      "slug": "kinetic-legend",
-     "name_ko": "전설적인 키네틱 에너지",
+     "name_ko": "키네틱 전설",
      "name_en": "Kinetic Legend",
      "kind": "feature",
      "rules_n": 0,
@@ -13070,7 +13070,7 @@
     },
     {
      "slug": "final-gate",
-     "name_ko": "파이널 게이트",
+     "name_ko": "최후의 게이트",
      "name_en": "Final Gate",
      "kind": "feature",
      "rules_n": 0,
@@ -13143,7 +13143,7 @@
     },
     {
      "slug": "psi-cantrips-and-amps",
-     "name_ko": "사이 캔트립과 증폭",
+     "name_ko": "사이 캔트립과 앰프",
      "name_en": "Psi Cantrips and Amps",
      "kind": "feature",
      "rules_n": 5,
@@ -13229,7 +13229,7 @@
    "features": [
     {
      "slug": "signature-spells",
-     "name_ko": "시그니처 주문",
+     "name_ko": "대표 주문",
      "name_en": "Signature Spells",
      "kind": "feature",
      "rules_n": 0,
@@ -13280,7 +13280,7 @@
    "features": [
     {
      "slug": "precognitive-reflexes",
-     "name_ko": "예지 반사 신경",
+     "name_ko": "예지 반사",
      "name_en": "Precognitive Reflexes",
      "kind": "feature",
      "rules_n": 0,
@@ -13288,7 +13288,7 @@
     },
     {
      "slug": "clarity-of-focus",
-     "name_ko": "포커스의 명료함",
+     "name_ko": "또렷한 집중",
      "name_en": "Clarity of Focus",
      "kind": "feature",
      "rules_n": 1,
@@ -13449,7 +13449,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -13523,7 +13523,7 @@
    "features": [
     {
      "slug": "personal-barrier",
-     "name_ko": "개인 방어막",
+     "name_ko": "개인 장벽",
      "name_en": "Personal Barrier",
      "kind": "feature",
      "rules_n": 0,
@@ -13914,7 +13914,7 @@
    "features": [
     {
      "slug": "inventor-weapon-expertise",
-     "name_ko": "발명가 무기 숙련",
+     "name_ko": "발명가 무기 전문가",
      "name_en": "Inventor Weapon Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -13978,7 +13978,7 @@
     },
     {
      "slug": "master-overdrive",
-     "name_ko": "마스터 오버드라이브",
+     "name_ko": "달인 오버드라이브",
      "name_en": "Master Overdrive",
      "kind": "feature",
      "rules_n": 1,
@@ -14063,7 +14063,7 @@
     },
     {
      "slug": "inventive-expertise",
-     "name_ko": "발명 전문성",
+     "name_ko": "발명 전문가",
      "name_en": "Inventive Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -14114,7 +14114,7 @@
    "features": [
     {
      "slug": "churning-mind",
-     "name_ko": "요동치는 정신",
+     "name_ko": "쉬지 않는 정신",
      "name_en": "Churning Mind",
      "kind": "feature",
      "rules_n": 1,
@@ -14124,7 +14124,7 @@
     },
     {
      "slug": "medium-armor-expertise-inventor",
-     "name_ko": "평갑 숙련 (발명가)",
+     "name_ko": "평갑 전문가 (발명가)",
      "name_en": "Medium Armor Expertise (Inventor)",
      "kind": "feature",
      "rules_n": 0,
@@ -14175,7 +14175,7 @@
    "features": [
     {
      "slug": "inventor-weapon-mastery",
-     "name_ko": "발명가 무기 숙련",
+     "name_ko": "발명가 무기 달인",
      "name_en": "Inventor Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -14253,7 +14253,7 @@
     },
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -14263,7 +14263,7 @@
     },
     {
      "slug": "legendary-overdrive",
-     "name_ko": "전설적인 오버드라이브",
+     "name_ko": "전설 오버드라이브",
      "name_en": "Legendary Overdrive",
      "kind": "feature",
      "rules_n": 1,
@@ -14316,7 +14316,7 @@
    "features": [
     {
      "slug": "anvils-hardness",
-     "name_ko": "모루의 경도",
+     "name_ko": "모루의 단단함",
      "name_en": "Anvil's Hardness",
      "kind": "feature",
      "rules_n": 1,
@@ -14326,7 +14326,7 @@
     },
     {
      "slug": "inventive-mastery",
-     "name_ko": "발명의 숙달",
+     "name_ko": "발명 달인",
      "name_en": "Inventive Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -14377,7 +14377,7 @@
    "features": [
     {
      "slug": "infinite-invention",
-     "name_ko": "무한 발명",
+     "name_ko": "무한한 발명",
      "name_en": "Infinite Invention",
      "kind": "feature",
      "rules_n": 0,
@@ -14447,7 +14447,7 @@
     },
     {
      "slug": "animist-apparition-spellcasting",
-     "name_ko": "애니미스트 & 유령 마법 시전",
+     "name_ko": "애니미스트와 유령 주문 시전",
      "name_en": "Animist & Apparition Spellcasting",
      "kind": "feature",
      "rules_n": 0,
@@ -14455,7 +14455,7 @@
     },
     {
      "slug": "apparition-attunement",
-     "name_ko": "환영 조율",
+     "name_ko": "유령 조율",
      "name_en": "Apparition Attunement",
      "kind": "feature",
      "rules_n": 0,
@@ -14613,7 +14613,7 @@
     },
     {
      "slug": "third-apparition",
-     "name_ko": "제3의 유령",
+     "name_ko": "세 번째 유령",
      "name_en": "Third Apparition",
      "kind": "feature",
      "rules_n": 1,
@@ -14717,7 +14717,7 @@
    "features": [
     {
      "slug": "simple-weapon-expertise",
-     "name_ko": "단순 무기 숙련",
+     "name_ko": "단순 무기 전문가",
      "name_en": "Simple Weapon Expertise",
      "kind": "feature",
      "rules_n": 2,
@@ -14791,7 +14791,7 @@
     },
     {
      "slug": "master-of-mind-and-spirit",
-     "name_ko": "정신과 영혼의 마스터",
+     "name_ko": "정신과 영혼의 달인",
      "name_en": "Master of Mind and Spirit",
      "kind": "feature",
      "rules_n": 1,
@@ -14961,7 +14961,7 @@
     },
     {
      "slug": "supreme-incarnation",
-     "name_ko": "최상의 화신",
+     "name_ko": "지고의 화신",
      "name_en": "Supreme Incarnation",
      "kind": "feature",
      "rules_n": 0,
@@ -15095,7 +15095,7 @@
    "features": [
     {
      "slug": "tough-to-kill",
-     "name_ko": "죽이기 어려운",
+     "name_ko": "죽이기 힘든 자",
      "name_en": "Tough To Kill",
      "kind": "feature",
      "rules_n": 1,
@@ -15148,7 +15148,7 @@
    "features": [
     {
      "slug": "unbreakable-expertise",
-     "name_ko": "깨지지 않는 전문성",
+     "name_ko": "깨지지 않는 전문가",
      "name_en": "Unbreakable Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -15156,7 +15156,7 @@
     },
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -15271,7 +15271,7 @@
    "features": [
     {
      "slug": "guardian-expertise",
-     "name_ko": "가디언 숙련도",
+     "name_ko": "가디언 전문가",
      "name_en": "Guardian Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -15332,7 +15332,7 @@
    "features": [
     {
      "slug": "unbreakable-mastery",
-     "name_ko": "깨지지 않는 숙련",
+     "name_ko": "깨지지 않는 달인",
      "name_en": "Unbreakable Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -15395,7 +15395,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -15497,7 +15497,7 @@
    "features": [
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -15507,7 +15507,7 @@
     },
     {
      "slug": "unyielding-resolve",
-     "name_ko": "불굴의 결의",
+     "name_ko": "굽히지 않는 결의",
      "name_en": "Unyielding Resolve",
      "kind": "feature",
      "rules_n": 1,
@@ -15560,7 +15560,7 @@
    "features": [
     {
      "slug": "guardian-mastery",
-     "name_ko": "가디언 숙련",
+     "name_ko": "가디언 달인",
      "name_en": "Guardian Mastery",
      "kind": "feature",
      "rules_n": 5,
@@ -15708,7 +15708,7 @@
    "features": [
     {
      "slug": "warfare-expertise",
-     "name_ko": "전쟁 전문성",
+     "name_ko": "전쟁 전문가",
      "name_en": "Warfare Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -15759,7 +15759,7 @@
    "features": [
     {
      "slug": "military-expertise",
-     "name_ko": "군사 전문성",
+     "name_ko": "군사 전문가",
      "name_en": "Military Expertise",
      "kind": "feature",
      "rules_n": 1,
@@ -15812,7 +15812,7 @@
    "features": [
     {
      "slug": "expert-tactician",
-     "name_ko": "전술의 달인",
+     "name_ko": "전문가 전술가",
      "name_en": "Expert Tactician",
      "kind": "choice",
      "rules_n": 4,
@@ -15934,7 +15934,7 @@
    "features": [
     {
      "slug": "armor-expertise",
-     "name_ko": "갑옷 숙련",
+     "name_ko": "갑옷 전문가",
      "name_en": "Armor Expertise",
      "kind": "feature",
      "rules_n": 10,
@@ -16006,7 +16006,7 @@
    "features": [
     {
      "slug": "weapon-mastery",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 통달",
      "name_en": "Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16068,7 +16068,7 @@
    "features": [
     {
      "slug": "master-tactician",
-     "name_ko": "마스터 전술가",
+     "name_ko": "달인 전술가",
      "name_en": "Master Tactician",
      "kind": "choice",
      "rules_n": 4,
@@ -16081,7 +16081,7 @@
     },
     {
      "slug": "greater-weapon-specialization",
-     "name_ko": "고급 무기 숙련",
+     "name_ko": "상급 무기 특화",
      "name_en": "Greater Weapon Specialization",
      "kind": "feature",
      "rules_n": 1,
@@ -16197,7 +16197,7 @@
    "features": [
     {
      "slug": "legendary-tactician",
-     "name_ko": "전설적인 전술가",
+     "name_ko": "전설 전술가",
      "name_en": "Legendary Tactician",
      "kind": "choice",
      "rules_n": 4,
@@ -16270,7 +16270,7 @@
     },
     {
      "slug": "humble-strikes",
-     "name_ko": "겸손한 공격",
+     "name_ko": "소박한 타격",
      "name_en": "Humble Strikes",
      "kind": "feature",
      "rules_n": 1,
@@ -16333,7 +16333,7 @@
    "features": [
     {
      "slug": "root-epithet",
-     "name_ko": "근본적 별명",
+     "name_ko": "근본의 별칭",
      "name_en": "Root Epithet",
      "kind": "subclass",
      "rules_n": 2,
@@ -16387,7 +16387,7 @@
    "features": [
     {
      "slug": "weapon-expertise",
-     "name_ko": "무기 숙련",
+     "name_ko": "무기 전문가",
      "name_en": "Weapon Expertise",
      "kind": "feature",
      "rules_n": 4,
@@ -16454,7 +16454,7 @@
     },
     {
      "slug": "unassailable-soul",
-     "name_ko": "무적의 영혼",
+     "name_ko": "범접할 수 없는 영혼",
      "name_en": "Unassailable Soul",
      "kind": "feature",
      "rules_n": 1,
@@ -16464,7 +16464,7 @@
     },
     {
      "slug": "spirit-striking",
-     "name_ko": "영혼의 강타",
+     "name_ko": "영혼의 타격",
      "name_en": "Spirit Striking",
      "kind": "feature",
      "rules_n": 3,
@@ -16527,7 +16527,7 @@
     },
     {
      "slug": "godly-expertise",
-     "name_ko": "신성한 전문성",
+     "name_ko": "신의 전문가",
      "name_en": "Godly Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -16628,7 +16628,7 @@
    "features": [
     {
      "slug": "burnished-armor-expertise",
-     "name_ko": "광택 갑옷 숙련",
+     "name_ko": "빛나는 갑옷 전문가",
      "name_en": "Burnished Armor Expertise",
      "kind": "feature",
      "rules_n": 0,
@@ -16636,7 +16636,7 @@
     },
     {
      "slug": "divine-weapon-mastery",
-     "name_ko": "신성한 무기 숙련",
+     "name_ko": "신성한 무기 달인",
      "name_en": "Divine Weapon Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16644,7 +16644,7 @@
     },
     {
      "slug": "greater-unassailable-soul",
-     "name_ko": "위대한 무적의 영혼",
+     "name_ko": "상급 범접할 수 없는 영혼",
      "name_en": "Greater Unassailable Soul",
      "kind": "feature",
      "rules_n": 1,
@@ -16697,7 +16697,7 @@
    "features": [
     {
      "slug": "sovereignty-epithet",
-     "name_ko": "군림의 칭호",
+     "name_ko": "군림의 별칭",
      "name_en": "Sovereignty Epithet",
      "kind": "subclass",
      "rules_n": 2,
@@ -16708,7 +16708,7 @@
     },
     {
      "slug": "greater-spirit-striking",
-     "name_ko": "강화된 정신 강타",
+     "name_ko": "상급 영혼의 타격",
      "name_en": "Greater Spirit Striking",
      "kind": "feature",
      "rules_n": 1,
@@ -16718,7 +16718,7 @@
     },
     {
      "slug": "mortality-reforged",
-     "name_ko": "재탄생한 필멸성",
+     "name_ko": "다시 벼린 필멸의 몸",
      "name_en": "Mortality Reforged",
      "kind": "feature",
      "rules_n": 1,
@@ -16771,7 +16771,7 @@
    "features": [
     {
      "slug": "deific-mastery",
-     "name_ko": "신성 숙련",
+     "name_ko": "신성의 달인",
      "name_en": "Deific Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16833,7 +16833,7 @@
    "features": [
     {
      "slug": "burnished-armor-mastery",
-     "name_ko": "광택 갑옷 숙련",
+     "name_ko": "빛나는 갑옷 달인",
      "name_en": "Burnished Armor Mastery",
      "kind": "feature",
      "rules_n": 0,
@@ -16860,6 +16860,1209 @@
    "heavy": "",
    "spellcasting": "",
    "_src": "canonical(hardcoded)",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 1,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "T",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "grim-fascination",
+     "name_ko": "음산한 매혹",
+     "name_en": "Grim Fascination",
+     "kind": "subclass",
+     "rules_n": 2,
+     "rule_keys": [
+      "ChoiceSet",
+      "GrantItem"
+     ]
+    },
+    {
+     "slug": "fatal-method",
+     "name_ko": "죽음의 방식",
+     "name_en": "Fatal Method",
+     "kind": "subclass",
+     "rules_n": 2,
+     "rule_keys": [
+      "ChoiceSet",
+      "GrantItem"
+     ]
+    },
+    {
+     "slug": "necromancer-spellcasting",
+     "name_ko": "네크로맨서 주문 시전",
+     "name_en": "Necromancer Spellcasting",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "grave-spells",
+     "name_ko": "무덤 주문",
+     "name_en": "Grave Spells",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "GrantItem"
+     ]
+    },
+    {
+     "slug": "mastery-of-life-and-death",
+     "name_ko": "삶과 죽음의 통달",
+     "name_en": "Mastery of Life and Death",
+     "kind": "feature",
+     "rules_n": 4,
+     "rule_keys": [
+      "RollOption",
+      "DamageAlteration",
+      "DamageAlteration",
+      "ItemAlteration"
+     ]
+    },
+    {
+     "slug": "undead-lore",
+     "name_ko": "언데드 지식",
+     "name_en": "Undead Lore",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "ActiveEffectLike"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 2,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "T",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 3,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "mental-wards",
+     "name_ko": "정신 수호진",
+     "name_en": "Mental Wards",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "AdjustDegreeOfSuccess"
+     ]
+    },
+    {
+     "slug": "inevitable-return",
+     "name_ko": "피할 수 없는 귀환",
+     "name_en": "Inevitable Return",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "GrantItem"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 4,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 5,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "reflex-expertise",
+     "name_ko": "반사 전문가",
+     "name_en": "Reflex Expertise",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 6,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "T",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 7,
+   "perception": "E",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "expert-necromancy",
+     "name_ko": "전문가 네크로맨시",
+     "name_en": "Expert Necromancy",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "perception-expertise",
+     "name_ko": "지각 전문가",
+     "name_en": "Perception Expertise",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 8,
+   "perception": "E",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 9,
+   "perception": "E",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 10,
+   "perception": "E",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 11,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "weapon-expertise",
+     "name_ko": "무기 전문가",
+     "name_en": "Weapon Expertise",
+     "kind": "feature",
+     "rules_n": 4,
+     "rule_keys": [
+      "ActiveEffectLike",
+      "CriticalSpecialization",
+      "ItemAlteration",
+      "ItemAlteration"
+     ]
+    },
+    {
+     "slug": "unnatural-fortitude",
+     "name_ko": "부자연스러운 인내",
+     "name_en": "Unnatural Fortitude",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "AdjustDegreeOfSuccess"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 12,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 13,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "light-armor-expertise",
+     "name_ko": "경갑 전문가",
+     "name_en": "Light Armor Expertise",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "weapon-specialization",
+     "name_ko": "무기 특화",
+     "name_en": "Weapon Specialization",
+     "kind": "feature",
+     "rules_n": 3,
+     "rule_keys": [
+      "FlatModifier",
+      "AdjustModifier",
+      "AdjustModifier"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 14,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "E",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 15,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "M",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "master-necromancy",
+     "name_ko": "달인 네크로맨시",
+     "name_en": "Master Necromancy",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 16,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "M",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 17,
+   "perception": "E",
+   "fortitude": "L",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "M",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "undying-resilience",
+     "name_ko": "죽지 않는 강인함",
+     "name_en": "Undying Resilience",
+     "kind": "feature",
+     "rules_n": 2,
+     "rule_keys": [
+      "AdjustDegreeOfSuccess",
+      "Note"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 18,
+   "perception": "E",
+   "fortitude": "L",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "M",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 19,
+   "perception": "E",
+   "fortitude": "L",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "L",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "epitaph",
+     "name_ko": "묘비명",
+     "name_en": "Epitaph",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "legendary-necromancy",
+     "name_ko": "전설 네크로맨시",
+     "name_en": "Legendary Necromancy",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "necromancer",
+   "name_ko": "네크로맨서",
+   "level": 20,
+   "perception": "E",
+   "fortitude": "L",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "",
+   "heavy": "",
+   "spellcasting": "L",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 1,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "T",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "runes",
+     "name_ko": "룬",
+     "name_en": "Runes",
+     "kind": "feature",
+     "rules_n": 2,
+     "rule_keys": [
+      "GrantItem",
+      "GrantItem"
+     ]
+    },
+    {
+     "slug": "runic-repertoire",
+     "name_ko": "룬 레퍼토리",
+     "name_en": "Runic Repertoire",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "shield-block",
+     "name_ko": "방패 막기",
+     "name_en": "Shield Block",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "GrantItem"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 2,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "T",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "runic-crafter",
+     "name_ko": "룬 장인",
+     "name_en": "Runic Crafter",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "GrantItem"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 3,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "T",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 4,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "T",
+   "martial": "T",
+   "unarmed": "T",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 5,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "weapon-expertise",
+     "name_ko": "무기 전문가",
+     "name_en": "Weapon Expertise",
+     "kind": "feature",
+     "rules_n": 4,
+     "rule_keys": [
+      "ActiveEffectLike",
+      "CriticalSpecialization",
+      "ItemAlteration",
+      "ItemAlteration"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 6,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "T",
+   "will": "E",
+   "classDC": "T",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 7,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "runic-optimization",
+     "name_ko": "룬 최적화",
+     "name_en": "Runic Optimization",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "FlatModifier"
+     ]
+    },
+    {
+     "slug": "reflex-expertise",
+     "name_ko": "반사 전문가",
+     "name_en": "Reflex Expertise",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "expert-runes",
+     "name_ko": "전문가 룬",
+     "name_en": "Expert Runes",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 8,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 9,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "assured-runic-crafter",
+     "name_ko": "확실한 룬 제작자",
+     "name_en": "Assured Runic Crafter",
+     "kind": "feature",
+     "rules_n": 2,
+     "rule_keys": [
+      "RollOption",
+      "AdjustDegreeOfSuccess"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 10,
+   "perception": "T",
+   "fortitude": "E",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 11,
+   "perception": "T",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "forged-endurance",
+     "name_ko": "담금질된 지구력",
+     "name_en": "Forged Endurance",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "AdjustDegreeOfSuccess"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 12,
+   "perception": "T",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "E",
+   "martial": "E",
+   "unarmed": "E",
+   "advanced": "",
+   "unarmored": "T",
+   "light": "T",
+   "medium": "T",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 13,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "weapon-mastery",
+     "name_ko": "무기 통달",
+     "name_en": "Weapon Mastery",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "perception-expertise",
+     "name_ko": "지각 전문가",
+     "name_en": "Perception Expertise",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "medium-armor-expertise",
+     "name_ko": "평갑 전문가",
+     "name_en": "Medium Armor Expertise",
+     "kind": "feature",
+     "rules_n": 2,
+     "rule_keys": [
+      "ItemAlteration",
+      "ItemAlteration"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 14,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "E",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 15,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "M",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "masterful-runes",
+     "name_ko": "달인의 룬",
+     "name_en": "Masterful Runes",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "greater-runic-optimization",
+     "name_ko": "상급 룬 최적화",
+     "name_en": "Greater Runic Optimization",
+     "kind": "feature",
+     "rules_n": 1,
+     "rule_keys": [
+      "AdjustModifier"
+     ]
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 16,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "M",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 17,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "M",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 18,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "M",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "E",
+   "light": "E",
+   "medium": "E",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": []
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 19,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "L",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "M",
+   "light": "M",
+   "medium": "M",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
+   "features": [
+    {
+     "slug": "legendary-runes",
+     "name_ko": "전설의 룬",
+     "name_en": "Legendary Runes",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    },
+    {
+     "slug": "medium-armor-mastery",
+     "name_ko": "평갑 달인",
+     "name_en": "Medium Armor Mastery",
+     "kind": "feature",
+     "rules_n": 0,
+     "rule_keys": []
+    }
+   ]
+  },
+  {
+   "class": "runesmith",
+   "name_ko": "룬스미스",
+   "level": 20,
+   "perception": "E",
+   "fortitude": "M",
+   "reflex": "E",
+   "will": "E",
+   "classDC": "L",
+   "simple": "M",
+   "martial": "M",
+   "unarmed": "M",
+   "advanced": "",
+   "unarmored": "M",
+   "light": "M",
+   "medium": "M",
+   "heavy": "",
+   "spellcasting": "",
+   "_src": "Impossible Magic",
    "features": []
   }
  ],

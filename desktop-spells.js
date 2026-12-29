@@ -24,7 +24,7 @@ const DesktopSpells = (() => {
       .replace(/until the end of your next turn/gi,'다음 턴 종료까지')
       .replace(/until the end of (the|your) target's next turn/gi,'대상의 다음 턴 종료까지')
       .replace(/until the end of your turn/gi,'이번 턴 종료까지')
-      .replace(/until (your next|the next time you make your) daily preparations/gi,'다음 일일 준비까지')
+      .replace(/until (your next|the next time you make your) daily preparations/gi,'다음 매일 준비까지')
       .replace(/until you leave the stance/gi,'자세 해제까지').replace(/unlimited/gi,'무제한')
       .replace(/see text/gi,'설명 참조').replace(/until (expended|discharged)/gi,'소모까지').replace(/until dismissed/gi,'해제까지')
       .replace(/ or /gi,' 또는 ').replace(/until your next turn/gi,'다음 턴까지').replace(/sustained/gi,'유지').replace(/varies/gi,'가변');
@@ -265,7 +265,7 @@ const DesktopSpells = (() => {
       const sp = getSpell(spellSlug(x)) || getSpell(x.name);
       const can = x.type==='cantrip' || !!sp?.is_cantrip;
       const free = can || /^자유/.test(x.uses || '');
-      const max = free ? 0 : parseInt((x.uses || '').match(/\d+/)?.[0]) || 1;
+      const max = free ? 0 : parseInt((x.uses || '').match(/(\d+)회/)?.[1]) || 1;
       const used = Math.min(max,usedAll[i] || 0), spent = !free && used>=max;
       const rank = can ? 0 : Number(x.rank || sp?.rank || 1);
       const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ' · '+(max-used)+'회 남음' : '');

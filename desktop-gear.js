@@ -23,7 +23,7 @@ const DesktopGear = (() => {
     armor: {all:'전체',light:'경장',medium:'중장',heavy:'중량',unarmored:'비무장'},
     shield: {},
   };
-  let category, sub, catalog, condition, combatType;
+  let category, sub, catalog, catalogOwn, condition, combatType;   // catalogOwn = 목록을 만들 때의 신격 선호 무기
   const button = PFUI.button;
   function reference(name) {
     const link = el('pc-prd');
@@ -165,7 +165,7 @@ const DesktopGear = (() => {
     for (const item of PF2eEquip.list()) {
       if (runeIds.has(item.slug)) continue;
       if (['weapon','armor','shield'].includes(item.type)) {
-        entries.push({item,group:'combat',kind:item.type,training:PF2eData.get('equipment',item.slug)?.system?.category});
+        entries.push({item,group:'combat',kind:item.type,training:PF2eData.ref('equipment',item.slug)?.system?.category});
         continue;
       }
       const traits = item.traits;
@@ -189,7 +189,7 @@ const DesktopGear = (() => {
     render();
     const ok = await _ensureEquipData();
     if (!overlay.classList.contains('pc-gear-picker')) return;
-    if (ok) catalog = buildCatalog();
+    if (ok) { catalog = buildCatalog(); catalogOwn = deityWeaponSlug(); }
     catalogFailed = !catalog?.length;
     if (catalogFailed) catalog = null;
     render();
@@ -346,7 +346,7 @@ const DesktopGear = (() => {
     // 장비 탭에서 처음 검색할 때는 무기, 갑옷, 방패를 포함한다.
     search.placeholder = '이름 또는 종류 검색';
     choose(combatType ? 'standard' : 'all');
-    if (!catalog) loadCatalog();
+    if (!catalog || catalogOwn !== deityWeaponSlug()) loadCatalog();
     if (!mobile()) search.focus();
   }
   // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.

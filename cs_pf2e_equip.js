@@ -15,7 +15,7 @@
   const RARITY_KO = { common: '일반', uncommon: '고급', rare: '희귀', unique: '고유' };
   const WCAT_KO = { simple: '단순', martial: '군용', advanced: '특수', unarmed: '비무장' };
   const ACAT_KO = { unarmored: '비무장', light: '경장', medium: '중장', heavy: '중량' };
-  const ITEMTYPE_KO = { weapon: '무기', armor: '방어구', shield: '방패', consumable: '소비품', equipment: '장비', treasure: '보물', backpack: '용기', ammo: '탄약', kit: '키트' };
+  const ITEMTYPE_KO = { weapon: '무기', armor: '갑옷', shield: '방패', consumable: '소비품', equipment: '장비', treasure: '보물', backpack: '용기', ammo: '탄약', kit: '키트' };
 
   function trait(slug) { const l = _loadLang(); return (l.traits && l.traits[slug]) || slug; }
   function damageTypeKo(slug) { const l = _loadLang(); return (l.damageType && l.damageType[slug]) || slug; }
@@ -69,7 +69,9 @@
   // 검색·필터. opts: {type, search, minLevel, maxLevel, rarity, traits:[]}
   function list(opts) {
     opts = opts || {};
-    const arr = PF.all('equipment');
+    let arr = PF.all('equipment');
+    const own = typeof root.deityWeaponSlug === 'function' ? root.deityWeaponSlug() : '';   // 섬기는 신격의 선호 무기는 책이 닫혀 있어도 보인다
+    if (own && !PF.get('equipment', own)) { const d = PF.closed('equipment', own); if (d) arr = arr.concat(d); }
     const q = searchKey(opts.search);
     const out = [];
     for (const doc of arr) {
@@ -101,7 +103,7 @@
   }
 
   // ===== 레거시 shape 변환 (기존 cs_ui.js 장비 파이프라인 호환) =====
-  // 무기/방어구/방패/장비 공통 레거시 필드 shape → _data/_dbData로 그대로 사용.
+  // 무기/갑옷/방패/장비 공통 레거시 필드 shape → _data/_dbData로 그대로 사용.
   const WCAT_LEGACY = { simple: '단순', martial: '군용', advanced: '특수', unarmed: '비무장' }; // getWeaponCategory 인식 형태
   const ACAT_LEGACY = { unarmored: '비무장', light: '경장', medium: '중장', heavy: '중량' };
   const DMG_LETTER = { slashing: 'S', piercing: 'P', bludgeoning: 'B' };
@@ -126,7 +128,7 @@
     }
   }
   // 레거시형 목록(브라우즈용): list() 필터 적용 + toLegacy 매핑
-  function legacyList(opts) { return list(opts).map(c => toLegacy(PF.get('equipment', c.slug))).filter(Boolean); }
+  function legacyList(opts) { return list(opts).map(c => toLegacy(PF.ref('equipment', c.slug))).filter(Boolean); }
 
   // 타입별 개수(탭 뱃지용)
   function typeCounts() {
@@ -159,11 +161,11 @@
     _resIdxN = arr.length;
     return _resIdx;
   }
-  // key = slug / name_en / name_ko(구 저장) 모두 허용. type 지정 시 그 타입만(무기/방어구/방패 오해소 방지).
+  // key = slug / name_en / name_ko(구 저장) 모두 허용. type 지정 시 그 타입만(무기/갑옷/방패 오해소 방지).
   function getEquipLegacy(key, type) {
     if (!key) return null;
     const idx = _resolveIndex();
-    const aliased = _EQ_ALIAS[key] || key;
+    const aliased = _EQ_ALIAS[key] || PF.alias('equipment', key);
     let doc = idx.slug.get(aliased) || idx.slug.get(key) || idx.en.get(String(key).toLowerCase()) || idx.ko.get(key) || PF.closed('equipment', key) || null;
     if (doc && type && doc.type !== type) return null;
     return doc ? toLegacy(doc) : null;

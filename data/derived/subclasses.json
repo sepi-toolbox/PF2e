@@ -6,9 +6,9 @@
    "id": "bomber",
    "class_id": "alchemist",
    "subclass_type": "연구 분야",
-   "name_ko": "폭탄 전문가",
+   "name_ko": "폭파 전문가",
    "name_en": "Bomber",
-   "desc": "<p>폭발을 비롯한 격렬한 반응이 전문입니다.</p>\n<p><strong>제조법</strong> 1레벨 일반 연금술 폭탄 2가지.</p>\n<p><strong>연구 혜택</strong> 방사 특성이 있는 연금술 폭탄을 던질 때, 평소의 방사 범위 대신 주 대상에게만 방사 피해를 주기로 할 수 있습니다.</p>\n<p><strong>연구 약병</strong> 다용도 약병으로 <span class=\"ref-link\" data-ref=\"actions.strike\">타격</span>할 때, 산성 피해 대신 냉기, 전기, 화염 피해 가운데 하나를 주기로 할 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.field-discovery-bomber\">분야 발견 (폭탄 전문가)</span>(5레벨)</strong> 폭탄의 방사 효과를 극대화할 각도를 모두 계산해 냈습니다. 방사 특성이 있는 연금술 폭탄을 던질 때, 원래 수치 대신 지능 수정치(최소 1)만큼 방사 피해를 주게 할 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.advanced-vials-bomber\">고급 약병 (폭탄 전문가)</span>(11레벨)</strong> 마법 가루나 귀한 광물 조각 같은 특별한 재료를 약병에 섞을 수 있습니다. 다용도 약병을 만들 때 아다만틴, 냉철, 새벽은 가운데 하나를 골라 그 특수 재료로 된 것으로 취급할 수 있습니다. 약병을 만들 때 다른 귀중한 재료로 된 아이템을 착용하거나 들고 있다면 대신 그 재료를 고를 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.greater-field-discovery-bomber\">상급 분야 발견 (폭탄 전문가)</span>(13레벨)</strong> 폭탄의 방사 범위를 10피트로 넓힐 수 있습니다. 방사 확장 재주가 있다면 15피트입니다.</p>",
+   "desc": "<p>폭발을 비롯한 격렬한 반응이 전문입니다.</p>\n<p><strong>제조법</strong> 1레벨 일반 연금술 폭탄 2가지.</p>\n<p><strong>연구 혜택</strong> 방사 특성이 있는 연금술 폭탄을 던질 때, 평소의 방사 범위 대신 주 대상에게만 방사 피해를 주기로 할 수 있습니다.</p>\n<p><strong>연구 약병</strong> 다용도 약병으로 <span class=\"ref-link\" data-ref=\"actions.strike\">타격</span>할 때, 산성 피해 대신 냉기, 전기, 화염 피해 가운데 하나를 주기로 할 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.field-discovery-bomber\">분야 발견 (폭파 전문가)</span>(5레벨)</strong> 폭탄의 방사 효과를 극대화할 각도를 모두 계산해 냈습니다. 방사 특성이 있는 연금술 폭탄을 던질 때, 원래 수치 대신 지능 수정치(최소 1)만큼 방사 피해를 주게 할 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.advanced-vials-bomber\">고급 약병 (폭파 전문가)</span>(11레벨)</strong> 마법 가루나 귀한 광물 조각 같은 특별한 재료를 약병에 섞을 수 있습니다. 다용도 약병을 만들 때 아다만틴, 냉철, 새벽은 가운데 하나를 골라 그 특수 재료로 된 것으로 취급할 수 있습니다. 약병을 만들 때 다른 귀중한 재료로 된 아이템을 착용하거나 들고 있다면 대신 그 재료를 고를 수 있습니다.</p>\n<p><strong><span class=\"ref-link\" data-ref=\"feats.greater-field-discovery-bomber\">상급 분야 발견 (폭파 전문가)</span>(13레벨)</strong> 폭탄의 방사 범위를 10피트로 넓힐 수 있습니다. 방사 확장 재주가 있다면 15피트입니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -84,7 +84,7 @@
    "subclass_type": "본능",
    "name_ko": "동물 본능",
    "name_en": "Animal Instinct",
-   "desc": "<p>분노하면 야생 포식자의 격정이 차올라 사나운 비무장 공격을 하게 됩니다. 유인원이나 곰처럼 흉포한 동물을 숭배하는 문화에서 이 본능을 지닌 바바리안이 많이 나옵니다. 통제할 수 없는 짐승 같은 면과 싸우고 있을 수도 있고, 늑대인간이나 다른 수인의 후손일 수도 있습니다. 「동물 본능」 표에서 당신이 고른 동물과 가장 가까운 동물을 고릅니다.</p>\n<p><strong>본능 능력—짐승의 분노</strong> 분노하는 동안 고른 동물의 비무장 공격을 얻지만 무기를 쓸 수 없습니다. 얻는 공격과 그 피해, 특성은 「동물 본능」 표에 있습니다. 이 공격은 격투 무기군에 속합니다. 분노 행동에 변형 특성과 원시 특성이 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 고른 동물이 주는 비무장 공격의 피해 주사위 크기가 한 단계 커지고, 그 공격에 분노가 주는 추가 피해가 2에서 5로 늘어납니다. 상급 무기 특화가 있다면 그 추가 피해가 5에서 12로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 관통 피해와 참격 피해에 저항합니다.</p>\n<h2>동물 본능</h2>\n<table class=\"pf2e remaster\"><thead><tr><th>동물</th><th>공격</th><th>피해</th><th>특성</th></tr></thead><tbody><tr><td>안킬로사우루스</td><td>꼬리</td><td>1d10 타격</td><td>파괴, 비무장</td></tr><tr><td>개미</td><td>큰턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>유인원</td><td>주먹</td><td>1d10 타격</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">박쥐</td><td>송곳니</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>날개</td><td>1d4 관통</td><td>패리, 비무장</td></tr><tr><td rowspan=\"2\">곰</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td rowspan=\"2\">새</td><td>부리</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>갈퀴발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td>브론토사우루스</td><td>꼬리</td><td>1d10 타격</td><td>넘어뜨리기, 비무장</td></tr><tr><td>황소</td><td>뿔</td><td>1d10 관통</td><td>밀기, 비무장</td></tr><tr><td rowspan=\"2\">고양이</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td rowspan=\"2\">게</td><td>발톱</td><td>1d10 타격</td><td>파괴, 비무장</td></tr><tr><td>발톱</td><td>1d4 참격</td><td>패리, 비무장</td></tr><tr><td rowspan=\"2\">악어</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>꼬리</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>사슴</td><td>뿔</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">개구리</td><td>턱</td><td>1d10 타격</td><td>비무장</td></tr><tr><td>혀</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>범고래</td><td>턱</td><td>1d8 관통</td><td>기세, 비무장</td></tr><tr><td rowspan=\"2\">전갈</td><td>침</td><td>1d6 관통</td><td>도달, 비무장, 맹독</td></tr><tr><td>집게발</td><td>1d4 참격</td><td>패리, 비무장</td></tr><tr><td>바다표범</td><td>턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>상어</td><td>턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>뱀</td><td>송곳니</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">거미</td><td>송곳니</td><td>1d8 관통</td><td>붙잡기, 비무장, 맹독</td></tr><tr><td>거미줄</td><td>특수*</td><td>거리 증가 15피트</td></tr><tr><td rowspan=\"2\">티라노사우루스</td><td>턱</td><td>1d8 관통</td><td>치명 d12, 비무장</td></tr><tr><td>꼬리</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>말벌</td><td>침</td><td>1d4 관통</td><td>배후 공격, 치명 d8, 비무장, 맹독</td></tr><tr><td>늑대</td><td>턱</td><td>1d10 관통</td><td>넘어뜨리기, 비무장</td></tr></tbody></table>\n<p>*거미의 거미줄 공격은 피해를 주지 않지만, 명중하면 대상은 1라운드 동안 이동 속도에 -10피트 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상황 페널티</span>를 받습니다. 이 페널티를 받는 동안 같은 캐릭터의 거미줄 공격에 또 맞으면, 대신 당신의 <span class=\"ref-link rule-link\" data-rule=\"class-dc\">클래스 DC</span>에 대한 <span class=\"ref-link\" data-ref=\"actions.escape\">탈출</span> 판정에 성공할 때까지 <span class=\"ref-link\" data-ref=\"conditions.immobilized\">이동 불가</span> 상태가 됩니다.</p>",
+   "desc": "<p>분노하면 야생 포식자의 격정이 차올라 사나운 비무장 공격을 하게 됩니다. 유인원이나 곰처럼 흉포한 동물을 숭배하는 문화에서 이 본능을 지닌 바바리안이 많이 나옵니다. 통제할 수 없는 짐승 같은 면과 싸우고 있을 수도 있고, 늑대인간이나 다른 수인의 후손일 수도 있습니다. 「동물 본능」 표에서 당신이 고른 동물과 가장 가까운 동물을 고릅니다.</p>\n<p><strong>본능 능력—짐승의 분노</strong> 분노하는 동안 고른 동물의 비무장 공격을 얻지만 무기를 쓸 수 없습니다. 얻는 공격과 그 피해, 특성은 「동물 본능」 표에 있습니다. 이 공격은 난투 무기군에 속합니다. 분노 행동에 변형 특성과 원시 특성이 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 고른 동물이 주는 비무장 공격의 피해 주사위 크기가 한 단계 커지고, 그 공격에 분노가 주는 추가 피해가 2에서 5로 늘어납니다. 상급 무기 특화가 있다면 그 추가 피해가 5에서 12로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 관통 피해와 참격 피해에 저항합니다.</p>\n<h2>동물 본능</h2>\n<table class=\"pf2e remaster\"><thead><tr><th>동물</th><th>공격</th><th>피해</th><th>특성</th></tr></thead><tbody><tr><td>안킬로사우루스</td><td>꼬리</td><td>1d10 타격</td><td>파괴, 비무장</td></tr><tr><td>개미</td><td>큰턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>유인원</td><td>주먹</td><td>1d10 타격</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">박쥐</td><td>송곳니</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>날개</td><td>1d4 관통</td><td>패리, 비무장</td></tr><tr><td rowspan=\"2\">곰</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td rowspan=\"2\">새</td><td>부리</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>갈퀴발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td>브론토사우루스</td><td>꼬리</td><td>1d10 타격</td><td>넘어뜨리기, 비무장</td></tr><tr><td>황소</td><td>뿔</td><td>1d10 관통</td><td>밀기, 비무장</td></tr><tr><td rowspan=\"2\">고양이</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>발톱</td><td>1d6 참격</td><td>기민, 비무장</td></tr><tr><td rowspan=\"2\">게</td><td>발톱</td><td>1d10 타격</td><td>파괴, 비무장</td></tr><tr><td>발톱</td><td>1d4 참격</td><td>패리, 비무장</td></tr><tr><td rowspan=\"2\">악어</td><td>턱</td><td>1d10 관통</td><td>비무장</td></tr><tr><td>꼬리</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>사슴</td><td>뿔</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">개구리</td><td>턱</td><td>1d10 타격</td><td>비무장</td></tr><tr><td>혀</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>범고래</td><td>턱</td><td>1d8 관통</td><td>기세, 비무장</td></tr><tr><td rowspan=\"2\">전갈</td><td>침</td><td>1d6 관통</td><td>도달, 비무장, 맹독</td></tr><tr><td>집게발</td><td>1d4 참격</td><td>패리, 비무장</td></tr><tr><td>바다표범</td><td>턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>상어</td><td>턱</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td>뱀</td><td>송곳니</td><td>1d10 관통</td><td>붙잡기, 비무장</td></tr><tr><td rowspan=\"2\">거미</td><td>송곳니</td><td>1d8 관통</td><td>붙잡기, 비무장, 맹독</td></tr><tr><td>거미줄</td><td>특수*</td><td>거리 증가 15피트</td></tr><tr><td rowspan=\"2\">티라노사우루스</td><td>턱</td><td>1d8 관통</td><td>치명 d12, 비무장</td></tr><tr><td>꼬리</td><td>1d6 타격</td><td>기민, 비무장</td></tr><tr><td>말벌</td><td>침</td><td>1d4 관통</td><td>배후 공격, 치명 d8, 비무장, 맹독</td></tr><tr><td>늑대</td><td>턱</td><td>1d10 관통</td><td>넘어뜨리기, 비무장</td></tr></tbody></table>\n<p>*거미의 거미줄 공격은 피해를 주지 않지만, 명중하면 대상은 1라운드 동안 이동 속도에 -10피트 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상황 페널티</span>를 받습니다. 이 페널티를 받는 동안 같은 캐릭터의 거미줄 공격에 또 맞으면, 대신 당신의 <span class=\"ref-link rule-link\" data-rule=\"class-dc\">클래스 DC</span>에 대한 <span class=\"ref-link\" data-ref=\"actions.escape\">탈출</span> 판정에 성공할 때까지 <span class=\"ref-link\" data-ref=\"conditions.immobilized\">이동 불가</span> 상태가 됩니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -160,7 +160,7 @@
    "subclass_type": "본능",
    "name_ko": "영혼 본능",
    "name_en": "Spirit Instinct",
-   "desc": "<p>주변의 영혼을 민감하게 느끼든, 조상이나 유령을 섬기든, 조상이나 친척, 친구, 원수의 망령에 시달리든, 당신의 분노는 영적 빙의의 모습을 띱니다.</p>\n<p><strong>본능 능력—영혼의 분노</strong> 분노할 때 분노가 주는 추가 피해를 2에서 3으로 늘리고, 그 피해 유형을 무기나 비무장 공격의 유형 대신 영혼으로 바꿀 수 있습니다(분노할 때마다 고릅니다). 영혼 피해를 주기로 하면 무기나 비무장 공격이 <span class=\"ref-link\" data-ref=\"equipment.ghost-touch\">고스트 터치</span> 특성 룬의 효과를 얻어 비물질 크리처에게 더 잘 통하고, <span class=\"ref-link\" data-ref=\"actions.rage\">분노</span> 행동에 신성 특성과 영혼 특성이 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 영혼의 분노를 쓸 때 분노가 주는 추가 피해가 3에서 7로 늘어납니다. 상급 무기 특화가 있다면 대신 13으로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 공허 피해에 저항하고, 피해 유형과 상관없이 언데드 크리처의 공격과 능력이 주는 피해에도 저항합니다.</p>",
+   "desc": "<p>주변의 영혼을 민감하게 느끼든, 조상이나 유령을 섬기든, 조상이나 친척, 친구, 원수의 망령에 시달리든, 당신의 분노는 영적 빙의의 모습을 띱니다.</p>\n<p><strong>본능 능력—영혼의 분노</strong> 분노할 때 분노가 주는 추가 피해를 2에서 3으로 늘리고, 그 피해 유형을 무기나 비무장 공격의 유형 대신 영혼으로 바꿀 수 있습니다(분노할 때마다 고릅니다). 영혼 피해를 주기로 하면 무기나 비무장 공격이 <span class=\"ref-link\" data-ref=\"equipment.ghost-touch\">고스트 터치</span> 특성 룬의 효과를 얻어 비실체 크리처에게 더 잘 통하고, <span class=\"ref-link\" data-ref=\"actions.rage\">분노</span> 행동에 신성 특성과 영혼 특성이 붙습니다.</p>\n<p><strong>전문화 능력(7레벨)</strong> 영혼의 분노를 쓸 때 분노가 주는 추가 피해가 3에서 7로 늘어납니다. 상급 무기 특화가 있다면 대신 13으로 늘어납니다.</p>\n<p><strong>분노 저항(9레벨)</strong> 공허 피해에 저항하고, 피해 유형과 상관없이 언데드 크리처의 공격과 능력이 주는 피해에도 저항합니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -306,7 +306,7 @@
    "subclass_type": "대의",
    "name_ko": "신성모독",
    "name_en": "Desecration",
-   "desc": "<p><strong>성별화</strong> 불경한 성별화가 필요합니다.</p>\n<p>누가 다치든 상관없이 원하는 것은 언제나 차지하고, 손대는 모든 것에 악한 영향을 퍼뜨립니다.</p>\n<p><strong>계율</strong> 가는 길에 있는 순수하거나 신성한 것을 모두 뒤엎거나 타락시키기, 순수함이나 신성함을 믿는 이들에게 의심을 심기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.selfish-shield\">이기적인 방패</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 매력 수정치가 +3 이상이라면, 이 반응을 유발한 피해에 대한 저항이 매력 수정치 + 레벨의 절반이 됩니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안의 모든 적은 당신의 다음 턴이 시작될 때까지 당신에 대한 명중 굴림에 -1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 페널티</span>를 받습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 불경한 성별화가 필요합니다.</p>\n<p>누가 다치든 상관없이 원하는 것은 언제나 차지하고, 손대는 모든 것에 악한 영향을 퍼뜨립니다.</p>\n<p><strong>계율</strong> 가는 길에 있는 순수하거나 신성한 것을 모두 뒤엎거나 타락시키기, 순수함이나 신성함을 믿는 이들에게 의심을 심기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.selfish-shield\">이기적인 방패</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 매력 수정치가 +3 이상이라면, 이 반응을 발동시킨 피해에 대한 저항이 매력 수정치 + 레벨의 절반이 됩니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안의 모든 적은 당신의 다음 턴이 시작될 때까지 당신에 대한 명중 굴림에 -1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 페널티</span>를 받습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -352,7 +352,7 @@
    "subclass_type": "대의",
    "name_ko": "불의",
    "name_en": "Iniquity",
-   "desc": "<p><strong>성별화</strong> 불경한 성별화가 필요합니다.</p>\n<p>명예도 정직함도 없으며, 친절이라는 헛된 희망을 짓밟는 데 힘을 쏟습니다.</p>\n<p><strong>계율</strong> 거슬리거나 앞을 막는 것을 파괴하기, 남을 이용하고 속이고 훔치기.</p>\n<p><strong>금기</strong> 신이 요구하는 것이 아닌 다른 법에 자신을 얽매기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.destructive-vengeance\">파괴적 복수</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 처음 반응으로 피해를 받은 적은 당신의 매력 수정치만큼 지속 영혼 피해도 받습니다. (반응 자체가 주는 피해에만 적용되며, 그 뒤 당신의 타격이 주는 피해에는 적용되지 않습니다.)</p>\n<p><strong>고양된 반응(11레벨)</strong> 이 반응을 유발한 크리처를 뺀 챔피언 오라 안의 모든 적은, 그 크리처에게 준 피해의 절반을 받습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 불경한 성별화가 필요합니다.</p>\n<p>명예도 정직함도 없으며, 친절이라는 헛된 희망을 짓밟는 데 힘을 쏟습니다.</p>\n<p><strong>계율</strong> 거슬리거나 앞을 막는 것을 파괴하기, 남을 이용하고 속이고 훔치기.</p>\n<p><strong>금기</strong> 신이 요구하는 것이 아닌 다른 법에 자신을 얽매기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.destructive-vengeance\">파괴적 복수</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 처음 반응으로 피해를 받은 적은 당신의 매력 수정치만큼 지속 영혼 피해도 받습니다. (반응 자체가 주는 피해에만 적용되며, 그 뒤 당신의 타격이 주는 피해에는 적용되지 않습니다.)</p>\n<p><strong>고양된 반응(11레벨)</strong> 이 반응을 발동시킨 크리처를 뺀 챔피언 오라 안의 모든 적은, 그 크리처에게 준 피해의 절반을 받습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -375,7 +375,7 @@
    "subclass_type": "대의",
    "name_ko": "정의",
    "name_en": "Justice",
-   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>신의 이름으로 정의를 좇아, 법을 따르고 법을 어긴 자를 벌합니다.</p>\n<p><strong>계율</strong> 법을 따르기, 정당한 권위나 지도자를 존중하기.</p>\n<p><strong>금기</strong> 남을 이용하기, 속임수 쓰기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.retributive-strike\">보복적 타격</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 타격이 명중하면 대상은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안에서 대상이 근접 <span class=\"ref-link rule-link\" data-rule=\"reach\">도달 거리</span> 안에 있는 아군은 각자 반응을 써서 -5 페널티를 받고 대상을 타격할 수 있습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>신의 이름으로 정의를 좇아, 법을 따르고 법을 어긴 자를 벌합니다.</p>\n<p><strong>계율</strong> 법을 따르기, 정당한 권위나 지도자를 존중하기.</p>\n<p><strong>금기</strong> 남을 이용하기, 속임수 쓰기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.retributive-strike\">보복적 타격</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 타격이 명중하면 대상은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 챔피언 오라 안에서 대상이 근접 <span class=\"ref-link rule-link\" data-rule=\"reach\">도달 거리</span> 안에 있는 아군은 각자 반응을 써서 –5 페널티를 받고 대상을 타격할 수 있습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -396,7 +396,7 @@
    "subclass_type": "대의",
    "name_ko": "해방",
    "name_en": "Liberation",
-   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>모든 이가 속박과 억압에서 벗어나는 날을 보고야 말 것입니다.</p>\n<p><strong>계율</strong> 노예제와 폭정에 맞서기, 남이 스스로 결정할 자유를 위해 싸우기, 남이 자기 삶을 두고 내린 선택을 존중하기.</p>\n<p><strong>금기</strong> 누군가를 억지로 또는 위협하여 특정하게 행동하게 하기, 노예제나 폭정에 가담하기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.liberating-step\">해방의 발걸음</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 아군을 옭아맨 자를 벌합니다. 해방의 걸음을 쓸 때 이 반응을 유발한 적이 어떤 효과로 아군을 <span class=\"ref-link\" data-ref=\"conditions.grabbed\">붙잡힘</span>, <span class=\"ref-link\" data-ref=\"conditions.restrained\">포박</span>, <span class=\"ref-link\" data-ref=\"conditions.immobilized\">이동 불가</span>, <span class=\"ref-link\" data-ref=\"conditions.paralyzed\">마비</span> 상태로 만들고 있었다면, 그 적은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 해방의 걸음을 받은 아군에 더해, 당신과 챔피언 오라 안의 다른 모든 아군이 <span class=\"ref-link rule-link\" data-rule=\"action-types\">자유 행동</span>으로 걸음 행동을 할 수 있습니다. 해방의 걸음을 받은 아군이 움직일 수 없더라도 당신과 아군들은 이 혜택을 받습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>모든 이가 속박과 억압에서 벗어나는 날을 보고야 말 것입니다.</p>\n<p><strong>계율</strong> 노예제와 폭정에 맞서기, 남이 스스로 결정할 자유를 위해 싸우기, 남이 자기 삶을 두고 내린 선택을 존중하기.</p>\n<p><strong>금기</strong> 누군가를 억지로 또는 위협하여 특정하게 행동하게 하기, 노예제나 폭정에 가담하기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.liberating-step\">해방의 발걸음</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 아군을 옭아맨 자를 벌합니다. 해방의 걸음을 쓸 때 이 반응을 발동시킨 적이 어떤 효과로 아군을 <span class=\"ref-link\" data-ref=\"conditions.grabbed\">붙잡힘</span>, <span class=\"ref-link\" data-ref=\"conditions.restrained\">포박</span>, <span class=\"ref-link\" data-ref=\"conditions.immobilized\">이동 불가</span>, <span class=\"ref-link\" data-ref=\"conditions.paralyzed\">마비</span> 상태로 만들고 있었다면, 그 적은 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 해방의 걸음을 받은 아군에 더해, 당신과 챔피언 오라 안의 다른 모든 아군이 <span class=\"ref-link rule-link\" data-rule=\"action-types\">자유 행동</span>으로 걸음 행동을 할 수 있습니다. 해방의 걸음을 받은 아군이 움직일 수 없더라도 당신과 아군들은 이 혜택을 받습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -417,7 +417,7 @@
    "subclass_type": "대의",
    "name_ko": "복종",
    "name_en": "Obedience",
-   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>사회에 질서가 있는 데는 그만한 이유가 있으며, 모두가 제자리에 맞게 처신해야 합니다.</p>\n<p><strong>계율</strong> 올바른 위계를 지키게 하기, 정당하지 않은 위계를 무너뜨리기, 그 일에 가장 알맞은 사람이 자신일 때 앞장서기.</p>\n<p><strong>금기</strong> 자신보다 못한 자가 자신에게 권력을 휘두르거나 자신을 이끌게 두기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.iron-command\">철의 명령</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 적이 거부하면 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 이 반응을 유발한 크리처를 뺀 챔피언 오라 안의 모든 적도 각자 <span class=\"ref-link\" data-ref=\"conditions.prone\">넘어짐</span> 상태가 되거나 정신 피해를 받아야 합니다(적마다 스스로 고릅니다). 이 크리처들은 최소 피해만 받습니다(보통 11레벨에 3, 12레벨에 4, 16레벨에 5, 19레벨에 6). 이들이 받는 효과는 강철의 명령을 바꾸는 다른 능력으로 달라지지 않습니다. 예를 들어 강철의 뒤끝 재주로 이 반응을 유발하지 않은 크리처의 피해를 지속 정신 피해로 바꿀 수는 없습니다.</p>",
+   "desc": "<p><strong>성별화</strong> 성별화와 상관없이 고를 수 있습니다.</p>\n<p>사회에 질서가 있는 데는 그만한 이유가 있으며, 모두가 제자리에 맞게 처신해야 합니다.</p>\n<p><strong>계율</strong> 올바른 위계를 지키게 하기, 정당하지 않은 위계를 무너뜨리기, 그 일에 가장 알맞은 사람이 자신일 때 앞장서기.</p>\n<p><strong>금기</strong> 자신보다 못한 자가 자신에게 권력을 휘두르거나 자신을 이끌게 두기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.iron-command\">철의 명령</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 적이 거부하면 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 이 반응을 발동시킨 크리처를 뺀 챔피언 오라 안의 모든 적도 각자 <span class=\"ref-link\" data-ref=\"conditions.prone\">넘어짐</span> 상태가 되거나 정신 피해를 받아야 합니다(적마다 스스로 고릅니다). 이 크리처들은 최소 피해만 받습니다(보통 11레벨에 3, 12레벨에 4, 16레벨에 5, 19레벨에 6). 이들이 받는 효과는 강철의 명령을 바꾸는 다른 능력으로 달라지지 않습니다. 예를 들어 강철의 뒤끝 재주로 이 반응을 유발하지 않은 크리처의 피해를 지속 정신 피해로 바꿀 수는 없습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -438,7 +438,7 @@
    "subclass_type": "대의",
    "name_ko": "구원",
    "name_en": "Redemption",
-   "desc": "<p><strong>성별화</strong> 신성한 성별화가 필요합니다.</p>\n<p>모두가 조화롭게 살기를 바라며, 남들이라면 죽이거나 버렸을 이들을 구원하려 온 힘을 다합니다.</p>\n<p><strong>계율</strong> 악행을 저지르는 이를 구원하려 하기, 권위나 신분에 상관없이 남에게 연민을 보이기.</p>\n<p><strong>금기</strong> 구원받을 기회를 먼저 주지 않고 지성 있는 적을 죽이기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.glimpse-of-redemption\">구원의 찰나</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 적이 거부하면 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 적이 거부하면, 저항을 당신과 챔피언 오라 안의 모든 아군(이 반응을 유발한 아군 포함)에게 주기로 할 수 있습니다. 그러면 모두가 받는 저항이 2 줄어듭니다.</p>",
+   "desc": "<p><strong>성별화</strong> 신성한 성별화가 필요합니다.</p>\n<p>모두가 조화롭게 살기를 바라며, 남들이라면 죽이거나 버렸을 이들을 구원하려 온 힘을 다합니다.</p>\n<p><strong>계율</strong> 악행을 저지르는 이를 구원하려 하기, 권위나 신분에 상관없이 남에게 연민을 보이기.</p>\n<p><strong>금기</strong> 구원받을 기회를 먼저 주지 않고 지성 있는 적을 죽이기.</p>\n<hr />\n<p><strong>챔피언의 반응</strong> <span class=\"ref-link\" data-ref=\"actions.glimpse-of-redemption\">구원의 찰나</span></p>\n<p><strong>끈질긴 반응(9레벨)</strong> 적이 거부하면 당신의 매력 수정치만큼 지속 영혼 피해를 받습니다.</p>\n<p><strong>고양된 반응(11레벨)</strong> 적이 거부하면, 저항을 당신과 챔피언 오라 안의 모든 아군(이 반응을 발동시킨 아군 포함)에게 주기로 할 수 있습니다. 그러면 모두가 받는 저항이 2 줄어듭니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -545,14 +545,14 @@
      "lv": 1,
      "name_ko": "경갑·평갑 숙련, 인내 전문가",
      "name_en": "First Doctrine",
-     "desc": "전쟁사제 교리를 따르는 전투 훈련을 받습니다. 경갑과 평갑(중갑)에 훈련되고, 인내 내성 숙련도가 전문가로 증가하며, 방패 막기 재주를 얻습니다. 신격 선호 무기가 단순 무기나 비무장이면 치명적 소박함 재주도 얻습니다.",
+     "desc": "전투 사제의 교리에 따라 싸우는 법을 익힙니다. 경갑과 평갑에 숙련되고, 인내 내성의 숙련도가 전문가 등급이 되며, 방패 막기 재주를 얻습니다. 신의 선호 무기가 단순 무기나 비무장 공격이라면 치명적인 단순함 재주도 얻습니다.",
      "slug": "warpriest-martial-armor-training"
     },
     {
      "lv": 3,
      "name_ko": "군용 무기 숙련",
      "name_en": "Second Doctrine",
-     "desc": "2차 교의로 군용 무기에 훈련됩니다.",
+     "desc": "군용 무기에 숙련됩니다.",
      "slug": "warpriest-second-doctrine"
     },
     {
@@ -566,7 +566,7 @@
      "lv": 7,
      "name_ko": "무기 전문가",
      "name_en": "Third Doctrine",
-     "desc": "신격 선호 무기, 군용·단순 무기, 비무장 공격에 전문가가 됩니다. 선호 무기로 명중에 대성공하면 무기의 치명적 특수화 효과를 적용하고, 클래스 DC 대신 주문 DC를 쓸 수 있습니다.",
+     "desc": "신의 선호 무기, 군용 무기, 단순 무기, 비무장 공격의 숙련도가 전문가 등급이 됩니다. 신의 선호 무기로 한 명중 굴림에서 대성공하면 그 무기의 치명타 특화 효과를 적용하며, 이때 클래스 DC 대신 주문 DC를 쓸 수 있습니다.",
      "slug": "warpriest-third-doctrine"
     },
     {
@@ -651,8 +651,8 @@
    "subclass_type": "교단",
    "name_ko": "동물",
    "name_en": "Animal",
-   "flavor": "야수와 강한 유대를 지녀, 늘 그들을(그리고 그들이 당신을) 자기 종족보다 더 잘 이해한다고 느낍니다. 자연의 동물을 대변하며, 강력한 동물 동료가 곁을 지킵니다.",
-   "anathema": "동물에게 무분별한 잔혹 행위를 저지르거나 불필요하게 동물을 죽이는 것. (자신을 방어하거나 식량을 위해 고통 없이 죽이는 것은 막지 않습니다.)",
+   "flavor": "짐승과 강하게 이어져 있어, 당신도 짐승도 동족보다 서로를 더 잘 이해한다고 느껴 왔습니다. 강력한 동물 동료를 곁에 두고 자연의 동물을 대변합니다.",
+   "anathema": "동물에게 함부로 잔혹하게 굴거나 불필요하게 죽이기. (동물에게서 자신을 지키거나 먹기 위해 고통 없이 죽이는 것은 괜찮습니다.)",
    "desc": "<p>짐승과 강하게 이어져 있어, 당신도 짐승도 동족보다 서로를 더 잘 이해한다고 느껴 왔습니다. 강력한 동물 동료를 곁에 두고 자연의 동물을 대변합니다.</p>\n<p><strong>교단 기술</strong> 운동</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.animal-companion\">동물 동료</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.heal-animal\">동물 치유</span></p>\n<p><strong>금기</strong> 동물에게 함부로 잔혹하게 굴거나 불필요하게 죽이기. (동물에게서 자신을 지키거나 먹기 위해 고통 없이 죽이는 것은 괜찮습니다.)</p>",
    "granted_skills": [
     "athletics"
@@ -680,8 +680,8 @@
    "subclass_type": "교단",
    "name_ko": "잎",
    "name_en": "Leaf",
-   "flavor": "자연의 풍요를 경외하며, 야생의 정원사이자 수호자로 살아갑니다. 레시 패밀리어를 곁에 두고 재난이나 무분별한 개발 뒤 땅이 다시 자라나도록 돕고, 초목을 해치려는 자들에게는 그 초목을 돌려세웁니다.",
-   "anathema": "식물이나 균류에게 무분별한 잔혹 행위를 저지르거나 불필요하게 그들을 죽이는 것. (자신을 방어하거나 생존을 위해 수확하는 것은 막지 않습니다.)",
+   "flavor": "자연의 풍요를 받들며 야생의 정원사이자 관리인으로 일합니다. 레시 사역마를 곁에 두고, 재해나 무분별한 확장으로 망가진 땅이 되살아나게 돕고, 식물을 학대하는 자에게 식물로 맞섭니다.",
+   "anathema": "식물이나 균류에게 함부로 잔혹하게 굴거나 불필요하게 죽이기. (자신을 지키거나 살아가기 위해 거두는 것은 괜찮습니다.)",
    "desc": "<p>자연의 풍요를 받들며 야생의 정원사이자 관리인으로 일합니다. 레시 사역마를 곁에 두고, 재해나 무분별한 확장으로 망가진 땅이 되살아나게 돕고, 식물을 학대하는 자에게 식물로 맞섭니다.</p>\n<p><strong>교단 기술</strong> 외교</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.leshy-familiar\">레시 사역마</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.cornucopia\">풍요의 뿔</span></p>\n<p><strong>금기</strong> 식물이나 균류에게 함부로 잔혹하게 굴거나 불필요하게 죽이기. (자신을 지키거나 살아가기 위해 거두는 것은 괜찮습니다.)</p>",
    "granted_skills": [
     "diplomacy"
@@ -709,9 +709,9 @@
    "subclass_type": "교단",
    "name_ko": "폭풍",
    "name_en": "Storm",
-   "flavor": "폭풍 아래 태어났든 맑은 하늘에서 내리친 번개에서 살아남았든, 이제 당신은 심장에 폭풍의 분노를 품고 천둥을 무시무시한 파괴력으로 이끌며 바람을 타고 하늘을 누빕니다.",
-   "anathema": "공기를 오염시키거나, 심각한 대기 오염 또는 기후 변동을 일으키는 자들이 처벌받지 않도록 방치하는 것. (단지 잠재적 환경 피해에 대해서까지 행동을 강요하거나, 명백히 우월한 적에 맞서 자신을 희생하도록 강요하지는 않습니다.)",
-   "desc": "<p>폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.</p>\n<p><strong>교단 기술</strong> 곡예</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.storm-born\">폭풍의 아이</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.tempest-surge\">폭풍 쇄도</span></p>\n<p><strong>금기</strong> 공기를 오염시키기, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 두기. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)</p>",
+   "flavor": "폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.",
+   "anathema": "공기를 오염시킨다, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 둔다. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)",
+   "desc": "<p>폭풍 아래 태어났든 마른하늘의 벼락에서 살아남았든, 이제 가슴에 폭풍의 격정을 품고 천둥을 무시무시한 파괴의 힘으로 쏟아 내며 바람을 타고 하늘을 납니다.</p>\n<p><strong>교단 기술</strong> 곡예</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.storm-born\">폭풍의 아이</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.tempest-surge\">폭풍 쇄도</span></p>\n<p><strong>금기</strong> 공기를 오염시킨다, 심각한 대기 오염이나 기후 변화를 일으킨 자를 벌하지 않고 둔다. (환경에 해가 될 가능성이 있을 뿐인 일에 나서거나, 명백히 강한 적에게 목숨을 버려 가며 맞설 의무는 없습니다.)</p>",
    "granted_skills": [
     "acrobatics"
    ],
@@ -738,8 +738,8 @@
    "subclass_type": "교단",
    "name_ko": "야생",
    "name_en": "Untamed",
-   "flavor": "통제할 수 없는 자연 세계의 부름이 온몸을 타고 흐릅니다. 야생 동물의 손에 자랐을 수도, 도시에서 자란 뒤 그 인위를 거부하게 되었을 수도 있습니다. 이제 원시 마법이 길들여지지 않은 생물의 형상을 두를 능력을 당신에게 부여합니다.",
-   "anathema": "문명의 유혹에 완전히 길들여지는 것. (가공된 물품을 사거나 쓰는 것, 모험을 위해 도시에 머무는 것까지 막지는 않지만, 그런 편의에 의존하거나 그런 곳을 진정한 영구 거처로 삼을 수는 없습니다.)",
+   "flavor": "걷잡을 수 없는 자연의 부름이 온몸을 휘감습니다. 야생 동물의 손에 자랐을 수도 있고, 도시에서 자라다가 그 인위적인 것들을 거부하게 되었을 수도 있습니다. 이제 원시 마법으로 길들여지지 않은 크리처의 모습을 취할 수 있습니다.",
+   "anathema": "문명의 유혹에 완전히 길들여지기. (가공된 물건을 사고 쓰거나 모험 때문에 도시에 머무는 것은 괜찮지만, 그 편리함에 기대거나 그런 곳을 영원한 집으로 삼아서는 안 됩니다.)",
    "desc": "<p>걷잡을 수 없는 자연의 부름이 온몸을 휘감습니다. 야생 동물의 손에 자랐을 수도 있고, 도시에서 자라다가 그 인위적인 것들을 거부하게 되었을 수도 있습니다. 이제 원시 마법으로 길들여지지 않은 크리처의 모습을 취할 수 있습니다.</p>\n<p><strong>교단 기술</strong> 위협</p>\n<p><strong>드루이드 재주</strong> <span class=\"ref-link\" data-ref=\"feats.untamed-form\">야생 형태</span></p>\n<p><strong>교단 주문</strong> <span class=\"ref-link\" data-ref=\"spells.untamed-shift\">야생 변이</span></p>\n<p><strong>금기</strong> 문명의 유혹에 완전히 길들여지기. (가공된 물건을 사고 쓰거나 모험 때문에 도시에 머무는 것은 괜찮지만, 그 편리함에 기대거나 그런 곳을 영원한 집으로 삼아서는 안 됩니다.)</p>",
    "granted_skills": [
     "intimidation"
@@ -767,7 +767,7 @@
    "subclass_type": "방법론",
    "name_ko": "연금술 방법론",
    "name_en": "Alchemical Sciences Methodology",
-   "desc": "<p>당신의 방법론은 화학적·연금술적 분석을 중시하며, 현장에서 나온 특이한 입자와 액체에서 정보를 모읍니다. 수사에 도움이 될 약 몇 가지쯤은 뚝딱 만들 만큼 연금술에 밝습니다.</p>\n<p>제작에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.alchemical-crafting\">연금술 제작</span> 기술 재주를 얻습니다. 표준 제조법 책을 가지고 시작하며, 여기에는 연금술 제작 재주로 얻은 제조법에 더해 당신이 고른 1레벨 일반 연금술 아이템(엘릭서나 도구) 2가지의 제조법이 있습니다. 레벨이 오를 때마다, 만들 수 있는 레벨의 일반 연금술 엘릭서나 연금술 도구 1가지의 제조법을 배웁니다.</p>\n<p>일일 준비 때 지능 수정치만큼 다용도 약병을 만들 수 있습니다. 다용도 약병의 자세한 내용은 연금술사 클래스에 나와 있습니다.</p>\n<p><span class=\"ref-link\" data-ref=\"actions.quick-tincture\">신속한 팅크</span> 행동을 얻습니다. 이 행동으로 약병 하나를, 제조법을 아는 엘릭서나 연금술 도구로 바꿀 수 있습니다. 연금술사 멀티클래스 아키타입 등으로 다용도 약병을 만드는 방법이 둘 이상이라면, 다용도 약병이 필요한 어떤 능력에든 어느 약병이나 쓸 수 있습니다.</p>",
+   "desc": "<p>당신의 방법론은 화학적·연금술적 분석을 중시하며, 현장에서 나온 특이한 입자와 액체에서 정보를 모읍니다. 수사에 도움이 될 약 몇 가지쯤은 뚝딱 만들 만큼 연금술에 밝습니다.</p>\n<p>제작에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.alchemical-crafting\">연금술 제작</span> 기술 재주를 얻습니다. 표준 제조법 책을 가지고 시작하며, 여기에는 연금술 제작 재주로 얻은 제조법에 더해 당신이 고른 1레벨 일반 연금술 아이템(엘릭서나 도구) 2가지의 제조법이 있습니다. 레벨이 오를 때마다, 만들 수 있는 레벨의 일반 연금술 엘릭서나 연금술 도구 1가지의 제조법을 배웁니다.</p>\n<p>매일 준비 때 지능 수정치만큼 다용도 약병을 만들 수 있습니다. 다용도 약병의 자세한 내용은 연금술사 클래스에 나와 있습니다.</p>\n<p><span class=\"ref-link\" data-ref=\"actions.quick-tincture\">신속한 팅크</span> 행동을 얻습니다. 이 행동으로 약병 하나를, 제조법을 아는 엘릭서나 연금술 도구로 바꿀 수 있습니다. 연금술사 멀티클래스 아키타입 등으로 다용도 약병을 만드는 방법이 둘 이상이라면, 다용도 약병이 필요한 어떤 능력에든 어느 약병이나 쓸 수 있습니다.</p>",
    "granted_skills": [],
    "granted_feats": [
     "alchemical-crafting"
@@ -920,7 +920,7 @@
    "subclass_type": "신비",
    "name_ko": "전투",
    "name_en": "Battle",
-   "desc": "<p>전쟁의 힘이 강인한 육체와 전술 지식을 채워 줍니다. 그 힘은 당신이 전투의 영광을 드높이거나, 더 나은 세상을 위해 싸우거나, 피할 수 없는 분쟁에 대비하거나, 끝나지 않을 전쟁을 견뎌 내기를 바랍니다. 고룸, 이오메데, 로바구그, 전쟁의 기수 슈리엘, 밤의 여왕 아이세스, 부드라의 신 디오마줄 같은 신에게서 힘을 끌어낼 수도 있고, 천국과 지옥의 군대, 원소계, 외신들의 끝없는 싸움이나 오랜 세월 전쟁에서 싸운 이들의 집단적인 영혼에서 힘을 찾을 수도 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.shield\">방패</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.telekinetic-maneuver\">염동 기동</span></li><li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.weapon-storm\">무기 폭풍</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.weapon-trance\">무기 트랜스</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.battlefield-persistence\">전장의 끈기</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.revel-in-retribution\">보복의 기쁨</span></li></ul>\n<p><strong>관련 영역</strong> 파괴, 괴력, 보호, 열성</p>\n<p><strong>신비의 기술</strong> 운동</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.oracular-warning\">오라클의 경고</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-the-mortal-warrior\">필멸의 전사의 저주</span></p>",
+   "desc": "<p>전쟁의 힘이 강인한 육체와 전술 지식을 채워 줍니다. 그 힘은 당신이 전투의 영광을 드높이거나, 더 나은 세상을 위해 싸우거나, 피할 수 없는 분쟁에 대비하거나, 끝나지 않을 전쟁을 견뎌 내기를 바랍니다. 고룸, 이오메데, 로바구그, 전쟁의 기수 주리엘, 밤의 여왕 아이세스, 부드라의 신 디오마줄 같은 신에게서 힘을 끌어낼 수도 있고, 천국과 지옥의 군대, 원소계, 외신들의 끝없는 싸움이나 오랜 세월 전쟁에서 싸운 이들의 집단적인 영혼에서 힘을 찾을 수도 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.shield\">방패</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.telekinetic-maneuver\">염동 기동</span></li><li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.weapon-storm\">무기 폭풍</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.weapon-trance\">무기 트랜스</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.battlefield-persistence\">전장의 끈기</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.revel-in-retribution\">보복의 기쁨</span></li></ul>\n<p><strong>관련 영역</strong> 파괴, 괴력, 보호, 열성</p>\n<p><strong>신비의 기술</strong> 운동</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.oracular-warning\">오라클의 경고</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-the-mortal-warrior\">필멸의 전사의 저주</span></p>",
    "granted_skills": [
     "athletics"
    ],
@@ -1106,7 +1106,7 @@
    "subclass_type": "신비",
    "name_ko": "불꽃",
    "name_en": "Flames",
-   "desc": "<p>불은 세계의 중심에도, 태양의 중심에도, 문명의 중심에도 있습니다. 이 원소의 힘 자체를 받들거나, 불의 원소계에서 힘을 끌어오거나, 아스모데우스, 사렌래, 재앙과 화산을 다스리는 티안의 여신 레이디 난비오, 불의 원소 군주 이메리 같은 신들을 섬길 수 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.ignition\">점화</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.breathe-fire\">불 뿜기</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.blazing-bolt\">타오르는 화살</span></li><li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.fireball\">화염구</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.incendiary-aura\">인화 오라</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.whirling-flames\">소용돌이치는 불꽃</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.flaming-fusillade\">불꽃 연사</span></li></ul>\n<p><strong>관련 영역</strong> 먼지, 화염, 별, 태양</p>\n<p><strong>신비의 기술</strong> 곡예</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.foretell-harm\">해악 예지</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-engulfing-flames\">휘감는 불길의 저주</span></p>",
+   "desc": "<p>불은 세계의 중심에도, 태양의 중심에도, 문명의 중심에도 있습니다. 이 원소의 힘 자체를 받들거나, 불의 원소계에서 힘을 끌어오거나, 아스모데우스, 사렌래, 재앙과 화산을 다스리는 티안의 여신 레이디 난뵤, 불의 원소 군주 이메리 같은 신들을 섬길 수 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.ignition\">점화</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.breathe-fire\">불 뿜기</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.blazing-bolt\">타오르는 화살</span></li><li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.fireball\">화염구</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.incendiary-aura\">인화 오라</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.whirling-flames\">소용돌이치는 불꽃</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.flaming-fusillade\">불꽃 연사</span></li></ul>\n<p><strong>관련 영역</strong> 먼지, 화염, 별, 태양</p>\n<p><strong>신비의 기술</strong> 곡예</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.foretell-harm\">해악 예지</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-engulfing-flames\">휘감는 불길의 저주</span></p>",
    "granted_skills": [
     "acrobatics"
    ],
@@ -1168,7 +1168,7 @@
    "subclass_type": "신비",
    "name_ko": "생명",
    "name_en": "Life",
-   "desc": "<p>살아 있는 존재 안에서 끝없이 흐르는 생명력이 손에 잡힐 듯 느껴집니다. 생명의 신성함을 지키려 할 수도 있고, 오히려 허물려 할 수도 있습니다. 세상 모든 생명의 활력에서 힘을 끌어내거나, 창조의 대장간과 이어져 있거나, 이로리, 파라스마, 사렌래, 의학의 신 치중 같은 신들을 받들 수 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.vitality-lash\">활력 채찍</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.soothe\">위로</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.false-vitality\">거짓 활력</span></li><li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.grisly-growths\">끔찍한 증식</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.life-link\">생명 연결</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.delay-affliction\">고통 늦추기</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.life-giving-form\">생명을 주는 형태</span></li></ul>\n<p><strong>관련 영역</strong> 죽음, 치유, 고통, 영혼</p>\n<p><strong>신비의 기술</strong> 의학</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.nudge-the-scales\">저울 기울이기</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-outpouring-life\">흘러넘치는 생명의 저주</span></p>",
+   "desc": "<p>살아 있는 존재 안에서 끝없이 흐르는 생명력이 손에 잡힐 듯 느껴집니다. 생명의 신성함을 지키려 할 수도 있고, 오히려 허물려 할 수도 있습니다. 세상 모든 생명의 활력에서 힘을 끌어내거나, 창조의 대장간과 이어져 있거나, 이로리, 파라스마, 사렌래, 의학의 신 치 중 같은 신들을 받들 수 있습니다.</p>\n<p><strong>부여된 주문</strong></p>\n<ul><li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.vitality-lash\">활력 채찍</span></li><li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.soothe\">위로</span></li><li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.false-vitality\">거짓 활력</span></li><li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.grisly-growths\">끔찍한 증식</span></li></ul>\n<p><strong>계시 주문</strong></p>\n<ul><li><strong>초급</strong> <span class=\"ref-link\" data-ref=\"spells.life-link\">생명 연결</span></li><li><strong>상급</strong> <span class=\"ref-link\" data-ref=\"spells.delay-affliction\">고통 늦추기</span></li><li><strong>최상급</strong> <span class=\"ref-link\" data-ref=\"spells.life-giving-form\">생명을 주는 형태</span></li></ul>\n<p><strong>관련 영역</strong> 죽음, 치유, 고통, 영혼</p>\n<p><strong>신비의 기술</strong> 의학</p>\n<p><strong>오라클 재주</strong> <span class=\"ref-link\" data-ref=\"feats.nudge-the-scales\">저울 기울이기</span></p>\n<p><strong>오라클의 저주</strong> <span class=\"ref-link\" data-ref=\"feats.curse-of-outpouring-life\">흘러넘치는 생명의 저주</span></p>",
    "granted_skills": [
     "medicine"
    ],
@@ -1360,9 +1360,9 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "무기 숙련을 갈고닦아 사냥감에게 파상적인 연속 공격을 퍼붓는 데 집중한 사냥꾼입니다. 한 라운드에 여러 번 후려칠수록 진가를 발휘합니다.",
-   "edge_benefit": "사냥감에 대한 다중 공격 페널티가 두 번째 공격 시 –5 대신 <b>–3</b>(민첩 무기 –2), 세 번째 이후 공격 시 –10 대신 <b>–6</b>(민첩 무기 –4)으로 완화됩니다.",
-   "edge_masterful": "무기에 달인(master) 숙련이 있으면 다중 공격 페널티가 두 번째 공격 –2(민첩 –1), 세 번째 이후 –4(민첩 –2)로 한층 완화됩니다.",
+   "flavor": "사냥감에게 무섭게 연속 공격을 퍼붓는 훈련을 했습니다. 추적하는 사냥감을 공격할 때 다중 공격 페널티가 턴의 두 번째 공격에서는 -5가 아니라 -3(기민한 공격은 -2), 세 번째 이후 공격에서는 -10이 아니라 -6(기민한 공격은 -4)이 됩니다.",
+   "edge_benefit": "사냥감에 대한 다중 공격 페널티가 두 번째 공격에서 -5가 아니라 <b>-3</b>(기민한 공격은 -2), 세 번째 이후 공격에서 -10이 아니라 <b>-6</b>(기민한 공격은 -4)이 됩니다.",
+   "edge_masterful": "무기의 숙련도가 달인 등급이면, 사냥감에 대한 다중 공격 페널티가 두 번째 공격은 -2(기민한 공격은 -1), 세 번째 이후 공격은 -4(기민한 공격은 -2)가 됩니다.",
    "grants": 0,
    "rules_n": 0
   },
@@ -1380,9 +1380,9 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "사냥감의 습성과 약점을 읽어 꾀로 제압하는 데 능한 사냥꾼입니다. 지식과 은신으로 사냥감보다 한발 앞섭니다.",
-   "edge_benefit": "사냥감의 공격에 대해 AC에 <b>+1 상황 보너스</b>를 받고, 사냥감을 상대로 한 기만·위협·은신 판정과 사냥감에 대한 지식 회상 판정에 <b>+2 상황 보너스</b>를 받습니다.",
-   "edge_masterful": "해당 기술(기만·위협·은신·회상 사용 기술)에 달인 숙련이 있으면 그 보너스가 +2→<b>+4</b>로, 갑옷에 달인 숙련이 있으면 AC 보너스가 +1→<b>+2</b>로 증가합니다.",
+   "flavor": "사냥감의 허를 찌르는 재주가 있습니다. 사냥감의 공격에 대해 AC에 +1 상황 보너스를 얻고, 사냥감에 대한 기만, 위협, 은신 판정과 지식 회상 판정에 +2 상황 보너스를 얻습니다.",
+   "edge_benefit": "사냥감의 공격에 대해 AC에 <b>+1 상황 보너스</b>를 얻고, 사냥감에 대한 기만, 위협, 은신 판정과 지식 회상 판정에 <b>+2 상황 보너스</b>를 얻습니다.",
+   "edge_masterful": "기만, 위협, 은신, 사냥감에 대한 지식 회상에 쓰는 기술 가운데 달인 등급인 것은 보너스가 +2에서 <b>+4</b>로, 갑옷의 숙련도가 달인 등급이면 AC 보너스가 +1에서 <b>+2</b>로 늘어납니다.",
    "grants": 0,
    "rules_n": 0
   },
@@ -1400,9 +1400,9 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "사냥감의 급소를 노려 일격에 치명상을 입히는 데 특화된 사냥꾼입니다. 정확한 첫 타가 곧 승부입니다.",
-   "edge_benefit": "매 라운드 사냥감을 <b>처음 명중</b>시킬 때 추가 <b>1d8 정밀 피해</b>를 입힙니다(급소가 없는 크리처에는 무효). 11레벨에 2d8, 19레벨에 3d8로 증가합니다.",
-   "edge_masterful": "라운드에 사냥감을 <b>두 번째</b> 명중시킬 때도 1d8 정밀 피해를 입힙니다. 19레벨에는 두 번째 명중이 2d8, 세 번째 명중이 1d8이 됩니다.",
+   "flavor": "사냥감의 약점을 노리는 훈련을 했습니다. 한 라운드에 처음으로 추적하는 사냥감을 맞히면 정밀 피해를 1d8 추가로 줍니다. (정밀 피해는 원래 주는 피해와 같은 유형으로 피해를 늘리지만, 급소나 약점이 없는 크리처에게는 효과가 없습니다.) 이 추가 피해는 11레벨에 2d8, 19레벨에 3d8이 됩니다.",
+   "edge_benefit": "한 라운드에 <b>처음</b>으로 사냥감을 맞히면 <b>정밀 피해를 1d8</b> 추가로 줍니다. 급소나 약점이 없는 크리처에게는 효과가 없습니다. 11레벨에 2d8, 19레벨에 3d8이 됩니다.",
+   "edge_masterful": "한 라운드에 <b>두 번째</b>로 사냥감을 맞힐 때도 정밀 피해를 1d8 줍니다. 19레벨에는 두 번째가 2d8이 되고, 세 번째로 맞힐 때도 1d8을 줍니다.",
    "grants": 0,
    "rules_n": 0
   },
@@ -1422,9 +1422,9 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "지능으로 정교한 계략을 세우는 로그입니다. 남들이 세 수 앞을 볼 때 열 수 앞을 내다봅니다. 냉철한 탐정, 첩보망의 수장, 혹은 정보 브로커일 수 있습니다.",
-   "racket_benefit": "지식 회상으로 크리처를 성공적으로 식별하면, 그 크리처는 다음 턴 시작까지 당신의 공격에 <b>무방비</b>가 됩니다(대성공 시 1분간).",
-   "racket_skill": "사회학, 그리고 주문학·자연학·오컬티즘·종교학 중 택1",
+   "flavor": "머리로 정교한 계략을 짜며, 남들이 세 수 앞을 볼 때 열 수 앞을 내다봅니다. 집요한 탐정, 유력 가문의 첩보 책임자, 야심 찬 범죄 조직 두목이나 정보상일 수 있습니다.",
+   "racket_benefit": "지식 회상으로 크리처를 식별하는 데 성공하면, 그 크리처는 당신의 다음 턴이 시작될 때까지 당신의 공격에 대해 <b>무방비</b> 상태가 됩니다. 대성공하면 1분 동안 유지됩니다.",
+   "racket_skill": "사회와, 비전·자연·오컬트·종교 지식 기술(주문학, 자연학, 오컬티즘, 종교학) 가운데 하나",
    "key_attr": "int",
    "grants": 0,
    "rules_n": 0
@@ -1451,9 +1451,9 @@
      "17": 6
     }
    },
-   "flavor": "완력과 위협으로 밀어붙이는 직접적인 로그입니다. 조직의 행동대원, 노상강도, 혹은 가문의 권세로 남을 윽박지르는 귀족일 수 있습니다.",
-   "racket_benefit": "은밀 공격 무기 제한을 넘어 <b>어떤 무기로든 은밀 공격 피해</b>를 줄 수 있습니다(단, d8 초과 단순 무기나 d6 초과 군용·고급 무기는 제외). 무방비 대상에게 이 무기로 치명타를 내면 <b>치명 특성 효과</b>가 적용됩니다.",
-   "racket_skill": "위협, 평갑(중간 갑옷) — 평갑 숙련이 오를 때 중간 갑옷 숙련도 함께 오릅니다.",
+   "flavor": "힘으로 밀어붙이거나 겁을 주는 정면 돌파를 좋아합니다. 범죄 조직의 해결사나 산적, 가문의 권세로 남을 괴롭히는 귀족일 수 있습니다.",
+   "racket_benefit": "<b>어떤 무기로든 암습 피해</b>를 줄 수 있습니다. 단, 피해 주사위가 d8보다 큰 단순 무기와 d6보다 큰 군용 무기·특수 무기는 제외합니다. 대상이 당신에 대해 무방비 상태라면, 이 무기들로 내는 치명타에 <b>치명타 특화 효과</b>가 붙습니다.",
+   "racket_skill": "위협, 평갑. 경갑의 숙련도 등급이 오를 때 평갑도 함께 오릅니다.",
    "key_attr": "str",
    "grants": 0,
    "rules_n": 0
@@ -1475,8 +1475,8 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "재빠른 말솜씨와 아첨, 날카로운 혀로 위험을 피하고 곤란을 빠져나가는 로그입니다. 협잡꾼일 수도, 변호사나 외교관 같은 번듯한 직업인일 수도 있습니다.",
-   "racket_benefit": "속임수(Feint)에 성공하면 대상이 다음 턴 종료까지 당신의 근접 공격에 <b>무방비</b>가 됩니다(대성공 시 모든 이의 근접 공격에). 민첩·기교 근접 무기를 든 채 속이면 즉시 <b>자유 행동으로 한 걸음</b> 이동할 수 있습니다.",
+   "flavor": "빠른 말솜씨와 아첨, 매끄러운 혀로 위험을 피하고 곤란한 상황을 빠져나갑니다. 사기꾼이나 야바위꾼일 수도 있고, 변호사나 외교관처럼 번듯한 직업에서 그 재주를 쓸 수도 있습니다.",
+   "racket_benefit": "페인트에 성공하면 대상은 당신의 다음 턴이 끝날 때까지 당신의 근접 공격에 대해 <b>무방비</b> 상태가 됩니다. 대성공하면 모든 이의 근접 공격에 대해 무방비가 됩니다. 기민 특성이나 기교 특성이 있는 근접 무기를 들고 페인트를 하면, 바로 뒤에 <b>자유 행동으로 걸음</b>을 할 수 있습니다.",
    "racket_skill": "기만, 외교",
    "key_attr": "cha",
    "grants": 0,
@@ -1498,9 +1498,9 @@
    "granted_spells": [],
    "features": [],
    "prof_changes": {},
-   "flavor": "남의 것을 가로채는 짜릿함을 즐기는 로그입니다. 소매치기, 창문을 넘나드는 밤도둑, 혹은 의뢰인의 금고 허점을 시험하는 자문가일 수 있습니다.",
-   "racket_benefit": "기교(finesse) 근접 무기나 기교 비무장 공격으로 공격할 때, 피해 굴림에 근력 대신 <b>민첩 수정치</b>를 더할 수 있습니다.",
-   "racket_skill": "손속임",
+   "flavor": "남의 것을 슬쩍하는 짜릿함에 견줄 것은 없습니다. 거리의 소매치기나 창문으로 숨어드는 밤도둑, 심지어 의뢰인의 금고에 빈틈이 있는지 시험해 주는 전문가일 수도 있습니다.",
+   "racket_benefit": "기교 특성이 있는 무기나 비무장 공격으로 근접 타격을 할 때, 피해 굴림에 근력 수정치 대신 <b>민첩 수정치</b>를 더할 수 있습니다.",
+   "racket_skill": "도둑질",
    "key_attr": "",
    "grants": 0,
    "rules_n": 0
@@ -1593,7 +1593,7 @@
      "slug": "blood-magic-aberrant",
      "name_ko": "혈통 마법: 기괴한 장막",
      "name_en": "Blood Magic: Eerie Veil",
-     "desc": "<p>불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
+     "desc": "<p>불길한 기운이 정신에서 흘러나옵니다. 대상 하나가 1라운드 동안 의지 내성 굴림에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 의지 내성 굴림에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
      "kind": "feature"
     }
    ],
@@ -1789,7 +1789,7 @@
      "slug": "blood-magic-demonic",
      "name_ko": "혈통 마법: 죄의 타락",
      "name_en": "Blood Magic: Corruption of Sin",
-     "desc": "<p>마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 -1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
+     "desc": "<p>마음속 가장 어두운 욕망의 단편을 정신으로 퍼뜨립니다. 대상이 1라운드 동안 AC에 –1 상태 페널티를 받거나, 당신이 1라운드 동안 위협 판정에 +2 상태 보너스를 얻습니다.</p><p>혈통 주문(집중 점수)이나 마법적 재능 주문(주문 슬롯)을 시전할 때 발동합니다.</p>",
      "kind": "feature"
     }
    ],
@@ -1905,7 +1905,7 @@
    "subclass_type": "혈통",
    "name_ko": "혈통: 용",
    "name_en": "Bloodline: Draconic",
-   "desc": "<p>혈관에 용의 피가 흐릅니다. 용은 전투에서 무시무시할 뿐 아니라 마법에도 능합니다.</p>\n<p><strong>전통</strong> 선택에 따라 다름(아래 「용 표본」 참고)</p>\n<p><strong>혈통 기술</strong> 위협, 그 밖의 기술 하나(아래 「용 표본」 참고)</p>\n<p><strong>마법적 재능</strong> 캔트립: <span class=\"ref-link\" data-ref=\"spells.shield\">방패</span>; 1랭크: <span class=\"ref-link\" data-ref=\"spells.fear\">공포</span>; 2랭크: 아래 「용 표본」 참고; 3랭크: <span class=\"ref-link\" data-ref=\"spells.haste\">가속</span>; 4랭크: <span class=\"ref-link\" data-ref=\"spells.fly\">비행</span>; 5랭크: 아래 「용 표본」 참고; 6랭크: <span class=\"ref-link\" data-ref=\"spells.dragon-form\">용 형태</span> (당신의 용 표본과 같은 용이어야 함); 7랭크: <span class=\"ref-link\" data-ref=\"spells.mask-of-terror\">공포의 가면</span>; 8랭크: 아래 「용 표본」 참고; 9랭크: <span class=\"ref-link\" data-ref=\"spells.overwhelming-presence\">압도적 존재감</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.flurry-of-claws\">발톱의 연타</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.dragon-breath\">드래곤의 숨결</span>; 최상급: <span class=\"ref-link\" data-ref=\"spells.dragon-wings\">용의 날개</span></p>\n<p><strong>혈통 마법—비늘 가죽</strong> 당신이나 대상 하나의 몸에 잠시 용의 비늘이 돋아, 1라운드 동안 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>를 얻습니다.</p>\n<h3>용 표본</h3>\n<p>1레벨에, 당신의 혈통에 영향을 준 용 표본과 관련된 전통을 고릅니다. 나중에 바꿀 수 없습니다. 이 선택은 혈통의 특징과 마법적 재능 주문에 모두 영향을 줍니다.</p>\n<ul><li><strong>비전—전통</strong> 비전; <strong>혈통 기술</strong> 주문학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.blazing-bolt\">타오르는 화살</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.subconscious-suggestion\">잠재의식 암시</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.quandary\">난제</span></li><li><strong>신성—전통</strong> 신성; <strong>혈통 기술</strong> 종교학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.augury\">점술</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.divine-immolation\">신의 불길</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.divine-inspiration\">신성한 영감</span></li><li><strong>오컬트—전통</strong> 오컬트; <strong>혈통 기술</strong> 오컬티즘; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.blood-vendetta\">피의 복수</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.slither\">우글거리는 뱀</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.unrelenting-observation\">끊임없는 감시</span></li><li><strong>원시—전통</strong> 원시; <strong>혈통 기술</strong> 자연학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.shatter\">분쇄</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.howling-blizzard\">울부짖는 눈보라</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.earthquake\">지진</span></li></ul>",
+   "desc": "<p>혈관에 용의 피가 흐릅니다. 용은 전투에서 무시무시할 뿐 아니라 마법에도 능합니다.</p>\n<p><strong>전통</strong> 선택에 따라 다름(아래 「용 표본」 참고)</p>\n<p><strong>혈통 기술</strong> 위협, 그 밖의 기술 하나(아래 「용 표본」 참고)</p>\n<p><strong>마법적 재능</strong> 캔트립: <span class=\"ref-link\" data-ref=\"spells.shield\">방패</span>; 1랭크: <span class=\"ref-link\" data-ref=\"spells.fear\">공포</span>; 2랭크: 아래 「용 표본」 참고; 3랭크: <span class=\"ref-link\" data-ref=\"spells.haste\">가속</span>; 4랭크: <span class=\"ref-link\" data-ref=\"spells.fly\">비행</span>; 5랭크: 아래 「용 표본」 참고; 6랭크: <span class=\"ref-link\" data-ref=\"spells.dragon-form\">용 형태</span> (당신의 용 표본과 같은 용이어야 함); 7랭크: <span class=\"ref-link\" data-ref=\"spells.mask-of-terror\">공포의 가면</span>; 8랭크: 아래 「용 표본」 참고; 9랭크: <span class=\"ref-link\" data-ref=\"spells.overwhelming-presence\">압도적 존재감</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.flurry-of-claws\">발톱 연타</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.dragon-breath\">드래곤의 숨결</span>; 최상급: <span class=\"ref-link\" data-ref=\"spells.dragon-wings\">용의 날개</span></p>\n<p><strong>혈통 마법—비늘 가죽</strong> 당신이나 대상 하나의 몸에 잠시 용의 비늘이 돋아, 1라운드 동안 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>를 얻습니다.</p>\n<h3>용 표본</h3>\n<p>1레벨에, 당신의 혈통에 영향을 준 용 표본과 관련된 전통을 고릅니다. 나중에 바꿀 수 없습니다. 이 선택은 혈통의 특징과 마법적 재능 주문에 모두 영향을 줍니다.</p>\n<ul><li><strong>비전—전통</strong> 비전; <strong>혈통 기술</strong> 주문학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.blazing-bolt\">타오르는 화살</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.subconscious-suggestion\">잠재의식 암시</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.quandary\">난제</span></li><li><strong>신성—전통</strong> 신성; <strong>혈통 기술</strong> 종교학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.augury\">점술</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.divine-immolation\">신의 불길</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.divine-inspiration\">신성한 영감</span></li><li><strong>오컬트—전통</strong> 오컬트; <strong>혈통 기술</strong> 오컬티즘; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.blood-vendetta\">피의 복수</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.slither\">우글거리는 뱀</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.unrelenting-observation\">끊임없는 감시</span></li><li><strong>원시—전통</strong> 원시; <strong>혈통 기술</strong> 자연학; <strong>마법적 재능</strong> 2랭크: <span class=\"ref-link\" data-ref=\"spells.shatter\">분쇄</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.howling-blizzard\">울부짖는 눈보라</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.earthquake\">지진</span></li></ul>",
    "granted_skills": [
     "intimidation"
    ],
@@ -2351,7 +2351,7 @@
    "subclass_type": "혈통",
    "name_ko": "혈통: 언데드",
    "name_en": "Bloodline: Undead",
-   "desc": "<p>피에 언데드의 기운이 흐릅니다. 가계에 뱀파이어 같은 강력한 언데드가 있을지도 모릅니다.</p>\n<p><strong>전통</strong> 신성</p>\n<p><strong>혈통 기술</strong> 위협, 종교학</p>\n<p><strong>마법적 재능</strong> 캔트립: <span class=\"ref-link\" data-ref=\"spells.void-warp\">공허 왜곡</span>; 1랭크: <span class=\"ref-link\" data-ref=\"spells.harm\">해악</span>; 2랭크: <span class=\"ref-link\" data-ref=\"spells.see-the-unseen\">보이지 않는 것 보기</span>; 3랭크: <span class=\"ref-link\" data-ref=\"spells.bind-undead\">언데드 포박</span>; 4랭크: <span class=\"ref-link\" data-ref=\"spells.talking-corpse\">시체와 대화</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.invoke-spirits\">영혼 소환</span>; 6랭크: <span class=\"ref-link\" data-ref=\"spells.vampiric-exsanguination\">흡혈 방혈</span>; 7랭크: <span class=\"ref-link\" data-ref=\"spells.execute\">처형</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.canticle-of-everlasting-grief\">영원한 슬픔의 찬가</span>; 9랭크: <span class=\"ref-link\" data-ref=\"spells.wails-of-the-damned\">저주받은 자의 울부짖음</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.undeaths-blessing\">언데드의 축복</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.drain-life\">생명 흡수</span>; 최상급: <span class=\"ref-link\" data-ref=\"spells.grasping-grave\">움켜쥐는 무덤</span></p>\n<p><strong>혈통 마법—훔친 생명</strong> 피에 깃든 사령의 기운을 끌어냅니다. 당신이 주문의 랭크만큼 <span class=\"ref-link rule-link\" data-rule=\"temporary-hp\">임시 HP</span>를 얻어 다음 턴이 시작될 때까지 유지하거나, 대상이 주문 랭크당 공허 피해 1을 받습니다(주문이 원래 첫 공허 피해를 준다면, 약점과 저항을 따지기 전에 이 피해를 주문의 첫 피해와 합칩니다).</p>",
+   "desc": "<p>피에 언데드의 기운이 흐릅니다. 가계에 뱀파이어 같은 강력한 언데드가 있을지도 모릅니다.</p>\n<p><strong>전통</strong> 신성</p>\n<p><strong>혈통 기술</strong> 위협, 종교학</p>\n<p><strong>마법적 재능</strong> 캔트립: <span class=\"ref-link\" data-ref=\"spells.void-warp\">공허 왜곡</span>; 1랭크: <span class=\"ref-link\" data-ref=\"spells.harm\">해악</span>; 2랭크: <span class=\"ref-link\" data-ref=\"spells.see-the-unseen\">보이지 않는 것 보기</span>; 3랭크: <span class=\"ref-link\" data-ref=\"spells.bind-undead\">언데드 포박</span>; 4랭크: <span class=\"ref-link\" data-ref=\"spells.talking-corpse\">시체와 대화</span>; 5랭크: <span class=\"ref-link\" data-ref=\"spells.invoke-spirits\">영혼 소환</span>; 6랭크: <span class=\"ref-link\" data-ref=\"spells.vampiric-exsanguination\">흡혈 방혈</span>; 7랭크: <span class=\"ref-link\" data-ref=\"spells.execute\">처형</span>; 8랭크: <span class=\"ref-link\" data-ref=\"spells.canticle-of-everlasting-grief\">영원한 슬픔의 찬가</span>; 9랭크: <span class=\"ref-link\" data-ref=\"spells.wails-of-the-damned\">저주받은 자의 울부짖음</span></p>\n<p><strong>혈통 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.undeaths-blessing\">언데드의 축복</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.drain-life\">생명력 흡수</span>; 최상급: <span class=\"ref-link\" data-ref=\"spells.grasping-grave\">움켜쥐는 무덤</span></p>\n<p><strong>혈통 마법—훔친 생명</strong> 피에 깃든 사령의 기운을 끌어냅니다. 당신이 주문의 랭크만큼 <span class=\"ref-link rule-link\" data-rule=\"temporary-hp\">임시 HP</span>를 얻어 다음 턴이 시작될 때까지 유지하거나, 대상이 주문 랭크당 공허 피해 1을 받습니다(주문이 원래 첫 공허 피해를 준다면, 약점과 저항을 따지기 전에 이 피해를 주문의 첫 피해와 합칩니다).</p>",
    "granted_skills": [
     "intimidation",
     "religion"
@@ -2525,7 +2525,7 @@
    "subclass_type": "스워시버클러의 스타일",
    "name_ko": "악동",
    "name_en": "Rascal",
-   "desc": "<p>적보다 유리해지려면 비열한 수도 거리낌 없이 씁니다. 도둑질에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.dirty-trick\">더러운 속임수</span> 일반 재주를 얻습니다. 비열한 수를 쓰면 그 행동에 브라바도 특성이 붙습니다.</p>",
+   "desc": "<p>적보다 유리해지려면 비열한 수도 거리낌 없이 씁니다. 도둑질에 숙련되고 <span class=\"ref-link\" data-ref=\"feats.dirty-trick\">더러운 속임수</span> 일반 재주를 얻습니다. 더러운 속임수를 쓰면 그 행동에 브라바도 특성이 붙습니다.</p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [],
@@ -2564,8 +2564,8 @@
    "subclass_type": "후원자",
    "name_ko": "신앙의 불지기",
    "name_en": "Faith's Flamekeeper",
-   "flavor": "의지가 꺼지려 할 때 후원자가 접촉했습니다. 그 안심시키는 존재는 마치 숨결과 불쏘시개가 꺼져가던 불씨를 다시 불꽃으로 되살리는 것 같았고, 그 마법은 당신에게 계속 나아가 다른 이들을 당신의 대의로 이끌 힘을 주었습니다. 당신의 후원자는 은밀히 활동하는 천사나 영겁(aeon) 같은 신성 존재일 가능성이 높지만, 알 수 없는 목적을 위해 당신을 이용하는 더 불길한 존재일 가능성도 있습니다.",
-   "lesson_ko": "열정의 교훈",
+   "flavor": "의지가 꺼져 가던 순간 후원자가 찾아왔습니다. 그 든든한 존재는 잉걸불을 되살리는 숨결이자 불쏘시개였고, 그 마법은 당신이 버티며 다른 이들을 대의로 이끌 힘을 주었습니다. 후원자는 아마 몰래 움직이는 천사나 에이온 같은 신성한 존재이겠지만, 알 수 없는 목적에 당신을 이용하는 더 불길한 존재일 가능성도 있습니다.",
+   "lesson_ko": "열정의 손아귀의 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "religion",
    "granted_skills": [
@@ -2604,8 +2604,8 @@
    "subclass_type": "후원자",
    "name_ko": "눈 속의 침묵",
    "name_en": "Silence in Snow",
-   "flavor": "혹독한 추위가 당신의 후원자의 출현을 알렸습니다 — 동지의 깊은 밤이거나, 세상의 끝에 있는 얼어붙은 봉우리 위에서. 당신의 후원자는 겨울 해그, 얼음 야이(ice yai), 또는 다른 냉기의 정령일 수 있지만, 얼음처럼 분명한 한 가지 사실은 — 그들의 힘을 과소평가해서는 안 된다는 것입니다.",
-   "lesson_ko": "겨울의 한기 교훈",
+   "flavor": "한겨울 동지나 세상 끝의 얼어붙은 봉우리에서, 매서운 추위가 후원자의 등장을 알렸습니다. 후원자는 겨울 해그나 얼음 야이, 그 밖의 추위의 정령일 수 있지만, 그 힘을 얕보아서는 안 된다는 것만은 얼음처럼 분명합니다.",
+   "lesson_ko": "겨울 한기의 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "nature",
    "granted_skills": [
@@ -2644,8 +2644,8 @@
    "subclass_type": "후원자",
    "name_ko": "운명의 실을 잣는 자",
    "name_en": "Spinner of Threads",
-   "flavor": "당신은 아직 오지 않은 만남의 기억 속에서, 혹은 이미 오래전에 지나간 무언가의 예감 속에서 후원자를 만났습니다. 그들이 시간과 운명의 직물을 풀고 다시 자아내는 동안 말입니다. 당신의 후원자는 노른(norn)이었을까요? 파라스마, 알세타, 할머니 거미(Grandmother Spider) 같은 신격의 전령이었을까요? 아니면 자신의 시간선 위 셋 이상의 지점에 나타난 단 한 명의 개체 — 같은 존재의 여러 판본들이, 하나의 순간으로 수렴하는 평행한 실타래들이었을 수도 있을까요?",
-   "lesson_ko": "운명의 부침 교훈",
+   "flavor": "아직 오지 않은 만남의 기억이나 오래전에 지나간 일의 예감 속에서, 시간과 운명의 태피스트리를 풀고 다시 짜는 후원자를 만났습니다. 노른이었을까요? 파라스마나 알세타, 할머니 거미 같은 신의 전령이었을까요? 혹시 한 존재가 자기 시간의 세 지점 이상에서 동시에 나타난 것, 같은 존재의 여러 모습이 나란한 실처럼 한순간에 모인 것은 아니었을까요?",
+   "lesson_ko": "변덕스러운 운명의 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "occultism",
    "granted_skills": [
@@ -2669,9 +2669,9 @@
    "granted_familiar": {
     "slug": "familiar-of-balanced-luck",
     "name": "행운의 균형을 맞추는 사역마",
-    "desc": "사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 -1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다."
+    "desc": "사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 –1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다."
    },
-   "desc": "<p>아직 오지 않은 만남의 기억이나 오래전에 지나간 일의 예감 속에서, 시간과 운명의 태피스트리를 풀고 다시 짜는 후원자를 만났습니다. 노른이었을까요? 파라스마나 알세타, 할머니 거미 같은 신의 전령이었을까요? 혹시 한 존재가 자기 시간의 세 지점 이상에서 동시에 나타난 것, 같은 존재의 여러 모습이 나란한 실처럼 한순간에 모인 것은 아니었을까요?</p>\n<p><strong>주문 목록</strong> 오컬트</p>\n<p><strong>후원자 기술</strong> 오컬티즘</p>\n<p><strong>변덕스러운 운명의 교훈</strong> 후원자의 가혹한 교훈은 운명이 누구도 봐주지 않으며, 모두에게 번갈아 오르막과 내리막을 준다는 것입니다. <span class=\"ref-link\" data-ref=\"spells.nudge-fate\">운명 조정</span> 주술 캔트립을 얻고, 사역마가 <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span> 주문을 배웁니다.</p>\n<p><strong>행운의 균형을 맞추는 사역마</strong> 사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 -1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다.</p>",
+   "desc": "<p>아직 오지 않은 만남의 기억이나 오래전에 지나간 일의 예감 속에서, 시간과 운명의 태피스트리를 풀고 다시 짜는 후원자를 만났습니다. 노른이었을까요? 파라스마나 알세타, 할머니 거미 같은 신의 전령이었을까요? 혹시 한 존재가 자기 시간의 세 지점 이상에서 동시에 나타난 것, 같은 존재의 여러 모습이 나란한 실처럼 한순간에 모인 것은 아니었을까요?</p>\n<p><strong>주문 목록</strong> 오컬트</p>\n<p><strong>후원자 기술</strong> 오컬티즘</p>\n<p><strong>변덕스러운 운명의 교훈</strong> 후원자의 가혹한 교훈은 운명이 누구도 봐주지 않으며, 모두에게 번갈아 오르막과 내리막을 준다는 것입니다. <span class=\"ref-link\" data-ref=\"spells.nudge-fate\">운명 조정</span> 주술 캔트립을 얻고, 사역마가 <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span> 주문을 배웁니다.</p>\n<p><strong>행운의 균형을 맞추는 사역마</strong> 사역마의 몸에는 보는 각도에 따라 행운의 부적으로도 흉조로도 보이는 무늬가 있습니다. 주술을 시전하거나 유지할 때, 사역마에게서 15피트 안의 크리처 하나가 당신의 다음 턴이 시작될 때까지 AC에 +1 <span class=\"ref-link rule-link\" data-rule=\"bonuses-penalties\">상태 보너스</span>나 –1 상태 페널티를 받습니다. 어느 쪽인지는 당신이 고릅니다.</p>",
    "grants": 2,
    "rules_n": 0
   },
@@ -2684,8 +2684,8 @@
    "subclass_type": "후원자",
    "name_ko": "별 없는 그림자",
    "name_en": "Starless Shadow",
-   "flavor": "당신의 후원자는 위치의 시간(witching hour)에 당신에게 처음 접촉했습니다 — 당신의 몸이 수면에 마비되어 있고 정신은 아직 깨어 있는 세계로 벗어나지 못한 채였을 때. 당신의 후원자는 명계(Netherworld)의 존재이거나 오래 잊힌 황혼의 정령일 수 있으며 — 당신이 그들에 대해 기억하는 것이라곤 어둠으로부터 힘을 내미는, 달빛 같은 유령스러운 눈뿐입니다.",
-   "lesson_ko": "밤의 공포 교훈",
+   "flavor": "몸은 잠에 붙들려 움직이지 않는데 정신은 아직 깨어 있던 한밤중에 후원자가 처음 접촉해 왔습니다. 후원자는 명계의 크리처나 오래전에 잊힌 황혼의 영혼일지도 모릅니다. 기억나는 것은 어둠 속에서 힘을 내밀던, 뇌리를 떠나지 않는 달빛 같은 눈뿐입니다.",
+   "lesson_ko": "밤의 공포의 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "occultism",
    "granted_skills": [
@@ -2724,7 +2724,7 @@
    "subclass_type": "후원자",
    "name_ko": "글이 새겨진 자",
    "name_en": "The Inscribed One",
-   "flavor": "당신이 후원자를 만난 순간 그들의 입술에서는 어떤 말도 새어 나오지 않았습니다. 대신 말과 문양이 그들의 피부 위를 춤추듯 흘렀고, 상징과 숫자가 그들의 눈 깊은 곳에서 헤엄치며, 말과 지혜의 격류로 그들의 뜻을 써내려갔습니다. 당신의 후원자는 강력한 대마법사이거나, 후계자를 찾아 헤매는 그가 남긴 버려진 유물 중 하나일 수도 있습니다.",
+   "flavor": "만난 순간 후원자의 입에서는 아무 말도 나오지 않았습니다. 대신 말과 문양이 피부 위에서 춤추고 기호와 숫자가 눈동자 깊은 곳을 헤엄치며, 쏟아지는 말과 지혜로 그 뜻을 써 내려갔습니다. 후원자는 강력한 대마법사이거나, 그가 버려두어 후계자를 찾고 있는 유물일지도 모릅니다.",
    "lesson_ko": "문양의 지고함 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "arcana",
@@ -2764,8 +2764,8 @@
    "subclass_type": "후원자",
    "name_ko": "원한",
    "name_en": "The Resentment",
-   "flavor": "당신이 후원자를 만난 순간, 불에서 뿜어져 나오는 열기처럼 뚜렷하게 단 하나의 감정이 그들에게서 퍼져 나왔습니다: 모든 키 큰 양귀비를 꺾고 모든 튀어나온 못을 박아 넣으려는 욕구 — 그것이 약자를 위해 정의롭게 정의를 세우려는 것이든, 강자가 패배하는 꼴을 보려는 저열한 충동이든. 당신의 후원자는 의식(coven)에서 쫓겨난 해그, 준신격, 하급 악마처럼 자기 부류의 상층부와는 거리가 먼 존재일 가능성이 높습니다. 그렇기에 목적을 이루기 위해 더 은밀하고 약한 도구들만 남았습니다: 저주, 주술, 그리고 당신.",
-   "lesson_ko": "원한의 교훈 (힘의 무상함)",
+   "flavor": "만난 순간 후원자에게서는 불길의 열기처럼 뚜렷한 감정 하나가 뿜어져 나왔습니다. 우뚝 솟은 양귀비를 모두 꺾고 튀어나온 못을 모두 두들겨 박으려는 욕망이었습니다. 약한 이들에게 정의를 가져다주려는 것이든, 강자가 무너지는 꼴을 보려는 비열한 충동이든 말입니다. 후원자는 집회에서 쫓겨난 해그나 반쯤 신인 존재, 낮은 계급의 데몬처럼 동족의 윗자리와는 먼 존재일 것입니다. 그래서 뜻을 이루는 데 쓸 수 있는 것은 은밀하고 약한 도구, 곧 저주와 주술과 당신뿐입니다.",
+   "lesson_ko": "덧없는 힘의 교훈",
    "familiar_spell_choice": null,
    "patron_skill_slug": "occultism",
    "granted_skills": [
@@ -2804,8 +2804,8 @@
    "subclass_type": "후원자",
    "name_ko": "야성의 수호자",
    "name_en": "Wilding Steward",
-   "flavor": "당신의 후원자가 당신 앞에 나타났을 때, 그들은 야생의 우아함과 사나움으로 움직였고, 그 목소리는 나무가 삐걱이는 소리이자 때 묻지 않은 대지에 발굽이 닿는 소리였습니다. 그들은 드리아드 여왕이나 원시적인 짐승이었을 수 있지만, 온 자연이 그들이 수호할 것으로 보였습니다.",
-   "lesson_ko": "야생의 언어 교훈",
+   "flavor": "눈앞에 나타난 후원자는 야생의 우아함과 사나움으로 움직였고, 그 목소리는 나무가 삐걱이는 소리와 때 묻지 않은 땅을 딛는 발굽 소리 같았습니다. 드라이어드 여왕이거나 태고의 야수였을 수도 있지만, 온 자연을 지키는 존재처럼 보였습니다.",
+   "lesson_ko": "야생의 말의 교훈",
    "familiar_spell_choice": [
     "summon-animal",
     "summon-plant-or-fungus"
@@ -2839,7 +2839,7 @@
    "id": "school-ars-grammatica",
    "class_id": "wizard",
    "subclass_type": "비전 학파",
-   "name_ko": "문법 학파",
+   "name_ko": "아르스 그라마티카 학파",
    "name_en": "School of Ars Grammatica",
    "desc": "<p>룬과 결계, 숫자와 글자는 모든 마법의 바탕이므로, 근원적인 힘을 연구하는 위저드에게 당연한 연구 주제입니다. 패스파인더 협회의 주문 학교나 비슷한 기관에서 공부했을 수 있습니다. 말에 마법을 실어 남을 움직이든, 작업실에 결계를 치든, 적의 주문 구조 자체를 흔들든, 이 수수한 학파에 우아한 힘이 있다는 것을 당신은 압니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.message\">전언</span>, <span class=\"ref-link\" data-ref=\"spells.sigil\">인장</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.command\">명령</span>, <span class=\"ref-link\" data-ref=\"spells.disguise-magic\">마법 위장</span>, <span class=\"ref-link\" data-ref=\"spells.runic-body\">룬의 몸</span>, <span class=\"ref-link\" data-ref=\"spells.runic-weapon\">룬 무기</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.dispel-magic\">마법 해제</span>, <span class=\"ref-link\" data-ref=\"spells.translate\">번역</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.enthrall\">청중 사로잡기</span>, <span class=\"ref-link\" data-ref=\"spells.veil-of-privacy\">사생활 장막</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.dispelling-globe\">해제 구체</span>, <span class=\"ref-link\" data-ref=\"spells.suggestion\">암시</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.sending\">전송</span>, <span class=\"ref-link\" data-ref=\"spells.truespeech\">만능 언어</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.repulsion\">척력</span>, <span class=\"ref-link\" data-ref=\"spells.spellwrack\">주문 붕괴</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.contingency\">우발 대비</span>, <span class=\"ref-link\" data-ref=\"spells.planar-seal\">차원 봉인</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.quandary\">난제</span>, <span class=\"ref-link\" data-ref=\"spells.unrelenting-observation\">끊임없는 감시</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.detonate-magic\">마법 폭파</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.protective-wards\">보호의 결계</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.rune-of-observation\">감시의 룬</span></p>",
    "granted_skills": [],
@@ -2861,11 +2861,11 @@
      },
      {
       "spell": "disguise-magic",
-      "name_ko": "변장 마법"
+      "name_ko": "마법 위장"
      },
      {
       "spell": "runic-body",
-      "name_ko": "룬 문양의 몸"
+      "name_ko": "룬의 몸"
      },
      {
       "spell": "runic-weapon",
@@ -2885,27 +2885,27 @@
     "3": [
      {
       "spell": "enthrall",
-      "name_ko": "매혹"
+      "name_ko": "청중 사로잡기"
      },
      {
       "spell": "veil-of-privacy",
-      "name_ko": "사생활의 베일"
+      "name_ko": "사생활 장막"
      }
     ],
     "4": [
      {
       "spell": "dispelling-globe",
-      "name_ko": "해제 구슬"
+      "name_ko": "해제 구체"
      },
      {
       "spell": "suggestion",
-      "name_ko": "제안"
+      "name_ko": "암시"
      }
     ],
     "5": [
      {
       "spell": "sending",
-      "name_ko": "송신"
+      "name_ko": "전송"
      },
      {
       "spell": "truespeech",
@@ -2915,43 +2915,43 @@
     "6": [
      {
       "spell": "repulsion",
-      "name_ko": "반발"
+      "name_ko": "척력"
      },
      {
       "spell": "spellwrack",
-      "name_ko": "주문파괴"
+      "name_ko": "주문 붕괴"
      }
     ],
     "7": [
      {
       "spell": "contingency",
-      "name_ko": "컨틴전시"
+      "name_ko": "우발 대비"
      },
      {
       "spell": "planar-seal",
-      "name_ko": "평면 봉인"
+      "name_ko": "차원 봉인"
      }
     ],
     "8": [
      {
       "spell": "quandary",
-      "name_ko": "딜레마"
+      "name_ko": "난제"
      },
      {
       "spell": "unrelenting-observation",
-      "name_ko": "끊임없는 관찰"
+      "name_ko": "끊임없는 감시"
      }
     ],
     "9": [
      {
       "spell": "detonate-magic",
-      "name_ko": "마법 폭발"
+      "name_ko": "마법 폭파"
      }
     ],
     "cantrip": [
      {
       "spell": "message",
-      "name_ko": "메시지"
+      "name_ko": "전언"
      },
      {
       "spell": "sigil",
@@ -2990,15 +2990,15 @@
     "1": [
      {
       "spell": "breathe-fire",
-      "name_ko": "불기"
+      "name_ko": "불 뿜기"
      },
      {
       "spell": "force-barrage",
-      "name_ko": "포스 포격"
+      "name_ko": "역장 포격"
      },
      {
       "spell": "mystic-armor",
-      "name_ko": "신비한 갑옷"
+      "name_ko": "신비 갑옷"
      }
     ],
     "2": [
@@ -3014,7 +3014,7 @@
     "3": [
      {
       "spell": "earthbind",
-      "name_ko": "대지 결박"
+      "name_ko": "대지 포박"
      },
      {
       "spell": "fireball",
@@ -3024,7 +3024,7 @@
     "4": [
      {
       "spell": "wall-of-fire",
-      "name_ko": "불의 벽"
+      "name_ko": "화염 벽"
      },
      {
       "spell": "weapon-storm",
@@ -3038,7 +3038,7 @@
      },
      {
       "spell": "impaling-spike",
-      "name_ko": "관통 스파이크"
+      "name_ko": "꿰뚫는 말뚝"
      }
     ],
     "6": [
@@ -3054,27 +3054,27 @@
     "7": [
      {
       "spell": "energy-aegis",
-      "name_ko": "에너지 이지스"
+      "name_ko": "에너지 방벽"
      },
      {
       "spell": "true-target",
-      "name_ko": "진정한 대상"
+      "name_ko": "정확한 표적"
      }
     ],
     "8": [
      {
       "spell": "arctic-rift",
-      "name_ko": "북극 균열"
+      "name_ko": "극지 균열"
      },
      {
       "spell": "desiccate",
-      "name_ko": "건조화"
+      "name_ko": "탈수"
      }
     ],
     "9": [
      {
       "spell": "falling-stars",
-      "name_ko": "유성"
+      "name_ko": "유성 낙하"
      }
     ],
     "cantrip": [
@@ -3084,7 +3084,7 @@
      },
      {
       "spell": "telekinetic-projectile",
-      "name_ko": "염력 투사체"
+      "name_ko": "염동 투사체"
      }
     ]
    },
@@ -3101,7 +3101,7 @@
    "id": "school-boundary",
    "class_id": "wizard",
    "subclass_type": "비전 학파",
-   "name_ko": "경계 학파",
+   "name_ko": "경계의 학파",
    "name_en": "School of the Boundary",
    "desc": "<p>물질세계처럼 따분한 것에 왜 마법을 쓰겠습니까? 카타페시의 차원 연구 대학에서 공부했든 귀신 들린 우스탈라브의 비밀 학교에서 공부했든, 당신의 마법은 우주 너머의 힘을 향합니다. 영혼과 망령을 불러내고, 차원과 세계를 주무르고, 필멸자에게 허락되지 않은 곳을 걷습니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.telekinetic-hand\">염동 손</span>, <span class=\"ref-link\" data-ref=\"spells.void-warp\">공허 왜곡</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.grim-tendrils\">음산한 촉수</span>, <span class=\"ref-link\" data-ref=\"spells.phantasmal-minion\">환영 하수인</span>, <span class=\"ref-link\" data-ref=\"spells.summon-undead\">언데드 소환</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.darkness\">어둠</span>, <span class=\"ref-link\" data-ref=\"spells.see-the-unseen\">보이지 않는 것 보기</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.bind-undead\">언데드 포박</span>, <span class=\"ref-link\" data-ref=\"spells.ghostly-weapon\">유령 무기</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.flicker\">깜빡임</span>, <span class=\"ref-link\" data-ref=\"spells.translocate\">공간 도약</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.banishment\">추방</span>, <span class=\"ref-link\" data-ref=\"spells.invoke-spirits\">영혼 소환</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.teleport\">순간이동</span>, <span class=\"ref-link\" data-ref=\"spells.vampiric-exsanguination\">흡혈 방혈</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.eclipse-burst\">일식 폭발</span>, <span class=\"ref-link\" data-ref=\"spells.interplanar-teleport\">차원 간 순간이동</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.quandary\">난제</span>, <span class=\"ref-link\" data-ref=\"spells.unrelenting-observation\">끊임없는 감시</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.massacre\">대학살</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.fortify-summoning\">소환 강화</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.spiral-of-horrors\">공포의 나선</span></p>",
    "granted_skills": [],
@@ -3119,11 +3119,11 @@
     "1": [
      {
       "spell": "grim-tendrils",
-      "name_ko": "암흑의 촉수"
+      "name_ko": "음산한 촉수"
      },
      {
       "spell": "phantasmal-minion",
-      "name_ko": "환상 하수인"
+      "name_ko": "환영 하수인"
      },
      {
       "spell": "summon-undead",
@@ -3133,7 +3133,7 @@
     "2": [
      {
       "spell": "darkness",
-      "name_ko": "암흑"
+      "name_ko": "어둠"
      },
      {
       "spell": "see-the-unseen",
@@ -3143,7 +3143,7 @@
     "3": [
      {
       "spell": "bind-undead",
-      "name_ko": "언데드 구속"
+      "name_ko": "언데드 포박"
      },
      {
       "spell": "ghostly-weapon",
@@ -3157,7 +3157,7 @@
      },
      {
       "spell": "translocate",
-      "name_ko": "점멸"
+      "name_ko": "공간 도약"
      }
     ],
     "5": [
@@ -3177,13 +3177,13 @@
      },
      {
       "spell": "vampiric-exsanguination",
-      "name_ko": "뱀파이어의 흡혈"
+      "name_ko": "흡혈 방혈"
      }
     ],
     "7": [
      {
       "spell": "eclipse-burst",
-      "name_ko": "이클립스 버스트"
+      "name_ko": "일식 폭발"
      },
      {
       "spell": "interplanar-teleport",
@@ -3193,23 +3193,23 @@
     "8": [
      {
       "spell": "quandary",
-      "name_ko": "딜레마"
+      "name_ko": "난제"
      },
      {
       "spell": "unrelenting-observation",
-      "name_ko": "끊임없는 관찰"
+      "name_ko": "끊임없는 감시"
      }
     ],
     "9": [
      {
       "spell": "massacre",
-      "name_ko": "학살"
+      "name_ko": "대학살"
      }
     ],
     "cantrip": [
      {
       "spell": "telekinetic-hand",
-      "name_ko": "텔레키네틱 핸드"
+      "name_ko": "염동 손"
      },
      {
       "spell": "void-warp",
@@ -3232,7 +3232,7 @@
    "subclass_type": "비전 학파",
    "name_ko": "시민 마법 학파",
    "name_en": "School of Civic Wizardry",
-   "desc": "<p>마나켓의 오큘라리움에서 공부했든 응용 마법 학술원에서 공부했든, 다른 학문처럼 비전 연구의 결실도 결국 평범한 시민을 도와야 한다고 배웠습니다. 건축, 잃어버린 사람과 물건 찾기, 건물과 해자 사이를 빠르게 오가기 같은 소박한 기술을 익혔습니다. 하지만 같은 기술을 철거에도 쓸 수 있고, 다리를 짓도록 움직인 구조체는 다리를 무너뜨리는 데도 그만큼 능합니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.prestidigitation\">요술</span>, <span class=\"ref-link\" data-ref=\"spells.read-aura\">오라 읽기</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.hydraulic-push\">수류 밀기</span>, <span class=\"ref-link\" data-ref=\"spells.pummeling-rubble\">쇄석 폭격</span>, <span class=\"ref-link\" data-ref=\"spells.summon-construct\">구조물 소환</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.revealing-light\">드러내는 빛</span>, <span class=\"ref-link\" data-ref=\"spells.water-walk\">수상 보행</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.cozy-cabin\">아늑한 오두막</span>, <span class=\"ref-link\" data-ref=\"spells.safe-passage\">안전 통행</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.creation\">창조</span>, <span class=\"ref-link\" data-ref=\"spells.unfettered-movement\">자유 이동</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.control-water\">물 다스리기</span>, <span class=\"ref-link\" data-ref=\"spells.wall-of-stone\">돌벽</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.disintegrate\">분해</span>, <span class=\"ref-link\" data-ref=\"spells.wall-of-force\">역장 벽</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.planar-palace\">차원 궁전</span>, <span class=\"ref-link\" data-ref=\"spells.retrocognition\">과거 인지</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.earthquake\">지진</span>, <span class=\"ref-link\" data-ref=\"spells.pinpoint\">위치 특정</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.foresight\">예지</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.earthworks\">흙더미 세우기</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.community-restoration\">공동체 회복</span></p>",
+   "desc": "<p>마나켓의 오큘라리움에서 공부했든 응용 마법 학술원에서 공부했든, 다른 학문처럼 비전 연구의 결실도 결국 평범한 시민을 도와야 한다고 배웠습니다. 건축, 잃어버린 사람과 물건 찾기, 건물과 해자 사이를 빠르게 오가기 같은 소박한 기술을 익혔습니다. 하지만 같은 기술을 철거에도 쓸 수 있고, 다리를 짓도록 움직인 구조물은 다리를 무너뜨리는 데도 그만큼 능합니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.prestidigitation\">요술</span>, <span class=\"ref-link\" data-ref=\"spells.read-aura\">오라 읽기</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.hydraulic-push\">수류 밀기</span>, <span class=\"ref-link\" data-ref=\"spells.pummeling-rubble\">쇄석 폭격</span>, <span class=\"ref-link\" data-ref=\"spells.summon-construct\">구조물 소환</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.revealing-light\">드러내는 빛</span>, <span class=\"ref-link\" data-ref=\"spells.water-walk\">수상 보행</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.cozy-cabin\">아늑한 오두막</span>, <span class=\"ref-link\" data-ref=\"spells.safe-passage\">안전 통행</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.creation\">창조</span>, <span class=\"ref-link\" data-ref=\"spells.unfettered-movement\">자유 이동</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.control-water\">물 다스리기</span>, <span class=\"ref-link\" data-ref=\"spells.wall-of-stone\">돌벽</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.disintegrate\">분해</span>, <span class=\"ref-link\" data-ref=\"spells.wall-of-force\">역장 벽</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.planar-palace\">차원 궁전</span>, <span class=\"ref-link\" data-ref=\"spells.retrocognition\">과거 인지</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.earthquake\">지진</span>, <span class=\"ref-link\" data-ref=\"spells.pinpoint\">위치 특정</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.foresight\">예지</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.earthworks\">흙더미 세우기</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.community-restoration\">공동체 회복</span></p>",
    "granted_skills": [],
    "granted_feats": [],
    "granted_spells": [
@@ -3248,7 +3248,7 @@
     "1": [
      {
       "spell": "hydraulic-push",
-      "name_ko": "수압 밀기"
+      "name_ko": "수류 밀기"
      },
      {
       "spell": "pummeling-rubble",
@@ -3256,7 +3256,7 @@
      },
      {
       "spell": "summon-construct",
-      "name_ko": "구조체 소환"
+      "name_ko": "구조물 소환"
      }
     ],
     "2": [
@@ -3266,7 +3266,7 @@
      },
      {
       "spell": "water-walk",
-      "name_ko": "물 위 걷기"
+      "name_ko": "수상 보행"
      }
     ],
     "3": [
@@ -3276,7 +3276,7 @@
      },
      {
       "spell": "safe-passage",
-      "name_ko": "안전한 통행"
+      "name_ko": "안전 통행"
      }
     ],
     "4": [
@@ -3286,13 +3286,13 @@
      },
      {
       "spell": "unfettered-movement",
-      "name_ko": "자유로운 이동"
+      "name_ko": "자유 이동"
      }
     ],
     "5": [
      {
       "spell": "control-water",
-      "name_ko": "물 제어"
+      "name_ko": "물 다스리기"
      },
      {
       "spell": "wall-of-stone",
@@ -3312,11 +3312,11 @@
     "7": [
      {
       "spell": "planar-palace",
-      "name_ko": "평면 궁전"
+      "name_ko": "차원 궁전"
      },
      {
       "spell": "retrocognition",
-      "name_ko": "과거 인식"
+      "name_ko": "과거 인지"
      }
     ],
     "8": [
@@ -3326,7 +3326,7 @@
      },
      {
       "spell": "pinpoint",
-      "name_ko": "정확한 위치"
+      "name_ko": "위치 특정"
      }
     ],
     "9": [
@@ -3338,7 +3338,7 @@
     "cantrip": [
      {
       "spell": "prestidigitation",
-      "name_ko": "간단마술"
+      "name_ko": "요술"
      },
      {
       "spell": "read-aura",
@@ -3359,7 +3359,7 @@
    "id": "school-mentalism",
    "class_id": "wizard",
    "subclass_type": "비전 학파",
-   "name_ko": "정신 학파",
+   "name_ko": "정신술 학파",
    "name_en": "School of Mentalism",
    "desc": "<p>학자로서 건전한 정신이 얼마나 중요한지 잘 압니다. 그래서 파시어 탑이나 선견자의 돌처럼, 허상과 환상, 심어 넣은 감각과 기억으로 모자란 정신을 홀리는 기술을 가르치는 학교에 다녔습니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.daze\">정신 혼란</span>, <span class=\"ref-link\" data-ref=\"spells.figment\">허상</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.dizzying-colors\">현란한 색채</span>, <span class=\"ref-link\" data-ref=\"spells.sleep\">수면</span>, <span class=\"ref-link\" data-ref=\"spells.sure-strike\">확실한 타격</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.illusory-creature\">환영 크리처</span>, <span class=\"ref-link\" data-ref=\"spells.stupefy\">혼미</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.dream-message\">꿈의 전언</span>, <span class=\"ref-link\" data-ref=\"spells.mind-reading\">마음 읽기</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.nightmare\">악몽</span>, <span class=\"ref-link\" data-ref=\"spells.vision-of-death\">죽음의 환시</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.hallucination\">환각</span>, <span class=\"ref-link\" data-ref=\"spells.illusory-scene\">환영 풍경</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.never-mind\">망각</span>, <span class=\"ref-link\" data-ref=\"spells.phantasmal-calamity\">환영 재앙</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.project-image\">환영 투사</span>, <span class=\"ref-link\" data-ref=\"spells.warp-mind\">정신 왜곡</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.disappearance\">자취 감추기</span>, <span class=\"ref-link\" data-ref=\"spells.uncontrollable-dance\">억제할 수 없는 춤</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.phantasmagoria\">환상의 소용돌이</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.charming-push\">매혹의 밀침</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.invisibility-cloak\">투명 망토</span></p>",
    "granted_skills": [],
@@ -3377,7 +3377,7 @@
     "1": [
      {
       "spell": "dizzying-colors",
-      "name_ko": "현기증 나는 색채"
+      "name_ko": "현란한 색채"
      },
      {
       "spell": "sleep",
@@ -3391,7 +3391,7 @@
     "2": [
      {
       "spell": "illusory-creature",
-      "name_ko": "환상 생물"
+      "name_ko": "환영 크리처"
      },
      {
       "spell": "stupefy",
@@ -3401,7 +3401,7 @@
     "3": [
      {
       "spell": "dream-message",
-      "name_ko": "꿈 속 메시지"
+      "name_ko": "꿈의 전언"
      },
      {
       "spell": "mind-reading",
@@ -3415,7 +3415,7 @@
      },
      {
       "spell": "vision-of-death",
-      "name_ko": "죽음의 환상"
+      "name_ko": "죽음의 환시"
      }
     ],
     "5": [
@@ -3425,23 +3425,23 @@
      },
      {
       "spell": "illusory-scene",
-      "name_ko": "환상 장면"
+      "name_ko": "환영 풍경"
      }
     ],
     "6": [
      {
       "spell": "never-mind",
-      "name_ko": "무뇌화"
+      "name_ko": "망각"
      },
      {
       "spell": "phantasmal-calamity",
-      "name_ko": "환상의 재앙"
+      "name_ko": "환영 재앙"
      }
     ],
     "7": [
      {
       "spell": "project-image",
-      "name_ko": "이미지 투사"
+      "name_ko": "환영 투사"
      },
      {
       "spell": "warp-mind",
@@ -3451,17 +3451,17 @@
     "8": [
      {
       "spell": "disappearance",
-      "name_ko": "소멸"
+      "name_ko": "자취 감추기"
      },
      {
       "spell": "uncontrollable-dance",
-      "name_ko": "통제 불가능한 춤"
+      "name_ko": "억제할 수 없는 춤"
      }
     ],
     "9": [
      {
       "spell": "phantasmagoria",
-      "name_ko": "환상극"
+      "name_ko": "환상의 소용돌이"
      }
     ],
     "cantrip": [
@@ -3488,7 +3488,7 @@
    "id": "school-protean-form",
    "class_id": "wizard",
    "subclass_type": "비전 학파",
-   "name_ko": "변형 학파",
+   "name_ko": "변형 마법 학파",
    "name_en": "School of Protean Form",
    "desc": "<p>잘 모르는 사람들은 위저드가 몸보다 공부에만 매달리는 두뇌파라고 생각하지만, 당신의 학파는 둘의 관계를 가르쳤습니다. 킨타르고의 앨러배스터 학술원 같은 유서 깊은 기관에서 배웠든 넥스의 살점 대장간 같은 불길한 곳에서 배웠든, 당신의 마법은 살아 있는 물질을 한동안 다른 모습으로 바꾸는 데 집중합니다. 씨앗을 덩굴로, 인간을 짐승으로, 해롭지 않은 균을 치명적인 독으로 바꿀 수 있습니다.</p>\n<p><strong>교육과정</strong></p>\n<ul>\n<li><strong>캔트립</strong> <span class=\"ref-link\" data-ref=\"spells.gouging-claw\">할퀴는 발톱</span>, <span class=\"ref-link\" data-ref=\"spells.tangle-vine\">덩굴 묶기</span></li>\n<li><strong>1랭크</strong> <span class=\"ref-link\" data-ref=\"spells.jump\">도약</span>, <span class=\"ref-link\" data-ref=\"spells.pest-form\">해충 형태</span>, <span class=\"ref-link\" data-ref=\"spells.spider-sting\">거미 독침</span></li>\n<li><strong>2랭크</strong> <span class=\"ref-link\" data-ref=\"spells.enlarge\">확대</span>, <span class=\"ref-link\" data-ref=\"spells.humanoid-form\">인간형 형태</span></li>\n<li><strong>3랭크</strong> <span class=\"ref-link\" data-ref=\"spells.feet-to-fins\">발을 지느러미로</span>, <span class=\"ref-link\" data-ref=\"spells.vampiric-feast\">흡혈 잔치</span></li>\n<li><strong>4랭크</strong> <span class=\"ref-link\" data-ref=\"spells.mountain-resilience\">산의 강인함</span>, <span class=\"ref-link\" data-ref=\"spells.vapor-form\">증기 형태</span></li>\n<li><strong>5랭크</strong> <span class=\"ref-link\" data-ref=\"spells.elemental-form\">원소 형태</span>, <span class=\"ref-link\" data-ref=\"spells.toxic-cloud\">독구름</span></li>\n<li><strong>6랭크</strong> <span class=\"ref-link\" data-ref=\"spells.cursed-metamorphosis\">저주받은 변신</span>, <span class=\"ref-link\" data-ref=\"spells.petrify\">석화</span></li>\n<li><strong>7랭크</strong> <span class=\"ref-link\" data-ref=\"spells.duplicate-foe\">적 복제</span>, <span class=\"ref-link\" data-ref=\"spells.fiery-body\">불꽃의 몸</span></li>\n<li><strong>8랭크</strong> <span class=\"ref-link\" data-ref=\"spells.desiccate\">탈수</span>, <span class=\"ref-link\" data-ref=\"spells.monstrosity-form\">괴물 형태</span></li>\n<li><strong>9랭크</strong> <span class=\"ref-link\" data-ref=\"spells.metamorphosis\">변신</span></li>\n</ul>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.scramble-body\">몸 뒤섞기</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.shifting-form\">형태 변화</span></p>",
    "granted_skills": [],
@@ -3530,17 +3530,17 @@
     "3": [
      {
       "spell": "feet-to-fins",
-      "name_ko": "발에서 지느러미로"
+      "name_ko": "발을 지느러미로"
      },
      {
       "spell": "vampiric-feast",
-      "name_ko": "뱀파이어의 잔치"
+      "name_ko": "흡혈 잔치"
      }
     ],
     "4": [
      {
       "spell": "mountain-resilience",
-      "name_ko": "산악의 강인함"
+      "name_ko": "산의 강인함"
      },
      {
       "spell": "vapor-form",
@@ -3554,13 +3554,13 @@
      },
      {
       "spell": "toxic-cloud",
-      "name_ko": "독성 구름"
+      "name_ko": "독구름"
      }
     ],
     "6": [
      {
       "spell": "cursed-metamorphosis",
-      "name_ko": "저주받은 변형"
+      "name_ko": "저주받은 변신"
      },
      {
       "spell": "petrify",
@@ -3574,13 +3574,13 @@
      },
      {
       "spell": "fiery-body",
-      "name_ko": "불꽃 몸"
+      "name_ko": "불꽃의 몸"
      }
     ],
     "8": [
      {
       "spell": "desiccate",
-      "name_ko": "건조화"
+      "name_ko": "탈수"
      },
      {
       "spell": "monstrosity-form",
@@ -3596,11 +3596,11 @@
     "cantrip": [
      {
       "spell": "gouging-claw",
-      "name_ko": "갈기 발톱"
+      "name_ko": "할퀴는 발톱"
      },
      {
       "spell": "tangle-vine",
-      "name_ko": "엉킴덩굴"
+      "name_ko": "덩굴 묶기"
      }
     ]
    },
@@ -3617,7 +3617,7 @@
    "id": "school-unified",
    "class_id": "wizard",
    "subclass_type": "비전 학파",
-   "name_ko": "통합 이론 학파",
+   "name_ko": "통합 마법 이론 학파",
    "name_en": "School of Unified Magical Theory",
    "desc": "<p>어느 한 학파나 학교의 가르침으로 마법을 깔끔하게 설명할 수 있다는 생각을 거부하고, 모든 학파의 가장 좋은 점을 골라 혼자 공부합니다. 그러다 보면 각 학파가 만나는 곳에 놓인 진리를 찾아 비전 마법의 이상적인 본성에 다가갈 것입니다. 언젠가는 모든 마법을 설명하는 단 하나의 우아한 이론을 (어쩌면 당신의 이름이 붙은 이론을) 밝혀내겠지만, 그때까지 연구는 계속됩니다.</p>\n<p><strong>교육과정 없음</strong> 정해진 교육과정이 없으므로 교육과정 주문이 없고, 교육과정 주문에만 영향을 주는 능력의 혜택도 받지 못합니다. 대신 1레벨 위저드 클래스 재주를 하나 더 얻고, 폭넓은 공부를 나타내는 1랭크 주문 1개를 골라 주문서에 추가합니다.</p>\n<p>마법의 본성 자체를 연구한 덕분에 마법을 더 효율적으로 씁니다. <span class=\"ref-link\" data-ref=\"actions.drain-bonded-item\">결합된 아이템 흡수</span>를 하루에 한 번이 아니라, 시전할 수 있는 주문 랭크마다 하루에 한 번씩 쓸 수 있으며, 쓸 때마다 그 랭크의 주문을 되살립니다.</p>\n<p><strong>학파 주문</strong> 초급: <span class=\"ref-link\" data-ref=\"spells.hand-of-the-apprentice\">견습생의 손</span>; 상급: <span class=\"ref-link\" data-ref=\"spells.interdisciplinary-incantation\">학제를 넘나드는 주문</span></p>",
    "granted_skills": [],

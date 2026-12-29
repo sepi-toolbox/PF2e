@@ -742,7 +742,7 @@ const _NATURAL_WEAPON_KO = { jaws: '턱', claw: '발톱', fist: '주먹', nails:
 function weaponRefHtml(slug, link) {
   if (!slug) return '';
   if (typeof PF2eData === 'undefined') return slug;
-  const w = PF2eData.get('equipment', slug);
+  const w = PF2eData.ref('equipment', slug);
   if (w) {  // 실제 아이템 → @link(정본명) 또는 평문(동일 리졸버)
     return (link && PF2eData.enrichDesc) ? PF2eData.enrichDesc('@link[equipment.' + slug + ']') : (w.name_ko || w.name || slug);
   }
@@ -2838,7 +2838,7 @@ function growthFullTraditionCardHTML() {
     <div class="growth-slot-icon"><pf-icon name=book></pf-icon></div>
     <div class="growth-slot-body">
       <div class="growth-slot-label">준비형 주문시전 Prepared Casting</div>
-      <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 일일 준비하세요.</div>
+      <div class="growth-slot-value" style="font-size:11px;line-height:1.4;">${tradLabel} 전통의 모든 주문에 접근할 수 있습니다.<br>주문 탭의 <strong>주문 기억</strong> 버튼으로 매일 준비를 하세요.</div>
     </div>
   </div>`;
 }
@@ -3144,7 +3144,7 @@ function openMemorizeModal() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'memorize';
-  document.getElementById('modal-title').textContent = '주문 기억 — 일일 준비';
+  document.getElementById('modal-title').textContent = '주문 기억 — 매일 준비';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -3427,7 +3427,7 @@ function longRest() {
   const fpCur = document.getElementById('fp-cur');
   const fpMax = document.getElementById('fp-max');
   if (fpCur && fpMax) fpCur.value = fpMax.value;
-  // 선천적 주문 사용 초기화
+  // 선천 주문 사용 초기화
   state.innateSpellsUsed = {};
   renderSpells();
   save();
@@ -3472,8 +3472,8 @@ function openModal(type, ctx) {
   const titles = {
     class:'클래스 선택', ancestry:'혈통 선택', background:'배경 선택',
     heritage:'유산 선택', subclass:'서브클래스 선택', feat:'재주 선택', spell:'주문 선택',
-    weapon:'무기 선택', armor:'방어구 선택', shield:'방패 선택',
-    'equip-weapon':'무기 추가 (인벤토리)', 'equip-armor':'방어구 추가 (인벤토리)', 'equip-shield':'방패 추가 (인벤토리)', 'equip-gear':'장비 추가 (인벤토리)'
+    weapon:'무기 선택', armor:'갑옷 선택', shield:'방패 선택',
+    'equip-weapon':'무기 추가 (인벤토리)', 'equip-armor':'갑옷 추가 (인벤토리)', 'equip-shield':'방패 추가 (인벤토리)', 'equip-gear':'장비 추가 (인벤토리)'
   };
   document.getElementById('modal-title').textContent = titles[type]||type;
 
@@ -4165,7 +4165,7 @@ function renderOptions(data) {
     if (equipBrowseTab === 'all') {
       grouped = {};
       data.forEach(item => {
-        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'방어구':'장비';
+        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'갑옷':'장비';
         if (!grouped[key]) grouped[key] = [];
         grouped[key].push(item);
       });
@@ -5979,7 +5979,7 @@ function resetFromAncestry() {
   state.size = '중형';
   const speedEl = document.getElementById('speed');
   if (speedEl) speedEl.value = 25;
-  // 유산 부여 선천적 주문 + 임시 재주 제거 (공용 정본)
+  // 유산 부여 선천 주문 + 임시 재주 제거 (공용 정본)
   _cleanHeritageInnateSpells();
   if (state.feats.other) state.feats.other = state.feats.other.filter(f => !f._heritageCantrip);
   // Clear languages/traits textarea
@@ -6355,7 +6355,7 @@ function confirmModal() {
 }
 
 function closeModal() {
-  // 방어구 옵션 모달: ✕/바깥클릭 = 취소(스냅샷 복원) + 표준 body 복원 후 종료
+  // 갑옷 옵션 모달: ✕/바깥클릭 = 취소(스냅샷 복원) + 표준 body 복원 후 종료
   if (modalType === 'armor-opt' && typeof closeArmorOptions === 'function') { closeArmorOptions(true); return; }
   const wasBoost = (modalType === 'boost');
   // ⚠ 모든 .modal* / .btn-confirm 셀렉터는 메인 오버레이(#modal-overlay)로 스코프한다.
@@ -6488,6 +6488,8 @@ function applyClassDefaults(cls) {
     summoner:  {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
     witch:     {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
     wizard:    {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
+    necromancer:{simple:'2',martial:'0',advanced:'0',unarmed:'2'},
+    runesmith: {simple:'2',martial:'2',advanced:'0',unarmed:'2'},
     kineticist:{simple:'2',martial:'0',advanced:'0',unarmed:'2'},
   };
   const clsId = (cls.id||cls.en||'').toLowerCase();
@@ -6521,6 +6523,8 @@ function applyClassDefaults(cls) {
     summoner:    {light:'0',medium:'0',heavy:'0',unarmored:'2'},
     witch:       {light:'0',medium:'0',heavy:'0',unarmored:'2'},
     wizard:      {light:'0',medium:'0',heavy:'0',unarmored:'2'},
+    necromancer: {light:'2',medium:'0',heavy:'0',unarmored:'2'},
+    runesmith:   {light:'2',medium:'2',heavy:'0',unarmored:'2'},
     kineticist:  {light:'0',medium:'0',heavy:'0',unarmored:'2'},
   };
   const ap = apDefaults[clsId] || {light:'0',medium:'0',heavy:'0',unarmored:'2'};

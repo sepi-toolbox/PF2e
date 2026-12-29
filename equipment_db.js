@@ -1,5 +1,5 @@
 // Pathfinder 2e — 룬 & 부착 큐레이션 DB
-// 무기/방어구/방패/장비 카탈로그는 FVTT 단일 소스(PF2eEquip)로 이관됨.
+// 무기/갑옷/방패/장비 카탈로그는 FVTT 단일 소스(PF2eEquip)로 이관됨.
 // 룬 부착 시스템(attachTo/runeType/runeValue)은 FVTT 컴펜디움 미인코딩 → 큐레이션 유지.
 
 

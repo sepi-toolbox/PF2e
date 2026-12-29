@@ -27,10 +27,10 @@ firebase.initializeApp({
 });
 const auth = firebase.auth(), db = firebase.firestore();
 </script>
-<link rel="stylesheet" href="app-shell.css?v=0.422">
-<link rel="stylesheet" href="pf-ui.css?v=0.422">
-<link rel="stylesheet" href="sheet-components.css?v=0.422">
-<script src="pf-ui.js?v=0.422"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.499">
+<link rel="stylesheet" href="pf-ui.css?v=0.499">
+<link rel="stylesheet" href="sheet-components.css?v=0.499">
+<script src="pf-ui.js?v=0.499"></script>
 <style>
   :root{--bg:#ece1c7;--bg2:#e4d6b5;--bg3:#d9c8a2;--bg4:#ccb78c;--card:#e7d8b6;--border:#bfa572;--border2:#a3884e;--gold:#8a6a1f;--accent:#6e1414;--accent-bg:#f3e7cd;--text:#2b2117;--text2:#574021;--bs:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
   *{box-sizing:border-box;}
@@ -110,6 +110,8 @@ const auth = firebase.auth(), db = firebase.firestore();
     #rx-list .pf-row{padding-top:11px;padding-bottom:11px;}
     #rx-controls .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px;} #rx-controls .chip{flex:none;}
   }
+  #rx-card tr.hit td{background:#eddbb5;font-weight:700;}
+  #rx-roll{align-self:center;font-size:13px;}
 </style>
 </head>
 <body>
@@ -136,12 +138,12 @@ const auth = firebase.auth(), db = firebase.firestore();
   </main>
 </div>
 
-<script src="cs_rules.js?v=0.422"></script>
+<script src="cs_rules.js?v=0.499"></script>
 <script>
 'use strict';
 const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';   // 화면 문지기일 뿐. 실제 잠금은 firestore.rules 의 rulebook(소유자만)
 const VER = (document.querySelector('script[src^="cs_rules.js"]').getAttribute('src').split('?v=')[1]) || '';
-const CATS = [['', '전체'], ['book', '규칙서'], ['rules', '용어'], ['conditions', '상태'], ['actions', '행동'], ['spells', '주문'], ['feats', '재주'], ['equipment', '장비'], ['monsters', '몬스터'], ['traits', '특성']];
+const CATS = [['', '전체'], ['book', '규칙서'], ['rules', '용어'], ['conditions', '상태'], ['actions', '행동'], ['spells', '주문'], ['feats', '재주'], ['equipment', '장비'], ['monsters', '몬스터'], ['traits', '특성'], ['gm', '마스터 자료']];
 const CATKO = Object.fromEntries(CATS), $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let ix = RulesFinder.create(), book = [], cat = '', q = '', shown = [], sel = -1, cur = null, whole = false;
@@ -171,6 +173,9 @@ async function start() {
   if (site) for (const r of site.rows) ix.add(Object.assign(r, { key: r.c + '.' + r.id, x: (r.t || []).join(' ') + ' ' + (r.s || '') }));
   addBook(bk); draw(); route();
   if (!site) $('rx-list').insertAdjacentHTML('afterbegin', '<p class="pf-note">사이트 자료를 불러오지 못했습니다. 새로고침해 주세요.</p>');
+  get('rules_more.json').then(j => { if (!started) return; for (const r of j.rows) {   // 굴림표·덱·축복과 저주·킹메이커 등(모듈의 마스터 자료). 늦게 와도 되게 뒤에 붙인다
+    if (r.roll) r.d = '<table><tr><th>' + esc(r.f || '') + '</th><th>결과</th></tr>' + r.roll.map(x => '<tr data-lo="' + x[0] + '" data-hi="' + x[1] + '"><td>' + (x[0] === x[1] ? x[0] : x[0] + '~' + x[1]) + '</td><td>' + x[2] + '</td></tr>').join('') + '</table>';
+    ix.add(Object.assign(r, { key: r.c + '.' + r.id, x: (r.t || []).join(' ') + ' ' + r.s })); } draw(); if (cur) drawPins(); else route(); }).catch(e => console.warn('[rules_more]', e));
   const en = await enP; if (en) { ix.setEn(en); if (q) draw(); if (cur) show(cur, true); }
 }
 
@@ -251,6 +256,8 @@ function draw() {
       : '<p class="pf-note">「' + esc(q.trim()) + '」을(를) 찾지 못했습니다.' + (cat ? '<br>전체에서 찾으려면 위의 「전체」를 누르세요.' : '') + '</p>';
     list.scrollTop = 0; mark();
   } else if (!cat || cat === 'book') list.innerHTML = toc();
+  else if (cat === 'gm') { const g = new Map(); for (const t of ix.all) if (t.r.c === 'gm') { if (!g.has(t.r.s)) g.set(t.r.s, []); g.get(t.r.s).push(t.r); }
+    list.innerHTML = g.size ? [...g].map(([n, rs]) => '<details><summary>' + esc(n) + ' (' + rs.length + ')</summary>' + rs.sort((a, b) => a.k.localeCompare(b.k, 'ko', { numeric: true })).map(tocRow).join('') + '</details>').join('') : '<p class="pf-note">불러오는 중…</p>'; }
   else { shown = ix.all.map(t => t.r).filter(r => r.c === cat).sort((a, b) => (a.l || 0) - (b.l || 0) || a.k.localeCompare(b.k, 'ko')); const n = shown.length; shown = shown.slice(0, 300);
     list.innerHTML = shown.map((r, i) => row(r, i)).join('') + (n > 300 ? '<p class="pf-note">' + n.toLocaleString() + '개 가운데 300개입니다. 이름을 쳐서 찾으세요.</p>' : ''); }
   $('rx-cats').innerHTML = CATS.filter(c => c[0] !== 'book' || book.length).map(([k, n]) => '<button class="chip' + (k === cat ? ' on' : '') + '" data-cat="' + k + '">' + n + (counts ? '<i>' + (counts[k] || 0) + '</i>' : '') + '</button>').join('');
@@ -285,7 +292,7 @@ function show(r, keep) {
   card.innerHTML = (isBook ? '<p class="crumb">플레이어 코어 › ' + esc(r.lv > 1 ? r.ch : '') + (secR ? ' › <button data-key="' + esc(secR.key) + '">' + esc(secR.k) + '</button>' : '') + '</p>' : '') +
     '<article class="pf-card"><h2 class="pf-band">' + esc(r.k) + ' <small>' + esc(r.e) + '</small><span class="lv">' + esc([kind(r), lv(r)].filter(Boolean).join(' ')) + '</span></h2>' +
     '<div class="tools"><button class="chip' + (pinned ? ' on' : '') + '" data-do="pin">' + (pinned ? '꽂아 둠' : '꽂아 두기') + '</button>' + (r.en || (isBook && kids) ? '<button class="chip' + (showEn ? ' on' : '') + '" data-do="en">영어 원문</button>' : '') +
-      (kids ? '<button class="chip' + (whole ? ' on' : '') + '" data-do="whole">아래 항목까지 펼치기</button>' : '') + (r.c === 'monsters' ? '<a class="chip" style="text-decoration:none" target="_blank" href="Bestiary.html#' + encodeURIComponent(r.id) + '">도감에서 열기</a>' : '') + '</div>' +
+      (kids ? '<button class="chip' + (whole ? ' on' : '') + '" data-do="whole">아래 항목까지 펼치기</button>' : '') + (r.roll ? '<button class="chip" data-do="roll">굴리기 ' + esc(r.f || '') + '</button><span id="rx-roll" role="status"></span>' : '') + (r.c === 'gm' && / 덱$/.test(r.s) ? '<button class="chip" data-do="draw">한 장 뽑기</button>' : '') + (r.c === 'monsters' ? '<a class="chip" style="text-decoration:none" target="_blank" href="Bestiary.html#' + encodeURIComponent(r.id) + '">도감에서 열기</a>' : '') + '</div>' +
     (r.c !== 'monsters' && (r.m && r.m.length || r.t && r.t.length || r.a || (isBook && r.s)) ? '<dl class="meta">' + (isBook && r.s ? '<dt>분류</dt><dd>' + esc(r.s) + '</dd>' : '') + (r.t && r.t.length ? '<dt>특성</dt><dd>' + r.t.map(esc).join(', ') + '</dd>' : '') + (r.m || []).map(m => '<dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd>').join('') + (r.a ? '<dt>옛 이름</dt><dd>' + esc(r.a.join(', ')) + '</dd>' : '') + '</dl>' : '') +
     (r.c === 'monsters' ? '<div class="body" id="rx-stat"><p class="pf-note">능력치를 불러오는 중…</p></div>' : '<div class="body' + (showEn ? '' : ' no-en') + '">' + (body || (sub.length ? '' : '<p class="pf-note">본문이 없습니다.</p>')) + '</div>') +
     (sub.length ? '<div class="rel">' + sub.map(b => '<button data-key="' + esc(b.key) + '">' + esc(b.k) + '</button>').join(' · ') + '</div>' : '') +
@@ -327,6 +334,11 @@ document.addEventListener('click', e => {
   else if (d.unpin) { pins = pins.filter(k => k !== d.unpin); LS.set('pins', pins); if (cur) show(cur, true); else drawPins(); }
   else if (d.ref) { if (ix.get(d.ref)) open(d.ref); else { q = $('rx-q').value = t.textContent.replace(/\s*\d+$/, ''); cat = ''; draw(); document.body.classList.remove('reading'); } }
   else if (d.do === 'pin') { pins = pins.includes(cur.key) ? pins.filter(k => k !== cur.key) : pins.concat(cur.key); LS.set('pins', pins); show(cur, true); }
+  else if (d.do === 'roll') { const m = /^(\d*)d(\d+)/.exec(cur.f || '') || [0, 1, cur.roll[cur.roll.length - 1][1]]; let v = 0; for (let i = 0; i < (+m[1] || 1); i++) v += 1 + Math.floor(Math.random() * +m[2]);
+    let hit = null; $('rx-card').querySelectorAll('tr[data-lo]').forEach(tr => { const on = v >= +tr.dataset.lo && v <= +tr.dataset.hi; tr.classList.toggle('hit', on); if (on) hit = tr; });
+    const txt = hit ? hit.lastElementChild.textContent.trim() : '해당 없음', card = ix.all.find(t => t.r.c === 'gm' && !t.r.roll && t.r.k === txt);
+    $('rx-roll').innerHTML = ' <b>' + v + '</b> ' + (card ? '<button class="chip" data-key="' + esc(card.r.key) + '">' + esc(txt) + '</button>' : esc(txt.length > 60 ? txt.slice(0, 60) + '…' : txt)); if (hit) hit.scrollIntoView({ block: 'center' }); }
+  else if (d.do === 'draw') { const rs = ix.all.map(t => t.r).filter(r => r.c === 'gm' && r.s === cur.s && r !== cur); open(rs[Math.floor(Math.random() * rs.length)].key); }
   else if (d.do === 'en') { showEn = !showEn; LS.set('en', showEn); show(cur, true); }
   else if (d.do === 'whole') { whole = !whole; show(cur, true); }
 });

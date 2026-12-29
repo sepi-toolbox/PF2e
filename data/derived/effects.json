@@ -285,7 +285,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "armor-mastery",
-   "owner_name": "방어구 숙련",
+   "owner_name": "갑옷 숙련",
    "owner_level": 13,
    "category": "classfeature",
    "src": "rule",
@@ -1134,7 +1134,7 @@
   {
    "owner_kind": "feat",
    "owner_slug": "confident-finisher",
-   "owner_name": "자신감 넘치는 마무리",
+   "owner_name": "자신만만한 마무리",
    "owner_level": 1,
    "category": "classfeature",
    "src": "rule",
@@ -3949,7 +3949,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "affix-a-talisman",
-   "name": "부적 부착하기",
+   "name": "탈리스만 부착하기",
    "condition": "",
    "cond_value": ""
   },
@@ -16271,7 +16271,7 @@
    "type": "choice_opt",
    "choice": "cho-voice-of-nature",
    "option": "plant-empathy",
-   "option_name": "식물 공감 (Plant Empathy)",
+   "option_name": "식물 교감 (Plant Empathy)",
    "value": ""
   },
   {

@@ -49,7 +49,7 @@
         if (!cur || (cur.system.category === 'classfeature' && d.system.category !== 'classfeature')) _featByEn.set(k, d);
       }
     }
-    return _featByEn.get(String(en).toLowerCase()) || null;
+    return _featByEn.get(String(en).toLowerCase()) || PF.all('feats').find(d => (d.old_en || []).some(o => o.toLowerCase() === String(en).toLowerCase())) || null;
   }
   function featSlug(name, id) {
     const byEn = featByEn(enOf(name));

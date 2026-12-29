@@ -84,6 +84,7 @@
   function getActionLegacy(key) {
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
+    key = PF.alias('actions', key); if (_index.has(key)) return _index.get(key);
     const lc = String(key || '').toLowerCase();
     for (const a of _list) { if ((a.name_en || '').toLowerCase() === lc || (a.name_ko || '') === key) return a; }
     return _closed(key, 'actions', actionToLegacy);

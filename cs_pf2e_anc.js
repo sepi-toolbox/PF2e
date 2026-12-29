@@ -24,7 +24,7 @@
   function _traitKo(slug) { return PF.traitKo(slug); }  // 공용 글로서리(cs_pf2e.js) 단일 소스로 위임
   function _sizeKo(sz) { return SIZE_KO[sz] || '중형'; }
   function _senseKo(slug) { return (_sense && _sense[slug]) || slug; }
-  function _languageKo(slug) { return (_langGloss && _langGloss[slug]) || slug; }
+  function _languageKo(slug) { return (PF.worldLang && PF.worldLang(slug)) || (_langGloss && _langGloss[slug]) || slug; }
   function _loreKo(name) {
     if (!name || !_loreGloss) return name;
     const key = String(name).replace(/\s*Lore\b.*$/i, '').trim();   // "Warfare Lore"·"Warfare" 모두 허용

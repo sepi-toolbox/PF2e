@@ -6,7 +6,7 @@
 let _ICON_MAP = null;
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=0.422').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/icon_map.json?v=0.499').then(r => r.ok ? r.json() : null).then(m => {
     if (!m) return;
     _ICON_MAP = m;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -338,7 +338,7 @@ function toggleShieldStow() {
 }
 
 // ── 방어 카드 액션(변경/옵션/룬/제거) ──
-// "변경" = 방어구 전용 브라우저(무기 브라우저 패턴) + 지급 시 자동 착용(_equipGiveMode).
+// "변경" = 갑옷 전용 브라우저(무기 브라우저 패턴) + 지급 시 자동 착용(_equipGiveMode).
 let _equipGiveMode = null;  // 'wear-armor' | 'equip-shield' | null
 let armorBrowseCat = '';               // '' | light | medium | heavy | unarmored
 let armorBrowseKind = 'standard';      // standard(비마법) | magic(마법 트레잇)
@@ -441,7 +441,7 @@ function _wornArmorEquipIdx() { return state.equip.findIndex(e => e._type === 'a
 function _wornShieldEquipIdx() { return state.equip.findIndex(e => e._type === 'shield' && e._equipped); }
 
 // ═══════════════════════════════════════════════
-//  방어구 옵션 모달 (Pathbuilder식) — 강화룬/저항룬/재질/부피 오버라이드
+//  갑옷 옵션 모달 (Pathbuilder식) — 강화룬/저항룬/재질/부피 오버라이드
 //  정본 데이터 = GM Core(강화·탄력 룬, 정밀 재질 등급별 레벨/가격)
 // ═══════════════════════════════════════════════
 // ★ 강화/탄력 룬 = getRuneCatalog() 단일 소스(장비 탭 룬 목록과 동일). 상수표 하드코딩 금지.
@@ -464,7 +464,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=0.422')
+  _armorMatPromise = fetch('data/armor_materials.json?v=0.499')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -851,7 +851,7 @@ function calcWeaponHit(w) {
 function calcWeaponDamage(w) {
   const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
   if (_st) {
-    // 계산 코어: 주사위 + 늘 붙는 수정치. 피해 종류는 한글로. 속성 룬의 추가 피해는 무기 카드가 들고 있는 값을 덧붙인다.
+    // 계산 코어: 주사위 + 늘 붙는 수정치. 피해 유형은 한글로. 속성 룬의 추가 피해는 무기 카드가 들고 있는 값을 덧붙인다.
     const dk = (t) => (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t;
     const D = _st.damage; let dice = D.dice, c = 0; const xd = [];
     const _catKo = c => ({ precision: ' 정밀', splash: ' 방사', persistent: ' 지속' }[c] || '');
@@ -1414,7 +1414,7 @@ function applyAttachedRunes(equipIdx) {
   }
 
   if (target._type === 'armor') {
-    // 저항은 renderResistances가 착용 방어구 룬에서 직접 재파생(출처 기반) — 여기서 스냅샷 수집 안 함.
+    // 저항은 renderResistances가 착용 갑옷 룬에서 직접 재파생(출처 기반) — 여기서 스냅샷 수집 안 함.
     state.armorPotency = 0; state.armorResilient = 0; state.armorRuneNotes = [];
     runes.forEach(r => {
       const rd = r._runeData;
@@ -2447,7 +2447,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.422').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=0.499').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3434,7 +3434,7 @@ let weaponBrowseCat = '';               // '' | simple | martial | advanced | un
 let weaponBrowseKind = 'standard';      // standard(레벨0) | magic(레벨1+)
 
 // kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 전체 검색 후 무기는 공격 탭, 갑옷·방패는 방어 탭에서 관리)
-//       'shield'(방어 탭 「방패 변경」) | 'all'(제조법 — 무기·방어구·방패·장비 전부)
+//       'shield'(방어 탭 「방패 변경」) | 'all'(제조법 — 무기·갑옷·방패·장비 전부)
 let gearBrowseCat = '';   // '' | gear | consumable | ammo | treasure | rune
 const GEAR_BROWSE_CATS = [['', '전체'], ['gear', '장비'], ['consumable', '소모품'], ['ammo', '탄환'], ['treasure', '보물'], ['rune', '룬']];
 function switchGearCat(cat) {
@@ -3474,7 +3474,7 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   tabContainer.innerHTML = kind === 'all' ? `
     <div class="equip-tabs" id="equip-tabs">
       <div class="equip-tab active" onclick="switchEquipTab('weapon')">무기</div>
-      <div class="equip-tab" onclick="switchEquipTab('armor')">방어구</div>
+      <div class="equip-tab" onclick="switchEquipTab('armor')">갑옷</div>
       <div class="equip-tab" onclick="switchEquipTab('shield')">방패</div>
       <div class="equip-tab" onclick="switchEquipTab('gear')">장비</div>
     </div>
@@ -3869,7 +3869,7 @@ function showEquipDetail(item) {
       if (table.rows.length !== 2 || table.caption) continue;
       const cells = row => Array.from(row.cells, c => c.textContent.trim());
       const labels = cells(table.rows[0]).join('|');
-      if (!/^(Hardness|경도)\|HP\|BT(?:⟬\s*T\d+⟭)?$/i.test(labels)) continue;
+      if (!/^(Hardness|경도)\|HP\|(?:BT|파손 임계)(?:⟬\s*T\d+⟭)?$/i.test(labels)) continue;
       if (cells(table.rows[1]).join('|') === [item.hardness,item.hp,item.bt].join('|')) table.remove();
     }
   }
@@ -4067,7 +4067,7 @@ function openCustomCreateModal(createType, catId, equipMode = null) {
       <button onclick="_setCustomType('weapon')" class="custom-type-btn${_customEquipType==='weapon'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='weapon'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='weapon'?'var(--bg)':'var(--text)'};">무기</button>
       <button onclick="_setCustomType('shield')" class="custom-type-btn${_customEquipType==='shield'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='shield'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='shield'?'var(--bg)':'var(--text)'};">방패</button>`;
   } else if (catId === 'armor') {
-    typeBtns = `<button class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">방어구</button>`;
+    typeBtns = `<button class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">갑옷</button>`;
   } else {
     typeBtns = `<button class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">장비</button>`;
   }
@@ -4142,7 +4142,7 @@ function _renderCustomEquipForm() {
           <button onclick="_setCustomType('weapon')" class="custom-type-btn${_customEquipType==='weapon'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='weapon'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='weapon'?'var(--bg)':'var(--text)'};">무기</button>
           <button onclick="_setCustomType('shield')" class="custom-type-btn${_customEquipType==='shield'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='shield'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='shield'?'var(--bg)':'var(--text)'};">방패</button>
         ` : _customInvCat==='armor' ? `
-          <button onclick="_setCustomType('armor')" class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">방어구</button>
+          <button onclick="_setCustomType('armor')" class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">갑옷</button>
         ` : `
           <button onclick="_setCustomType('gear')" class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">장비</button>
         `}
@@ -4294,7 +4294,7 @@ function _updateCustomTypeFields() {
   } else if (_customEquipType === 'armor') {
     c.innerHTML = `
       <div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px;background:var(--bg3);">
-        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;">방어구 속성</div>
+        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;">갑옷 속성</div>
         <div style="display:flex;gap:8px;margin-bottom:6px;">
           <div style="${half}">
             <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">AC 보너스</div>
@@ -4461,7 +4461,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=0.422').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=0.499').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4471,7 +4471,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=0.422').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=0.499').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5085,13 +5085,13 @@ function petCondChange(i, name, dir) {
 
 const FAMILIAR_ABILITIES = [
   // 펫 능력 (Pet Feat abilities)
-  {id:'amphibious',name:'수륙양용',en:'Amphibious',desc:'공기와 물에서 모두 숨 쉴 수 있습니다. 지상 이동 속도와 수영 속도를 모두 가지며, 둘 다 원래 속도 중 높은 쪽과 같습니다.'},
-  {id:'burrower',name:'굴착 이동',en:'Burrower',desc:'굴착 속도 5피트를 얻어 초소형 굴을 팔 수 있습니다.'},
-  {id:'climber',name:'등반 이동',en:'Climber',desc:'등반 속도 25피트를 얻습니다.'},
+  {id:'amphibious',name:'수륙양용',en:'Amphibious',desc:'공기와 물에서 모두 숨 쉴 수 있습니다. 지상 이동 속도와 수영 이동 속도를 모두 가지며, 둘 다 원래 속도 중 높은 쪽과 같습니다.'},
+  {id:'burrower',name:'굴착 이동',en:'Burrower',desc:'굴착 이동 속도 5피트를 얻어 초소형 굴을 팔 수 있습니다.'},
+  {id:'climber',name:'등반 이동',en:'Climber',desc:'등반 이동 속도 25피트를 얻습니다.'},
   {id:'darkvision',name:'암시야',en:'Darkvision',desc:'암시야를 얻습니다.'},
   {id:'echolocation',name:'반향정위',en:'Echolocation',desc:'20피트 안에서 청각을 정확한 감각으로 쓸 수 있습니다.'},
   {id:'fast',name:'빠른 이동',en:'Fast Movement',desc:'이동 속도 하나가 25피트에서 40피트로 늘어납니다.'},
-  {id:'flier',name:'비행 이동',en:'Flier',desc:'비행 속도 25피트를 얻습니다.'},
+  {id:'flier',name:'비행 이동',en:'Flier',desc:'비행 이동 속도 25피트를 얻습니다.'},
   {id:'manual-dex',name:'손재주',en:'Manual Dexterity',desc:'팔다리를 두 개까지 손처럼 써서 조작 행동을 할 수 있습니다.'},
   {id:'scent',name:'후각',en:'Scent',desc:'30피트 안에서 후각을 부정확한 감각으로 쓸 수 있습니다.'},
   {id:'tough',name:'강인함',en:'Tough',desc:'최대 HP가 레벨당 2 늘어납니다.'},
@@ -5142,13 +5142,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.422'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.422'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=0.499'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=0.499'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.422'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=0.499'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
