@@ -135878,5 +135878,1301 @@
   "name_ko": "생명력 흡수",
   "_desc_en": "<p><strong>Trigger</strong> You expend one of your wizard spell slots to cast a wizard spell of the necromancy school.</p>\n<hr />\n<p>You use some of the spell's magic to heal yourself, regaining 1d8 Hit Points per rank of the spell.</p>",
   "_desc_ko": "<p><strong>발동 조건</strong> 사령술 학파의 위저드 주문을 시전하느라 위저드 주문 슬롯 하나를 씁니다.</p>\n<hr />\n<p>주문의 마법 일부로 자신을 치유해, 그 주문의 랭크마다 HP 1d8을 회복합니다.</p>"
+ },
+ {
+  "_id": "5f2XoCWmCsQiUmo2",
+  "img": "icons/creatures/amphibians/bullfrog-glowing-green.webp",
+  "name": "Curse of the Toad Prince",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>If someone acts like a toad in your presence, it doesn't go unpunished. With a wiggle of your fingers, you transform your target into a common toad, leaving it hopping around. The target must attempt a Will save. You can Dismiss this spell.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's insides churn. It is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1} and drops anything it's holding.</p>\n<p><strong>Failure</strong> The target turns into a Tiny harmless toad for 1 minute, with the effects of pest form. Any items it was holding fall into an adjacent space. The target can concentrate on its original form as a 3-action activity, attempting a new Will save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> As failure, but the duration is a year and a day or until you Dismiss the spell, whichever comes first. The target can't attempt to regain its original form by concentrating.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 6
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 humanoid creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "rare",
+    "traditions": [
+     "arcane",
+     "divine",
+     "occult",
+     "primal"
+    ],
+    "value": [
+     "concentrate",
+     "curse",
+     "incapacitation",
+     "manipulate",
+     "polymorph"
+    ]
+   },
+   "slug": "curse-of-the-toad-prince",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Curse of the Toad Prince",
+  "name_ko": "두꺼비 왕자의 저주",
+  "_desc_en": "<p>If someone acts like a toad in your presence, it doesn't go unpunished. With a wiggle of your fingers, you transform your target into a common toad, leaving it hopping around. The target must attempt a Will save. You can Dismiss this spell.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target's insides churn. It is @UUID[Compendium.pf2e.conditionitems.Item.fesd1n5eVhpCSS18]{Sickened 1} and drops anything it's holding.</p>\n<p><strong>Failure</strong> The target turns into a Tiny harmless toad for 1 minute, with the effects of pest form. Any items it was holding fall into an adjacent space. The target can concentrate on its original form as a 3-action activity, attempting a new Will save to end the effect immediately.</p>\n<p><strong>Critical Failure</strong> As failure, but the duration is a year and a day or until you Dismiss the spell, whichever comes first. The target can't attempt to regain its original form by concentrating.</p>",
+  "_desc_ko": "<p>당신 앞에서 두꺼비처럼 구는 이는 벌을 면치 못합니다. 손가락을 꼼지락거려 대상을 폴짝폴짝 뛰어다니는 평범한 두꺼비로 바꿉니다. 대상은 의지 내성을 굴려야 합니다. 이 주문은 해제할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상의 속이 뒤틀립니다. @link[conditions.sickened]{메스꺼움 1} 상태가 되고 들고 있던 것을 모두 떨어뜨립니다.</p>\n<p><strong>실패</strong> 대상이 1분 동안 초소형의 해롭지 않은 두꺼비로 변해 해충 형상의 효과를 받습니다. 들고 있던 아이템은 인접한 공간에 떨어집니다. 대상은 3행동 활동으로 본래 형태에 정신을 모아, 새로 의지 내성을 굴려 효과를 곧바로 끝내려 할 수 있습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 1년하고 하루 동안 또는 당신이 주문을 해제할 때까지(둘 중 먼저 오는 쪽) 지속됩니다. 대상은 정신을 모아 본래 형태를 되찾으려 할 수 없습니다.</p>",
+  "_target_ko": "인간형 크리처 1개체"
+ },
+ {
+  "_id": "6l7oeGDh2RbJsP3r",
+  "img": "icons/sundries/documents/document-letter-blue.webp",
+  "name": "Curse of Verse",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>You curse the target to speak in rhyme, disrupting its ability to communicate normally or cast spells. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> For 1 round, whenever the target uses an action with the linguistic trait or Casts a Spell, it must succeed at a @Check[flat|dc:5] or the action is disrupted. However, the target also gains a +1 circumstance bonus to Performance checks to sing, perform poetry, or do any other task that would benefit from the ability to rhyme effortlessly (at the GM's discretion). The target automatically succeeds at the flat check to attempt actions with the linguistic trait that include such a check and can attempt them even if the target is untrained in Performance and the action normally requires it to be trained.</p>\n<p><strong>Failure</strong> As success, but the flat check DC is 8 and the duration is 1 hour.</p>\n<p><strong>Critical Failure</strong> As failure, but the effect is permanent.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 4
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "curse",
+     "manipulate",
+     "mental"
+    ]
+   },
+   "slug": "curse-of-verse",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Curse of Verse",
+  "name_ko": "운문의 저주",
+  "_desc_en": "<p>You curse the target to speak in rhyme, disrupting its ability to communicate normally or cast spells. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> For 1 round, whenever the target uses an action with the linguistic trait or Casts a Spell, it must succeed at a @Check[flat|dc:5] or the action is disrupted. However, the target also gains a +1 circumstance bonus to Performance checks to sing, perform poetry, or do any other task that would benefit from the ability to rhyme effortlessly (at the GM's discretion). The target automatically succeeds at the flat check to attempt actions with the linguistic trait that include such a check and can attempt them even if the target is untrained in Performance and the action normally requires it to be trained.</p>\n<p><strong>Failure</strong> As success, but the flat check DC is 8 and the duration is 1 hour.</p>\n<p><strong>Critical Failure</strong> As failure, but the effect is permanent.</p>",
+  "_desc_ko": "<p>대상이 운율을 맞춰 말하도록 저주해, 평소처럼 의사소통하거나 주문을 시전하는 것을 방해합니다. 대상은 의지 내성을 굴려야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 1라운드 동안 대상이 언어 특성이 있는 행동을 하거나 주문을 시전할 때마다 DC 5 단순 판정에 성공해야 하며, 실패하면 그 행동은 방해받습니다. 다만 대상은 노래하거나 시를 읊거나, (GM의 판단에 따라) 힘들이지 않고 운을 맞추는 능력이 도움이 되는 일을 하는 공연 판정에 +1 상황 보너스도 받습니다. 그런 판정이 포함된 언어 특성 행동을 할 때는 단순 판정에 자동으로 성공하며, 보통 공연에 숙련되어 있어야 하는 행동이라도 미숙련인 채로 할 수 있습니다.</p>\n<p><strong>실패</strong> 성공과 같지만, 단순 판정의 DC가 8이고 1시간 동안 이어집니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 효과가 영구적입니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "6ukJR0Qbq8fq5VKs",
+  "img": "icons/consumables/mushrooms/ovate-thin-blue.webp",
+  "name": "Faerie Circle Hop",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": "valuable items of whimsy and sweet foodstuffs worth 500 gp"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You treat with the fey of a nearby faerie circle to grant you and all secondary casters safe passage to another faerie circle anywhere on the same plane. The fey might test your worthiness by setting you tasks related to the primary or secondary checks used. Once you've been granted entry to the faerie circle, you become temporarily aware of all other faerie circles on the plane and can choose any of them to travel to. After the ritual, you forget the locations of all faerie circles discovered this way.</p><hr /><p><strong>Critical Success</strong> The fey grant your request, teleporting you to the faerie circle of your choosing. You endear the fey to you, both at your point of origin and destination. You can automatically use faerie circle hop between these two faerie circles again within the next month without spending the cost or making checks, as long as all travelers party with the fey for 1 day first.</p>\n<p><strong>Success</strong> The fey teleport you to the faerie circle of your choosing.</p>\n<p><strong>Failure</strong> The ritual has no effect, and all fey know of your failure, granting a –2 circumstance penalty to your future attempts to cast faerie circle hop for 1 month.</p>\n<p><strong>Critical Failure</strong> As failure, but you anger the fey. They afflict you and all secondary casters with the curse of the interloper at your level (see above).</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 6
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "10 feet"
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Nature (master) or Occultism (master)"
+    },
+    "secondary": {
+     "casters": 3,
+     "checks": "Diplomacy, Nature, or Occultism (whichever isn't used for the primary check), Survival"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": "one faerie circle"
+   },
+   "time": {
+    "value": "1 day"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": [
+     "teleportation"
+    ]
+   },
+   "slug": "faerie-circle-hop",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Faerie Circle Hop",
+  "name_ko": "요정의 고리 건너뛰기",
+  "_desc_en": "<p>You treat with the fey of a nearby faerie circle to grant you and all secondary casters safe passage to another faerie circle anywhere on the same plane. The fey might test your worthiness by setting you tasks related to the primary or secondary checks used. Once you've been granted entry to the faerie circle, you become temporarily aware of all other faerie circles on the plane and can choose any of them to travel to. After the ritual, you forget the locations of all faerie circles discovered this way.</p><hr /><p><strong>Critical Success</strong> The fey grant your request, teleporting you to the faerie circle of your choosing. You endear the fey to you, both at your point of origin and destination. You can automatically use faerie circle hop between these two faerie circles again within the next month without spending the cost or making checks, as long as all travelers party with the fey for 1 day first.</p>\n<p><strong>Success</strong> The fey teleport you to the faerie circle of your choosing.</p>\n<p><strong>Failure</strong> The ritual has no effect, and all fey know of your failure, granting a –2 circumstance penalty to your future attempts to cast faerie circle hop for 1 month.</p>\n<p><strong>Critical Failure</strong> As failure, but you anger the fey. They afflict you and all secondary casters with the curse of the interloper at your level (see above).</p>",
+  "_desc_ko": "<p>가까운 요정의 고리에 사는 페이와 교섭해, 당신과 모든 보조 시전자가 같은 세계 어디든 다른 요정의 고리로 안전하게 건너갈 수 있게 허락받습니다. 페이는 주 판정이나 보조 판정에 쓴 기술과 관련된 과제를 내어 자격을 시험할 수 있습니다. 요정의 고리에 들어가도 좋다는 허락을 받으면, 그 세계의 다른 모든 요정의 고리를 일시적으로 알게 되며 그중 어디로든 갈 수 있습니다. 의식이 끝나면 이렇게 알게 된 요정의 고리의 위치를 모두 잊습니다.</p><hr /><p><strong>대성공</strong> 페이가 청을 들어주어 고른 요정의 고리로 순간이동시킵니다. 출발지와 목적지의 페이가 모두 당신을 아끼게 됩니다. 앞으로 한 달 안에는, 모든 여행자가 먼저 1일 동안 페이와 함께 잔치를 벌이기만 하면 비용이나 판정 없이 이 두 고리 사이에서 요정의 고리 건너뛰기를 자동으로 다시 쓸 수 있습니다.</p>\n<p><strong>성공</strong> 페이가 고른 요정의 고리로 순간이동시킵니다.</p>\n<p><strong>실패</strong> 의식은 아무 효과가 없습니다. 모든 페이가 당신의 실패를 알게 되어, 1개월 동안 요정의 고리 건너뛰기를 시전하려는 시도에 –2 상황 페널티를 받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만 페이를 화나게 합니다. 페이는 당신과 모든 보조 시전자에게 당신의 레벨로 침입자의 저주를 내립니다(위 참조).</p>",
+  "_target_ko": "요정의 고리 하나"
+ },
+ {
+  "_id": "8TWwiNAX9ZCG7Wh6",
+  "img": "icons/commodities/wood/kindling-stick-brown.webp",
+  "name": "Root in Place",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "fortitude"
+    }
+   },
+   "description": {
+    "value": "<p>You know exactly how to handle a stick-in-the-mud. The target must attempt a Fortitude save as you transform it into a tree. There must be enough room to turn the target into a Large tree, or the spell fails.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} and @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} until the end of its next turn.</p>\n<p><strong>Failure</strong> The target's body stiffens, becoming a Large adult tree (as one with plants) for 1 minute. The target can attempt another save at the end of each of its turns.</p>\n<p><strong>Critical Failure</strong> As failure, except the target is a tree for 1 hour and can't attempt additional saves.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 5
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "touch"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "divine",
+     "occult",
+     "primal"
+    ],
+    "value": [
+     "concentrate",
+     "curse",
+     "incapacitation",
+     "manipulate",
+     "polymorph"
+    ]
+   },
+   "slug": "root-in-place",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Root in Place",
+  "name_ko": "뿌리 내리기",
+  "_desc_en": "<p>You know exactly how to handle a stick-in-the-mud. The target must attempt a Fortitude save as you transform it into a tree. There must be enough room to turn the target into a Large tree, or the spell fails.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> The target is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} and @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe]{Immobilized} until the end of its next turn.</p>\n<p><strong>Failure</strong> The target's body stiffens, becoming a Large adult tree (as one with plants) for 1 minute. The target can attempt another save at the end of each of its turns.</p>\n<p><strong>Critical Failure</strong> As failure, except the target is a tree for 1 hour and can't attempt additional saves.</p>",
+  "_desc_ko": "<p>당신은 꽉 막힌 이를 어떻게 다뤄야 하는지 정확히 압니다. 대상을 나무로 바꾸며, 대상은 인내 내성을 굴려야 합니다. 대상을 대형 나무로 바꿀 만한 공간이 없으면 주문은 실패합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 대상은 자신의 다음 턴이 끝날 때까지 @link[conditions.slowed]{둔화 1}, @link[conditions.immobilized]{이동 불가} 상태가 됩니다.</p>\n<p><strong>실패</strong> 대상의 몸이 뻣뻣해지며 1분 동안 (식물 동화처럼) 대형 성목이 됩니다. 대상은 자신의 턴이 끝날 때마다 내성을 다시 할 수 있습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 1시간 동안 나무로 있으며 추가 내성을 굴릴 수 없습니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "94EfNC1jq94nyzKY",
+  "img": "icons/commodities/currency/coins-plain-gold.webp",
+  "name": "Shell Game",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>The two targets instantaneously swap locations. You must have a rough idea where each target is located, but neither can be directly observed by any creature (including you) or the spell fails.</p><hr /><p><strong>Heightened (3rd)</strong> The range increases to 30 feet, and each of the targets can be of 1 Bulk or less.</p>\n<p><strong>Heightened (5th)</strong> As 3rd rank, and one of the objects you target can be either in your possession or in the possession of a willing creature in range.</p>\n<p><strong>Heightened (7th)</strong> As 5th rank, but the range increases to 60 feet and both objects can be either in your possession or in the possession of a willing creature in range.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 1
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "15 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "2 unattended objects, which must each be of light Bulk or less"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [
+     "arcane",
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "manipulate",
+     "subtle",
+     "teleportation"
+    ]
+   },
+   "slug": "shell-game",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Shell Game",
+  "name_ko": "야바위",
+  "_desc_en": "<p>The two targets instantaneously swap locations. You must have a rough idea where each target is located, but neither can be directly observed by any creature (including you) or the spell fails.</p><hr /><p><strong>Heightened (3rd)</strong> The range increases to 30 feet, and each of the targets can be of 1 Bulk or less.</p>\n<p><strong>Heightened (5th)</strong> As 3rd rank, and one of the objects you target can be either in your possession or in the possession of a willing creature in range.</p>\n<p><strong>Heightened (7th)</strong> As 5th rank, but the range increases to 60 feet and both objects can be either in your possession or in the possession of a willing creature in range.</p>",
+  "_desc_ko": "<p>두 대상의 위치가 즉시 뒤바뀝니다. 두 대상이 어디쯤 있는지 대략 알아야 하지만, 어느 쪽도 (당신을 포함한) 어떤 크리처가 직접 보고 있어서는 안 됩니다. 그렇지 않으면 주문은 실패합니다.</p><hr /><p><strong>고양 (3랭크)</strong> 사거리가 30피트로 늘어나고, 두 대상의 부피가 각각 1 이하까지 될 수 있습니다.</p>\n<p><strong>고양 (5랭크)</strong> 3랭크와 같으며, 대상으로 삼는 물건 하나는 당신이나 사거리 안에 있는 뜻이 있는 크리처가 지닌 것이어도 됩니다.</p>\n<p><strong>고양 (7랭크)</strong> 5랭크와 같지만 사거리가 60피트로 늘어나고, 두 물건 모두 당신이나 사거리 안에 있는 뜻이 있는 크리처가 지닌 것이어도 됩니다.</p>",
+  "_target_ko": "주인 없는 물건 2개(각각 경량 이하)"
+ },
+ {
+  "_id": "A3FuHHzvDE75hHlm",
+  "img": "icons/consumables/potions/potion-flash-open-blue.webp",
+  "name": "Bottle Memory",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>Using techniques learned from the memory merchants of Witchmarket or similar entities, you extract up to 1 hour of memory from the target's mind and store it within a conjured glass bottle. A willing target can choose to voluntarily get a critical failure on its Will save.</p>\n<p>A bottled memory is a magical item with negligible Bulk that contains a swirling, multicolored, and viscous fluid; like most bottles, it has Hardness 0 and 1 HP. As an Interact action, a creature holding a bottled memory can uncork it and drink the contents within. They immediately experience the captured memory as a vivid hallucination that renders them @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}. From that point on, they recall the memory as if they'd experienced it themself, though they instinctively know that it's an implanted memory. If a bottled memory is broken, the memory contained within is lost. Only powerful magic such as a wish ritual can retrieve a memory lost this way.</p><hr /><p><strong>Success</strong> The spell has no effect.</p>\n<p><strong>Failure</strong> You create a bottled memory containing the intended memory in your possession, and the target innately knows it contains a lost memory of theirs.</p>\n<p><strong>Critical Failure</strong> As failure, but the target has no idea what you've done.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "unlimited"
+   },
+   "level": {
+    "value": 5
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "touch"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "10 minutes"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [
+     "arcane",
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "manipulate",
+     "mental"
+    ]
+   },
+   "slug": "bottle-memory",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Bottle Memory",
+  "name_ko": "기억 병입",
+  "_desc_en": "<p>Using techniques learned from the memory merchants of Witchmarket or similar entities, you extract up to 1 hour of memory from the target's mind and store it within a conjured glass bottle. A willing target can choose to voluntarily get a critical failure on its Will save.</p>\n<p>A bottled memory is a magical item with negligible Bulk that contains a swirling, multicolored, and viscous fluid; like most bottles, it has Hardness 0 and 1 HP. As an Interact action, a creature holding a bottled memory can uncork it and drink the contents within. They immediately experience the captured memory as a vivid hallucination that renders them @UUID[Compendium.pf2e.conditionitems.Item.dfCMdR4wnpbYNTix]{Stunned 1}. From that point on, they recall the memory as if they'd experienced it themself, though they instinctively know that it's an implanted memory. If a bottled memory is broken, the memory contained within is lost. Only powerful magic such as a wish ritual can retrieve a memory lost this way.</p><hr /><p><strong>Success</strong> The spell has no effect.</p>\n<p><strong>Failure</strong> You create a bottled memory containing the intended memory in your possession, and the target innately knows it contains a lost memory of theirs.</p>\n<p><strong>Critical Failure</strong> As failure, but the target has no idea what you've done.</p>",
+  "_desc_ko": "<p>마녀 시장의 기억 상인이나 그 비슷한 존재에게 배운 기술로, 대상의 정신에서 최대 1시간 분량의 기억을 뽑아 불러낸 유리병에 담습니다. 뜻이 있는 대상은 스스로 의지 내성에 대실패하기를 고를 수 있습니다.</p>\n<p>병에 담긴 기억은 소용돌이치는 여러 색의 걸쭉한 액체가 든, 부피가 무시할 만한 마법 아이템입니다. 대부분의 병처럼 경도 0에 HP 1입니다. 병에 담긴 기억을 든 크리처는 상호작용 행동으로 마개를 열고 내용물을 마실 수 있습니다. 그러면 담긴 기억을 생생한 환각으로 곧바로 겪으며 @link[conditions.stunned]{기절 1} 상태가 됩니다. 그때부터는 그 기억을 직접 겪은 것처럼 떠올리지만, 심어진 기억이라는 것을 본능으로 압니다. 병이 깨지면 안에 담긴 기억은 사라집니다. 이렇게 사라진 기억은 소원 의식 같은 강력한 마법으로만 되찾을 수 있습니다.</p><hr /><p><strong>성공</strong> 주문은 아무 효과가 없습니다.</p>\n<p><strong>실패</strong> 뜻한 기억이 담긴 병을 만들어 손에 넣으며, 대상은 그 병에 자신이 잃은 기억이 들어 있음을 본능으로 압니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 당신이 무엇을 했는지 전혀 모릅니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "DCC7RFqc0CQTzld8",
+  "img": "icons/commodities/cloth/cloth-bolt-gold-red.webp",
+  "name": "Festive Finery",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": "crystals, baubles, food, and drink worth 15 gp"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You bribe house spirits (or other helpful fey) to gather and decorate a room with ornaments appropriate to an occasion or holiday you declare when beginning the ritual. Over the course of 5 minutes, they rapidly place illusory decorations that are well crafted, placed in appropriate spots, and fit the location and occasion. The illusions don't conceal or disguise any parts of the room (including hazards or dangers).</p>\n<p>Any caster can Dismiss the ritual, and a decoration that's removed by hand disappears. If you attempt to decorate an area you don't own, the owner or steward of the location can disrupt festive finery if they succeed at a @Check[will|dc:18] save.</p><hr /><p><strong>Critical Success</strong> The fey decorate over 5 minutes.</p>\n<p><strong>Success</strong> The fey decorate over 30 minutes.</p>\n<p><strong>Failure</strong> The fey don't respond.</p>\n<p><strong>Critical Failure</strong> The fey decorate over 5 minutes, but for a wholly inappropriate holiday. You can't Dismiss the ritual.</p><hr /><p><strong>Heightened (3rd)</strong> The cost increases to 50 gp, the duration is unlimited, and the ritual targets any number of rooms in an area up to 500 feet in any dimension.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "1 month"
+   },
+   "level": {
+    "value": 2
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "60 feet"
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Nature (expert)"
+    },
+    "secondary": {
+     "casters": 1,
+     "checks": "Crafting, Diplomacy, or Society"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": "1 room no more than 80 feet in any dimension"
+   },
+   "time": {
+    "value": "1 hour"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": [
+     "illusion"
+    ]
+   },
+   "slug": "festive-finery",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Festive Finery",
+  "name_ko": "축제 단장",
+  "_desc_en": "<p>You bribe house spirits (or other helpful fey) to gather and decorate a room with ornaments appropriate to an occasion or holiday you declare when beginning the ritual. Over the course of 5 minutes, they rapidly place illusory decorations that are well crafted, placed in appropriate spots, and fit the location and occasion. The illusions don't conceal or disguise any parts of the room (including hazards or dangers).</p>\n<p>Any caster can Dismiss the ritual, and a decoration that's removed by hand disappears. If you attempt to decorate an area you don't own, the owner or steward of the location can disrupt festive finery if they succeed at a @Check[will|dc:18] save.</p><hr /><p><strong>Critical Success</strong> The fey decorate over 5 minutes.</p>\n<p><strong>Success</strong> The fey decorate over 30 minutes.</p>\n<p><strong>Failure</strong> The fey don't respond.</p>\n<p><strong>Critical Failure</strong> The fey decorate over 5 minutes, but for a wholly inappropriate holiday. You can't Dismiss the ritual.</p><hr /><p><strong>Heightened (3rd)</strong> The cost increases to 50 gp, the duration is unlimited, and the ritual targets any number of rooms in an area up to 500 feet in any dimension.</p>",
+  "_desc_ko": "<p>집의 영혼(또는 도움을 주는 다른 페이)에게 뇌물을 주어, 의식을 시작할 때 당신이 말한 행사나 명절에 어울리는 장식으로 방을 꾸미게 합니다. 페이들은 5분에 걸쳐, 솜씨 좋게 만들어지고 알맞은 자리에 놓이며 장소와 행사에 어울리는 환영 장식을 재빨리 갖춥니다. 환영은 방의 어떤 부분도(위험 요소나 위험한 것 포함) 감추거나 꾸미지 않습니다.</p>\n<p>시전자 중 누구든 의식을 해제할 수 있으며, 손으로 떼어 낸 장식은 사라집니다. 당신의 소유가 아닌 곳을 꾸미려 하면, 그곳의 주인이나 관리인은 DC 18 의지 내성에 성공해 축제 단장을 방해할 수 있습니다.</p><hr /><p><strong>대성공</strong> 페이가 5분에 걸쳐 꾸밉니다.</p>\n<p><strong>성공</strong> 페이가 30분에 걸쳐 꾸밉니다.</p>\n<p><strong>실패</strong> 페이가 응답하지 않습니다.</p>\n<p><strong>대실패</strong> 페이가 5분에 걸쳐 꾸미지만, 전혀 어울리지 않는 명절에 맞춰 꾸밉니다. 의식을 해제할 수 없습니다.</p><hr /><p><strong>고양 (3랭크)</strong> 비용이 50gp로 늘어나고 지속 시간이 무제한이 되며, 의식의 대상이 어느 방향으로든 500피트 이내인 구역 안의 방 여러 개(개수 제한 없음)가 됩니다.</p>",
+  "_target_ko": "어느 방향으로든 80피트 이하인 방 1개"
+ },
+ {
+  "_id": "N1h1hMARvLJ30dyY",
+  "img": "icons/tools/hand/scissors-steel.webp",
+  "name": "Break with Fate",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You untangle the machinations of destiny working against your target. Choose one effect with the fortune or misfortune trait affecting the target and attempt to counteract it.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 2
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "1"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "divine",
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "manipulate"
+    ]
+   },
+   "slug": "break-with-fate",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Break with Fate",
+  "name_ko": "운명과의 결별",
+  "_desc_en": "<p>You untangle the machinations of destiny working against your target. Choose one effect with the fortune or misfortune trait affecting the target and attempt to counteract it.</p>",
+  "_desc_ko": "<p>대상에게 불리하게 돌아가는 운명의 책략을 풀어냅니다. 대상에게 작용하는, 행운이나 불운 특성이 있는 효과 하나를 골라 상쇄하려 합니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "TnrlnaDhPWTO2P40",
+  "img": "icons/commodities/cloth/thread-and-needle.webp",
+  "name": "Sever Thread",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {
+    "RJew9SGCIaalH95c": {
+     "applyMod": false,
+     "category": null,
+     "formula": "10d10",
+     "kinds": [
+      "damage"
+     ],
+     "materials": [],
+     "type": "spirit"
+    }
+   },
+   "defense": {
+    "passive": {
+     "statistic": "ac"
+    },
+    "save": null
+   },
+   "description": {
+    "value": "<p><strong>Access</strong> You successfully performed a task set for you by Magdh or made a bargain with a norn to learn this spell.</p><hr /><p>You identify the ephemeral threads that tie a creature to its fate and sever them. Make a melee spell attack against the target. On a hit, you deal 10d10 spirit damage as you separate the creature from its destiny.</p>\n<p>If the damage dealt by sever thread would reduce the target creature to 0 Hit Points, the creature remains at 1 Hit Point and becomes unmoored from its sense of self rather than being knocked out. It must attempt a Will saving throw, which has the incapacitation and mental traits. If the target fails the save, it becomes @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 4} for 1 month and loses its identity, memory, and any non-innate abilities. The target is no longer hostile or friendly to anyone, and if it has learned spells, it forgets them. If the target is a PC, they become an NPC under the GM's control. Only powerful magic such as a wish ritual can retrieve the target's original sense of self, causing it to regain all that was lost.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 8
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "touch"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "rare",
+    "traditions": [
+     "divine",
+     "occult"
+    ],
+    "value": [
+     "attack",
+     "concentrate",
+     "manipulate",
+     "nonlethal",
+     "spirit"
+    ]
+   },
+   "slug": "sever-thread",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Sever Thread",
+  "name_ko": "실 끊기",
+  "_desc_en": "<p><strong>Access</strong> You successfully performed a task set for you by Magdh or made a bargain with a norn to learn this spell.</p><hr /><p>You identify the ephemeral threads that tie a creature to its fate and sever them. Make a melee spell attack against the target. On a hit, you deal 10d10 spirit damage as you separate the creature from its destiny.</p>\n<p>If the damage dealt by sever thread would reduce the target creature to 0 Hit Points, the creature remains at 1 Hit Point and becomes unmoored from its sense of self rather than being knocked out. It must attempt a Will saving throw, which has the incapacitation and mental traits. If the target fails the save, it becomes @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 4} for 1 month and loses its identity, memory, and any non-innate abilities. The target is no longer hostile or friendly to anyone, and if it has learned spells, it forgets them. If the target is a PC, they become an NPC under the GM's control. Only powerful magic such as a wish ritual can retrieve the target's original sense of self, causing it to regain all that was lost.</p>",
+  "_desc_ko": "<p><strong>접근</strong> 이 주문을 배우려면 마그드가 낸 과제를 해냈거나 노른과 거래를 했어야 합니다.</p><hr /><p>크리처를 운명에 묶는 덧없는 실을 알아내 끊습니다. 대상에게 근접 주문 공격을 합니다. 명중하면 크리처를 그 운명에서 떼어 내며 10d10 영혼 피해를 줍니다.</p>\n<p>실 끊기의 피해로 대상의 HP가 0이 되려 하면, 대상은 쓰러지는 대신 HP 1로 남고 자아에서 풀려납니다. 대상은 무력화 특성과 정신 특성이 있는 의지 내성 굴림을 해야 합니다. 실패하면 1개월 동안 @link[conditions.stupefied]{현기증 4} 상태가 되고, 정체성과 기억, 타고나지 않은 모든 능력을 잃습니다. 더는 누구에게도 적대적이거나 우호적이지 않으며, 배운 주문이 있으면 잊습니다. 대상이 PC라면 GM이 조종하는 NPC가 됩니다. 대상의 본래 자아를 되찾아 잃은 모든 것을 돌려놓을 수 있는 것은 소원 의식 같은 강력한 마법뿐입니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "W9fqUhauejx6Zz6I",
+  "img": "icons/consumables/mushrooms/mushroom-spotted-red.webp",
+  "name": "Create Faerie Circle",
+  "system": {
+   "area": {
+    "type": "burst",
+    "value": 10
+   },
+   "cost": {
+    "value": "musical instruments, rare mushrooms, and valuable items of whimsy worth 1,000 gp"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You cultivate the land and commune with the local fey to create a new faerie circle for them to inhabit.</p><hr /><p><strong>Critical Success</strong> You create a new faerie circle in the area, delighting the local fey. As long as you do not boast of your success or reveal its location, the fey that inhabit and guard it are friendly to you. You can always use it to safely travel to and from the Evergrove in the First World, and your attempts to use it to faerie circle hop or as a hole in the ground automatically critically succeed.</p>\n<p><strong>Success</strong> As critical success, but the local fey aren't very impressed with your craftsmanship. Using the faerie circle to travel to the First World requires a ritual or performing a task for the fey at the GM's discretion.</p>\n<p><strong>Failure</strong> The ritual has no effect.</p>\n<p><strong>Critical Failure</strong> For getting their hopes up for nothing, the local fey are now hostile and afflict you and all secondary casters with the curse of the interloper at your level (see above).</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 8
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "20 feet"
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Nature (legendary) or Occultism (legendary)"
+    },
+    "secondary": {
+     "casters": 3,
+     "checks": "Diplomacy, First World Lore, Nature, or Occultism (whichever isn't used for the primary check)"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": ""
+   },
+   "time": {
+    "value": "1 day"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": [
+     "teleportation"
+    ]
+   },
+   "slug": "create-faerie-circle",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Create Faerie Circle",
+  "name_ko": "요정의 고리 만들기",
+  "_desc_en": "<p>You cultivate the land and commune with the local fey to create a new faerie circle for them to inhabit.</p><hr /><p><strong>Critical Success</strong> You create a new faerie circle in the area, delighting the local fey. As long as you do not boast of your success or reveal its location, the fey that inhabit and guard it are friendly to you. You can always use it to safely travel to and from the Evergrove in the First World, and your attempts to use it to faerie circle hop or as a hole in the ground automatically critically succeed.</p>\n<p><strong>Success</strong> As critical success, but the local fey aren't very impressed with your craftsmanship. Using the faerie circle to travel to the First World requires a ritual or performing a task for the fey at the GM's discretion.</p>\n<p><strong>Failure</strong> The ritual has no effect.</p>\n<p><strong>Critical Failure</strong> For getting their hopes up for nothing, the local fey are now hostile and afflict you and all secondary casters with the curse of the interloper at your level (see above).</p>",
+  "_desc_ko": "<p>땅을 가꾸고 그 지역의 페이와 교감해, 그들이 살 새 요정의 고리를 만듭니다.</p><hr /><p><strong>대성공</strong> 그곳에 새 요정의 고리를 만들어 지역의 페이를 기쁘게 합니다. 성공을 떠벌리거나 위치를 밝히지 않는 한, 그곳에 살며 지키는 페이는 당신에게 우호적입니다. 언제나 이 고리로 첫 번째 세계의 에버그로브를 안전하게 오갈 수 있으며, 이 고리를 요정의 고리 건너뛰기나 땅속 구멍으로 쓰려는 시도는 자동으로 대성공합니다.</p>\n<p><strong>성공</strong> 대성공과 같지만, 지역의 페이는 당신의 솜씨에 그다지 감탄하지 않습니다. 이 고리로 첫 번째 세계에 가려면 GM의 결정에 따라 의식을 하거나 페이의 과제를 해내야 합니다.</p>\n<p><strong>실패</strong> 의식에 아무 효과가 없습니다.</p>\n<p><strong>대실패</strong> 괜한 기대를 품게 한 탓에 지역의 페이가 적대적이 되어, 당신과 모든 보조 시전자에게 당신의 레벨로 침입자의 저주를 내립니다(위 참조).</p>"
+ },
+ {
+  "_id": "XYp8htNTPkw8LLUn",
+  "img": "icons/commodities/wood/bark-tan.webp",
+  "name": "Lost Things Returned",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {
+    "wKmfIC175z2fjNmk": {
+     "applyMod": false,
+     "category": null,
+     "formula": "5d10",
+     "kinds": [
+      "damage"
+     ],
+     "materials": [],
+     "type": "mental"
+    }
+   },
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>You plumb the target's memories to identify the item it's lost in its life that it misses most deeply, then conjure a convincing illusory replica that floats just out of the target's reach. The illusion is visible for the spell's duration, but only the target is mentally drawn to it, depending on the target's Will save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> You identify and recreate the correct item. The target is drawn to the illusion, becoming @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round. Any creature other than the target can attack the illusion to end the spell, using your spell DC as the illusion's AC. The illusion shatters if it takes at least 1 damage from the attack, dealing 5d10 mental damage to the spell's target and ending the spell.</p>\n<p><strong>Failure</strong> As success, but the duration is 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but the target also can't use reactions for the duration of the spell.</p><hr /><p><strong>Heightened (+1)</strong> The mental damage the target takes when an attack destroys the illusion is increased by 1d10.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "heightening": {
+    "area": 0,
+    "damage": {
+     "wKmfIC175z2fjNmk": "1d10"
+    },
+    "interval": 1,
+    "type": "interval"
+   },
+   "level": {
+    "value": 4
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "arcane",
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "emotion",
+     "illusion",
+     "manipulate",
+     "mental"
+    ]
+   },
+   "slug": "lost-things-returned",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Lost Things Returned",
+  "name_ko": "돌아온 잃어버린 것들",
+  "_desc_en": "<p>You plumb the target's memories to identify the item it's lost in its life that it misses most deeply, then conjure a convincing illusory replica that floats just out of the target's reach. The illusion is visible for the spell's duration, but only the target is mentally drawn to it, depending on the target's Will save.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> You identify and recreate the correct item. The target is drawn to the illusion, becoming @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1} for 1 round. Any creature other than the target can attack the illusion to end the spell, using your spell DC as the illusion's AC. The illusion shatters if it takes at least 1 damage from the attack, dealing 5d10 mental damage to the spell's target and ending the spell.</p>\n<p><strong>Failure</strong> As success, but the duration is 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but the target also can't use reactions for the duration of the spell.</p><hr /><p><strong>Heightened (+1)</strong> The mental damage the target takes when an attack destroys the illusion is increased by 1d10.</p>",
+  "_desc_ko": "<p>대상의 기억을 뒤져 살면서 잃은 것 가운데 가장 애타게 그리워하는 아이템을 알아낸 다음, 대상의 손이 닿을 듯 말 듯한 곳에 떠 있는 그럴듯한 환영 복제품을 불러냅니다. 환영은 주문의 지속 시간 동안 누구에게나 보이지만, 거기에 마음이 끌리는 것은 대상뿐이며 정도는 대상의 의지 내성에 달려 있습니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 알맞은 아이템을 알아내 재현합니다. 대상은 환영에 끌려 1라운드 동안 @link[conditions.slowed]{둔화 1} 상태가 됩니다. 대상이 아닌 크리처는 누구든 환영을 공격해 주문을 끝낼 수 있으며, 당신의 주문 DC를 환영의 AC로 씁니다. 공격으로 피해를 1점 이상 받으면 환영이 산산이 부서져 주문의 대상에게 5d10 정신 피해를 주고 주문이 끝납니다.</p>\n<p><strong>실패</strong> 성공과 같지만 지속 시간이 1분입니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 대상은 주문의 지속 시간 동안 반응도 쓸 수 없습니다.</p><hr /><p><strong>고양 (+1)</strong> 공격으로 환영이 파괴될 때 대상이 받는 정신 피해가 1d10 늘어납니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "Ys7BLyp2uECDpSwA",
+  "img": "icons/magic/perception/eye-winged-pink.webp",
+  "name": "Twist Reality",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>You weave an insidious shroud over your target's mind, subtly altering their perception of the world around them. You duplicate a 3rd-rank @UUID[Compendium.pf2e.spells-srd.Item.i35dpZFI7jZcRoBo]{Illusory Disguise} or @UUID[Compendium.pf2e.spells-srd.Item.2oH5IufzdESuYxat]{Illusory Object} spell, except that it loses the illusion trait, the effect appears only in your target's mind, and the duration is determined by your target's save rather than the normal duration. The target of the duplicated <em>illusory disguise</em> doesn't need to be willing. The target attempts a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected and knows you tried to affect it with a spell.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> The target sees your illusion instead of the masked creature or location. The spell has a duration of 1 hour.</p>\n<p><strong>Critical Failure</strong> As failure, but the spell has a duration of 24 hours.</p><hr /><p><strong>Heightened (6th)</strong> You can target up to 5 creatures.</p>\n<p><strong>Heightened (7th)</strong> You can target up to 5 creatures and can alter their perceptions of each target separately. For example, you could cause each target to see the same creature as someone different.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 5
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "arcane",
+     "occult"
+    ],
+    "value": [
+     "concentrate",
+     "manipulate",
+     "mental",
+     "subtle"
+    ]
+   },
+   "slug": "twist-reality",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Twist Reality",
+  "name_ko": "현실 비틀기",
+  "_desc_en": "<p>You weave an insidious shroud over your target's mind, subtly altering their perception of the world around them. You duplicate a 3rd-rank @UUID[Compendium.pf2e.spells-srd.Item.i35dpZFI7jZcRoBo]{Illusory Disguise} or @UUID[Compendium.pf2e.spells-srd.Item.2oH5IufzdESuYxat]{Illusory Object} spell, except that it loses the illusion trait, the effect appears only in your target's mind, and the duration is determined by your target's save rather than the normal duration. The target of the duplicated <em>illusory disguise</em> doesn't need to be willing. The target attempts a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected and knows you tried to affect it with a spell.</p>\n<p><strong>Success</strong> The target is unaffected.</p>\n<p><strong>Failure</strong> The target sees your illusion instead of the masked creature or location. The spell has a duration of 1 hour.</p>\n<p><strong>Critical Failure</strong> As failure, but the spell has a duration of 24 hours.</p><hr /><p><strong>Heightened (6th)</strong> You can target up to 5 creatures.</p>\n<p><strong>Heightened (7th)</strong> You can target up to 5 creatures and can alter their perceptions of each target separately. For example, you could cause each target to see the same creature as someone different.</p>",
+  "_desc_ko": "<p>대상의 정신에 음험한 장막을 씌워 주위 세상을 보는 눈을 교묘하게 바꿉니다. 3랭크 @link[spells.illusory-disguise]{환영 변장}이나 @link[spells.illusory-object]{환영 물체} 주문을 그대로 재현하지만, 환영 특성이 사라지고 효과는 대상의 마음속에만 나타나며, 지속 시간은 평소 지속 시간 대신 대상의 내성에 따라 정해집니다. 재현한 <em>환영 변장</em>의 대상은 뜻이 없어도 됩니다. 대상은 의지 내성을 굴립니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않으며, 당신이 주문을 걸려 했다는 것을 압니다.</p>\n<p><strong>성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>실패</strong> 대상은 가려진 크리처나 장소 대신 당신의 환영을 봅니다. 주문의 지속 시간은 1시간입니다.</p>\n<p><strong>대실패</strong> 실패와 같지만 주문의 지속 시간이 24시간입니다.</p><hr /><p><strong>고양 (6랭크)</strong> 크리처를 5개체까지 대상으로 삼을 수 있습니다.</p>\n<p><strong>고양 (7랭크)</strong> 크리처 최대 다섯을 대상으로 할 수 있으며, 대상마다 인식을 따로 바꿀 수 있습니다. 예를 들어 같은 크리처가 대상마다 서로 다른 누군가로 보이게 할 수 있습니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "duTRHPoB4ZT6F9Uq",
+  "img": "icons/creatures/reptiles/snake-fangs-bite-green-yellow.webp",
+  "name": "Curse of True Form",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": "a piece of the target's body (a lock of hair, a small vial of blood, etc.), First World herbs worth the target's level x 50 gp, and the heart of the creature you wish to turn the target into"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You look within the heart of the target and give it a form that reflects its true self. Over the course of the casting, the target slowly transforms into an animal representing its most recent or most heinous transgression—a bull for rage, a pig for greed and gluttony, a swan for vanity, and so on. The ritual concludes with inserting a piece of the target into the chosen animal's heart and burying it at a crossroads. You can Dismiss this ritual.</p><hr /><p><strong>Critical Success</strong> The target transforms fully into the animal and remains in that form for the duration. It keeps its mind but can't speak or otherwise communicate in a way that an animal wouldn't. If the ritual reaches its full duration without you Dismissing it, the target becomes the animal permanently in both body and mind.</p>\n<p><strong>Success</strong> As critical success, but the target returns to its original form at the end of the duration.</p>\n<p><strong>Failure</strong> The target partially transforms and is aware you were the primary caster. For 1 week, the target has visible animal traits and is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1}.</p>\n<p><strong>Critical Failure</strong> The ritual reflects back on you, transforming you into an appropriate creature for 1 week.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "a year and a day"
+   },
+   "level": {
+    "value": 6
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "15 miles"
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Occultism (master)"
+    },
+    "secondary": {
+     "casters": 3,
+     "checks": "Nature, Performance, Society"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "3 days"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": [
+     "curse",
+     "polymorph"
+    ]
+   },
+   "slug": "curse-of-true-form",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Curse of True Form",
+  "name_ko": "본모습의 저주",
+  "_desc_en": "<p>You look within the heart of the target and give it a form that reflects its true self. Over the course of the casting, the target slowly transforms into an animal representing its most recent or most heinous transgression—a bull for rage, a pig for greed and gluttony, a swan for vanity, and so on. The ritual concludes with inserting a piece of the target into the chosen animal's heart and burying it at a crossroads. You can Dismiss this ritual.</p><hr /><p><strong>Critical Success</strong> The target transforms fully into the animal and remains in that form for the duration. It keeps its mind but can't speak or otherwise communicate in a way that an animal wouldn't. If the ritual reaches its full duration without you Dismissing it, the target becomes the animal permanently in both body and mind.</p>\n<p><strong>Success</strong> As critical success, but the target returns to its original form at the end of the duration.</p>\n<p><strong>Failure</strong> The target partially transforms and is aware you were the primary caster. For 1 week, the target has visible animal traits and is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} and @UUID[Compendium.pf2e.conditionitems.Item.e1XGnhKNSQIm5IXg]{Stupefied 1}.</p>\n<p><strong>Critical Failure</strong> The ritual reflects back on you, transforming you into an appropriate creature for 1 week.</p>",
+  "_desc_ko": "<p>대상의 마음속을 들여다보고 진정한 자신을 드러내는 모습을 줍니다. 의식을 치르는 동안 대상은 가장 최근의 잘못이나 가장 흉악한 잘못을 상징하는 동물로 서서히 변합니다. 분노라면 황소, 탐욕과 폭식이라면 돼지, 허영이라면 백조 같은 식입니다. 의식은 대상의 일부를 고른 동물의 심장에 넣어 갈림길에 묻는 것으로 끝납니다. 이 의식은 해제할 수 있습니다.</p><hr /><p><strong>대성공</strong> 대상이 완전히 동물로 변해 지속 시간 동안 그 모습으로 남습니다. 정신은 그대로지만, 말하거나 동물이 하지 않을 방법으로 의사소통할 수 없습니다. 해제하지 않은 채 지속 시간이 다 지나면, 대상은 몸도 정신도 영구히 그 동물이 됩니다.</p>\n<p><strong>성공</strong> 대성공과 같지만, 지속 시간이 끝나면 대상이 본모습으로 돌아옵니다.</p>\n<p><strong>실패</strong> 대상이 일부만 변하며, 당신이 주 시전자였음을 알게 됩니다. 1주일 동안 눈에 띄는 동물의 특징이 나타나고 @link[conditions.clumsy]{서투름 1} 상태와 @link[conditions.stupefied]{현기증 1} 상태가 됩니다.</p>\n<p><strong>대실패</strong> 의식이 당신에게 되돌아와, 1주일 동안 당신이 알맞은 크리처로 변합니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "fr95Jlz6cZ9Kw0bq",
+  "img": "icons/creatures/magical/fae-fairy-winged-glowing-green.webp",
+  "name": "Fey Sidekick",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": "rare items and offerings worth a total of 2 × the spell rank × the target's level"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>You petition a powerful fey lord to send one of their servants with a level no greater than double the ritual's spell rank to your side to perform a task you set forth. Since the fey are as fickle as they're powerful, the secondary caster can attempt either a Diplomacy check to explain the nature of the assistance you desire or a Performance check to entertain the fey. If the task is particularly tasteful, or the entertainment spectacular in the eyes of the contacted fey, the GM might grant a circumstance bonus to the secondary check or rule that it's automatically a critical success. If the ritual is conducted without good reason, the result is an automatic critical failure.</p>\n<p>If the ritual succeeds, you must offer the servant payment based on a variety of factors determined by the GM, such as the risk involved with the task as well as its duration. Payment always costs at least as much as a consumable item of the creature's level, though particularly dangerous tasks, such as fighting by your side, might cost as much as a permanent magic item of the creature's level to persuade it. Your offerings should align with the personal tastes of the fey lord or Eldest.</p>\n<p>You can alternatively name a being native to the First World who you know personally, with the same level restriction. Such a creature might ask for something they want personally or even require the binding promise of a future favor.</p><hr /><p><strong>Critical Success</strong> The fey lord sends a fey creature, and their payment costs only half as much as normal. If you've asked for a particular fey by name, the fey lord is likely to send them unless they're busy with other matters.</p>\n<p><strong>Success</strong> The fey lord sends a fey creature.</p>\n<p><strong>Failure</strong> The fey lord doesn't send a fey creature.</p>\n<p><strong>Critical Failure</strong> The fey lord is offended and sends a sign of displeasure. This might take the form of a fey trickster to scold ritual participants, play pranks, or even go so far as to attack.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "see text"
+   },
+   "level": {
+    "value": 5
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": ""
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Nature (expert)"
+    },
+    "secondary": {
+     "casters": 1,
+     "checks": "Diplomacy or Performance"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": ""
+   },
+   "time": {
+    "value": "1 day"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": []
+   },
+   "slug": "fey-sidekick",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Fey Sidekick",
+  "name_ko": "페이 조수",
+  "_desc_en": "<p>You petition a powerful fey lord to send one of their servants with a level no greater than double the ritual's spell rank to your side to perform a task you set forth. Since the fey are as fickle as they're powerful, the secondary caster can attempt either a Diplomacy check to explain the nature of the assistance you desire or a Performance check to entertain the fey. If the task is particularly tasteful, or the entertainment spectacular in the eyes of the contacted fey, the GM might grant a circumstance bonus to the secondary check or rule that it's automatically a critical success. If the ritual is conducted without good reason, the result is an automatic critical failure.</p>\n<p>If the ritual succeeds, you must offer the servant payment based on a variety of factors determined by the GM, such as the risk involved with the task as well as its duration. Payment always costs at least as much as a consumable item of the creature's level, though particularly dangerous tasks, such as fighting by your side, might cost as much as a permanent magic item of the creature's level to persuade it. Your offerings should align with the personal tastes of the fey lord or Eldest.</p>\n<p>You can alternatively name a being native to the First World who you know personally, with the same level restriction. Such a creature might ask for something they want personally or even require the binding promise of a future favor.</p><hr /><p><strong>Critical Success</strong> The fey lord sends a fey creature, and their payment costs only half as much as normal. If you've asked for a particular fey by name, the fey lord is likely to send them unless they're busy with other matters.</p>\n<p><strong>Success</strong> The fey lord sends a fey creature.</p>\n<p><strong>Failure</strong> The fey lord doesn't send a fey creature.</p>\n<p><strong>Critical Failure</strong> The fey lord is offended and sends a sign of displeasure. This might take the form of a fey trickster to scold ritual participants, play pranks, or even go so far as to attack.</p>",
+  "_desc_ko": "<p>강력한 페이 군주에게 청하여, 레벨이 의식의 주문 랭크의 두 배를 넘지 않는 종 하나를 보내 당신이 정한 과제를 하게 합니다. 페이는 강력한 만큼 변덕스러우므로, 보조 시전자는 바라는 도움이 어떤 것인지 설명하는 외교 판정이나 페이를 즐겁게 하는 공연 판정 중 하나를 할 수 있습니다. 접촉한 페이가 보기에 과제가 특히 취향에 맞거나 여흥이 굉장하면, GM은 보조 판정에 상황 보너스를 주거나 자동으로 대성공했다고 정할 수 있습니다. 마땅한 까닭 없이 의식을 하면 결과는 자동으로 대실패입니다.</p>\n<p>의식에 성공하면 과제의 위험과 기간처럼 GM이 정하는 여러 요소에 따라 종에게 대가를 치러야 합니다. 대가는 언제나 적어도 그 크리처의 레벨에 해당하는 소모품만큼 들며, 곁에서 싸우는 것처럼 유난히 위험한 과제를 맡기려면 그 크리처의 레벨에 해당하는 영구 마법 아이템만큼 들 수도 있습니다. 바치는 것은 페이 군주나 엘디스트의 취향에 맞아야 합니다.</p>\n<p>대신 같은 레벨 제한 안에서, 직접 아는 첫 번째 세계 태생의 존재 하나를 지명할 수도 있습니다. 그런 크리처는 개인적으로 바라는 것을 요구하거나, 앞으로 부탁을 들어주겠다는 구속력 있는 약속을 요구할 수도 있습니다.</p><hr /><p><strong>대성공</strong> 페이 군주가 페이 크리처를 보내며, 그 대가는 평소의 절반만 듭니다. 특정한 페이를 지명했다면, 다른 일로 바쁘지 않은 한 페이 군주는 그 페이를 보낼 가능성이 큽니다.</p>\n<p><strong>성공</strong> 페이 군주가 페이 크리처를 보냅니다.</p>\n<p><strong>실패</strong> 페이 군주가 페이 크리처를 보내지 않습니다.</p>\n<p><strong>대실패</strong> 페이 군주가 불쾌해하며 언짢음의 표시를 보냅니다. 의식 참가자를 꾸짖거나 장난을 치거나, 심하면 공격까지 하는 장난꾼 페이의 모습일 수 있습니다.</p>"
+ },
+ {
+  "_id": "gC8aBNZsqO95XBCs",
+  "img": "icons/sundries/survival/soap.webp",
+  "name": "Sweep and Soap",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": "fruits, nuts, and drink worth 5 gp"
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": null,
+   "description": {
+    "value": "<p>House spirits (or other helpful fey) usually need an ongoing relationship with mortals to do chores for them, but this ritual expedites the process. Typically, multiple fey work in concert to clean the target in 1–2 hours. This is mundane cleaning with manual labor, so it might not be possible for the fey to remove some stains or polish out certain deep scratches, for example. The fey clean indiscriminately, so anything you wish to remain untouched needs to be removed from the area first. The mess has to go somewhere, so the fey choose a dumping ground at least 500 feet away from your target; you can't control exactly where.</p><hr /><p><strong>Critical Success</strong> The fey shovel up messes, sweep and dust, wash with soap, and polish to a shine.</p>\n<p><strong>Success</strong> As critical success, but choose only one cleaning task.</p>\n<p><strong>Failure</strong> The fey don't respond.</p>\n<p><strong>Critical Failure</strong> The fey refuse to clean, and you can't attempt the ritual again for the same location for 1 week.</p><hr /><p><strong>Heightened (2nd)</strong> The ritual targets any number of rooms in an area up to 250 feet in any dimension.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": ""
+   },
+   "level": {
+    "value": 1
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "10 feet"
+   },
+   "requirements": "",
+   "ritual": {
+    "primary": {
+     "check": "Nature (expert)"
+    },
+    "secondary": {
+     "casters": 2,
+     "checks": "Diplomacy, Society"
+    }
+   },
+   "rules": [],
+   "target": {
+    "value": "1 room no more than 40 feet in any dimension"
+   },
+   "time": {
+    "value": "1 hour"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": []
+   },
+   "slug": "sweep-and-soap",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Sweep and Soap",
+  "name_ko": "쓸고 닦기",
+  "_desc_en": "<p>House spirits (or other helpful fey) usually need an ongoing relationship with mortals to do chores for them, but this ritual expedites the process. Typically, multiple fey work in concert to clean the target in 1–2 hours. This is mundane cleaning with manual labor, so it might not be possible for the fey to remove some stains or polish out certain deep scratches, for example. The fey clean indiscriminately, so anything you wish to remain untouched needs to be removed from the area first. The mess has to go somewhere, so the fey choose a dumping ground at least 500 feet away from your target; you can't control exactly where.</p><hr /><p><strong>Critical Success</strong> The fey shovel up messes, sweep and dust, wash with soap, and polish to a shine.</p>\n<p><strong>Success</strong> As critical success, but choose only one cleaning task.</p>\n<p><strong>Failure</strong> The fey don't respond.</p>\n<p><strong>Critical Failure</strong> The fey refuse to clean, and you can't attempt the ritual again for the same location for 1 week.</p><hr /><p><strong>Heightened (2nd)</strong> The ritual targets any number of rooms in an area up to 250 feet in any dimension.</p>",
+  "_desc_ko": "<p>집의 영혼(또는 도움을 주는 다른 페이)이 집안일을 해 주려면 보통 필멸자와 꾸준한 관계를 맺어야 하지만, 이 의식은 그 과정을 앞당깁니다. 대개 여러 페이가 힘을 합쳐 1~2시간 안에 대상을 청소합니다. 이는 손으로 하는 평범한 청소이므로, 예를 들어 어떤 얼룩은 지우지 못하거나 깊은 흠집은 닦아 내지 못할 수 있습니다. 페이는 가리지 않고 치우므로, 손대지 않기를 바라는 것은 미리 그곳에서 빼 두어야 합니다. 쓰레기는 어딘가로 가야 하므로, 페이는 대상에서 500피트 이상 떨어진 곳을 버릴 곳으로 고릅니다. 정확히 어디인지는 당신이 정할 수 없습니다.</p><hr /><p><strong>대성공</strong> 페이가 어질러진 것을 퍼내고, 쓸고 먼지를 털고, 비누로 씻고, 윤이 나게 닦습니다.</p>\n<p><strong>성공</strong> 대성공과 같지만, 청소 작업 하나만 고릅니다.</p>\n<p><strong>실패</strong> 페이가 응답하지 않습니다.</p>\n<p><strong>대실패</strong> 페이가 청소를 거부하며, 1주일 동안 같은 장소에 이 의식을 다시 시도할 수 없습니다.</p><hr /><p><strong>고양 (2랭크)</strong> 의식의 대상이 어느 방향으로든 250피트 이내인 구역 안의 방 여러 개(개수 제한 없음)가 됩니다.</p>",
+  "_target_ko": "어느 방향으로든 40피트 이하인 방 1개"
+ },
+ {
+  "_id": "hvgJJ9iyBjii40jc",
+  "img": "icons/consumables/food/candy-pattie-pink-white.webp",
+  "name": "Tricks and Treats",
+  "system": {
+   "area": {
+    "type": "emanation",
+    "value": 10
+   },
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>You levy an inconvenient curse on creatures, turning the very forces of nature against them. Lucky for them, they can bribe you with a valuable item as a treat. Each enemy in the area that has an item in its possession worth 1 gp or more must attempt a Will save.</p>\n<p>A creature affected by this spell can give you an item in its possession worth 1 gp or more to immediately end the effect of the spell on it. It needs to use actions normally to deliver the item. Passing the item requires an Interact action as normal, and the creature might need to Interact to retrieve the item or move to reach you. If you're unable to accept the item, such as if you've been knocked out or stunned, the target can Release the item to drop it on your body and end the curse.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature endures a minor humiliation, such as stumbling on loose gravel, and is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} until the end of its next turn.</p>\n<p><strong>Failure</strong> The target's actions are hampered by constant little indignations that make it look foolish, like birds flying into its face or mud appearing under its feet. It can't take reactions until the start of its next turn and is clumsy 1 for 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 2}.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 3
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": ""
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": ""
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [
+     "arcane",
+     "occult",
+     "primal"
+    ],
+    "value": [
+     "concentrate",
+     "curse",
+     "linguistic",
+     "manipulate",
+     "mental"
+    ]
+   },
+   "slug": "tricks-and-treats",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Tricks and Treats",
+  "name_ko": "장난과 간식",
+  "_desc_en": "<p>You levy an inconvenient curse on creatures, turning the very forces of nature against them. Lucky for them, they can bribe you with a valuable item as a treat. Each enemy in the area that has an item in its possession worth 1 gp or more must attempt a Will save.</p>\n<p>A creature affected by this spell can give you an item in its possession worth 1 gp or more to immediately end the effect of the spell on it. It needs to use actions normally to deliver the item. Passing the item requires an Interact action as normal, and the creature might need to Interact to retrieve the item or move to reach you. If you're unable to accept the item, such as if you've been knocked out or stunned, the target can Release the item to drop it on your body and end the curse.</p><hr /><p><strong>Critical Success</strong> The creature is unaffected.</p>\n<p><strong>Success</strong> The creature endures a minor humiliation, such as stumbling on loose gravel, and is @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 1} until the end of its next turn.</p>\n<p><strong>Failure</strong> The target's actions are hampered by constant little indignations that make it look foolish, like birds flying into its face or mud appearing under its feet. It can't take reactions until the start of its next turn and is clumsy 1 for 1 minute.</p>\n<p><strong>Critical Failure</strong> As failure, but @UUID[Compendium.pf2e.conditionitems.Item.i3OJZU2nk64Df3xm]{Clumsy 2}.</p>",
+  "_desc_ko": "<p>크리처들에게 성가신 저주를 걸어 자연의 힘이 그들에게 등을 돌리게 합니다. 다행히 그들은 값진 아이템을 간식 삼아 건네 당신을 달랠 수 있습니다. 범위 안의 적 가운데 1gp 이상인 아이템을 지닌 이는 저마다 의지 내성을 굴려야 합니다.</p>\n<p>이 주문의 영향을 받은 크리처는 지니고 있는 1gp 이상의 아이템을 당신에게 주어 자신에게 걸린 주문의 효과를 곧바로 끝낼 수 있습니다. 아이템을 전하려면 평소대로 행동을 써야 합니다. 건네는 데는 평소처럼 상호작용 행동이 필요하며, 아이템을 꺼내려고 상호작용하거나 당신에게 닿으려고 이동해야 할 수도 있습니다. 당신이 쓰러졌거나 충격 상태인 것처럼 아이템을 받을 수 없으면, 대상은 놓기로 당신의 몸에 아이템을 떨어뜨려 저주를 끝낼 수 있습니다.</p><hr /><p><strong>대성공</strong> 크리처는 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 크리처는 자갈에 발이 미끄러지는 것 같은 사소한 망신을 당하고, 자신의 다음 턴이 끝날 때까지 @link[conditions.clumsy]{서투름 1} 상태가 됩니다.</p>\n<p><strong>실패</strong> 새가 얼굴로 날아들거나 발밑에 진흙이 나타나는 것처럼 우스꽝스러워 보이게 하는 자잘한 수모가 끊이지 않아 대상의 행동을 방해합니다. 자신의 다음 턴이 시작될 때까지 반응을 할 수 없고, 1분 동안 서투름 1 상태가 됩니다.</p>\n<p><strong>대실패</strong> 실패와 같지만 @link[conditions.clumsy]{서투름 2} 상태가 됩니다.</p>"
+ },
+ {
+  "_id": "wZ4lIsrswCpyD7oI",
+  "img": "icons/commodities/cloth/cloth-worn-leaf-green.webp",
+  "name": "Theatrical Throwdown",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {
+    "A3Xdjdy3lS6HbiI4": {
+     "applyMod": false,
+     "category": null,
+     "formula": "4d6",
+     "kinds": [
+      "damage"
+     ],
+     "materials": [],
+     "type": "mental"
+    }
+   },
+   "defense": null,
+   "description": {
+    "value": "<p>You put on a showy performance, goading the target into responding with their own. This spell doesn't have an immediate effect. Instead, the target can use the first action on its turn to @UUID[Compendium.pf2e.actionspf2e.Item.EEDElIyin4z60PXx]{Perform} against your spell DC; the spell takes effect based on this check. If the target chooses not to Perform, it's affected as though it failed as soon as it starts taking its first action. The first time you Sustain the spell on each of your subsequent turns, you can also choose an additional target.</p><hr /><p><strong>Critical Success</strong> The target is unaffected, and its skill puts a definitive end to the challenge, ending the spell.</p>\n<p><strong>Success</strong> The target needs its full attention to respond and takes a –1 status penalty to attack rolls and skill checks.</p>\n<p><strong>Failure</strong> As success, and the target takes 4d6 mental damage out of shame.</p>\n<p><strong>Critical Failure</strong> As failure, but double damage.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>"
+   },
+   "duration": {
+    "sustained": true,
+    "value": "3 rounds"
+   },
+   "level": {
+    "value": 1
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "uncommon",
+    "traditions": [],
+    "value": [
+     "auditory",
+     "bard",
+     "composition",
+     "concentrate",
+     "focus",
+     "mental",
+     "visual"
+    ]
+   },
+   "slug": "theatrical-throwdown",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Theatrical Throwdown",
+  "name_ko": "연극 대결",
+  "_desc_en": "<p>You put on a showy performance, goading the target into responding with their own. This spell doesn't have an immediate effect. Instead, the target can use the first action on its turn to @UUID[Compendium.pf2e.actionspf2e.Item.EEDElIyin4z60PXx]{Perform} against your spell DC; the spell takes effect based on this check. If the target chooses not to Perform, it's affected as though it failed as soon as it starts taking its first action. The first time you Sustain the spell on each of your subsequent turns, you can also choose an additional target.</p><hr /><p><strong>Critical Success</strong> The target is unaffected, and its skill puts a definitive end to the challenge, ending the spell.</p>\n<p><strong>Success</strong> The target needs its full attention to respond and takes a –1 status penalty to attack rolls and skill checks.</p>\n<p><strong>Failure</strong> As success, and the target takes 4d6 mental damage out of shame.</p>\n<p><strong>Critical Failure</strong> As failure, but double damage.</p><hr /><p><strong>Heightened (+1)</strong> The damage increases by 1d6.</p>",
+  "_desc_ko": "<p>화려한 공연을 펼쳐 대상이 자기 공연으로 맞서도록 부추깁니다. 이 주문에는 즉각적인 효과가 없습니다. 대신 대상은 자신의 턴 첫 행동으로 당신의 주문 DC에 대해 @link[actions.perform]{공연}을 할 수 있으며, 이 판정에 따라 주문의 효과가 나타납니다. 대상이 공연하지 않기로 하면, 첫 행동을 시작하는 순간 실패한 것처럼 영향을 받습니다. 그 뒤 당신의 턴마다 처음 주문을 유지할 때 추가 대상 하나를 고를 수도 있습니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않으며, 그 솜씨가 도전에 확실한 마침표를 찍어 주문이 끝납니다.</p>\n<p><strong>성공</strong> 대상은 맞서는 데 온 신경을 쏟아야 해, 명중 굴림과 기술 판정에 –1 상태 페널티를 받습니다.</p>\n<p><strong>실패</strong> 성공과 같으며, 대상은 수치심으로 4d6 정신 피해를 받습니다.</p>\n<p><strong>대실패</strong> 실패와 같지만, 피해를 두 배로 받습니다.</p><hr /><p><strong>고양 (+1)</strong> 피해가 1d6 늘어납니다.</p>",
+  "_target_ko": "크리처 1개체"
+ },
+ {
+  "_id": "xHnmBMTfEdpytezY",
+  "img": "icons/commodities/metal/clasp-skull-jeweled-red.webp",
+  "name": "Curse of Malicious Animation",
+  "system": {
+   "area": null,
+   "cost": {
+    "value": ""
+   },
+   "counteraction": false,
+   "damage": {},
+   "defense": {
+    "save": {
+     "basic": false,
+     "statistic": "will"
+    }
+   },
+   "description": {
+    "value": "<p>You curse the target to be tormented by their own belongings. Inanimate objects defy the target's attempts to retrieve them, sprouting legs and scampering out of reach with a giggle. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> For 1 round, whenever the target Interacts to draw or pick up an item, it must succeed at a Reflex save against your spell DC or the action is wasted. The target can spend an additional action when it Interacts to automatically succeed at this saving throw.</p>\n<p><strong>Failure</strong> As success, but the duration is 1 minute. In addition, when the target fails the Reflex save, the item they were trying to draw or pick up falls to the ground in their space. The item then moves 5 feet in a random direction, and another 5 feet in a random direction at the start of each of the target's turns until retrieved.</p>\n<p><strong>Critical Failure</strong> As failure, but the effect lasts for 10 minutes.</p>"
+   },
+   "duration": {
+    "sustained": false,
+    "value": "varies"
+   },
+   "level": {
+    "value": 3
+   },
+   "publication": {
+    "license": "ORC",
+    "remaster": true,
+    "title": "Pathfinder Feybound"
+   },
+   "range": {
+    "value": "30 feet"
+   },
+   "requirements": "",
+   "rules": [],
+   "target": {
+    "value": "1 creature"
+   },
+   "time": {
+    "value": "2"
+   },
+   "traits": {
+    "rarity": "common",
+    "traditions": [
+     "occult",
+     "primal"
+    ],
+    "value": [
+     "concentrate",
+     "curse",
+     "manipulate"
+    ]
+   },
+   "slug": "curse-of-malicious-animation",
+   "_migration": {
+    "version": 0.961,
+    "previous": null
+   }
+  },
+  "type": "spell",
+  "effects": [],
+  "_pack": "spells",
+  "name_en": "Curse of Malicious Animation",
+  "name_ko": "심술궂은 움직임의 저주",
+  "_desc_en": "<p>You curse the target to be tormented by their own belongings. Inanimate objects defy the target's attempts to retrieve them, sprouting legs and scampering out of reach with a giggle. The target must attempt a Will save.</p><hr /><p><strong>Critical Success</strong> The target is unaffected.</p>\n<p><strong>Success</strong> For 1 round, whenever the target Interacts to draw or pick up an item, it must succeed at a Reflex save against your spell DC or the action is wasted. The target can spend an additional action when it Interacts to automatically succeed at this saving throw.</p>\n<p><strong>Failure</strong> As success, but the duration is 1 minute. In addition, when the target fails the Reflex save, the item they were trying to draw or pick up falls to the ground in their space. The item then moves 5 feet in a random direction, and another 5 feet in a random direction at the start of each of the target's turns until retrieved.</p>\n<p><strong>Critical Failure</strong> As failure, but the effect lasts for 10 minutes.</p>",
+  "_desc_ko": "<p>대상을 저주해 자기 소지품에게 시달리게 합니다. 무생물들이 대상이 집으려는 것을 거역하며, 다리가 돋아 킥킥거리며 손이 닿지 않는 곳으로 달아납니다. 대상은 의지 내성을 굴려야 합니다.</p><hr /><p><strong>대성공</strong> 대상은 영향을 받지 않습니다.</p>\n<p><strong>성공</strong> 1라운드 동안, 대상이 아이템을 뽑거나 집으려고 상호작용할 때마다 당신의 주문 DC에 대한 반사 내성에 성공해야 하며, 실패하면 그 행동은 헛되이 됩니다. 대상은 상호작용할 때 행동을 하나 더 써서 이 내성 굴림에 자동으로 성공할 수 있습니다.</p>\n<p><strong>실패</strong> 성공과 같지만 지속 시간이 1분입니다. 또한 대상이 반사 내성에 실패하면, 뽑거나 집으려던 아이템이 대상의 공간 바닥에 떨어집니다. 그런 다음 아이템은 무작위 방향으로 5피트 이동하고, 되찾을 때까지 대상의 턴이 시작될 때마다 다시 무작위 방향으로 5피트씩 이동합니다.</p>\n<p><strong>대실패</strong> 실패와 같지만 효과가 10분 동안 지속됩니다.</p>",
+  "_target_ko": "크리처 1개체"
  }
 ]
