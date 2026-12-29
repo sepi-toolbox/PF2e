@@ -4273,32 +4273,6 @@ function renderOptions(data) {
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(item);
     });
-  } else if (modalType === 'equip-browse' && !equipBrowseSubTab) {
-    if (equipBrowseTab === 'all') {
-      grouped = {};
-      data.forEach(item => {
-        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'갑옷':'장비';
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(item);
-      });
-    } else if (equipBrowseTab === 'gear') {
-      // 장비 창: 종류별 묶음(전체 탭일 때만). 분류 탭을 골랐으면 한 종류라 묶지 않는다.
-      if (!(typeof gearBrowseCat !== 'undefined' && gearBrowseCat)) {
-        grouped = { '장비': [], '소모품': [], '탄환': [], '보물': [], '룬': [] };
-        data.forEach(item => {
-          const key = item.runeType ? '룬' : item._ptype === 'treasure' ? '보물' : item.invCat === 'consumable' ? '소모품' : item.invCat === 'ammo' ? '탄환' : '장비';
-          grouped[key].push(item);
-        });
-        Object.keys(grouped).forEach(k => { if (!grouped[k].length) delete grouped[k]; });
-      }
-    } else if (data.length > 0 && data[0].category) {
-      grouped = {};
-      data.forEach(item => {
-        const key = item.category || '기타';
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(item);
-      });
-    }
   }
 
   function renderItem(item) {
@@ -4315,7 +4289,6 @@ function renderOptions(data) {
     let levelText = '';
     if (item.feat_level !== undefined) { levelNum = item.feat_level; levelText = item.feat_level; }
     else if (item.rank !== undefined) { levelNum = item.is_cantrip ? 0 : item.rank; levelText = item.is_cantrip ? 'C' : item.rank; }
-    else if (modalType === 'equip-browse' && item.price && item.price !== '—') { levelNum = 0; levelText = item.price; }
 
     // Action icons — 행동경제 글리프는 cs_ui.getActionIcons 단일 소스로(코드 1/2/3/reaction/free + 한글텍스트 + 범위).
     //   (구: 동일 로직 if-체인 중복. FVTT 재주 actions는 숫자라 getActionIcons가 String()로 안전 처리)

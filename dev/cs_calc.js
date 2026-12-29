@@ -1403,6 +1403,7 @@ function infoCardHtml(item, type, showHeading) {
     desc = _stripSpellMetaFromDesc(desc);
   } else {
     // 장비(무기/갑옷/방패/장비/룬): 특성 + 수치 메타
+    if (item.level > 0) tags = `<span class="tag-meta">${item.level}레벨</span>`;
     const tr = item.traits || [];
     if (tr.length) metaBlock += `<div style="margin-bottom:6px;">${tr.map(_tt).join('')}</div>`;
     let ml = '';

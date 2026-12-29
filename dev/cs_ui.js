@@ -364,102 +364,10 @@ function toggleShieldStow() {
 // ── 방어 카드 액션(변경/옵션/룬/제거) ──
 // "변경" = 갑옷 전용 브라우저(무기 브라우저 패턴) + 지급 시 자동 착용(_equipGiveMode).
 let _equipGiveMode = null;  // 'wear-armor' | 'equip-shield' | null
-let armorBrowseCat = '';               // '' | light | medium | heavy | unarmored
-let armorBrowseKind = 'standard';      // standard(비마법) | magic(마법 트레잇)
-function openArmorBrowse(spare = false) {
-  if (_isNarrowLayout()) return openEquipBrowse('gear', 'armor', spare);
-  equipBrowseMode = 'armor';
-  equipBrowseTab = 'armor';
-  equipBrowseSubTab = '';
-  armorBrowseCat = '';
-  armorBrowseKind = 'standard';
-  modalType = 'equip-browse';
-  modalSelected = null;
-  modalContext = null;
-  _equipGiveMode = spare ? null : 'wear-armor';
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) { searchEl.value = ''; searchEl.style.display = ''; }
-  document.getElementById('modal-title').textContent = spare ? '여벌 갑옷 추가' : '갑옷 변경';
-  PickerTools.open('gear', renderArmorBrowseItems);
-  const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-
-  let tabContainer = document.getElementById('equip-tab-container');
-  if (!tabContainer) {
-    tabContainer = document.createElement('div');
-    tabContainer.id = 'equip-tab-container';
-    // ⚠ document.querySelector('#modal-overlay .modal') 금지(다중 .modal) — #modal-body의 실제 부모(메인 모달)에 삽입.
-    const modalBody = document.getElementById('modal-body');
-    modalBody.parentNode.insertBefore(tabContainer, modalBody);
-  }
-  tabContainer.style.display = '';
-  const cats = [['', '전체'], ['light', '경장'], ['medium', '중장'], ['heavy', '중량'], ['unarmored', '비무장']];
-  tabContainer.innerHTML = `
-    <div class="equip-tabs" id="armor-cat-tabs">
-      ${cats.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" onclick="switchArmorCat('${id}')">${ko}</div>`).join('')}
-    </div>
-    <div class="equip-subtabs" id="armor-kind-tabs">
-      <div class="equip-subtab active" onclick="switchArmorKind('standard')">표준</div>
-      <div class="equip-subtab" onclick="switchArmorKind('magic')">마법</div>
-    </div>`;
-
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  footer.innerHTML = `<div class="modal-currency" id="modal-currency">
-    <div class="modal-currency-item">${coinIcon('pp',20)}<span class="coin-val" id="mc-pp">${document.getElementById('cur-pp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('gp',20)}<span class="coin-val" id="mc-gp">${document.getElementById('cur-gp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('sp',20)}<span class="coin-val" id="mc-sp">${document.getElementById('cur-sp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('cp',20)}<span class="coin-val" id="mc-cp">${document.getElementById('cur-cp')?.value||0}</span></div>
-  </div>
-  <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
-
-  renderArmorBrowseItems();
-}
-
-function switchArmorCat(cat) {
-  armorBrowseCat = cat;
-  const order = ['', 'light', 'medium', 'heavy', 'unarmored'];
-  const tabs = document.querySelectorAll('#armor-cat-tabs .equip-tab');
-  tabs.forEach(t => t.classList.remove('active'));
-  const idx = order.indexOf(cat);
-  if (tabs[idx]) tabs[idx].classList.add('active');
-  renderArmorBrowseItems();
-}
-
-function switchArmorKind(kind) {
-  armorBrowseKind = kind;
-  document.querySelectorAll('#armor-kind-tabs .equip-subtab').forEach(t => {
-    t.classList.toggle('active', (t.textContent === '표준' && kind === 'standard') || (t.textContent === '마법' && kind === 'magic'));
-  });
-  renderArmorBrowseItems();
-}
-
-function renderArmorBrowseItems() {
-  const opts = document.getElementById('modal-options');
-  if (!_equipDataReady) {
-    if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">갑옷 데이터 불러오는 중…</div>';
-    _ensureEquipData().then(ok => {
-      if (ok) renderArmorBrowseItems();
-      else if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">갑옷 데이터를 불러오지 못했습니다.</div>';
-    });
-    return;
-  }
-  const q = (document.getElementById('modal-search')?.value || '').toLowerCase();
-  // 동물 바딩(light-barding/heavy-barding)은 PC 갑옷 아님 → 제외.
-  const all = PF2eEquip.legacyList({ type: 'armor', search: q }).filter(i => (i.catSlug || '') !== 'light-barding' && (i.catSlug || '') !== 'heavy-barding');
-  // 표준 / 마법 = 'magical' 트레잇 기준(구체 마법갑옷·특정 매직아이템만 마법 탭으로 분리).
-  const magicIds = new Set(PF2eEquip.legacyList({ type: 'armor', search: q, traits: ['magical'] }).map(i => i.id));
-  let items = all.filter(i => armorBrowseKind === 'magic' ? magicIds.has(i.id) : !magicIds.has(i.id));
-  if (armorBrowseCat) items = items.filter(i => (i.catSlug || '') === armorBrowseCat);
-  renderOptions(items);
-}
-function openShieldBrowse(spare = false) {
-  if (_isNarrowLayout()) return openEquipBrowse('gear', 'shield', spare);
-  openEquipBrowse('shield');
-  _equipGiveMode = spare ? null : 'equip-shield';
-  const t = document.getElementById('modal-title'); if (t) t.textContent = spare ? '여벌 방패 추가' : '방패 변경';
-}
+// 무기, 갑옷, 방패도 「장비 추가」와 같은 창에서 고른다. spare = 착용하지 않고 여벌로만 넣기.
+function openArmorBrowse(spare = false) { openEquipBrowse('armor', spare); }
+function openShieldBrowse(spare = false) { openEquipBrowse('shield', spare); }
+function openWeaponBrowse() { openEquipBrowse('weapon'); }
 
 function _wornArmorEquipIdx() { return state.equip.findIndex(e => e._type === 'armor' && e._equipped); }
 function _wornShieldEquipIdx() { return state.equip.findIndex(e => e._type === 'shield' && e._equipped); }
@@ -1688,7 +1596,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
     <div class="equip-card-fig">${iconHtml}</div>
     <div class="equip-card-main" onclick="toggleEquipInline(this,${i})">
       <div class="equip-card-name ${rarClass('equipment', e)}">${e._broken?'파손된 ':''}${e.name||'아이템'}</div>
-      <div class="equip-card-sub"><span class="equip-tag hold">${HOLD_LABEL[hm]||HOLD_LABEL.stowed}</span><span class="equip-tag">부피 ${bulkDisplay}</span></div>
+      <div class="equip-card-sub"><span class="equip-tag hold">${HOLD_LABEL[hm]||HOLD_LABEL.stowed}</span>${e._data?.level > 0 ? `<span class="equip-tag">${e._data.level}레벨</span>` : ''}<span class="equip-tag">부피 ${bulkDisplay}</span></div>
     </div>
     <div class="equip-card-ctrls">
       ${holdSelectHtml}
@@ -3464,26 +3372,10 @@ function updateSlotChecks(rank) {
 //  EQUIPMENT BROWSE MODAL
 // ═══════════════════════════════════════════════
 
-let equipBrowseTab = 'weapon';
-let equipBrowseSubTab = '';
-// 무기 추가 전용 브라우저 상태(Pathbuilder식: 카테고리 상단 탭 + 표준/마법 하위 탭)
-let equipBrowseMode = 'equip';          // 'equip'(장비 전체) | 'weapon'(무기 전용)
-let weaponBrowseCat = '';               // '' | simple | martial | advanced | unarmed | proficient
-let weaponBrowseKind = 'standard';      // standard(레벨0) | magic(레벨1+)
-
-// kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 전체 검색 후 무기는 공격 탭, 갑옷·방패는 방어 탭에서 관리)
-//       'shield'(방어 탭 「방패 변경」)
-let gearBrowseCat = '';   // '' | gear | consumable | ammo | treasure | rune
-const GEAR_BROWSE_CATS = [['', '전체'], ['gear', '장비'], ['consumable', '소모품'], ['ammo', '탄환'], ['treasure', '보물'], ['rune', '룬']];
-function switchGearCat(cat) {
-  gearBrowseCat = cat;
-  document.querySelectorAll('#gear-cat-tabs .equip-tab').forEach(t => t.classList.toggle('active', (t.dataset.cat || '') === cat));
-  renderEquipBrowseItems();
-}
-function openEquipBrowse(kind, combatType = null, spare = false) {
-  kind = kind === 'shield' ? kind : 'gear';
-  equipBrowseMode = 'equip';
-  _equipGiveMode = null;   // 방어 「변경」 자동착용 플래그 초기화(일반 장비추가는 착용 안 함)
+// 장비를 고르는 단 하나의 창. combatType: 'weapon' | 'armor' | 'shield' | null(장비 전체)
+function openEquipBrowse(combatType = null, spare = false) {
+  // 방어 「변경」으로 열면 받은 것을 바로 착용한다.
+  _equipGiveMode = spare ? null : combatType === 'armor' ? 'wear-armor' : combatType === 'shield' ? 'equip-shield' : null;
   modalType = 'equip-browse';
   modalSelected = null;
   modalContext = null;
@@ -3491,7 +3383,8 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   document.getElementById('modal-search').value = '';
-  document.getElementById('modal-title').textContent = '장비 추가';
+  document.getElementById('modal-title').textContent = combatType === 'weapon' ? '무기 추가'
+    : combatType ? (spare ? '여벌 ' : '') + (combatType === 'armor' ? '갑옷 ' : '방패 ') + (spare ? '추가' : '변경') : '장비 추가';
   PickerTools.open('gear', renderEquipBrowseItems);
 
   const searchEl = document.getElementById('modal-search');
@@ -3508,13 +3401,8 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
     const modalBody = document.getElementById('modal-body');
     modalBody.parentNode.insertBefore(tabContainer, modalBody);
   }
-  tabContainer.style.display = kind === 'shield' ? 'none' : '';
-  gearBrowseCat = '';
-  tabContainer.innerHTML = kind === 'gear' ? `
-    <div class="equip-tabs" id="gear-cat-tabs">
-      ${GEAR_BROWSE_CATS.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" data-cat="${id}" onclick="switchGearCat('${id}')">${ko}</div>`).join('')}
-    </div>
-    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : '<div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>';
+  tabContainer.style.display = '';
+  tabContainer.innerHTML = '<div class="equip-tabs" id="gear-cat-tabs"></div><div class="equip-subtabs" id="equip-subtabs"></div>';
 
   // Replace footer with currency
   const footer = document.querySelector('#modal-overlay .modal-footer');
@@ -3526,26 +3414,8 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   </div>
   <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
 
-  equipBrowseSubTab = '';
-  equipBrowseTab = kind;
-  if (kind === 'gear') {
-    if (!spare && combatType === 'armor') _equipGiveMode = 'wear-armor';
-    if (!spare && combatType === 'shield') _equipGiveMode = 'equip-shield';
-    return DesktopGear.open(combatType);
-  }
   if (typeof _hideCustomEquipForm === 'function') _hideCustomEquipForm();
-  renderEquipBrowseItems();
-}
-
-function switchEquipSubTab(sub) {
-  equipBrowseSubTab = sub;
-  document.querySelectorAll('#equip-subtabs .equip-subtab').forEach(t => t.classList.remove('active'));
-  if (!sub) {
-    document.querySelector('#equip-subtabs .equip-subtab')?.classList.add('active');
-  } else {
-    document.querySelectorAll('#equip-subtabs .equip-subtab').forEach(s => { if (s.textContent === sub) s.classList.add('active'); });
-  }
-  renderEquipBrowseItems();
+  DesktopGear.open(combatType);
 }
 
 // ── FVTT 장비 카탈로그 로드 게이트 (P3) ──
@@ -3647,137 +3517,7 @@ function _ensureAllCatalogs() {
 }
 
 function renderEquipBrowseItems() {
-  if (document.getElementById('modal-overlay')?.classList.contains('pc-gear-picker')) return DesktopGear.render();
-  if (equipBrowseMode === 'weapon') return renderWeaponBrowseItems();
-  if (equipBrowseMode === 'armor') return renderArmorBrowseItems();
-  // 장비 카탈로그 = FVTT 단일 소스. 미로드면 로드 후 재렌더(로딩 표시).
-  const opts = document.getElementById('modal-options');
-  if (!_equipDataReady) {
-    if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">장비 데이터 불러오는 중… (5,600여 종)</div>';
-    _ensureEquipData().then(ok => {
-      if (ok) renderEquipBrowseItems();
-      else if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">장비 데이터를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.</div>';
-    });
-    return;
-  }
-  const q = (document.getElementById('modal-search')?.value || '').toLowerCase();
-  let items;
-  if (equipBrowseTab === 'weapon') items = PF2eEquip.legacyList({ type: 'weapon', search: q });
-  else if (equipBrowseTab === 'armor') items = PF2eEquip.legacyList({ type: 'armor', search: q });
-  else if (equipBrowseTab === 'shield') items = PF2eEquip.legacyList({ type: 'shield', search: q });
-  else { // gear: FVTT 일반 장비/소비품/보물/탄약/용기 + 룬(부착 시스템 큐레이션 보존)
-    items = PF2eEquip.legacyList({ search: q }).filter(i => i.damage === undefined && i.ac_bonus === undefined && i.hardness === undefined);
-    if (typeof getRuneCatalog === 'function') {
-      let runes = (typeof getRuneCatalog === 'function' ? getRuneCatalog() : []);
-      if (q) runes = runes.filter(i => (i.name_ko || '').toLowerCase().includes(q) || (i.name_en || '').toLowerCase().includes(q));
-      items = [...runes, ...items];
-    }
-    // 「장비 추가」 창의 분류 탭
-    if (gearBrowseCat && document.getElementById('gear-cat-tabs')) {
-      const c = gearBrowseCat;
-      items = items.filter(i => c === 'rune' ? !!i.runeType
-        : i.runeType ? false
-        : c === 'treasure' ? i._ptype === 'treasure'
-        : c === 'gear' ? (i.invCat === 'gear' && i._ptype !== 'treasure')
-        : i.invCat === c);
-    }
-  }
-  if (equipBrowseSubTab) items = items.filter(i => i.category === equipBrowseSubTab);
-  renderOptions(items);
-}
-
-// ── 무기 추가 전용 브라우저 (Pathbuilder식) ──
-function openWeaponBrowse() {
-  if (_isNarrowLayout()) return openEquipBrowse('gear', 'weapon');
-  equipBrowseMode = 'weapon';
-  equipBrowseTab = 'weapon';
-  equipBrowseSubTab = '';
-  weaponBrowseCat = '';
-  weaponBrowseKind = 'standard';
-  modalType = 'equip-browse';
-  modalSelected = null;
-  modalContext = null;
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) { searchEl.value = ''; searchEl.style.display = ''; }
-  document.getElementById('modal-title').textContent = '무기 추가';
-  PickerTools.open('gear', renderWeaponBrowseItems);
-  const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-
-  let tabContainer = document.getElementById('equip-tab-container');
-  if (!tabContainer) {
-    tabContainer = document.createElement('div');
-    tabContainer.id = 'equip-tab-container';
-    // ⚠ document.querySelector('#modal-overlay .modal')은 페이지에 여러 .modal(지식 모달 등)이 있어 엉뚱한 걸 잡음 →
-    //   #modal-body의 실제 부모(메인 모달)에 삽입해야 insertBefore가 안전.
-    const modalBody = document.getElementById('modal-body');
-    modalBody.parentNode.insertBefore(tabContainer, modalBody);
-  }
-  tabContainer.style.display = '';
-  const cats = [['', '전체'], ['simple', '단순'], ['martial', '군용'], ['advanced', '특수'], ['unarmed', '비무장'], ['proficient', '숙련 보유']];
-  tabContainer.innerHTML = `
-    <div class="equip-tabs" id="weapon-cat-tabs">
-      ${cats.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" onclick="switchWeaponCat('${id}')">${ko}</div>`).join('')}
-    </div>
-    <div class="equip-subtabs" id="weapon-kind-tabs">
-      <div class="equip-subtab active" onclick="switchWeaponKind('standard')">표준</div>
-      <div class="equip-subtab" onclick="switchWeaponKind('magic')">마법</div>
-    </div>`;
-
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  footer.innerHTML = `<div class="modal-currency" id="modal-currency">
-    <div class="modal-currency-item">${coinIcon('pp',20)}<span class="coin-val" id="mc-pp">${document.getElementById('cur-pp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('gp',20)}<span class="coin-val" id="mc-gp">${document.getElementById('cur-gp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('sp',20)}<span class="coin-val" id="mc-sp">${document.getElementById('cur-sp')?.value||0}</span></div>
-    <div class="modal-currency-item">${coinIcon('cp',20)}<span class="coin-val" id="mc-cp">${document.getElementById('cur-cp')?.value||0}</span></div>
-  </div>
-  <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
-
-  renderWeaponBrowseItems();
-}
-
-function switchWeaponCat(cat) {
-  weaponBrowseCat = cat;
-  const order = ['', 'simple', 'martial', 'advanced', 'unarmed', 'proficient'];
-  const tabs = document.querySelectorAll('#weapon-cat-tabs .equip-tab');
-  tabs.forEach(t => t.classList.remove('active'));
-  const idx = order.indexOf(cat);
-  if (tabs[idx]) tabs[idx].classList.add('active');
-  renderWeaponBrowseItems();
-}
-
-function switchWeaponKind(kind) {
-  weaponBrowseKind = kind;
-  document.querySelectorAll('#weapon-kind-tabs .equip-subtab').forEach(t => {
-    t.classList.toggle('active', (t.textContent === '표준' && kind === 'standard') || (t.textContent === '마법' && kind === 'magic'));
-  });
-  renderWeaponBrowseItems();
-}
-
-function renderWeaponBrowseItems() {
-  const opts = document.getElementById('modal-options');
-  if (!_equipDataReady) {
-    if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">무기 데이터 불러오는 중…</div>';
-    _ensureEquipData().then(ok => {
-      if (ok) renderWeaponBrowseItems();
-      else if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">무기 데이터를 불러오지 못했습니다.</div>';
-    });
-    return;
-  }
-  const q = (document.getElementById('modal-search')?.value || '').toLowerCase();
-  const all = PF2eEquip.legacyList({ type: 'weapon', search: q });
-  // 표준 / 마법 = 'magical' 트레잇 기준(레벨 기준은 복합궁 등 비마법 무기를 오분류).
-  const magicIds = new Set(PF2eEquip.legacyList({ type: 'weapon', search: q, traits: ['magical'] }).map(i => i.id));
-  let items = all.filter(i => weaponBrowseKind === 'magic' ? magicIds.has(i.id) : !magicIds.has(i.id));
-  // 카테고리 / 숙련 보유
-  if (weaponBrowseCat === 'proficient') {
-    items = items.filter(i => parseInt(document.getElementById('prof-weapon-' + (i.catSlug || ''))?.value || 0) >= 2);
-  } else if (weaponBrowseCat) {
-    items = items.filter(i => i.catSlug === weaponBrowseCat);
-  }
-  renderOptions(items);
+  if (document.getElementById('modal-overlay')?.classList.contains('pc-gear-picker')) DesktopGear.render();
 }
 
 function showEquipDetail(item) {

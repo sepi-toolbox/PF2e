@@ -31,7 +31,7 @@ try {
   await shot('gear-picker');
   await click('.pt-filter');
   await p.type('.pt-range input[aria-label="아이템 레벨 최대"]','0');
-  assert.ok(await p.$$eval('#modal-options .gear-level',nodes=>nodes.length>0 && nodes.every(e=>Number(e.textContent)===0)));
+  assert.ok(await p.$$eval('#modal-options .opt-row',rows=>rows.length>0 && rows.every(e=>!e.querySelector('.gear-level'))));
   await click('.pt-reset');
   await click('#gear-cat-tabs [data-cat="consumable"]');
   await visible(row('healing-potion-minor'));

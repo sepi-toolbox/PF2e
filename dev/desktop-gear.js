@@ -19,7 +19,7 @@ const DesktopGear = (() => {
     magic: ['마법 아이템', {all:'전체', invested:'투자', wand:'마법봉', rune:'룬'}],
   };
   const combatFilters = {
-    weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'고급',unarmed:'비무장',proficient:'숙련'},
+    weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장',proficient:'숙련 보유'},
     armor: {all:'전체',light:'경장',medium:'중장',heavy:'중량',unarmored:'비무장'},
     shield: {},
   };
@@ -219,8 +219,7 @@ const DesktopGear = (() => {
         }
         detail.prepend(detail.querySelector('.equip-give-buy'));
         if (item.type === 'kit') detail.querySelector('.equip-give-buy label')?.remove();
-        const badge = level.cloneNode(true);
-        detail.querySelector('.modal-detail-title').append(badge);
+        if (item.level > 0) detail.querySelector('.modal-detail-title').append(level.cloneNode(true));
         expand(row);
       },'opt-row');
       row.dataset.gear = item.slug || item.id;
@@ -228,11 +227,14 @@ const DesktopGear = (() => {
       label.className = 'opt-row-name ' + rarClass('equipment',item);
       label.textContent = row.textContent;
       row.replaceChildren(iconNode('equipment',{...item,id:item.slug || item.id}),label);
-      const level = document.createElement('span');
+      // 오른쪽에 값과 아이템 레벨. 0레벨은 적지 않는다.
+      const price = document.createElement('span'), level = document.createElement('span');
+      price.className = 'gear-price';
+      if (item.price && item.price !== '—') price.innerHTML = priceWithIcons(item.price, 16);
       level.className = 'gear-level';
-      level.textContent = item.level ?? 0;
-      level.title = '아이템 레벨';
-      row.append(level);
+      level.textContent = item.level + '레벨';
+      row.append(price);
+      if (item.level > 0) row.append(level);
       rows.append(row);
     }
     options.append(rows);
@@ -302,7 +304,10 @@ const DesktopGear = (() => {
     footer.replaceChildren(button('취소',closeModal));
     if (mobile()) {
       footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
-    } else footer.append(button('사용자 지정',custom),coins);
+    } else {
+      footer.append(button('사용자 지정',custom),coins);
+      if (combatType) footer.append(footTitle(el('modal-title').textContent));
+    }
     for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
       const value = el('mc-'+unit);
       value.parentNode.dataset.label = label;
@@ -313,6 +318,12 @@ const DesktopGear = (() => {
     if (!catalog || catalogOwn !== deityWeaponSlug()) loadCatalog();
     if (!mobile()) search.focus();
   }
+  function footTitle(text) {   // PC 창에는 제목 줄이 없어 아래쪽에 적는다
+    const title = document.createElement('b');
+    title.className = 'gear-recipe-title';
+    title.textContent = text;
+    return title;
+  }
   // 제조법 추가: 장비 추가와 같은 창. 받거나 사는 대신 제조법으로 기록한다.
   function recipes() {
     recipe = true;
@@ -321,10 +332,7 @@ const DesktopGear = (() => {
     footer.replaceChildren(button('취소',closeModal));
     if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn gear-action'));
     else {
-      const title = document.createElement('b');
-      title.className = 'gear-recipe-title';
-      title.textContent = '제조법 추가';
-      footer.append(title);
+      footer.append(footTitle('제조법 추가'));
     }
     render();
   }
