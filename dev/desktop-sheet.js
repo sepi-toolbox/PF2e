@@ -171,6 +171,26 @@ const DesktopSheet = (() => {
   }
   const featKinds = {ancestry:'혈통',class:'클래스',skill:'기술',general:'일반'};
   const featIcons = {ancestry:'branch',class:'sword',skill:'book',general:'tool'};
+  function planRow(lv,key,icon,label,value,pick) {
+    const row = node('div','growth-slot'+(value?' filled':''));
+    const mark = node('span','growth-slot-icon');
+    mark.append(PFUI.iconNode(icon));
+    const field = node('button','growth-slot-body');
+    field.type='button';
+    field.dataset.plan=key;
+    field.append(node('span','growth-slot-label',label),node('span','growth-slot-value',value || '미선택'));
+    field.title='현재 수치에는 반영되지 않습니다. 해당 레벨이 되면 적용됩니다.';
+    field.onclick=pick;
+    row.append(mark,field);
+    if (value) {
+      const clear = node('button','spell-del');
+      clear.setAttribute('aria-label','계획 지우기');
+      clear.append(PFUI.iconNode('close'));
+      clear.onclick=()=>clearPlan(lv,key);
+      row.append(clear);
+    }
+    return row;
+  }
   function future(table,level) {
     const host = el('future-plan');
     host.replaceChildren();
@@ -182,10 +202,16 @@ const DesktopSheet = (() => {
       const section = node('section');
       section.dataset.level=lv;
       section.append(node('div','growth-level-header future-level',lv+'레벨 계획'));
-      const notes = [];
-      if (at.boosts) notes.push('능력치 증강 × '+at.boosts);
-      if (at.skillIncrease) notes.push('기술 증가');
-      if (notes.length) section.append(node('div','future-info',notes.join(', ')));
+      const plan = state.plannedFeats?.[lv] || {};
+      if (at.boosts) {
+        const up = plan.boosts || [];
+        section.append(planRow(lv,'boosts','medal','능력치 증강'+(up.length ? ' '+up.length+'/'+at.boosts : ''),
+          up.map(a=>ATTR_KO[a]).join(', '),()=>openBoostModal(lv)));
+      }
+      if (at.skillIncrease) {
+        const sk = SKILLS.find(s=>s.id===plan.skillIncrease);
+        section.append(planRow(lv,'skillIncrease','quill','기술 증가',sk ? sk.name+' '+_RANK_KO[plannedSkillRank(sk.id,lv)] : '',()=>growthPickSkillIncrease(lv)));
+      }
       for (const [type,title] of Object.entries(featKinds)) {
         const key = type+'Feat';
         if (!at[key] || (type==='ancestry' && !state.selectedAncestry)) continue;

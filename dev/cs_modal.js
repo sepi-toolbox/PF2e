@@ -1191,7 +1191,49 @@ function getDivineFontSlots() {
   return lv >= 15 ? 6 : lv >= 5 ? 5 : 4;
 }
 
+// 아직 오르지 않은 레벨의 능력치 증강과 기술 증가는 plannedFeats에 계획으로만 두고, 그 레벨이 되면 실제 선택으로 옮긴다.
+//   레벨을 다시 내리면(demote) 계획으로 되돌려 현재 수치에 섞이지 않게 한다.
+function syncLevelPlan(demote) {
+  const now = getLevel(), plans = state.plannedFeats ||= {};
+  for (let lv = 2; lv <= 20; lv++) {
+    const key = 'lv' + lv, plan = plans[lv];
+    if (lv <= now) {
+      if (!plan) continue;
+      if (plan.skillIncrease) {
+        const g = state.growth[lv] ||= {};
+        if (!g.skillIncrease) g.skillIncrease = plan.skillIncrease;
+        delete plan.skillIncrease;
+      }
+      if (plan.boosts) {
+        if (state.boosts[key] && !state.boosts[key].filter(Boolean).length) state.boosts[key] = plan.boosts;
+        delete plan.boosts;
+      }
+    } else if (demote) {
+      const inc = state.growth[lv]?.skillIncrease, up = (state.boosts[key] || []).filter(Boolean);
+      if (inc) { (plans[lv] ||= {}).skillIncrease = inc; delete state.growth[lv].skillIncrease; }
+      if (up.length) { (plans[lv] ||= {}).boosts = up; state.boosts[key] = []; }
+    }
+  }
+}
+// lv 레벨이 되었을 때의 기술 등급과 능력치. 지금 값에 그 사이의 계획을 차례로 더한다.
+function plannedSkillRank(id, lv) {
+  let rank = getSkillRank(id);
+  for (let l = getLevel() + 1; l <= lv; l++)
+    if (state.plannedFeats?.[l]?.skillIncrease === id && rank >= 2 && rank < skillIncreaseRankCap(l)) rank += 2;
+  return rank;
+}
+function plannedMod(attr, lv) {
+  let { mod, partial } = calcMod(attr);
+  for (let l = getLevel() + 1; l <= lv; l++) {
+    if (!state.plannedFeats?.[l]?.boosts?.includes(attr)) continue;
+    if (mod >= 4 && !partial) partial = true;
+    else { mod++; partial = false; }
+  }
+  return { mod, partial };
+}
+
 function onLevelChange() {
+  syncLevelPlan(true);
   applyClassFeatures();
   if (typeof syncGrowthSpellsToState === 'function') syncGrowthSpellsToState();
   if (typeof syncFamiliarSpellsToState === 'function') syncFamiliarSpellsToState();
@@ -2243,6 +2285,12 @@ function growthSkillTrainingChanged(slotIndex, value) {
 }
 
 function growthSkillIncreaseChanged(lv, value) {
+  if (lv > getLevel()) {
+    const plan = (state.plannedFeats ||= {})[lv] ||= {};
+    if (value) plan.skillIncrease = value; else delete plan.skillIncrease;
+    renderGrowthPlan(); save();
+    return;
+  }
   if (!state.growth[lv]) state.growth[lv] = {};
   state.growth[lv].skillIncrease = value || null;
   recalcAll();   // 값기반 -2 revert 제거 — applyGrowthSkills가 prevRank로 정확 복원.
@@ -2375,10 +2423,10 @@ function _skillTemlHtml(rank) {
   return ['t', 'e', 'm', 'l'].map(c => `<span class="teml ${c} ${map[rank] === c ? 'on' : ''}">${c.toUpperCase()}</span>`).join('');
 }
 // 기술 계산 구성요소(능력치 수정치·숙련 보너스·장비·합계) — recalcSkill과 동일 식(getMod+rankBonus) 재사용
-function _skillRowParts(sk) {
-  const rank = (typeof getSkillRank === 'function') ? getSkillRank(sk.id) : 0;
-  const lv = (typeof getLevel === 'function') ? getLevel() : 1;
-  const attrMod = (typeof getMod === 'function') ? getMod(sk.attr) : 0;
+function _skillRowParts(sk, atLv) {
+  const lv = Math.max(getLevel(), atLv || 1);   // 앞으로 오를 레벨을 고르는 창은 그 레벨의 값으로 보여 준다
+  const rank = plannedSkillRank(sk.id, lv);
+  const attrMod = plannedMod(sk.attr, lv).mod;
   const prof = (typeof rankBonus === 'function') ? rankBonus(rank, lv) : 0;
   const item = 0;   // 기술 장비 보너스는 현재 모델에서 별도 추적 안 함
   return { rank, attrMod, prof, item, total: attrMod + prof + item };
@@ -2388,12 +2436,13 @@ function _skillRowParts(sk) {
 //   전체 기술을 다 보여주되, 이 레벨에서 못 올리는 기술(미숙련이거나 레벨 관문 초과)은 목록에서 빼지 않고 딤(.disabled)한다.
 //   레벨 관문 강제는 계산(applyGrowthSkills)이 담당(원칙#1: skillIncreaseRankCap 공용). 여긴 표시·클릭 게이팅.
 function growthPickSkillIncrease(lv) {
-  if (!state.growth[lv]) state.growth[lv] = {};
-  const current = state.growth[lv].skillIncrease || null;
+  const future = lv > getLevel();
+  if (!future && !state.growth[lv]) state.growth[lv] = {};
+  const current = (future ? state.plannedFeats?.[lv] : state.growth[lv])?.skillIncrease || null;
   const cap = (typeof skillIncreaseRankCap === 'function') ? skillIncreaseRankCap(lv) : 8;
 
   document.getElementById('modal-overlay').classList.remove('hidden');
-  document.getElementById('modal-title').textContent = `기술 증가 — 레벨 ${lv}`;
+  document.getElementById('modal-title').textContent = future ? `기술 증가 계획, ${lv}레벨` : `기술 증가 — 레벨 ${lv}`;
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.style.display = 'none'; searchEl.value = ''; }
   const fbar = document.getElementById('modal-filterbar');
@@ -2406,11 +2455,11 @@ function growthPickSkillIncrease(lv) {
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
-  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나, 달인은 7레벨, 전설은 15레벨 이상부터.</span></div>`;
+  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나, 달인은 7레벨, 전설은 15레벨 이상부터.${future ? `<br>${lv}레벨이 되면 적용됩니다. 지금 수치는 바뀌지 않습니다.` : ''}</span></div>`;
 
   SKILLS.forEach(sk => {
-    const p = _skillRowParts(sk);
-    const cur = (typeof getSkillRank === 'function') ? getSkillRank(sk.id) : 0;
+    const p = _skillRowParts(sk, lv);
+    const cur = p.rank;
     const isCurrent = sk.id === current;
     const eligible = cur >= 2 && cur < cap;       // 트레인드~관문 미만이면 올릴 수 있음
     const clickable = isCurrent || eligible;      // 현재 선택은 결과값이 관문에 닿아도 해제 가능하도록 항상 허용

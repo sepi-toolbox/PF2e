@@ -939,6 +939,7 @@ function loadData(d) {
     if (d.initialChoices) state.initialChoices = d.initialChoices;
     // 재파생 대상 기술 숙련(클래스/신격/배경선택/성장)을 skillProfs에서 걷어냄 → recalcAll이 clean 재파생.
     _stripDerivedSkillProfs();
+    syncLevelPlan();   // 다른 곳에서 레벨이 오른 저장이면 계획한 증강과 기술 증가를 옮긴다
     applyClassFeatures();
     if (typeof syncGrowthSpellsToState === 'function') syncGrowthSpellsToState();
     if (typeof syncFamiliarSpellsToState === 'function') syncFamiliarSpellsToState();

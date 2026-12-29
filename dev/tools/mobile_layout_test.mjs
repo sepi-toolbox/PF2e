@@ -90,7 +90,7 @@ try {
   await tab('growth');
   const level=await p.evaluate(()=>getLevel()+1);
   const beforePlan=await feats();
-  await tap('#future-plan section[data-level="'+level+'"] button.growth-slot-body');
+  await tap('#future-plan section[data-level="'+level+'"] button.growth-slot-body:not([data-plan])');
   await tap('#modal-options .opt-row');
   await tap('#modal-overlay .btn-confirm');
   assert.equal(await feats(),beforePlan);

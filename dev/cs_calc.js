@@ -1659,6 +1659,11 @@ function getAttr(a) { return getMod(a); } // 호환성 유지
 // focusLv: 레벨 5/10/15/20 기어에서 넘어오면 그 레벨의 자유 증강 4개만 보여줌(Pathbuilder "Set Ability Boosts Level N").
 //   미지정/1이면 초기 배분(혈통·배경·클래스·레벨1) 전체 모달.
 let _boostFocusLv = null;
+// 아직 오르지 않은 레벨의 증강은 계획(plannedFeats)에 담는다. 그 레벨이 되면 syncLevelPlan이 옮긴다.
+function _boostArr(key) {
+  const lv = parseInt(key.slice(2));
+  return key.startsWith('lv') && lv > getLevel() ? (state.plannedFeats?.[lv]?.boosts || []) : state.boosts[key];
+}
 function openBoostModal(focusLv) {
   _boostFocusLv = (focusLv && focusLv > 1) ? focusLv : null;
   document.getElementById('modal-title').textContent = _boostFocusLv
@@ -1681,7 +1686,7 @@ function renderBoostModal() {
   const bar = document.createElement('div');
   bar.className = 'boost-summary-bar';
   ATTRS.forEach(a => {
-    const {mod, partial} = calcMod(a);
+    const {mod, partial} = plannedMod(a, _boostFocusLv || 1);
     bar.innerHTML += `<div class="boost-summary-attr">
       <div class="bsa-name">${ATTR_KO[a]}</div>
       <div class="bsa-val">${fmtBonus(mod)}${partial?'½':''}</div>
@@ -1693,7 +1698,7 @@ function renderBoostModal() {
   if (_boostFocusLv) {
     const hint = document.createElement('div');
     hint.style.cssText = 'font-size:11px;color:var(--text2);line-height:1.6;padding:8px 10px 0;';
-    hint.innerHTML = `이 레벨에는 서로 <b>다른 능력치 4개</b>를 증강합니다. 수정치가 이미 <b>+4 이상</b>인 능력치는 증강 2개가 모여야 +1 오릅니다(부분 증강 <b>½</b>).`;
+    hint.innerHTML = `이 레벨에는 서로 <b>다른 능력치 4개</b>를 증강합니다. 수정치가 이미 <b>+4 이상</b>인 능력치는 증강 2개가 모여야 +1 오릅니다(부분 증강 <b>½</b>).${_boostFocusLv > getLevel() ? `<br>${_boostFocusLv}레벨이 되면 적용됩니다. 위 숫자는 그 레벨의 예상 수치입니다.` : ''}`;
     container.appendChild(hint);
     container.appendChild(_boostFreeSection(_boostFocusLv, 'lv' + _boostFocusLv, ATTRS));
     return;
@@ -1805,7 +1810,7 @@ function _boostSelectRow(key, idx, opts, cur, excluded) {
 function _boostFreeSection(reqLv, key, ATTRS) {
   const sec = document.createElement('div');
   sec.className = 'boost-pb-sec';
-  const arr = state.boosts[key];
+  const arr = _boostArr(key);
   const chosen = arr.filter(a => ATTRS.includes(a)).length;
   const remain = 4 - chosen;
   const title = reqLv === 1 ? '자유 증강 Free Boosts' : `레벨 ${reqLv} 자유 증강 Free Boosts`;
@@ -1813,7 +1818,7 @@ function _boostFreeSection(reqLv, key, ATTRS) {
   ATTRS.forEach(a => {
     const on = arr.includes(a);
     const full = chosen >= 4 && !on;
-    const { mod, partial } = calcMod(a);
+    const { mod, partial } = plannedMod(a, reqLv);
     items += `<div class="boost-free-item ${on ? 'on' : ''} ${full ? 'disabled' : ''}" onclick="${full ? '' : `_onBoostFree('${key}','${a}')`}">
       <span class="boost-free-box"></span>
       <span class="boost-free-abbr">${ATTR_KO[a]}</span>
@@ -1833,10 +1838,14 @@ function _onBoostSelect(key, idx, val) {
   recalcAll(); save(); renderBoostModal();
 }
 function _onBoostFree(key, a) {
-  const arr = state.boosts[key];
+  const arr = _boostArr(key), lv = parseInt(key.slice(2));
   const i = arr.indexOf(a);
   if (i >= 0) arr.splice(i, 1);
   else { if (arr.filter(x => x).length >= 4) return; arr.push(a); }
+  if (lv > getLevel()) {
+    const plan = (state.plannedFeats ||= {})[lv] ||= {};
+    if (arr.length) plan.boosts = arr; else delete plan.boosts;
+  }
   recalcAll(); save(); renderBoostModal();
 }
 
