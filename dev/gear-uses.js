@@ -214,12 +214,16 @@ const GearUses = (() => {
     const inner = `${icon || '<span class="sub-ph"></span>'}<span class="sub-n${cls}">${esc(name)}</span><span class="sub-m">${right}</span>`;
     return fn ? `<button type="button" class="sub-r" onclick="event.stopPropagation();${fn}">${inner}</button>` : `<div class="sub-r">${inner}</div>`;
   }
+  const runeOrder = d => ['potency','striking','resilient','boss','spikes'].indexOf(d?.runeType) >>> 0;   // 기본 룬 먼저
   // 아이템 아래에 한 단 들여 붙이는 줄: 새긴 룬, 담긴 주문
   function below(e,ref) {
     const rows = [];
-    if (ref[0] === 'e') for (const i of _getAttachedRuneIndices(Number(ref.slice(1)))) {
-      const r = state.equip[i], lv = r._data?.level;
-      rows.push(line(iconImg('equipment',r),r.name || '룬',lv > 0 ? lv + '레벨' : '',`GearUses.info('e${i}')`));
+    if (ref[0] === 'e' && ['weapon','armor','shield'].includes(e._type)) {
+      const at = Number(ref.slice(1)), mine = _getAttachedRuneIndices(at).sort((a,b) => runeOrder(state.equip[a]._runeData) - runeOrder(state.equip[b]._runeData) || a - b);
+      const row = (r,name,arg) => rows.push(line(iconImg('equipment',r),name || '룬',(r._data?.level ?? r.level) > 0 ? (r._data?.level ?? r.level) + '레벨' : '',`GearUses.rune('${ref}',${arg})`));
+      for (const r of _numberRunes(at)) row(r,r.name_ko,`'${r.runeType}'`);
+      for (const i of mine) row(state.equip[i],state.equip[i].name,i);
+      if (!traitsOf(docOf(e)).includes('bomb')) rows.push(line(PFUI.icon('plus'),'룬 추가','',`GearUses.rune('${ref}')`,' add'));
     }
     const s = spells(e);
     if (s) {
@@ -231,6 +235,18 @@ const GearUses = (() => {
       if (s.pick === 'many' || s.pick && !s.list.length) rows.push(line(PFUI.icon('plus'),s.pick === 'many' ? '주문 추가' : '주문 고르기','',`GearUses.choose('${ref}')`,' add'));
     }
     return rows.length ? `<div class="sub-l">${rows.join('')}</div>` : '';
+  }
+  // 룬 고르기. which: 새긴 룬의 자리, 수치만 있는 룬의 종류, 없으면 새로 추가
+  function rune(ref,which) {
+    const i = Number(ref.slice(1)), e = state.equip[i];
+    if (!e) return;
+    if (typeof which === 'string') {
+      _keepNumberRunes(i);
+      which = _getAttachedRuneIndices(i).find(k => state.equip[k]._runeData.runeType === which);
+    }
+    const idOf = r => r._data?.id || getRuneCatalog().find(c => c.name_ko === r.name)?.id;
+    DesktopGear.pickRune({title:e.name + ', ' + (which == null ? '룬 추가' : '룬 바꾸기'),attach:e._type,current:which == null ? null : idOf(state.equip[which]),
+      taken:_getAttachedRunes(i).map(idOf),done:r => engraveRune(i,r,which ?? null)});
   }
   function repaint() { renderEquip(); renderContainers(); renderWeapons(); }
   function choose(ref,index) {
@@ -263,5 +279,5 @@ const GearUses = (() => {
     const i = state.equip.indexOf(e);
     if (i >= 0 && spells(e)?.pick) choose('e' + i);
   }
-  return {at,tracks,bar,tag,tap,rest,spells,below,choose,entry,info,received,blankStaff,BLANK};
+  return {at,tracks,bar,tag,tap,rest,spells,below,choose,rune,entry,info,received,blankStaff,BLANK};
 })();

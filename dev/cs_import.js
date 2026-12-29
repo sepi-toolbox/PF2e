@@ -363,8 +363,7 @@
             g.runes.property.forEach(p => want.push([propIds(p), p]));
             want.forEach(([ids, label]) => {
               const r = rune(ids); if (!r) { miss('룬', g.name + '의 ' + label, 'Pathforge에 없는 룬'); return; }
-              const ri = give(r, null); if (ri >= 0) attachRune(ri, idx);
-              if (ri < 0 || state.equip[ri]._attachedTo !== idx) miss('룬', g.name + '의 ' + label, '무기에 새기지 못해 소지품에 따로 넣었습니다');
+              engraveRune(idx, r);
             });
           }
         }

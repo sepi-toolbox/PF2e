@@ -336,7 +336,6 @@ window.save = window.autoSaveNow = function(){};
         var _gpwm = document.getElementById('growth-plan-mobile'); if (_gpwm) _gpwm.style.display = 'none';
         var _wpop = Q.get('wpop');
         if (_wpop === 'options' && typeof weaponOptionsMenu === 'function') weaponOptionsMenu(0, null);
-        else if (_wpop === 'runes' && typeof weaponRunesPopup === 'function') weaponRunesPopup(0, null);
         // 장비 탭 제외 검증: #equip-list에 무기가 안 뜨고 일반 장비(밧줄)만 뜨는지
         if (!document.getElementById('equip-list')) { var _el = document.createElement('div'); _el.id = 'equip-list'; document.body.appendChild(_el); }
         try { if (typeof renderEquip === 'function') renderEquip(); } catch (e) { log('eqErr:' + e.message); }

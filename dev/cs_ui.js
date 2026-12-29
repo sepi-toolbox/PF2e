@@ -200,7 +200,6 @@ function renderArmorCard() {
     <div class="weapon-card-header">
       <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
       <button class="weapon-btn" onclick="armorOptionsMenu(event)">옵션</button>
-      <button class="weapon-btn" onclick="armorRunesPopup(event)">룬</button>
       ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
     </div>
     <div class="weapon-card-body">
@@ -271,7 +270,6 @@ function renderShieldCard() {
       <button class="weapon-btn mobile-only" onclick="${_sInfo}">정보</button>
       <button class="weapon-btn danger" onclick="removeShield()">제거</button>
       <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
-      <button class="weapon-btn" onclick="shieldRunesPopup(event)">룬</button>
     </div>
     <div class="weapon-card-body">
       <div class="weapon-card-name ${rarClass('equipment', _sEq || { name })}" onclick="${_sInfo}">${iconImg('equipment', _sEq || { name_ko: name }) || ''}${name}</div>
@@ -305,17 +303,18 @@ function renderSpareDefense() {
       <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
       ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
       <button class="weapon-btn danger" onclick="removeSpareDefense(${i})">삭제</button>
-    </div>`;
+    </div>${GearUses.below(e, 'e' + i)}`;
   }).join('');
 }
 function wearSpareArmor(i) {
   const e = state.equip[i];
   if (!e || e._type !== 'armor' || !e._data) return;
   const cur = _wornArmorEquipIdx();
-  if (cur >= 0) { state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
+  if (cur >= 0) { _keepNumberRunes(cur); state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
   e._equipped = true; e._holdMode = 'worn';
   _wearArmor(e._data);
-  if (typeof applyAttachedRunes === 'function') { try { applyAttachedRunes(); } catch (err) {} }
+  applyAttachedRunes(i);
+  renderArmorCard();
   recalcAll(); save();
 }
 function equipSpareShield(i) {
@@ -377,22 +376,9 @@ function _wornArmorEquipIdx() { return state.equip.findIndex(e => e._type === 'a
 function _wornShieldEquipIdx() { return state.equip.findIndex(e => e._type === 'shield' && e._equipped); }
 
 // ═══════════════════════════════════════════════
-//  갑옷 옵션 모달 (Pathbuilder식) — 강화룬/저항룬/재질/부피 오버라이드
+//  갑옷 옵션 모달 (Pathbuilder식): 재질과 부피. 룬은 갑옷 아래 줄에서 관리한다
 //  정본 데이터 = GM Core(강화·탄력 룬, 정밀 재질 등급별 레벨/가격)
 // ═══════════════════════════════════════════════
-// ★ 강화/탄력 룬 = getRuneCatalog() 단일 소스(장비 탭 룬 목록과 동일). 상수표 하드코딩 금지.
-function _armorRunes(kind) {
-  const rt = kind === 'potency' ? 'potency' : 'resilient';
-  const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
-  return cat.filter(r => r.attachTo === 'armor' && r.runeType === rt)
-    .sort((a, b) => (a.runeValue || 0) - (b.runeValue || 0))
-    .map(r => ({ v: r.runeValue, name_ko: r.name_ko, name_en: r.name_en, level: r.level, price: r.price }));
-}
-function _armorRuneName(kind, value) {
-  if (!value) return '없음';
-  const r = _armorRunes(kind).find(x => x.v === value);
-  return r ? r.name_ko : '';
-}
 // ★ 정밀 재질 = 런타임 로드 데이터(data/armor_materials.json). 상수표 하드코딩 금지.
 let _armorMatData = null, _armorMatPromise = null;
 function _armorMaterials() { return (_armorMatData && _armorMatData.materials) || []; }
@@ -408,7 +394,7 @@ function _ensureArmorMatData() {
 }
 const _ARMOR_BULK_OPTS = [ [null,'없음'], [0,'— (0)'], [0.1,'L'], [1,'1'], [2,'2'], [3,'3'], [4,'4'], [5,'5'] ];
 
-let _aoptView = 'main';   // main | potency | resilient | material
+let _aoptView = 'main';   // main | material
 let _aoptSnap = null;     // 취소 복원용 스냅샷
 let _aoptPend = null;     // 상세에 띄운 선택 항목
 let _aoptPickItems = [];  // 현재 피커 목록
@@ -453,8 +439,6 @@ function _aoptRestoreModal() {
 function openArmorOptions(ev) {
   if (ev) ev.stopPropagation();
   _aoptSnap = {
-    potency: state.armorPotency || 0,
-    resilient: state.armorResilient || 0,
     material: state.armorMaterial ? { ...state.armorMaterial } : null,
     bulk: (state.armorBulkOverride != null ? state.armorBulkOverride : null),
   };
@@ -468,8 +452,6 @@ function openArmorOptions(ev) {
 
 function closeArmorOptions(cancel) {
   if (cancel && _aoptSnap) {
-    state.armorPotency = _aoptSnap.potency;
-    state.armorResilient = _aoptSnap.resilient;
     state.armorMaterial = _aoptSnap.material;
     state.armorBulkOverride = _aoptSnap.bulk;
     if (typeof recalcAll === 'function') recalcAll();
@@ -489,11 +471,10 @@ function _aoptCloseModal() {
   modalType = null; modalSelected = null;
 }
 
-// 룬/재질 변경 즉시 반영 (취소 시 스냅샷 복원)
+// 재질 변경 즉시 반영 (취소 시 스냅샷 복원)
 function _aoptApply() { if (typeof recalcAll === 'function') recalcAll(); renderArmorCard(); }
 
 function _renderArmorOpt() {
-  if (_aoptView === 'potency' || _aoptView === 'resilient') return _renderRunePicker(_aoptView);
   if (_aoptView === 'material') return _renderMaterialPicker();
 
   // ── 메인(설정) 뷰 — 표준 모달 chrome 안에 설정 폼 ──
@@ -532,8 +513,6 @@ function _renderArmorOpt() {
         </div>
       </div>
       <div class="aopt-fields">
-        ${field('강화 룬', _armorRuneName('potency', state.armorPotency || 0), 'potency')}
-        ${field('저항 룬', _armorRuneName('resilient', state.armorResilient || 0), 'resilient')}
         ${field('재질', matLabel, 'material')}
         <div class="aopt-row">
           <span class="aopt-label">부피 오버라이드</span>
@@ -563,7 +542,7 @@ function _aoptSetBulk(v) {
   renderArmorCard();
 }
 
-// ── 룬/재질 피커 = 표준 획득 팝업(목록 modal-options + 상세 modal-detail + 통화 푸터, 획득/구매) ──
+// ── 재질 피커 = 표준 획득 팝업(목록 modal-options + 상세 modal-detail + 통화 푸터, 획득/구매) ──
 function _aoptPickerChrome(titleTxt) {
   const titleEl = document.getElementById('modal-title'); if (titleEl) titleEl.textContent = titleTxt;
   _aoptRestoreModal();  // 표준 2단 body 확보 (#modal-options / #modal-detail 재생성)
@@ -585,21 +564,6 @@ function _aoptRow(item, sel) {
     <span class="opt-row-price">${typeof priceWithIcons==='function'?priceWithIcons(item.price,14):item.price}</span>
   </div>`;
 }
-function _renderRunePicker(kind) {
-  const cur = kind === 'potency' ? (state.armorPotency||0) : (state.armorResilient||0);
-  _aoptPickerChrome(kind === 'potency' ? '강화 룬 (Potency)' : '탄력 룬 (Resilient)');
-  const opts = document.getElementById('modal-options');
-  const runes = _armorRunes(kind);   // getRuneCatalog 단일 소스
-  if (!runes.length) {  // 장비 카탈로그 미로드 → 로드 후 재렌더
-    if (opts) opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">룬 데이터 불러오는 중…</div>';
-    if (typeof _ensureEquipData === 'function') _ensureEquipData().then(ok => { if (ok && modalType === 'armor-opt' && _aoptView === kind) _renderRunePicker(kind); });
-    return;
-  }
-  _aoptPickItems = runes.map(r => ({ _pk: kind+':'+r.v, _kind: kind, v: r.v, name_ko: r.name_ko, name_en: r.name_en, level: r.level, price: r.price }));
-  if (opts) opts.innerHTML = _aoptPickItems.map(it => _aoptRow(it, cur === it.v)).join('');
-  const cd = _aoptPickItems.find(it => it.v === cur);
-  if (cd && window.innerWidth > 900) _aoptSelectPick(cd._pk); else _aoptPickEmptyDetail(kind);
-}
 function _renderMaterialPicker() {
   const cur = state.armorMaterial;
   _aoptPickerChrome('정밀 재질 (Material)');
@@ -614,12 +578,11 @@ function _renderMaterialPicker() {
   mats.forEach(md => (md.grades||[]).forEach(g => _aoptPickItems.push({ _pk: 'mat:'+md.mat+':'+g.g, _kind:'material', mat: md.mat, grade: g.g, name_ko: md.ko+' ('+_gradeKo(g.g)+')', name_en: md.mat+' '+g.g, level: g.level, price: g.price })));
   if (opts) opts.innerHTML = _aoptPickItems.map(it => _aoptRow(it, cur && cur.mat===it.mat && cur.grade===it.grade)).join('');
   const cd = _aoptPickItems.find(it => cur && it.mat===cur.mat && it.grade===cur.grade);
-  if (cd && window.innerWidth > 900) _aoptSelectPick(cd._pk); else _aoptPickEmptyDetail('material');
+  if (cd && window.innerWidth > 900) _aoptSelectPick(cd._pk); else _aoptPickEmptyDetail();
 }
-function _aoptPickEmptyDetail(kind) {
+function _aoptPickEmptyDetail() {
   const d = document.getElementById('modal-detail'); if (!d) return;
-  const rm = kind==='material' ? '재질' : '룬';
-  d.innerHTML = `<div class="modal-detail-empty">항목을 선택하면 상세가 표시됩니다.<br>현재 부착된 ${rm}이 없습니다.</div>`;
+  d.innerHTML = `<div class="modal-detail-empty">항목을 선택하면 상세가 표시됩니다.<br>지금 고른 재질이 없습니다.</div>`;
 }
 function _aoptSelectPick(pk) {
   const item = _aoptPickItems.find(i => i._pk === pk); if (!item) return;
@@ -627,9 +590,7 @@ function _aoptSelectPick(pk) {
   const opts = document.getElementById('modal-options');
   if (opts) { opts.querySelectorAll('.opt-row').forEach(r => r.classList.toggle('selected', r.getAttribute('data-pk') === pk)); }
   const d = document.getElementById('modal-detail'); if (!d) return;
-  const isCur = (item._kind==='material')
-    ? (state.armorMaterial && state.armorMaterial.mat===item.mat && state.armorMaterial.grade===item.grade)
-    : ((item._kind==='potency'?(state.armorPotency||0):(state.armorResilient||0)) === item.v);
+  const isCur = state.armorMaterial && state.armorMaterial.mat===item.mat && state.armorMaterial.grade===item.grade;
   d.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${item.name_ko}</div>
@@ -648,17 +609,13 @@ function _aoptSelectPick(pk) {
 function _aoptApplyPick(buy) {
   const item = _aoptPend; if (!item) return;
   if (buy) { const cp = (typeof parsePrice==='function')?parsePrice(item.price):0; if (cp && typeof getCurrencyTotalCp==='function' && getCurrencyTotalCp() < cp) { alert('소지금이 부족합니다! 필요: '+item.price); return; } if (cp && typeof deductCurrency==='function') deductCurrency(cp); }
-  if (item._kind === 'material') state.armorMaterial = { mat: item.mat, grade: item.grade };
-  else if (item._kind === 'potency') state.armorPotency = item.v;
-  else state.armorResilient = item.v;
+  state.armorMaterial = { mat: item.mat, grade: item.grade };
   _aoptApply();
   _aoptGo('main');
 }
 function _aoptRemovePick() {
   const item = _aoptPend; if (!item) return;
-  if (item._kind === 'material') state.armorMaterial = null;
-  else if (item._kind === 'potency') state.armorPotency = 0;
-  else state.armorResilient = 0;
+  state.armorMaterial = null;
   _aoptApply();
   _aoptGo('main');
 }
@@ -678,28 +635,6 @@ function removeShield() {
   if (typeof recalcAll === 'function') recalcAll();
   save();
 }
-
-// 갑옷/방패 룬 관리 팝업 (무기 룬 팝업과 동일 패턴, 착용 중인 장비 대상)
-// 룬 관리 창의 한 줄: 이름을 누르면 설명, 단추는 부착과 해제
-function _runePopRow(idx, act, label) {
-  return `<div class="wpop-rune"><button type="button" class="wpop-rune-n" onclick="_closeWeaponPopup();GearUses.info('e${idx}')">${iconImg('equipment', state.equip[idx])}<span>${state.equip[idx].name}</span></button><button onclick="${act};_closeWeaponPopup()">${label}</button></div>`;
-}
-function _defenseRunesPopup(kind, ev) {
-  if (ev) ev.stopPropagation();
-  const eqIdx = kind === 'armor' ? _wornArmorEquipIdx() : _wornShieldEquipIdx();
-  const label = kind === 'armor' ? '갑옷' : '방패';
-  if (eqIdx < 0) {
-    _openWeaponPopup(ev, `<div class="wpop-title">룬</div><div class="wpop-note">착용한 ${label}이 없거나 인벤토리와 연결되어 있지 않아 룬을 부착할 수 없습니다.</div>`);
-    return;
-  }
-  const attached = (typeof _getAttachedRunes === 'function') ? _getAttachedRunes(eqIdx) : [];
-  const attHtml = attached.length ? attached.map(r => _runePopRow(state.equip.indexOf(r), `detachRune(${state.equip.indexOf(r)})`, '해제')).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
-  const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === kind && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => _runePopRow(x.idx, `attachRune(${x.idx},${eqIdx})`, '부착')).join('') : `<div class="wpop-note">보유한 ${label} 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>`;
-  _openWeaponPopup(ev, `<div class="wpop-title">${label} 룬 관리</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
-}
-function armorRunesPopup(ev) { _defenseRunesPopup('armor', ev); }
-function shieldRunesPopup(ev) { _defenseRunesPopup('shield', ev); }
 
 // ── Weapon category mapping ──
 function getWeaponCategory(w) {
@@ -1124,7 +1059,6 @@ function renderWeapons() {
       <div class="weapon-card-header weapon-card-foot">
         <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴림</button>
         <button class="weapon-btn" onclick="weaponOptionsMenu(${i},event)" title="옵션">옵션</button>
-        <button class="weapon-btn" onclick="weaponRunesPopup(${i},event)" title="룬">룬</button>
         <button class="weapon-btn mobile-only" onclick="showInfo('weapon','${escapedName}'${_refArg})" title="정보">정보</button>
         ${stowBtn}
         <button class="weapon-btn danger" onclick="removeWeapon(${i})" title="삭제">×</button>
@@ -1259,21 +1193,6 @@ function weaponOptionsMenu(i, ev) {
   _openWeaponPopup(ev, `<div class="wpop-title">옵션</div>${rows.join('')}`);
 }
 
-function weaponRunesPopup(i, ev) {
-  if (ev) ev.stopPropagation();
-  const w = state.weapons[i]; if (!w) return;
-  const eqIdx = w._fromEquip;
-  if (eqIdx === undefined || eqIdx === null) {
-    _openWeaponPopup(ev, `<div class="wpop-title">룬</div><div class="wpop-note">이 무기는 장비 목록과 연결되어 있지 않아 룬을 부착할 수 없습니다. 장비 탭에서 획득한 무기에만 룬을 새길 수 있습니다.</div>`);
-    return;
-  }
-  const attached = (typeof _getAttachedRunes === 'function') ? _getAttachedRunes(eqIdx) : [];
-  const attHtml = attached.length ? attached.map(r => _runePopRow(state.equip.indexOf(r), `detachRune(${state.equip.indexOf(r)})`, '해제')).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
-  const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === 'weapon' && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => _runePopRow(x.idx, `attachRune(${x.idx},${eqIdx})`, '부착')).join('') : '<div class="wpop-note">보유한 무기 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>';
-  _openWeaponPopup(ev, `<div class="wpop-title">${w.name || '무기'}, 룬 관리</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
-}
-
 
 function addEquip(data) {
   if (typeof isOverloaded === 'function' && isOverloaded()) {
@@ -1299,55 +1218,45 @@ function _getAttachedRuneIndices(equipIdx) {
   return res;
 }
 
-function attachRune(runeIdx, targetIdx) {
-  const rune = state.equip[runeIdx];
-  const target = state.equip[targetIdx];
-  if (!rune || !target || !rune._isRune) return;
-
-  const rd = rune._runeData;
-  if (!rd) return;
-
-  // 카테고리 검증
-  if (rd.attachTo !== target._type) {
-    alert(`이 룬은 ${rd.attachTo === 'weapon' ? '무기' : rd.attachTo === 'armor' ? '갑옷' : '방패'}에만 부착할 수 있습니다.`);
-    return;
+// 룬은 소지품과 따로 관리한다: 무기, 갑옷, 방패 아래에서 바로 고르고 바꾸고 뺀다. 저장은 _attachedTo 를 단 항목으로 하고 소지품 목록에는 나오지 않는다.
+function _runeEntry(item) {
+  return {name: item.name_ko, qty: 1, bulk: 0, _isRune: true, _data: item, _runeData: {attachTo: item.attachTo, runeType: item.runeType, runeValue: item.runeValue, damage: item.runeDamage||null, persistent: item.runePersistent||null, resist: item.runeResist||null, note: item.runeNote||''}, _attachedTo: null};
+}
+// 수치만 적힌 옛 갑옷과 무기의 위력, 강타, 탄력을 룬 항목으로 바꾼다
+function _numberRunes(idx) {
+  const e = state.equip[idx], w = e && e._type === 'weapon' ? state.weapons.find(w => w._fromEquip === idx) : null;
+  const want = e && e._type === 'armor' && e._equipped ? {potency: state.armorPotency, resilient: state.armorResilient} : w ? {potency: w._potency, striking: w._striking} : {};
+  const have = _getAttachedRunes(idx).map(r => r._runeData?.runeType);
+  return Object.entries(want).filter(([k, v]) => v > 0 && !have.includes(k)).map(([k, v]) => getRuneCatalog().find(r => r.attachTo === e._type && r.runeType === k && r.runeValue === v)).filter(Boolean);
+}
+function _keepNumberRunes(idx) {
+  _numberRunes(idx).forEach(r => state.equip.push({..._runeEntry(r), _attachedTo: idx}));
+}
+// rune = 새길 룬(없으면 빼기), oldIdx = 바꾸거나 뺄 룬의 자리
+function engraveRune(targetIdx, rune, oldIdx = null) {
+  _keepNumberRunes(targetIdx);
+  if (rune) {
+    // 위력, 강타, 탄력처럼 하나만 새기는 룬은 있던 것을 바꾼다
+    const same = rune.runeType === 'property' ? -1 : _getAttachedRuneIndices(targetIdx).find(i => i !== oldIdx && state.equip[i]._runeData?.runeType === rune.runeType) ?? -1;
+    if (oldIdx == null && same >= 0) oldIdx = same;
+    else if (same >= 0) { _dropEquipAt(same); if (oldIdx > same) oldIdx--; if (targetIdx > same) targetIdx--; }
+    const entry = {..._runeEntry(rune), _attachedTo: targetIdx};
+    if (oldIdx != null) state.equip[oldIdx] = entry; else state.equip.push(entry);
+  } else if (oldIdx != null) {
+    _dropEquipAt(oldIdx);
+    if (targetIdx > oldIdx) targetIdx--;
   }
-
-  // 같은 유형 룬 중복 방지 (potency 2개 등)
-  const existing = _getAttachedRunes(targetIdx);
-  if (rd.runeType === 'property') {
-    // 속성 룬은 여러 개 허용 — 최대 개수 = 부착된 잠재력 룬 수치(PF2e). 동일 슬러그 중복만 차단.
-    const pot = existing.find(r => r._runeData?.runeType === 'potency');
-    const maxProp = pot ? (pot._runeData.runeValue || 0) : 0;
-    const propRunes = existing.filter(r => r._runeData?.runeType === 'property');
-    if (propRunes.some(r => r.name === rune.name)) { alert(`이미 같은 속성 룬(${rune.name})이 새겨져 있습니다.`); return; }
-    if (propRunes.length >= maxProp) { alert(`속성 룬은 잠재력 룬 수치(${maxProp})만큼만 새길 수 있습니다. 먼저 잠재력 룬을 올리세요.`); return; }
-  } else {
-    // 기본 룬(잠재력/강타/탄력/보스/가시)은 유형당 하나.
-    const dup = existing.find(r => r._runeData?.runeType === rd.runeType);
-    if (dup) { alert(`이미 같은 유형의 룬(${dup.name})이 부착되어 있습니다. 먼저 해제하세요.`); return; }
-  }
-
-  rune._attachedTo = targetIdx;
-  applyAttachedRunes(targetIdx);
-  renderEquip();
   renderWeapons();
+  applyAttachedRunes(targetIdx);
+  renderEquip(); renderWeapons(); renderArmorCard(); renderShieldCard(); renderSpareDefense();
   recalcAll();
   save();
 }
-
-function detachRune(runeIdx) {
-  const rune = state.equip[runeIdx];
-  if (!rune || !rune._isRune) return;
-  const oldTarget = rune._attachedTo;
-  rune._attachedTo = null;
-  if (oldTarget !== null && oldTarget !== undefined) {
-    applyAttachedRunes(oldTarget);
-  }
-  renderEquip();
-  renderWeapons();
-  recalcAll();
-  save();
+// 소지품 한 칸을 지우고 순번을 맞춘다
+function _dropEquipAt(i) {
+  state.equip.splice(i, 1);
+  state.weapons.forEach(w => { if (w._fromEquip > i) w._fromEquip--; });
+  _reindexRuneAttachments(i);
 }
 
 function applyAttachedRunes(equipIdx) {
@@ -1372,7 +1281,7 @@ function applyAttachedRunes(equipIdx) {
     }
   }
 
-  if (target._type === 'armor') {
+  if (target._type === 'armor' && target._equipped) {
     // 저항은 renderResistances가 착용 갑옷 룬에서 직접 재파생(출처 기반) — 여기서 스냅샷 수집 안 함.
     state.armorPotency = 0; state.armorResilient = 0; state.armorRuneNotes = [];
     runes.forEach(r => {
@@ -1406,81 +1315,6 @@ function _reindexRuneAttachments(removedIdx) {
       else if (e._attachedTo > removedIdx) e._attachedTo--;
     }
   });
-}
-
-// 드래그앤드롭 상태
-let _dragRuneIdx = null;
-let _dragGhost = null;
-
-function _initRuneDrag(runeIdx, ev) {
-  _dragRuneIdx = runeIdx;
-  // 데스크톱
-  if (ev.dataTransfer) {
-    ev.dataTransfer.setData('text/plain', runeIdx);
-    ev.dataTransfer.effectAllowed = 'move';
-  }
-}
-
-function _onRuneDragOver(ev) {
-  ev.preventDefault();
-  if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
-  ev.currentTarget.classList.add('rune-drop-highlight');
-}
-
-function _onRuneDragLeave(ev) {
-  ev.currentTarget.classList.remove('rune-drop-highlight');
-}
-
-function _onRuneDrop(targetIdx, ev) {
-  ev.preventDefault();
-  ev.currentTarget.classList.remove('rune-drop-highlight');
-  const rIdx = _dragRuneIdx !== null ? _dragRuneIdx : parseInt(ev.dataTransfer?.getData('text/plain'));
-  if (rIdx !== null && !isNaN(rIdx)) {
-    attachRune(rIdx, targetIdx);
-  }
-  _dragRuneIdx = null;
-}
-
-// 모바일 터치 드래그
-function _initRuneTouchDrag(runeIdx, ev) {
-  ev.preventDefault();
-  _dragRuneIdx = runeIdx;
-  const touch = ev.touches[0];
-  _dragGhost = document.createElement('div');
-  _dragGhost.className = 'rune-drag-ghost';
-  _dragGhost.textContent = state.equip[runeIdx]?.name || '룬';
-  _dragGhost.style.left = touch.clientX + 'px';
-  _dragGhost.style.top = touch.clientY + 'px';
-  document.body.appendChild(_dragGhost);
-
-  // 드롭 대상 하이라이트
-  document.querySelectorAll('.equip-row[data-equip-idx]').forEach(el => el.classList.add('rune-drop-candidate'));
-}
-
-function _onRuneTouchMove(ev) {
-  if (_dragGhost && ev.touches[0]) {
-    _dragGhost.style.left = ev.touches[0].clientX + 'px';
-    _dragGhost.style.top = (ev.touches[0].clientY - 20) + 'px';
-  }
-}
-
-function _onRuneTouchEnd(ev) {
-  if (_dragGhost) { _dragGhost.remove(); _dragGhost = null; }
-  document.querySelectorAll('.rune-drop-candidate,.rune-drop-highlight').forEach(el => {
-    el.classList.remove('rune-drop-candidate','rune-drop-highlight');
-  });
-  if (_dragRuneIdx === null) return;
-
-  const touch = ev.changedTouches?.[0];
-  if (touch) {
-    const el = document.elementFromPoint(touch.clientX, touch.clientY);
-    const row = el?.closest('.equip-row[data-equip-idx]');
-    if (row) {
-      const targetIdx = parseInt(row.dataset.equipIdx);
-      if (!isNaN(targetIdx)) attachRune(_dragRuneIdx, targetIdx);
-    }
-  }
-  _dragRuneIdx = null;
 }
 
 // ── 장비 탭 내부 탭 전환 (인벤토리/배낭/제조법) ──
@@ -1576,29 +1410,11 @@ function _renderEquipRow(list, e, i, hasContainers) {
   const eqEscName = (e.name||'').replace(/'/g,"\\'");
   const bulkDisplay = e.bulk === 'L' ? 'L' : (e.bulk || '\u2014');
 
-  // 룬이면 드래그 가능
-  const isUnattachedRune = e._isRune && (e._attachedTo === null || e._attachedTo === undefined);
-  if (isUnattachedRune) {
-    row.draggable = true;
-    row.addEventListener('dragstart', ev => _initRuneDrag(i, ev));
-    row.addEventListener('touchstart', ev => _initRuneTouchDrag(i, ev), {passive:false});
-    row.addEventListener('touchmove', _onRuneTouchMove, {passive:false});
-    row.addEventListener('touchend', _onRuneTouchEnd);
-  }
-
-  const isDropTarget = e._type === 'weapon' || e._type === 'armor' || e._type === 'shield';
   // 기본값 = 'carried'(휴대). 이전엔 'stowed'라 새로 추가/구버전 저장 장비가 전부 흐림(딤)으로 떴다.
   const hm = e._holdMode || 'carried';
   // FVTT식 카드: 들고/착용=사용중(좌측 강조), 휴대=기본(정상), 보관=흐림, 떨구기=점선, 파손=적색
   const stateCls = hm === 'dropped' ? 'dropped' : (hm === 'stowed' ? 'stowed' : (hm === 'carried' ? '' : 'held'));
-  row.className = 'equip-card ' + stateCls + (e._broken ? ' broken' : '') + (isDropTarget ? ' equip-drop-target' : '');
-  if (isDropTarget) {
-    row.dataset.equipIdx = i;
-    row.addEventListener('dragover', _onRuneDragOver);
-    row.addEventListener('dragleave', _onRuneDragLeave);
-    row.addEventListener('drop', ev => _onRuneDrop(i, ev));
-  }
-
+  row.className = 'equip-card ' + stateCls + (e._broken ? ' broken' : '');
   const isArmor = e._type === 'armor';
   const isTwoOnly = e._type === 'weapon' && e._data && e._data.hands === 2;
   const HOLD_LABEL = { carried:'휴대', stowed:'보관', one:'한손', two:'양손', worn:'착용', dropped:'떨어뜨림' };
@@ -1883,26 +1699,15 @@ function _purgeGhostGear() {
 }
 
 function removeEquip(i) {
-  const item = state.equip[i];
+  const item = state.equip[i], kids = _getAttachedRunes(i);
   // 들고 있거나 장착 중이면 먼저 해제
   if (item) {
     const hm = item._holdMode || 'stowed';
     if (hm !== 'stowed' && hm !== 'dropped') changeHoldMode(i, 'stowed');
   }
-  // 부착된 룬 해제
-  if (item && !item._isRune) {
-    state.equip.forEach(e => { if (e._isRune && e._attachedTo === i) e._attachedTo = null; });
-  }
-  // 룬 제거 시 대상 장비 효과 재적용
-  if (item && item._isRune && item._attachedTo !== null && item._attachedTo !== undefined) {
-    const tgt = item._attachedTo;
-    item._attachedTo = null;
-    // splice 전에 적용해야 인덱스 유효
-  }
-  state.equip.splice(i,1);
-  // 인덱스 재정렬
-  state.weapons.forEach(w => { if (w._fromEquip > i) w._fromEquip--; });
-  _reindexRuneAttachments(i);
+  _dropEquipAt(i);
+  // 새겨 둔 룬도 함께 없앤다
+  if (item && !item._isRune) for (let k = state.equip.length - 1; k >= 0; k--) if (kids.includes(state.equip[k])) _dropEquipAt(k);
   // 모든 부착 룬 효과 재적용
   state.equip.forEach((e,ei) => {
     if ((e._type === 'weapon' || e._type === 'armor' || e._type === 'shield') && _getAttachedRunes(ei).length > 0) {
@@ -3393,7 +3198,7 @@ function openEquipBrowse(combatType = null, spare = false) {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   document.getElementById('modal-search').value = '';
-  document.getElementById('modal-title').textContent = combatType === 'weapon' ? '무기 추가'
+  document.getElementById('modal-title').textContent = combatType === 'rune' ? '룬' : combatType === 'weapon' ? '무기 추가'
     : combatType ? (spare ? '여벌 ' : '') + (combatType === 'armor' ? '갑옷 ' : '방패 ') + (spare ? '추가' : '변경') : '장비 추가';
   PickerTools.open('gear', renderEquipBrowseItems);
 
@@ -3592,7 +3397,7 @@ function showEquipDetail(item) {
     ${infoHtml}
     ${descHtml}
     <div class="equip-give-buy">
-      ${modalType === 'formula-pick'
+      ${DesktopGear.runeLabel() ? `<button class="btn-give" onclick="DesktopGear.engrave()">${DesktopGear.runeLabel()}</button>` : modalType === 'formula-pick'
         ? `<button class="btn-give" onclick="recordFormula('${nameKo.replace(/'/g,"\\'")}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
         : `<label style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--text2);margin-bottom:6px;cursor:pointer;"><input type="checkbox" id="equip-broken-check"> 파손 상태로 획득</label>
            <button class="btn-give" onclick="equipBrowseGive()">획득</button>
@@ -3700,6 +3505,7 @@ function _equipNewDefense(item, type, mode) {
       (mode === 'equip-shield' && type === 'shield')) {
     const added = state.equip.at(-1);
     if (added?._data !== item) return;
+    if (type === 'armor' && _wornArmorEquipIdx() >= 0) _keepNumberRunes(_wornArmorEquipIdx());
     for (const e of state.equip) {
       if (e._type === type && e._equipped) { e._holdMode = null; e._equipped = false; }
     }
@@ -3725,7 +3531,7 @@ function equipBrowseGive() {
   // 룬 아이템 감지
   if (item.runeType) {
     // _data = 룬의 BASE 카탈로그 원본(설명 포함) 저장 → 획득 후 정보 카드가 "DB에 정보 없음" 대신 설명 표시.
-    addEquip({name: item.name_ko, qty:1, bulk, _isRune: true, _data: item, _runeData: {attachTo: item.attachTo, runeType: item.runeType, runeValue: item.runeValue, damage: item.runeDamage||null, persistent: item.runePersistent||null, resist: item.runeResist||null, note: item.runeNote||''}, _attachedTo: null, _broken: isBroken});
+    addEquip({..._runeEntry(item), bulk, _broken: isBroken});
   } else {
     const invCat = item.invCat || null;
     // _data는 무기/갑옷/방패뿐 아니라 일반 장비(포션·소비품·보물 등)에도 저장 — 추가 후 정보 카드(_infoResolveItem)가 BASE 항목 설명을 해소하도록(미저장 시 "DB에 정보 없음").

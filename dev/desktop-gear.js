@@ -23,8 +23,9 @@ const DesktopGear = (() => {
     weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장',proficient:'숙련 보유'},
     armor: {all:'전체',light:'경장',medium:'중장',heavy:'중량',unarmored:'비무장'},
     shield: {},
+    rune: {all:'전체',base:'기본 룬',property:'속성 룬'},
   };
-  let category, sub, catalog, catalogOwn, condition, combatType, recipe;   // catalogOwn = 목록을 만들 때의 신격 선호 무기
+  let category, sub, catalog, catalogOwn, condition, combatType, recipe, runeFor = null;   // catalogOwn = 목록을 만들 때의 신격 선호 무기
   const button = PFUI.button;
   function resetSelection(keepScroll = false) {
     options.querySelector('.mobile-choice')?.remove();
@@ -179,6 +180,7 @@ const DesktopGear = (() => {
     catalogFailed = !catalog?.length;
     if (catalogFailed) catalog = null;
     render();
+    showCurrent();
   }
   function renderGear(q) {
     if (!catalog) {
@@ -194,7 +196,10 @@ const DesktopGear = (() => {
       if (recipe && (item.type === 'kit' || item.type === 'treasure' || item.slug === GearUses.BLANK)) continue;
       // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
       const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
-      if (combatType) {
+      if (runeFor) {
+        if (kind !== 'rune' || item.attachTo !== runeFor.attach || (item.id !== runeFor.current && runeFor.taken.includes(item.id))) continue;
+        if (sub !== 'all' && (sub === 'property') !== (item.runeType === 'property')) continue;
+      } else if (combatType) {
         if (kind !== combatType || training?.endsWith('-barding')) continue;
         if (category !== 'all' && (category === 'magic') !== item.traits.includes('magical')) continue;
         if (sub === 'proficient') {
@@ -295,13 +300,14 @@ const DesktopGear = (() => {
     openCustomCreateModal('gear',cat);
   }
   function open(type = null) {
+    if (type !== 'rune') runeFor = null;
     combatType = type;
     recipe = false;
     bindBody();
     overlay.classList.add('pc-gear-picker');
     const tabs = el('gear-cat-tabs');
     tabs.replaceChildren();
-    const sections = combatType ? {standard:['표준'],magic:['마법'],custom:['사용자 지정'],all:['전체']} : groups;
+    const sections = runeFor ? {all:['전체']} : combatType ? {standard:['표준'],magic:['마법'],custom:['사용자 지정'],all:['전체']} : groups;
     for (const [id,[title]] of Object.entries(sections)) {
       if (id === 'adventure' && !PF2eEquip.gmList().length) continue;
       if (id === 'custom') { tabs.append(button(title,custom,'equip-tab')); continue; }
@@ -313,21 +319,48 @@ const DesktopGear = (() => {
     el('equip-subtabs').style.display='';
     const coins=el('modal-currency');
     footer.replaceChildren(button('취소',closeModal));
-    if (mobile()) {
+    if (runeFor) {
+      modalType = 'rune-pick';
+      const title = el('modal-title').textContent = runeFor.title;
+      tabs.replaceChildren();
+      if (runeFor.current) footer.prepend(button('룬 빼기',()=>engrave(true),'btn ps-clear'));
+      if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn gear-action'));
+      else footer.append(footTitle(title));
+    } else if (mobile()) {
       footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
     } else {
       footer.append(button('사용자 지정',custom),coins);
       if (combatType) footer.append(footTitle(el('modal-title').textContent));
     }
-    for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
+    if (!runeFor) for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
       const value = el('mc-'+unit);
       value.parentNode.dataset.label = label;
     }
     // 장비 탭에서 처음 검색할 때는 무기, 갑옷, 방패를 포함한다.
     PickerTools.open('gear',render); search.placeholder = '이름, 종류와 특성 검색';
-    choose(combatType ? 'standard' : 'all');
+    choose(combatType && !runeFor ? 'standard' : 'all');
     if (!catalog || catalogOwn !== deityWeaponSlug()) loadCatalog();
+    showCurrent();
     if (!mobile()) search.focus();
+  }
+  // 무기, 갑옷, 방패에 새길 룬 고르기. o = {title, attach, current, taken, done(룬 또는 null)}
+  function pickRune(o) {
+    runeFor = o;
+    openEquipBrowse('rune');
+  }
+  const runeLabel = () => runeFor && !overlay.classList.contains('hidden') && modalType === 'rune-pick' ? (runeFor.current ? '바꾸기' : '추가') : '';
+  function engrave(off) {
+    if (!runeFor || (!off && !modalSelected)) return;
+    const {done} = runeFor, pick = off ? null : modalSelected;
+    closeModal();
+    runeFor = null;
+    done(pick);
+  }
+  function showCurrent() {          // 바꿀 때는 지금 룬을 고른 채로 연다
+    if (!runeFor?.current || modalSelected) return;
+    const row = options.querySelector(`[data-gear="${runeFor.current}"]`);
+    row?.click();
+    row?.scrollIntoView({block:'nearest'});
   }
   function footTitle(text) {   // PC 창에는 제목 줄이 없어 아래쪽에 적는다
     const title = document.createElement('b');
@@ -415,5 +448,5 @@ const DesktopGear = (() => {
     if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
         (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
   });
-  return {open, recipes, conditions, render, print, receiveKit};
+  return {open, pickRune, engrave, runeLabel, recipes, conditions, render, print, receiveKit};
 })();

@@ -725,17 +725,6 @@ body{
 }
 .equip-cat-add:hover{background:var(--accent);color:var(--bg);}
 .spell-rank-header{position:relative;}
-.equip-rune-row{cursor:grab;background:rgba(212,175,55,.05);}
-.equip-rune-row:active{cursor:grabbing;}
-.equip-rune-attached{background:rgba(212,175,55,.04);border-bottom:1px solid rgba(212,175,55,.15);}
-.rune-drop-highlight{outline:2px solid var(--accent)!important;outline-offset:-2px;}
-.rune-drop-candidate{outline:1px dashed rgba(212,175,55,.3);outline-offset:-1px;}
-.rune-drag-ghost{
-  position:fixed;z-index:10000;pointer-events:none;
-  background:var(--accent);color:#000;padding:4px 10px;border-radius:4px;
-  font-size:11px;font-weight:600;opacity:.85;white-space:nowrap;
-  transform:translate(-50%,-100%);
-}
 
 /* ══════════════════════════════════
    WEAPON CARDS
@@ -781,11 +770,6 @@ body{
 .weapon-popup > button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:8px 10px;margin-bottom:4px;font-size:12px;cursor:pointer;font-family:var(--bs);}
 .weapon-popup > button:hover{border-color:var(--accent);color:var(--accent);}
 .weapon-popup .wpop-note{font-size:11px;color:var(--text2);line-height:1.5;padding:2px 0 4px;}
-.weapon-popup .wpop-rune{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 2px;border-bottom:1px solid rgba(191,165,114,.3);font-size:12px;}
-.weapon-popup .wpop-rune button{background:var(--bg3);border:1px solid var(--border2);color:var(--text);border-radius:4px;padding:3px 10px;font-size:11px;cursor:pointer;}
-.weapon-popup .wpop-rune button:hover{border-color:var(--accent);color:var(--accent);}
-.weapon-popup .wpop-rune .wpop-rune-n{display:flex;align-items:center;gap:6px;flex:1;min-width:0;min-height:30px;background:none;border:0;padding:2px 0;font-size:12px;text-align:left;}
-.weapon-popup .wpop-rune-n img{width:22px;height:22px;margin:0;flex:none;}
 .weapon-btn.wb-roll{background:#6e1414 url("data/fvtt-assets/sheet/red_bg.webp") repeat;border-color:#7a1d1d;color:#f3e7cd;font-weight:700;}
 .weapon-btn.wb-roll:hover{filter:brightness(1.1);color:#fff;}
 .weapon-stat{
@@ -2024,8 +2008,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .equip-qty{ display:inline-flex; align-items:center; gap:2px; }
 .equip-qty b{ min-width:16px; text-align:center; font-size:13px; font-weight:600; color:var(--text); }
 
-/* 부착된 룬 = 카드 하단 전체폭 행 */
-.equip-card .equip-rune-attached{ flex:1 1 100%; width:100%; display:flex; align-items:center; gap:6px; margin-top:5px; padding-top:5px; border-top:1px solid var(--border); }
 
 /* 장비 정보 = 인라인 아코디언 (팝업 대신 카드 아래로 펼침. 주문 탭과 동일 언어) */
 .equip-card.equip-open{ margin-bottom:0; border-color:var(--accent); border-bottom-color:transparent; border-bottom-left-radius:0; border-bottom-right-radius:0; }
@@ -2541,8 +2523,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <span class="ac-part">숙련 <span class="ac-part-val" id="ac-prof-display">+0</span></span>
         </div>
         <div class="weapon-top-btns">
-          <button class="wtop-btn" onclick="openArmorBrowse(!_isNarrowLayout())"><span class="pc-only">여벌 갑옷 추가</span><span class="mobile-only">갑옷 변경</span></button>
-          <button class="wtop-btn" onclick="openShieldBrowse(!_isNarrowLayout())"><span class="pc-only">여벌 방패 추가</span><span class="mobile-only">방패 변경</span></button>
+          <button class="wtop-btn" onclick="openArmorBrowse(true)">여벌 갑옷 추가</button>
+          <button class="wtop-btn" onclick="openShieldBrowse(true)">여벌 방패 추가</button>
           <button class="pf-print sheet-command pc-only" onclick="DesktopSheet.print('defense')">인쇄</button>
         </div>
         <select id="prof-armor-light" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
@@ -2555,7 +2537,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="defense-card" id="armor-card"></div>
       <!-- Shield Card -->
       <div class="defense-card" id="shield-card"></div>
-      <!-- 입지 않은 갑옷·들지 않은 방패 -->
+      <!-- 입지 않은 갑옷, 들지 않은 방패. 폰은 위쪽 단추 줄이 없어 여기에 둔다 -->
+      <div class="mobile-only" id="spare-add"><button class="wtop-btn" onclick="openArmorBrowse(true)">여벌 갑옷 추가</button><button class="wtop-btn" onclick="openShieldBrowse(true)">여벌 방패 추가</button></div>
       <div id="spare-defense"></div>
       <!-- conditions-grid hidden but kept for buildConditions() -->
       <div id="conditions-grid" style="display:none;"></div>

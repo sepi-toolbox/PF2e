@@ -20,16 +20,15 @@ try {
   const sub = sel => ev(sel => [...document.querySelectorAll(sel + ' .sub-r')].map(r => r.innerText.replace(/\s+/g, ' ').trim()), sel);
 
   // 룬: 이름 옆 대신 아래 줄
-  await give('longsword'); for (const r of ['weapon-potency-1', 'striking', 'flaming']) await give(r);
-  await ev(() => { for (const i of [1, 2, 3]) attachRune(i, 0); switchTab('weapons'); });
-  let rows = await sub('#weapons-list .weapon-card:first-child'); assert.equal(rows.length, 3, rows); assert.match(rows[0], /2레벨$/);
+  await give('longsword'); await ev(() => { for (const r of ['flaming', 'weapon-potency-1', 'striking']) engraveRune(0, getRuneCatalog().find(c => c.id === r)); switchTab('weapons'); });
+  let rows = await sub('#weapons-list .weapon-card:first-child'); assert.equal(rows.length, 4, rows); assert.match(rows[0], /위력.*2레벨$/); assert.equal(rows[3], '룬 추가');
   assert.ok(!(await ev(() => document.querySelector('#weapons-list .weapon-card-name').textContent)).includes('['));
   // 갑옷 룬
-  await ev(() => closeModal()); await give('chain-mail', 'openArmorBrowse()'); await give('armor-potency-1');
-  await ev(() => { attachRune(state.equip.length - 1, state.equip.findIndex(e => e._type === 'armor')); renderArmorCard(); }); rows = await sub('#armor-card'); assert.equal(rows.length, 1); 
+  await ev(() => closeModal()); await give('chain-mail', 'openArmorBrowse()');
+  await ev(() => engraveRune(state.equip.findIndex(e => e._type === 'armor'), getRuneCatalog().find(c => c.id === 'armor-potency-1'))); rows = await sub('#armor-card'); assert.equal(rows.length, 2); 
   // 지팡이: 목록과 충전
   await give('staff-of-fire-greater'); assert.equal(await pickOpen(), false);
-  rows = await sub('#weapons-list .weapon-card:nth-child(2)'); assert.deepEqual(rows.map(r => r.replace(/^.*? (?=\S*(캔트립|랭크)$)/, '')).length, 4, rows); assert.ok(rows.some(r => /1, 2랭크$/.test(r)), rows);
+  rows = await sub('#weapons-list .weapon-card:nth-child(2)'); assert.deepEqual(rows.map(r => r.replace(/^.*? (?=\S*(캔트립|랭크)$)/, '')).length, 5, rows); assert.ok(rows.some(r => /1, 2랭크$/.test(r)), rows);
   await ev(() => { switchTab('weapons'); document.querySelectorAll('#weapons-list .weapon-card-name')[1].click(); }); await wait(100);
   const bar = () => ev(() => [...document.querySelectorAll('#modal-overlay .use-btn, .equip-inline-detail .use-btn')].map(b => b.textContent + (b.classList.contains('off') ? '-' : '')));
   const tap = n => ev(n => document.querySelectorAll('#modal-overlay .use-btn, .equip-inline-detail .use-btn')[n].click(), n);
@@ -38,7 +37,7 @@ try {
   await tap(0); await tap(0); assert.deepEqual(await bar(), ['충전 0/3-']); await tap(0); assert.deepEqual(await bar(), ['충전 3/3']); await tap(0);
   await ev(() => { closeModal(); document.querySelector('#weapons-list').scrollIntoView(); }); await wait(150); await shot('2무기');
   // 주문 줄을 누르면 주문 설명
-  await ev(() => document.querySelectorAll('#weapons-list .weapon-card')[1].querySelector('.sub-r').click()); assert.match(await ev(() => document.getElementById('modal-title').textContent), /주문/); await ev(() => closeModal());
+  await ev(() => document.querySelectorAll('#weapons-list .weapon-card')[1].querySelectorAll('.sub-r')[1].click()); assert.match(await ev(() => document.getElementById('modal-title').textContent), /주문/); await ev(() => closeModal());
 
   // 마법 완드: 획득하면 이어서 고르기, 취소하면 "주문 고르기"
   await give('magic-wand-3rd-rank-spell'); assert.ok(await pickOpen(), '이어서 열림'); assert.ok(await ev(() => [...document.querySelectorAll('#modal-options .ps-level')].every(e => /^[123]랭크$/.test(e.textContent)))); await shot('3고르기');
@@ -53,9 +52,9 @@ try {
 
   // 빈 지팡이
   await give('blank-staff'); assert.ok(await pickOpen()); await choose('fireball', 4); const bs = await ev(() => state.equip.length - 1); const bc = `#weapons-list .weapon-card:has([onclick*="'e${bs}'"])`; await ev(() => switchTab('weapons'));
-  rows = await sub(bc); assert.match(rows[0], /4랭크$/); assert.equal(rows[1], '주문 추가'); await ev(c => [...document.querySelectorAll(c + ' .sub-r')].at(-1).click(), bc); await wait(100);
+  rows = await sub(bc); assert.match(rows[1], /4랭크$/); assert.equal(rows[2], '주문 추가'); await ev(c => [...document.querySelectorAll(c + ' .sub-r')].at(-1).click(), bc); await wait(100);
   await ev(() => [...document.querySelectorAll('.ps-filter')].find(b => b.textContent === '캔트립').click()); await wait(50); const can = await ev(() => document.querySelector('#modal-options .ps-choice').dataset.id); await choose(can);
-  rows = await sub(bc); assert.equal(rows.length, 3); assert.match(rows[0], /캔트립$/); await ev(c => document.querySelector(c).scrollIntoView({ block: 'center' }), bc); await wait(100); await shot('5빈지팡이');
+  rows = await sub(bc); assert.equal(rows.length, 4); assert.match(rows[1], /캔트립$/); await ev(c => document.querySelector(c).scrollIntoView({ block: 'center' }), bc); await wait(100); await shot('5빈지팡이');
   assert.equal(await ev(i => GearUses.tracks(state.equip[i]).map(t => t.label + t.max).join(), bs), '충전3');
   assert.ok(await ev(i => PFBridge.strikeFor(state.weapons.find(w => w._fromEquip === i))?.mod > 0, bs), '명중 계산');
 

@@ -4639,7 +4639,7 @@ function showItemDetail(item, ref) {
 function filterOptions() {
   if (modalType === 'deity-pick') { _filterDeityRows(); return; }
   if (modalType === 'condition-pick') { renderConditionList(); return; }
-  if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
+  if (['equip-browse', 'formula-pick', 'rune-pick'].includes(modalType)) { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
   if (_choiceCfg && modalType === (_choiceCfg.modalType || 'choice-pick')) { _filterChoiceRows(); return; }   // 공용 고르는 창
   renderOptions(getOptionsData(modalType));
