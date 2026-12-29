@@ -3,12 +3,13 @@
 // ═══════════════════════════════════════════════
 
 // ── FVTT 아이템 아이콘 (data/icon_map.json: scope→{id|영문명|한글명 → 상대경로}) ──
-let _ICON_MAP = null;
+let _ICON_MAP = null, _FEAT_ICONS = null;   // _FEAT_ICONS = 시스템이 기본 그림만 준 재주에 이어 줄 관련 그림(tools/build_feat_icons.mjs)
 function _loadIconMap() {
   if (_ICON_MAP) return;
-  fetch('data/icon_map.json?v=1.0').then(r => r.ok ? r.json() : null).then(m => {
+  const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('data/icon_map.json?v=1.02'), get('data/feat_icons.json?v=1.02')]).then(([m, f]) => {
     if (!m) return;
-    _ICON_MAP = m;
+    _ICON_MAP = m; _FEAT_ICONS = f;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
     ['renderEquip', 'renderWeapons', 'renderSpells', 'renderFeats', 'renderGrowthPlan'].forEach(fn => {
       try { if (typeof window[fn] === 'function') window[fn](); } catch (e) {}
@@ -25,13 +26,36 @@ function _iconRel(scope, item) {
   for (const c of cands) { if (c && m[c]) return m[c]; }
   return null;
 }
+const _FEAT_BOOK = 'icons/sundries/books/book-red-exclamation.webp';   // 재주의 기본 그림
+function _featIcon(item) {
+  const T = _FEAT_ICONS, k = item && (item.id || item.slug); if (!T || !k) return null;
+  const mine = state.selectedClass && state.selectedClass.id, c = T.cls[k];   // 여러 클래스가 함께 쓰는 재주는 내 클래스 그림
+  const n = c && c.includes(mine) && T.own[mine] != null ? T.own[mine] : T.map[k];
+  return n == null ? null : T.icons[n];
+}
 // 아이콘 상대경로만 반환(<img> 아닌 path) — 캔버스 등 외부 렌더용 (예: 맵 토큰 상태이상)
 function iconRelPath(scope, item) {
-  return _iconRel(scope, item) || _iconImgField(item) || null;
+  const rel = _iconRel(scope, item) || _iconImgField(item) || null;   // icon_map 우선, 없으면 BASE 아이템 자체 img(FVTT 경로)
+  return scope === 'feat' && (!rel || rel === _FEAT_BOOK) ? _featIcon(item) || rel : rel;
 }
+function iconNode(scope, item, cls) { const t = document.createElement('template'); t.innerHTML = iconImg(scope, item, cls); return t.content.firstChild || ''; }
+// ── 희귀도: 고급, 희귀, 고유 항목의 이름은 어디서나 같은 색(.rar-*, picker-tools.css) ──
+const _RAR_CAT = { spell: 'spells', feat: 'feats', equipment: 'equipment', heritage: 'heritages', ancestry: 'ancestries', background: 'backgrounds', class: 'classes', deity: 'deities' };
+function rarClass(scope, item) {
+  if (!item) return '';
+  let r = item.rarity;
+  if (!r) {
+    const d = item._data || item._dbData || {}, cat = _RAR_CAT[scope]; let id = d.id || item.slug || item.id;
+    let doc = item._doc || (id && PF2eData.ref(cat, id));
+    if (!doc && scope === 'equipment' && item.name && typeof PF2eEquip !== 'undefined') { id = (PF2eEquip.getEquipLegacy(item.name) || {}).id; doc = id && PF2eData.ref(cat, id); }
+    r = doc && doc.system && doc.system.traits && doc.system.traits.rarity;
+  }
+  return r && r !== 'common' ? 'rar-' + r : '';
+}
+function rarName(scope, item, html) { const c = rarClass(scope, item); return c ? `<span class="${c}">${html}</span>` : html; }
 // 카드 앞 썸네일 HTML (없으면 빈 문자열). cls: ico-sm | ico-lg
 function iconImg(scope, item, cls) {
-  const rel = _iconRel(scope, item) || _iconImgField(item);   // icon_map 우선, 없으면 BASE 아이템 자체 img(FVTT 경로)
+  const rel = iconRelPath(scope, item);
   if (!rel) return '';
   return '<img class="item-icon' + (cls ? ' ' + cls : '') + '" src="data/icons/' +
     rel.replace(/"/g, '%22') + '" loading="lazy" onerror="this.style.display=\'none\'">';
@@ -73,7 +97,7 @@ function priceWithIcons(priceStr, px) {
 
 // 빌더 슬롯 원형 아이콘: 선택된 아이템 이미지를 원에 채움(없으면 공통 도안)
 function iconCircle(scope, item, fallback) {
-  const rel = _iconRel(scope, item) || _iconImgField(item);
+  const rel = iconRelPath(scope, item);
   if (!rel) return fallback || '';
   return '<img class="slot-img" src="data/icons/' + rel.replace(/"/g, '%22') +
     '" loading="lazy" alt="" onerror="this.remove()">' + (fallback || '');
@@ -179,7 +203,7 @@ function renderArmorCard() {
       ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
     </div>
     <div class="weapon-card-body">
-      <div class="weapon-card-name" ${worn ? `onclick="showInfo('armor','${name.replace(/'/g, "\\'")}')"` : ''}>
+      <div class="weapon-card-name ${worn ? rarClass('equipment', _aEq) : ''}" ${worn ? `onclick="showInfo('armor','${name.replace(/'/g, "\\'")}')"` : ''}>
         ${_aIcon}<span class="prof-rank-badge ${profCls}">${profLetter}</span> ${displayName}
         ${potency > 0 ? `<span class="wc-flag" style="color:var(--accent);">+${potency}</span>` : ''}
         ${resilient > 0 ? `<span class="wc-flag" style="color:var(--accent);">${resNames[resilient] || ''}</span>` : ''}
@@ -247,7 +271,7 @@ function renderShieldCard() {
       <button class="weapon-btn" onclick="shieldRunesPopup(event)">룬</button>
     </div>
     <div class="weapon-card-body">
-      <div class="weapon-card-name" onclick="showInfo('shield','${name.replace(/'/g, "\\'")}')">${iconImg('equipment', _sEq || { name_ko: name }) || ''}${name}</div>
+      <div class="weapon-card-name ${rarClass('equipment', _sEq || { name })}" onclick="showInfo('shield','${name.replace(/'/g, "\\'")}')">${iconImg('equipment', _sEq || { name_ko: name }) || ''}${name}</div>
       <div class="weapon-stat-row">
         <div class="weapon-stat"><span class="stat-label">방패 AC</span><span class="stat-val">+${ac}</span></div>
         <div class="weapon-stat"><span class="stat-label">경도</span><span class="stat-val">${hard}</span></div>
@@ -273,7 +297,7 @@ function renderSpareDefense() {
     const can = !!e._data;
     return `<div class="spare-def-row">
       ${(typeof iconImg === 'function' && iconImg('equipment', e)) || ''}
-      <span class="spare-def-name" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}')"` : ''}>${e.name}</span>
+      <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}')"` : ''}>${e.name}</span>
       <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
       ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
       <button class="weapon-btn danger" onclick="removeSpareDefense(${i})">삭제</button>
@@ -315,7 +339,7 @@ function renderAboutDeity() {
   if (el.dataset.k === key && el.innerHTML) return;
   el.dataset.k = key;
   el.innerHTML = _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
-    "openDeityPicker()", state.deity ? "clearDeity()" : null);
+    "openDeityPicker()", state.deity ? "clearDeity()" : null, rarClass('deity', d));
 }
 
 function clearShield() {
@@ -359,6 +383,7 @@ function openArmorBrowse(spare = false) {
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.value = ''; searchEl.style.display = ''; }
   document.getElementById('modal-title').textContent = spare ? '여벌 갑옷 추가' : '갑옷 변경';
+  PickerTools.open('gear', renderArmorBrowseItems);
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
 
   let tabContainer = document.getElementById('equip-tab-container');
@@ -427,7 +452,6 @@ function renderArmorBrowseItems() {
   const magicIds = new Set(PF2eEquip.legacyList({ type: 'armor', search: q, traits: ['magical'] }).map(i => i.id));
   let items = all.filter(i => armorBrowseKind === 'magic' ? magicIds.has(i.id) : !magicIds.has(i.id));
   if (armorBrowseCat) items = items.filter(i => (i.catSlug || '') === armorBrowseCat);
-  if (opts && !items.length) { opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">해당 조건의 갑옷이 없습니다.</div>'; return; }
   renderOptions(items);
 }
 function openShieldBrowse(spare = false) {
@@ -464,7 +488,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=1.0')
+  _armorMatPromise = fetch('data/armor_materials.json?v=1.02')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -503,6 +527,7 @@ const _AOPT_STD_BODY = `
     <div class="modal-list-header">
       <input class="modal-search" id="modal-search" placeholder="검색..." oninput="filterOptions()">
       <div class="modal-filters" id="modal-filterbar"></div>
+      <div id="picker-tools" hidden></div>
     </div>
     <div class="modal-list-items" id="modal-options"></div>
   </div>
@@ -1139,7 +1164,7 @@ function renderWeapons() {
     const _bd = (_st && typeof _statBreakHtml === 'function') ? `<span class="stat-break">${_statBreakHtml(_st)}</span>` : '';
     card.innerHTML = `
       <div class="weapon-card-body">
-        <div class="weapon-card-name" onclick="showInfo('weapon','${escapedName}')">
+        <div class="weapon-card-name ${rarClass('equipment', w)}" onclick="showInfo('weapon','${escapedName}')">
           ${iconImg('equipment', w) || '<pf-icon name=sword></pf-icon> '}${w._broken?'<span style="color:var(--red-light);">파손된 </span>':''}${w.name||'무기'}${runeInfo}${isDropped ? '<span class="wc-flag" style="color:var(--red-light,#c66);">[바닥]</span>' : ''}${w._twoHand ? '<span class="wc-flag" style="color:var(--accent);">[양손]</span>' : ''}
         </div>
         ${traitHtml ? `<div class="weapon-card-traits">${traitHtml}</div>` : ''}
@@ -1662,7 +1687,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
   row.innerHTML = `
     <div class="equip-card-fig">${iconHtml}</div>
     <div class="equip-card-main" onclick="toggleEquipInline(this,${i})">
-      <div class="equip-card-name">${e._broken?'파손된 ':''}${e.name||'아이템'}</div>
+      <div class="equip-card-name ${rarClass('equipment', e)}">${e._broken?'파손된 ':''}${e.name||'아이템'}</div>
       <div class="equip-card-sub"><span class="equip-tag hold">${HOLD_LABEL[hm]||HOLD_LABEL.stowed}</span><span class="equip-tag">부피 ${bulkDisplay}</span></div>
     </div>
     <div class="equip-card-ctrls">
@@ -2130,7 +2155,7 @@ function renderContainers() {
       const eqEscName = (item.name||'').replace(/'/g,"\\'");
       const eqType = item._type === 'weapon' ? 'weapon' : (item._type === 'armor' ? 'armor' : (item._type === 'shield' ? 'shield' : 'gear'));
       html += `<div class="spell-slot-row">
-        <span class="spell-slot-name" style="color:${item._broken?'var(--red-light)':'var(--text)'}" onclick="showInfo('${eqType}','${eqEscName}')">${item._broken?'\uD30C\uC190\uB41C ':''}${item.name}</span>
+        <span class="spell-slot-name" style="color:${item._broken?'var(--red-light)':'var(--text)'}" onclick="showInfo('${eqType}','${eqEscName}')">${iconImg('equipment', item)}${item._broken?'\uD30C\uC190\uB41C ':''}${rarName('equipment', item, item.name)}</span>
         <span style="width:30px;text-align:center;font-size:10px;color:var(--text2);">${bulkDisplay}</span>
         ${PFUI.quantity(item.qty, n => `changeContainerQty(${ci},${ii},${n})`)}
         <span style="width:28px;text-align:center;">
@@ -2147,10 +2172,9 @@ function renderContainers() {
 }
 
 // ── 제조법 (레시피) ──
-function addFormula() {
-  openEquipBrowse('all');
-  modalType = 'formula-pick';
-  document.getElementById('modal-title').textContent = '제조법 추가';
+function addFormula() { openEquipBrowse(); DesktopGear.recipes(); }
+function _formulaItem(name) {      // 제조법 이름 → 장비 자료(아이콘, 레벨, 값, 설명)
+  return PF2eEquip.getEquipLegacy(name) || getRuneCatalog().find(r => r && r.name_ko === name) || null;
 }
 
 function recordFormula(name) {
@@ -2160,7 +2184,7 @@ function recordFormula(name) {
     alert(name + ' 제조법은 이미 기록되어 있습니다.');
     return;
   }
-  state.formulas.push({name, level: 1});
+  state.formulas.push({name, level: (_formulaItem(name) || {}).level || 0});
   renderFormulas();
   save();
   closeModal();
@@ -2341,12 +2365,19 @@ function renderFormulas() {
     return;
   }
   state.formulas.forEach((f, i) => {
-    el.innerHTML += `<div style="display:flex;align-items:center;gap:4px;padding:3px 4px;border-bottom:1px solid var(--border);font-size:12px;">
-      <span style="color:var(--accent);font-size:10px;"><pf-icon name=scroll></pf-icon></span>
-      <span style="flex:1;color:var(--text);">${f.name}</span>
-      <span style="font-size:10px;color:var(--text2);">Lv ${f.level}</span>
-      <span class="spell-del" onclick="removeFormula(${i})" style="cursor:pointer;width:20px;text-align:center;">×</span>
-    </div>`;
+    const d = _formulaItem(f.name), e = { name: f.name, _data: d };
+    const kind = !d ? 'gear' : d.damage !== undefined && d.hands !== undefined ? 'weapon' : d.dex_cap !== undefined ? 'armor' : d.hardness !== undefined ? 'shield' : 'gear';
+    const row = document.createElement('div');
+    row.className = 'equip-card';
+    row.innerHTML = `
+      <div class="equip-card-fig">${iconImg('equipment', e) || '<span class="equip-fig-ph">▫</span>'}</div>
+      <div class="equip-card-main">
+        <div class="equip-card-name ${rarClass('equipment', e)}">${f.name}</div>
+        <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${d.price}</span>` : ''}</div>
+      </div>
+      <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${f.name} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
+    row.querySelector('.equip-card-main').onclick = ev => toggleGearInline(ev.currentTarget, kind, f.name);
+    el.appendChild(row);
   });
 }
 
@@ -2447,7 +2478,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.0').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.02').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2757,7 +2788,7 @@ function renderFeats() {
       const hAncestry = h.ancestry === '*' ? '다재다능한 유산' : h.ancestry || '';
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${h.name_ko} (${h.name_en||''})</span>
+          <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${rarName('heritage', h, h.name_ko)} (${h.name_en||''})</span>
         </div>
         <div class="feat-src"><span class="tag-meta">유산</span> <span class="tag-meta">${hAncestry}</span></div>
         <div class="feat-detail">
@@ -2863,7 +2894,7 @@ function renderFeats() {
       }
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${text(f.name || labels[t] + ' 재주').replace(/ (\([A-Za-z][^()]*\))$/, ' <span class="feat-original">$1</span>')}</span>${featCostGlyph(featData,featSlug(f))}${redDot}
+          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${rarName('feat', featData, text(f.name || labels[t] + ' 재주').replace(/ (\([A-Za-z][^()]*\))$/, ' <span class="feat-original">$1</span>'))}</span>${featCostGlyph(featData,featSlug(f))}${redDot}
           <span style="flex:1;"></span>
           ${choiceBadge ? `<span style="font-size:10px;color:var(--accent);flex-shrink:0;">[${text(choiceBadge)}]</span>` : ''}
           <span class="mobile-only feat-level">${Number(f.level || featData?.feat_level) || 1}</span>
@@ -3306,6 +3337,11 @@ function toggleEquipInline(mainEl, idx) {
   const e = state.equip[idx];
   const eqType = !e ? 'gear' : (e._type === 'weapon' ? 'weapon' : (e._type === 'armor' ? 'armor' : (e._type === 'shield' ? 'shield' : 'gear')));
   if (!card) { if (typeof showInfo === 'function') showInfo(eqType, e?.name || ''); return; }
+  toggleGearInline(mainEl, eqType, e?.name || '');
+}
+// 소지품과 제조법이 함께 쓰는 펼침 설명
+function toggleGearInline(mainEl, eqType, name) {
+  const card = mainEl.closest('.equip-card');
   // 부착된 룬 행은 카드의 자식 → 카드 다음 형제 중 inline-detail만 탐색
   let sib = card.nextElementSibling;
   if (sib && sib.classList && sib.classList.contains('equip-inline-detail')) {
@@ -3314,7 +3350,7 @@ function toggleEquipInline(mainEl, idx) {
     return;
   }
   // 전체 장비 목록에서 다른 펼침 닫기 (한 번에 하나)
-  const listEl = document.getElementById('equip-list');
+  const listEl = document.getElementById('panel-equip');
   if (listEl) listEl.querySelectorAll('.equip-inline-detail').forEach(d => {
     if (d.previousElementSibling) d.previousElementSibling.classList.remove('equip-open');
     d.remove();
@@ -3322,7 +3358,7 @@ function toggleEquipInline(mainEl, idx) {
   const detail = document.createElement('div');
   detail.className = 'equip-inline-detail';
   detail.innerHTML = (typeof infoCardHtml === 'function' && typeof _infoResolveItem === 'function')
-    ? infoCardHtml(_infoResolveItem(eqType, e?.name || ''), eqType, false)
+    ? infoCardHtml(_infoResolveItem(eqType, name), eqType, false)
     : '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   card.classList.add('equip-open');
   card.insertAdjacentElement('afterend', detail);
@@ -3436,7 +3472,7 @@ let weaponBrowseCat = '';               // '' | simple | martial | advanced | un
 let weaponBrowseKind = 'standard';      // standard(레벨0) | magic(레벨1+)
 
 // kind: 'gear'(기본 — 장비 탭의 「장비 추가」. 전체 검색 후 무기는 공격 탭, 갑옷·방패는 방어 탭에서 관리)
-//       'shield'(방어 탭 「방패 변경」) | 'all'(제조법 — 무기·갑옷·방패·장비 전부)
+//       'shield'(방어 탭 「방패 변경」)
 let gearBrowseCat = '';   // '' | gear | consumable | ammo | treasure | rune
 const GEAR_BROWSE_CATS = [['', '전체'], ['gear', '장비'], ['consumable', '소모품'], ['ammo', '탄환'], ['treasure', '보물'], ['rune', '룬']];
 function switchGearCat(cat) {
@@ -3445,7 +3481,7 @@ function switchGearCat(cat) {
   renderEquipBrowseItems();
 }
 function openEquipBrowse(kind, combatType = null, spare = false) {
-  kind = (kind === 'shield' || kind === 'all') ? kind : 'gear';
+  kind = kind === 'shield' ? kind : 'gear';
   equipBrowseMode = 'equip';
   _equipGiveMode = null;   // 방어 「변경」 자동착용 플래그 초기화(일반 장비추가는 착용 안 함)
   modalType = 'equip-browse';
@@ -3456,6 +3492,7 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   overlay.classList.remove('hidden');
   document.getElementById('modal-search').value = '';
   document.getElementById('modal-title').textContent = '장비 추가';
+  PickerTools.open('gear', renderEquipBrowseItems);
 
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = '';
@@ -3473,18 +3510,11 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   }
   tabContainer.style.display = kind === 'shield' ? 'none' : '';
   gearBrowseCat = '';
-  tabContainer.innerHTML = kind === 'all' ? `
-    <div class="equip-tabs" id="equip-tabs">
-      <div class="equip-tab active" onclick="switchEquipTab('weapon')">무기</div>
-      <div class="equip-tab" onclick="switchEquipTab('armor')">갑옷</div>
-      <div class="equip-tab" onclick="switchEquipTab('shield')">방패</div>
-      <div class="equip-tab" onclick="switchEquipTab('gear')">장비</div>
-    </div>
-    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : (kind === 'gear' ? `
+  tabContainer.innerHTML = kind === 'gear' ? `
     <div class="equip-tabs" id="gear-cat-tabs">
       ${GEAR_BROWSE_CATS.map(([id, ko]) => `<div class="equip-tab${id === '' ? ' active' : ''}" data-cat="${id}" onclick="switchGearCat('${id}')">${ko}</div>`).join('')}
     </div>
-    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : '<div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>');
+    <div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>` : '<div class="equip-subtabs" id="equip-subtabs" style="display:none;"></div>';
 
   // Replace footer with currency
   const footer = document.querySelector('#modal-overlay .modal-footer');
@@ -3497,7 +3527,6 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
   <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
 
   equipBrowseSubTab = '';
-  if (kind === 'all') { equipBrowseTab = 'weapon'; switchEquipTab('weapon'); return; }
   equipBrowseTab = kind;
   if (kind === 'gear') {
     if (!spare && combatType === 'armor') _equipGiveMode = 'wear-armor';
@@ -3505,52 +3534,6 @@ function openEquipBrowse(kind, combatType = null, spare = false) {
     return DesktopGear.open(combatType);
   }
   if (typeof _hideCustomEquipForm === 'function') _hideCustomEquipForm();
-  renderEquipBrowseItems();
-}
-
-function switchEquipTab(tab) {
-  equipBrowseTab = tab;
-  equipBrowseSubTab = '';
-  document.querySelectorAll('#equip-tabs .equip-tab').forEach(t => t.classList.remove('active'));
-  const tabMap = {weapon:0, armor:1, shield:2, gear:3, custom:4};
-  const tabs = document.querySelectorAll('#equip-tabs .equip-tab');
-  if (tabs[tabMap[tab]]) tabs[tabMap[tab]].classList.add('active');
-
-  // 커스텀 탭이면 목록 대신 입력 폼 표시
-  if (tab === 'custom') {
-    const subContainer = document.getElementById('equip-subtabs');
-    subContainer.innerHTML = '';
-    subContainer.style.display = 'none';
-    // 검색 바 숨김
-    const searchEl = document.getElementById('modal-search');
-    if (searchEl) searchEl.style.display = 'none';
-    _renderCustomEquipForm();
-    return;
-  }
-
-  // 커스텀 폼 숨기고 목록 구조 복원
-  _hideCustomEquipForm();
-
-  // 검색 바 표시 (다른 탭 복귀 시)
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = '';
-
-  const subContainer = document.getElementById('equip-subtabs');
-  let cats = [];
-  if (_equipUseFvtt()) {
-    if (tab === 'weapon') cats = [...new Set(PF2eEquip.legacyList({type:'weapon'}).map(w => w.category))];
-    else if (tab === 'armor') cats = [...new Set(PF2eEquip.legacyList({type:'armor'}).map(a => a.category))];
-  }
-  // 미로드 시 cats=[] → renderEquipBrowseItems가 데이터 로드 후 재렌더
-
-  if (cats.length > 0) {
-    subContainer.innerHTML = `<div class="equip-subtab active" onclick="switchEquipSubTab('')">전체</div>` +
-      cats.map(c => `<div class="equip-subtab" onclick="switchEquipSubTab('${c}')">${c}</div>`).join('');
-    subContainer.style.display = '';
-  } else {
-    subContainer.innerHTML = '';
-    subContainer.style.display = 'none';
-  }
   renderEquipBrowseItems();
 }
 
@@ -3720,6 +3703,7 @@ function openWeaponBrowse() {
   const searchEl = document.getElementById('modal-search');
   if (searchEl) { searchEl.value = ''; searchEl.style.display = ''; }
   document.getElementById('modal-title').textContent = '무기 추가';
+  PickerTools.open('gear', renderWeaponBrowseItems);
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
 
   let tabContainer = document.getElementById('equip-tab-container');
@@ -3793,7 +3777,6 @@ function renderWeaponBrowseItems() {
   } else if (weaponBrowseCat) {
     items = items.filter(i => i.catSlug === weaponBrowseCat);
   }
-  if (opts && !items.length) { opts.innerHTML = '<div style="color:var(--text2);text-align:center;padding:20px;">해당 조건의 무기가 없습니다.</div>'; return; }
   renderOptions(items);
 }
 
@@ -3854,7 +3837,7 @@ function showEquipDetail(item) {
 
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
-    <div class="modal-detail-title">${nameKo}</div>
+    <div class="modal-detail-title">${rarName('equipment', modalSelected || item, nameKo)}</div>
     <div class="modal-detail-en">${nameEn}</div>
     ${infoHtml}
     ${descHtml}
@@ -4463,7 +4446,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=1.0').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=1.02').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4473,7 +4456,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=1.0').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=1.02').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -5144,13 +5127,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=1.0'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=1.0'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=1.02'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=1.02'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=1.0'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=1.02'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

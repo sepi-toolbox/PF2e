@@ -282,7 +282,7 @@
 }
 .modal-overlay .modal-header :is(h2,.modal-close,.modal-close-mobile),#modal-overlay .modal-header #modal-title {color:inherit}
 #modal-overlay .modal-list-header,.modal-overlay .modal-footer {background:#e6d2a9;border-color:var(--rule)}
-#modal-overlay #modal-search,#modal-overlay input.modal-search,#modal-overlay #pc-max-level {
+#modal-overlay #modal-search,#modal-overlay input.modal-search {
   background:#fff6df;color:var(--text);border-radius:1px;box-shadow:inset 1px 1px 3px #88632c1c;border:1px solid var(--rule)
 }
 #modal-overlay #modal-search:focus {outline:1px solid var(--accent)}

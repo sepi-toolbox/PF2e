@@ -182,10 +182,12 @@ const DesktopSheet = (() => {
       const section = node('section');
       section.dataset.level=lv;
       section.append(node('div','growth-level-header future-level',lv+'레벨 계획'));
-      const notes = [];
-      if (at.boosts) notes.push('능력치 증강 × '+at.boosts);
-      if (at.skillIncrease) notes.push('기술 증가');
-      if (notes.length) section.append(node('div','future-info',notes.join(', ')));
+      const gears = (at.boosts ? growthBoostGear(lv,at.boosts) : '')+(at.skillIncrease ? growthSkillGear(lv) : '');
+      if (gears) {
+        const line = node('div','growth-gear-row');
+        line.innerHTML = gears;
+        section.append(line);
+      }
       for (const [type,title] of Object.entries(featKinds)) {
         const key = type+'Feat';
         if (!at[key] || (type==='ancestry' && !state.selectedAncestry)) continue;

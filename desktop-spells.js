@@ -77,6 +77,12 @@ const DesktopSpells = (() => {
     } else if (p.extra) xcastToggle(p.id,r,i);
     else togglePreparedCast(r,i);
   }
+  // 이름 칸: 주문 그림 + 이름(희귀도 색)
+  function nameCell(sp,name) {
+    const n = node('span','ps-name'), t = node('span',rarClass('spell',sp),name);
+    n.append(iconNode('spell',sp),t);
+    return n;
+  }
   function row(p,r,i,ref,tag='',sharedIndex=-1) {
     const id = spellSlug(ref), sp = id && getSpell(id);
     const name = ref ? spellDisplay(ref) : '미선택';
@@ -94,7 +100,7 @@ const DesktopSpells = (() => {
       if (fixed) openDetail(pick,sp,id,p.entry?.atk);
       else picker(p,r,i,ref);
     }, name+(fixed?' 상세 보기':r? ': '+r+'랭크 주문 선택':': 캔트립 선택'));
-    const label = node('span','ps-name',name);
+    const label = nameCell(sp,name);
     if (curriculum(p,r,i)) tag = '교육과정';
     if (!tag && r && sp && sp.rank < r) tag = '고양';
     if (tag) label.append(node('small','ps-source',tag));
@@ -191,7 +197,7 @@ const DesktopSpells = (() => {
       if (o.extra) { const box = node('div','ps-ritual-info'); box.innerHTML = o.extra(); detail.prepend(box); }
       if (o.remove) detail.append(button('spell-bonus-btn ps-remove','목록에서 지우기',o.remove));
     },name+' 상세 보기');
-    const label = node('span','ps-name',name);
+    const label = nameCell(sp,name);
     for (const t of [o.tag].flat().filter(Boolean)) label.append(node('small','ps-source',t));
     pick.append(label,...cells(sp,o.castTime && node('span','ps-action',o.castTime)));
     line.append(pick);
@@ -347,7 +353,6 @@ const DesktopSpells = (() => {
     const narrow = _isNarrowLayout();
     const detail = narrow ? node('div','ps-preview') : el('modal-detail');
     const search = el('modal-search'), filters = el('modal-filterbar');
-    const clean = s => String(s).normalize('NFC').toLowerCase().replace(/[\s-]+/g,'');
     const pool = _allSpells().filter(s=>!s.is_focus && !s._doc?.system?.ritual &&
       (r ? !s.is_cantrip && s.rank <= r : s.is_cantrip) && (!curr || curr.has(s.id)));
     const allowed = s => !trad || s.traditions.includes(trad) || deity.has(s.id) || curr?.has(s.id);
@@ -357,7 +362,7 @@ const DesktopSpells = (() => {
     el('modal-title').textContent = [p.name,r?r+'랭크':'캔트립',curr?'교육과정':spontaneous(p)?'레퍼토리':'주문 준비'].join(', ');
     search.style.display = '';
     search.value = '';
-    search.placeholder = '주문 이름과 특성 검색';
+    PickerTools.open('spell',()=>refresh(),{skip:['rank']});
     function apply() {
       if (dirty) (state.spellbookMarks ||= {})[p.id] = marks;
       closeModal();
@@ -380,7 +385,7 @@ const DesktopSpells = (() => {
       }
       detail.replaceChildren();
       if (s) {
-        detail.append(node('div','modal-detail-title',s.name_ko), node('div','modal-detail-en',s.name_en));
+        detail.append(node('div','modal-detail-title '+rarClass('spell',s),s.name_ko), node('div','modal-detail-en',s.name_en));
         if (known.has(s.id)) detail.append(node('p','ps-warning','이미 같은 랭크에 등록된 주문입니다.'));
         else if (!allowed(s)) detail.append(node('p','ps-warning',traditions[trad]+' 전통의 주문만 선택할 수 있습니다.'));
         else if (r && s.rank < r) detail.append(node('p','ps-warning',s.rank+'랭크에서 '+r+'랭크로 고양'));
@@ -407,12 +412,20 @@ const DesktopSpells = (() => {
       }
     }
     function listRows() {
-      const q = clean(search.value);
+      const hits = [];
       const fragment = document.createDocumentFragment();
       for (const s of pool) {
         if (tradition && !s.traditions.includes(tradition) && !(tradition===trad && allowed(s))) continue;
         if (rank && rank!==s.rank || onlyBook && !marked(s.id)) continue;
-        if (q && !clean([s.name_ko,s.name_en,s.id,...s.traits].join(' ')).includes(q)) continue;
+        if (!PickerTools.match(s,search.value)) continue;
+        hits.push(s);
+      }
+      // 고를 수 없는 주문(전통이 다르거나 이미 배운 것)은 아래에 따로 묶는다. 정렬은 저마다 묶음 안에서만 바뀐다.
+      const sorted = PickerTools.run(hits), can = s => allowed(s) && !known.has(s.id), no = sorted.filter(s => !can(s));
+      const head = text => fragment.append(node('div','opt-section-header',text));
+      if (no.length && no.length < sorted.length) head('고를 수 있는 주문');
+      for (const s of [...sorted.filter(can),...no]) {
+        if (s === no[0]) head('고를 수 없는 주문');
         const line = node('div','ps-choice');
         line.dataset.id = s.id;
         if (selected?.id===s.id) line.classList.add('selected');
@@ -439,7 +452,7 @@ const DesktopSpells = (() => {
           line.classList.add('selected');
           preview(s);
         });
-        pick.append(node('span','ps-title',s.name_ko),action(s),node('span','ps-level',r?s.rank+'랭크':'캔트립'));
+        pick.append(iconNode('spell',s) || node('span',''),node('span','ps-title '+rarClass('spell',s),s.name_ko),action(s),node('span','ps-level',r?s.rank+'랭크':'캔트립'));
         line.append(pick);
         fragment.append(line);
       }

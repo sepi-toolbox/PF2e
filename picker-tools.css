@@ -1,0 +1,58 @@
+/* 고르는 창 공용 도구 줄(picker-tools.js) */
+/* 검색칸 오른쪽에 필터와 정렬 아이콘, 그 아래에 고른 필터와 펼친 판 */
+#picker-tools {display:contents;font-size:13px;color:var(--text)}
+#modal-overlay#modal-overlay .modal-list-header:has(>#picker-tools:not([hidden])):not([style*="none"]) {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+.modal-list-header:has(>#picker-tools:not([hidden]))>#modal-search#modal-search {margin:0;padding-right:62px;min-width:0;width:100%;box-sizing:border-box}
+.modal-list-header>#modal-filterbar {order:2;grid-column:1/-1}
+.modal-list-header>#modal-filterbar:empty {display:none}
+:is(.pt-on,.pt-panel) {order:3;grid-column:1/-1;min-width:0;font-size:13px;color:var(--text)}
+#picker-tools[hidden],#modal-search[style*="none"]~#picker-tools {display:none}
+#picker-tools button {font:inherit;cursor:pointer;color:var(--text);background:#fff6df;border:1px solid var(--rule,var(--border2));border-radius:2px}
+.pt-bar {order:1;position:relative;align-self:stretch;display:flex;gap:4px}
+#picker-tools .pt-btn {position:relative;display:grid;place-items:center;width:32px;min-height:28px;padding:0;color:var(--accent)}
+.pt-btn pf-icon {width:17px;height:17px;display:block}
+.pt-btn i {position:absolute;top:-5px;right:-4px;min-width:15px;font:700 10px/15px sans-serif;text-align:center;border-radius:8px;background:#fff6df;color:var(--accent);border:1px solid var(--accent)}
+#picker-tools :is(.pt-btn.on,.pt-btn[aria-expanded=true]) {border-color:var(--accent);background:var(--accent);color:#fff6df}
+.pt-count {position:absolute;right:100%;margin-right:14px;top:50%;transform:translateY(-50%);white-space:nowrap;pointer-events:none;color:var(--text2);font-size:12px}
+.pt-on,.pt-chips {display:flex;flex-wrap:wrap;gap:4px}
+#picker-tools .pt-chip {padding:3px 8px;font-size:12px;min-height:26px}
+#picker-tools .pt-chip i {font-style:normal;color:var(--text2);font-size:10px;margin-left:4px}
+#picker-tools .pt-chip[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:#fff6df}
+#picker-tools .pt-chip[aria-pressed=true] i {color:inherit}
+#picker-tools .pt-reset {background:none;border:0;color:var(--accent);text-decoration:underline;font-size:12px;padding:3px 6px}
+.pt-panel {display:flex;flex-direction:column;gap:9px;max-height:42vh;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--rule,var(--border));padding:8px 0 4px}
+.pt-label {font-size:11px;color:var(--text2);margin-bottom:3px}
+.pt-range {display:flex;align-items:center;gap:6px}
+#picker-tools input {width:100%;box-sizing:border-box;font:inherit;font-size:13px;background:#fff6df;color:var(--text);border:1px solid var(--rule,var(--border2));border-radius:2px;padding:4px 7px;margin-bottom:4px}
+.pt-range input {max-width:90px;margin:0!important}
+/* 주문 창: 전통과 랭크 탭이 맨 위 */
+.pc-spell-picker .modal-list-header>#modal-filterbar {order:-1}
+.pc-spell-picker .modal-list-header>#modal-search#modal-search {margin:4px 0 8px 8px!important;width:calc(100% - 8px)!important}
+.pc-spell-picker .pt-bar {margin:4px 8px 8px 0}
+.pc-spell-picker :is(.pt-on,.pt-panel) {margin:0 8px 8px}
+@media (max-width:900px) {
+  #picker-tools .pt-btn {width:40px;min-height:36px}
+  .pt-btn pf-icon {width:20px;height:20px}
+  #picker-tools .pt-chip {min-height:36px;padding:4px 11px;font-size:13px}
+  #picker-tools input {font-size:16px;min-height:36px}
+  .pt-panel {max-height:44dvh}
+  .pc-gear-picker .pt-panel {max-height:30dvh}
+  #modal-overlay#modal-overlay .modal-list-header {max-height:none;overflow:visible;flex:none}
+}
+
+/* 희귀도: 고급, 희귀, 고유 항목의 이름 색. 일반은 원래 색 */
+.rar-uncommon {--rar:#a84c00;--rar-lit:#ffb469}
+.rar-rare {--rar:#1c4f91;--rar-lit:#9fcdff}
+.rar-unique {--rar:#712d92;--rar-lit:#e2b3ff}
+:is(.rar-uncommon,.rar-rare,.rar-unique):not(.mon-trait) {color:var(--rar)!important}
+@media (max-width:900px) {.weapon-card:not(.weapon-nat) .weapon-card-name:is(.rar-uncommon,.rar-rare,.rar-unique) {color:var(--rar-lit)!important}}
+
+/* 주문 그림 */
+.ps-name .item-icon,.ps-option .item-icon {width:24px;height:24px;margin:0 7px 0 0}
+#modal-overlay .ps-option {grid-template-columns:auto 1fr 65px 46px}
+.pc-gear-picker .modal-footer .gear-action:nth-child(2):nth-last-child(1) {grid-column:2/-1}
+@media (max-width:900px) {#modal-overlay.pc-spell-picker .ps-option .item-icon {order:-2;margin-right:0}}
+.ps-printout .item-icon {display:none}
+#modal-overlay.pc-gear-picker .opt-row .item-icon {margin:0}
+#modal-overlay.pc-gear-picker .opt-row-name {flex:1;min-width:0;overflow-wrap:anywhere}
+.gear-recipe-title {margin-left:auto;color:var(--accent);font-size:14px}

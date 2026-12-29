@@ -154,7 +154,7 @@
 /* 재주와 행동 */
 #app-layout #panel-feats .feat-column {display:flex;flex-direction:column;gap:6px}
 #app-layout #panel-feats .feat-column:not(:has(.feat-entry)),#panel-feats .box:not(:has(.feat-entry)),
-#app-layout #panel-feats .feat-card-header :is(img,.item-icon),#panel-feats .feat-entry:not(.expanded) :is(.feat-original,.feat-src,.feat-traits-row),
+#panel-feats .feat-entry:not(.expanded) :is(.feat-original,.feat-src,.feat-traits-row),
 #panel-feats .feat-card-header:after {display:none!important}
 #app-layout #panel-feats .box-title {display:block;font-size:13px;font-weight:500;margin:4px 0;border:0}
 #app-layout #panel-feats .feat-print {order:2;align-self:flex-end;min-width:62px;font-size:13px}

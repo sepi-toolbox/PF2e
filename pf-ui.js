@@ -24,6 +24,7 @@ window.PFUI = (() => {
     settings:'M9 3l.5-1h5L15 5l3 1 2-1 2 4-2 2v2l2 2-2 4-3-1-2 1-1 3h-4l-1-3-2-1-3 1-2-4 2-2v-2L2 9l2-4 2 1 3-1ZM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0Z',
     check:'M4 12l5 5L20 6', close:'M5 5l14 14M19 5 5 19', plus:'M4 12h16M12 4v16', next:'M8 5l7 7-7 7',
     arrow:'M3 12h18m-7-7 7 7-7 7', back:'M21 12H3m7-7-7 7 7 7',
+    filter:'M3 4h18l-7 9v7l-4-2v-5Z', sort:'M7 4v16m-4-4 4 4 4-4M13 5h8m-8 7h6m-6 7h4',
     menu:'M3 5h18M3 12h18M3 19h18', alert:'M12 2 1 21h22Zm0 7v5m0 3v.5',
     lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
     save:'M3 3h14l4 4v14H3ZM7 3v6h9V3M7 21v-8h10v8',
@@ -134,14 +135,14 @@ window.PFUI = (() => {
       if (!event.repeat) event.target.click();
     }
   });
-  function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '' }) {
+  function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '', rar = '' }) {
     const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z](?:[^<>()]|\([^<>()]*\))*\))$/, ' <span class="pf-en">$1</span>');
     const caption = String(label || '').replace(/ ([A-Z][a-zA-Z ]+)$/, ' <small>$1</small>');
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>
         <div class="growth-slot-label">${caption}</div>
-        <div class="growth-slot-value">${display}${valueGlyph}</div>${bodyExtra}
+        <div class="growth-slot-value${rar ? ' ' + rar : ''}">${display}${valueGlyph}</div>${bodyExtra}
       </div>${trailing || (onclick ? icon('next') : '')}
     </div>`;
   }

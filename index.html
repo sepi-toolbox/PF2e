@@ -118,13 +118,14 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="equipment_db.js?v=1.0"></script>
-<script src="class_features_db.js?v=1.0"></script>
-<script src="effects_db.js?v=1.0"></script>
-<script src="prereqs_db.js?v=1.0"></script>
-<script src="changelog.js?v=1.0"></script>
-<script src="pf-ui.js?v=1.0"></script>
-<script src="gear-shell.js?v=1.0"></script>
+<script src="equipment_db.js?v=1.02"></script>
+<script src="class_features_db.js?v=1.02"></script>
+<script src="effects_db.js?v=1.02"></script>
+<script src="prereqs_db.js?v=1.02"></script>
+<script src="changelog.js?v=1.02"></script>
+<script src="pf-ui.js?v=1.02"></script>
+<script src="picker-tools.js?v=1.02"></script>
+<script src="gear-shell.js?v=1.02"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
 if (typeof CLASS_AUTO_SPELLS === 'undefined') {
@@ -143,7 +144,7 @@ if (typeof CLASS_AUTO_SPELLS === 'undefined') {
   console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
 }
 </script>
-<link rel="stylesheet" href="app-shell.css?v=1.0">
+<link rel="stylesheet" href="app-shell.css?v=1.02">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1654,11 +1655,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .skcol-h{display:block;font-size:8px;color:var(--text2);line-height:1.3;}
 .skcol-v{display:block;font-size:13px;font-weight:600;color:var(--text);}
 /* ── 공용 선택 피커(성별화·교리·신성원천) v0.265~ ── */
-.choice-row{padding:12px 14px;cursor:pointer;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;}
-.choice-row:hover{background:var(--bg4);}
-.choice-row.selected,.choice-row.expanded{background:var(--accent-bg);border-left:3px solid var(--accent);}
-.choice-row .choice-en{color:var(--text2);font-size:11px;font-weight:400;}
-.choice-cur{font-size:10px;color:var(--accent);font-weight:700;flex:0 0 auto;}
 .choice-tag{font-size:10px;color:var(--text2);font-weight:600;flex:0 0 auto;margin-left:8px;}
 .choice-src{margin-top:10px;font-size:10px;color:var(--text2);font-style:italic;}
 .boost-grid{display:grid;grid-template-columns:90px repeat(6,1fr);gap:3px;font-size:11px;margin-top:4px;}
@@ -2055,16 +2051,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=1.0">
-<link rel="stylesheet" href="desktop-gear.css?v=1.0">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.0">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.0">
-<link rel="stylesheet" href="pf-ui.css?v=1.0">
-<link rel="stylesheet" href="sheet-components.css?v=1.0">
-<link rel="stylesheet" href="desktop-spells.css?v=1.0">
-<link rel="stylesheet" href="desktop-sheet.css?v=1.0">
-<link rel="stylesheet" href="desktop-pets.css?v=1.0">
-<link rel="stylesheet" href="mobile-panels.css?v=1.0" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=1.02">
+<link rel="stylesheet" href="desktop-gear.css?v=1.02">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.02">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.02">
+<link rel="stylesheet" href="pf-ui.css?v=1.02">
+<link rel="stylesheet" href="sheet-components.css?v=1.02">
+<link rel="stylesheet" href="desktop-spells.css?v=1.02">
+<link rel="stylesheet" href="picker-tools.css?v=1.02">
+<link rel="stylesheet" href="desktop-sheet.css?v=1.02">
+<link rel="stylesheet" href="desktop-pets.css?v=1.02">
+<link rel="stylesheet" href="mobile-panels.css?v=1.02" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -2106,8 +2103,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   </div>
 </div>
 
-<!-- ═══════════════ 부트 로딩 오버레이 (모드 진입 게이트 — 카탈로그 완비 후 진입) ═══════════════ -->
-<div id="boot-loading" class="hidden" aria-live="polite">
+<!-- ═══════════════ 전체 화면 로딩 (처음 열 때부터 덮여 있고, 자료와 캐릭터가 준비되면 걷힌다) ═══════════════ -->
+<div id="boot-loading" aria-live="polite">
   <div class="boot-dice-bounce"><div class="boot-dice-spin">
     <svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true">
       <polygon points="50,4 89,26 89,74 50,96 11,74 11,26" fill="#6e1414" stroke="#c9a44a" stroke-width="3" stroke-linejoin="round"/>
@@ -2165,7 +2162,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button id="gear-player-settings" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openPlayerSettings()"><pf-icon name=person></pf-icon> 플레이어 설정</button>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge <span>v1.0</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge <span>v1.02</span></div>
 </div>
 
 <!-- ═══════════════ 상세 설정 (설정 메뉴 → 범용 → 상세 설정) ═══════════════ -->
@@ -2829,6 +2826,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div class="modal-list-header">
           <input class="modal-search" id="modal-search" placeholder="검색..." oninput="filterOptions()">
           <div class="modal-filters" id="modal-filterbar"></div>
+          <div id="picker-tools" hidden></div>
         </div>
         <div class="modal-list-items" id="modal-options"></div>
       </div>
@@ -2845,41 +2843,41 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=1.0"></script>
-<script src="cs_calc.js?v=1.0"></script>
+<script src="cs_data.js?v=1.02"></script>
+<script src="cs_calc.js?v=1.02"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=1.0"></script>
-<script src="cs_pf2e_equip.js?v=1.0"></script>
-<script src="cs_pf2e_anc.js?v=1.0"></script>
-<script src="cs_pf2e_bg.js?v=1.0"></script>
-<script src="cs_pf2e_spell.js?v=1.0"></script>
-<script src="cs_pf2e_deity.js?v=1.0"></script>
-<script src="cs_pf2e_action.js?v=1.0"></script>
-<script src="cs_pf2e_feat.js?v=1.0"></script>
-<script src="cs_pf2e_class.js?v=1.0"></script>
-<script src="core/pf_doc.js?v=1.0"></script>
-<script src="core/pf_core.js?v=1.0"></script>
-<script src="core/pf_bridge.js?v=1.0"></script>
-<script src="cs_ui.js?v=1.0"></script>
-<script src="cs_modal.js?v=1.0"></script>
-<script src="desktop-gear.js?v=1.0"></script>
-<script src="desktop-spells.js?v=1.0"></script>
-<script src="desktop-sheet.js?v=1.0"></script>
-<script src="desktop-pets.js?v=1.0"></script>
-<script src="cs_feat_effects.js?v=1.0"></script>
-<script src="cs_sync.js?v=1.0"></script>
-<script src="cs_save.js?v=1.0"></script>
-<script src="cs_session.js?v=1.0"></script>
-<script src="cs_dice.js?v=1.0"></script>
-<script src="cs_profinfo.js?v=1.0"></script>
-<script src="cs_export.js?v=1.0"></script>
-<script src="cs_import.js?v=1.0"></script>
+<script src="cs_pf2e.js?v=1.02"></script>
+<script src="cs_pf2e_equip.js?v=1.02"></script>
+<script src="cs_pf2e_anc.js?v=1.02"></script>
+<script src="cs_pf2e_bg.js?v=1.02"></script>
+<script src="cs_pf2e_spell.js?v=1.02"></script>
+<script src="cs_pf2e_deity.js?v=1.02"></script>
+<script src="cs_pf2e_action.js?v=1.02"></script>
+<script src="cs_pf2e_feat.js?v=1.02"></script>
+<script src="cs_pf2e_class.js?v=1.02"></script>
+<script src="core/pf_doc.js?v=1.02"></script>
+<script src="core/pf_core.js?v=1.02"></script>
+<script src="core/pf_bridge.js?v=1.02"></script>
+<script src="cs_ui.js?v=1.02"></script>
+<script src="cs_modal.js?v=1.02"></script>
+<script src="desktop-gear.js?v=1.02"></script>
+<script src="desktop-spells.js?v=1.02"></script>
+<script src="desktop-sheet.js?v=1.02"></script>
+<script src="desktop-pets.js?v=1.02"></script>
+<script src="cs_feat_effects.js?v=1.02"></script>
+<script src="cs_sync.js?v=1.02"></script>
+<script src="cs_save.js?v=1.02"></script>
+<script src="cs_session.js?v=1.02"></script>
+<script src="cs_dice.js?v=1.02"></script>
+<script src="cs_profinfo.js?v=1.02"></script>
+<script src="cs_export.js?v=1.02"></script>
+<script src="cs_import.js?v=1.02"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.0"></script>
-<script src="cs_i18n.js?v=1.0"></script>
+<script src="cs_locale.js?v=1.02"></script>
+<script src="cs_i18n.js?v=1.02"></script>
 
 <!-- 3D 물리 주사위. 굴릴 수 없으면 cs_dice가 평면 주사위로 보여 준다 -->
-<script type="module" src="cs_dice3d.js?v=1.0"></script>
+<script type="module" src="cs_dice3d.js?v=1.02"></script>
 
 
 <!-- Firebase Auth + Cloud Save -->
@@ -3017,7 +3015,9 @@ document.addEventListener('click', function(e) {
 // 헤더 기본 로고 텍스트 캡처(세션 미소속 시 복원용). 운영 배포 시 제거는 정적 HTML 기준.
 var _defaultBrand = (document.getElementById('hdr-brand') || {}).textContent || 'Pathforge';
 
-// ── 부트 로딩 오버레이(모드 진입 게이트) ──
+// ── 전체 화면 로딩 ── 큰 작업에만: 처음 열 때, 모드·세션 진입, 새 버전 적용, 파일에서 캐릭터 가져오기.
+//   캐릭터 칸이나 플레이어를 바꿀 때처럼 잠깐 기다리는 일은 미니 주사위(showMiniLoader)를 쓴다.
+//   까닭(key)마다 따로 걸고 푼다. 하나라도 남아 있으면 계속 덮는다.
 // 카탈로그(재주 9.7MB 등) 완비 전 시트/모달이 그려지며 생기던 부류의 버그(영문 @link 등)를
 // 진입 단계에서 원천 차단. 문구는 위트 전용(시스템 문구 금지 — 사용자 지정), 랜덤 로테이션.
 var BOOT_MSGS = [
@@ -3040,8 +3040,12 @@ function _bootNextMsg() {
   el.classList.add('fade');
   setTimeout(function () { el.textContent = BOOT_MSGS[i]; el.classList.remove('fade'); }, 350);
 }
-function _showBootLoading() {
+var _bootWait = new Set();
+function _showBootLoading(key) {
   var ov = document.getElementById('boot-loading'); if (!ov) return;
+  var on = _bootWait.size > 0;
+  _bootWait.add(key);
+  if (on) return;
   ov.classList.remove('hidden');
   var el = document.getElementById('boot-loading-msg');
   _bootMsgIdx = Math.floor(Math.random() * BOOT_MSGS.length);
@@ -3049,10 +3053,15 @@ function _showBootLoading() {
   if (_bootMsgTimer) clearInterval(_bootMsgTimer);
   _bootMsgTimer = setInterval(_bootNextMsg, 4000);
 }
-function _hideBootLoading() {
+function _hideBootLoading(key) {
+  _bootWait.delete(key);
+  if (_bootWait.size) return;
   var ov = document.getElementById('boot-loading'); if (ov) ov.classList.add('hidden');
   if (_bootMsgTimer) { clearInterval(_bootMsgTimer); _bootMsgTimer = null; }
 }
+// 처음 열 때: 자료를 다 읽고 로그인 확인과 첫 캐릭터 열기까지 끝나면(_checkReady) 걷는다. 응답이 없어도 20초 뒤에는 걷는다.
+_showBootLoading('init');
+setTimeout(function () { _hideBootLoading('init'); }, 20000);
 // ── 미니 주사위 로더(네트워크 대기: 클라우드 로드/슬롯 전환 등) ──
 // 부트 오버레이(전체화면)와 달리 화면을 가리지 않고 상호작용만 막음. ref 카운트로 중첩 호출 안전.
 var _miniLoaderN = 0, _miniLoaderTimer = null;
@@ -3074,10 +3083,10 @@ function hideMiniLoader() {
 function _bootGate(proceed) {
   // 이미 준비됐으면 오버레이 없이 즉시 진입(온로드 사전 로딩이 끝난 경우 — 깜빡임 방지)
   if (typeof catalogsReady === 'function' && catalogsReady()) { proceed(); return; }
-  _showBootLoading();
+  _showBootLoading('mode');
   var gate = (typeof _ensureAllCatalogs === 'function') ? _ensureAllCatalogs() : Promise.resolve();
   var safety = new Promise(function (res) { setTimeout(res, 60000); }); // 네트워크 지연 무한대기 방지(기존 게이트·소급 교정이 후방 안전망)
-  Promise.race([gate, safety]).then(function () { _hideBootLoading(); proceed(); }, function () { _hideBootLoading(); proceed(); });
+  Promise.race([gate, safety]).then(function () { proceed(); _hideBootLoading('mode'); }, function () { proceed(); _hideBootLoading('mode'); });
 }
 
 // ── 복귀 시 버전 체크 → 조용한 로딩 리로드 ──
@@ -3116,7 +3125,7 @@ window._showBooksNotice = function (on) {
 };
 function _applyVersionUpdate() {
   try { var m = _currentAppMode(); if (m) sessionStorage.setItem('pf2e_resume_mode', m); } catch (e) {}
-  _showBootLoading();
+  _showBootLoading('update');
   // 밀린 저장을 먼저 내보내고(늦어도 5초까지), 주사위를 잠깐 보여준 뒤 새 버전으로.
   var wait = new Promise(function (res) { setTimeout(res, 700); });
   var saved = Promise.race([CharSync.flush(), new Promise(function (res) { setTimeout(res, 5000); })]).catch(function () {});

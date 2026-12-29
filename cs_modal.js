@@ -770,7 +770,7 @@ function _clearPickerPreview() {
   _pickerReady(false);
 }
 
-// ── 목록에서 빠진 자료를 이미 골라 둔 경우(레거시 끔, 닫은 책 등): 고르는 창 맨 위에 따로 보여 준다 ──
+// ── 하나만 고르는 창은 이미 골라 둔 것을 맨 위 '현재 선택'에 둔다. 목록에서 빠진 자료(레거시 끔, 닫은 책 등)면 그 까닭도 적는다 ──
 //   고르는 목록에 있으면 null, 없으면 머리말 글자. cats = 찾아볼 분류
 function _closedNote(cats, id) {
   if (!id || typeof PF2eData === 'undefined' || !PF2eData.closed) return null;
@@ -782,40 +782,41 @@ function _closedNote(cats, id) {
   }
   return null;
 }
-const _PIN_REST = '고를 수 있는 항목';
+const _PIN_NOW = '현재 선택', _PIN_REST = '고를 수 있는 항목';
 function _pinHeader(text) { return `<div class="opt-section-header">${text}</div>`; }
-// 지금 연 창의 칸에 골라 둔 것이 목록 밖이면 { item, note }
-function _closedPick(type) {
+// 지금 연 창의 칸에 골라 둔 것: { item, note }. closed = 목록에 없는 자료라 필터와 상관없이 보여 준다
+function _currentPick(type) {
   const S = { class: ['classes', state.selectedClass], ancestry: ['ancestries', state.selectedAncestry], background: ['backgrounds', state.selectedBackground], heritage: ['heritages', state.selectedHeritage] }[type];
-  if (S) { const note = S[1] && _closedNote(S[0], S[1].id); return note ? { item: S[1], note } : null; }
+  const pick = (cat, item) => { if (!item) return null; const note = _closedNote(cat, item.id); return { item, note: note || _PIN_NOW, closed: !!note }; };
+  if (S) return pick(S[0], S[1]);
   if (type !== 'feat' || growthPendingKey === null || growthPendingLevel === null) return null;
   const plan = state.plannedFeats?.[growthPendingLevel]?.[growthPendingKey], cur = state.growth?.[growthPendingLevel]?.[growthPendingKey] || plan?.id || plan?.name;
-  const item = cur ? getFeat(featSlug(cur)) : null, note = item && _closedNote('feats', item.id);
-  return note ? { item, note } : null;
+  return pick('feats', cur ? getFeat(featSlug(cur)) : null);
 }
 
 function openDeityPicker() {
   const _deities = _allDeities();
   if (!_deities.length) return;
   // 검색 활성화(478개 — 이름으로 찾기)
-  const _pinNote = _closedNote('deities', state.deity), _pinned = _pinNote ? _getDeity(state.deity) : null;
+  const _pinned = state.deity ? _getDeity(state.deity) : null, _pinNote = _closedNote('deities', state.deity) || _PIN_NOW;
   const _deityRow = d =>
-    `<div class="opt-row" data-id="${d.id}" data-s="${((d.name_ko||'')+' '+(d.name_en||'')+' '+(d.domains_ko||[]).join(' ')).toLowerCase()}" onclick="previewDeity('${d.id}',this)" style="padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--border);">
+    `<div class="opt-row" data-id="${d.id}" data-s="${((d.name_ko||'')+' '+(d.name_en||'')+' '+(d.domains_ko||[]).join(' ')).toLowerCase()}" onclick="previewDeity('${d.id}',this)">
       ${typeof iconImg==='function'&&iconImg('deity',d)?`<div class="opt-row-icon" style="background:none;">${iconImg('deity',d)}</div>`:''}
-      <span class="opt-row-name" style="flex:1;">${d.name_ko} <span style="color:var(--text2);font-size:11px;">${d.name_en}</span></span>
-      <span style="font-size:10px;color:var(--text2);">${weaponRefHtml(d.weapon)} / ${(d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join(', ')}</span>
+      <span class="opt-row-name" style="flex:1;">${rarName('deity', d, d.name_ko)}</span>
+      <span class="choice-tag">${weaponRefHtml(d.weapon)} / ${(d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join(', ')}</span>
     </div>`;
-  const items = (_pinned ? _pinHeader(_pinNote) + _deityRow(_pinned) + _pinHeader(_PIN_REST) : '') + _deities.map(_deityRow).join('');
+  const items = (_pinned ? _pinHeader(_pinNote) + _deityRow(_pinned) + _pinHeader(_PIN_REST) : '') + _deities.filter(d => !_pinned || d.id !== _pinned.id).map(_deityRow).join('');
   document.getElementById('modal-overlay').classList.remove('hidden');
   document.getElementById('modal-title').textContent = `신격 선택 (${_deities.length})`;
   const fbar = document.getElementById('modal-filterbar'); if(fbar) fbar.innerHTML='';
   const searchEl = document.getElementById('modal-search');
-  if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름과 영역으로 검색'; }
+  if(searchEl) searchEl.value='';
   document.getElementById('modal-options').innerHTML = items;
   document.getElementById('modal-detail').innerHTML = '<div class="modal-detail-empty">신격을 선택하면 상세 정보가 표시됩니다.</div>';
   _pickerFooter(confirmDeity);
   modalType = 'deity-pick';
   _pendingDeityId = null;
+  PickerTools.open('deity', _filterDeityRows); _filterDeityRows();
   // 이미 고른 신격이 있으면 그 행을 하이라이트 + 미리보기(클래스·배경·타 선택 피커와 동일). 데스크톱은 상세, 모바일은 아코디언.
   if (state.deity) {
     const row = document.querySelector(`#modal-options .opt-row[data-id="${state.deity}"]`);
@@ -825,17 +826,20 @@ function openDeityPicker() {
 
 var _pendingDeityId = null;
 
-function _filterDeityRows(q) {
-  q = (q||'').trim().toLowerCase();
-  document.querySelectorAll('#modal-options .opt-section-header').forEach(h => { h.style.display = q ? 'none' : ''; });
-  document.querySelectorAll('#modal-options .opt-row').forEach(r => {
-    const hit = !q || (r.getAttribute('data-s')||'').includes(q);
-    r.style.display = hit ? '' : 'none';
-    if (!hit && r.dataset.id === _pendingDeityId) {
-      _pendingDeityId = null;
-      _clearPickerPreview();
-    }
-  });
+function _filterDeityRows() {
+  const box = document.getElementById('modal-options'), q = PickerTools.query(), all = _allDeities(), pin = state.deity && _getDeity(state.deity) ? state.deity : null, closed = !!pin && !!_closedNote('deities', pin);
+  const rows = new Map([...box.querySelectorAll('.opt-row')].map(r => [r.dataset.id, r]));
+  const found = PickerTools.run(all.filter(d => PickerTools.match(d, q))).map(d => d.id), keys = found.filter(k => k !== pin);
+  const heads = box.querySelectorAll('.opt-section-header'), showPin = !!pin && (closed ? PickerTools.match(_getDeity(pin), q) : found.includes(pin));
+  heads.forEach((h, i) => { h.style.display = showPin && (!i || keys.length) ? '' : 'none'; });
+  if (pin) rows.get(pin).style.display = showPin ? '' : 'none';
+  PickerTools.arrange(box, k => rows.get(k), keys, all.map(d => d.id).filter(k => k !== pin));
+  _pickerEmpty(box, !keys.length && !showPin);
+  if (_pendingDeityId && !keys.includes(_pendingDeityId) && !(showPin && pin === _pendingDeityId)) { _pendingDeityId = null; _clearPickerPreview(); }
+}
+function _pickerEmpty(box, on) {
+  box.querySelector('.picker-empty')?.remove();
+  if (on) box.insertAdjacentHTML('beforeend', '<div class="picker-empty" style="color:var(--text2);text-align:center;padding:20px;">결과 없음</div>');
 }
 
 function previewDeity(id, row) {
@@ -954,6 +958,12 @@ function _classSubclassLabel(cls) {
   return s ? (s.subclass_type || '서브클래스') : null;
 }
 
+// 서브클래스의 그림: 원본 특성(혈통, 학파, 뮤즈, 교리 등)에 있는 그림. iconImg에 넘길 [분류, 항목]
+function subclassIcon(s) {
+  const d = PF2eData.ref('feats', PFDoc.subclassSlug(s.id, s.class_id));
+  return d && ['feat', { id: s.id, name_en: s.name_en, img: d.img, _doc: d }];
+}
+
 // 서브클래스(정체성) 독립 피커 — 성장플랜 정체성 슬롯에서 사용(클래스 모달 밖). 전 클래스 공용(라벨=subclass_type).
 //   구 명칭 openDoctrinePicker 유지(클레릭 교리 필드 호환). 클레릭 교리·위저드 학파·주술사 혈통… 동일 경로.
 function openDoctrinePicker() {
@@ -963,11 +973,10 @@ function openDoctrinePicker() {
   if (!subs.length) return;
   const label = (subs[0] && subs[0].subclass_type) || '서브클래스';
   const cur = state.selectedSubclass && state.selectedSubclass.id, note = _closedNote('feats', cur);
-  if (note) subs.sort((a, b) => (b.id === cur) - (a.id === cur));   // 목록 밖의 것은 맨 위로
   _openChoicePicker({
     title: `${label} 선택`, modalType: 'doctrine-pick', source: null,
     hint: '선택하면 혜택 설명이 표시됩니다.',
-    options: subs.map(s => ({ id: s.id, name: s.name_ko, nameEn: s.name_en || '', desc: s.desc || '', pin: s.id === cur ? note : null })),
+    options: subs.map(s => ({ id: s.id, name: s.name_ko, nameEn: s.name_en || '', desc: s.desc || '', icon: subclassIcon(s), pin: s.id === cur ? note : null })),
     current: cur,
     onSelect: (id) => pickDoctrine(id),
   });
@@ -1090,17 +1099,19 @@ function _openChoicePicker(cfg) {
   document.getElementById('modal-title').textContent = cfg.title;
   const val = x => (typeof x === 'function' ? x() : x);
   cfg.options.forEach(o => { o.nameEn = val(o.nameEn) || ''; });
-  cfg.search = cfg.search != null ? cfg.search : cfg.options.length > 10;   // 긴 목록은 검색 칸을 연다
-  const searchEl = document.getElementById('modal-search'); if (searchEl) { searchEl.style.display = cfg.search ? '' : 'none'; searchEl.value = ''; }
+  // 이미 고른 것을 맨 위로. pin이 이미 적혀 있으면 목록에 없는 자료다(closed)
+  const cur = cfg.current == null || cfg.current === '' ? null : cfg.options.find(o => o.id === cfg.current);
+  if (cur) { cur.closed = !!cur.pin; cur.pin = cur.pin || _PIN_NOW; cfg.options = [cur].concat(cfg.options.filter(o => o !== cur)); }
+  const searchEl = document.getElementById('modal-search'); if (searchEl) searchEl.value = '';
   const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
   const confirmBtn = ov.querySelector('#modal-overlay .btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
   modalType = cfg.modalType || 'choice-pick';
   const rows = cfg.options.map((o, i) => {
     const sel = cfg.current === o.id;
     return `${o.pin ? _pinHeader(o.pin) : i && cfg.options[i - 1].pin ? _pinHeader(_PIN_REST) : ''}<div class="opt-row choice-row${sel ? ' selected' : ''}" data-i="${i}" onclick="${cfg.direct ? `_confirmChoice(${i})` : `_previewChoice(${i}, this)`}">
-      <span class="opt-row-name">${o.name}${o.nameEn ? ` <span class="choice-en">${o.nameEn}</span>` : ''}</span>
+      <div class="opt-row-icon">${o.icon && iconImg(...o.icon) || '<pf-icon name=choice></pf-icon>'}</div>
+      <span class="opt-row-name">${o.icon ? rarName(...o.icon, o.name) : o.name}</span>
       ${o.tag ? `<span class="choice-tag">${o.tag}</span>` : ''}
-      ${sel ? '<span class="choice-cur">현재</span>' : ''}
     </div>`;
   }).join('');
   document.getElementById('modal-options').innerHTML = rows;
@@ -1114,6 +1125,7 @@ function _openChoicePicker(cfg) {
       if (cfg.pendingIndex !== null) _confirmChoice(cfg.pendingIndex);
     });
   }
+  PickerTools.open('choice', _filterChoiceRows); _filterChoiceRows();
   // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
   if (window.innerWidth > 900) {
     const idx = cfg.options.findIndex(o => o.id === cfg.current);
@@ -1123,17 +1135,16 @@ function _openChoicePicker(cfg) {
 // 고르는 창의 검색: 이름(한글·영어)에 글자가 든 줄만 남긴다.
 function _filterChoiceRows() {
   const cfg = _choiceCfg; if (!cfg) return;
-  const q = ((document.getElementById('modal-search') || {}).value || '').trim().toLowerCase();
-  document.querySelectorAll('#modal-options .opt-section-header').forEach(h => { h.style.display = q ? 'none' : ''; });
-  document.querySelectorAll('#modal-options .choice-row').forEach(row => {
-    const o = cfg.options[+row.getAttribute('data-i')];
-    const hit = !q || (String(o.name) + ' ' + String(o.nameEn || '')).toLowerCase().indexOf(q) !== -1;
-    row.style.display = hit ? '' : 'none';
-    if (!hit && cfg.pendingIndex === Number(row.dataset.i)) {
-      cfg.pendingIndex = null;
-      _clearPickerPreview();
-    }
-  });
+  const box = document.getElementById('modal-options'), q = PickerTools.query();
+  const rows = [...box.querySelectorAll('.choice-row')].sort((a, b) => a.dataset.i - b.dataset.i), idx = new Map(cfg.options.map((o, i) => [o, i]));
+  const pin = cfg.options.findIndex(o => o.pin), rest = cfg.options.filter(o => !o.pin);
+  const found = PickerTools.run(cfg.options.filter(o => !o.closed && PickerTools.match(o, q))).map(o => idx.get(o)), keys = found.filter(i => i !== pin);
+  const showPin = pin >= 0 && (cfg.options[pin].closed ? PickerTools.match(cfg.options[pin], q) : found.includes(pin));
+  box.querySelectorAll('.opt-section-header').forEach((h, i) => { h.style.display = showPin && (!i || keys.length) ? '' : 'none'; });
+  if (pin >= 0) rows[pin].style.display = showPin ? '' : 'none';
+  PickerTools.arrange(box, i => rows[i], keys, rest.map(o => idx.get(o)));
+  _pickerEmpty(box, !keys.length && !showPin);
+  if (cfg.pendingIndex != null && !keys.includes(cfg.pendingIndex) && !(showPin && pin === cfg.pendingIndex)) { cfg.pendingIndex = null; _clearPickerPreview(); }
 }
 function _previewChoice(i, row) {
   const cfg = _choiceCfg; if (!cfg) return;
@@ -1143,6 +1154,14 @@ function _previewChoice(i, row) {
   row?.classList.add('selected');
   _pickerReady(true);
   document.getElementById('modal-search')?.blur();
+  if (o.show) {   // 자료마다 있는 상세 표시를 그대로 쓴다(재주, 주문)
+    const box = document.getElementById('modal-detail'); o.show(); box.scrollTop = 0;
+    if (window.innerWidth > 900) return;
+    document.querySelectorAll('#modal-options .opt-row-detail').forEach(d => d.remove());
+    document.querySelectorAll('#modal-options .opt-row.expanded').forEach(r => r.classList.remove('expanded'));
+    const det = document.createElement('div'); det.className = 'opt-row-detail open'; det.append(...box.childNodes); row.classList.add('expanded'); row.after(det);
+    return;
+  }
   const src = cfg.source ? `<div class="choice-src">${cfg.source}</div>` : '';
   if (typeof o.desc === 'function') { try { o.desc = o.desc() || ''; } catch (e) { o.desc = ''; } }
   const detailHtml = `
@@ -1189,7 +1208,49 @@ function getDivineFontSlots() {
   return lv >= 15 ? 6 : lv >= 5 ? 5 : 4;
 }
 
+// 아직 오르지 않은 레벨의 능력치 증강과 기술 증가는 plannedFeats에 계획으로만 두고, 그 레벨이 되면 실제 선택으로 옮긴다.
+//   레벨을 다시 내리면(demote) 계획으로 되돌려 현재 수치에 섞이지 않게 한다.
+function syncLevelPlan(demote) {
+  const now = getLevel(), plans = state.plannedFeats ||= {};
+  for (let lv = 2; lv <= 20; lv++) {
+    const key = 'lv' + lv, plan = plans[lv];
+    if (lv <= now) {
+      if (!plan) continue;
+      if (plan.skillIncrease) {
+        const g = state.growth[lv] ||= {};
+        if (!g.skillIncrease) g.skillIncrease = plan.skillIncrease;
+        delete plan.skillIncrease;
+      }
+      if (plan.boosts) {
+        if (state.boosts[key] && !state.boosts[key].filter(Boolean).length) state.boosts[key] = plan.boosts;
+        delete plan.boosts;
+      }
+    } else if (demote) {
+      const inc = state.growth[lv]?.skillIncrease, up = (state.boosts[key] || []).filter(Boolean);
+      if (inc) { (plans[lv] ||= {}).skillIncrease = inc; delete state.growth[lv].skillIncrease; }
+      if (up.length) { (plans[lv] ||= {}).boosts = up; state.boosts[key] = []; }
+    }
+  }
+}
+// lv 레벨이 되었을 때의 기술 등급과 능력치. 지금 값에 그 사이의 계획을 차례로 더한다.
+function plannedSkillRank(id, lv) {
+  let rank = getSkillRank(id);
+  for (let l = getLevel() + 1; l <= lv; l++)
+    if (state.plannedFeats?.[l]?.skillIncrease === id && rank >= 2 && rank < skillIncreaseRankCap(l)) rank += 2;
+  return rank;
+}
+function plannedMod(attr, lv) {
+  let { mod, partial } = calcMod(attr);
+  for (let l = getLevel() + 1; l <= lv; l++) {
+    if (!state.plannedFeats?.[l]?.boosts?.includes(attr)) continue;
+    if (mod >= 4 && !partial) partial = true;
+    else { mod++; partial = false; }
+  }
+  return { mod, partial };
+}
+
 function onLevelChange() {
+  syncLevelPlan(true);
   applyClassFeatures();
   if (typeof syncGrowthSpellsToState === 'function') syncGrowthSpellsToState();
   if (typeof syncFamiliarSpellsToState === 'function') syncFamiliarSpellsToState();
@@ -1318,7 +1379,7 @@ function _growthGrantChildHtml(child, gm, depth) {
   const badge = isSpell ? '부여 주문' : '부여 재주';
   const kids = depth < 4 ? (gm.childrenOf[child.slug] || []) : [];
   const kidsHtml = kids.length ? `<div class="gcf-grants">${kids.map(c => _growthGrantChildHtml(c, gm, depth + 1)).join('')}</div>` : '';
-  return `<div class="gcf-grant"><span class="gcf-gic">${ic}</span><span class="gcf-gname">${nm}</span><span class="gcf-gbadge">${badge}</span></div>${kidsHtml}`;
+  return `<div class="gcf-grant"><span class="gcf-gic">${ic}</span><span class="gcf-gname">${rarName(isSpell ? 'spell' : 'feat', dataObj, nm)}</span><span class="gcf-gbadge">${badge}</span></div>${kidsHtml}`;
 }
 
 // 서브클래스 변형 특성 해소(데이터 기반): 특성 desc가 `@link[feats.<슬러그>-<변형>]` 목록이면
@@ -1382,7 +1443,7 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
   return `<div class="growth-slot filled gcf-box">
     <div class="gcf-main${hasBody ? ' gcf-clickable' : ''}"${hasBody ? ' onclick="_toggleGcfInline(this)"' : ''}>
       <span class="gcf-fic">${ic}</span>
-      <span class="gcf-fname">${nameKo} <span class="gcf-fen">${nameEn}</span>${(typeof featCostGlyph==='function')?featCostGlyph(featData, slug):''}</span>${badge}${_needBadge}
+      <span class="gcf-fname">${rarName('feat', featData, nameKo)} <span class="gcf-fen">${nameEn}</span>${(typeof featCostGlyph==='function')?featCostGlyph(featData, slug):''}</span>${badge}${_needBadge}
       ${hasBody ? '<span class="gcf-chev">▾</span>' : ''}
     </div>
     ${hasBody ? `<div class="gcf-body">${_traitsHtml}${kidsHtml}${descHtml}</div>` : ''}
@@ -1487,7 +1548,7 @@ function openFeatureChoicePicker(slug) {
   _openChoicePicker({
     title: /선택$/.test(d.ch.label || '') ? d.ch.label : (d.ch.label || '') + ' 선택', modalType: 'choice-pick',
     options: d.ch.options.map(o => ({ id: o.option_id, name: o.option_name || o.name || o.option_id,
-      nameEn: (fdOf(o.option_id) || {}).name_en || '', desc: () => { const x = fdOf(o.option_id); return x ? _choiceDescHtml(x.desc || x.summary || '') : (o.desc || ''); } })),
+      nameEn: (fdOf(o.option_id) || {}).name_en || '', icon: fdOf(o.option_id) && ['feat', fdOf(o.option_id)], desc: () => { const x = fdOf(o.option_id); return x ? _choiceDescHtml(x.desc || x.summary || '') : (o.desc || ''); } })),
     current: (state.classFeatureChoices && state.classFeatureChoices[slug]) || null,
     onSelect: id => { closeModal(); _onGrowthFeatureChoice(slug, id); },
   });
@@ -1730,6 +1791,11 @@ function _coreOptionDoc(o) {
   } catch (e) {}
   return null;
 }
+// 선택지가 가리키는 항목의 그림: iconImg에 넘길 [분류, 항목]
+function _coreOptionIcon(o) {
+  const d = _coreOptionDoc(o); if (!d) return null;
+  return [{ feat: 'feat', spell: 'spell', deity: 'deity', heritage: 'heritage', action: 'action' }[d.type] || 'equipment', { id: o.slug || d.slug || d.id, name_en: d.name_en, name_ko: d.name_ko, img: d.img, _doc: d }];
+}
 // 선택지 하나의 설명(없으면 ''): 가리키는 항목의 본문, 영역이면 영역 설명과 영역 주문.
 function _coreOptionDesc(o) {
   const d = _coreOptionDoc(o);
@@ -1747,7 +1813,7 @@ function _coreClosedPin(c, opts) {
   if (c.value == null || !c.valueSlug || (opts && opts.some(o => JSON.stringify(o.value) === JSON.stringify(c.value)))) return null;
   const pin = _closedNote(['feats', 'spells', 'deities', 'heritages', 'actions', 'equipment'], c.valueSlug); if (!pin) return null;
   const o = { value: c.value, slug: c.valueSlug }, d = _coreOptionDoc(o), name = _subclassNameBySlug(c.valueSlug) || (d && d.name_ko) || c.valueLabel || c.valueSlug;
-  return { id: 'pin', pin, name, nameEn: (d && d.name_en) || '', desc: () => _coreOptionDesc(o) };
+  return { id: 'pin', pin, name, nameEn: (d && d.name_en) || '', icon: _coreOptionIcon(o), desc: () => _coreOptionDesc(o) };
 }
 function openCoreChoicePicker(index) {
   let S = null; try { S = PFBridge.current(); } catch (e) { S = null; }
@@ -1765,7 +1831,7 @@ function openCoreChoicePicker(index) {
     title, modalType: 'choice-pick', hint: prompt, direct: !hasDesc,   // 설명이 없는 목록(기술·무기 군 등)은 누르면 바로 고른다
     options: (pinned ? [pinned] : []).concat(opts.map((o, i) => ({ id: i, name: _subclassNameBySlug(o.slug) || o.label, tag: (lvs.size > 1 && o.level) ? o.level + '레벨' : '',
       nameEn: () => { const d = _coreOptionDoc(o); if (d) return d.name && d.name !== o.label ? d.name : ''; const dm = (typeof DOMAIN_DB !== 'undefined' && typeof o.value === 'string') ? DOMAIN_DB[o.value] : null; return (dm && dm.name_en) || ''; },
-      desc: () => _coreOptionDesc(o) }))),
+      icon: _coreOptionIcon(o), desc: () => _coreOptionDesc(o) }))),
     current: pinned ? 'pin' : cur == null ? null : opts.findIndex(o => JSON.stringify(o.value) === cur),
     onSelect: i => { closeModal(); if (i !== 'pin') _onCoreChoice(index, String(i)); },
   });
@@ -1773,6 +1839,7 @@ function openCoreChoicePicker(index) {
 // 글로 적는 선택(지식 이름 등): 같은 창에서 적고 확정한다.
 function _openTextChoice(cfg) {
   _openChoicePicker({ title: cfg.title, modalType: 'choice-pick', hint: cfg.hint, options: [], current: null, onSelect: cfg.onSelect });
+  PickerTools.close(); document.getElementById('modal-search').style.display = 'none';
   const box = document.getElementById('modal-options');
   const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   if (box) box.innerHTML = `<div class="choice-text"><div class="choice-text-label">${esc(cfg.hint || '')}</div>
@@ -1850,9 +1917,7 @@ function renderGrowthPlan() {
     {
       let _gears = '';
       if (plan.boosts) {
-        const _bk = lv === 1 ? 'lv1' : `lv${lv}`;
-        const _bc = (state.boosts[_bk] || []).filter(Boolean).length;
-        _gears += PFUI.counter(Math.max(0, plan.boosts - _bc), '능력치 증강', 'Set Abilities', `openBoostModal(${lv})`, _bc >= plan.boosts);
+        _gears += growthBoostGear(lv, plan.boosts);
       }
       if (lv === 1) {
         const _nSk = state.trainableSkillSlots || 0;
@@ -1875,7 +1940,7 @@ function renderGrowthPlan() {
         }
       }
       if (plan.skillIncrease) {
-        _gears += PFUI.counter('▲', '기술 증가', 'Skill Increase', `growthPickSkillIncrease(${lv})`, !!g.skillIncrease);
+        _gears += growthSkillGear(lv);
       }
       if (_gears) html += `<div class="growth-gear-row">${_gears}</div>`;
     }
@@ -1952,7 +2017,7 @@ function renderGrowthPlan() {
         // 신격 (클레릭·챔피언, 또는 신격 사용 효과 보유 빌드)
         if (_showDeity) {
           html += _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격 Deity', _d ? (_d.name_ko || _d.name_en) : '', false,
-            "openDeityPicker()", state.deity ? "clearDeity()" : null);
+            "openDeityPicker()", state.deity ? "clearDeity()" : null, rarClass('deity', _d));
         }
         // 신성 원천 (클레릭 전용)
         if (_cls.deity_skill) {
@@ -1970,7 +2035,7 @@ function renderGrowthPlan() {
           if (_scLabel) {
             const _csub = (state.selectedSubclass && state.selectedSubclass.class_id === _cls.id) ? state.selectedSubclass : null;
             html += _growthFieldHTML('<pf-icon name=crown></pf-icon>', _scLabel, _csub ? (_csub.name_ko || _csub.name_en) : '', false,
-              "openDoctrinePicker()", _csub ? "clearDoctrine()" : null);
+              "openDoctrinePicker()", _csub ? "clearDoctrine()" : null, rarClass('feat', _csub));
             // 서브클래스 하위선택(소서러 혈통 표본: 드라코닉 용 종류·원소·지니) — 선택한 혈통이 표본 보유 시 표본 선택을 이어서 노출.
             if (_csub && typeof BLOODLINE_DB !== 'undefined') {
               const _bl = BLOODLINE_DB[_csub.id];
@@ -2046,7 +2111,8 @@ function growthSlotHTML(lv, key, icon, label, value, onclickStr) {
 
 function growthSlotWithClearHTML(key, icon, label, value, onclickStr, clearAction) {
   const clearBtn = PFUI.clearButton(clearAction);
-  return PFUI.slot({ value, onclick: onclickStr, icon, label, trailing: clearBtn });
+  const scope = key.replace('-sel', ''), it = state['selected' + scope[0].toUpperCase() + scope.slice(1)];
+  return PFUI.slot({ value, onclick: onclickStr, icon, label, trailing: clearBtn, rar: rarClass(scope, it) });
 }
 
 // 신격이 부여하는 기술(클레릭 신격 기술)의 한글명 — 신격이 결정(선택 아님).
@@ -2092,10 +2158,20 @@ function openDeitySkillInfo() {
 // Pathbuilder식 선택박스(신격/신성원천/교리/성별화) — 유산·재주 슬롯과 동일 골격 공유(원칙#1:
 //   레이블을 박스 안(growth-slot-label)에 넣고 마진도 통일 → 헤더가 박스 밖에 뜨거나 아래 슬롯과 붙던 문제 해소).
 //   warn=선행조건 불일치는 재주 슬롯과 동일하게 값 아래 주황 주석으로 표시.
-function _growthFieldHTML(icon, label, value, warn, onclickStr, clearAction) {
+function _growthFieldHTML(icon, label, value, warn, onclickStr, clearAction, rar) {
   const clr = PFUI.clearButton(clearAction);
   const warnNote = warn ? '<div style="color:#ff9800;font-size:10px;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행조건 불일치</div>' : '';
-  return PFUI.slot({ value, onclick: onclickStr, icon, label, bodyExtra: warnNote, trailing: clr });
+  return PFUI.slot({ value, onclick: onclickStr, icon, label, bodyExtra: warnNote, trailing: clr, rar });
+}
+
+// 능력치 증강과 기술 증가 버튼. 지난 레벨과 앞으로의 계획이 같은 모양을 쓴다.
+function growthBoostGear(lv, total) {
+  const n = _boostArr('lv' + lv).filter(Boolean).length;
+  return PFUI.counter(Math.max(0, total - n), '능력치 증강', 'Set Abilities', `openBoostModal(${lv})`, n >= total);
+}
+function growthSkillGear(lv) {
+  const at = (lv > getLevel() ? state.plannedFeats : state.growth)?.[lv];
+  return PFUI.counter('▲', '기술 증가', 'Skill Increase', `growthPickSkillIncrease(${lv})`, !!at?.skillIncrease);
 }
 
 function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
@@ -2131,7 +2207,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   // 채워진 재주의 행동 비용 글리프(돌진=2행동 등) — 이름 옆에. 데이터 파생(featCostGlyph).
   const _costGlyph = (value && typeof featCostGlyph === 'function')
     ? featCostGlyph(_fd, (_fd && _fd.id) || (typeof featSlug === 'function' ? featSlug(value) : null)) : '';
-  return PFUI.slot({ value, onclick: clickAction, icon: circleIco, label, bodyExtra: prereqWarn + loreWarn, trailing, valueGlyph: _costGlyph });
+  return PFUI.slot({ value, onclick: clickAction, icon: circleIco, label, bodyExtra: prereqWarn + loreWarn, trailing, valueGlyph: _costGlyph, rar: value ? rarClass('feat', _fd) : '' });
 }
 
 // Growth Plan: pick a feat via the existing modal system
@@ -2239,6 +2315,12 @@ function growthSkillTrainingChanged(slotIndex, value) {
 }
 
 function growthSkillIncreaseChanged(lv, value) {
+  if (lv > getLevel()) {
+    const plan = (state.plannedFeats ||= {})[lv] ||= {};
+    if (value) plan.skillIncrease = value; else delete plan.skillIncrease;
+    renderGrowthPlan(); save();
+    return;
+  }
   if (!state.growth[lv]) state.growth[lv] = {};
   state.growth[lv].skillIncrease = value || null;
   recalcAll();   // 값기반 -2 revert 제거 — applyGrowthSkills가 prevRank로 정확 복원.
@@ -2371,10 +2453,10 @@ function _skillTemlHtml(rank) {
   return ['t', 'e', 'm', 'l'].map(c => `<span class="teml ${c} ${map[rank] === c ? 'on' : ''}">${c.toUpperCase()}</span>`).join('');
 }
 // 기술 계산 구성요소(능력치 수정치·숙련 보너스·장비·합계) — recalcSkill과 동일 식(getMod+rankBonus) 재사용
-function _skillRowParts(sk) {
-  const rank = (typeof getSkillRank === 'function') ? getSkillRank(sk.id) : 0;
-  const lv = (typeof getLevel === 'function') ? getLevel() : 1;
-  const attrMod = (typeof getMod === 'function') ? getMod(sk.attr) : 0;
+function _skillRowParts(sk, atLv) {
+  const lv = Math.max(getLevel(), atLv || 1);   // 앞으로 오를 레벨을 고르는 창은 그 레벨의 값으로 보여 준다
+  const rank = plannedSkillRank(sk.id, lv);
+  const attrMod = plannedMod(sk.attr, lv).mod;
   const prof = (typeof rankBonus === 'function') ? rankBonus(rank, lv) : 0;
   const item = 0;   // 기술 장비 보너스는 현재 모델에서 별도 추적 안 함
   return { rank, attrMod, prof, item, total: attrMod + prof + item };
@@ -2384,8 +2466,9 @@ function _skillRowParts(sk) {
 //   전체 기술을 다 보여주되, 이 레벨에서 못 올리는 기술(미숙련이거나 레벨 관문 초과)은 목록에서 빼지 않고 딤(.disabled)한다.
 //   레벨 관문 강제는 계산(applyGrowthSkills)이 담당(원칙#1: skillIncreaseRankCap 공용). 여긴 표시·클릭 게이팅.
 function growthPickSkillIncrease(lv) {
-  if (!state.growth[lv]) state.growth[lv] = {};
-  const current = state.growth[lv].skillIncrease || null;
+  const future = lv > getLevel();
+  if (!future && !state.growth[lv]) state.growth[lv] = {};
+  const current = (future ? state.plannedFeats?.[lv] : state.growth[lv])?.skillIncrease || null;
   const cap = (typeof skillIncreaseRankCap === 'function') ? skillIncreaseRankCap(lv) : 8;
 
   document.getElementById('modal-overlay').classList.remove('hidden');
@@ -2402,11 +2485,11 @@ function growthPickSkillIncrease(lv) {
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
-  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나, 달인은 7레벨, 전설은 15레벨 이상부터.</span></div>`;
+  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나, 달인은 7레벨, 전설은 15레벨 이상부터.${future ? `<br>${lv}레벨이 되면 적용됩니다. 지금 수치는 바뀌지 않습니다.` : ''}</span></div>`;
 
   SKILLS.forEach(sk => {
-    const p = _skillRowParts(sk);
-    const cur = (typeof getSkillRank === 'function') ? getSkillRank(sk.id) : 0;
+    const p = _skillRowParts(sk, lv);
+    const cur = p.rank;
     const isCurrent = sk.id === current;
     const eligible = cur >= 2 && cur < cap;       // 트레인드~관문 미만이면 올릴 수 있음
     const clickable = isCurrent || eligible;      // 현재 선택은 결과값이 관문에 닿아도 해제 가능하도록 항상 허용
@@ -3227,7 +3310,7 @@ function _renderMemorizeSlots() {
       color:${isActive ? '#000' : 'var(--text1)'};
       border:1px solid ${isActive ? 'var(--accent)' : (isCurr ? 'var(--gold)' : 'var(--border)')};${isCurr && !isActive ? 'border-left-width:3px;' : ''}">
       <span style="font-size:10px;min-width:18px;color:${isActive?'#000':'var(--text2)'};">${i+1}.</span>
-      <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+spellDisplay(name)) : `<span style="opacity:0.4;">${isCurr ? '교육과정 전용' : '빈 슬롯'}</span>`}</span>
+      <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+rarName('spell',getSpell(name),spellDisplay(name))) : `<span style="opacity:0.4;">${isCurr ? '교육과정 전용' : '빈 슬롯'}</span>`}</span>
       ${name ? `<span onclick="event.stopPropagation();_memorizeClearSlot(0,${i})" style="color:${isActive?'#000':'var(--red)'};font-size:12px;padding:0 2px;cursor:pointer;">×</span>` : ''}
     </div>`;
   }
@@ -3249,7 +3332,7 @@ function _renderMemorizeSlots() {
         color:${isActive ? '#000' : 'var(--text1)'};
         border:1px solid ${isActive ? 'var(--accent)' : (isCurr ? 'var(--gold)' : 'var(--border)')};${isCurr && !isActive ? 'border-left-width:3px;' : ''}">
         <span style="font-size:10px;min-width:18px;color:${isActive?'#000':'var(--text2)'};">${i+1}.</span>
-        <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+spellDisplay(name)) : `<span style="opacity:0.4;">${isCurr ? '교육과정 전용' : '빈 슬롯'}</span>`}</span>
+        <span style="flex:1;display:inline-flex;align-items:center;min-width:0;">${name ? ((typeof iconImg==='function'?iconImg('spell',getSpell(name)):'')+rarName('spell',getSpell(name),spellDisplay(name))) : `<span style="opacity:0.4;">${isCurr ? '교육과정 전용' : '빈 슬롯'}</span>`}</span>
         ${name ? `<span onclick="event.stopPropagation();_memorizeClearSlot(${r},${i})" style="color:${isActive?'#000':'var(--red)'};font-size:12px;padding:0 2px;cursor:pointer;">×</span>` : ''}
       </div>`;
     }
@@ -3336,7 +3419,7 @@ function _renderMemorizeDetail() {
     const ic = (typeof iconImg === 'function') ? iconImg('spell', spellData || {name}) : '';
     wrap.innerHTML = `
       <div class="mem-spell-row">
-        <span class="mem-spell-name">${ic}${spellDisplay(name)}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
+        <span class="mem-spell-name">${ic}${rarName('spell', spellData, spellDisplay(name))}${actions ? ' <span class="spell-actions-inline">'+actions+'</span>' : ''}</span>
         ${note ? `<span class="mem-spell-note">${note}</span>` : ''}
         <button class="mem-prep-btn">준비</button>
         <span class="ls-chevron">▾</span>
@@ -3483,7 +3566,7 @@ function openModal(type, ctx) {
   modalSelected = null;
 
   // 증강 모달은 별도 처리
-  if (type === 'boost') { openBoostModal(ctx && ctx.level); return; }
+  if (type === 'boost') { PickerTools.close(); openBoostModal(ctx && ctx.level); return; }
 
   // ── FVTT 카탈로그 로딩 게이트 ──
   // 관련 어댑터가 준비 안 됐으면 빈 목록 대신 "로딩 중"을 보여주고 상호작용을 막은 뒤,
@@ -3515,15 +3598,12 @@ function openModal(type, ctx) {
   };
   document.getElementById('modal-title').textContent = titles[type]||type;
 
-  // 검색창 표시 여부
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = ['class','ancestry','background'].includes(type) ? 'none' : '';
-
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   if (type==='feat') buildFeatFilters(ctx);
   else if (type==='spell') buildSpellFilters();
   else if (type==='weapon' || type==='equip-weapon') buildWeaponFilters();
+  PickerTools.open(_equipTypes.includes(type) ? 'gear' : type === 'subclass' ? 'choice' : type, () => renderOptions(getOptionsData(type)));
   // 서브클래스 모달 제목에 클래스/유형 표시
   if (type==='subclass' && state.selectedClass) {
     const subs = SUBCLASS_DB.filter(s => s.class_id === state.selectedClass.id);
@@ -3993,9 +4073,8 @@ function canTakeDedication(f) {
   return true;
 }
 
-function filterFeats() {
+function filterFeats() {   // 검색은 renderOptions가 모든 창에 똑같이 한다
   if (typeof _allFeats !== 'function') return [];
-  const q = document.getElementById('modal-search')?.value.toLowerCase()||'';
   const fromGrowth = !!growthPendingKey;
 
   // 성장 빌더에서 호출 시: growthPendingFeatType + growthPendingLevel 기준
@@ -4043,7 +4122,6 @@ function filterFeats() {
       // 자동 부여(클래스/혈통 특성 등, acquisition='auto')는 선택 불가 재주 — 선택 모달에서 항상 제외.
       // 예: 반응 타격(Reactive Strike)·전설의 전사(Warrior of Legend)는 파이터 선택 시 자동 습득되는 특성.
       if (f.acquisition === 'auto') return false;
-      if (q && !f.name_ko.includes(q) && !(f.name_en||'').toLowerCase().includes(q) && !(f.summary||'').includes(q) && !_oldNameHit(f, q)) return false;
       if (f.feat_level > maxLv) return false;
       // 전제조건 미달이어도 목록에 노출 (선택 시 경고 표시)
       // 이미 배운 재주 중복 방지 (repeatable이면 허용) — 이름 표기 or slug 일치
@@ -4079,8 +4157,7 @@ function filterFeats() {
   return _allFeats().filter(f =>
     f.acquisition !== 'auto' &&  // 자동 부여 특성은 선택 불가 → 목록 제외
     (!cat || (_isClassCat ? _featInClass(f, cat) : f.category===cat)) &&
-    (!lv || f.feat_level<=lv) &&
-    (!q || f.name_ko.includes(q) || (f.name_en||'').toLowerCase().includes(q) || (f.summary||'').includes(q) || _oldNameHit(f, q))
+    (!lv || f.feat_level<=lv)
   );
 }
 
@@ -4096,7 +4173,6 @@ function _featInClass(f, classId) {
 function filterSpells() {
   const _spells = (typeof _allSpells === 'function') ? _allSpells() : [];
   if (!_spells.length) return [];
-  const q = document.getElementById('modal-search')?.value.toLowerCase()||'';
   // 위치: 후원자 전통 사용, 그 외: 클래스 전통
   const pending = typeof _spellSlotPending !== 'undefined' ? _spellSlotPending : null;
   const xcast = !!(pending && pending.xcast);   // 둘째 시전 항목(주문 시전 헌신)의 칸을 채우는 중: 그 헌신의 전통만
@@ -4135,8 +4211,6 @@ function filterSpells() {
     }
     // 집중 주문은 재주/클래스 능력으로만 습득 — 일반 주문 선택에서 제외
     if (slotType !== 'focus' && sp.is_focus) return false;
-    // 검색어
-    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q) && !_oldNameHit(sp, q)) return false;
     return true;
   });
 }
@@ -4148,6 +4222,14 @@ function filterWeapons() {
   return PF2eEquip.legacyList({type:'weapon', search:q}).filter(w => !cat || w.category===cat);
 }
 
+// 선행조건이나 헌신 규칙 때문에 지금은 배울 수 없는 재주인가
+function _cantLearn(f) {
+  try {
+    if ((f.prereq_group_id || f.prerequisites) && !_checkPrereqs(f)) return true;
+    if (typeof canTakeDedication === 'function' && featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)) return true;
+  } catch (e) {}
+  return false;
+}
 function renderOptions(data) {
   modalSelected = null;
   _pickerReady(false);
@@ -4156,8 +4238,13 @@ function renderOptions(data) {
   container.innerHTML = '';
   if (detail) detail.innerHTML = '<div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div>';
 
-  const pin = _closedPick(modalType), showPin = !!pin && _searchFilter([pin.item]).length > 0;
-  if (pin && data) data = data.filter(i => i.id !== pin.item.id);
+  const pin = _currentPick(modalType); let showPin = !!pin && pin.closed && PickerTools.match(pin.item, PickerTools.query());
+  if (pin && pin.closed && data) data = data.filter(i => i.id !== pin.item.id);
+  if (data && PickerTools.kind()) {
+    if (PickerTools.kind() !== 'gear') { const q = PickerTools.query(); if (q) data = data.filter(i => PickerTools.match(i, q)); }
+    data = PickerTools.run(data);
+  }
+  if (pin && !pin.closed && data) { const now = data.find(i => i.id === pin.item.id); if (now) { showPin = true; pin.item = now; data = data.filter(i => i !== now); } }   // 검색과 필터에 맞을 때만 위로
   const header = text => { container.insertAdjacentHTML('beforeend', _pinHeader(text)); };
   if (!data || !data.length) {
     if (showPin) { header(pin.note); container.appendChild(renderItem(pin.item)); return; }
@@ -4167,10 +4254,13 @@ function renderOptions(data) {
 
   // Group by rank/level for spells and feats
   const isSpell = ['spell','info'].includes(modalType) || modalType?.startsWith?.('equip');
-  const isFeat = modalType === 'feat';
   let grouped = null;
 
-  if (modalType === 'heritage') {
+  if (modalType === 'feat') {     // 배울 수 있는 것과 없는 것은 늘 나눈다. 정렬은 저마다 묶음 안에서만 바뀐다.
+    const no = data.filter(_cantLearn), out = new Set(no), can = data.filter(f => !out.has(f));
+    if (no.length || showPin) grouped = { ...(can.length && { '배울 수 있는 재주': can }), ...(no.length && { '배울 수 없는 재주': no }) };
+  } else if (!PickerTools.natural()) {   // 정렬을 바꾸면 묶지 않고 한 줄로
+  } else if (modalType === 'heritage') {
     // ancestry==null = 다재다능(복합) 유산(담피르·아이우바린·네피림 등) → 별도 그룹.
     // 판정은 필터(getOptionsData)와 동일한 신뢰 신호 h.ancestry 사용(effects의 versatile 플래그는 RE 형태가 제각각이라 불안정).
     // 현재 혈통에 종속된 유산을 위로, 다재다능 유산을 아래로.
@@ -4186,23 +4276,6 @@ function renderOptions(data) {
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(item);
     });
-  } else if (isFeat) {
-    // 레벨 구분선(그룹 헤더) 제거 → 플랫 정렬(사용자 지시).
-    //   1순위(가장 중요): 배울 수 없는 재주(선행 미달 또는 헌신 불가)는 맨 아래.
-    //   2순위: 레벨 오름차순. (배울 수 있는 재주끼리는 레벨 낮은 것부터, 배울 수 없는 것끼리도 레벨순.)
-    const _cantLearn = f => {
-      try {
-        if ((f.prereq_group_id || f.prerequisites) && !_checkPrereqs(f)) return true;
-        if (typeof canTakeDedication === 'function' && featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)) return true;
-      } catch (e) {}
-      return false;
-    };
-    data.sort((a, b) => {
-      const af = _cantLearn(a) ? 1 : 0, bf = _cantLearn(b) ? 1 : 0;
-      if (af !== bf) return af - bf;                       // 배울 수 있는 것 먼저(가장 중요)
-      return (a.feat_level || 0) - (b.feat_level || 0);    // 그다음 레벨 오름차순
-    });
-    grouped = null;   // 그룹 없이 플랫 렌더(구분선 제거)
   } else if (modalType === 'equip-browse' && !equipBrowseSubTab) {
     if (equipBrowseTab === 'all') {
       grouped = {};
@@ -4267,7 +4340,7 @@ function renderOptions(data) {
     const _ico = _scope && typeof iconImg === 'function' ? iconImg(_scope, item) : '';
     row.innerHTML = `
       ${_ico ? `<div class="opt-row-icon" style="background:none;">${_ico}</div>` : '<div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>'}
-      <span class="opt-row-name" ${prereqFail ? 'style="opacity:0.5;"' : ''}>${nameKo}${_featGlyph}</span>
+      <span class="opt-row-name" ${prereqFail ? 'style="opacity:0.5;"' : ''}>${_scope ? rarName(_scope, item, nameKo) : nameKo}${_featGlyph}</span>
       ${prereqFail ? `<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="${_prereqMissingText(item).replace(/"/g, '&quot;')}"><pf-icon name=alert></pf-icon></span>` : ''}
       ${(!_isFeatRow && actionsHtml) ? `<span class="opt-row-actions">${actionsHtml}</span>` : ''}
       ${levelText !== '' ? (
@@ -4584,7 +4657,7 @@ function showItemDetail(item) {
 }
 
 function filterOptions() {
-  if (modalType === 'deity-pick') { _filterDeityRows(document.getElementById('modal-search').value); return; }
+  if (modalType === 'deity-pick') { _filterDeityRows(); return; }
   if (modalType === 'condition-pick') { renderConditionList(); return; }
   if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
@@ -6341,11 +6414,6 @@ function confirmModal() {
     renderFeats();
     renderSpells();
     renderGrowthPlan();
-  } else if (modalType==='muse_pick') {
-    // 다양한 뮤즈 선택 — feat choice에 id 적용
-    if (modalSelected && modalContext) {
-      _applyFeatChoice(modalSelected.id);
-    }
   } else if (modalType==='heritage') {
     state.selectedHeritage = modalSelected;
     const btn = document.getElementById('btn-heritage');
@@ -6405,7 +6473,7 @@ function closeModal() {
   //    페이지에 .modal/.modal-footer/.modal-close/.btn-confirm이 여러 개(#lore-modal이 DOM상 #modal-overlay보다 먼저)라
   //    비스코프 document.querySelector(...)는 엉뚱한 모달(지식 모달)을 잡아 메인 모달을 리셋하지 못한다.
   const overlay = document.getElementById('modal-overlay');
-  overlay.querySelector('#pc-max-level')?.remove();
+  PickerTools.close();
   if (overlay.classList.contains('pc-spell-picker')) document.getElementById('modal-filterbar').replaceChildren();
   overlay.classList.remove('pc-gear-picker','pc-conditions','pc-spell-picker');
   overlay.classList.add('hidden');
