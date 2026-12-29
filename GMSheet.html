@@ -110,7 +110,8 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
     <h2 class="pf-band" id="detail-title">세션 상세</h2>
     <div id="detail-code"></div>
     <div class="pf-rows" style="border-bottom:1px solid var(--fine)"><a class="pf-row" id="detail-books" href="Books.html"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>공개할 책</b><small id="detail-books-n"></small></span></a>
-      <label class="pf-row" id="detail-dnd-row" style="cursor:pointer"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>디앤디 모드</b><small id="detail-dnd-n">신격·지명·언어·혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.</small></span><input type="checkbox" id="detail-dnd" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setDndMode(this)"></label></div>
+      <label class="pf-row" id="detail-dnd-row" style="cursor:pointer"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>디앤디 모드</b><small id="detail-dnd-n">신격·지명·언어·혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.</small></span><input type="checkbox" id="detail-dnd" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'dnd')"></label>
+      <label class="pf-row" id="detail-legacy-row" style="cursor:pointer"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>레거시 사용</b><small id="detail-legacy-n">모든 플레이어에게 리마스터 전 판본까지 모든 책의 자료를 보여 줍니다. 끄면 플레이어마다 상세 설정에서 고릅니다.</small></span><input type="checkbox" id="detail-legacy" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'legacy')"></label></div>
     <div id="detail-players" class="pf-rows"></div>
     <div class="pf-dialog-foot">
       <button class="pf-button small danger" onclick="deleteCurrentSession()">세션 삭제</button>
@@ -302,13 +303,13 @@ function renderSessionBooks(id) {
   document.getElementById('detail-books').href = 'Books.html?s=' + encodeURIComponent(id);
   if (n.dataset.id === id) return;
   n.dataset.id = id; n.textContent = '';
-  const w = document.getElementById('detail-dnd'); w.checked = false; w.disabled = true;
-  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; w.checked = d.exists && d.data().world === 'dnd'; w.disabled = false; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중'; }).catch(() => { n.dataset.id = ''; });
+  const w = document.getElementById('detail-dnd'), g = document.getElementById('detail-legacy'); w.checked = g.checked = false; w.disabled = g.disabled = true;
+  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; w.checked = d.exists && d.data().world === 'dnd'; g.checked = d.exists && d.data().legacy === true; w.disabled = g.disabled = false; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중'; }).catch(() => { n.dataset.id = ''; });
 }
-async function setDndMode(el) {
+async function setSessionOpt(el, key) {     // 디앤디 모드·레거시 사용: 켜면 이 세션의 모든 플레이어에게 켜진다
   const id = selectedSessionId, on = el.checked; el.disabled = true;
-  try { await _booksRef(id).set({ world: on ? 'dnd' : '', updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); }
-  catch (e) { console.error('[dnd]', e); if (selectedSessionId === id) el.checked = !on; alert('바꾸지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); }
+  try { await _booksRef(id).set({ ...(key === 'dnd' ? { world: on ? 'dnd' : '' } : { legacy: on }), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); }
+  catch (e) { console.error('[' + key + ']', e); if (selectedSessionId === id) el.checked = !on; alert('바꾸지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); }
   if (selectedSessionId === id) el.disabled = false;
 }
 function renderSessionDetail(s) {

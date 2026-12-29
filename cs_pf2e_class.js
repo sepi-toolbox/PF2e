@@ -389,10 +389,9 @@
       if (ST && !ST[slug]) { const t = spellTable(slug); if (t) ST[slug] = t; }
       if (SD && Array.isArray(SD) && !SD.some(s => s.class_id === slug)) {
         for (const sub of subclassList(doc)) SD.push(sub);
-      } else if (SD && Array.isArray(SD) && PF.openedBooks().length) {
-        // 마스터가 연 다른 책이 이 클래스에 더하는 하위 클래스. 이미 있는 것(코어)은 안 건드린다.
-        const open = new Set(PF.openedBooks());
-        const extra = PF.all('feats').filter(f => { const p = ((f.system || {}).publication || {}).title; return p && open.has(p); });
+      } else if (SD && Array.isArray(SD) && PF.hasExtra()) {
+        // 코어 밖의 책(마스터가 연 책, 레거시 사용이면 전부)이 이 클래스에 더하는 하위 클래스. 이미 있는 것(코어)은 안 건드린다.
+        const extra = PF.all('feats').filter(PF.isExtra);
         for (const sub of subclassList(doc, extra)) if (!SD.some(s => s.id === sub.id)) SD.push(sub);
       }
     }

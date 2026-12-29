@@ -34,11 +34,14 @@
     return { books, rescue, enabled: books.size > 0, extra: new Set() };
   }
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
+  // 레거시 = 리마스터 전 판본. 끄면(처음 값) 연 책에서도 리마스터 자료만, 켜면 모든 책의 자료를 전부 보여 준다(설정 → 상세 설정)
+  function _isLegacy(d) { return (((d.system || {}).publication) || {}).remaster === false; }
+  function _setLegacy(a, on) { a.legacy = !!on; return a; }
   function _openBooks(a, list) { for (const t of (Array.isArray(list) ? list : [])) if (typeof t === 'string' && t && !a.books.has(t)) a.extra.add(t); return a; }
   function _ensureAllowedSync() {
     if (_allowed) return _allowed;
     if (isNode) _setWorld(_readJSON(`${_dataRoot}/derived/world_dnd.json`), process.env.PF_WORLD === 'dnd');
-    _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _allowed;
+    _allowed = _openBooks(_prepAllowed(isNode ? _readJSON(`${_dataRoot}/derived/allowed_content.json`) : null), isNode && process.env.PF_BOOKS ? process.env.PF_BOOKS.split('|') : []); return _setLegacy(_allowed, isNode && process.env.PF_LEGACY === '1');
   }
   let _allowedP = null;
   function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
@@ -46,7 +49,7 @@
     if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=1.0`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=1.0`).catch(() => null),
       (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
         set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
-        return (_allowed = _openBooks(_prepAllowed(j), set.open)); }).catch(e => { _allowedP = null; throw e; });
+        return (_allowed = _setLegacy(_openBooks(_prepAllowed(j), set.open), set.legacy)); }).catch(e => { _allowedP = null; throw e; });
     return _allowedP;
   }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
@@ -107,7 +110,8 @@
     if (_worldHides(cat, d)) return false;
     if (d._world) return true;
     const a = _allowed; if (!a || !a.enabled) return true;         // 미로드/비활성 = 전부 허용(안전 폴백)
-    if (a.books.has(_pubOf(d)) || a.extra.has(_pubOf(d))) return true;
+    if (a.legacy || a.books.has(_pubOf(d))) return true;
+    if (a.extra.has(_pubOf(d)) && !_isLegacy(d)) return true;
     const r = a.rescue[cat];
     if (r) { const nm = d.name_en || d.name; if (nm && r.has(nm)) return true; }   // 룰북 수록·오태깅 구제
     return false;
@@ -116,10 +120,12 @@
     if (!FILTER_CATS.has(cat)) return docs;
     const a = _allowed; if (!a || !a.enabled) return docs;
     const kept = docs.filter(d => _isAllowedDoc(cat, d));
-    if (!a.extra.size) return kept;
-    return kept.filter(d => !_isExtra(d)).concat(kept.filter(_isExtra));   // 같은 이름표(slug)가 겹치면 코어 것이 이긴다
+    if (!_hasExtra(a)) return kept;
+    return kept.map((d, i) => [_rank(d), i, d]).sort((x, y) => x[0] - y[0] || x[1] - y[1]).map(x => x[2]);   // 같은 이름표(slug)가 겹치면 코어, 리마스터, 레거시 순으로 이긴다
   }
-  function _isExtra(d) { return !!(_allowed && _allowed.extra.size && _allowed.extra.has(_pubOf(d))); }
+  function _hasExtra(a) { return !!(a && (a.legacy || a.extra.size)); }
+  function _isExtra(d) { return _hasExtra(_allowed) && !_allowed.books.has(_pubOf(d)) && (_allowed.legacy || _allowed.extra.has(_pubOf(d))); }
+  function _rank(d) { return !_isExtra(d) ? 0 : _isLegacy(d) ? 2 : 1; }
 
   // ---- 로더 (지연, 카테고리 단위 캐시) ----
   const _baseCache = {};   // cat → array
@@ -277,7 +283,7 @@
   function _buildIndex(cat, storeDocs, ovr) {
     ovr = ovr || {};
     const m = new Map();
-    if (_allowed && _allowed.extra.size) storeDocs = storeDocs.filter(_isExtra).concat(storeDocs.filter(d => !_isExtra(d)));   // 뒤에 넣은 것이 남으므로 코어를 뒤에
+    if (_hasExtra(_allowed)) storeDocs = [2, 1, 0].flatMap(r => storeDocs.filter(d => _rank(d) === r));   // 뒤에 넣은 것이 남으므로 코어를 뒤에
     for (const d of storeDocs) {
       const slug = _slugOf(d);
       // store 문서는 materialize 시 name_ko/name_en/_desc_ko/_desc_en가 이미 baked됨(base⊕overlay⊕file-override 해소).
@@ -755,7 +761,7 @@
   }
 
   const API = {
-    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, hasExtra: () => _hasExtra(_allowed), isExtra: _isExtra, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
