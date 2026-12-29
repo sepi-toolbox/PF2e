@@ -680,6 +680,10 @@ function removeShield() {
 }
 
 // 갑옷/방패 룬 관리 팝업 (무기 룬 팝업과 동일 패턴, 착용 중인 장비 대상)
+// 룬 관리 창의 한 줄: 이름을 누르면 설명, 단추는 부착과 해제
+function _runePopRow(idx, act, label) {
+  return `<div class="wpop-rune"><button type="button" class="wpop-rune-n" onclick="_closeWeaponPopup();GearUses.info('e${idx}')">${iconImg('equipment', state.equip[idx])}<span>${state.equip[idx].name}</span></button><button onclick="${act};_closeWeaponPopup()">${label}</button></div>`;
+}
 function _defenseRunesPopup(kind, ev) {
   if (ev) ev.stopPropagation();
   const eqIdx = kind === 'armor' ? _wornArmorEquipIdx() : _wornShieldEquipIdx();
@@ -689,12 +693,9 @@ function _defenseRunesPopup(kind, ev) {
     return;
   }
   const attached = (typeof _getAttachedRunes === 'function') ? _getAttachedRunes(eqIdx) : [];
-  const attHtml = attached.length ? attached.map(r => {
-    const ri = state.equip.indexOf(r);
-    return `<div class="wpop-rune"><span>${r.name}</span><button onclick="detachRune(${ri});_closeWeaponPopup()">해제</button></div>`;
-  }).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
+  const attHtml = attached.length ? attached.map(r => _runePopRow(state.equip.indexOf(r), `detachRune(${state.equip.indexOf(r)})`, '해제')).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
   const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === kind && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : `<div class="wpop-note">보유한 ${label} 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>`;
+  const availHtml = avail.length ? avail.map(x => _runePopRow(x.idx, `attachRune(${x.idx},${eqIdx})`, '부착')).join('') : `<div class="wpop-note">보유한 ${label} 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>`;
   _openWeaponPopup(ev, `<div class="wpop-title">${label} 룬 관리</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
 }
 function armorRunesPopup(ev) { _defenseRunesPopup('armor', ev); }
@@ -1267,13 +1268,10 @@ function weaponRunesPopup(i, ev) {
     return;
   }
   const attached = (typeof _getAttachedRunes === 'function') ? _getAttachedRunes(eqIdx) : [];
-  const attHtml = attached.length ? attached.map(r => {
-    const ri = state.equip.indexOf(r);
-    return `<div class="wpop-rune"><span>${r.name}</span><button onclick="detachRune(${ri});_closeWeaponPopup()">해제</button></div>`;
-  }).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
+  const attHtml = attached.length ? attached.map(r => _runePopRow(state.equip.indexOf(r), `detachRune(${state.equip.indexOf(r)})`, '해제')).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
   const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === 'weapon' && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : '<div class="wpop-note">보유한 무기 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>';
-  _openWeaponPopup(ev, `<div class="wpop-title">룬 관리 — ${w.name || '무기'}</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
+  const availHtml = avail.length ? avail.map(x => _runePopRow(x.idx, `attachRune(${x.idx},${eqIdx})`, '부착')).join('') : '<div class="wpop-note">보유한 무기 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>';
+  _openWeaponPopup(ev, `<div class="wpop-title">${w.name || '무기'}, 룬 관리</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
 }
 
 
