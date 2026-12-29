@@ -25,6 +25,8 @@ try {
   for (const [k, fn] of Object.entries(OPEN)) try {
     await p.evaluate('closeModal();(' + fn + ')()'); await wait(300); const a = await see(); if (SH) await p.screenshot({ path: `${SH}/${width}-pin-${k}.png` });
     assert.equal(a.heads[0], '현재 선택'); assert.match(a.first, /opt-section-header/); assert.equal(a.sel, 0, '첫 줄이 골라 둔 것이 아님'); assert.equal(a.count, a.names.length, '개수'); assert.equal(new Set(a.names).size >= a.names.length - 1, true, '겹친 줄'); assert.equal(a.icons, 0, '아이콘 칸'); assert.ok(!a.over, '넘침'); assert.ok(a.top < 5, '스크롤'); styles[k] = a.style;
+    // 열자마자 고른 상태: 설명이 보이고 확인을 누를 수 있다
+    const open = await p.evaluate(m => { const d = m ? document.querySelector('#modal-options .opt-row-detail.open') : document.getElementById('modal-detail'), a = document.querySelector('#modal-overlay .picker-apply'); return [!!d && d.innerText.trim().length > 3 && (!m || d.previousElementSibling === document.querySelector('#modal-options .opt-row')), !a || !a.disabled]; }, mobile); assert.deepEqual(open, [true, true], '열었을 때 고른 상태가 아님');
     // 다른 줄을 눌러 봐도 순서는 그대로
     await p.evaluate(() => [...document.querySelectorAll('#modal-options .opt-row')].filter(e => e.getClientRects().length)[1].click()); await wait(60); assert.deepEqual((await see()).names, a.names, '누르니 순서가 바뀜');
     // 정렬을 뒤집어도 맨 위, 안 맞는 검색이면 사라진다

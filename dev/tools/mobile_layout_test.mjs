@@ -148,4 +148,4 @@ try {
     console.log(w+'px 시전자 10개 탭 통과');
   }
   assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
-} finally {await browser.close();}
+} finally {await Promise.race([browser.close(),new Promise(r=>setTimeout(r,5000))]); browser.process()?.kill("SIGKILL");}

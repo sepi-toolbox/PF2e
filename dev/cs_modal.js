@@ -1126,11 +1126,8 @@ function _openChoicePicker(cfg) {
     });
   }
   PickerTools.open('choice', _filterChoiceRows); _filterChoiceRows();
-  // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
-  if (window.innerWidth > 900) {
-    const idx = cfg.options.findIndex(o => o.id === cfg.current);
-    if (idx >= 0) { const row = document.querySelector(`#modal-options .choice-row[data-i="${idx}"]`); if (!cfg.direct) _previewChoice(idx, row); if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' }); }
-  }
+  // 이미 고른 것이 있으면 고른 상태로 연다(PC는 오른쪽 설명, 폰은 그 줄을 펼침)
+  if (cur && !cfg.direct) _previewChoice(0, document.querySelector('#modal-options .choice-row[data-i="0"]'));
 }
 // 고르는 창의 검색: 이름(한글·영어)에 글자가 든 줄만 남긴다.
 function _filterChoiceRows() {
