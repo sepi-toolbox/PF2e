@@ -188,7 +188,7 @@ const DiceRoller = (() => {
       <div style="padding:12px 16px;overflow-y:auto;flex:1">
         ${bodyHtml}
         <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-          <div style="color:var(--gold);font-size:11px;margin-bottom:6px;font-weight:600">임시 보너스 (세션용 · untyped)</div>
+          <div style="color:var(--gold);font-size:11px;margin-bottom:6px;font-weight:600">임시 보너스 (세션용, untyped)</div>
           <div style="display:flex;align-items:center;gap:8px;justify-content:center">
             <button id="brm-minus" style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:18px;cursor:pointer">−</button>
             <input id="brm-extra" type="number" value="0" style="width:70px;text-align:center;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);padding:7px;font-size:14px">

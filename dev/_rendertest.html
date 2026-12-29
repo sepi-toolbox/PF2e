@@ -484,7 +484,7 @@ async function runFlow(flow, Q){
       assert('2.skill-slots-set', (state.trainableSkillSlots||0) > 0, 'trainableSkillSlots='+state.trainableSkillSlots);
       // 확정 후 빌더 재렌더 → 기술 훈련 필드 노출
       renderGrowthPlan();
-      assert('2.builder-skill-field', has(gp(),'기술 훈련'), '빌더에 「기술 훈련」 박스 노출');
+      assert('2.builder-skill-field', has(gp(),'기술 훈련'), '빌더에 ‘기술 훈련’ 박스 노출');
       // 3) 서브클래스 선택(빌더 소유)
       if (subId) {
         pickDoctrine(subId);
@@ -700,7 +700,7 @@ async function runFlow(flow, Q){
       assert('1.data-parsed', _grp.length === 1 && _grp[0].indexOf('acrobatics') >= 0 && _grp[0].indexOf('athletics') >= 0, 'choice_skill_groups=' + JSON.stringify(_grp));
       renderGrowthPlan();
       var _gp = function(){ return (document.getElementById('growth-plan')||{}).innerHTML || ''; };
-      assert('2.gauge-rendered', _gp().indexOf('클래스 기술') >= 0, '빌더에 「클래스 기술」 게이지');
+      assert('2.gauge-rendered', _gp().indexOf('클래스 기술') >= 0, '빌더에 ‘클래스 기술’ 게이지');
       // 선택 시뮬레이션(피커 onSelect가 하는 일): athletics 선택
       state.classSkillChoices = state.classSkillChoices || [];
       state.classSkillChoices[0] = 'athletics';

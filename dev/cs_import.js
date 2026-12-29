@@ -38,8 +38,8 @@
   // ═══ 1. 파일 → 중립 자료 ═══
   function parse(actor) {
     if (!actor || typeof actor !== 'object') throw new Error('파일을 읽을 수 없습니다.');
-    if (actor.build && !actor.items) throw new Error('Pathbuilder 형식 파일입니다. Foundry 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.');
-    if (!Array.isArray(actor.items) || !actor.system) throw new Error('Foundry 캐릭터 파일이 아닙니다. 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.');
+    if (actor.build && !actor.items) throw new Error('Pathbuilder 형식 파일입니다. Foundry 캐릭터 시트의 Pathforge Importer에서 ‘Pathforge용 파일 받기’로 받은 파일을 골라 주세요.');
+    if (!Array.isArray(actor.items) || !actor.system) throw new Error('Foundry 캐릭터 파일이 아닙니다. 캐릭터 시트의 Pathforge Importer에서 ‘Pathforge용 파일 받기’로 받은 파일을 골라 주세요.');
     if (actor.type && actor.type !== 'character') throw new Error('플레이어 캐릭터만 가져올 수 있습니다. (이 파일의 종류: ' + actor.type + ')');
     const sysId = (actor.flags && actor.flags.exportSource && actor.flags.exportSource.system) || (actor._stats && actor._stats.systemId) || 'pf2e';
     if (sysId !== 'pf2e') throw new Error('패스파인더 2판 캐릭터가 아닙니다. (게임 시스템: ' + sysId + ')');
@@ -296,7 +296,7 @@
     });
     const R = ['미숙련', '숙련', '전문가', '달인', '전설'];
     const left = SKILL_IDS.filter(id => want[id] > rankOf(id)).map(id => KO(id) + '(Foundry ' + R[want[id]] + ', 여기 ' + R[rankOf(id)] + ')');
-    if (left.length) rep.notes.push('기술 등급을 다 맞추지 못했습니다. 훈련·향상 칸이 모자랍니다: ' + left.join(', '));
+    if (left.length) rep.notes.push('기술 등급을 다 맞추지 못했습니다. 훈련과 향상 칸이 모자랍니다: ' + left.join(', '));
   }
 
   function setLores(spec, rep) {
@@ -382,7 +382,7 @@
     });
     if (!state.containers) state.containers = [];
     Object.keys(bags).forEach(k => state.containers.push(bags[k]));
-    if (spareArms) rep.notes.push('입거나 들지 않은 갑옷·방패 ' + spareArms + '개는 소지품에만 넣었습니다.');
+    if (spareArms) rep.notes.push('입거나 들지 않은 갑옷과 방패 ' + spareArms + '개는 소지품에만 넣었습니다.');
     ['pp', 'gp', 'sp', 'cp'].forEach(c => setv('cur-' + c, spec.money[c] || ''));
     rep.counts.gear = n;
   }
@@ -452,13 +452,13 @@
       if (!state.extraCasters || typeof state.extraCasters !== 'object') state.extraCasters = {};
       state.extraCasters[c.name] = d;
     });
-    pool.forEach(e => byEntry(e.id).forEach(sp => miss('주문', sp.name, '「' + e.name + '」에 맞는 시전 항목이 없습니다')));
+    pool.forEach(e => byEntry(e.id).forEach(sp => miss('주문', sp.name, '‘' + e.name + '’에 맞는 시전 항목이 없습니다')));
     // 집중 주문·선천 주문은 재주와 선택에서 나온다. Foundry에만 있는 것은 알려 준다(집중 주문은 직접 적은 주문으로 넣는다).
     const has = (k) => new Set(((state.spells || {})[k] || []).map(x => x && (x.id || (typeof spellSlug === 'function' ? spellSlug(x.name) : x.name))).filter(Boolean));
     spec.entries.forEach(e => {
-      if (e.kind === 'focus') { const mine = has('focus'); byEntry(e.id).forEach(sp => { if (mine.has(sp.slug)) return; const d = spellOf(sp); if (!d) return; state.spells.focus.push({ id: d.id || sp.slug, name: d.name_ko || d.name }); n++; rep.notes.push('집중 주문 「' + koName(d) + '」은(는) 재주에서 나오지 않아 직접 적은 주문으로 넣었습니다.'); }); }
-      else if (e.kind === 'innate') { const mine = has('innate'); byEntry(e.id).forEach(sp => { if (!mine.has(sp.slug)) miss('선천 주문', sp.name, '주는 재주·유산의 선택 칸에서 골라 주세요'); }); }
-      else if (e.kind !== 'prepared' && e.kind !== 'spontaneous') byEntry(e.id).forEach(sp => miss('주문', sp.name, '의식·물건 주문은 옮기지 않습니다'));
+      if (e.kind === 'focus') { const mine = has('focus'); byEntry(e.id).forEach(sp => { if (mine.has(sp.slug)) return; const d = spellOf(sp); if (!d) return; state.spells.focus.push({ id: d.id || sp.slug, name: d.name_ko || d.name }); n++; rep.notes.push('집중 주문 ‘' + koName(d) + '’은(는) 재주에서 나오지 않아 직접 적은 주문으로 넣었습니다.'); }); }
+      else if (e.kind === 'innate') { const mine = has('innate'); byEntry(e.id).forEach(sp => { if (!mine.has(sp.slug)) miss('선천 주문', sp.name, '주는 재주와 유산의 선택 칸에서 골라 주세요'); }); }
+      else if (e.kind !== 'prepared' && e.kind !== 'spontaneous') byEntry(e.id).forEach(sp => miss('주문', sp.name, '의식과 물건 주문은 옮기지 않습니다'));
     });
     // 의식: 슬롯과 상관없이 아는 의식 목록으로 옮긴다(주문 탭 「의식」).
     state.rituals = [];
@@ -480,7 +480,7 @@
 
     const cls = get(PF2eClass.getClassLegacy, spec.cls && spec.cls.slug), anc = get(PF2eAnc.getAncestryLegacy, spec.ancestry && spec.ancestry.slug);
     if (!spec.cls || !spec.ancestry) throw new Error('혈통이나 클래스가 없는 캐릭터입니다. Foundry에서 먼저 골라 주세요.');
-    if (!cls || !anc) throw new Error([!cls && ('클래스 「' + spec.cls.name + '」'), !anc && ('혈통 「' + spec.ancestry.name + '」')].filter(Boolean).join(', ') + '은(는) Pathforge가 다루는 책에 없어 가져올 수 없습니다.');
+    if (!cls || !anc) throw new Error([!cls && ('클래스 ‘' + spec.cls.name + '’'), !anc && ('혈통 ‘' + spec.ancestry.name + '’')].filter(Boolean).join(', ') + '은(는) Pathforge가 다루는 책에 없어 가져올 수 없습니다.');
     const bg = get(PF2eBg.getBackgroundLegacy, spec.background && spec.background.slug), her = get(PF2eAnc.getHeritageLegacy, spec.heritage && spec.heritage.slug);
     if (spec.background && !bg) miss('배경', spec.background.name, 'Pathforge에 없는 배경');
     if (spec.heritage && !her) miss('유산', spec.heritage.name, 'Pathforge에 없는 유산');
@@ -572,7 +572,7 @@
     }
     const c = rep.counts || {}, groups = {};
     (rep.missing || []).forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
-    const sum = [['재주', c.feats], ['선택', c.choices], ['소지품', c.gear], ['주문', c.spells], ['지식', c.lores], ['제조법', c.formulas]].filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join(' · ');
+    const sum = [['재주', c.feats], ['선택', c.choices], ['소지품', c.gear], ['주문', c.spells], ['지식', c.lores], ['제조법', c.formulas]].filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join(', ');
     const sec = (title, rows) => rows.length ? '<div class="cl-entry"><div class="cl-entry-head"><span class="cl-ver">' + esc(title) + '</span></div><ul class="cl-items">' + rows.join('') + '</ul></div>' : '';
     const miss = Object.keys(groups).map(k => sec('옮기지 못한 ' + k + ' ' + groups[k].length, groups[k].map(m => '<li>' + esc(m.name) + (m.why ? ' <span style="color:var(--text2)">— ' + esc(m.why) + '</span>' : '') + '</li>'))).join('');
     const notes = sec('확인할 점', (rep.notes || []).filter((x, i, a) => a.indexOf(x) === i).map(x => '<li>' + esc(x) + '</li>'));
@@ -580,7 +580,7 @@
     const clean = !miss && !notes && !open;
     ov.innerHTML = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);width:460px;max-width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;">'
       + '<div class="cl-header"><span class="cl-title">Foundry에서 가져오기</span><button class="cl-close" aria-label="닫기" onclick="document.getElementById(\'pfimport-modal\').remove()">×</button></div>'
-      + '<div class="cl-content"><div class="cl-info" style="text-align:left;"><div class="cl-info-thanks" style="margin-top:0;">「' + esc(rep.name) + '」 ' + esc(rep.level) + '레벨을 가져왔습니다.</div>'
+      + '<div class="cl-content"><div class="cl-info" style="text-align:left;"><div class="cl-info-thanks" style="margin-top:0;">‘' + esc(rep.name) + '’ ' + esc(rep.level) + '레벨을 가져왔습니다.</div>'
       + (sum ? '<div class="cl-info-row">' + esc(sum) + '</div>' : '') + (clean ? '<div class="cl-info-row">옮기지 못한 것이 없습니다.</div>' : '') + '</div>'
       + miss + open + notes + '</div></div>';
   }
@@ -593,7 +593,7 @@
       const f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
       const rd = new FileReader();
       rd.onerror = function () { alert('파일을 읽지 못했습니다.'); };
-      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { alert('JSON 파일이 아닙니다. Foundry 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.'); return; } run(j); };
+      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { alert('JSON 파일이 아닙니다. Foundry 캐릭터 시트의 Pathforge Importer에서 ‘Pathforge용 파일 받기’로 받은 파일을 골라 주세요.'); return; } run(j); };
       rd.readAsText(f);
     };
     document.body.appendChild(inp); inp.click();
@@ -602,8 +602,8 @@
     let spec; try { spec = parse(json); } catch (e) { alert(e.message); return null; }
     const curName = ((el('f-name') || {}).value || '').trim();
     const has = !!(state.selectedClass || state.selectedAncestry);
-    if (!confirm('Foundry의 「' + spec.name + '」(' + spec.level + '레벨 ' + ((spec.cls && spec.cls.name) || '') + ')을(를) 가져옵니다.\n\n'
-      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' 「' + curName + '」' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
+    if (!confirm('Foundry의 ‘' + spec.name + '’(' + spec.level + '레벨 ' + ((spec.cls && spec.cls.name) || '') + ')을(를) 가져옵니다.\n\n'
+      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' ‘' + curName + '’' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
     try { if (typeof showMiniLoader === 'function') showMiniLoader(); } catch (e) {}
     // 옮기는 동안에는 저장과 받은 변경의 적용을 멈춘다(반쯤 옮긴 캐릭터가 올라가거나 덮이지 않게)
     const hold = on => { try { if (typeof CharSync !== 'undefined') CharSync.hold(on); } catch (e) {} };

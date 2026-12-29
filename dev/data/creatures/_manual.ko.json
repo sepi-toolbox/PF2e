@@ -1211,7 +1211,7 @@
   "Thousand Thieves": {
    "squirming-injection": {
     "name": "꿈틀거리는 주사",
-    "description": "<p>군집 보행자가 이동(Stride)한다. 이동을 마칠 때 생물과 같은 공간을 공유하게 되면, 그 생물에게 @Damage[6d6[piercing]] 피해를 입히고 @Check[reflex|dc:37|basic] 내성을 시키며, 대상을 액체 섬망에 노출시킨다. 군집 보행자는 해당 이동 유형을 가지고 있다면 이동 대신 굴파기(Burrow)·등반(Climb)·비행(Fly)·수영(Swim)을 할 수 있다.</p>"
+    "description": "<p>군집 보행자가 이동(Stride)한다. 이동을 마칠 때 생물과 같은 공간을 공유하게 되면, 그 생물에게 @Damage[6d6[piercing]] 피해를 입히고 @Check[reflex|dc:37|basic] 내성을 시키며, 대상을 액체 섬망에 노출시킨다. 군집 보행자는 해당 이동 유형을 가지고 있다면 이동 대신 굴파기(Burrow), 등반(Climb), 비행(Fly), 수영(Swim)을 할 수 있다.</p>"
    }
   }
  }

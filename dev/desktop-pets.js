@@ -166,9 +166,9 @@ const DesktopPets = (() => {
           b.dataset.species=x.id;b.setAttribute('aria-pressed',id===x.id);list.append(b);
         }
         if(!list.childElementCount)list.append(node('p','','검색 결과가 없습니다.'));
-        preview.replaceChildren(node('h3','',current.name_ko+' · '+current.name_en),
-          node('p','',previewPet.category+' · '+previewPet.size+' · '+current.skill),
-          node('p','','AC '+previewPet.ac+' · 최대 HP '+previewPet.hp.max+' · '+previewPet.move),
+        preview.replaceChildren(node('h3','',current.name_ko+' '+current.name_en),
+          node('p','',previewPet.category+', '+previewPet.size+', '+current.skill),
+          node('p','','AC '+previewPet.ac+', 최대 HP '+previewPet.hp.max+', '+previewPet.move),
           node('p','',attrLine(previewPet)),
           node('p','',previewPet.attacks.map(x=>x.name+' '+x.dmg+' '+x.type).join(' / ')),
           node('p','',current.senses),node('b','','지원 혜택'),node('p','',current.support));
@@ -201,12 +201,12 @@ const DesktopPets = (() => {
     }
     const row=node('div','pet-pair');
     row.append(btn('피해',()=>adjust(-1)),btn('회복',()=>adjust(1)));body.append(row);
-    windowFor(v.d.title+' · HP',body,()=>{
+    windowFor(v.d.title+': HP',body,()=>{
       const cur=Math.max(0,Math.min(hp.max,num(current.value)));
       commit(v,{hp:{max:hp.max,cur,temp:Math.max(0,num(temp.value))},damage:v.i==null?hp.max-cur:undefined});
     });
   }
-  function roll(v,title,mod){DiceRoller.rollCheck(mod,v.d.title+' · '+title)}
+  function roll(v,title,mod){DiceRoller.rollCheck(mod,v.d.title+': '+title)}
   function strike(v,a){
     const body=node('div','pet-form'),group=node('div','pet-pair');
     const step=a.traits?.includes('민첩')?4:5;
@@ -217,7 +217,7 @@ const DesktopPets = (() => {
         dialog.close();roll(v,a.name+' 명중',a.hit-i*step+num(extra.value));
       }));
     }
-    windowFor(v.d.title+' · '+a.name,body);
+    windowFor(v.d.title+': '+a.name,body);
   }
   function skills(v){
     const body=node('div','pet-skill-grid');
@@ -226,25 +226,25 @@ const DesktopPets = (() => {
       b.append(node('strong','',s.name+' '+signed(s.total)),node('small','',stats[s.attr]+' '+signed(s.mod)+'   숙련 +'+s.prof+'   기타 '+signed(s.adj)));
       body.append(b);
     }
-    windowFor(v.d.title+' · 기술',body);
+    windowFor(v.d.title+': 기술',body);
   }
   const attrLine=d=>Object.entries(stats).map(([k,name])=>name+' '+signed(d[k])).join('   ');
   function block(v){
     const d=v.d,body=node('div','pet-info');
-    const lines=[d.category,d.size+' · '+d.move+' · '+d.senses,'AC '+d.ac+'   HP '+d.hp.cur+'/'+d.hp.max,
+    const lines=[d.category,d.size+', '+d.move+', '+d.senses,'AC '+d.ac+'   HP '+d.hp.cur+'/'+d.hp.max,
       Object.keys(saves).map(k=>saves[k]+' '+signed(d[k])).join('   ')];
     if(!v.fam)lines.push(attrLine(d));
     lines.push(d.skills.filter(s=>s.prof>0&&(!v.fam||s.mod)).map(s=>s.name+' '+signed(s.total)).join(', '));
     for(const a of d.attacks)lines.push([a.name,signed(a.hit),a.dmg,a.type,...(a.traits||[])].join(' '));
     if(v.fam)lines.push(...d.locked.map(x=>x.name),...(v.p.familiarAbilities||[]).slice(0,d.limit).filter(Boolean).map(id=>ability(id)?.name||id));
-    if(d.support)lines.push('지원 혜택 · '+d.support);
+    if(d.support)lines.push('지원 혜택: '+d.support);
     for(const line of lines.filter(Boolean))body.append(node('p','',line));
-    windowFor(d.title+' · 능력치 요약',body);
+    windowFor(d.title+': 능력치 요약',body);
   }
   function gear(v,armor){
     const options=PF2eData.all('equipment').filter(x=>x.system.traits?.value?.includes('companion')&&((x.type==='armor')===armor)).map(PF2eEquip.toLegacy);
     const rows=options.map(x=>({id:x.id,name:esc(x.name_ko),nameEn:esc(x.name_en),desc:()=>
-      (armor?'방어도 +'+x.ac_bonus+' · 민첩 상한 +'+x.dex_cap+' · 판정 '+x.check_penalty+' · 속도 '+x.speed_penalty+'피트<br>':'')+resolveDescRefs(x.desc||'')}));
+      (armor?'방어도 +'+x.ac_bonus+', 민첩 상한 +'+x.dex_cap+', 판정 '+x.check_penalty+', 속도 '+x.speed_penalty+'피트<br>':'')+resolveDescRefs(x.desc||'')}));
     if(armor)rows.unshift({id:'none',name:'비무장',desc:'마갑을 벗습니다.'});
     if(!options.length)return windowFor('동료 장비',node('p','pet-info','장비 자료를 불러오지 못했습니다. 잠시 후 다시 열어주세요.'));
     choose(armor?'마갑 선택':'동료 장비 추가',rows,armor?v.p.bardingData?.id||'none':null,id=>{
@@ -271,7 +271,7 @@ const DesktopPets = (() => {
     }
     const rows=catalog.filter(a=>!used.has(a.id)).map(a=>({id:a.id,name:esc(a.name),nameEn:esc(a.en),desc:()=>resolveDescRefs(a.desc||'')}));
     if(ids[i])rows.unshift({id:'clear',name:'선택 해제',desc:'이 칸을 비웁니다.'});
-    choose('능력 선택 · '+(i+1),rows,ids[i],id=>{
+    choose('능력 선택 '+(i+1),rows,ids[i],id=>{
       ids[i]=id==='clear'?null:id;
       commit(v,{familiarAbilities:ids});
     });
@@ -335,7 +335,7 @@ const DesktopPets = (() => {
     hp.style.setProperty('--filled',(d.hp.max?100*d.hp.cur/d.hp.max:0)+'%');
     const ac=node('div','ac-shield',d.ac);
     ac.title='방어도';ac.setAttribute('aria-label','방어도 '+d.ac);
-    details.append(ac,hp,node('div','pet-armor',fam?d.move:(d.barding||'비무장')+(p.bardingBroken?' · 파손':'')));
+    details.append(ac,hp,node('div','pet-armor',fam?d.move:(d.barding||'비무장')+(p.bardingBroken?', 파손':'')));
     vitals.append(details);
     if(!fam){
       const attributes=node('div','pet-attrs');
@@ -348,7 +348,7 @@ const DesktopPets = (() => {
       const abilities=section('pet-abilities');
       abilities.append(node('strong','','선택 능력'));
       for(const a of d.locked){
-        abilities.append(btn(a.name+' · 고정',()=>windowFor(a.name,node('div','pet-info',String(a.desc).replace(/<[^>]+>/g,' '))),'pet-choice'));
+        abilities.append(btn(a.name+' (고정)',()=>windowFor(a.name,node('div','pet-info',String(a.desc).replace(/<[^>]+>/g,' '))),'pet-choice'));
       }
       for(let i=0;i<d.limit;i++){
         const id=p.familiarAbilities?.[i];
@@ -363,7 +363,7 @@ const DesktopPets = (() => {
       line.append(node('b','',a.name));
       const hit=btn('명중 '+signed(a.hit),()=>roll(v,a.name+' 명중',a.hit),'pet-roll');
       hit.prepend(PFUI.iconNode('die'));
-      const damage=btn('피해 '+a.dmg,()=>DiceRoller.rollDamage(a.dmg,d.title+' · '+a.name+' 피해'),'pet-roll');
+      const damage=btn('피해 '+a.dmg,()=>DiceRoller.rollDamage(a.dmg,d.title+': '+a.name+' 피해'),'pet-roll');
       damage.prepend(PFUI.iconNode('die'));
       line.append(hit,damage,node('small','',a.type));
       for(const t of a.traits||[])line.append(node('span','trait-tag',t));
@@ -407,7 +407,7 @@ const DesktopPets = (() => {
       tag.append(btn('해제',()=>setCondition(v,c,-count)));effects.append(tag);
     }
     (p.buffs||[]).forEach((x,i)=>{
-      const tag=node('span','pet-tag',x.name+' · '+targets[x.target]+' '+signed(x.value));
+      const tag=node('span','pet-tag',x.name+': '+targets[x.target]+' '+signed(x.value));
       tag.append(btn('해제',()=>commit(v,{buffs:p.buffs.filter((_,j)=>i!==j)})));effects.append(tag);
     });
     const notes=section('pet-notes'),memo=node('textarea','');

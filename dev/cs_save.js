@@ -283,10 +283,10 @@ function _syncTidy(o) {
   return o;
 }
 // 적용하지 못한 지시 — 무엇이 빠졌는지 사용자가 확인할 때까지 남겨 둔다
-var _SYNC_LABELS = [[/^hp\./, 'HP'], [/^conditions/, '상태 이상'], [/^(dying|wounded)/, '빈사·부상'], [/^fields\.level/, '레벨'], [/^fields\.name/, '이름'], [/^fields\.\w*[nN]otes/, '메모'],
+var _SYNC_LABELS = [[/^hp\./, 'HP'], [/^conditions/, '상태 이상'], [/^(dying|wounded)/, '빈사와 부상'], [/^fields\.level/, '레벨'], [/^fields\.name/, '이름'], [/^fields\.\w*[nN]otes/, '메모'],
   [/^fields\./, '기본 정보'], [/^boosts/, '능력치 증강'], [/^(growth|plannedFeats|feats|coreChoices|classFeatureChoices|initialChoices|classSkillChoices)/, '성장 선택'],
-  [/^selected(Class|Subclass)/, '클래스'], [/^selected/, '혈통·배경'], [/^(spells|spellSlotsUsed|preparedSpells|signatureSpells|familiarSpells|spellbookMarks|extraCasters|rituals)/, '주문'],
-  [/^weapons/, '무기'], [/^(equip|containers|formulas)/, '소지품'], [/^(armor|shield)/, '갑옷·방패'], [/^pet/, '동료'], [/^(deity|divineFont|sanctification)/, '신격'], [/^portrait/, '초상화']];
+  [/^selected(Class|Subclass)/, '클래스'], [/^selected/, '혈통과 배경'], [/^(spells|spellSlotsUsed|preparedSpells|signatureSpells|familiarSpells|spellbookMarks|extraCasters|rituals)/, '주문'],
+  [/^weapons/, '무기'], [/^(equip|containers|formulas)/, '소지품'], [/^(armor|shield)/, '갑옷과 방패'], [/^pet/, '동료'], [/^(deity|divineFont|sanctification)/, '신격'], [/^portrait/, '초상화']];
 function _syncLost(paths) {
   var names = [];
   (paths || []).forEach(function (p) { var l = _SYNC_LABELS.find(function (x) { return x[0].test(p); }); l = l ? l[1] : '기타'; if (names.indexOf(l) < 0) names.push(l); });
@@ -1091,7 +1091,7 @@ function syncSheetCaption() {
   if (!caption) return;
   const name = document.getElementById('f-name').value.trim();
   const cls = state.selectedClass?.name;
-  caption.textContent = [name, cls && (cls + ' ' + getLevel() + '레벨')].filter(Boolean).join('  ·  ');
+  caption.textContent = [name, cls && (cls + ' ' + getLevel() + '레벨')].filter(Boolean).join(', ');
 }
 
 function showSheetEffects() {

@@ -125,10 +125,10 @@ try{
   }
   await view(1304);
   await input('#f-level','1');
-  await cls('마녀');
+  await cls('위치');
   await check(/사역마/);
   assert.equal(await p.$$eval('[data-slot]',all=>all.filter(n=>n.closest('.pet-abilities')).length),3);
-  await click('.pet-abilities [data-slot="0"]');await pick('비행');
+  await click('.pet-abilities [data-slot="0"]');await pick('비행 이동');
   await check(/비행 25피트/);
   await click('.pet-abilities [data-slot="1"]');
   assert.doesNotMatch(await text('#modal-options'),/Flier/);await pick('강인함');

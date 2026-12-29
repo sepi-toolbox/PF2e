@@ -22,21 +22,21 @@
   // 기술 정본 설명 (Player Core 기반, 간결). 지식(lore)은 일반 설명.
   const SKILL_DESC = {
     acrobatics: '곡예는 협응과 우아함이 필요한 행동을 수행하는 능력을 나타냅니다. 탈출 기본 행동을 사용할 때 비무장 명중 대신 곡예 수정치를 쓸 수 있습니다.',
-    arcana: '주문학은 비전 마법 이론과 그와 관련된 크리처·역사·유물에 대한 지식을 다룹니다.',
-    athletics: '운동은 등반·수영·도약과 붙잡기·밀기·넘어뜨리기 같은 육체적 위업을 수행하는 능력입니다.',
+    arcana: '주문학은 비전 마법 이론과 그와 관련된 크리처, 역사, 유물에 대한 지식을 다룹니다.',
+    athletics: '운동은 등반, 수영, 도약과 붙잡기, 밀기, 넘어뜨리기 같은 육체적 위업을 수행하는 능력입니다.',
     crafting: '제작은 물품을 만들고 수리하며 그 원리를 이해하고, 자원으로 소득을 올리는 능력입니다.',
-    deception: '기만은 거짓말·변장·페인트·주의 분산으로 상대를 오도하는 능력입니다.',
-    diplomacy: '교섭은 요청·설득·정보 수집을 통해 사람들에게 우호적으로 영향을 주는 능력입니다.',
+    deception: '기만은 거짓말, 변장, 페인트, 주의 분산으로 상대를 오도하는 능력입니다.',
+    diplomacy: '교섭은 요청, 설득, 정보 수집을 통해 사람들에게 우호적으로 영향을 주는 능력입니다.',
     intimidation: '위협은 협박과 위압으로 상대를 굴복시키거나 사기를 꺾는 능력입니다.',
     medicine: '의학은 부상을 치료하고 응급 처치를 하며 질병과 독에 대응하는 능력입니다.',
-    nature: '자연학은 자연 지형·동물·원소·자연 마법과 자연계에 대한 지식을 다룹니다.',
-    occultism: '오컬티즘은 신비학·기이한 존재·철학과 오컬트 마법에 대한 지식을 다룹니다.',
-    performance: '공연은 연기·연주·춤 등으로 청중을 사로잡는 능력입니다.',
-    religion: '종교학은 신·교리·사후세계·신성한 존재와 신성 마법에 대한 지식을 다룹니다.',
-    society: '사회학은 사람·역사·법·언어 등 문명 사회에 대한 지식을 다룹니다.',
+    nature: '자연학은 자연 지형, 동물, 원소, 자연 마법과 자연계에 대한 지식을 다룹니다.',
+    occultism: '오컬티즘은 신비학, 기이한 존재, 철학과 오컬트 마법에 대한 지식을 다룹니다.',
+    performance: '공연은 연기, 연주, 춤 등으로 청중을 사로잡는 능력입니다.',
+    religion: '종교학은 신, 교리, 사후세계, 신성한 존재와 신성 마법에 대한 지식을 다룹니다.',
+    society: '사회학은 사람, 역사, 법, 언어 등 문명 사회에 대한 지식을 다룹니다.',
     stealth: '은신은 들키지 않고 숨거나 이동하고 물건을 감추는 능력입니다.',
     survival: '생존은 야생에서 방향을 찾고 흔적을 추적하며 자급하는 능력입니다.',
-    thievery: '도둑질은 소매치기·자물쇠 따기·장치 해체 등 섬세한 손재주가 필요한 행동입니다.',
+    thievery: '도둑질은 소매치기, 자물쇠 따기, 장치 해체 등 섬세한 손재주가 필요한 행동입니다.',
   };
   const LORE_DESC = '지식은 특정 주제나 분야에 대한 전문 지식을 나타냅니다. 해당 주제와 관련된 사실을 회상할 때 사용합니다.';
 
@@ -121,7 +121,7 @@
       return {
         title: '무기 숙련', label: catKo, mod: profB, rank,
         cols: [{ h: '숙련', v: profB }],
-        desc: '이 무기 범주로 공격할 때 명중 굴림에 더하는 숙련 보너스입니다. 숙련되지 않으면 명중에 아무 보너스도 얻지 못합니다.\n(수련 등급: 미숙련 U · 숙련 T · 전문가 E · 달인 M · 전설 L)',
+        desc: '이 무기 범주로 공격할 때 명중 굴림에 더하는 숙련 보너스입니다. 숙련되지 않으면 명중에 아무 보너스도 얻지 못합니다.\n(수련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
         actions: null, roll: null,
       };
     }
@@ -132,7 +132,7 @@
       return {
         title: '갑옷 숙련', label: catKo, mod: profB, rank,
         cols: [{ h: '숙련', v: profB }],
-        desc: '이 갑옷 범주를 착용했을 때(비무장은 갑옷을 안 입었을 때) 방어 등급(AC)에 더하는 숙련 보너스입니다.\n(수련 등급: 미숙련 U · 숙련 T · 전문가 E · 달인 M · 전설 L)',
+        desc: '이 갑옷 범주를 착용했을 때(비무장은 갑옷을 안 입었을 때) 방어 등급(AC)에 더하는 숙련 보너스입니다.\n(수련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
         actions: null, roll: null,
       };
     }
@@ -246,7 +246,7 @@
     for (const p of pred) {
       if (typeof p !== 'string') continue;
       let m;
-      if ((m = /^action:([a-z0-9-]+)$/.exec(p))) { const a = (typeof PF2eAction !== 'undefined' && PF2eAction.getActionLegacy) ? PF2eAction.getActionLegacy(m[1]) : null; out.push('「' + ((a && (a.name_ko || a.name)) || m[1]) + '」 때'); }
+      if ((m = /^action:([a-z0-9-]+)$/.exec(p))) { const a = (typeof PF2eAction !== 'undefined' && PF2eAction.getActionLegacy) ? PF2eAction.getActionLegacy(m[1]) : null; out.push('‘' + ((a && (a.name_ko || a.name)) || m[1]) + '’ 때'); }
       else if ((m = /^target:condition:([a-z-]+)$/.exec(p))) out.push('대상이 ' + cond(m[1]) + ' 상태일 때');
       else if ((m = /^self:condition:([a-z-]+)$/.exec(p))) out.push(cond(m[1]) + ' 상태일 때');
       else if ((m = /^(?:item|origin):trait:([a-z0-9-]+)$/.exec(p))) out.push(trait(m[1]) + ' 특성에 대해');
@@ -270,7 +270,7 @@
       off.push(row(m, true, note, m.why === 'predicate' ? st.mods.indexOf(m) : null));
     }
     let html = '<div class="pi-card"><div class="pi-sec-h">계산 내역</div>' + on.map(m => row(m, false)).join('');
-    if (off.length) html += '<div class="pi-sec-h" style="margin-top:10px;">지금은 빠진 것 · 해당하는 상황이면 눌러서 더하세요</div>' + off.join('');
+    if (off.length) html += '<div class="pi-sec-h" style="margin-top:10px;">지금은 빠진 것: 해당하는 상황이면 눌러서 더하세요</div>' + off.join('');
     return html + '</div>';
   }
   // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
@@ -309,7 +309,7 @@
   function _pickToggle(i) { if (!_pick || !_pick.st) return; if (_pick.on.has(i)) _pick.on.delete(i); else _pick.on.add(i); _pickRefresh(); }
   function _pickExtra(d) { if (!_pick) return; _pick.extra = Math.max(-20, Math.min(20, (_pick.extra || 0) + d)); _pickRefresh(); }
   function _extraHtml() {
-    return '<div class="pi-card pi-extra"><span class="pi-extra-h">임시 보너스·페널티 <span class="pi-mod-w">이번 굴림에만</span></span>'
+    return '<div class="pi-card pi-extra"><span class="pi-extra-h">임시 보너스와 페널티 <span class="pi-mod-w">이번 굴림에만</span></span>'
       + '<span class="pi-extra-ctl"><button onclick="ProfInfo.extra(-1)">−</button><span class="pi-extra-v">+0</span><button onclick="ProfInfo.extra(1)">+</button></span></div>';
   }
   function _coreStat(kind, id) {

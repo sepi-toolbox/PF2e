@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex">
-<title>규칙 찾기 · Pathforge</title>
+<title>규칙 찾기 | Pathforge</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#17130d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -126,7 +126,7 @@ const auth = firebase.auth(), db = firebase.firestore();
 <div id="rx" hidden>
   <aside id="rx-side">
     <div id="rx-controls">
-      <input id="rx-q" class="pf-input" type="search" placeholder="엄폐, cover, grabbed…" aria-label="규칙 찾기 (한글·영어)" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="rx-q" class="pf-input" type="search" placeholder="엄폐, cover, grabbed…" aria-label="규칙 찾기 (한글과 영어)" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="chips" id="rx-cats"></div>
     </div>
     <div id="rx-list"></div>
@@ -240,7 +240,7 @@ const named = r => { const v = RulesFinder.norm(q); return RulesFinder.norm(r.k)
 const kind = r => r.c === 'book' ? '규칙서' : r.s && r.c !== 'rules' ? r.s : CATKO[r.c];
 const lv = r => r.l === undefined ? '' : r.c === 'spells' ? r.l + '랭크' : r.l + '레벨';
 function row(r, i, snip) {
-  const sub = r.c === 'monsters' ? r.m.map(m => m.join(' ')).join(' · ') : null;
+  const sub = r.c === 'monsters' ? r.m.map(m => m.join(' ')).join(', ') : null;
   const where = r.c === 'book' ? [r.ch, r.sec, r.s].filter(Boolean).join(' › ') : '';
   return '<button class="pf-row" data-key="' + esc(r.key) + '"' + (i >= 0 ? ' data-i="' + i + '"' : '') + '><span class="kind">' + esc(kind(r)) + (lv(r) ? '<br>' + lv(r) : '') + '</span><span class="pf-row-main"><b>' + hi(r.k) + (r.e ? '<em>' + hi(r.e) + '</em>' : '') + '</b>' +
     (where ? '<small>' + esc(where) + '</small>' : '') + (snip ? '<small>' + (sub !== null ? esc(sub) : hi(RulesFinder.snippet(r, named(r) ? '' : q))) + '</small>' : '') + '</span></button>';
@@ -253,7 +253,7 @@ function draw() {
     counts = {}; for (const c of CATS) counts[c[0]] = 0; counts[''] = all.length; all.forEach(x => counts[x.r.c]++); if (cat) counts[cat] = one.length; else counts.book = ix.find(q, { cat: 'book' }).length;
     shown = one.slice(0, LIMIT).map(x => x.r); sel = shown.length ? 0 : -1;
     list.innerHTML = shown.length ? shown.map((r, i) => row(r, i, true)).join('') + (one.length > LIMIT ? '<p class="pf-note">' + one.length.toLocaleString() + '건 가운데 ' + LIMIT + '건입니다. 낱말을 더하면 좁혀집니다.</p>' : '')
-      : '<p class="pf-note">「' + esc(q.trim()) + '」을(를) 찾지 못했습니다.' + (cat ? '<br>전체에서 찾으려면 위의 「전체」를 누르세요.' : '') + '</p>';
+      : '<p class="pf-note">‘' + esc(q.trim()) + '’을(를) 찾지 못했습니다.' + (cat ? '<br>전체에서 찾으려면 위의 ‘전체’를 누르세요.' : '') + '</p>';
     list.scrollTop = 0; mark();
   } else if (!cat || cat === 'book') list.innerHTML = toc();
   else if (cat === 'gm') { const g = new Map(); for (const t of ix.all) if (t.r.c === 'gm') { if (!g.has(t.r.s)) g.set(t.r.s, []); g.get(t.r.s).push(t.r); }
@@ -283,7 +283,7 @@ function show(r, keep) {
   const again = cur === r; cur = r; if (!again) whole = false;
   const isBook = r.c === 'book', rel = ix.same(r), pinned = pins.includes(r.key), card = $('rx-card'), top = $('rx-read').scrollTop;
   let body = r.d;
-  if (isBook) { body = r.h; if (whole) for (let j = r.i + 1; j < book.length && book[j].lv > r.lv; j++) { const b = book[j]; body += '<h' + b.lv + '>' + esc(b.k) + ' <small>' + esc(b.e) + (b.s ? ' · ' + esc(b.s) : '') + '</small></h' + b.lv + '>' + b.h; } }
+  if (isBook) { body = r.h; if (whole) for (let j = r.i + 1; j < book.length && book[j].lv > r.lv; j++) { const b = book[j]; body += '<h' + b.lv + '>' + esc(b.k) + ' <small>' + esc(b.e) + (b.s ? ', ' + esc(b.s) : '') + '</small></h' + b.lv + '>' + b.h; } }
   else if (r.en) body += '<blockquote>' + r.en + '</blockquote>';
   body = body.replace(/<table/g, '<div class="tw"><table').replace(/<\/table>/g, '</table></div>');
   const kids = isBook && book[r.i + 1] && book[r.i + 1].lv > r.lv, sub = [];
@@ -295,8 +295,8 @@ function show(r, keep) {
       (kids ? '<button class="chip' + (whole ? ' on' : '') + '" data-do="whole">아래 항목까지 펼치기</button>' : '') + (r.roll ? '<button class="chip" data-do="roll">굴리기 ' + esc(r.f || '') + '</button><span id="rx-roll" role="status"></span>' : '') + (r.c === 'gm' && / 덱$/.test(r.s) ? '<button class="chip" data-do="draw">한 장 뽑기</button>' : '') + (r.c === 'monsters' ? '<a class="chip" style="text-decoration:none" target="_blank" href="Bestiary.html#' + encodeURIComponent(r.id) + '">도감에서 열기</a>' : '') + '</div>' +
     (r.c !== 'monsters' && (r.m && r.m.length || r.t && r.t.length || r.a || (isBook && r.s)) ? '<dl class="meta">' + (isBook && r.s ? '<dt>분류</dt><dd>' + esc(r.s) + '</dd>' : '') + (r.t && r.t.length ? '<dt>특성</dt><dd>' + r.t.map(esc).join(', ') + '</dd>' : '') + (r.m || []).map(m => '<dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd>').join('') + (r.a ? '<dt>옛 이름</dt><dd>' + esc(r.a.join(', ')) + '</dd>' : '') + '</dl>' : '') +
     (r.c === 'monsters' ? '<div class="body" id="rx-stat"><p class="pf-note">능력치를 불러오는 중…</p></div>' : '<div class="body' + (showEn ? '' : ' no-en') + '">' + (body || (sub.length ? '' : '<p class="pf-note">본문이 없습니다.</p>')) + '</div>') +
-    (sub.length ? '<div class="rel">' + sub.map(b => '<button data-key="' + esc(b.key) + '">' + esc(b.k) + '</button>').join(' · ') + '</div>' : '') +
-    (rel.length ? '<div class="rel"><b>같은 이름</b> ' + rel.map(x => '<button data-key="' + esc(x.key) + '">' + esc(kind(x) + ' 「' + x.k + '」') + '</button>').join(' · ') + '</div>' : '') + '</article>' +
+    (sub.length ? '<div class="rel">' + sub.map(b => '<button data-key="' + esc(b.key) + '">' + esc(b.k) + '</button>').join(', ') + '</div>' : '') +
+    (rel.length ? '<div class="rel"><b>같은 이름</b> ' + rel.map(x => '<button data-key="' + esc(x.key) + '">' + esc(kind(x) + ' ‘' + x.k + '’') + '</button>').join(', ') + '</div>' : '') + '</article>' +
     (isBook ? '<div class="turn">' + [book[r.i - 1], book[r.i + 1]].map((b, i) => b ? '<button class="pf-button" data-key="' + esc(b.key) + '">' + (i ? '다음: ' : '이전: ') + esc(b.k) + '</button>' : '<span></span>').join('') + '</div>' : '');
   if (q.trim()) paint(card.querySelector('.body'));
   if (r.c === 'monsters') stat(r);
@@ -319,7 +319,7 @@ function drawPins() {
   const rs = pins.map(k => ix.get(k)).filter(Boolean); $('rx-pins').hidden = !rs.length;
   $('rx-pins').innerHTML = rs.map(r => '<span class="chip' + (cur === r ? ' on' : '') + '"><button data-key="' + esc(r.key) + '">' + esc(r.k) + '</button><button data-unpin="' + esc(r.key) + '" aria-label="' + esc(r.k) + ' 빼기">✕</button></span>').join('');
 }
-function hint() { cur = null; $('rx-card').innerHTML = '<p class="pf-note" style="margin-top:60px">왼쪽 칸에 한글이나 영어로 치면 바로 찾습니다.<br><kbd>/</kbd> 찾기 칸으로 · <kbd>↑</kbd> <kbd>↓</kbd> 고르기 · <kbd>Enter</kbd> 열기 · <kbd>Esc</kbd> 지우기</p>'; drawPins(); }
+function hint() { cur = null; $('rx-card').innerHTML = '<p class="pf-note" style="margin-top:60px">왼쪽 칸에 한글이나 영어로 치면 바로 찾습니다.<br><kbd>/</kbd> 찾기 칸으로, <kbd>↑</kbd> <kbd>↓</kbd> 고르기, <kbd>Enter</kbd> 열기, <kbd>Esc</kbd> 지우기</p>'; drawPins(); }
 
 // ── 움직임: 연 항목은 주소에 남는다(뒤로 가기 = 앞에 보던 항목) ──
 function open(key) { if (!ix.get(key)) return; const h = '#' + encodeURIComponent(key); if (location.hash === h) route(); else location.hash = h; }

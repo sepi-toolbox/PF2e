@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="robots" content="noindex">
-<title>공개할 책 · Pathforge</title>
+<title>공개할 책 | Pathforge</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#17130d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -83,9 +83,9 @@ let books = [], saved = new Set(), on = new Set(), loaded = false, off = null, f
 auth.onAuthStateChanged(u => {
   const ok = !!u && u.uid === PF2E_OWNER_UID; $('bk').hidden = $('bk-foot').hidden = !ok; $('gate').hidden = ok; if (off) { off(); off = null; } loaded = false;
   if (!ok) { $('gate-msg').textContent = u ? 'GM 도구는 소유자 전용입니다.' : 'GM 로비에서 로그인한 뒤 다시 열어 주세요.'; $('gate-go').hidden = false; return; }
-  if (!SID) { $('bk').hidden = $('bk-foot').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = 'GM 로비에서 세션을 고른 뒤 「공개할 책」을 눌러 주세요.'; $('gate-go').hidden = false; return; }
+  if (!SID) { $('bk').hidden = $('bk-foot').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = 'GM 로비에서 세션을 고른 뒤 ‘공개할 책’을 눌러 주세요.'; $('gate-go').hidden = false; return; }
   $('bk-list').innerHTML = '<p class="pf-note">불러오는 중…</p>'; foot();
-  db.collection(DEV ? 'sessions_dev' : 'sessions').doc(SID).get().then(d => { if (d.exists) $('bk-title').textContent = '공개할 책 · ' + (d.data().name || '세션'); }).catch(() => {});
+  db.collection(DEV ? 'sessions_dev' : 'sessions').doc(SID).get().then(d => { if (d.exists) $('bk-title').textContent = '공개할 책: ' + (d.data().name || '세션'); }).catch(() => {});
   fetch('data/derived/books.json?v=1.0').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
     off = DOC.onSnapshot(d => { if (!d.exists && d.metadata && d.metadata.fromCache) return; const dirty = loaded && key(on) !== key(saved); saved = new Set((d.exists && d.data().open) || []); if (!dirty) on = new Set(saved); loaded = true; draw(); }, fail);
   }).catch(fail);
@@ -95,7 +95,7 @@ const what = b => [(b.classes || []).length ? '클래스 ' + b.classes.join(', '
 const hits = () => { const q = $('bk-q').value.trim().toLowerCase(); return q ? books.filter(b => (name(b) + ' ' + b.t + ' ' + (b.classes || []).join(' ') + ' ' + (b.ancestries || []).join(' ')).toLowerCase().includes(q)) : books; };
 function draw() {
   if (!loaded) return; const l = hits(), q = $('bk-q').value.trim();
-  $('bk-list').innerHTML = '<p class="pf-note">「리마스터 전」이 붙은 책의 자료는 레거시 사용을 켰을 때만 보입니다. GM 로비의 세션 화면에서 모두에게 켤 수 있습니다.</p>' + GR.map(([g, t, note]) => { const r = l.filter(b => b.g === g); if (!r.length) return ''; const n = r.filter(b => on.has(b.t)).length, fold = folded[g] && !q;
+  $('bk-list').innerHTML = '<p class="pf-note">‘리마스터 전’이 붙은 책의 자료는 레거시 사용을 켰을 때만 보입니다. GM 로비의 세션 화면에서 모두에게 켤 수 있습니다.</p>' + GR.map(([g, t, note]) => { const r = l.filter(b => b.g === g); if (!r.length) return ''; const n = r.filter(b => on.has(b.t)).length, fold = folded[g] && !q;
     return `<section class="pf-card bk-sec"><h2 class="pf-band">${t} <small>${g === 'core' ? note : n + '/' + r.length + '권'}</small>${g === 'etc' && !q ? `<button class="pf-button small" data-fold="${g}" aria-expanded="${!fold}">${fold ? '펼치기' : '접기'}</button>` : ''}</h2>${fold ? '' : r.map(b => `<label class="bk ${g === 'core' ? 'fix' : ''}"><input type="checkbox" data-t="${esc(b.t)}" ${g === 'core' ? 'checked disabled' : on.has(b.t) ? 'checked' : ''}><span><b>${esc(name(b))}${b.old ? '<i>리마스터 전</i>' : ''}</b>${what(b).map(x => `<small>${esc(x)}</small>`).join('')}</span></label>`).join('')}</section>`; }).join('') || '<p class="pf-note">찾는 책이 없습니다.</p>';
   foot();
 }

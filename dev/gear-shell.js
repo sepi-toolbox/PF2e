@@ -202,7 +202,7 @@
     G.PFImage.attachment(file).then(function (res) {
       _bugImageData = res.dataUrl;
       var kb = Math.round((_bugImageData.length * 0.75) / 1024);
-      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부됨 · 약 ' + kb + 'KB (자동 압축)</div>';
+      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부됨, 약 ' + kb + 'KB (자동 압축)</div>';
     }).catch(function (err) {
       console.error('[bug-image]', err); _bugImageData = null;
       if (prev) prev.innerHTML = '<span style="font-size:11px;color:#d05050;">이미지 처리 실패</span>';

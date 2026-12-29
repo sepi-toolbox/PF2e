@@ -201,7 +201,7 @@
       containers.push({ key, name: itemEn({ name: c.name }) || String(c.name || '').trim() || 'Backpack', ignoreBulk: !!c.ignoreBulk });
       (c.items || []).forEach(e => putEquip(e, key));
     });
-    if (stowedArms) warn.push('가방 안에 넣은 무기·갑옷·방패는 꺼낸 상태로 들어갑니다(들거나 입지는 않은 상태).');
+    if (stowedArms) warn.push('가방 안에 넣은 무기, 갑옷, 방패는 꺼낸 상태로 들어갑니다(들거나 입지는 않은 상태).');
     // 사역마: 이름과 고른 능력. 동물 동료는 가져오기 모듈만으로는 들어가지 않는다
     const familiars = [];
     (st.pets || []).forEach(p => {
@@ -418,8 +418,8 @@
       document.body.appendChild(a); a.click();
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
       if (typeof closeGearMenu === 'function') closeGearMenu();
-      const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 위쪽의 망치 단추(Pathforge Importer) → 「파일」에서 이 파일을 고르면 됩니다.';
-      alert(out.warnings.length ? head + '\n\n확인할 점\n· ' + out.warnings.join('\n· ') : head);
+      const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 위쪽의 망치 단추(Pathforge Importer) → ‘파일’에서 이 파일을 고르면 됩니다.';
+      alert(out.warnings.length ? head + '\n\n확인할 점\n- ' + out.warnings.join('\n- ') : head);
     } catch (e) { alert('내보내기 실패: ' + e.message); }
   }
 

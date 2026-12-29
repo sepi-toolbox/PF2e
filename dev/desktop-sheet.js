@@ -151,7 +151,7 @@ const DesktopSheet = (() => {
     el('sheet-paper')?.remove();
     const paper = node('article');
     paper.id='sheet-paper';
-    paper.append(node('h1','',[el('f-name').value,name].filter(Boolean).join(' · ')));
+    paper.append(node('h1','',[el('f-name').value,name].filter(Boolean).join(', ')));
     for (const src of document.querySelectorAll(selector)) {
       const copy = src.cloneNode(true);
       copy.querySelectorAll('button,input,select,img,pf-icon,.mobile-only,.feat-traits-row:empty,.teml-c:not(.on)').forEach(n=>n.remove());
@@ -185,7 +185,7 @@ const DesktopSheet = (() => {
       const notes = [];
       if (at.boosts) notes.push('능력치 증강 × '+at.boosts);
       if (at.skillIncrease) notes.push('기술 증가');
-      if (notes.length) section.append(node('div','future-info',notes.join(' · ')));
+      if (notes.length) section.append(node('div','future-info',notes.join(', ')));
       for (const [type,title] of Object.entries(featKinds)) {
         const key = type+'Feat';
         if (!at[key] || (type==='ancestry' && !state.selectedAncestry)) continue;

@@ -947,12 +947,12 @@ function renderLores() {
   if (_S) {   // 계산 코어: 지식 기술 목록 전체(배경·재주·규칙이 준 것 + 손으로 넣은 것)
     const customSet = new Set((state.customLores || []).map(l => String(l.name || '').trim().toLowerCase()));
     const rows = _S.lores.slice();
-    if (!rows.length) { host.innerHTML = '<div style="color:var(--text2);font-size:11px;padding:2px 0;">없음 — 「＋ 편집」으로 추가하거나 배경·재주로 획득합니다.</div>'; return; }
+    if (!rows.length) { host.innerHTML = '<div style="color:var(--text2);font-size:11px;padding:2px 0;">없음 — ‘＋ 편집’으로 추가하거나 배경과 재주로 획득합니다.</div>'; return; }
     host.innerHTML = rows.map((lo, i) => {
       const rk = ['U', 'T', 'E', 'M', 'L'][lo.rank] || 'U';
       const isCustom = lo.source === 'manual' || customSet.has(String(lo.name || '').trim().toLowerCase());
       const nm = (lo.name || '').trim() ? String(lo.name).replace(/&/g, '&amp;').replace(/</g, '&lt;') : '<span style="color:var(--text2);">(이름 없음)</span>';
-      const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경·재주가 부여 — 출처에서만 편집">부여</span>';
+      const src = isCustom ? '' : '<span style="font-size:9px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:middle;" title="배경과 재주가 부여 — 출처에서만 편집">부여</span>';
       return `<div class="skill-row pbr"><button class="quick-check" type="button" title="지식 바로 굴리기"></button><span class="prof-rank-badge ${RANK_CLASSES[lo.rank * 2] || ''}">${rk}</span><span class="skill-attr">${String(lo.ability || 'int').toUpperCase()}</span><span class="skill-name">${nm}${src}</span><span class="skill-total" id="lore-val-${i}">+0</span><span class="stat-break" id="lore-val-${i}-bd"></span></div>`;
     }).join('');
     rows.forEach((lo, i) => _paintStat(document.getElementById('lore-val-' + i), lo));

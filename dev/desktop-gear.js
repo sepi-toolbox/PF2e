@@ -119,7 +119,7 @@ const DesktopGear = (() => {
         if (!select(row,c.en)) return;
         condition = c;
         const heading = document.createElement('h3');
-        heading.textContent = c.name + ' · ' + c.en;
+        heading.textContent = c.name + ' ' + c.en;
         const desc = document.createElement('p');
         desc.textContent = c.desc;
         detail.replaceChildren(heading,desc);
@@ -229,7 +229,7 @@ const DesktopGear = (() => {
           note.className = 'gear-destination';
           note.textContent = kind === 'weapon'
             ? '획득 후 '+(mobile()?'공격':'무기')+' 탭에 표시됩니다.'
-            : '획득 후 방어 탭의 여벌 갑옷 · 방패에서 장착할 수 있습니다.';
+            : '획득 후 방어 탭의 여벌 갑옷과 방패에서 장착할 수 있습니다.';
           detail.querySelector('.modal-detail-title').after(note);
         }
         detail.prepend(detail.querySelector('.equip-give-buy'));
@@ -391,8 +391,8 @@ const DesktopGear = (() => {
       node.textContent = content;
       paper.append(node);
     };
-    line('h1', (el('f-name').value || '캐릭터')+' · 장비');
-    line('p', Array.from(document.querySelectorAll('.currency-chip'),c=>c.title+' '+c.querySelector('input').value).join('   ·   '));
+    line('h1', (el('f-name').value || '캐릭터')+': 장비');
+    line('p', Array.from(document.querySelectorAll('.currency-chip'),c=>c.title+' '+c.querySelector('input').value).join(', '));
     line('p','총 부피 '+el('bulk-total').textContent+'   /   과적 기준 '+el('bulk-max').textContent+'   /   한계 '+el('bulk-limit').textContent);
     const items = (name, list) => {
       line('h2',name);
@@ -402,7 +402,7 @@ const DesktopGear = (() => {
     for (const c of state.containers || []) items(c.name,c.items);
     if (state.formulas?.length) {
       line('h2','제조법');
-      for (const f of state.formulas) line('div',f.name+' · '+f.level+'레벨');
+      for (const f of state.formulas) line('div',f.name+', '+f.level+'레벨');
     }
     document.body.append(paper);
     window.addEventListener('afterprint',()=>paper.remove(),{once:true});

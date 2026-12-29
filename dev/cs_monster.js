@@ -484,7 +484,7 @@
     if(sp.cost) m.push(`<b>비용</b> ${_esc(ko('cost',sp.cost))}`);
     if(sp.ritual){ const p=sp.ritual.primary||{}, q=sp.ritual.secondary||{}; if(p.check) m.push(`<b>주 판정</b> ${_esc(ko('ritual',p.check))}`); if(q.casters) m.push(`<b>보조 시전자</b> ${_esc(q.casters)}명${q.checks?` (${_esc(ko('ritual',q.checks))})`:''}`); }
     if(sp.defense && sp.defense.save && sp.defense.save.statistic) m.push(`<b>방어</b> ${sp.defense.save.basic?'기본 ':''}${_esc(_g('save',sp.defense.save.statistic))}`);
-    return m.length?`<div class="mon-spell-meta">${m.join(' · ')}</div>`:'';
+    return m.length?`<div class="mon-spell-meta">${m.join(', ')}</div>`:'';
   }
   // 면역/저항/약점 enum 한글화 (피해형 → 상태이상 → 특성 → slug)
   function _resName(slug){
@@ -572,9 +572,9 @@
       const eff=(st.effects||[]).map(s=>_esc(_effKo(s)));
       const map=st.traits.includes('agile')?4:5;
       h+=`<div class="mon-strike">`;
-      h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name">${_esc(st.name.ko)}</span><span class="mon-strike-atk">${_sign(st.bonus)}${c.type==='hazard'?'':` <small title="다중 공격 페널티를 넣은 둘째·셋째 공격">${_sign(st.bonus-map)} / ${_sign(st.bonus-2*map)}</small>`}</span></div>`;
+      h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name">${_esc(st.name.ko)}</span><span class="mon-strike-atk">${_sign(st.bonus)}${c.type==='hazard'?'':` <small title="다중 공격 페널티를 넣은 둘째와 셋째 공격">${_sign(st.bonus-map)} / ${_sign(st.bonus-2*map)}</small>`}</span></div>`;
       h+=`<div class="mon-strike-bd"><span class="mon-strike-dmg">${dmg||'—'}</span>`;
-      if(st.range) h+=`<span class="mon-strike-rng">사거리 ${st.range}피트${st.reload!=null?` · 재장전 ${_esc(st.reload)}`:''}</span>`;
+      if(st.range) h+=`<span class="mon-strike-rng">사거리 ${st.range}피트${st.reload!=null?`, 재장전 ${_esc(st.reload)}`:''}</span>`;
       h+=`</div>`;
       if(st.traits.length||eff.length) h+=`<div class="mon-strike-tr">${st.traits.map(t=>_traitChip(t,'sm')).join('')}${eff.length?`<span class="mon-plus">＋ ${eff.join(', ')}</span>`:''}</div>`;
       h+=`</div>`;
@@ -705,7 +705,7 @@
     h+=_line('주인',c.type==='familiar'&&e.creature?_esc(e.creature):'')+_line('성별',_esc(e.gender||''))+_line('나이',_esc(e.age||''));
     if(s.attributes?.hp?.value&&c.type!=='familiar') h+=_line('HP',s.attributes.hp.value);
     const ab=s.boosts||{}, bk=Object.keys(ab).filter(k=>ab[k]?.length);
-    h+=_line('능력치 부양',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join('·')}`).join(', '));
+    h+=_line('능력치 부양',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join(', ')}`).join('; '));
     h+=_line('기술',Object.entries(s.skills||{}).map(([k,x])=>`${_esc(_g('skill',k))} ${RANK_KO[x.rank]||''}`).concat(it.filter(i=>i.type==='lore').map(i=>`${_esc(nm(i))} ${RANK_KO[i.system?.proficient?.value]||''}`)).join(', '));
     h+=_line('언어',(s.languages||[]).map(x=>_esc(_g('language',x))).join(', '));
     h+=_line('권장 행동',(e.edicts||[]).map(_esc).join(', '))+_line('금기',(e.anathema||[]).map(_esc).join(', '))+`</div>`;

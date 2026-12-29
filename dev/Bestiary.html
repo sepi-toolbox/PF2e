@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>몬스터 도감 · Pathforge</title>
+<title>몬스터 도감 | Pathforge</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#17130d">
 <meta name="mobile-web-app-capable" content="yes">
@@ -89,7 +89,7 @@
         <span class="bx-row-lbl" data-t="출처">출처</span>
       </div>
       <div id="bx-more">
-        <button class="pf-button small" id="bx-more-btn" onclick="toggleMore()" data-t="모험책·탈것까지 보기">모험책·탈것까지 보기</button>
+        <button class="pf-button small" id="bx-more-btn" onclick="toggleMore()" data-t="모험책과 탈것까지 보기">모험책과 탈것까지 보기</button>
         <p class="pf-note" id="bx-more-note" data-t="모험에 나올 적과 함정이 그대로 보입니다. 마스터만 켜세요.">모험에 나올 적과 함정이 그대로 보입니다. 마스터만 켜세요.</p>
         <select id="bx-pack" class="pf-input" onchange="setPack(this.value)" hidden></select>
       </div>
@@ -167,7 +167,7 @@ async function toggleMore(on){
     btn.disabled = false;
   }
   try{ localStorage.setItem('pf_bestiary_more', _more?'1':''); }catch(e){}
-  btn.dataset.t = btn.textContent = _more ? '모험책·탈것 숨기기' : '모험책·탈것까지 보기';
+  btn.dataset.t = btn.textContent = _more ? '모험책과 탈것 숨기기' : '모험책과 탈것까지 보기';
   btn.classList.toggle('on', _more);
   sel.hidden = kb.hidden = !_more; document.getElementById('bx-more-note').hidden = _more;
   if(!_more){ _pack=''; sel.value=''; _kind=''; kb.querySelectorAll('.bx-chip').forEach((x,i)=>x.classList.toggle('on',i===0)); }
@@ -225,7 +225,7 @@ function render(){
       const row = document.createElement('div');
       row.className = 'bx-item'+(v.id===_selId?' sel':''); row.dataset.id=v.id;
       const rar = (v.rarity && v.rarity!=='common') ? '<span class="bx-rar rar-'+v.rarity+'" title="'+v.rarity+'"></span>' : '';
-      const src = v.more ? ' · '+esc(packLabel(v.source)) : '';
+      const src = v.more ? ', '+esc(packLabel(v.source)) : '';
       row.innerHTML =
         '<div class="bx-lv" title="레벨">'+v.level+'</div>'+
         '<div class="bx-nm"><div class="ko">'+esc(v.ko)+'</div><div class="en">'+esc(v.en)+src+'</div></div>'+rar;
