@@ -193,7 +193,7 @@
  },
  "affixed-to-harness": {
   "name_en": "Affixed To Harness",
-  "name_ko": "하네스에 부착",
+  "name_ko": "마구에 부착",
   "desc_ko": "",
   "has_desc": false
  },
@@ -3001,7 +3001,7 @@
  },
  "description-none": {
   "name_en": "Description None",
-  "name_ko": "이 특성은 설명이 없습니다.",
+  "name_ko": "이 특성에는 설명이 없습니다.",
   "desc_ko": "",
   "has_desc": false
  },
@@ -4453,7 +4453,7 @@
  },
  "experiment": {
   "name_en": "Experiment",
-  "name_ko": "실험적",
+  "name_ko": "실험",
   "desc_ko": "실험체 미확인 크리처는 연금술, 공학, 마법, 의식으로 의도적으로 개조되어 어느 정도 구조물의 요소를 지닙니다. 강력하지만 그 과정은 불안정하고 불완전합니다.",
   "has_desc": true
  },
@@ -4927,7 +4927,7 @@
  },
  "hindering": {
   "name_en": "Hindering",
-  "name_ko": "방해",
+  "name_ko": "제약",
   "desc_ko": "이 갑옷은 너무 무겁고 거추장스러워 무슨 수를 써도 움직임이 느려집니다. 모든 속도에 –5 페널티를 받습니다(최소 속도 5피트). 이는 갑옷의 속도 페널티와 별개로 더해지며, 근력이나 능력으로 갑옷의 속도 페널티를 줄이거나 무시하더라도 적용됩니다.",
   "has_desc": true
  },
@@ -4996,6 +4996,12 @@
   "name_ko": "삽입된",
   "desc_ko": "",
   "has_desc": false
+ },
+ "impossible": {
+  "name_en": "Impossible",
+  "name_ko": "불가능",
+  "desc_ko": "모든 불가능 주문에는 불가능 특성이 있습니다. 이 특성은 크리처의 일생에 단 한 번만 시전할 수 있는 주문임을 나타냅니다. 불가능 특성이 있는 주문을 시전한 크리처는 다시는 불가능 특성이 있는 어떤 주문도 시전할 수 없습니다. 주문을 시전하고 한 시간이 지나면 시전자는 그 주문의 「망각의 낙인」 항목에 적힌 결과를 겪기 시작합니다. 그 항목에는 낙인의 효과를 치유하는 방법도 실려 있습니다. 이 특성이 있는 주문은 상쇄하기도 더 어렵습니다. 이 주문에 대한 상쇄 판정은 굴린 것보다 성공 등급이 한 단계 낮은 결과가 되며, 주문을 자동으로 상쇄하는 효과는 실패합니다. 불가능 주문에는 주문변형 효과를 적용할 수 없습니다.",
+  "has_desc": true
  },
  "impulse": {
   "name_en": "Impulse",
@@ -5083,7 +5089,7 @@
  },
  "installed-in-armor": {
   "name_en": "Installed In Armor",
-  "name_ko": "갑옷에 설치됨",
+  "name_ko": "갑옷에 장착됨",
   "desc_ko": "",
   "has_desc": false
  },
@@ -5171,6 +5177,18 @@
   "desc_ko": "",
   "has_desc": false
  },
+ "integrated-1d6-s": {
+  "name_en": "Integrated1d6S",
+  "name_ko": "일체형 1d6 참격",
+  "desc_ko": "",
+  "has_desc": false
+ },
+ "integrated-1d6-s-versatile-p": {
+  "name_en": "Integrated1d6SVersatileP",
+  "name_ko": "일체형 1d6 참격 (다용도 관통)",
+  "desc_ko": "",
+  "has_desc": false
+ },
  "intelligent": {
   "name_en": "Intelligent",
   "name_ko": "지성체",
@@ -5199,6 +5217,12 @@
   "name_en": "Investigator",
   "name_ko": "조사자",
   "desc_ko": "조사자 클래스의 능력을 나타냅니다.",
+  "has_desc": true
+ },
+ "invocation": {
+  "name_en": "Invocation",
+  "name_ko": "기원",
+  "desc_ko": "발동 행동을 쓰면 룬스미스는 룬의 진명을 불러 룬에 힘을 불어넣습니다. 또렷하고 힘찬 목소리로 말할 수 있어야 하며, 다른 능력으로 바뀌지 않는 한 대상 룬에서 30피트 이내에 있어야 합니다. 이런 행동에는 룬의 발동 효과를 일으킨 뒤 룬이 사라지게 하는 룬 발동 행동이 포함됩니다. 룬 발동은 보통 룬 두 개를 발동하지만, 룬 발동을 포함하는 다른 능력은 그 수나 발동할 수 있는 룬을 바꾸기도 합니다.",
   "has_desc": true
  },
  "jotunborn": {
@@ -5597,6 +5621,12 @@
   "desc_ko": "파충류의 특징과 뱀의 머리를 지닌 전통주의 혈통입니다.",
   "has_desc": true
  },
+ "necromancer": {
+  "name_en": "Necromancer",
+  "name_ko": "네크로맨서",
+  "desc_ko": "이는 네크로맨서 클래스의 능력을 나타냅니다.",
+  "has_desc": true
+ },
  "nephilim": {
   "name_en": "Nephilim",
   "name_ko": "네피림",
@@ -5635,7 +5665,7 @@
  },
  "oath": {
   "name_en": "Oath",
-  "name_ko": "맹세",
+  "name_ko": "서약",
   "desc_ko": "맹세는 당신의 규율에 계율를 하나 더합니다. 이 특성이 있는 재주는 보통 하나만 가질 수 있습니다.",
   "has_desc": true
  },
@@ -6161,6 +6191,12 @@
   "desc_ko": "이 특성이 있는 능력은 로그 클래스의 것입니다.",
   "has_desc": true
  },
+ "runesmith": {
+  "name_en": "Runesmith",
+  "name_ko": "룬스미스",
+  "desc_ko": "이는 룬스미스 클래스의 능력을 나타냅니다.",
+  "has_desc": true
+ },
  "s": {
   "name_en": "S",
   "name_ko": "특성",
@@ -6369,6 +6405,12 @@
   "name_en": "Skill",
   "name_ko": "기술",
   "desc_ko": "기술 특성이 있는 일반 재주는 기술과 그 행동을 향상시키거나 기술의 새 행동을 줍니다. 이 특성이 있는 재주는 클래스가 기술 재주나 일반 재주를 줄 때 고를 수 있습니다. 기술 특성이 있는 아키타입 재주는 그 아키타입의 헌신 재주가 있으면 기술 재주 대신 고를 수 있습니다.",
+  "has_desc": true
+ },
+ "skirmish": {
+  "name_en": "Skirmish",
+  "name_ko": "유격",
+  "desc_ko": "유격 조우에서만 쓸 수 있는 능력을 나타내는 특성입니다.",
   "has_desc": true
  },
  "skirmisher": {
@@ -6667,19 +6709,19 @@
  },
  "tearing": {
   "name_en": "Tearing",
-  "name_ko": "찢어짐",
+  "name_ko": "찢기",
   "desc_ko": "이 무기의 날에는 휘어진 이빨이 있어 피 흘리는 상처를 남깁니다. 이 무기로 크리처를 맞히면 지속 출혈 피해 1을 추가로 줍니다. 무기에 상급 강타 룬이 있으면 지속 출혈 피해 2로 늘어납니다.",
   "has_desc": true
  },
  "tech": {
   "name_en": "Tech",
-  "name_ko": "기술 장비",
+  "name_ko": "테크",
   "desc_ko": "기술 특성이 있는 장비는 전기에 의존하며 오작동 상태가 될 수 있습니다. 인공 지능, 로봇, 포탑처럼 기술 특성이 있는 크리처와 위험 요소도 있습니다. 기술 특성이 있는 갑옷에는 전자 장치, 컴퓨터 시스템, 내장 동력원, 통신 장치가 들어 있습니다. 기술 특성이 있는 방패에는 전자 장치, 컴퓨터 시스템, 내장 동력원이 들어 있습니다. 기술 특성이 있는 무기에는 전자 장치, 컴퓨터 시스템, 동력원이 들어 있습니다. 대개 내장 동력원에 의존하지만(동력 특성이 없는 근접 무기 등), 공격할 때마다 배터리를 소모하는 무기도 있습니다. 사이버네틱 증강은 마법이 아니라 기술이지만, 사이버네틱에 영향을 준다고 명시하지 않는 한 기술을 대상으로 하는 효과나 공격의 영향을 받지 않습니다.",
   "has_desc": true
  },
  "technological": {
   "name_en": "Technological",
-  "name_ko": "기술적",
+  "name_ko": "기술 장치",
   "desc_ko": "",
   "has_desc": false
  },
@@ -6711,6 +6753,12 @@
   "name_en": "Thaumaturge",
   "name_ko": "쏘마터지",
   "desc_ko": "타우마투르그 클래스의 능력을 나타냅니다.",
+  "has_desc": true
+ },
+ "thrall": {
+  "name_en": "Thrall",
+  "name_ko": "권속",
+  "desc_ko": "네크로맨서가 만들 수 있는 무지성 언데드를 노예라고 합니다. 노예를 만드는 주문이나 능력에는 노예 특성이 있습니다.",
   "has_desc": true
  },
  "thrown": {
@@ -7231,7 +7279,7 @@
  },
  "wood": {
   "name_en": "Wood",
-  "name_ko": "목재",
+  "name_ko": "나무",
   "desc_ko": "목재 특성이 있는 효과는 나무를 만들어 내거나 다룹니다. 나무를 다루는 효과는 나무가 없는 지역에서는 효과가 없습니다. 이 특성이 있는 크리처는 주로 나무로 이루어졌거나 마법적 나무와 이어져 있습니다.",
   "has_desc": true
  },

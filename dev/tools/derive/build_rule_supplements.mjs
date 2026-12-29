@@ -20,7 +20,12 @@ const J = f => JSON.parse(fs.readFileSync(path.join(DEV, f), 'utf8'));
 const PFDoc = (() => { try { require(path.join(DEV, 'cs_pf2e.js')); return require(path.join(DEV, 'core/pf_doc.js')); } catch (e) { return null; } })();
 const feats = J('data/store/feats.json'), spells = J('data/store/spells.json');
 const EDB = (() => { const e = J('data/derived/effects_db.json'); return e.EFFECTS_DB || e; })();
-const BOOKS = /^Pathfinder (Player Core|Player Core 2|GM Core|Monster Core|Monster Core 2|NPC Core)$/;
+const CORE_ONLY = /^Pathfinder (Player Core|Player Core 2|GM Core|Monster Core|Monster Core 2|NPC Core)$/;
+const BOOKS = /./;   // ALLBOOKS: 닫힌 책의 항목도 규칙은 미리 만들어 둔다(책을 열면 바로 동작)
+// 본문의 주문이 캐릭터 자신의 것이 아니거나(에이돌론), 조건에 따라 달라 자동으로 줄 수 없는 것
+const NOT_MINE = s => /-eidolon$/.test(s) || ['vengeful-oath', 'forge-blessed-dwarf'].includes(s);
+// 손으로 적는 것(MANUAL)이 대신하는 항목
+const BY_HAND = new Set(['chronomancers-secrets', 'advanced-elemental-spell', 'hallowed-initiate', 'advanced-hallowed-spell', 'speaker-in-training', 'grave-spells', 'avenging-runelord-dedication', 'dracomancer', 'elite-dracomancer']);
 const sById = {}; for (const s of spells) sById[s._id] = s;
 const subSlugs = new Set(); for (const s of (J('data/derived/subclasses.json').rows || [])) { subSlugs.add(s.id); const sl = PFDoc && PFDoc.subclassSlug(s.id, s.class_id); if (sl) subSlugs.add(sl); }
 // 본문이 다른 항목들을 나열만 하는 설명용 특성
@@ -32,7 +37,7 @@ const CHOICE = /your choice of|[Cc]hoose either|, or another|§ or §|from these
 const rows = [], rules = {};
 for (const x of feats) {
   if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
-  const slug = x.system.slug; if (!slug || subSlugs.has(slug) || SKIP[slug]) continue;
+  const slug = x.system.slug; if (!slug || subSlugs.has(slug) || SKIP[slug] || NOT_MINE(slug) || BY_HAND.has(slug)) continue;
   const html = String(x._desc_en || (x.system.description && x.system.description.value) || '');
   if (html.indexOf('spells-srd') === -1) continue;
   // 문장 단위로: 링크는 §id§ 로 바꿔 둔다
@@ -78,13 +83,13 @@ for (const x of feats.concat(heritages)) {
   const out = [];
   for (const s of text.split(/(?<=[.!?])\s+/)) {
     if (!/innate/i.test(s)) continue;
-    const ids = [...new Set([...s.matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => sById[id]))]; if (!ids.length) continue;
+    const ids = [...new Set([...s.replace(/Instead of casting §[^§]+§/, '').matchAll(/§([A-Za-z0-9]+)§/g)].map(m => m[1]).filter(id => sById[id]))]; if (!ids.length) continue;
     if (!/\b(can cast|gain)\b/i.test(s)) continue;
     const tm = [...s.matchAll(/\b(arcane|divine|occult|primal)\b/gi)].map(m => m[1].toLowerCase()); const tradition = new Set(tm).size === 1 ? tm[0] : null;
     const rm = s.match(/(\d+)(?:st|nd|rd|th)-rank/); const rank = rm ? +rm[1] : null;
     let uses = '1/day'; const um = s.match(/\b(once|twice|three times) per (day|week)\b/i);
-    if (/\bat will\b/i.test(s)) uses = 'at-will'; else if (um) uses = NUMW[um[1].toLowerCase()] + '/' + um[2].toLowerCase();
-    const either = /\beither\b/i.test(s);
+    if (/\bat will\b/i.test(s)) uses = 'at-will'; else if (/\bonce per hour\b/i.test(s)) uses = '1/hour'; else if (/\bonce (?:per|every) 10 minutes\b/i.test(s)) uses = '1/10min'; else if (um) uses = NUMW[um[1].toLowerCase()] + '/' + um[2].toLowerCase();
+    const either = /\beither\b|§ or (?:a )?§|, or §/i.test(s) && ids.length > 1 ? (ids.length > 2 ? 'many' : true) : /\beither\b/i.test(s);
     for (const id of ids) { const sp = sById[id], cantrip = (sp.system.traits.value || []).includes('cantrip'); out.push({ id, slug: sp.system.slug, tradition, rank, uses: cantrip && !um ? 'at-will' : uses, either }); }
     irows.push({ item: slug, kind: 'innate', type: x.type, level: (x.system.level || {}).value || 0, spells: ids.map(id => sById[id].system.slug), tradition, rank, uses, either, sentence: s.replace(/§([A-Za-z0-9]+)§/g, (m, id) => '[' + sById[id].name + ']').trim().slice(0, 200) });
   }
@@ -93,7 +98,7 @@ for (const x of feats.concat(heritages)) {
   let rankBySkill = null; const RANKW = { expert: 2, master: 3, legendary: 4 };
   const hm = text.match(/If you(?:'|’)re an? (expert|master|legendary) in ([A-Z][a-z]+), the spell is heightened to (\d+)(?:st|nd|rd|th) rank(?:; if you(?:'|’)re (expert|master|legendary), it(?: i|')s heightened to (\d+)(?:st|nd|rd|th) rank)?/);
   if (hm) { rankBySkill = { skill: hm[2].toLowerCase(), at: { [RANKW[hm[1]]]: +hm[3] } }; if (hm[4]) rankBySkill.at[RANKW[hm[4]]] = +hm[5]; }
-  rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (rankBySkill) r.rankBySkill = rankBySkill; if (o.either) r.either = true; return r; }));
+  rules[slug] = (rules[slug] || []).concat(out.map(o => { const r = { key: 'InnateSpell', uuid: 'Compendium.pf2e.spells-srd.Item.' + o.id, uses: o.uses }; if (o.tradition) r.tradition = o.tradition; if (o.rank) r.rank = o.rank; if (rankBySkill) r.rankBySkill = rankBySkill; if (o.either) r.either = o.either; return r; }));
 }
 // ── 고르는 선천 주문
 //   본문이 주문을 정해 주지 않고 고르게 하는 것: "Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will."
@@ -108,7 +113,7 @@ const SEL = f => '{item|flags.system.rulesSelections.' + f + '}';
 const later = [];   // 다른 재주의 선천 주문 전통을 따르는 것: 그 재주들의 규칙이 다 만들어진 뒤에 채운다
 for (const x of feats.concat(heritages)) {
   if (!BOOKS.test((x.system.publication || {}).title || '')) continue;
-  const slug = x.system.slug; if (!slug || (rules[slug] || []).some(r => r.key === 'InnateSpell')) continue;
+  const slug = x.system.slug; if (!slug || NOT_MINE(slug) || BY_HAND.has(slug) || (rules[slug] || []).some(r => r.key === 'InnateSpell')) continue;
   const html = String(x._desc_en || (x.system.description && x.system.description.value) || '');
   if (!/innate/i.test(html)) continue;
   const text = html.replace(/@UUID\[Compendium\.pf2e\.spells-srd\.Item\.([A-Za-z0-9]+)\](?:\{[^}]*\})?/g, '§$1§').replace(/@UUID\[[^\]]+\]\{([^}]*)\}/g, '$1').replace(/<\/(p|li|h\d)>|<br\s*\/?>/g, '. ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -139,7 +144,7 @@ for (const x of feats.concat(heritages)) {
   const noRitual = { not: 'item:ritual' };
   // "같은 혈통의 다른 재주로 얻은 선천 주문과 같은 전통에서 N랭크 주문 하나"                (초월적 통찰력)
   const same = pick.match(/one (common )?(\d+)(?:st|nd|rd|th)-rank spell from the same tradition as an innate spell you previously gained from another (\w+) ancestry feat/);
-  if (same && !own.length) { later.push({ slug, row, trait: same[3], rank: +same[2], common: !!same[1], uses }); continue; }
+  if (same && !own.length) { later.push({ slug, core: CORE_ONLY.test((x.system.publication || {}).title || ''), row, trait: same[3], rank: +same[2], common: !!same[1], uses }); continue; }
   if (own.length) {
     for (const r of own) grant('spells:' + SEL(r.flag), rank);
     if (two && own.length === 1) { const r2 = JSON.parse(JSON.stringify(own[0])); r2.flag = own[0].flag + '2'; r2.prompt = '선천 주문 (둘째)'; delete r2.adjustName; out.push(r2); grant('spells:' + SEL(r2.flag), rank); }
@@ -167,7 +172,7 @@ for (const x of feats.concat(heritages)) {
 for (const L of later) {
   const trs = new Set();
   for (const y of feats) {
-    if (y.system.slug === L.slug || !BOOKS.test((y.system.publication || {}).title || '') || y.system.category !== 'ancestry' || !((y.system.traits || {}).value || []).includes(L.trait)) continue;
+    if (y.system.slug === L.slug || (L.core && !CORE_ONLY.test((y.system.publication || {}).title || '')) || !BOOKS.test((y.system.publication || {}).title || '') || y.system.category !== 'ancestry' || !((y.system.traits || {}).value || []).includes(L.trait)) continue;
     const rs = (y.system.rules || []).concat(rules[y.system.slug] || []);
     for (const r of rs) if (r.key === 'InnateSpell') { if (/^[a-z]+$/.test(r.tradition || '')) trs.add(r.tradition); else for (const c of rs) if (c.key === 'ChoiceSet' && c.flag === 'innateTradition') for (const o of c.choices) trs.add(o.value); }
   }
@@ -222,6 +227,22 @@ const MANUAL = {
     rules: [{ key: 'RollOption', option: 'emblazon-energy', label: '에너지 각인 (무기)', toggleable: true, suboptions: ENERGY.map(t => ({ value: t, label: 'PF2E.Trait' + cap1(t) })) }]
       .concat(ENERGY.map(t => ({ key: 'DamageDice', selector: 'strike-damage', diceNumber: 1, dieSize: 'd4', damageType: t, label: '에너지 각인', predicate: ['emblazon-energy:' + t] }))) },
 };
+// ── 코어 밖 책에서 손으로 적는 것
+const SPU = s => { const d = spells.find(q => q.system.slug === s || q.name_en === s); if (!d) { console.log('손으로 적은 주문 없음:', s); return null; } return 'Compendium.pf2e.spells-srd.Item.' + d._id; };
+const FP = '{item|flags.system.rulesSelections.focusSpell}';
+const pickFocus = names => [{ key: 'ChoiceSet', flag: 'focusSpell', prompt: '집중 주문', choices: names.map(s => ({ value: SPU(s) })) }, { key: 'FocusSpell', uuid: FP }];
+const draco = (a, b) => [a, b].flatMap(r => [{ key: 'ChoiceSet', flag: 'innateSpell' + r, prompt: '선천 주문 (' + r + '랭크)', choices: { itemType: 'spell', filter: ['item:rank:' + r, { not: 'item:trait:cantrip' }, { not: 'item:trait:focus' }, { not: 'item:ritual' }] } }, { key: 'InnateSpell', uuid: SEL('innateSpell' + r), uses: '1/day', rank: r }]);
+Object.assign(MANUAL, {
+  'chronomancers-secrets': { why: 'You gain either the Stasis domain spell or the Path of Least Resistance focus spell.', rules: pickFocus(['Stasis', 'Path of Least Resistance']) },
+  'hallowed-initiate': { why: "either Call of the Grave or Death's Call", rules: pickFocus(['Call of the Grave', "Death's Call"]) },
+  'advanced-hallowed-spell': { why: 'either Life Siphon or Eradicate Undeath', rules: pickFocus(['Life Siphon', 'Eradicate Undeath']) },
+  'advanced-elemental-spell': { why: 'You gain an advanced order spell associated with your order.', rules: pickFocus(['Combustion', 'Stone Lance', 'Powerful Inhalation', 'Pulverizing Cascade']) },
+  'speaker-in-training': { why: "If you're a Faithspeaker, Bless (divine); if you're a Greenspeaker, Fleet Step (primal).", rules: [{ key: 'InnateSpell', uuid: SPU('Bless'), uses: '1/day', tradition: 'divine', predicate: ['centaur-speaker:faithspeaker'] }, { key: 'InnateSpell', uuid: SPU('Fleet Step'), uses: '1/day', tradition: 'primal', predicate: ['centaur-speaker:greenspeaker'] }] },
+  'grave-spells': { why: 'You gain the Necrotic Bomb grave spell. Grave Cantrips: Create Thrall, Thrall Charge.', rules: ['Necrotic Bomb', 'Create Thrall', 'Thrall Charge'].map(s => ({ key: 'FocusSpell', uuid: SPU(s) })) },
+  'avenging-runelord-dedication': { why: 'This spell must be chosen from the following list … once per day.', rules: [{ key: 'ChoiceSet', flag: 'innateSpell', prompt: '선천 주문', choices: ['Darkvision', 'Mystic Armor', 'Runic Body', 'Runic Weapon', 'See the Unseen', 'Sending', 'Truesight'].map(s => ({ value: SPU(s) })) }, { key: 'InnateSpell', uuid: SEL('innateSpell'), uses: '1/day', tradition: 'arcane' }] },
+  'dracomancer': { why: 'Choose one 1st-rank spell and one 2nd-rank spell from those listed for a dragon spellcaster.', rules: draco(1, 2) },
+  'elite-dracomancer': { why: 'Choose one 3rd-rank spell and one 4th-rank spell from those listed for a dragon spellcaster.', rules: draco(3, 4) },
+});
 for (const slug of Object.keys(MANUAL)) {
   const x = feats.find(f => f.system.slug === slug && BOOKS.test((f.system.publication || {}).title || '')); if (!x) continue;
   rules[slug] = (rules[slug] || []).concat(MANUAL[slug].rules);

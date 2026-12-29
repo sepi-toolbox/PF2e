@@ -15,7 +15,7 @@
   const CAT_MAP = { class: 'class', ancestry: 'ancestry', skill: 'skill', general: 'general', classfeature: 'feature', ancestryfeature: 'feature', bonus: 'general' };
   // 클래스 소속 = FVTT 트레잇(영문 slug). 클래스 재주 필터가 category(레거시=classid)와 함께 이걸로도 매칭 → 소스 무관 통일.
   // 다중클래스 재주(공유 스펠셰이프 등)는 슬러그 여러 개 → 단일 category로 불가능한 케이스까지 커버.
-  const CLASS_SLUGS = new Set(['alchemist','animist','barbarian','bard','champion','cleric','commander','druid','exemplar','fighter','guardian','gunslinger','inventor','investigator','kineticist','magus','monk','oracle','psychic','ranger','rogue','sorcerer','summoner','swashbuckler','thaumaturge','witch','wizard']);
+  const CLASS_SLUGS = new Set(['alchemist','animist','barbarian','bard','champion','cleric','commander','druid','exemplar','fighter','guardian','gunslinger','inventor','investigator','kineticist','magus','monk','necromancer','oracle','psychic','ranger','rogue','runesmith','sorcerer','summoner','swashbuckler','thaumaturge','witch','wizard']);
   const SKIP = new Set(['deityboon', 'pfsboon', 'curse', 'calling', 'kingdom-feature', 'kingdom-activity', 'kingdom-feat', 'army-war-action', 'army-tactic']);
   const VISION_MAP = { 'low-light-vision': 'low-light', 'low-light': 'low-light', darkvision: 'darkvision', 'greater-darkvision': 'greater-darkvision' };
   const VISION_RANK = { none: 0, 'low-light': 1, darkvision: 2, 'greater-darkvision': 3 };
@@ -90,6 +90,7 @@
   function getFeatLegacy(key) {
     if (!_index) return null;
     if (_index.has(key)) return _index.get(key);
+    key = PF.alias('feats', key); if (_index.has(key)) return _index.get(key);
     const lc = String(key || '').toLowerCase();
     // 저장된 이름 「한글 (English)」은 영어 이름으로 찾는다. 한글 이름은 번역을 고치면 바뀌고, 서로 다른 재주가 같은 한글 이름을 쓴 적도 있다.
     //   영어 이름에 괄호가 든 것(Animal Companion (Ranger))도 있으므로 끝이 " (영어 이름)" 인지로 보고, 여럿이면 긴 이름·고를 수 있는 재주를 앞세운다.

@@ -89,7 +89,8 @@
   function _closed(key, cat, conv) { const k = cat + '|' + key; if (!_closedMemo.has(k)) { const d = key && PF.closed ? PF.closed(cat, key) : null; _closedMemo.set(k, d && d.system && d.system.slug ? conv(d) : null); } return _closedMemo.get(k); }
   function getSpellLegacy(key) {
     if (!_index) return null;
-    if (_index.has(key)) return _index.get(key);          // slug/id 정확 일치(고유)
+    if (_index.has(key)) return _index.get(key);
+    key = PF.alias('spells', key); if (_index.has(key)) return _index.get(key);          // slug/id 정확 일치(고유)
     const lc = String(key || '').toLowerCase();
     // 1순위: name_en 정확 일치(고유 식별자)
     for (const sp of _list) { if ((sp.name_en || '').toLowerCase() === lc) return sp; }

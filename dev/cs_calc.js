@@ -686,7 +686,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=0.497').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=0.498').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2419,14 +2419,14 @@ function _syncCoreInnateSpells() {
   if (!state.spells) state.spells = { cantrip: [], known: [], focus: [], innate: [] };
   const cur = state.spells.innate || (state.spells.innate = []);
   const TR = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
-  const usesKo = u => { if (u === 'at-will') return '자유'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
+  const usesKo = u => { if (u === 'at-will') return '자유'; if (u === '1/hour') return '1시간에 1회'; if (u === '1/10min') return '10분에 1회'; const m = /^(\d+)\/(day|week)$/.exec(u || ''); return m ? (m[2] === 'week' ? '주 ' : '하루 ') + m[1] + '회' : '하루 1회'; };
   const keyOf = g => g.source + '>' + g.slug;
   const want = new Map(S.grantedInnate.map(g => [keyOf(g), g]));
   let changed = false;
   for (let i = cur.length - 1; i >= 0; i--) { const x = cur[i]; if (x._core && !want.has(x._core + '>' + x.id)) { cur.splice(i, 1); changed = true; if (state.innateSpellsUsed) state.innateSpellsUsed = {}; } }
   const have = new Set(cur.filter(x => x._core).map(x => x._core + '>' + x.id));
   for (const [k, g] of want) {
-    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
+    const rec = { id: g.slug, name: g.name, tradition: TR[g.tradition] || '', type: g.cantrip ? 'cantrip' : 'spell', uses: usesKo(g.uses) + (g.either === 'many' ? ' (이 가운데 하나)' : g.either ? ' (둘 중 하나)' : ''), rank: g.rank || null, _auto: true, _core: g.source, _source: g.sourceName };
     if (have.has(k)) { const x = cur.find(y => y._core === g.source && y.id === g.slug); if (x && (x.uses !== rec.uses || x.tradition !== rec.tradition || x.rank !== rec.rank || x._source !== rec._source)) { Object.assign(x, rec); changed = true; } continue; }
     cur.push(rec); changed = true;
   }

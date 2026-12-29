@@ -265,7 +265,7 @@ const DesktopSpells = (() => {
       const sp = getSpell(spellSlug(x)) || getSpell(x.name);
       const can = x.type==='cantrip' || !!sp?.is_cantrip;
       const free = can || /^자유/.test(x.uses || '');
-      const max = free ? 0 : parseInt((x.uses || '').match(/\d+/)?.[0]) || 1;
+      const max = free ? 0 : parseInt((x.uses || '').match(/(\d+)회/)?.[1]) || 1;
       const used = Math.min(max,usedAll[i] || 0), spent = !free && used>=max;
       const rank = can ? 0 : Number(x.rank || sp?.rank || 1);
       const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ' · '+(max-used)+'회 남음' : '');

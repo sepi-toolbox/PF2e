@@ -6488,6 +6488,8 @@ function applyClassDefaults(cls) {
     summoner:  {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
     witch:     {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
     wizard:    {simple:'2',martial:'0',advanced:'0',unarmed:'2'},
+    necromancer:{simple:'2',martial:'0',advanced:'0',unarmed:'2'},
+    runesmith: {simple:'2',martial:'2',advanced:'0',unarmed:'2'},
     kineticist:{simple:'2',martial:'0',advanced:'0',unarmed:'2'},
   };
   const clsId = (cls.id||cls.en||'').toLowerCase();
@@ -6521,6 +6523,8 @@ function applyClassDefaults(cls) {
     summoner:    {light:'0',medium:'0',heavy:'0',unarmored:'2'},
     witch:       {light:'0',medium:'0',heavy:'0',unarmored:'2'},
     wizard:      {light:'0',medium:'0',heavy:'0',unarmored:'2'},
+    necromancer: {light:'2',medium:'0',heavy:'0',unarmored:'2'},
+    runesmith:   {light:'2',medium:'2',heavy:'0',unarmored:'2'},
     kineticist:  {light:'0',medium:'0',heavy:'0',unarmored:'2'},
   };
   const ap = apDefaults[clsId] || {light:'0',medium:'0',heavy:'0',unarmored:'2'};

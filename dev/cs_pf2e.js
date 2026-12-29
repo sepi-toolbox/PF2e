@@ -43,7 +43,7 @@
   let _allowedP = null;
   function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
     if (_allowed) return Promise.resolve(_allowed);
-    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.497`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.497`).catch(() => null),
+    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=0.498`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=0.498`).catch(() => null),
       (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
         set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
         return (_allowed = _openBooks(_prepAllowed(j), set.open)); }).catch(e => { _allowedP = null; throw e; });
@@ -53,7 +53,7 @@
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.497`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=0.498`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
@@ -250,6 +250,17 @@
 
   // 닫힌 책의 항목. 고르는 목록에는 안 나오지만, 책이 열려 있을 때 이미 고른 캐릭터는 닫힌 뒤에도 그대로 써야 한다.
   //   key = slug | _id | 영어 이름 | 「한글 (English)」 | 하나뿐인 한글 이름
+  // 책이 다시 나오며 영어 이름이 바뀐 항목: 옛 영어 이름(또는 「한글 (옛 영어)」)으로 저장돼 있으면 slug 로 바꿔 준다.
+  const _oldEn = {};
+  function alias(cat, key) {
+    if (typeof key !== 'string' || !key) return key;
+    let m = _oldEn[cat]; const n = all(cat).length;
+    if (!m || m.n !== n) { m = _oldEn[cat] = { n, by: new Map() }; for (const d of whole(cat)) for (const o of d.old_en || []) m.by.set(o.toLowerCase(), _slugOf(d)); }
+    if (!m.by.size) return key;
+    const lc = key.toLowerCase(); if (m.by.has(lc)) return m.by.get(lc);
+    if (lc.charAt(lc.length - 1) === ')') for (const [o, s] of m.by) if (lc.endsWith(' (' + o + ')')) return s;
+    return key;
+  }
   const _closedNames = {};
   function closed(cat, key) {
     const m = _ref[cat]; if (!m || !m.size || !key) return null;
@@ -322,7 +333,7 @@
   const _CHECK_KO = Object.assign({ perception: '지각', flat: '플랫', spell: '주문' }, _SAVE_KO, _SKILL_KO);
   // 왕국·부대전 판정과 지식 기술 이름
   Object.assign(_CHECK_KO, { agriculture: '농업', arts: '예술', boating: '보트', defense: '방어', engineering: '공학', exploration: '탐험', folklore: '민속', industry: '산업', intrigue: '음모', magic: '마법', politics: '정치', scholarship: '학문', statecraft: '국가 경영', trade: '무역', warfare: '전쟁', wilderness: '야생', morale: '사기', maneuver: '기동', scouting: '정찰' });
-  const _LORE_KO = { engineering: '공학', warfare: '전쟁', sailing: '항해', astronomy: '천문학', esoteric: '비전', 'pathfinder-society': '패스파인더 협회', demon: '데몬', scouting: '정찰', cooking: '요리', ocean: '바다', architecture: '건축', jungle: '정글', river: '강', astrology: '점성술', weather: '날씨', mountain: '산', explosives: '폭발물', explosive: '폭발물', mzali: '음잘리', andoran: '안도란', guild: '길드', mathematics: '수학', farming: '농사', underworld: '암흑가', driving: '운전', fireworks: '불꽃놀이', dwarven: '드워프', legal: '법률', games: '놀이', thassilon: '타실론', herbalism: '약초학', mining: '채광' };
+  const _LORE_KO = { engineering: '공학', warfare: '전쟁', sailing: '항해', astronomy: '천문학', esoteric: '에소테리카', 'pathfinder-society': '패스파인더 협회', demon: '데몬', scouting: '정찰', cooking: '요리', ocean: '바다', architecture: '건축', jungle: '정글', river: '강', astrology: '점성술', weather: '날씨', mountain: '산', explosives: '폭발물', explosive: '폭발물', mzali: '므잘리', andoran: '안도란', guild: '길드', mathematics: '수학', farming: '농사', underworld: '암흑가', driving: '운전', fireworks: '불꽃놀이', dwarven: '드워프', legal: '법률', games: '놀이', thassilon: '타실론', herbalism: '약초학', mining: '채광' };
   function _checkTypeKo(t) { if (_CHECK_KO[t]) return _CHECK_KO[t]; if (t === 'lore') return '지식'; const m = /^(.*)-lore$/.exec(t); if (m) return (_LORE_KO[m[1]] || m[1].replace(/-/g, ' ')) + ' 지식'; return t; }
   // 매크로 첫 토막이 판정 이름이면 그 이름(왕국 기술·지식), 아니면 ''
   function _checkHead(body) { const t = (/^\s*([a-z][a-z-]*)/.exec(body) || [])[1] || ''; return _CHECK_KO[t] || t === 'lore' || /-lore$/.test(t) ? t : ''; }
@@ -499,9 +510,10 @@
       return _healDup(parts.filter(Boolean).join(' + '), str, off + m.length);
     });
     // @Check → 라벨 있으면 라벨, 없으면 (DC) (기본) 한글 판정명
-    s = s.replace(/@Check\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label) => { if (label) return label; const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = _checkHead(body) || (tm ? tm[1] : ''); const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}`.trim(); });
+    s = s.replace(/@Check\[([^\]]+)\](?:\{([^}]*)\})?/g, (m, body, label, off, str) => { if (label) { const d = (body.match(/dc:(\d+)/) || [])[1]; return d && !/\d/.test(label) && !/DC ?\d* ?$/.test(str.slice(Math.max(0, off - 8), off)) ? `DC ${d} ${label}` : label; } const tm = body.match(/(?:^|[|[])type:([a-z0-9-]+)/) || body.match(/\b(perception|flat|fortitude|reflex|will|athletics|acrobatics|arcana|crafting|deception|diplomacy|intimidation|medicine|nature|occultism|performance|religion|society|stealth|survival|thievery)\b/); const type = _checkHead(body) || (tm ? tm[1] : ''); const dc = (body.match(/dc:(\d+)/) || [])[1]; const basic = /basic/.test(body) ? '기본 ' : ''; return `${dc ? `DC ${dc} ` : ''}${basic}${_checkPhrase(type)}`.trim(); });
     // @Template → N피트 형태
     s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m, body) => { const d = (body.match(/distance:(\d+)/) || [])[1]; const SH = { emanation: '발산', burst: '폭발', cone: '원뿔', line: '직선' }; const ty = (body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `${d || ''}피트 ${SH[ty] || ty || ''}`.trim(); });
+    s = s.replace(/(내성|판정)((?:<\/[a-z]+>)?) \1(?![가-힣]*자)/g, '$1$2');
     return s;
   }
 
@@ -743,7 +755,7 @@
   }
 
   const API = {
-    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, whole, isClosed, openedBooks, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },

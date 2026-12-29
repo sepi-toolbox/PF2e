@@ -165,7 +165,7 @@
   function getEquipLegacy(key, type) {
     if (!key) return null;
     const idx = _resolveIndex();
-    const aliased = _EQ_ALIAS[key] || key;
+    const aliased = _EQ_ALIAS[key] || PF.alias('equipment', key);
     let doc = idx.slug.get(aliased) || idx.slug.get(key) || idx.en.get(String(key).toLowerCase()) || idx.ko.get(key) || PF.closed('equipment', key) || null;
     if (doc && type && doc.type !== type) return null;
     return doc ? toLegacy(doc) : null;
