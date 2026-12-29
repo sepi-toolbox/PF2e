@@ -16,7 +16,7 @@ try {
     const T = document.getElementById('picker-tools'), S = document.getElementById('modal-search'), O = document.getElementById('modal-options'), M = document.querySelector('#modal-overlay .modal').getBoundingClientRect();
     const vis = e => !!e && e.getClientRects().length > 0, rows = [...O.querySelectorAll('.opt-row,.ps-choice')].filter(vis), hit = e => { const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!h && (e === h || e.contains(h)); };
     const pin = [...O.querySelectorAll('.opt-section-header')].some(h => /현재 선택/.test(h.textContent) && vis(h)) ? 1 : 0;
-    return { search: vis(S) && hit(S), bar: vis(T) && [...T.querySelectorAll('.pt-btn')].every(hit), n: rows.length - pin, count: +((T.querySelector('.pt-count') || {}).textContent || '-1').replace(/[^\d-]/g, ''), names: rows.slice(pin).map(r => r.innerText.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 2).join('|')), over: T.scrollWidth > T.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1, listH: Math.round(O.getBoundingClientRect().height), off: M.right > innerWidth + 1 || M.bottom > innerHeight + 1 };
+    return { search: vis(S) && hit(S), bar: vis(T.querySelector('.pt-bar')) && S.getBoundingClientRect().right <= T.querySelector('.pt-bar').getBoundingClientRect().left && [...T.querySelectorAll('.pt-btn')].every(hit), n: rows.length - pin, count: +((T.querySelector('.pt-count') || {}).textContent || '-1').replace(/[^\d-]/g, ''), names: rows.slice(pin).map(r => r.innerText.split('\n').map(x => x.trim()).filter(Boolean).slice(0, 2).join('|')), over: T.scrollWidth > T.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth + 1, listH: Math.round(O.getBoundingClientRect().height), off: M.right > innerWidth + 1 || M.bottom > innerHeight + 1 };
   });
   const press = (sel, i = 0) => p.evaluate((sel, i) => { const e = document.querySelectorAll('#picker-tools ' + sel)[i]; if (!e) throw new Error('없음 ' + sel); e.click(); }, sel, i);
   for (const [k, fn] of Object.entries(OPEN)) {
@@ -51,7 +51,14 @@ try {
       console.log('  ok ', width, k, a.n + '개', '| ' + groups.join(', '), '| 정렬', names.join(' '));
     } catch (e) { bad++; console.log('실패', width, k, e.message.slice(0, 200)); if (SH) await p.screenshot({ path: `${SH}/${width}-${k}-FAIL.png` }); }
   }
-  await p.evaluate(() => { closeModal(); showInfo('spell', 'heal'); }); assert.equal(await p.$eval('#picker-tools', e => e.getClientRects().length), 0, '정보 창에는 없다');
+  // 배울 수 없는 재주는 어떤 정렬에서도 위 묶음으로 올라오지 않고, 정렬은 묶음 안에서만 바뀐다
+  await p.evaluate(() => { closeModal(); growthPickFeat(2, 'skillFeat', 'skill'); }); await wait(150);
+  const groups = () => p.evaluate(() => { const out = []; for (const e of document.querySelectorAll('#modal-options > *')) { if (e.classList.contains('opt-section-header')) out.push([e.textContent]); else if (e.dataset.featId) out[out.length - 1].push(e.dataset.featId); } return out.map(([h, ...ids]) => ({ h, n: ids.length, first: ids[0], ok: ids.every(id => _cantLearn(getFeat(id)) === /없는/.test(h)) })); });
+  let last = null; await press('.pt-sort');
+  for (const i of [0, 0, 1, 1]) { await press('.pt-panel .pt-chip', i); const g = await groups(); assert.deepEqual(g.map(x => x.h), ['배울 수 있는 재주', '배울 수 없는 재주']); assert.ok(g.every(x => x.n && x.ok), JSON.stringify(g)); last = [...(last || []), g.map(x => x.first).join()]; }
+  console.log('  묶음별 정렬', last); assert.ok(new Set(last).size > 2, '정렬이 묶음 안에서 바뀌지 않음');
+  await press('.pt-sort'); await wait(100); if (SH) { await p.evaluate(() => [...document.querySelectorAll('.opt-section-header')].pop().scrollIntoView({ block: 'center' })); await p.screenshot({ path: `${SH}/${width}-groups.png` }); }
+  await p.evaluate(() => { closeModal(); showInfo('spell', 'heal'); }); assert.equal(await p.$$eval('#picker-tools .pt-bar', l => l.filter(e => e.getClientRects().length).length), 0, '정보 창에는 없다');
   assert.deepEqual(log.filter(x => /PAGEERR/.test(x)), []);
-} catch (e) { bad++; console.log('멈춤', e.stack.slice(0, 500)); } finally { await b.close(); }
-process.exitCode = bad ? 1 : 0;
+} catch (e) { bad++; console.log('멈춤', e.stack.slice(0, 500)); } finally { await Promise.race([b.close(), new Promise(r => setTimeout(r, 5000))]); b.process()?.kill('SIGKILL'); }   // 사진을 많이 찍으면 크롬이 닫히지 않을 때가 있다
+process.exit(bad ? 1 : 0);

@@ -4143,16 +4143,13 @@ function filterWeapons() {
   return PF2eEquip.legacyList({type:'weapon', search:q}).filter(w => !cat || w.category===cat);
 }
 
-// 기본순: 배울 수 있는 재주 먼저, 그 안에서 레벨 낮은 것부터(사용자 지시)
-function _learnableFirst(data) {
-  const cant = f => {
-    try {
-      if ((f.prereq_group_id || f.prerequisites) && !_checkPrereqs(f)) return 1;
-      if (typeof canTakeDedication === 'function' && featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)) return 1;
-    } catch (e) {}
-    return 0;
-  };
-  return data.map(f => [cant(f), f.feat_level || 0, f]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(r => r[2]);
+// 선행조건이나 헌신 규칙 때문에 지금은 배울 수 없는 재주인가
+function _cantLearn(f) {
+  try {
+    if ((f.prereq_group_id || f.prerequisites) && !_checkPrereqs(f)) return true;
+    if (typeof canTakeDedication === 'function' && featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)) return true;
+  } catch (e) {}
+  return false;
 }
 function renderOptions(data) {
   modalSelected = null;
@@ -4166,7 +4163,6 @@ function renderOptions(data) {
   if (pin && data) data = data.filter(i => i.id !== pin.item.id);
   if (data && PickerTools.kind()) {
     if (PickerTools.kind() !== 'gear') { const q = PickerTools.query(); if (q) data = data.filter(i => PickerTools.match(i, q)); }
-    if (modalType === 'feat') data = _learnableFirst(data);
     data = PickerTools.run(data);
   }
   const header = text => { container.insertAdjacentHTML('beforeend', _pinHeader(text)); };
@@ -4180,7 +4176,10 @@ function renderOptions(data) {
   const isSpell = ['spell','info'].includes(modalType) || modalType?.startsWith?.('equip');
   let grouped = null;
 
-  if (!PickerTools.natural()) {   // 정렬을 바꾸면 묶지 않고 한 줄로
+  if (modalType === 'feat') {     // 배울 수 있는 것과 없는 것은 늘 나눈다. 정렬은 저마다 묶음 안에서만 바뀐다.
+    const no = data.filter(_cantLearn), out = new Set(no), can = data.filter(f => !out.has(f));
+    if (no.length || showPin) grouped = { ...(can.length && { '배울 수 있는 재주': can }), ...(no.length && { '배울 수 없는 재주': no }) };
+  } else if (!PickerTools.natural()) {   // 정렬을 바꾸면 묶지 않고 한 줄로
   } else if (modalType === 'heritage') {
     // ancestry==null = 다재다능(복합) 유산(담피르·아이우바린·네피림 등) → 별도 그룹.
     // 판정은 필터(getOptionsData)와 동일한 신뢰 신호 h.ancestry 사용(effects의 versatile 플래그는 RE 형태가 제각각이라 불안정).

@@ -103,8 +103,8 @@
 .mobile-choice>:is(h3:first-child,.modal-detail-title,.modal-detail-back) {display:none}
 .mobile-choice .modal-detail-desc {font-size:14px!important;color:var(--text)}
 .mobile-choice p+p {margin-top:9px}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns:.7fr 1fr;gap:6px;padding:10px 10px var(--picker-bottom);background:var(--bg)}
-#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:.7fr repeat(2,1fr);background:var(--ribbon)}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:10px 10px var(--picker-bottom);background:var(--bg)}
+#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ribbon)}
 #modal-overlay.pc-gear-picker #modal-currency {grid-column:1/-1;grid-row:1;padding:0;justify-content:space-evenly}
 .pc-gear-picker .modal-currency-item {--d:48px}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {display:flex;align-items:center;justify-content:center;min-height:41px}

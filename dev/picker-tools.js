@@ -42,7 +42,7 @@ window.PickerTools = (() => {
       { id: 'level', label: '레벨', vals: f => [f.feat_level], name: v => v + '레벨' }, COSTS,
       { id: 'skill', label: '필요한 기술', vals: f => ((typeof PREREQ_STRUCT !== 'undefined' && PREREQ_STRUCT[f.id]) || []).map(c => c.skill).filter(v => v && skills().some(s => s.id === v)), name: skill },
       RARITY, TRAITS],
-      sorts: [{ ...BASE, label: '배울 수 있는 것 먼저' }, { id: 'level', label: '레벨', key: f => f.feat_level }, NAME] },
+      sorts: [{ id: 'level', label: '레벨', key: f => f.feat_level }, NAME] },
     spell: { filters: [
       { id: 'rank', label: '랭크', vals: s => [s.is_cantrip ? 0 : s.rank], name: v => v ? v + '랭크' : '캔트립' }, COSTS,
       { id: 'defense', label: '방어', vals: s => { const d = spellSys(s).defense, v = d && (d.save ? d.save.statistic : d.passive && d.passive.statistic); return s.isAttack ? ['ac'] : v ? [v] : ['none']; }, name: v => ({ ac: 'AC (공격 굴림)', fortitude: '인내', reflex: '반사', will: '의지', none: '없음' })[v] || v, order: ['ac', 'fortitude', 'reflex', 'will', 'none'] },
@@ -129,6 +129,7 @@ window.PickerTools = (() => {
 
   // ── 그리기 ──
   function btn(text, cls, fn, pressed) { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; if (pressed != null) b.setAttribute('aria-pressed', String(!!pressed)); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
+  function iconBtn(icon, label, cls, fn) { const b = btn('', 'pt-btn ' + cls, fn); b.title = label; b.setAttribute('aria-label', label); b.append(PFUI.iconNode(icon)); return b; }
   function box(cls, ...kids) { const d = document.createElement('div'); d.className = cls; d.append(...kids); return d; }
   function toggle(d, v) { if (d.on) { if (cur.sel[d.id]) delete cur.sel[d.id]; else cur.sel[d.id] = true; } else { const s = cur.sel[d.id] || (cur.sel[d.id] = new Set()); if (s.has(v)) s.delete(v); else s.add(v); } refresh(); }
   function values(d) {      // 지금 목록에 있는 값과 개수(고른 값은 0개라도 남긴다)
@@ -165,9 +166,10 @@ window.PickerTools = (() => {
     const s = cur.sorts.find(x => x.id === cur.sort), n = count(), arrow = cur.dir === 1 ? ' ↑' : ' ↓';
     const groups = cur.panel === 'filter' ? cur.defs.map(group).filter(Boolean) : [], some = n > 0 || cur.defs.some(d => d.on || d.num || values(d).length > 1);
     const bar = box('pt-bar');
-    if (some) { const b = btn('필터' + (n ? ' ' + n : ''), 'pt-btn pt-filter' + (n ? ' on' : ''), () => show('filter')); b.setAttribute('aria-expanded', String(cur.panel === 'filter')); bar.append(b); }
-    const sb = btn('정렬: ' + s.label + arrow, 'pt-btn pt-sort', () => show('sort')); sb.setAttribute('aria-expanded', String(cur.panel === 'sort')); bar.append(sb);
-    if (shown != null) { const c = document.createElement('span'); c.className = 'pt-count'; c.textContent = shown.toLocaleString() + '개'; bar.append(c); }
+    if (some) { const b = iconBtn('filter', '필터' + (n ? ' ' + n + '개 적용 중' : ''), 'pt-filter' + (n ? ' on' : ''), () => show('filter')); if (n) { const m = document.createElement('i'); m.textContent = n; b.append(m); } b.setAttribute('aria-expanded', String(cur.panel === 'filter')); bar.append(b); }
+    const sb = iconBtn('sort', '정렬: ' + s.label + arrow, 'pt-sort' + (s !== cur.sorts[0] || cur.dir !== 1 ? ' on' : ''), () => show('sort')); sb.setAttribute('aria-expanded', String(cur.panel === 'sort')); bar.append(sb);
+    if (shown != null) {   // 개수는 검색칸 오른쪽 안에 얹는다
+      const c = document.createElement('span'); c.className = 'pt-count'; c.textContent = shown.toLocaleString() + '개'; bar.append(c); }
     const kids = [bar];
     if (n) {
       const on = box('pt-on');

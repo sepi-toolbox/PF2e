@@ -299,9 +299,8 @@ const DesktopGear = (() => {
     if (!combatType) tabs.append(button('사용자 지정',custom,'equip-tab'));
     el('equip-subtabs').style.display='';
     const coins=el('modal-currency');
-    footer.replaceChildren(button('닫기',closeModal));
+    footer.replaceChildren(button('취소',closeModal));
     if (mobile()) {
-      footer.firstChild.textContent=combatType?'취소':'완료';
       footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
     } else footer.append(button('사용자 지정',custom),coins);
     for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
@@ -319,7 +318,7 @@ const DesktopGear = (() => {
     recipe = true;
     modalType = 'formula-pick';
     for (const b of el('gear-cat-tabs').querySelectorAll('button:not([data-cat])')) b.remove();
-    footer.replaceChildren(button('닫기',closeModal));
+    footer.replaceChildren(button('취소',closeModal));
     if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn gear-action'));
     else {
       const title = document.createElement('b');
