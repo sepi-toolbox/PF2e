@@ -545,5 +545,6 @@ const DesktopSpells = (() => {
     switchSpellSubtab(last===key && visible.includes(old) ? old : visible[0]);
     last = key;
   }
-  return {render,drawFocus,drawRituals,selectExtra,resetLayout};
+  const still = draw => (...a) => { const back = _scrollMark(); draw(...a); back(); };
+  return {render:still(render),drawFocus:still(drawFocus),drawRituals:still(drawRituals),selectExtra,resetLayout};
 })();

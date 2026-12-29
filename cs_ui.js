@@ -2605,6 +2605,7 @@ function pickSpellForSlot(type, rank, slotIndex) {
 }
 
 function renderSpells() {
+  const back = _scrollMark();
   const lv = getLevel() || 1;
   const heightenedLevel = Math.max(1, Math.ceil(lv / 2)) || 1;
   { const ch = document.getElementById('cantrip-header'); if (ch) ch.textContent = `캔트립 (고양 ${heightenedLevel}랭크)`; }  // 캔트립은 레벨의 절반(올림) 랭크로 고양
@@ -2656,6 +2657,7 @@ function renderSpells() {
   // ── Divine Font (Cleric) ──
   const hasFont = !!(state.divineFont && state.selectedClass?.deity_skill && !state._invalidChoices?.divineFont);
   DesktopSpells.render(_castPr, hasFont);
+  back();
 }
 
 function toggleSpellCast(rank, slotIdx) {

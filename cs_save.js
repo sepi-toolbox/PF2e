@@ -126,7 +126,7 @@ function _syncApply(obj, o) {
   }).then(function () {
     var ae = document.activeElement, focusId = (!o.first && ae && ae.id) ? ae.id : null, sel = null;
     if (focusId) { try { sel = [ae.selectionStart, ae.selectionEnd]; } catch (e) {} }
-    var sy = window.scrollY;
+    var sy = window.scrollY, back = o.first ? null : _scrollMark();
     _syncFreeze(true);
     try {
       var prev = _loadComplete;
@@ -142,6 +142,7 @@ function _syncApply(obj, o) {
         if (want >= 8 && got < Math.ceil(want * 0.5)) throw new Error('저장본이 화면에 다 올라가지 않음 (' + got + '/' + want + ')');
       }
     } catch (e) { _syncFreeze(false); throw e; }
+    if (back) back();
     if (o.onLoaded) o.onLoaded();
     return new Promise(function (res) { setTimeout(res, 90); }).then(function () {
       _syncFreeze(false);
@@ -1007,6 +1008,12 @@ function loadData(d) {
 // 시트가 넓으면 빌드와 판정 목록은 탭 바깥에서 계속 보인다.
 const sheetNarrow = window.matchMedia('(max-width:900px)');
 function _isNarrowLayout() { return sheetNarrow.matches; }
+
+// 목록을 비웠다가 다시 그리는 동안 사파리는 스크롤을 맨 위로 당긴다. 그리기 전 위치를 기억했다가 되돌린다.
+function _scrollMark() {
+  const at = ['right-content', 'sidebar', 'sheet-checks', 'sheet-skills'].map(id => document.getElementById(id)).filter(Boolean).map(n => [n, n.scrollTop]);
+  return () => at.forEach(([n, y]) => { if (y && n.scrollTop !== y) n.scrollTop = y; });
+}
 
 function switchTab(id) {
   if (id === 'info') id = 'about';
