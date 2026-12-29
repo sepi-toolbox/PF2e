@@ -702,7 +702,7 @@
     const s=c.system, it=c.items||[], nm=i=>_koItem(e,i)?.name||i.name, pick=t=>it.filter(i=>i.type===t).map(nm).map(_esc).join(', ');
     let h=_traitRow({...v,traits:{...v.traits,sizeKo:''}})+`<div class="mon-lines">`;
     h+=_line('혈통',[pick('ancestry'),pick('heritage')].filter(Boolean).join(' / '))+_line('배경',pick('background'))+_line('클래스',pick('class'))+_line('신격',pick('deity'));
-    h+=_line('주인',c.type==='familiar'&&e.creature?_esc(e.creature):'')+_line('성별',_esc(e.gender||''))+_line('나이',_esc(e.age||''));
+    h+=_line('주인',c.type==='familiar'&&e.creature?_esc(e.creature):'')+_line('대명사',_esc(e.gender||''))+_line('나이',_esc(e.age||''));
     if(s.attributes?.hp?.value&&c.type!=='familiar') h+=_line('HP',s.attributes.hp.value);
     const ab=s.boosts||{}, bk=Object.keys(ab).filter(k=>ab[k]?.length);
     h+=_line('능력치 부양',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join(', ')}`).join('; '));

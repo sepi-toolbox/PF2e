@@ -1,5 +1,5 @@
 // GM 로비 「공개할 책」 — 열고 닫기, 플레이어 목록, 이미 고른 캐릭터 보존.
-// 사용(dev 폴더에서): sh tools/oracle/serve.zsh 뒤  node tools/books_test.mjs toggle|session|world|classes|subclass|feybound|options [스크린샷 폴더]   (따로, 동시에 돌려도 된다)
+// 사용(dev 폴더에서): sh tools/oracle/serve.zsh 뒤  node tools/books_test.mjs toggle|session|world|classes|subclass|feybound|options|pin [스크린샷 폴더]   (따로, 동시에 돌려도 된다)
 import { assert, write, launch, sleep, seed, docs as store, charData, openSheet, act, calm, test, finish } from './sheet_sync_lib.mjs';
 import fs from 'fs';
 const part = process.argv[2] || 'toggle', SHOT = process.argv[3], OWNER = { uid: 'D11melTRb6VFObMbKvkP4t3Flgv2', displayName: 'GM', email: 'g@test' }, DOC = 'data_overrides/books_S1', P = 'users/P1/characters/slot1';
@@ -79,6 +79,34 @@ try {
     await test('마스터가 디앤디도 켜면 알림 없이 잠기고, 책 목록은 그대로', async () => { await GM.page.click('#detail-dnd'); await sleep(1200); assert.equal(await PL.page.$('#books-notice'), null); const o = await open(); assert.equal(o.dnd[1], true); await PL.page.evaluate(() => closePlayerSettings()); assert.deepEqual(store.get(DOC).fields.open, [SM, GG]); });
     await test('마스터가 레거시를 끄면 원래대로', async () => { await GM.page.click('#detail-legacy'); await notice(); assert.deepEqual(await n(), dndBase); });
     await test('화면 오류 없음', async () => assert.deepEqual([PL.errors, GM.errors], [[], []]));
+  } else if (part === 'pin') {      // 레거시를 끈 뒤에도 이미 고른 레거시는 고르는 창 맨 위에서 읽을 수 있다
+    inS1(); seed(DOC, { open: ALL, legacy: true }); const PL = await openSheet(bs[0], { uid: 'P1', displayName: '플레이어', email: 'p@test' }, '');
+    await PL.page.waitForFunction(() => { try { return PF2eClass.classList().some(c => c.id === 'magus') && catalogsReady() && CharSync.isOpen(); } catch (e) { return false; } }, { timeout: 30000 });
+    await build(PL, 'sorcerer', 'bloodline-phoenix', 5);
+    const picked = await act(PL, () => {
+      const leg = (cat, ok) => { const ko = {}; PF2eData.all(cat).forEach(d => { ko[d.system.slug] = (ko[d.system.slug] || 0) + 1; }); return PF2eData.all(cat).find(d => d.system.publication.remaster === false && ko[d.system.slug] === 1 && (!ok || ok(d))).system.slug; };
+      const A = PF2eAnc.getAncestryLegacy(leg('ancestries')) || null, o = {};
+      state.selectedAncestry = A || PF2eAnc.getAncestryLegacy('human'); applyAncestryDefaults(state.selectedAncestry); o.ancestry = state.selectedAncestry.name;
+      state.selectedHeritage = PF2eAnc.getHeritageLegacy(leg('heritages')); o.heritage = state.selectedHeritage.name_ko || state.selectedHeritage.name;
+      state.selectedBackground = PF2eBg.getBackgroundLegacy(leg('backgrounds')); o.background = state.selectedBackground.name;
+      state.deity = leg('deities'); o.deity = _getDeity(state.deity).name_ko; o.sub = state.selectedSubclass.name_ko;
+      const f = getFeat(leg('feats', d => d.system.category === 'general' && d.system.level.value <= 3)); o.feat = f.name_ko;
+      growthPickFeat(3, 'generalFeat', 'general'); modalSelected = f; confirmModal(); growthPickFeat(1, 'ancestryFeat', 'ancestry'); modalSelected = getFeat('natural-ambition'); confirmModal();
+      recalcAll(); const S = PFBridge.current(), c = S.choices.find(c => c.item === 'natural-ambition'), opts = c ? PFCore.optionsFor(S, c.index) : [];
+      const i = opts.findIndex(x => { const d = PF2eData.get('feats', x.slug); return d && d.system.publication.remaster === false; }); if (i >= 0) { _onCoreChoice(c.index, String(i)); o.core = opts[i].label; } save(); return o; });
+    await calm([PL]); console.log('   고른 것', JSON.stringify(picked)); const saved = JSON.stringify(charData(P));
+    const see = kind => PL.page.evaluate(async kind => {
+      closeModal(); ({ ancestry: () => openModal('ancestry'), heritage: () => openModal('heritage'), background: () => openModal('background'), deity: openDeityPicker, sub: openDoctrinePicker, feat: () => growthPickFeat(3, 'generalFeat', 'general'), core: () => openCoreChoicePicker(PFBridge.current().choices.find(c => c.item === 'natural-ambition').index) })[kind](); await new Promise(r => setTimeout(r, 300));
+      const box = document.getElementById('modal-options'), h = [...box.querySelectorAll('.opt-section-header')].map(e => e.textContent), rows = [...box.querySelectorAll('.opt-row')], mobile = innerWidth <= 900;
+      if (mobile && !box.querySelector('.opt-row-detail.open')) rows[0].click(); await new Promise(r => setTimeout(r, 100));
+      const d = mobile ? box.querySelector('.opt-row-detail.open') : document.getElementById('modal-detail'), r = { h: h[0], first: rows[0] && rows[0].querySelector('.opt-row-name').textContent.trim(), n: rows.length, text: d ? d.innerText.trim() : '', top: box.scrollTop, next: !mobile || d.previousElementSibling === rows[0] }; return r; }, kind);
+    const all = async tag => { for (const k of Object.keys(picked)) await test(tag + ' ' + k, async () => { const r = await see(k); console.log('   ', JSON.stringify({ ...r, text: r.text.replace(/\s+/g, ' ').slice(0, 70) })); await shot(PL, 'pin-' + tag + '-' + k); assert.match(r.h || '', /^현재 선택 \(레거시\)$/); assert.ok(r.first.startsWith(picked[k]) || picked[k].startsWith(r.first), r.first + ' / ' + picked[k]); assert.ok(r.text.length > 30 && r.next); assert.ok(r.top < 40, '스크롤 ' + r.top); }); };
+    await test('켜져 있을 때는 따로 올리지 않는다', async () => { for (const k of Object.keys(picked)) assert.doesNotMatch((await see(k)).h || '', /현재 선택/, k); });
+    await PL.page.evaluate(() => closeModal()); write(DOC, 'set', { legacy: false }, { merge: true }); await PL.page.waitForSelector('#books-notice', { timeout: 6000 }); await reload(PL, () => PL.page.click('#books-notice button')); await calm([PL]); await sleep(500);
+    await all('pc');
+    await test('검색하면 맞을 때만 남고, 다시 확정해도 그대로', async () => { await see('feat'); const q = async t => PL.page.evaluate(t => { document.getElementById('modal-search').value = t; filterOptions(); return document.getElementById('modal-options').innerText; }, t); assert.match(await q(picked.feat), /현재 선택/); assert.doesNotMatch(await q('ㅋㅋㅋ'), /현재 선택/); await see('feat'); await PL.page.evaluate(() => confirmModal()); await see('core'); await PL.page.evaluate(() => _confirmChoice(0)); await see('sub'); await PL.page.evaluate(() => _confirmChoice(0)); await calm([PL]); const a = JSON.parse(saved), b = charData(P); assert.deepEqual([b.growth, b.coreChoices, b.selectedSubclass, b.deity], [a.growth, a.coreChoices, a.selectedSubclass, a.deity]); });
+    await PL.page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true }); await sleep(1500); await PL.page.waitForFunction(() => { try { return catalogsReady() && CharSync.isOpen(); } catch (e) { return false; } }, { timeout: 40000 }); await sleep(500); await PL.page.evaluate(() => { document.getElementById('mode-select').style.display = 'none'; }); await all('mobile');
+    await test('화면 오류 없음', async () => assert.deepEqual(PL.errors, []));
   } else if (part === 'toggle') {
     inS1();
     const [PL, GM] = await Promise.all([openSheet(bs[0], { uid: 'P1', displayName: '플레이어', email: 'p@test' }, ''), openSheet(bs[1], OWNER, '', { width: 390, height: 844, isMobile: true, hasTouch: true }, 'Books.html?s=S1')]);
