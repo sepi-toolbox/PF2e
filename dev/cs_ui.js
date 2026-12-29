@@ -194,16 +194,18 @@ function renderArmorCard() {
   // 착용 갑옷 아이콘 = 착용 equip 인스턴스의 _data.img (무기 카드와 동일 방식). equip 없으면 이름으로 icon_map 폴백.
   const _aEq = worn ? (_wornArmorEquipIdx() >= 0 ? state.equip[_wornArmorEquipIdx()] : { name_ko: name }) : null;
   const _aIdx = worn ? _wornArmorEquipIdx() : -1, _aRunes = _aIdx >= 0 && _getAttachedRuneIndices(_aIdx).length > 0;
+  const _aInfo = `showInfo('armor','${name.replace(/'/g, "\\'")}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})`;
   const _aIcon = worn ? (iconImg('equipment', _aEq) || '') : '';
   card.className = 'defense-card weapon-card' + (stowed ? ' stowed' : '');
   card.innerHTML = `
     <div class="weapon-card-header">
       <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
       <button class="weapon-btn" onclick="armorOptionsMenu(event)">옵션</button>
+      ${worn ? `<button class="weapon-btn mobile-only" onclick="${_aInfo}">정보</button>` : ''}
       ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
     </div>
     <div class="weapon-card-body">
-      <div class="weapon-card-name ${worn ? rarClass('equipment', _aEq) : ''}" ${worn ? `onclick="showInfo('armor','${name.replace(/'/g, "\\'")}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})"` : ''}>
+      <div class="weapon-card-name ${worn ? rarClass('equipment', _aEq) : ''}" ${worn ? `onclick="${_aInfo}"` : ''}>
         ${_aIcon}<span class="prof-rank-badge ${profCls}">${profLetter}</span> ${displayName}
         ${potency > 0 && !_aRunes ? `<span class="wc-flag" style="color:var(--accent);">+${potency}</span>` : ''}
         ${resilient > 0 && !_aRunes ? `<span class="wc-flag" style="color:var(--accent);">${resNames[resilient] || ''}</span>` : ''}
@@ -276,7 +278,7 @@ function renderShieldCard() {
       <div class="weapon-stat-row">
         <div class="weapon-stat"><span class="stat-label">방패 AC</span><span class="stat-val">+${ac}</span></div>
         <div class="weapon-stat"><span class="stat-label">경도</span><span class="stat-val">${hard}</span></div>
-        <div class="weapon-stat"><span class="stat-label">HP</span><span class="stat-val">${hp}</span> <span style="font-size:10px;color:var(--text2);">(BT ${bt})</span></div>
+        <div class="weapon-stat"><span class="stat-label">HP</span><span class="stat-val">${hp}</span> <span style="font-size:10px;color:var(--text2);">(파손 한계 ${bt})</span></div>
       </div>
       ${_traitHtml}
       ${_sIdx >= 0 ? GearUses.below(_sEq, 'e' + _sIdx) : ''}
@@ -321,9 +323,9 @@ function equipSpareShield(i) {
   const e = state.equip[i];
   if (!e || e._type !== 'shield' || !e._data) return;
   const cur = _wornShieldEquipIdx();
-  if (cur >= 0) { state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
+  if (cur >= 0) { _keepShieldHp(); state.equip[cur]._equipped = false; state.equip[cur]._holdMode = null; }
   e._equipped = true; e._holdMode = 'held';
-  _equipShield(e._data);
+  _equipShield(e._data, e);
   recalcAll(); save();
 }
 function removeSpareDefense(i) {
@@ -734,12 +736,7 @@ function weaponRuneDamage(w) {
     if (rd.persistent) out.push({ slug, name, dice: rd.persistent.dice, type: rd.persistent.type, persistent: true, when: rd.persistent.on === 'crit' ? '치명타 때' : when });
   };
   _getAttachedRunes(w._fromEquip).forEach(r => { if (r._runeData && r._runeData.runeType === 'property') add(String(r._data && r._data.id || r.name), r.name, r._runeData); });
-  const id = (e._data && e._data.id) || (w._dbData && w._dbData.id), doc = id && typeof PF2eData !== 'undefined' ? PF2eData.ref('equipment', id) : null;
-  Object.values((doc && doc.system.runes && doc.system.runes.property) || {}).forEach(k => {
-    const slug = String(k).replace(/^greater(?=[A-Z])/, '').replace(/^[A-Z]/, c => c.toLowerCase()).replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + (/^greater[A-Z]/.test(k) ? '-greater' : '');
-    const rune = PF2eData.ref('equipment', slug);
-    add(slug, rune ? PF2eData.nameKo(rune) : slug, getEffectRows(slug).find(r => r.type === 'rune' && r.runeType === 'property'));
-  });
+  _builtRunes(e).filter(r => r.runeType === 'property').forEach(r => add(r.id, r.name_ko, getEffectRows(r.id).find(x => x.type === 'rune' && x.runeType === 'property')));
   return out;
 }
 
@@ -1000,7 +997,7 @@ function renderWeapons() {
     const _propRuneNames = (w._runeNotes || []).map(n => String(n).split(':')[0].trim());
     if (!(_ref && _getAttachedRuneIndices(w._fromEquip).length) && ((w._potency||0) > 0 || (w._striking||0) > 0 || _propRuneNames.length)) {
       const parts = [];
-      if (w._potency > 0) parts.push('+'+w._potency+' 잠재력');
+      if (w._potency > 0) parts.push('+'+w._potency+' 위력');
       if (w._striking === 1) parts.push('강타');
       if (w._striking === 2) parts.push('강타 (중급)');
       if (w._striking === 3) parts.push('강타 (상급)');
@@ -1224,22 +1221,47 @@ function _getAttachedRuneIndices(equipIdx) {
 function _runeEntry(item) {
   return {name: item.name_ko, qty: 1, bulk: 0, _isRune: true, _data: item, _runeData: {attachTo: item.attachTo, runeType: item.runeType, runeValue: item.runeValue, damage: item.runeDamage||null, persistent: item.runePersistent||null, resist: item.runeResist||null, note: item.runeNote||''}, _attachedTo: null};
 }
+// 완성품에 처음부터 새겨진 룬. 같은 자리에 다른 룬을 새겼으면 그 룬은 뺀다
+let _runeByKey = null;
+function _builtRunes(e) {
+  const id = e && e._data && e._data.id, doc = id && (PF2eData.ref('equipment', id) || PF2eData.closed('equipment', id)), R = doc && doc.system && doc.system.runes;
+  if (!R || !['weapon', 'armor', 'shield'].includes(e._type)) return [];
+  if (!_runeByKey || !_runeByKey.size) {
+    _runeByKey = new Map();
+    for (const d of PF2eData.whole('equipment')) { const s = d.system.slug, k = /^etched-onto/.test((d.system.usage || {}).value || '') && PFExport.runeKey(s); if (k && !_runeByKey.has(k)) _runeByKey.set(k, {...PF2eEquip.toLegacy(d), name_ko: _runeNameKo(PF2eData.nameKo(d)), runeType: 'property'}); }
+  }
+  const at = state.equip.indexOf(e), cut = at >= 0 ? _getAttachedRunes(at) : (e._runes || []), G = ['', '', '-greater', '-major'], out = [];
+  const byId = (slug, type) => { if (cut.some(r => (r._runeData || {}).runeType === type || /^reinforcing/.test(slug) && /^reinforcing/.test((r._data || {}).id || ''))) return; const d = PF2eData.ref('equipment', slug); if (d) out.push({...PF2eEquip.toLegacy(d), name_ko: _runeNameKo(PF2eData.nameKo(d)), runeType: type}); };
+  const kind = e._type === 'armor' ? 'armor' : 'weapon';
+  if (R.potency) byId(kind + '-potency-' + R.potency, 'potency');
+  if (R.striking) byId('striking' + G[R.striking], 'striking');
+  if (R.resilient) byId('resilient' + G[R.resilient], 'resilient');
+  if (R.reinforcing) byId('reinforcing-rune-' + ['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme'][R.reinforcing - 1], 'reinforcing');
+  Object.values(R.property || {}).filter(Boolean).forEach(k => {
+    const x = getRuneCatalog().find(r => PFExport.runeKey(r.id) === k) || _runeByKey.get(String(k));
+    if (x && !cut.some(r => (r._data || {}).id === x.id)) out.push(x);
+  });
+  return out;
+}
 // 수치만 적힌 옛 갑옷과 무기의 위력, 강타, 탄력을 룬 항목으로 바꾼다
 function _numberRunes(idx) {
   const e = state.equip[idx], w = e && e._type === 'weapon' ? state.weapons.find(w => w._fromEquip === idx) : null;
   const want = e && e._type === 'armor' && e._equipped ? {potency: state.armorPotency, resilient: state.armorResilient} : w ? {potency: w._potency, striking: w._striking} : {};
-  const have = _getAttachedRunes(idx).map(r => r._runeData?.runeType);
-  return Object.entries(want).filter(([k, v]) => v > 0 && !have.includes(k)).map(([k, v]) => getRuneCatalog().find(r => r.attachTo === e._type && r.runeType === k && r.runeValue === v)).filter(Boolean);
+  const have = _getAttachedRunes(idx).map(r => r._runeData?.runeType), own = (e && e._data && PF2eData.ref('equipment', e._data.id)?.system?.runes) || {};   // 완성품이 스스로 지닌 만큼은 빼고
+  return Object.entries(want).filter(([k, v]) => v > (own[k] || 0) && !have.includes(k)).map(([k, v]) => getRuneCatalog().find(r => r.attachTo === e._type && r.runeType === k && r.runeValue === v)).filter(Boolean);
 }
 function _keepNumberRunes(idx) {
   _numberRunes(idx).forEach(r => state.equip.push({..._runeEntry(r), _attachedTo: idx}));
 }
+// 등급만 다른 같은 룬인지: 화염과 화염(상급), 방패 강화(하급)과 방패 강화(보통)
+const _runeFamily = id => String(id || '').split('-').filter(w => !['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme', 'true'].includes(w)).join('-');
 // rune = 새길 룬(없으면 빼기), oldIdx = 바꾸거나 뺄 룬의 자리
 function engraveRune(targetIdx, rune, oldIdx = null) {
   _keepNumberRunes(targetIdx);
   if (rune) {
-    // 위력, 강타, 탄력처럼 하나만 새기는 룬은 있던 것을 바꾼다
-    const same = rune.runeType === 'property' ? -1 : _getAttachedRuneIndices(targetIdx).find(i => i !== oldIdx && state.equip[i]._runeData?.runeType === rune.runeType) ?? -1;
+    // 위력, 강타, 탄력처럼 하나만 새기는 룬과 등급만 다른 같은 룬은 있던 것을 바꾼다
+    const alike = r => rune.runeType === 'property' ? _runeFamily(r._data?.id) === _runeFamily(rune.id) : r._runeData?.runeType === rune.runeType;
+    const same = _getAttachedRuneIndices(targetIdx).find(i => i !== oldIdx && alike(state.equip[i])) ?? -1;
     if (oldIdx == null && same >= 0) oldIdx = same;
     else if (same >= 0) { _dropEquipAt(same); if (oldIdx > same) oldIdx--; if (targetIdx > same) targetIdx--; }
     const entry = {..._runeEntry(rune), _attachedTo: targetIdx};
@@ -1257,6 +1279,7 @@ function engraveRune(targetIdx, rune, oldIdx = null) {
 // 소지품 한 칸을 지우고 순번을 맞춘다
 function _dropEquipAt(i) {
   state.equip.splice(i, 1);
+  state.weapons = state.weapons.filter(w => w._fromEquip !== i);   // 지우는 도중 다시 그려진 카드가 남지 않게
   state.weapons.forEach(w => { if (w._fromEquip > i) w._fromEquip--; });
   _reindexRuneAttachments(i);
 }
@@ -1298,13 +1321,13 @@ function applyAttachedRunes(equipIdx) {
 
   if (target._type === 'shield') {
     if (target._equipped) _syncShield(target);
-    // 방패 보스/스파이크: 무기카드 피해 반영
+    // 방패 징과 가시: 무기 카드 피해에 반영
     const sw = state.weapons.find(w => w._fromEquip === equipIdx && w._isShield);
     if (sw) {
       const boss = runes.find(r => r._runeData?.runeType === 'boss');
       const spikes = runes.find(r => r._runeData?.runeType === 'spikes');
-      if (spikes) { sw.dmg = '1d6 P'; sw.name = target.name + ' (스파이크)'; }
-      else if (boss) { sw.dmg = '1d6 B'; sw.name = target.name + ' (보스)'; }
+      if (spikes) { sw.dmg = '1d6 P'; sw.name = target.name + ' (방패 가시)'; }
+      else if (boss) { sw.dmg = '1d6 B'; sw.name = target.name + ' (방패 징)'; }
       else { sw.dmg = ''; sw.name = target.name; }
     }
   }
@@ -1550,12 +1573,13 @@ function changeHoldMode(i, newMode) {
   const oldMode = item._holdMode || 'carried';
   if (oldMode === newMode) return;
 
-  const wasHeld = oldMode === 'one' || oldMode === 'two';
+  const wasHeld = ['one', 'two', 'held'].includes(oldMode);   // held = 방어 탭에서 든 방패
   const willHold = newMode === 'one' || newMode === 'two';
   const wasWorn = oldMode === 'worn';
   const willWear = newMode === 'worn';
 
   // ── 이전 상태 해제 ──
+  if (wasHeld && !willHold && item._type === 'shield' && item._equipped) _keepShieldHp();
   if (wasHeld && !willHold) {
     _unequipFromWeaponTab(item, i);
   }
@@ -1586,7 +1610,7 @@ function changeHoldMode(i, newMode) {
       }
     }
     if (item._type === 'shield' && item._data) {
-      _equipShield(item._data);
+      _equipShield(item._data, item);
       // 방패도 무기탭에 카드 추가
       const existS = state.weapons.find(w => w._fromEquip === i);
       if (!existS) {
@@ -1610,7 +1634,13 @@ function changeHoldMode(i, newMode) {
   save();
 }
 
-function _equipShield(s) {
+// 바꿔 드는 방패에 남은 HP를 적어 둔다: 다시 들었을 때 새것이 되지 않게
+function _keepShieldHp() {
+  const e = state.equip[_wornShieldEquipIdx()], n = id => parseInt(document.getElementById(id)?.value) || 0;
+  if (!e) return;
+  if (n('shield-hp-cur') < n('shield-hp')) e._hpCur = n('shield-hp-cur'); else delete e._hpCur;
+}
+function _equipShield(s, e) {
   const nameEl = document.getElementById('shield-name');
   const acEl = document.getElementById('shield-ac');
   const hardEl = document.getElementById('shield-hard');
@@ -1621,6 +1651,11 @@ function _equipShield(s) {
   if (hardEl) hardEl.value = s.hardness||0;
   if (hpEl) hpEl.value = s.hp||0;
   if (hpCurEl) hpCurEl.value = s.hp||0;
+  if (e) {
+    _syncShield(e);
+    if (hpCurEl && e._hpCur != null) hpCurEl.value = Math.min(e._hpCur, parseInt(hpEl?.value) || 0);
+    delete e._hpCur;
+  }
   state.shieldStowed = false;
   renderShieldCard();
   updateShieldGauge();
@@ -1900,17 +1935,21 @@ function renderContainers() {
       const bulkDisplay = item.bulk === 'L' ? 'L' : (item.bulk || '\u2014');
       const eqEscName = (item.name||'').replace(/'/g,"\\'");
       const eqType = item._type === 'weapon' ? 'weapon' : (item._type === 'armor' ? 'armor' : (item._type === 'shield' ? 'shield' : 'gear'));
-      html += `<div class="spell-slot-row">
-        <span class="spell-slot-name" style="color:${item._broken?'var(--red-light)':'var(--text)'}" onclick="showInfo('${eqType}','${eqEscName}','c${ci}.${ii}')">${iconImg('equipment', item)}${item._broken?'\uD30C\uC190\uB41C ':''}${rarName('equipment', item, item.name)}</span>
-        <span style="width:30px;text-align:center;font-size:10px;color:var(--text2);">${bulkDisplay}</span>
+      const ref = `c${ci}.${ii}`;
+      html += `<div class="equip-card${item._broken ? ' broken' : ''}">
+        <div class="equip-card-fig">${iconImg('equipment', item) || '<span class="equip-fig-ph">▫</span>'}</div>
+        <div class="equip-card-main" onclick="toggleGearInline(this,'${eqType}','${eqEscName}','${ref}')">
+          <div class="equip-card-name ${rarClass('equipment', item)}">${item._broken?'파손된 ':''}${item.name||'아이템'}</div>
+          <div class="equip-card-sub">${GearUses.tag(item, ref)}<span class="equip-tag">부피 ${bulkDisplay}</span></div>
+        </div>
+        <div class="equip-card-ctrls">
         ${PFUI.quantity(item.qty, n => `changeContainerQty(${ci},${ii},${n})`)}
-        <span style="width:28px;text-align:center;">
           ${_chipSel(`<select onchange="if(this.value!=='')moveFromContainer(${ci},${ii},this.value);this.value=''">
             <option value="main">꺼내기 (인벤토리로)</option>
             ${state.containers.map((cc,cci) => cci !== ci ? `<option value="${cci}">${containerLabel(cc.name)}에 넣기</option>` : '').join('')}
           </select>`, { icon: '⇥', cls: 'chip-sel-move' })}
-        </span>
-      </div>${GearUses.below(item, `c${ci}.${ii}`)}`;
+        </div>${GearUses.below(item, ref)}
+      </div>`;
     });
     html += `<div class="mobile-only bag-edit"><button onclick="editMobileContainer(${ci})">수납함 편집</button></div></div>`;
     el.insertAdjacentHTML('beforeend', html);
@@ -3368,7 +3407,7 @@ function showEquipDetail(item) {
   if (item.damage !== undefined) {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
       <div><strong>가격:</strong> ${item.price||'—'}</div>
-      <div><strong>피해:</strong> ${item.damage}</div>
+      <div><strong>피해:</strong> ${PF2eEquip.damageText(item.damage)}</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
       <div><strong>손:</strong> ${item.hands}</div>
       ${item.range?`<div><strong>사거리:</strong> ${item.range}ft</div>`:''}
@@ -3381,17 +3420,17 @@ function showEquipDetail(item) {
       <div><strong>가격:</strong> ${item.price||'—'}</div>
       <div><strong>AC 보너스:</strong> +${item.ac_bonus}</div>
       <div><strong>경도:</strong> ${item.hardness}</div>
-      <div><strong>HP:</strong> ${item.hp} (BT: ${item.bt})</div>
+      <div><strong>HP:</strong> ${item.hp} (파손 한계 ${item.bt})</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk}</div>
-      ${item.speed_penalty?`<div style="color:var(--red-light);"><strong>속도 페널티:</strong> ${item.speed_penalty}</div>`:''}
+      ${item.speed_penalty?`<div style="color:var(--red-light);"><strong>이동 속도 페널티:</strong> ${item.speed_penalty}</div>`:''}
     </div>`;
   } else if (item.ac_bonus !== undefined) {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
       <div><strong>가격:</strong> ${item.price||'—'}</div>
       <div><strong>AC 보너스:</strong> +${item.ac_bonus}</div>
-      ${item.dex_cap!==null?`<div><strong>DEX 상한:</strong> +${item.dex_cap}</div>`:''}
-      ${item.check_penalty?`<div style="color:var(--red-light);"><strong>점검 페널티:</strong> ${item.check_penalty}</div>`:''}
-      ${item.speed_penalty?`<div style="color:var(--red-light);"><strong>속도 페널티:</strong> ${item.speed_penalty}</div>`:''}
+      ${item.dex_cap!==null?`<div><strong>민첩 상한:</strong> +${item.dex_cap}</div>`:''}
+      ${item.check_penalty?`<div style="color:var(--red-light);"><strong>판정 페널티:</strong> ${item.check_penalty}</div>`:''}
+      ${item.speed_penalty?`<div style="color:var(--red-light);"><strong>이동 속도 페널티:</strong> ${item.speed_penalty}</div>`:''}
       ${item.strength?`<div><strong>근력 요구:</strong> ${item.strength}</div>`:''}
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
       <div><strong>분류:</strong> ${item.category||''}</div>
@@ -3409,6 +3448,7 @@ function showEquipDetail(item) {
   let descHtml = '';
   if (descRaw) {
     if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) { try { descRaw = PF2eData.enrichDesc(descRaw); } catch (e) {} }
+    if (item.hardness !== undefined) descRaw = dropShieldTable(descRaw);
     const rendered = (typeof resolveDescRefs === 'function') ? resolveDescRefs(descRaw) : descRaw;
     descHtml = `<div class="modal-detail-desc" style="margin-top:10px;font-size:12px;line-height:1.6;border-top:1px solid var(--border);padding-top:10px;">${rendered}</div>`;
   }
@@ -3426,16 +3466,6 @@ function showEquipDetail(item) {
            <button class="btn-give" onclick="equipBrowseGive()">획득</button>
            <button class="btn-buy" onclick="equipBrowseBuy()">구매</button>`}
     </div>`;
-  // 일부 방패 원문에 있는 중복 표만 뺀다. 다른 등급이나 추가 속성이 든 표는 보존한다.
-  if (item.hardness !== undefined) {
-    for (const table of detail.querySelectorAll('.modal-detail-desc table')) {
-      if (table.rows.length !== 2 || table.caption) continue;
-      const cells = row => Array.from(row.cells, c => c.textContent.trim());
-      const labels = cells(table.rows[0]).join('|');
-      if (!/^(Hardness|경도)\|HP\|(?:BT|파손 임계)(?:⟬\s*T\d+⟭)?$/i.test(labels)) continue;
-      if (cells(table.rows[1]).join('|') === [item.hardness,item.hp,item.bt].join('|')) table.remove();
-    }
-  }
 }
 
 // ── Price Parsing & Currency ──
@@ -3529,8 +3559,9 @@ function _equipNewDefense(item, type, mode) {
     const added = state.equip.at(-1);
     if (added?._data !== item) return;
     if (type === 'armor' && _wornArmorEquipIdx() >= 0) _keepNumberRunes(_wornArmorEquipIdx());
+    if (type === 'shield') _keepShieldHp();
     for (const e of state.equip) {
-      if (e._type === type && e._equipped) { e._holdMode = null; e._equipped = false; }
+      if (e._type === type && e._equipped && e !== added) { e._holdMode = null; e._equipped = false; }
     }
     added._equipped = true;
     added._holdMode = type === 'armor' ? 'worn' : 'held';
@@ -3866,17 +3897,17 @@ function _updateCustomTypeFields() {
             <input id="ce-ac" type="number" value="0" style="${s}">
           </div>
           <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">DEX 상한</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">민첩 상한</div>
             <input id="ce-dex" type="number" placeholder="없으면 비움" style="${s}">
           </div>
         </div>
         <div style="display:flex;gap:8px;margin-bottom:6px;">
           <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">점검 페널티</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">판정 페널티</div>
             <input id="ce-check" type="number" value="0" style="${s}">
           </div>
           <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">속도 페널티</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">이동 속도 페널티</div>
             <input id="ce-speed" type="number" value="0" style="${s}">
           </div>
         </div>
@@ -3914,7 +3945,7 @@ function _updateCustomTypeFields() {
             <input id="ce-ac" type="number" value="2" style="${s}">
           </div>
           <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">속도 페널티</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">이동 속도 페널티</div>
             <input id="ce-speed" type="number" value="0" style="${s}">
           </div>
         </div>
@@ -3924,10 +3955,10 @@ function _updateCustomTypeFields() {
             <input id="ce-hardness" type="number" value="5" style="${s}">
           </div>
           <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">HP / BT</div>
+            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">HP / 파손 한계</div>
             <div style="display:flex;gap:4px;">
               <input id="ce-hp" type="number" value="20" placeholder="HP" style="${s}">
-              <input id="ce-bt" type="number" value="10" placeholder="BT" style="${s}">
+              <input id="ce-bt" type="number" value="10" placeholder="파손 한계" style="${s}">
             </div>
           </div>
         </div>
@@ -4435,7 +4466,7 @@ function buildBardingDetailHtml(b) {
     <strong>AC 보너스:</strong> +${b.ac}<br>
     <strong>민첩 상한:</strong> +${b.dex}<br>
     <strong>판정 페널티:</strong> ${b.check}<br>
-    <strong>속도 페널티:</strong> ${b.speed === 0 ? '—' : b.speed + '피트'}<br>
+    <strong>이동 속도 페널티:</strong> ${b.speed === 0 ? '—' : b.speed + '피트'}<br>
     <strong>부피:</strong> ${b.bulk}<br>
     <strong>분류:</strong> ${b.category}
   </div>`;

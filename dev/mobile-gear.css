@@ -50,8 +50,8 @@
 #container-list .spell-rank-header span {color:inherit!important}
 #container-list .spell-rank-section,#equip-inv-content-formula {margin:6px 0 0;border:0;border-radius:0}
 #equip-list .equip-cat-section {display:contents}
-:is(#equip-list,#formula-list) .equip-card {padding:7px 4px;gap:5px;margin:0;background:var(--paper);border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
-:is(#equip-list,#formula-list) .equip-card-name {white-space:normal;overflow-wrap:anywhere}
+:is(#equip-list,#formula-list,#container-list) .equip-card {padding:7px 4px;gap:5px;margin:0;background:var(--paper);border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
+:is(#equip-list,#formula-list,#container-list) .equip-card-name {white-space:normal;overflow-wrap:anywhere}
 #panel-equip .qty-btn,#panel-equip .chip-sel {min-height:32px}
 #panel-equip .bag-edit {text-align:right;background:var(--paper);padding:5px;border-bottom:1px solid var(--edge)}
 .bag-edit button {font-size:12px;min-height:34px;padding:5px 12px}

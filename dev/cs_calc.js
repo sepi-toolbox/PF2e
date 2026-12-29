@@ -1393,12 +1393,20 @@ function enrichRawDesc(desc) {
   try { if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) return PF2eData.enrichDesc(desc); } catch (e) {}
   return desc;
 }
+// 방패 설명에서 위에 이미 적은 경도, HP, 파손 한계의 한 줄짜리 표를 뺀다. 다른 등급이나 속성이 든 표는 둔다
+function dropShieldTable(html) {
+  if (!/<table/.test(html || '')) return html;
+  const box = document.createElement('template'); box.innerHTML = html;
+  for (const t of box.content.querySelectorAll('table')) if (t.rows.length === 2 && !t.caption && /^(Hardness|경도)\|HP\|(?:BT|파손 한계)$/i.test([...t.rows[0].cells].map(c => c.textContent.trim()).join('|'))) t.remove();
+  return box.innerHTML;
+}
 function infoCardHtml(item, type, showHeading, ref) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
   const nameEnD = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
+  if (item.hardness !== undefined) desc = dropShieldTable(desc);
   let tags = '';
   let metaBlock = '';
 
@@ -1419,13 +1427,13 @@ function infoCardHtml(item, type, showHeading, ref) {
     let ml = '';
     const addm = (l, v) => { if (v !== undefined && v !== null && v !== '' && v !== '—') ml += `<div><strong>${l}:</strong> ${v}</div>`; };
     if (item.damage !== undefined || item.group !== undefined) {            // 무기
-      addm('피해', item.damage); addm('무기군', item.group); addm('분류', item.category);
+      addm('피해', PF2eEquip.damageText(item.damage)); addm('무기군', item.group); addm('분류', item.category);
       addm('손', item.hands); addm('사거리', item.range ? item.range + ' ft.' : ''); addm('재장전', item.reload);
     } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 갑옷
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('민첩 상한', item.dex_cap !== undefined ? '+' + item.dex_cap : '');
-      addm('판정 페널티', item.check_penalty); addm('이동 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
+      addm('판정 페널티', item.check_penalty); addm('이동 속도 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
     } else if (item.hardness !== undefined || item.bt !== undefined) {       // 방패
-      addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('견고도', item.hardness); addm('HP', item.hp); addm('파손 한계', item.bt);
+      addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('경도', item.hardness); addm('HP', item.hp); addm('파손 한계', item.bt);
     }
     addm('가격', item.price); addm('부피', item.bulk);
     if (ml) metaBlock += `<div style="font-size:12px;line-height:1.6;padding:6px 0;margin-bottom:6px;border-bottom:1px solid var(--border);color:var(--text2);">${ml}</div>`;

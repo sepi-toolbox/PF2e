@@ -412,6 +412,5 @@ button.sub-r:hover {background:var(--accent-bg)}
 .sub-n.add {color:var(--wine)}
 .sub-m {flex:none;font-size:11px;color:var(--text2)}
 .equip-card>.sub-l {flex:1 1 100%;margin:0 0 2px 3px}
-#container-list .sub-l {margin:0 0 6px 6px}
 .ps-ranks {display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
 @media (max-width:900px) {.sub-r {min-height:38px} .use-btn {min-height:36px}}

@@ -62,7 +62,7 @@ try {
   // 저장했다 불러오기, 수납함, 휴식
   const before = await ev(() => JSON.stringify(state.equip.map(e => [e.name, e._used, e._spells])));
   assert.equal(await ev(() => JSON.stringify(collectData().equip.map(e => [e.name, e._used, e._spells]))), before);
-  await ev(w => { state.containers = [{ name: '배낭', items: [] }]; moveToContainer(w, 0); switchTab('equip'); }, wand); assert.equal((await sub('#container-list')).length, 1); await ev(() => document.querySelector('#container-list .spell-slot-name[onclick]').click()); assert.deepEqual(await bar(), ['하루 1회-', '과충전-']); await ev(() => closeModal());
+  await ev(w => { state.containers = [{ name: '배낭', items: [] }]; moveToContainer(w, 0); switchTab('equip'); }, wand); assert.equal((await sub('#container-list')).length, 1); await ev(() => document.querySelector('#container-list .equip-card-main').click()); assert.deepEqual(await ev(() => [...document.querySelectorAll('#container-list .use-btn')].map(b => b.innerText.trim() + (b.classList.contains('off') ? '-' : ''))), ['하루 1회-', '과충전-']); await ev(() => document.querySelector('#container-list .equip-card-main').click());
   await ev(() => { openRestModal(); }); assert.ok(await ev(() => document.getElementById('rest-items').checked)); await ev(() => applyRest());
   assert.ok(await ev(() => [...state.equip, ...state.containers[0].items].every(e => Object.values(e._used || {}).every(v => !v))));
 

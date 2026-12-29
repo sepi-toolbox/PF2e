@@ -4368,7 +4368,7 @@ function selectOption(item, row) {
       const i = item;
       const p = i.price && i.price !== '—' ? `<div style="display:flex;align-items:center;gap:4px;"><strong>가격:</strong> ${typeof priceWithIcons==='function'?priceWithIcons(i.price,16):i.price}</div>` : '';
       const b = `<div><strong>부피:</strong> ${i.bulk==='L'?'L':i.bulk==='—'?'—':i.bulk}</div>`;
-      const d = i.damage ? `<div><strong>피해:</strong> ${i.damage}</div>` : '';
+      const d = i.damage ? `<div><strong>피해:</strong> ${PF2eEquip.damageText(i.damage)}</div>` : '';
       const ac = i.ac_bonus!==undefined ? `<div><strong>AC:</strong> +${i.ac_bonus}</div>` : '';
       const traits = (i.traits||[]).length ? `<div style="margin-top:4px;">${i.traits.map(t=>traitTag(t)).join(' ')}</div>` : '';
       // 설명(desc) — 데스크톱 showEquipDetail과 동일하게 모바일 아코디언에도 표시 (누락 버그 수정)
@@ -4414,7 +4414,7 @@ function selectOption(item, row) {
         mDesc = _prereqWarnBanner(item) + (mDesc || '');
       }
       else if (item.rank !== undefined) tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':'랭크 '+item.rank}</span>`;
-      else if (item.damage) tags = `<span class="tag-meta">${item.damage}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span>`;
+      else if (item.damage) tags = `<span class="tag-meta">${PF2eEquip.damageText(item.damage)}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span>`;
       else if (item.ac_bonus !== undefined) tags = `<span class="tag-meta">AC+${item.ac_bonus}</span>`;
       const mSpellNotes = (item.rank !== undefined && typeof getSpellFeatNotes === 'function') ? getSpellFeatNotes(item.name||item.name_ko||'') : '';
       const mFeatChoiceUI = (modalType === 'feat' && typeof _buildFeatModalChoiceUI === 'function') ? _buildFeatModalChoiceUI(item) : '';
@@ -4552,6 +4552,7 @@ function showItemDetail(item, ref) {
   const nameKo = item.name || item.name_ko || '';
   const nameEn = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
+  if (item.hardness !== undefined) desc = dropShieldTable(desc);
   const levelTag = item.level > 0 ? `<span class="tag-meta">${item.level}레벨</span> ` : '';
 
   let tags = '';
@@ -4570,13 +4571,13 @@ function showItemDetail(item, ref) {
     desc = spellMeta + desc;
   } else if (item.damage !== undefined) {
     const wpTraits = (item.traits||[]).map(t=>traitTag(t)).join('');
-    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">${item.damage||''}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
+    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">${PF2eEquip.damageText(item.damage)}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
   } else if (item.ac_bonus !== undefined) {
     tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">AC+${item.ac_bonus}</span> <span class="tag-meta">${item.category||''}</span>
-            ${item.dex_cap!==null&&item.dex_cap!==undefined?`<span class="tag-meta">DEX상한: ${item.dex_cap}</span>`:''}
+            ${item.dex_cap!==null&&item.dex_cap!==undefined?`<span class="tag-meta">민첩 상한: ${item.dex_cap}</span>`:''}
             ${item.hardness!==undefined?`<span class="tag-meta">경도: ${item.hardness}</span>`:''}
-            ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (BT: ${item.bt})</span>`:''}
-            ${item.speed_penalty?`<span class="tag-meta" style="color:var(--red-light);">속도: ${item.speed_penalty}</span>`:''}
+            ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (파손 한계 ${item.bt})</span>`:''}
+            ${item.speed_penalty?`<span class="tag-meta" style="color:var(--red-light);">이동 속도 페널티: ${item.speed_penalty}</span>`:''}
             <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>`;
   } else if (item.hp !== undefined && item.key_attrs !== undefined) {
     // 클래스 — HP/핵심능력치/주문은 아래 스탯블록(_classStatBlockHtml)이 표시하므로 상단 칩은 생략.

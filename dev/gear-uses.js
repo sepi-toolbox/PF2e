@@ -37,9 +37,11 @@ const GearUses = (() => {
     ['clinging-rime','frigid-flurry'],['shattering-images','mirror-image'],['refracting-rays','chromatic-ray'],['dumbfounding-doom','impending-doom']];
   const PURIFY = ['cleanse-affliction','clear-mind','sound-body'];
 
+  const builtSeen = new Map();
   const spellName = id => getSpell(id)?.name_ko || PF2eData.closed?.('spells',id)?.name_ko || '';   // 닫힌 책의 주문도 이름은 보인다
   const at = ref => {
     if (typeof ref !== 'string') return null;
+    if (ref[0] === 'r') { const r = builtSeen.get(ref.slice(1)); return r ? {name:r.name_ko,_isRune:true,_data:r} : null; }   // 완성품에 새겨진 룬: 설명만 본다
     const [a,b] = ref.slice(1).split('.').map(Number);
     return (ref[0] === 'e' ? state.equip?.[a] : state.containers?.[a]?.items?.[b]) || null;
   };
@@ -127,7 +129,7 @@ const GearUses = (() => {
     return list;
   }
   function bar(ref) {                // 설명 맨 위의 단추. 주문 설명의 굴림 단추와 같은 모양
-    const list = tracks(at(ref));
+    const list = ref?.[0] === 'r' ? [] : tracks(at(ref));
     if (!list.length) return '';
     return `<div class="use-bar" data-use-bar="${ref}">${list.map(t => `<button type="button" class="use-btn${t.left ? '' : ' off'}" data-use="${t.key}"
       aria-label="${esc(t.label)}, 남은 수 ${t.left}/${t.max}"${t.title ? ` title="${esc(t.title)}"` : ''} onclick="event.stopPropagation();GearUses.tap('${ref}','${t.key}')">${esc(t.label)}${t.count ? ` ${t.left}/${t.max}` : ''}</button>`).join('')}</div>`;
@@ -218,14 +220,18 @@ const GearUses = (() => {
   // 아이템 아래에 한 단 들여 붙이는 줄: 새긴 룬, 담긴 주문
   function below(e,ref) {
     const rows = [];
+    const built = (e,cut=[]) => { for (const r of _builtRunes(e)) if (!cut.includes(r.runeType)) { builtSeen.set(r.id,r); rows.push(line(iconImg('equipment',r),r.name_ko,r.level > 0 && ref[0] !== 'c' ? r.level + '레벨' : '',`showInfo('gear','${r.name_ko}','r${r.id}')`)); } };
+    if (ref[0] === 'c') built(e);
     if (ref[0] === 'e' && ['weapon','armor','shield'].includes(e._type)) {
       const at = Number(ref.slice(1)), mine = _getAttachedRuneIndices(at).sort((a,b) => runeOrder(state.equip[a]._runeData) - runeOrder(state.equip[b]._runeData) || a - b);
       const row = (r,name,arg) => rows.push(line(iconImg('equipment',r),name || '룬',(r._data?.level ?? r.level) > 0 ? (r._data?.level ?? r.level) + '레벨' : '',`GearUses.rune('${ref}',${arg})`));
+      const cut = _numberRunes(at).map(r => r.runeType);
+      built(e,cut);
       for (const r of _numberRunes(at)) row(r,r.name_ko,`'${r.runeType}'`);
       for (const i of mine) row(state.equip[i],state.equip[i].name,i);
       if (!traitsOf(docOf(e)).includes('bomb')) rows.push(line(PFUI.icon('plus'),'룬 추가','',`GearUses.rune('${ref}')`,' add'));
     }
-    if (ref[0] === 'c') for (const r of [...(e._runes || [])].sort((a,b) => runeOrder(a._runeData) - runeOrder(b._runeData))) rows.push(line(iconImg('equipment',r),r.name,r._data?.level > 0 ? r._data.level + '레벨' : ''));   // 가방 안에서는 보기만
+    if (ref[0] === 'c') for (const r of [...(e._runes || [])].sort((a,b) => runeOrder(a._runeData) - runeOrder(b._runeData))) rows.push(line(iconImg('equipment',r),r.name,''));   // 가방 안에서는 보기만. 장비 탭에는 레벨을 적지 않는다
     const s = spells(e);
     if (s) {
       for (const x of s.list) {
@@ -246,7 +252,7 @@ const GearUses = (() => {
       which = _getAttachedRuneIndices(i).find(k => state.equip[k]._runeData.runeType === which);
     }
     const idOf = r => r._data?.id || getRuneCatalog().find(c => c.name_ko === r.name)?.id;
-    DesktopGear.pickRune({title:e.name + ', ' + (which == null ? '룬 추가' : '룬 바꾸기'),attach:e._type,current:which == null ? null : idOf(state.equip[which]),
+    DesktopGear.pickRune({title:e.name + ', ' + (which == null ? '룬 추가' : '룬 바꾸기'),attach:e._type,current:which == null ? null : idOf(state.equip[which]),own:which == null ? null : {...state.equip[which]._data,...state.equip[which]._runeData},
       taken:_getAttachedRunes(i).map(idOf),done:r => engraveRune(i,r,which ?? null)});
   }
   function repaint() { renderEquip(); renderContainers(); renderWeapons(); }
@@ -270,7 +276,8 @@ const GearUses = (() => {
     if (!e?._data) return null;
     if (isBlank(e)) return {...e._data};
     const doc = docOf(e), hit = doc && !e._isRune ? PF2eEquip.toLegacy(doc) : null;
-    const item = hit || e._data;
+    const plate = hit && e._type === 'shield' ? PF2eEquip.shieldStats(e._data,state.equip.includes(e) ? _getAttachedRunes(state.equip.indexOf(e)) : e._runes) : null;
+    const item = plate ? {...hit,...plate,bt:Math.floor(plate.hp / 2)} : hit || e._data;
     return item.desc || item._desc || item.summary ? {...item,desc:item.desc || item._desc || item.summary} : null;
   }
   const kindOf = e => e._isRune ? 'rune' : ['weapon','armor','shield'].includes(e._type) ? e._type : 'gear';

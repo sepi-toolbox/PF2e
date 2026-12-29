@@ -27,17 +27,16 @@
   #equip-inv-content-main {min-height:50px}
   #panel-equip .gear-heading,#container-list .spell-rank-header {display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--accent);padding:2px 0 6px;margin:0}
   #equip-list .equip-cat-section {display:contents}
-  :is(#equip-list,#formula-list) .equip-card {padding:5px 3px;margin:0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0;gap:7px;box-shadow:none}
-  :is(#equip-list,#formula-list) .equip-card:hover,:is(#equip-list,#formula-list) .equip-open {background:var(--accent-bg)}
-  :is(#equip-list,#formula-list) .equip-card-main {display:flex;align-items:center;gap:5px}
-  :is(#equip-list,#formula-list) .equip-card-name {font-weight:500;white-space:normal;overflow-wrap:anywhere}
-  :is(#equip-list,#formula-list) .equip-card-sub {margin:0 0 0 auto;flex:none}
-  :is(#equip-list,#formula-list) .equip-tag.hold {display:none}
-  :is(#equip-list,#formula-list) .equip-tag {border:0;background:none;font-size:12px}
-  :is(#equip-list,#formula-list) .equip-card-fig,:is(#equip-list,#formula-list) .equip-card-fig img {width:26px;height:26px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card {padding:5px 3px;margin:0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0;gap:7px;box-shadow:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-card:hover,:is(#equip-list,#formula-list,#container-list) .equip-open {background:var(--accent-bg)}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-main {display:flex;align-items:center;gap:5px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-name {font-weight:500;white-space:normal;overflow-wrap:anywhere}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-sub {margin:0 0 0 auto;flex:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-tag.hold {display:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-tag {border:0;background:none;font-size:12px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-fig,:is(#equip-list,#formula-list,#container-list) .equip-card-fig img {width:26px;height:26px}
   #panel-equip .qty-btn,#panel-equip .chip-sel {min-height:24px;border-radius:4px}
   #panel-equip .equip-qty {display:flex;align-items:center;gap:5px}
-  #container-list .spell-slot-row {padding:6px}
   #active-conditions-list {display:flex;gap:5px;flex-wrap:wrap}
   #active-conditions-list>div {border:1px solid var(--border2);border-radius:5px}
   #active-conditions-list>div>span:first-child {gap:4px}

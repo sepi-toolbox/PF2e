@@ -115,6 +115,9 @@
   function _traitsKo(s) { return ((s.traits && s.traits.value) || []).map(trait); }
   function _weaponDamageStr(s) { const d = s.damage; if (!d) return ''; const t = DMG_LETTER[d.damageType] || damageTypeKo(d.damageType); return `${d.dice || 1}${d.die || ''} ${t}`.trim(); }
 
+  // 화면에 적는 무기 피해: 약자로 둔 물리 피해를 한국어로
+  const LETTER_KO = { S: '참격', P: '관통', B: '타격' };
+  function damageText(str) { return String(str ?? '').replace(/(\d)\s*([SPB])(?![A-Za-z])/g, (_, n, c) => n + ' ' + LETTER_KO[c]); }
   // doc(FVTT) → 레거시 항목. type별 분기.
   // 방패 강화 룬: 등급마다 늘어나는 경도와 HP, 그리고 그 등급으로 오를 수 있는 한계
   const REINFORCE = [null, [3, 8, 44, 64], [3, 10, 52, 80], [3, 13, 64, 104], [5, 15, 80, 120], [5, 17, 84, 136], [7, 20, 108, 160]];
@@ -189,7 +192,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

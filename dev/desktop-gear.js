@@ -191,7 +191,9 @@ const DesktopGear = (() => {
     }
     const query = PF2eEquip.searchKey(q);
     const rows = document.createDocumentFragment(), hit = new Map();
-    for (const e of catalog) {
+    // 새겨 둔 룬이 내 목록에 없을 때(마스터가 새긴 모험의 룬, 공개하지 않은 책의 룬)도 그 룬은 보여 준다
+    const own = runeFor?.own && !catalog.some(e => e.kind === 'rune' && e.item.id === runeFor.current) ? [{item:runeFor.own,group:'magic',kind:'rune'}] : [];
+    for (const e of [...own,...catalog]) {
       const {item,adv,group,kind,training} = e;
       if (recipe && adv) continue;
       if (recipe && (item.type === 'kit' || item.type === 'treasure' || item.slug === GearUses.BLANK)) continue;

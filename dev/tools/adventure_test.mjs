@@ -56,9 +56,17 @@ try {
     if (process.env.DUMP) console.log(r.uses.join('\n'), '\n주문', r.spells.join('\n')); assert.deepEqual(r.bad, []);
     const miss = await PL.page.evaluate(async () => { const ids = [...new Set([...(PF2eData.whole('equipment'))].filter(d => d._gm))], keep = JSON.stringify(state.equip); for (const d of ids) { const l = PF2eEquip.toLegacy(d); state.equip.push({ name: l.name_ko, qty: 1, bulk: 0, _data: l, _type: ['weapon', 'armor', 'shield'].includes(d.type) ? d.type : null }); } recalcAll(); renderEquip(); const c = PFBridge.current(), u = ((c && c.ledger && c.ledger.unresolved) || []).filter(x => /avernus/.test(JSON.stringify(x))); state.equip = JSON.parse(keep); recalcAll(); renderEquip(); return u; }); assert.deepEqual(miss, []);
   });
+  await test('마스터가 새긴 모험의 룬을 플레이어도 눌러 볼 수 있다', async () => {
+    const ID = await GM.page.evaluate(() => gmRuneCatalog()[0]?.id); assert.ok(ID, '모험 룬 없음');
+    await GM.page.evaluate(id => engraveRune(state.equip.findIndex(e => e._data?.id === 'avernus-hellfire-warhammer'), gmRuneCatalog().find(r => r.id === id)), ID); await calm([PL, GM]);
+    await PL.page.evaluate(() => switchTab('weapons')); await sleep(200);
+    const r = await PL.page.evaluate(async id => { const e = state.equip.find(e => e._data?.id === id), row = [...document.querySelectorAll('.weapon-card .sub-r')].find(x => x.innerText.includes(e.name)); row.click(); await new Promise(r => setTimeout(r, 500)); const sel = document.querySelector('#modal-options .opt-row.selected')?.dataset.gear, text = document.getElementById('modal-detail').innerText, drop = !!document.querySelector('.ps-clear'); return { sel, long: text.length > 60, drop, name: e.name }; }, ID);
+    console.log('   ', JSON.stringify(r)); await shot(PL, '6전용룬'); assert.deepEqual([r.sel, r.long, r.drop], [ID, true, true]);
+    await PL.page.evaluate(() => { closeModal(); document.querySelector('.weapon-card .sub-r.add,.weapon-card .add')?.closest('.sub-r').click(); }); await sleep(400); assert.equal(await PL.page.$$eval('#modal-options [data-gear^="avernus-"]', l => l.length), 0, '고르는 목록에는 없다'); await PL.page.evaluate(() => closeModal());
+  });
   await test('모험을 꺼도 받은 아이템은 그대로다', async () => {
     await BK.page.click('.bk input'); await BK.page.click('#bk-save'); await GM.page.waitForSelector('#books-notice', { timeout: 6000 }); await Promise.all([GM.page.waitForNavigation({ timeout: 20000 }), GM.page.click('#books-notice button')]); await ready(GM); await calm([PL, GM]);
-    assert.equal((await picker(GM)).tab, false); await act(GM, () => closeModal()); assert.equal(await GM.page.evaluate(() => state.equip.filter(e => (e._data && e._data.id || '').startsWith('avernus-') && GearUses.tracks(e)).length), 5); assert.ok(charData(P).equip.some(e => e.name === '자리엘의 검'));
+    assert.equal((await picker(GM)).tab, false); await act(GM, () => closeModal()); assert.equal(await GM.page.evaluate(() => state.equip.filter(e => (e._data && e._data.id || '').startsWith('avernus-') && !e._isRune).length), 5); assert.ok(charData(P).equip.some(e => e.name === '자리엘의 검'));
   });
   await test('화면 오류 없음', async () => assert.deepEqual([PL.errors, GM.errors, BK.errors], [[], [], []]));
 } catch (e) { console.log('멈춤', e.stack.slice(0, 700)); process.exitCode = 1; }
