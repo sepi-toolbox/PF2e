@@ -34,7 +34,7 @@
     return { books, rescue, enabled: books.size > 0, extra: new Set() };
   }
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
-  // 레거시 = 리마스터 전 판본. 끄면(처음 값) 연 책에서도 리마스터 자료만, 켜면 모든 책의 자료를 전부 보여 준다(설정 → 상세 설정)
+  // 레거시 = 리마스터 전 판본. 끄면(처음 값) 연 책에서도 리마스터 자료만, 켜면 모든 책의 자료를 전부 보여 준다(설정 → 플레이어 설정)
   function _isLegacy(d) { return (((d.system || {}).publication) || {}).remaster === false; }
   function _setLegacy(a, on) { a.legacy = !!on; return a; }
   function _openBooks(a, list) { for (const t of (Array.isArray(list) ? list : [])) if (typeof t === 'string' && t && !a.books.has(t)) a.extra.add(t); return a; }

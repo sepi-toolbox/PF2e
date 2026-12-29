@@ -1118,7 +1118,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=sword></pf-icon></span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel} · ${w.damage||''}</span>`;
+      row.innerHTML = `<span class="opt-row-icon"><pf-icon name=sword></pf-icon></span><span class="opt-row-name">${w.name_ko}</span><span style="font-size:10px;color:var(--text2);margin-left:auto;">${catLabel}, ${w.damage||''}</span>`;
       row.onclick = () => {
         // 상세 정보
         const detEl = document.getElementById('modal-detail');

@@ -309,7 +309,7 @@ function updateSessionBar() {
   const playerCount = Object.keys(_currentSession.players || {}).length;
   bar.innerHTML =
     '<b>' + _esc(_currentSession.name || '세션') + '</b>' +
-    '<span>플레이어로 참가 중 · 참가자 ' + playerCount + '명</span>' +
+    '<span>플레이어로 참가 중, 참가자 ' + playerCount + '명</span>' +
     '<button class="pf-button small" onclick="leaveSession()">세션 나가기</button>';
 }
 function _esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

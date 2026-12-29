@@ -778,13 +778,13 @@ function openDeityPicker() {
     `<div class="opt-row" data-id="${d.id}" data-s="${((d.name_ko||'')+' '+(d.name_en||'')+' '+(d.domains_ko||[]).join(' ')).toLowerCase()}" onclick="previewDeity('${d.id}',this)" style="padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--border);">
       ${typeof iconImg==='function'&&iconImg('deity',d)?`<div class="opt-row-icon" style="background:none;">${iconImg('deity',d)}</div>`:''}
       <span class="opt-row-name" style="flex:1;">${d.name_ko} <span style="color:var(--text2);font-size:11px;">${d.name_en}</span></span>
-      <span style="font-size:10px;color:var(--text2);">${weaponRefHtml(d.weapon)} / ${(d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join('·')}</span>
+      <span style="font-size:10px;color:var(--text2);">${weaponRefHtml(d.weapon)} / ${(d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join(', ')}</span>
     </div>`).join('');
   document.getElementById('modal-overlay').classList.remove('hidden');
   document.getElementById('modal-title').textContent = `신격 선택 (${_deities.length})`;
   const fbar = document.getElementById('modal-filterbar'); if(fbar) fbar.innerHTML='';
   const searchEl = document.getElementById('modal-search');
-  if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름·영역으로 검색'; }
+  if(searchEl){ searchEl.style.display=''; searchEl.value=''; searchEl.placeholder='신격 이름과 영역으로 검색'; }
   document.getElementById('modal-options').innerHTML = items;
   document.getElementById('modal-detail').innerHTML = '<div class="modal-detail-empty">신격을 선택하면 상세 정보가 표시됩니다.</div>';
   _pickerFooter(confirmDeity);
@@ -906,8 +906,8 @@ function openSanctPicker() {
   const d = _getDeity(state.deity); if (!d) return;
   const opts = d.sanctification || [];
   const META = {
-    holy: { name: '신성', nameEn: 'Holy', desc: '<strong>신성(holy)</strong> 특성을 얻습니다 — 선한 힘에 헌신합니다. 신성 특성이 붙은 재주·주문·아이템을 사용할 수 있고, 불경(unholy)한 대상에게 특히 효과적입니다.' },
-    unholy: { name: '불경', nameEn: 'Unholy', desc: '<strong>불경(unholy)</strong> 특성을 얻습니다 — 악한 힘에 헌신합니다. 불경 특성이 붙은 재주·주문·아이템을 사용할 수 있고, 신성(holy)한 대상에게 특히 효과적입니다.' },
+    holy: { name: '신성', nameEn: 'Holy', desc: '<strong>신성(holy)</strong> 특성을 얻습니다 — 선한 힘에 헌신합니다. 신성 특성이 붙은 재주, 주문, 아이템을 사용할 수 있고, 불경(unholy)한 대상에게 특히 효과적입니다.' },
+    unholy: { name: '불경', nameEn: 'Unholy', desc: '<strong>불경(unholy)</strong> 특성을 얻습니다 — 악한 힘에 헌신합니다. 불경 특성이 붙은 재주, 주문, 아이템을 사용할 수 있고, 신성(holy)한 대상에게 특히 효과적입니다.' },
   };
   _openChoicePicker({
     title: '성별화 선택', modalType: 'sanct-pick', source: 'PC1',
@@ -1658,7 +1658,7 @@ function _legacyFeatChoiceRowHtml(lv, featType, value) {
 function openLegacyFeatChoicePicker(featType, lv, value) {
   const x = _legacyFeatChoiceInfo(featType, lv, value); if (!x || !x.options.length) return;
   const hasDesc = x.options.some(o => o.desc);
-  _openChoicePicker({ title: x.name + ' · ' + (x.ch.label || '선택'), modalType: 'choice-pick', hint: x.ch.label || '', direct: !hasDesc,
+  _openChoicePicker({ title: x.name + ': ' + (x.ch.label || '선택'), modalType: 'choice-pick', hint: x.ch.label || '', direct: !hasDesc,
     options: x.options, current: x.rec.choice || null, onSelect: id => { closeModal(); _setLegacyFeatChoice(featType, lv, value, id); } });
 }
 function _setLegacyFeatChoice(featType, lv, value, id) {
@@ -1717,7 +1717,7 @@ function openCoreChoicePicker(index) {
   const c = S && S.choices[index]; if (!c) return;
   let opts = null; try { opts = PFCore.optionsFor(S, index); } catch (e) { opts = null; }
   const prompt = String(c.prompt || '선택').replace(/[.。]\s*$/, '');
-  const title = c.itemName + ' · ' + prompt;
+  const title = c.itemName + ': ' + prompt;
   if (!opts) { _openTextChoice({ title, hint: prompt, current: c.value == null ? '' : String(c.value), onSelect: v => { closeModal(); _onCoreChoice(index, v, true); } }); return; }
   if (!opts.length) return;
   const cur = c.value == null ? null : JSON.stringify(c.value);
@@ -2067,7 +2067,7 @@ function growthFeatSlotHTML(lv, key, icon, label, featType, value) {
   const clickAction = `growthPickFeat(${lv},'${key}','${featType}')`;
   const planned = state.plannedFeats?.[lv]?.[key];
   if (!value && planned) {
-    return PFUI.slot({value:String(planned.name).replace(/&/g,'&amp;').replace(/</g,'&lt;'), onclick:clickAction, icon, label:label.split(' ')[0]+' 재주 · 확정 필요',
+    return PFUI.slot({value:String(planned.name).replace(/&/g,'&amp;').replace(/</g,'&lt;'), onclick:clickAction, icon, label:label.split(' ')[0]+' 재주 (확정 필요)',
       trailing:PFUI.clearButton(`DesktopSheet.clearPlan(${lv},'${key}')`)});
   }
   // 선택된 재주 아이콘으로 원 교체
@@ -2364,7 +2364,7 @@ function growthPickSkillIncrease(lv) {
   const container = document.getElementById('modal-options');
   const detail = document.getElementById('modal-detail');
   container.innerHTML = '';
-  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나·달인은 7레벨·전설은 15레벨 이상부터.</span></div>`;
+  if (detail) detail.innerHTML = `<div class="modal-detail-empty">올릴 기술을 선택하세요.<br>회색 기술은 이 레벨에서 올릴 수 없습니다(미숙련이거나 레벨 관문 초과).<br><span style="font-size:11px;">전문가는 언제나, 달인은 7레벨, 전설은 15레벨 이상부터.</span></div>`;
 
   SKILLS.forEach(sk => {
     const p = _skillRowParts(sk);
@@ -2430,7 +2430,7 @@ function openSkillPickModal(title, availableIds) {
     title,
     modalType: 'skill-pick',
     hint: isInc
-      ? '기술을 선택하면 상승 결과가 표시됩니다.<br><span style="font-size:11px;color:var(--text2);">기술 증가는 한 단계씩 올리며, <b>전문가</b>는 언제나·<b>달인</b>은 7레벨·<b>전설</b>은 15레벨 이상부터 가능합니다.</span>'
+      ? '기술을 선택하면 상승 결과가 표시됩니다.<br><span style="font-size:11px;color:var(--text2);">기술 증가는 한 단계씩 올리며, <b>전문가</b>는 언제나, <b>달인</b>은 7레벨, <b>전설</b>은 15레벨 이상부터 가능합니다.</span>'
       : '기술을 선택하면 설명이 표시됩니다.',
     options,
     current,
@@ -3281,9 +3281,9 @@ function _renderMemorizeDetail() {
 
   const label = isCantrip ? '캔트립' : `${rank}랭크`;
   detail.innerHTML = `<div style="padding:8px;">
-    <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px;">슬롯 ${active.idx+1} — ${label} 주문 선택${isCurrSlot ? ' <span style="color:var(--gold);font-size:11px;">· 교육과정 전용</span>' : ''}
-      <span style="font-weight:400;color:var(--text2);font-size:11px;">(이름을 누르면 상세 · 「준비」로 슬롯 배치)</span></div>
-    <input id="mem-spell-filter" oninput="_memFilterSpells(this.value)" placeholder="주문 이름·특성 검색" autocomplete="off"
+    <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px;">슬롯 ${active.idx+1} — ${label} 주문 선택${isCurrSlot ? ' <span style="color:var(--gold);font-size:11px;">(교육과정 전용)</span>' : ''}
+      <span style="font-weight:400;color:var(--text2);font-size:11px;">(이름을 누르면 상세 보기, ‘준비’로 슬롯에 배치)</span></div>
+    <input id="mem-spell-filter" oninput="_memFilterSpells(this.value)" placeholder="주문 이름과 특성 검색" autocomplete="off"
       style="width:100%;box-sizing:border-box;padding:6px 10px;margin-bottom:8px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:12px;">
     <div id="mem-spell-list"></div></div>`;
   const listEl = detail.querySelector('#mem-spell-list');
@@ -3809,13 +3809,13 @@ function _describePrereq(cond) {
   if (cond.divineFont) return '신성 원천 ' + ({ heal: '치유', harm: '해악', either: '치유 또는 해악' }[cond.divineFont] || cond.divineFont);
   if (cond.featSlug || cond.feat) {
     const f = cond.featSlug && typeof getFeat === 'function' ? getFeat(cond.featSlug) : null;
-    return `재주 「${esc((f && f.name_ko) || cond.feat_ko || cond.feat || cond.featSlug)}」`;
+    return `재주 ‘${esc((f && f.name_ko) || cond.feat_ko || cond.feat || cond.featSlug)}’`;
   }
   if (cond.ancestry) return '혈통 ' + esc(cond.ancestry);
   if (cond.heritage) return '유산 ' + esc(cond.heritage);
   if (cond.subclass) {
     const sub = (typeof SUBCLASS_DB !== 'undefined') ? SUBCLASS_DB.find(x => x.id === cond.subclass || x.slug === cond.subclass) : null;
-    return `「${esc((sub && sub.name_ko) || cond.subclass)}」`;
+    return `‘${esc((sub && sub.name_ko) || cond.subclass)}’`;
   }
   if (cond.or) {
     // 등급이 같은 기술 여럿 중 하나: 「비전학·자연학 중 하나가 전문가 (지금 가장 높은 것 숙련)」
@@ -3823,7 +3823,7 @@ function _describePrereq(cond) {
       const sks = cond.or.map(c => SKILLS.find(x => x.id === c.skill)).filter(Boolean);
       if (sks.length === cond.or.length) {
         const best = Math.max(...sks.map(sk => parseInt(document.getElementById('sk-prof-' + sk.id)?.value || 0)));
-        return `${sks.map(sk => sk.name).join('·')} 중 하나가 ${rank(cond.or[0].rank || 2)} (지금 가장 높은 것 ${rank(best)})`;
+        return `${sks.map(sk => sk.name).join(', ')} 중 하나가 ${rank(cond.or[0].rank || 2)} (지금 가장 높은 것 ${rank(best)})`;
       }
     }
     // 같은 조건을 영어·한글 이름으로 나란히 적어 둔 것은 한글 쪽만 보인다
@@ -3843,7 +3843,7 @@ function _prereqMissing(feat) {
 // 경고에 쓰는 한 줄: 무엇이 모자란지 알면 그것을, 모르면 예전 문구를
 function _prereqMissingText(feat) {
   let miss = []; try { miss = _prereqMissing(feat); } catch (e) {}
-  return miss.length ? '선행 조건 부족: ' + miss.join(' · ') : '선행 조건이 충족되지 않았습니다';
+  return miss.length ? '선행 조건 부족: ' + miss.join(', ') : '선행 조건이 충족되지 않았습니다';
 }
 
 // ── 텍스트 기반 전제조건 체크 (폴백) ──
@@ -5144,7 +5144,7 @@ function _clericDeityControlHtml(savedSanct) {
     .map(d => `<option value="${d.id}"${d.id === savedDeity ? ' selected' : ''}>${d.name_ko} (${d.name_en})</option>`).join('');
   const curD = savedDeity ? _getDeity(savedDeity) : null;
   _setSanctChoice(curD, savedSanct);   // 성별화 = 신격이 결정(단일/없음=고정, 2택=선택). _modalChoices.sanctification 세팅.
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 기술·무기 숙련·신격 주문·성별화가 정해집니다. (성별화는 신격 설명 안에 표시)</div>
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 기술, 무기 숙련, 신격 주문, 성별화가 정해집니다. (성별화는 신격 설명 안에 표시)</div>
     <select id="cls-deity" onchange="_onClericDeityChange(this.value)" style="${_selStyle}">
       <option value="">— 신격 선택 —</option>${opts}
     </select>
@@ -5164,7 +5164,7 @@ function _setSanctChoice(d, savedSanct) {
 // 주문 호버 툴팁(title) — 행동/사거리/특성 + 설명 발췌(평문). 신격 주문·신성 원천 주문 공용.
 function _spellTipAttr(sp) {
   if (!sp) return '';
-  const meta = [sp.actions ? ('행동 ' + sp.actions) : '', sp.range ? ('사거리 ' + sp.range) : '', (sp.traits || []).slice(0, 4).join(', ')].filter(Boolean).join(' · ');
+  const meta = [sp.actions ? ('행동 ' + sp.actions) : '', sp.range ? ('사거리 ' + sp.range) : '', (sp.traits || []).slice(0, 4).join(', ')].filter(Boolean).join(', ');
   const body = (sp.desc || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
   const txt = (meta ? meta + '\n' : '') + body.slice(0, 300) + (body.length > 300 ? '…' : '');
   return txt.replace(/"/g, '&quot;');
@@ -5175,7 +5175,7 @@ function _spellTipAttr(sp) {
 //   readonly=true → 재주 탭 표시용(성별화 편집 select 대신 확정값 평문).
 //   hideSanct=true → 성별화 블록 숨김(챔피언: 신격∩원인 제약을 별도 카드로 표시).
 function _deityBoxHtml(d, savedSanct, readonly, hideSanct) {
-  if (!d) return `<div style="font-size:10px;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;">신격을 선택하면 설명·영역·선호무기·성별화·신격 주문이 표시됩니다.</div>`;
+  if (!d) return `<div style="font-size:10px;color:var(--text2);padding:6px 8px;background:var(--bg4);border-radius:4px;">신격을 선택하면 설명, 영역, 선호무기, 성별화, 신격 주문이 표시됩니다.</div>`;
   const _skMap = {society:'사회',deception:'기만',athletics:'운동',acrobatics:'곡예',survival:'생존',intimidation:'위협',medicine:'의학',arcana:'주문학',stealth:'은신',crafting:'제작',nature:'자연학',religion:'종교학',occultism:'오컬티즘',diplomacy:'외교',performance:'공연',thievery:'도둑질'};
   const skillName = d.skill_ko || _skMap[d.skill] || d.skill || '—';
   const doms = (d.domains_ko && d.domains_ko.length ? d.domains_ko : (d.domains || [])).join(', ') || '—';
@@ -5185,12 +5185,12 @@ function _deityBoxHtml(d, savedSanct, readonly, hideSanct) {
   const sOpts = d.sanctification || [];
   const _sLabel = (o) => o === 'holy' ? '신성 (Holy)' : '불경 (Unholy)';
   const _sanctInvalid = savedSanct && sOpts.length && !sOpts.includes(savedSanct);   // 신격과 안 맞는 성별화(B안: 유지+플래그)
-  const _sanctFlag = _sanctInvalid ? `<div style="font-size:10px;color:#ff9800;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 이 신격은 「${_sLabel(savedSanct)}」을 허용하지 않습니다. 효과 미적용, 다시 골라주세요.</div>` : '';
+  const _sanctFlag = _sanctInvalid ? `<div style="font-size:10px;color:#ff9800;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 이 신격은 ‘${_sLabel(savedSanct)}’을 허용하지 않습니다. 효과 미적용, 다시 골라주세요.</div>` : '';
   let sanctHtml;
   if (sOpts.length === 0) sanctHtml = `<div style="font-size:10px;margin-top:2px;"><b>성별화:</b> 없음</div>`;
   else if (sOpts.length === 1) sanctHtml = `<div style="font-size:10px;margin-top:2px;"><b>성별화:</b> ${_sLabel(sOpts[0])} <span style="color:var(--text2);">— 신격이 요구(고정)</span></div>`;
   else if (readonly) sanctHtml = `<div style="font-size:10px;margin-top:2px;"><b>성별화:</b> ${savedSanct ? (_sLabel(savedSanct) + (_sanctInvalid ? ' <span style="color:#ff9800;">(불일치)</span>' : '')) : '<span style="color:#ff9800;"><pf-icon name=alert></pf-icon> 미선택</span>'}</div>${_sanctFlag}`;
-  else sanctHtml = `<div style="font-size:10px;margin-top:4px;"><b>성별화:</b> 신성·불경 중 선택
+  else sanctHtml = `<div style="font-size:10px;margin-top:4px;"><b>성별화:</b> 신성과 불경 중 선택
       <select id="cls-sanct" onchange="_modalChoices.sanctification=this.value;_validateInitialChoices()" style="${_selStyle}display:inline-block;width:auto;margin-left:4px;vertical-align:middle;">
         <option value=""${!savedSanct ? ' selected' : ''}>— 선택 —</option>
         ${sOpts.map(o => `<option value="${o}"${o === savedSanct ? ' selected' : ''}>${_sLabel(o)}</option>`).join('')}
@@ -5210,7 +5210,7 @@ function _deityBoxHtml(d, savedSanct, readonly, hideSanct) {
   return `<div style="padding:8px 10px;background:var(--bg4);border-radius:6px;border-left:2px solid var(--accent);">
     <div style="display:flex;align-items:center;gap:6px;font-weight:600;"><span class="gcf-gic">${diHtml}</span><span>${d.name_ko} <span style="color:var(--text2);font-size:10px;font-weight:400;">${d.name_en || ''}</span></span></div>
     <div style="font-size:10px;margin-top:4px;"><b>영역:</b> ${doms}</div>
-    <div style="font-size:10px;"><pf-icon name=book></pf-icon> ${skillName} · <pf-icon name=sword></pf-icon> ${weaponRefHtml(d.weapon, true)}</div>
+    <div style="font-size:10px;"><pf-icon name=book></pf-icon> ${skillName}, <pf-icon name=sword></pf-icon> ${weaponRefHtml(d.weapon, true)}</div>
     ${hideSanct ? '' : sanctHtml}
     ${spHtml}
     ${descHtml}
@@ -5229,7 +5229,7 @@ function _fontOptionsHtml(d, savedFont) {
   const fonts = d.font || [];
   const _fLabel = (v) => v === 'heal' ? '치유 (Heal)' : '해악 (Harm)';
   const _fontInvalid = savedFont && fonts.length && !fonts.includes(savedFont);   // 신격이 허용 안 하는 폰트(B안: 유지+플래그)
-  const _fontFlag = _fontInvalid ? `<div style="font-size:10px;color:#ff9800;margin-top:4px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 이 신격은 「${_fLabel(savedFont)}」을 허용하지 않습니다. 효과 미적용, 다시 골라주세요.</div>` : '';
+  const _fontFlag = _fontInvalid ? `<div style="font-size:10px;color:#ff9800;margin-top:4px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 이 신격은 ‘${_fLabel(savedFont)}’을 허용하지 않습니다. 효과 미적용, 다시 골라주세요.</div>` : '';
   let cur = (savedFont && fonts.includes(savedFont)) ? savedFont : '';
   let inner;
   if (_fontInvalid) {
@@ -5279,7 +5279,7 @@ function _fontFeatDisplayHtml() {
   const val = state.divineFont;
   if (!val) return `<div style="font-size:11px;color:#ff9800;margin-top:8px;"><pf-icon name=alert></pf-icon> 신성 원천 미선택 — 성장 계획에서 치유/해악을 골라주세요.</div>`;
   const invalid = state._invalidChoices && state._invalidChoices.divineFont;   // 신격과 불일치(B안) → 효과 보류 + 플래그
-  const flag = invalid ? `<div style="font-size:11px;color:#ff9800;margin-top:4px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 현재 신격이 이 신성 원천을 허용하지 않아 효과(추가 슬롯·주문)가 적용되지 않습니다.</div>` : '';
+  const flag = invalid ? `<div style="font-size:11px;color:#ff9800;margin-top:4px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 현재 신격이 이 신성 원천을 허용하지 않아 효과(추가 슬롯과 주문)가 적용되지 않습니다.</div>` : '';
   return `<div style="margin-top:8px;"><div style="font-size:10px;color:var(--text2);margin-bottom:4px;"><b>신성 원천:</b> ${val === 'heal' ? '치유 (Heal)' : '해악 (Harm)'}${invalid ? ' <span style="color:#ff9800;">(불일치)</span>' : ''}</div>${flag}${invalid ? '' : _fontSpellBoxHtml(val)}</div>`;
 }
 // 재주 탭 — 챔피언 헌신 주문(선택한 영혼의 방패/안수치료/공허의 손길) 표시.
@@ -5329,7 +5329,7 @@ function _championDeityControlHtml(savedSanct) {
     .map(d => `<option value="${d.id}"${d.id === savedDeity ? ' selected' : ''}>${d.name_ko} (${d.name_en})</option>`).join('');
   const curD = savedDeity ? _getDeity(savedDeity) : null;
   _champSetSanct(savedSanct);
-  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련·신격 주문·신성 무기·성별화가 정해집니다. (성별화는 신격과 대의가 함께 제약)</div>
+  return `<div style="font-size:9px;color:var(--text2);margin-bottom:6px;">신격을 고르면 신성 기술 숙련, 신격 주문, 신성 무기, 성별화가 정해집니다. (성별화는 신격과 대의가 함께 제약)</div>
     <select id="cls-deity" onchange="_onChampionDeityChange(this.value)" style="${_selStyle}">
       <option value="">— 신격 선택 —</option>${opts}
     </select>
@@ -5367,14 +5367,14 @@ function _champSanctHtml() {
   const { d, allowed, deityOpts, causeReq, cause, hasCause } = _champSanctOptions();
   if (!d) return `<div style="font-size:10px;color:var(--text2);">성별화: 신격을 먼저 선택하세요.</div>`;
   const conflict = hasCause && causeReq.length && (!deityOpts.length || !causeReq.some(x => deityOpts.includes(x)));
-  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — 「${cause.name_ko}」 대의는 ${causeReq.map(lbl).join('·')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 대의를 고르세요.</div>`;
+  if (conflict) return `<div style="font-size:10px;color:#f44336;"><pf-icon name=alert></pf-icon> 성별화 충돌 — ‘${cause.name_ko}’ 대의는 ${causeReq.map(lbl).join(', ')}가 필요하지만 이 신격은 제공하지 않습니다. 다른 신격이나 대의를 고르세요.</div>`;
   if (!deityOpts.length) return `<div style="font-size:10px;"><b>성별화:</b> 없음 (neither) <span style="color:var(--text2);">— 이 신격은 신성/불경이 없습니다</span></div>`;
   if (allowed.length === 1) {
     const src = (hasCause && causeReq.length === 1) ? '대의가 요구' : '신격이 요구';
     return `<div style="font-size:10px;"><b>성별화:</b> ${lbl(allowed[0])} <span style="color:var(--text2);">— ${src}(고정)</span></div>`;
   }
   const cur = _modalChoices.sanctification || '';
-  return `<div style="font-size:10px;"><b>성별화:</b> 신성·불경 중 선택
+  return `<div style="font-size:10px;"><b>성별화:</b> 신성과 불경 중 선택
     <select id="cls-champ-sanct-sel" onchange="_modalChoices.sanctification=this.value;_validateInitialChoices()" style="${_selStyle}display:inline-block;width:auto;margin-left:4px;vertical-align:middle;">
       <option value=""${!cur ? ' selected' : ''}>— 선택 —</option>
       ${allowed.map(o => `<option value="${o}"${o === cur ? ' selected' : ''}>${lbl(o)}</option>`).join('')}
@@ -5436,8 +5436,8 @@ function _refreshChampDevotion() {
 // ── 챔피언 헌신자의 축복(Blessing of the Devoted, 3레벨 택1) ──
 //   원인(1레벨 서브클래스)과 별개의 선택 특성. 정본 3축복 = 축복받은 무장/방패/신속함. state.championBlessing에 저장.
 const _CHAMP_BLESSINGS = [
-  { v: 'blessed-armament', label: '축복받은 무장 (Blessed Armament)', desc: '무기 또는 강력한 일격의 손보호대 하나를 선택합니다. 그 무장의 <b>치명타 전문화</b> 효과를 얻고, 원하는 속성 룬(공포·유령 접촉·귀환·변형·활력 중 하나)을 부여합니다. 매일 준비 때 무장·룬을 바꿀 수 있습니다.' },
-  { v: 'blessed-shield', label: '축복받은 방패 (Blessed Shield)', desc: '손에 든 방패가 <b>최하급 강화 룬</b>을 얻고, 레벨에 따라 강화 룬 등급이 오릅니다(7=하급·10=중급·13=상급·16=최상급·19=지고). 이미 해당 강화 룬이 있거나 같은 레벨의 견고한 방패라면 대신 방패의 <b>강도 +1</b>.' },
+  { v: 'blessed-armament', label: '축복받은 무장 (Blessed Armament)', desc: '무기 또는 강력한 일격의 손보호대 하나를 선택합니다. 그 무장의 <b>치명타 전문화</b> 효과를 얻고, 원하는 속성 룬(공포, 유령 접촉, 귀환, 변형, 활력 중 하나)을 부여합니다. 매일 준비 때 무장과 룬을 바꿀 수 있습니다.' },
+  { v: 'blessed-shield', label: '축복받은 방패 (Blessed Shield)', desc: '손에 든 방패가 <b>최하급 강화 룬</b>을 얻고, 레벨에 따라 강화 룬 등급이 오릅니다(7=하급, 10=중급, 13=상급, 16=최상급, 19=지고). 이미 해당 강화 룬이 있거나 같은 레벨의 견고한 방패라면 대신 방패의 <b>강도 +1</b>.' },
   { v: 'blessed-swiftness', label: '축복받은 신속함 (Blessed Swiftness)', desc: '이동 속도에 <b>+5피트 상태 보너스</b>(탑승 중이면 탈것이 얻습니다). 또한 챔피언 오라 내 아군의 이동이 적의 반응을 유발할 때, 그 아군은 반응에 대한 모든 방어에 <b>+2 상태 보너스</b>를 얻습니다.' },
 ];
 function _championBlessingControlHtml(saved) {
@@ -5764,16 +5764,16 @@ function _classStatBlockHtml(cls) {
   out += _ancStatSection('핵심 능력치 Key Ability', keyKo);
   out += _ancStatSection('HP Hit Points', `${cls.hp || 8} + 건강 수정치`);
   out += _ancStatSection('지각 Perception', perc);
-  out += _ancStatSection('내성 Saving Throws', `강인 ${fort} · 반사 ${ref} · 의지 ${will}`);
+  out += _ancStatSection('내성 Saving Throws', `강인 ${fort}, 반사 ${ref}, 의지 ${will}`);
   out += _ancStatSection('기술 Skills', skillText);
-  if (atk.length) out += _ancStatSection('공격 Attacks', atk.join(' · '));
-  if (def.length) out += _ancStatSection('방어 Defenses', def.join(' · '));
+  if (atk.length) out += _ancStatSection('공격 Attacks', atk.join(', '));
+  if (def.length) out += _ancStatSection('방어 Defenses', def.join(', '));
   out += _ancStatSection('클래스 DC Class DC', rkKo(L1('classdc')));
   // 주문 — 시전 클래스만(주문 공격/DC 숙련 존재 시)
   const spatk = L1('spatk');
   if (spatk > 0) {
     const trad = cls.tradition ? (_TRADITION_KO[cls.tradition] || '') : '';   // 알려진 4전통만(witch 'any' 등은 생략)
-    out += _ancStatSection('주문 Spells', `주문 명중 수정치 · 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
+    out += _ancStatSection('주문 Spells', `주문 명중 수정치, 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
   }
   // 출처 = store publication.title(모든 클래스 보유) → 한글(_pubTitleKo). 종족과 동일 패턴.
   const srcKo = _pubTitleKo(cls._doc && cls._doc.system && cls._doc.system.publication && cls._doc.system.publication.title);

@@ -268,7 +268,7 @@ function renderSpareDefense() {
     rows.push({ e, i });
   });
   if (!rows.length) { el.innerHTML = ''; return; }
-  el.innerHTML = '<div class="spare-def-title">여벌 갑옷 · 방패</div>' + rows.map(({ e, i }) => {
+  el.innerHTML = '<div class="spare-def-title">여벌 갑옷과 방패</div>' + rows.map(({ e, i }) => {
     const isArmor = e._type === 'armor';
     const can = !!e._data;
     return `<div class="spare-def-row">
@@ -757,7 +757,7 @@ function _defenseRunesPopup(kind, ev) {
     return `<div class="wpop-rune"><span>${r.name}</span><button onclick="detachRune(${ri});_closeWeaponPopup()">해제</button></div>`;
   }).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
   const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === kind && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : `<div class="wpop-note">보유한 ${label} 룬이 없습니다. 장비 탭에서 룬을 구매·획득하세요.</div>`;
+  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : `<div class="wpop-note">보유한 ${label} 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>`;
   _openWeaponPopup(ev, `<div class="wpop-title">${label} 룬 관리</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
 }
 function armorRunesPopup(ev) { _defenseRunesPopup('armor', ev); }
@@ -1145,7 +1145,7 @@ function renderWeapons() {
         ${traitHtml ? `<div class="weapon-card-traits">${traitHtml}</div>` : ''}
         ${wpProfVal > 0 ? (_bd ? '' : `<div class="weapon-prof-line"><span class="prof-rank-badge ${wpProfCls}">${wpTemlLetter}</span> ${wpCatLabel} 무기 ${wpProfName}</div>`) : `<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> ${wpCatLabel} 무기 미숙련</div>`}
         <div class="weapon-stat-row weapon-atk-row">
-          <div class="weapon-stat"${_st ? ` onclick="event.stopPropagation();openProfInfo('strike', ${i})" style="cursor:pointer;" title="명중·피해 계산 내역"` : ' title="명중 굴림"'}>
+          <div class="weapon-stat"${_st ? ` onclick="event.stopPropagation();openProfInfo('strike', ${i})" style="cursor:pointer;" title="명중과 피해 계산 내역"` : ' title="명중 굴림"'}>
             <span class="stat-label">명중</span>
             <span class="stat-val" style="${w._broken?'color:var(--red-light);':''}">${hitStr}</span>
           </div>
@@ -1185,7 +1185,7 @@ function _renderNaturalStrikes(list) {
   const S = PFBridge.current();
   const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
   const TEML = { 0: ['U', '미숙련', ''], 1: ['T', '숙련', 'trained'], 2: ['E', '전문가', 'expert'], 3: ['M', '달인', 'master'], 4: ['L', '전설', 'legendary'] };
-  const head = document.createElement('div'); head.className = 'weapon-nat-h'; head.textContent = '비무장·타고난 공격';
+  const head = document.createElement('div'); head.className = 'weapon-nat-h'; head.textContent = '비무장과 타고난 공격';
   list.appendChild(head);
   arr.forEach(st => {
     const w = _naturalStrikeObj(st.slug);
@@ -1200,7 +1200,7 @@ function _renderNaturalStrikes(list) {
         ${traitHtml ? `<div class="weapon-card-traits">${traitHtml}</div>` : ''}
         ${st.rank > 0 ? '' : '<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> 비무장 공격 미숙련</div>'}
         <div class="weapon-stat-row weapon-atk-row">
-          <div class="weapon-stat" onclick="event.stopPropagation();openProfInfo('strike', 'core:${esc(st.slug)}')" style="cursor:pointer;" title="명중·피해 계산 내역">
+          <div class="weapon-stat" onclick="event.stopPropagation();openProfInfo('strike', 'core:${esc(st.slug)}')" style="cursor:pointer;" title="명중과 피해 계산 내역">
             <span class="stat-label">명중</span>
             <span class="stat-val">${fmtBonus(st.mod)}</span>
           </div>
@@ -1311,7 +1311,7 @@ function weaponRunesPopup(i, ev) {
     return `<div class="wpop-rune"><span>${r.name}</span><button onclick="detachRune(${ri});_closeWeaponPopup()">해제</button></div>`;
   }).join('') : '<div class="wpop-note">부착된 룬이 없습니다.</div>';
   const avail = state.equip.map((e, idx) => ({ e, idx })).filter(x => x.e._isRune && x.e._runeData?.attachTo === 'weapon' && (x.e._attachedTo === null || x.e._attachedTo === undefined));
-  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : '<div class="wpop-note">보유한 무기 룬이 없습니다. 장비 탭에서 룬을 구매·획득하세요.</div>';
+  const availHtml = avail.length ? avail.map(x => `<div class="wpop-rune"><span>${x.e.name}</span><button onclick="attachRune(${x.idx},${eqIdx});_closeWeaponPopup()">부착</button></div>`).join('') : '<div class="wpop-note">보유한 무기 룬이 없습니다. 장비 탭에서 룬을 구매하거나 획득하세요.</div>';
   _openWeaponPopup(ev, `<div class="wpop-title">룬 관리 — ${w.name || '무기'}</div><div class="wpop-sec">부착됨</div>${attHtml}<div class="wpop-sec">보유 룬</div>${availHtml}`);
 }
 
@@ -2095,7 +2095,7 @@ function removeContainerItem(ci, ii) {
 function removeContainer(ci) {
   const bag = state.containers[ci];
   const warning = bag.items.length ? ' 안에 든 물건도 함께 삭제됩니다.' : '';
-  if (!confirm('「' + bag.name + '」 수납함을 삭제할까요?' + warning)) return;
+  if (!confirm('‘' + bag.name + '’ 수납함을 삭제할까요?' + warning)) return;
   state.containers.splice(ci, 1);
   renderContainers();
   renderEquip();
@@ -2472,7 +2472,7 @@ function _ritualMetaHtml(sp) {
   if (i.cast) out.push(`<b>시전</b> ${i.cast}`);
   if (i.cost) out.push(`<b>비용</b> ${i.cost}`);
   if (i.primary) out.push(`<b>주 판정</b> ${i.primary}`);
-  if (i.casters || i.secondary) out.push(`<b>보조 시전자</b> ${i.casters || 0}명${i.secondary ? ` · <b>보조 판정</b> ${i.secondary}` : ''}`);
+  if (i.casters || i.secondary) out.push(`<b>보조 시전자</b> ${i.casters || 0}명${i.secondary ? `, <b>보조 판정</b> ${i.secondary}` : ''}`);
   return out.join('<br>');
 }
 // 목록은 다른 주문과 같은 행으로 DesktopSpells가 그린다.
@@ -2499,7 +2499,7 @@ function openRitualPicker() {
     _openChoicePicker({
       title: '의식 추가',
       search: true,
-      hint: '의식을 고르면 시전 시간·비용·판정과 설명이 표시됩니다.',
+      hint: '의식을 고르면 시전 시간, 비용, 판정과 설명이 표시됩니다.',
       options: list.map(sp => ({
         id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: '랭크 ' + sp.rank,
         desc: () => `<div class="ritual-meta" style="margin-bottom:10px;">${_ritualMetaHtml(sp)}</div>${sp.desc || ''}`,
@@ -2540,7 +2540,7 @@ function openBonusSpellsModal() {
     rows += `<div class="bonus-spell-row"><div class="bonus-spell-label">${label}</div>${_chipSel(`<select class="bonus-spell-sel" onchange="_onBonusSpellChange(${r},this.value)">${opts}</select>`)}</div>`;
   }
   document.getElementById('modal-options').innerHTML = `<div class="bonus-spell-list">${rows}</div>`;
-  const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = '<div class="modal-detail-empty">랭크별로 추가 주문 슬롯 수를 정합니다(재주·아이템 등으로 얻은 보너스).</div>';
+  const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = '<div class="modal-detail-empty">랭크별로 추가 주문 슬롯 수를 정합니다(재주와 아이템 등으로 얻은 보너스).</div>';
   const listEl = document.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
   const footer = document.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
 }
@@ -3946,7 +3946,7 @@ function renderGiftNotice() {
     rows.push(`<div class="gift-row"><span class="gift-n">${esc(it.name_ko || it.name || g.gift)}${srcName ? `<span class="gift-s">${esc(srcName)}</span>` : ''}</span>`
       + `<button onclick="takeGift('${esc(g.gift)}')">소지품에 넣기</button><button onclick="hideGift('${esc(g.gift)}')">숨기기</button></div>`);
   }
-  box.innerHTML = rows.length ? `<div class="gift-box"><div class="gift-h">받을 물건 · 재주나 클래스가 주는 물건입니다</div>${rows.join('')}</div>` : '';
+  box.innerHTML = rows.length ? `<div class="gift-box"><div class="gift-h">받을 물건: 재주나 클래스가 주는 물건입니다</div>${rows.join('')}</div>` : '';
 }
 function takeGift(slug) {
   const item = (typeof PF2eEquip !== 'undefined' && PF2eEquip.getEquipLegacy) ? PF2eEquip.getEquipLegacy(slug) : null; if (!item) return;
@@ -5160,7 +5160,7 @@ function _familiarAbilitiesSectionHtml(p, petIdx) {
   if (!p.isFamiliar) return '';
   const boxes = [];
   if (p.patronAbility) boxes.push(_familiarAbilityBoxHtml(_familiarPatronIconUrl(), p.patronAbility.name, '후원자 고정', p.patronAbility.desc || '', true));
-  for (const g of (p.featGrantedAbilities || [])) boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(g.slug), g.name, g.bonus ? '재주 부여 · 보너스' : '재주 부여', g.desc || '', true));
+  for (const g of (p.featGrantedAbilities || [])) boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(g.slug), g.name, g.bonus ? '재주 부여, 보너스' : '재주 부여', g.desc || '', true));
   for (const id of (p.familiarAbilities || [])) {
     const a = FAMILIAR_ABILITIES.find(x => x.id === id);
     if (a) boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(id), a.name, a.en, a.desc || '', false));
@@ -5172,7 +5172,7 @@ function _familiarAbilitiesSectionHtml(p, petIdx) {
       <button class="defense-btn" style="padding:1px 8px;font-size:10px;" onclick="openFamiliarAbilities(${petIdx})">능력 선택</button>
     </div>`;
   const body = boxes.length ? `<div style="display:grid;grid-template-columns:1fr;gap:4px;">${boxes.join('')}</div>`
-    : `<div style="font-size:10px;color:var(--text2);padding:4px 0;">아직 선택한 능력이 없습니다. 「능력 선택」을 누르세요.</div>`;
+    : `<div style="font-size:10px;color:var(--text2);padding:4px 0;">아직 선택한 능력이 없습니다. ‘능력 선택’을 누르세요.</div>`;
   return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">${header}${body}</div>`;
 }
 
@@ -5340,7 +5340,7 @@ function renderFamiliarAbilityList(petIdx) {
     const lock = document.createElement('div');
     lock.className = 'opt-row selected';
     lock.style.cursor = 'default';
-    const tag = g.bonus ? '재주 부여 · 보너스' : '재주 부여';
+    const tag = g.bonus ? '재주 부여, 보너스' : '재주 부여';
     lock.innerHTML = `
       <div class="opt-row-icon"><pf-icon name=lock></pf-icon></div>
       <div style="flex:1;">

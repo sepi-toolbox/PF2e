@@ -71,7 +71,7 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
   <span class="app-brand">Pathforge - GM</span>
   <div style="flex:1;"></div>
   <div class="hdr-actions">
-    <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정 · 모드 선택" aria-label="설정"><pf-icon name=settings></pf-icon></button>
+    <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정, 모드 선택" aria-label="설정"><pf-icon name=settings></pf-icon></button>
   </div>
 </div>
 
@@ -94,7 +94,7 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
   <section class="pf-card">
     <h2 class="pf-band">GM 도구</h2>
     <div class="pf-rows">
-      <a class="pf-row" href="Rules.html"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>규칙 찾기</b><small>규칙·상태·행동·주문·재주·장비·몬스터를 한글이나 영어로 찾기</small></span></a>
+      <a class="pf-row" href="Rules.html"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>규칙 찾기</b><small>규칙, 상태, 행동, 주문, 재주, 장비, 몬스터를 한글이나 영어로 찾기</small></span></a>
       <a class="pf-row" href="Bestiary.html"><pf-icon name=paw></pf-icon><span class="pf-row-main"><b>몬스터 도감</b><small>능력치 전체 보기</small></span></a>
     </div>
   </section>
@@ -110,8 +110,8 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
     <h2 class="pf-band" id="detail-title">세션 상세</h2>
     <div id="detail-code"></div>
     <div class="pf-rows" style="border-bottom:1px solid var(--fine)"><a class="pf-row" id="detail-books" href="Books.html"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>공개할 책</b><small id="detail-books-n"></small></span></a>
-      <label class="pf-row" id="detail-dnd-row" style="cursor:pointer"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>디앤디 모드</b><small id="detail-dnd-n">신격·지명·언어·혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.</small></span><input type="checkbox" id="detail-dnd" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'dnd')"></label>
-      <label class="pf-row" id="detail-legacy-row" style="cursor:pointer"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>레거시 사용</b><small id="detail-legacy-n">모든 플레이어에게 리마스터 전 판본까지 모든 책의 자료를 보여 줍니다. 끄면 플레이어마다 상세 설정에서 고릅니다.</small></span><input type="checkbox" id="detail-legacy" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'legacy')"></label></div>
+      <label class="pf-row" id="detail-dnd-row" style="cursor:pointer"><pf-icon name=book></pf-icon><span class="pf-row-main"><b>디앤디 모드</b><small id="detail-dnd-n">신격, 지명, 언어, 혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.</small></span><input type="checkbox" id="detail-dnd" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'dnd')"></label>
+      <label class="pf-row" id="detail-legacy-row" style="cursor:pointer"><pf-icon name=scroll></pf-icon><span class="pf-row-main"><b>레거시 사용</b><small id="detail-legacy-n">모든 플레이어에게 리마스터 전 판본까지 모든 책의 자료를 보여 줍니다. 끄면 플레이어마다 플레이어 설정에서 고릅니다.</small></span><input type="checkbox" id="detail-legacy" disabled style="flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine)" onchange="setSessionOpt(this,'legacy')"></label></div>
     <div id="detail-players" class="pf-rows"></div>
     <div class="pf-dialog-foot">
       <button class="pf-button small danger" onclick="deleteCurrentSession()">세션 삭제</button>

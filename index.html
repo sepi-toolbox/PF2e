@@ -65,9 +65,9 @@ window.PF2eOverrideFetcher = function(cat){
 // 마스터가 연 책 목록 — 세션마다 따로(GM 로비 → 세션 → 「공개할 책」). 문서 = data_overrides*/books_<세션ID>, 읽기는 누구나, 쓰기는 소유자만.
 //   세션에 들어 있지 않으면 코어만. 연결이 느리거나 끊기면 이 기기가 그 세션에서 마지막으로 받은 목록을 쓴다.
 var _booksOff = null, _booksSid = null;
-// 이 기기에서 고른 것(설정 → 상세 설정). 둘 다 처음에는 꺼져 있고, 마스터가 세션에서 켠 것은 늘 켜진다. dnd = 디앤디 모드, legacy = 리마스터 전 자료까지 모두
+// 이 기기에서 고른 것(설정 → 플레이어 시트 → 플레이어 설정). GM 시트 관리(?gmsession)에서는 쓰지 않는다. 둘 다 처음에는 꺼져 있고, 마스터가 세션에서 켠 것은 늘 켜진다. dnd = 디앤디 모드, legacy = 리마스터 전 자료까지 모두
 function _sheetOpts(){ try { var o = JSON.parse(localStorage.getItem(PF_LS('pf2e_sheet_opts')) || '{}') || {}; return { dnd: o.dnd === true, legacy: o.legacy === true }; } catch(e) { return { dnd: false, legacy: false }; } }
-function _booksMine(l){ var o = _sheetOpts(); window._booksForced = { dnd: l.world === 'dnd', legacy: l.legacy }; return { open: l.open, world: l.world || (o.dnd ? 'dnd' : ''), legacy: l.legacy || o.legacy }; }
+function _booksMine(l){ var o = /[?&]gmsession=/.test(location.search) ? { dnd: false, legacy: false } : _sheetOpts(); window._booksForced = { dnd: l.world === 'dnd', legacy: l.legacy }; return { open: l.open, world: l.world || (o.dnd ? 'dnd' : ''), legacy: l.legacy || o.legacy }; }
 function _booksKey(l){ var o = _booksMine(l); return o.world + (o.legacy ? '+legacy' : '') + '#' + o.open.slice().sort().join('|'); }   // l = 세션 것 {open:[책], world:'' 또는 'dnd', legacy}
 function _booksClean(d){ d = d || {}; return { open: Array.isArray(d.open) ? d.open.filter(function(x){ return typeof x === 'string'; }) : [], world: d.world === 'dnd' ? 'dnd' : '', legacy: d.legacy === true }; }
 function _booksWatch(sid, cb){          // 그 세션의 목록을 지켜본다. cb(목록, 서버에서 온 것인지)
@@ -286,10 +286,12 @@ body{
 .gear-box{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg3);display:flex;flex-direction:column;gap:7px;}
 .gear-box-label{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.5px;}
 /* 상세 설정 창 */
+#sheet-settings,#player-settings,#module-info{z-index:100002;}   /* 첫 화면(#mode-select 100000)에서도 위에 뜨게 */
 .set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;}
 .set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
 .set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
 .set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
+.set-sec p{margin:0;font-size:13px;line-height:1.6;word-break:keep-all;} .set-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.6;word-break:keep-all;} #module-info-url{font-size:12px;}
 #set-msg{flex:1;min-width:0;align-self:center;font-size:12px;line-height:1.4;color:var(--text2);word-break:keep-all;}
 /* 저장 슬롯 드롭다운(모달 대체) */
 .slot-caret{color:var(--text2);font-size:10px;}
@@ -2075,7 +2077,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <span class="app-brand">Pathforge</span>
     <div style="flex:1;"></div>
     <div class="hdr-actions">
-      <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정 · 세션 · 저장 슬롯 · 초기화" aria-label="설정"><pf-icon name=settings></pf-icon></button>
+      <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정, 세션, 저장 슬롯, 초기화" aria-label="설정"><pf-icon name=settings></pf-icon></button>
     </div>
   </div>
   <div class="mode-select-body">
@@ -2099,7 +2101,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   </div><!-- /.mode-select-body -->
   <div class="lobby-credit">
     제작자: 네이버 TRPG 카페 Sepi<br>
-    번역 참조: <a href="https://github.com/Rutz179/PF2e-KR" target="_blank" rel="noopener">https://github.com/Rutz179/PF2e-KR</a>
+    초기 작업에 Rutz님의 번역을 참고했습니다.
   </div>
 </div>
 
@@ -2137,7 +2139,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <span id="sheet-caption"></span>
   <div class="hdr-actions">
     <span id="save-status" style="font-size:11px;"></span>
-    <button id="hdr-gear" onclick="toggleGearMenu(event)" title="계정 · 세션 · 저장 슬롯 · 초기화" aria-label="설정"><pf-icon name=settings></pf-icon></button>
+    <button id="hdr-gear" onclick="toggleGearMenu(event)" title="계정, 세션, 저장 슬롯, 초기화" aria-label="설정"><pf-icon name=settings></pf-icon></button>
   </div>
 </div>
 <div id="session-bar"></div>
@@ -2159,9 +2161,10 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button id="gear-join-session" class="btn btn-green" style="width:100%;justify-content:center;" onclick="if(typeof openJoinSessionModal==='function')openJoinSessionModal()"><pf-icon name=link></pf-icon> 세션 참가</button>
     <button class="btn btn-save-now" style="width:100%;justify-content:center;" onclick="saveToCloud();"><pf-icon name=save></pf-icon> 지금 저장 (클라우드)</button>
     <div id="slot-bar" style="display:none;"></div>
+    <button id="gear-player-settings" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openPlayerSettings()"><pf-icon name=person></pf-icon> 플레이어 설정</button>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge · <span>v1.0</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge <span>v1.0</span></div>
 </div>
 
 <!-- ═══════════════ 상세 설정 (설정 메뉴 → 범용 → 상세 설정) ═══════════════ -->
@@ -2169,11 +2172,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="sheet-settings-title">
     <h3 class="pf-band" id="sheet-settings-title">상세 설정</h3>
     <div class="pf-dialog-body">
-      <section class="set-sec">
-        <h4>자료</h4>
-        <label class="set-row"><span><b>디앤디 모드</b><small id="set-dnd-n"></small></span><input type="checkbox" id="set-dnd" onchange="_markSheetSettings()"></label>
-        <label class="set-row"><span><b>레거시 사용</b><small id="set-legacy-n"></small></span><input type="checkbox" id="set-legacy" onchange="_markSheetSettings()"></label>
-      </section>
       <section class="set-sec">
         <h4>3D 주사위 색상</h4>
         <div id="dice-color-swatches" class="dice-swatches">
@@ -2192,8 +2190,45 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button class="pf-button" onclick="if(window.PFExport)PFExport.download();"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
         <button class="pf-button" onclick="closeSheetSettings();if(window.PFImport)PFImport.pick();"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
       </section>
+      <section class="set-sec">
+        <h4>Foundry 모듈</h4>
+        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 다운로드</button>
+      </section>
     </div>
-    <div class="pf-dialog-foot"><span id="set-msg" role="status"></span><button class="pf-button" onclick="closeSheetSettings()">닫기</button><button class="pf-button primary" id="set-apply" onclick="applySheetSettings()" disabled>적용</button></div>
+    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeSheetSettings()">닫기</button></div>
+  </div>
+</div>
+
+<!-- ═══════════════ 플레이어 설정 (설정 메뉴 → 플레이어 시트) ═══════════════ -->
+<div id="player-settings" class="pf-veil hidden" onclick="if(event.target===this)closePlayerSettings()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="player-settings-title">
+    <h3 class="pf-band" id="player-settings-title">플레이어 설정</h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec">
+        <label class="set-row"><span><b>디앤디 모드</b><small id="set-dnd-n"></small></span><input type="checkbox" id="set-dnd" onchange="_markPlayerSettings()"></label>
+        <label class="set-row"><span><b>레거시 사용</b><small id="set-legacy-n"></small></span><input type="checkbox" id="set-legacy" onchange="_markPlayerSettings()"></label>
+      </section>
+    </div>
+    <div class="pf-dialog-foot"><span id="set-msg" role="status"></span><button class="pf-button" onclick="closePlayerSettings()">닫기</button><button class="pf-button primary" id="set-apply" onclick="applyPlayerSettings()" disabled>적용</button></div>
+  </div>
+</div>
+
+<!-- 모듈 소개 + 매니페스트 주소 (상세 설정 → Foundry 모듈) -->
+<div id="module-info" class="pf-veil hidden" onclick="if(event.target===this)closeModuleInfo()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="module-info-title">
+    <h3 class="pf-band" id="module-info-title"></h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec"><p id="module-info-text"></p><ul id="module-info-list"></ul></section>
+      <section class="set-sec">
+        <h4>매니페스트 주소</h4>
+        <input class="pf-input" id="module-info-url" readonly aria-label="매니페스트 주소" onfocus="this.select()">
+        <button class="pf-button primary" id="module-info-copy" onclick="copyModuleManifest()">매니페스트 복사</button>
+      </section>
+      <section class="set-sec"><h4>설치</h4><p>Foundry 첫 화면의 애드온 모듈 → 모듈 설치에서 맨 아래 ‘매니페스트 URL’ 칸에 붙여 넣고 설치를 누릅니다. 그다음 월드의 모듈 관리에서 켭니다.</p></section>
+    </div>
+    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeModuleInfo()">닫기</button></div>
   </div>
 </div>
 
@@ -2327,7 +2362,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div id="panel-weapons" class="panel active">
     <!-- 감각 능력 -->
     <div class="box" id="sheet-perception" data-desktop="sheet-checks">
-      <div class="box-title">지각 · 클래스 DC</div>
+      <div class="box-title">지각, 클래스 DC</div>
       <div class="stat-row pbr">
         <button class="quick-check" type="button" title="지각 바로 굴리기"></button>
         <span class="stat-label">지각</span>
@@ -2772,7 +2807,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <input id="lore-add-name" class="cur-input" placeholder="지식 이름 (예: 검술 지식)" style="flex:1;padding:6px 8px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomLore();}">
       </div>
       <div id="lore-modal-list"></div>
-      <div id="lore-modal-empty" style="color:var(--text2);font-size:12px;padding:8px 0;">추가한 지식이 없습니다. 위에 이름을 입력하고 「추가」를 누르세요.</div>
+      <div id="lore-modal-empty" style="color:var(--text2);font-size:12px;padding:8px 0;">추가한 지식이 없습니다. 위에 이름을 입력하고 ‘추가’를 누르세요.</div>
     </div>
     <div class="modal-footer"><button class="btn btn-confirm" onclick="closeLoreModal()">완료 Finished</button></div>
   </div>
@@ -2878,6 +2913,7 @@ function updateGearMenuSections() {
   if (joinBtn) {
     const isGmSession = !!new URLSearchParams(location.search).get('gmsession');
     joinBtn.style.display = isGmSession ? 'none' : '';
+    document.getElementById('gear-player-settings').style.display = isGmSession ? 'none' : '';   // GM 화면은 세션 설정만 따른다
   }
 }
 function syncGearButton() {
@@ -2904,9 +2940,18 @@ function closeGearMenu() {
   if (m) m.classList.remove('open');
   syncGearButton();
 }
-// ── 상세 설정 창 ── 주사위 색은 누르는 즉시, 자료 두 가지는 「적용」을 누르면 저장하고 새로 읽는다.
+// ── 상세 설정 창 ── 주사위 색은 누르는 즉시 바뀐다.
 let _setBack = null;
+function _openSetVeil(id) { _setBack = document.activeElement; const v = document.getElementById(id); v.classList.remove('hidden'); v.querySelector('.pf-dialog-foot .pf-button').focus({ preventScroll: true }); }
+function _closeSetVeil(id) { document.getElementById(id).classList.add('hidden'); if (_setBack && _setBack.focus) _setBack.focus({ preventScroll: true }); _setBack = null; }
 function openSheetSettings() {
+  closeGearMenu();
+  document.getElementById('set-foundry').hidden = !document.getElementById('mode-select').classList.contains('hidden');   // 시트를 열었을 때만
+  _markDiceColorActive(); _openSetVeil('sheet-settings');
+}
+function closeSheetSettings() { _closeSetVeil('sheet-settings'); }
+// ── 플레이어 설정 창 ── 디앤디 모드와 레거시 사용. 「적용」을 누르면 저장하고 새로 읽는다. GM 시트 관리에서는 세션 설정만 따른다.
+function openPlayerSettings() {
   const o = _sheetOpts(), forced = window._booksForced || {}, text = {
     dnd: '신격, 지명, 언어, 혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.',
     legacy: '켜면 리마스터 전 판본까지 모든 책의 자료가 나옵니다. 끄면 리마스터 자료만 나옵니다. 이미 고른 것은 꺼도 그대로 남습니다.' };
@@ -2916,25 +2961,46 @@ function openSheetSettings() {
     el.checked = !!forced[k] || o[k]; el.disabled = !!forced[k];
     document.getElementById('set-' + k + '-n').textContent = forced[k] ? '마스터가 이 세션에서 켰습니다.' : text[k];
   }
-  document.getElementById('set-foundry').hidden = !document.getElementById('mode-select').classList.contains('hidden');   // 시트를 열었을 때만
-  _markDiceColorActive(); _markSheetSettings();
-  _setBack = document.activeElement;
-  document.getElementById('sheet-settings').classList.remove('hidden');
-  document.querySelector('#sheet-settings .pf-dialog-foot .pf-button').focus({ preventScroll: true });
+  _markPlayerSettings(); _openSetVeil('player-settings');
 }
-function closeSheetSettings() { document.getElementById('sheet-settings').classList.add('hidden'); if (_setBack && _setBack.focus) _setBack.focus({ preventScroll: true }); _setBack = null; }
+function closePlayerSettings() { _closeSetVeil('player-settings'); }
 function _pickedSheetOpts() { const o = _sheetOpts(); for (const k of ['dnd', 'legacy']) { const el = document.getElementById('set-' + k); if (!el.disabled) o[k] = el.checked; } return o; }
-function _markSheetSettings() {
+function _markPlayerSettings() {
   const o = _sheetOpts(), n = _pickedSheetOpts(), changed = o.dnd !== n.dnd || o.legacy !== n.legacy;
   document.getElementById('set-apply').disabled = !changed;
   document.getElementById('set-msg').textContent = changed ? '적용하면 저장한 뒤 새로 불러옵니다.' : '';
 }
-function applySheetSettings() {
+function applyPlayerSettings() {
   try { localStorage.setItem(PF_LS('pf2e_sheet_opts'), JSON.stringify(_pickedSheetOpts())); }
   catch (e) { document.getElementById('set-msg').textContent = '이 브라우저에 저장하지 못했습니다.'; return; }
-  closeSheetSettings(); _applyVersionUpdate();
+  closePlayerSettings(); _applyVersionUpdate();
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('sheet-settings').classList.contains('hidden')) closeSheetSettings(); });
+
+// ── 모듈 소개 창 ── 주소는 늘 최신 판을 가리킨다.
+const _MODULES = {
+  system: { id: 'sepi-fvtt-system-translation', name: "Sepi's FVTT System Translation", text: 'Foundry VTT의 기본 화면을 한국어로 바꿉니다. 어떤 게임 시스템에서도 쓸 수 있습니다.',
+    list: ['설정, 사이드바, 장면, 토큰, 저널, 전투 추적기 등 기본 프로그램의 문구를 번역합니다.', '설치한 뒤 프로그램 설정의 기본 언어에서 한국어를 고르면 설정 화면도 한국어로 나옵니다.', '게임 시스템의 번역은 들어 있지 않습니다. 패스파인더는 패스파인더 번역 모듈을 함께 쓰세요.', 'Foundry 14판이 필요합니다. 다른 기본 화면 번역 모듈은 끄세요.'] },
+  translation: { id: 'sepi-pf2e-pathforge-translation', name: "Sepi's PF2e Pathforge Translation", text: 'Foundry VTT의 패스파인더 2판 시스템을 한국어로 바꿉니다. Pathforge와 같은 번역과 용어를 씁니다.',
+    list: ['주문, 재주, 장비, 몬스터, 규칙과 시트 화면을 번역합니다.', '한글 글꼴이 들어 있고 글자 크기를 바꿀 수 있습니다.', '영문 이름을 함께 볼지 고를 수 있습니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 다른 패스파인더 번역 모듈은 끄세요.'] },
+  importer: { id: 'sepi-pathforge-importer', name: "Sepi's Pathforge Importer", text: 'Pathforge와 Foundry VTT 사이에서 캐릭터를 옮깁니다.',
+    list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 패스파인더 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
+let _modBack = null;
+function openModuleInfo(key) {
+  const m = _MODULES[key], $ = id => document.getElementById('module-info' + id);
+  $('-title').textContent = m.name; $('-text').textContent = m.text;
+  $('-list').replaceChildren(...m.list.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  $('-url').value = 'https://github.com/sepi-toolbox/' + m.id + '/releases/latest/download/module.json';
+  $('-copy').textContent = '매니페스트 복사'; _modBack = document.activeElement;
+  $('').classList.remove('hidden'); $('-copy').focus({ preventScroll: true });
+}
+function closeModuleInfo() { document.getElementById('module-info').classList.add('hidden'); if (_modBack) _modBack.focus({ preventScroll: true }); _modBack = null; }
+async function copyModuleManifest() {
+  const url = document.getElementById('module-info-url'), btn = document.getElementById('module-info-copy'); let ok = false;
+  try { await navigator.clipboard.writeText(url.value); ok = true; } catch (e) { url.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
+  btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사하세요';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('module-info').classList.contains('hidden')) { closeModuleInfo(); e.stopImmediatePropagation(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const id of ['sheet-settings', 'player-settings']) if (!document.getElementById(id).classList.contains('hidden')) _closeSetVeil(id); });
 
 // 바깥 클릭 시 닫기
 document.addEventListener('click', function(e) {
@@ -3251,7 +3317,7 @@ function _slotLabel(num) {
   var info = _slotInfo[num];
   var name = info && info.name && info.name !== '이름 없음' ? info.name : '';
   var label = name ? name : '빈 슬롯';
-  if (info && info.hasSession) label += ' · 세션 진행 중';
+  if (info && info.hasSession) label += ', 세션 진행 중';
   return label;
 }
 
@@ -3284,7 +3350,7 @@ function _slotMetaLine(info) {
   if (ac.length) parts.push(ac.join(' '));
   var t = _slotTimeAgo(info.updatedAt);
   if (t) parts.push('저장 ' + t);
-  return parts.join(' · ');
+  return parts.join(', ');
 }
 
 // 슬롯 바: 현재 슬롯 버튼(누르면 인라인 드롭다운으로 5개 슬롯 전환) — 모달 아님
@@ -3296,7 +3362,7 @@ function updateSlotBar() {
   slotBar.style.gap = '4px';
   var num = (typeof currentSlot !== 'undefined' ? currentSlot : 'slot1').replace('slot', '');
   slotBar.innerHTML = '<button class="btn btn-ghost slot-current-btn" onclick="toggleSlotDropdown(event)">'
-    + '<pf-icon name=save></pf-icon> 저장 슬롯 ' + num + ' · <span style="color:var(--text);">' + _slotLabel(num) + '</span>'
+    + '<pf-icon name=save></pf-icon> 저장 슬롯 ' + num + ': <span style="color:var(--text);">' + _slotLabel(num) + '</span>'
     + ' <span class="slot-caret">▾</span></button>'
     + '<div id="slot-dropdown" class="slot-dropdown" style="display:none;"></div>';
 }

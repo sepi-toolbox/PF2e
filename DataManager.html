@@ -107,7 +107,7 @@ window.PF_COL = { dataOverrides: PF_ENV === 'dev' ? 'data_overrides_dev' : 'data
 </head>
 <body>
   <div class="dm-top">
-    <span class="dm-title">Pathforge 데이터 관리 <small>FVTT 단일 기반 · BASE⊕OVERLAY⊕OVERRIDE</small></span>
+    <span class="dm-title">Pathforge 데이터 관리 <small>FVTT 단일 기반, BASE⊕OVERLAY⊕OVERRIDE</small></span>
     <span id="dm-ver" title="배포된 데이터 버전(새로고침마다 갱신). 기대 버전과 다르면 캐시/배포 반영 전." style="font-size:11px;color:var(--gold2);border:1px solid var(--line);border-radius:10px;padding:1px 9px;white-space:nowrap">데이터 v…</span>
     <span class="sp"></span>
     <input class="dm-search" id="dm-search" placeholder="검색 (slug/이름/영문/설명)…" oninput="DM.onSearch(this.value)">
@@ -125,8 +125,8 @@ window.PF_COL = { dataOverrides: PF_ENV === 'dev' ? 'data_overrides_dev' : 'data
     <label>조건 <select class="dm-search" id="dm-f-cond" style="min-width:120px" onchange="DM.onEffFilter()">
       <option value="">(전체)</option><option value="none">무조건</option><option value="static">정적(적용)</option><option value="sit">상황(표시만)</option></select></label>
     <button class="dm-btn" onclick="DM.clearEffFilter()">필터 해제</button>
-    <button class="dm-btn" onclick="DM.toggleSchema()" title="코드(런타임)가 실제 처리하는 조건·효과타입 자료형. 빌더가 코드 상수에서 파생 — 이 목록 밖 값은 런타임이 모름.">자료형 스키마</button>
-    <span id="dm-eff-stamp" style="margin-left:auto;font-size:10px;color:var(--text2)" title="로드된 효과 데이터. 정리 후=행 적고 타입 34종·조건 영문 열거형."></span>
+    <button class="dm-btn" onclick="DM.toggleSchema()" title="코드(런타임)가 실제 처리하는 조건과 효과타입 자료형. 빌더가 코드 상수에서 파생 — 이 목록 밖 값은 런타임이 모름.">자료형 스키마</button>
+    <span id="dm-eff-stamp" style="margin-left:auto;font-size:10px;color:var(--text2)" title="로드된 효과 데이터. 정리 후=행 적고 타입 34종과 조건 영문 열거형."></span>
   </div>
   <div class="dm-schema" id="dm-schema" style="display:none;padding:8px 12px;border-bottom:1px solid var(--line);font-size:11px;line-height:1.7;background:var(--bg2,#00000010)"></div>
   <div class="dm-body">
@@ -267,15 +267,15 @@ const DM = (function(){
   };
   // 컬럼별 입력 가이드 (헤더 툴팁 ⓘ + 편집 시 하단 안내)
   const COLGUIDE={
-    slug:'고유 키(slug). 편집 불가 — 모든 매칭·참조의 기준.',
+    slug:'고유 키(slug). 편집 불가 — 모든 매칭과 참조의 기준.',
     _id:'FVTT 문서 id(보조키). 편집 불가.',
     name_en:'영문 원본명(BASE). 편집 불가.',
     name_ko:'한글 표시명. 편집 시 OVERRIDE에 기록. 게임 용어는 정본 유지, 병기 스타일 일관.',
-    desc_ko:'한글 설명(HTML). @UUID·@Check·@Damage·@Localize 등 변환자 사용 가능(→「변환자 사전」탭). HTML 태그 보존.',
-    desc:'설명 텍스트. 변환자 토큰 사용 가능(→「변환자 사전」탭).',
+    desc_ko:'한글 설명(HTML). @UUID, @Check, @Damage, @Localize 등 변환자 사용 가능(→‘변환자 사전’탭). HTML 태그 보존.',
+    desc:'설명 텍스트. 변환자 토큰 사용 가능(→‘변환자 사전’탭).',
     text:'UI 문자열(HTML). @변환자 사용 가능.',
-    traits_ko:'특성 — slug로 저장·매칭, 한글은 표시용. 편집은 「특성」 레지스트리 탭에서(slug 단일편집).',
-    traits:'특성 — slug로 저장·매칭, 한글은 표시용. 편집은 「특성」 레지스트리 탭에서.',
+    traits_ko:'특성 — slug로 저장과 매칭, 한글은 표시용. 편집은 ‘특성’ 레지스트리 탭에서(slug 단일편집).',
+    traits:'특성 — slug로 저장과 매칭, 한글은 표시용. 편집은 ‘특성’ 레지스트리 탭에서.',
     boost_fixed:'고정 능력치 부스트(항상 적용). 능력치 slug를 / 또는 , 로 구분 입력(예: con / wis). 비우면 없음.',
     boost_free:'자유 부스트 개수(정수). 아무 능력치에나 투자(런타임이 중복 방지).',
     boost_choice:'택1 제한 풀. 이 중 1개 선택(예: str / con). PF2e 제한 부스트는 항상 택1.',
@@ -283,7 +283,7 @@ const DM = (function(){
     level:'정수 레벨(0~).', rank:'주문 랭크(0=캔트립 ~ 10).',
     type:'유형/분류 enum(slug).', category:'분류 enum(slug).',
     ability:'핵심 능력치 slug (str/dex/con/int/wis/cha).',
-    actions:'행동 비용 (1/2/3 · free · reaction).', frequency:'사용 빈도(max/per).',
+    actions:'행동 비용 (1/2/3, free, reaction).', frequency:'사용 빈도(max/per).',
     price:'가격 (예: 10gp, 1,060gp).', bulk:'부피 (숫자 또는 L=경량).',
     rules_n:'RE 룰 개수(기계효과 지표). 편집 불가.',
     perception:'숙련 rank (U/T/E/M/L).', saves:'내성 숙련 F/R/W (rank).', attacks:'무기 숙련 rank.', defenses:'방어 숙련 rank.',
@@ -291,23 +291,23 @@ const DM = (function(){
     ref:'부가정보(기술=핵심능력치 등).', tag:'FVTT otherTags(서브클래스 식별 태그).',
     ac:'방어도(정수).', hp:'체력(정수).', damage:'피해식 (예: 2d6 화염).',
     // 효과(자동화 정본 통합 테이블) — 소스=재주/유산/배경 effect_group_id ⨝ EFFECT_GROUPS(+CHOICE_OPTIONS) + 조건/신격 편입
-    owner_kind:'소속 엔티티 종류: feat(재주)/heritage(유산)/background(배경)/condition(조건 자동효과, 런타임=conditionMod)/deity(신격 신봉효과, 런타임=selectDeity). 조건·신격은 표시/감사·FK만(런타임 EFFECTS_DB 미편입).',
+    owner_kind:'소속 엔티티 종류: feat(재주)/heritage(유산)/background(배경)/condition(조건 자동효과, 런타임=conditionMod)/deity(신격 신봉효과, 런타임=selectDeity). 조건, 신격은 표시/감사, FK만(런타임 EFFECTS_DB 미편입).',
     rule:'이 효과행의 출처 규칙(rule=FVTT 룰에서 번역/field=구조필드/curated=우리 큐레이션). 참고용. ★표에는 우리가 모델링한 효과만 있고, FVTT 룰을 그대로 덤프하지 않음.',
     owner_slug:'효과가 속한 엔티티 slug(정본 키).', owner_name:'엔티티 한글명(표시용).',
     effect_group_id:'참조 효과그룹 FK(entity→effect 연결키). 같은 값=한 그룹으로 묶인 효과. 엔티티 탭에도 이 컬럼으로 역참조 표시.',
-    src:'행 역할: effect(실제 기계효과) / note(시트 표시용 설명글, 효과 없음) / choice·choice_opt(사용자 선택지·옵션). 한 재주는 여러 행 조합으로 정의됨.',
-    type:'효과타입 = 우리 동작 열거형(grant_feat 재주부여·grant_lore 지식·grant_focus_spell/innate 주문·skill_trained 기술훈련·proficiency 숙련·resistance 저항·save_bonus·vision_upgrade·domain·favored_weapon 등). FVTT 룰타입을 우리 타입으로 번역, 미모델 룰은 제외.',
-    target:'효과 대상 = 우리 slug/데이터(예 breath-control·barbarian·poison·martial). 특수토큰 $choice=이 효과의 choice 행에서 사용자가 고른 값에 바인딩. FVTT 내부 경로(system.…)·동적 브래킷은 노출 안 함(미모델 대상은 행 제외). choice 헤더행에서는 선택 대상 풀(고정기술·주문전통·재주카테고리).',
+    src:'행 역할: effect(실제 기계효과) / note(시트 표시용 설명글, 효과 없음) / choice, choice_opt(사용자 선택지와 옵션). 한 재주는 여러 행 조합으로 정의됨.',
+    type:'효과타입 = 우리 동작 열거형(grant_feat 재주부여, grant_lore 지식, grant_focus_spell/innate 주문, skill_trained 기술훈련, proficiency 숙련, resistance 저항, save_bonus, vision_upgrade, domain, favored_weapon 등). FVTT 룰타입을 우리 타입으로 번역, 미모델 룰은 제외.',
+    target:'효과 대상 = 우리 slug/데이터(예 breath-control, barbarian, poison, martial). 특수토큰 $choice=이 효과의 choice 행에서 사용자가 고른 값에 바인딩. FVTT 내부 경로(system.…), 동적 브래킷은 노출 안 함(미모델 대상은 행 제외). choice 헤더행에서는 선택 대상 풀(고정기술, 주문전통, 재주카테고리).',
     value:'수치 또는 특수값(예: level). type별 의미(HP/보너스/저항량 등). choice 헤더행에서는 수치 제약(개수/랭크/최대레벨), choice_opt 행에서는 default 마커.',
     bonus_type:'값종류 = 보너스 스태킹 규칙(circumstance 상황/status 상태/item 물품/untyped 무형).',
-    condition:'조건 = 영문 열거형 slug(type·target과 동일 어휘). 무조건=빈칸 / level·class·feat·feature·heritage·ancestry·trait·armor·size·sense=단일 정적조건(런타임 조건엔진이 캐릭터 상태로 평가·적용) / no-*=부정(예 no-class) / compound=진짜 다원자 조건. ★owner-함의 조건(재주가 이미 그 클래스 전용이면 class:X 재확인)은 제거해 무조건화. 숙련 진행은 성장표(섀시)가 전담 → 효과에 안 넣음. 상황(롤타임)조건·FVTT 미모델 룰은 이 표에 넣지 않음.',
+    condition:'조건 = 영문 열거형 slug(type, target과 동일 어휘). 무조건=빈칸 / level, class, feat, feature, heritage, ancestry, trait, armor, size, sense=단일 정적조건(런타임 조건엔진이 캐릭터 상태로 평가와 적용) / no-*=부정(예 no-class) / compound=진짜 다원자 조건. ★owner-함의 조건(재주가 이미 그 클래스 전용이면 class:X 재확인)은 제거해 무조건화. 숙련 진행은 성장표(섀시)가 전담 → 효과에 안 넣음. 상황(롤타임)조건, FVTT 미모델 룰은 이 표에 넣지 않음.',
     cond_value:'조건밸류 = 한 원자값(1NF). 단일: level→>=5, class→barbarian, feat/feature→slug, sense→darkvision. compound만 영문 slug 식(예 "armor:category:heavy & armor:group:composite", "(feature:armor-innovation | feature:weapon-innovation)"). &=그리고, |=또는, !=아님.',
     actionCost:'grant_action 행동비용(1/2/3/free/reaction).', summary:'grant_action 등 행동 요약(HTML).',
     note:'display_note/damage_note 본문(자동 표시 노트).',
     choice:'선택지 그룹 id(choice_id). 같은 id의 choice(헤더)+choice_opt(옵션) 행이 한 선택지를 이룸.',
-    choice_kind:'선택 종류 = 무엇을 고르는가. skill(기술1)·skill_defaults(기본기술N)·skill_multi(기술N)·skill_fixed(고정기술)·custom(지정목록)·spell_cantrip/spell_rank(주문)·feat_pick(재주)·weapon_pick(무기)·ancestry_pick(혈통)·lore(지식 자유입력)·familiar_pick(사역마 능력). 이걸로 알맞은 선택 창·후보 목록이 정해짐.',
+    choice_kind:'선택 종류 = 무엇을 고르는가. skill(기술1), skill_defaults(기본기술N), skill_multi(기술N), skill_fixed(고정기술), custom(지정목록), spell_cantrip/spell_rank(주문), feat_pick(재주), weapon_pick(무기), ancestry_pick(혈통), lore(지식 자유입력), familiar_pick(사역마 능력). 이걸로 알맞은 선택 창과 후보 목록이 정해짐.',
     choice_label:'선택지 안내 문구(표시용). 예: "식물 또는 균류 중 선택".',
-    option:'선택 옵션 id(슬러그). choice_opt 행에서 채워짐 — 이 선택지의 후보 하나. value=default이면 기본값(skill_defaults 기본기술·skill_fixed 고정기술).', option_name:'선택 옵션 표시명(한글).',
+    option:'선택 옵션 id(슬러그). choice_opt 행에서 채워짐 — 이 선택지의 후보 하나. value=default이면 기본값(skill_defaults 기본기술, skill_fixed 고정기술).', option_name:'선택 옵션 표시명(한글).',
   };
 
   // ---- 필드 접근자 (row = base⊕overlay 조인된 FVTT 문서) ----
@@ -481,7 +481,7 @@ const DM = (function(){
       const anyLoaded = d.tabs.some(t=>refSlugSets[t]);
       return slugs.map(s=>{
         let tab=null; for(const t of d.tabs){ const set=refSlugSets[t]; if(set&&set.has(s)){ tab=t; break; } }
-        if(tab) return '<span class="dm-ref ok" data-nav-tab="'+esc(tab)+'" data-nav-slug="'+esc(s)+'" title="'+esc('클릭 → 「'+tab+'」 '+s)+'">'+esc(s)+'</span>';
+        if(tab) return '<span class="dm-ref ok" data-nav-tab="'+esc(tab)+'" data-nav-slug="'+esc(s)+'" title="'+esc('클릭 → ‘'+tab+'’ '+s)+'">'+esc(s)+'</span>';
         if(!anyLoaded) return '<span class="dm-ref pending" title="로드 중…">'+esc(s)+'</span>';
         return esc(s);   // 어느 후보 탭에도 없음(기술 등) → 평문
       }).join(' ');
@@ -491,7 +491,7 @@ const DM = (function(){
     const set=refSlugSets[tab];
     return slugs.map(s=>{
       const status = !set ? 'pending' : (set.has(s)?'ok':'broken');
-      const tip = status==='broken' ? '「'+tab+'」 탭에 없는 슬러그 — 오타 의심' : (status==='ok' ? '클릭 → 「'+tab+'」 탭 '+s : '로드 중…');
+      const tip = status==='broken' ? '‘'+tab+'’ 탭에 없는 슬러그 — 오타 의심' : (status==='ok' ? '클릭 → ‘'+tab+'’ 탭 '+s : '로드 중…');
       return '<span class="dm-ref '+status+'" data-nav-tab="'+esc(tab)+'" data-nav-slug="'+esc(s)+'" title="'+esc(tip)+'">'+esc(s)+'</span>';
     }).join(' ');
   }
@@ -583,7 +583,7 @@ const DM = (function(){
     const sel=document.getElementById('dm-f-type');
     sel.innerHTML='<option value="">(전체 효과타입)</option>'+types.map(t=>'<option value="'+esc(t)+'">'+esc(t)+' ('+rows.filter(r=>r.type===t).length+')</option>').join('');
     const stamp=document.getElementById('dm-eff-stamp');
-    if(stamp) stamp.textContent='로드: 효과행 '+rows.length+' · 타입 '+types.length+'종';
+    if(stamp) stamp.textContent='로드: 효과행 '+rows.length+', 타입 '+types.length+'종';
     populateEffTargets();
   }
   function populateEffTargets(){
@@ -607,9 +607,9 @@ const DM = (function(){
       '<div style="color:var(--gold2);font-weight:600;margin-bottom:3px">코드가 실제 처리하는 자료형 (런타임 소스)</div>'
       +'<div style="color:var(--text2);margin-bottom:6px">'+esc(sc.note||'')+'</div>'
       +'<div style="margin-bottom:2px"><b>조건 enum</b> — 무조건: '+esc(c.unconditional||'(빈칸)')+'</div>'
-      +'<div style="margin:2px 0 2px 10px">평가(런타임 조건엔진이 판정·게이트): '+chips(c.evaluated,'#2a6')+'</div>'
-      +'<div style="margin:2px 0 2px 10px">표시만(미해소·적용 안 함): '+chips(c.display_only,'#a63')+'</div>'
-      +'<div style="margin:2px 0 6px 10px">부정: <code>'+esc(c.negation||'')+'</code> · 복합: '+esc(c.compound||'')+'</div>'
+      +'<div style="margin:2px 0 2px 10px">평가(런타임 조건엔진이 판정과 게이트): '+chips(c.evaluated,'#2a6')+'</div>'
+      +'<div style="margin:2px 0 2px 10px">표시만(미해소와 적용 안 함): '+chips(c.display_only,'#a63')+'</div>'
+      +'<div style="margin:2px 0 6px 10px">부정: <code>'+esc(c.negation||'')+'</code>, 복합: '+esc(c.compound||'')+'</div>'
       +'<div style="margin-bottom:2px"><b>효과타입 enum</b></div>'
       +'<div style="margin:2px 0 2px 10px">런타임 적용(applyFeatEffects): '+chips(t.runtime_applied,'#2a6')+'</div>'
       +'<div style="margin:2px 0 2px 10px">정적조건 게이트(ACT_COND): '+chips(t.condition_gated,'#46a')+'</div>'
@@ -714,15 +714,15 @@ const DM = (function(){
   }
   // 변환자(enricher) 사전 — 설명에 입력 가능한 @/중괄호 토큰 레퍼런스
   const ENRICHERS=[
-    {t:'@UUID',        s:'@UUID[Compendium.pf2e.&lt;pack&gt;.Item.&lt;id&gt;]{라벨}', d:'다른 항목(조건·재주·주문·행동 등) 참조. 라벨 대신 참조 항목의 <b>정본 한글명으로 자동 해소</b>(로드된 카테고리).', e:'@UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{Off-Guard}', live:true},
+    {t:'@UUID',        s:'@UUID[Compendium.pf2e.&lt;pack&gt;.Item.&lt;id&gt;]{라벨}', d:'다른 항목(조건, 재주, 주문, 행동 등) 참조. 라벨 대신 참조 항목의 <b>정본 한글명으로 자동 해소</b>(로드된 카테고리).', e:'@UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{Off-Guard}', live:true},
     {t:'@Check',       s:'@Check[type:&lt;기술|내성|perception|flat|X-lore&gt;|dc:&lt;숫자&gt;|basic]', d:'판정 요구. 기술/내성/지각/단순/지식을 자동 한글화. <code>basic</code>=기본 내성.', e:'@Check[type:athletics|dc:20]', live:true},
-    {t:'@Damage',      s:'@Damage[&lt;식&gt;[&lt;피해유형&gt;]]', d:'피해 굴림. 여러 유형·지속(persistent) 지원.', e:'@Damage[2d6[fire]]', live:true},
+    {t:'@Damage',      s:'@Damage[&lt;식&gt;[&lt;피해유형&gt;]]', d:'피해 굴림. 여러 유형과 지속(persistent) 지원.', e:'@Damage[2d6[fire]]', live:true},
     {t:'@Template',    s:'@Template[type:&lt;burst|emanation|cone|line&gt;|distance:&lt;피트&gt;]', d:'범위 템플릿.', e:'@Template[type:burst|distance:30]', live:true},
     {t:'@Localize',    s:'@Localize[PF2E.&lt;키&gt;]', d:'UI 문자열/글로서리(NPC 능력 등) 삽입. <b>localize 사전</b>에서 해소(치환문 내 @UUID도 이어서 렌더).', e:'@Localize[PF2E.NPC.Abilities.Glossary.Grab]', live:true},
     {t:'@Embed',       s:'@Embed[Compendium.pf2e.&lt;pack&gt;.Item.&lt;id&gt; inline]', d:'항목 내용 인라인 임베드(현재 참조 항목 명칭으로 해소).', e:'@Embed[Compendium.pf2e.actionspf2e.Item.Zt9bo3FYLQihmpAz inline]', live:true},
-    {t:'{item|경로}',  s:'{item|system.&lt;경로&gt;} · {item|name} · {item|flags.system.rulesSelections.&lt;flag&gt;}', d:'이 항목의 속성/룰 선택값 치환. (렌더 시 액터 컨텍스트 필요 — 시트에서 해소)', e:'{item|name}', live:false},
-    {t:'{actor|경로}', s:'{actor|level} · {actor|abilities.str.mod}', d:'캐릭터(액터) 속성 치환. (시트 렌더 시 해소)', e:'{actor|level}', live:false},
-    {t:'{{condition:X}}', s:'{{condition:Off-Guard}} · {{spell:X}} · {{feat:X}}', d:'<b>레거시 앱 전용</b> 토큰(레거시 JS DB에만). FVTT 이관 시 @UUID로 대체 예정 — 신규 작성에는 사용하지 말 것.', e:'', live:false, legacy:true},
+    {t:'{item|경로}',  s:'{item|system.&lt;경로&gt;}, {item|name}, {item|flags.system.rulesSelections.&lt;flag&gt;}', d:'이 항목의 속성/룰 선택값 치환. (렌더 시 액터 컨텍스트 필요 — 시트에서 해소)', e:'{item|name}', live:false},
+    {t:'{actor|경로}', s:'{actor|level}, {actor|abilities.str.mod}', d:'캐릭터(액터) 속성 치환. (시트 렌더 시 해소)', e:'{actor|level}', live:false},
+    {t:'{{condition:X}}', s:'{{condition:Off-Guard}}, {{spell:X}}, {{feat:X}}', d:'<b>레거시 앱 전용</b> 토큰(레거시 JS DB에만). FVTT 이관 시 @UUID로 대체 예정 — 신규 작성에는 사용하지 말 것.', e:'', live:false, legacy:true},
   ];
   function renderEnrichers(){
     document.getElementById('dm-head').innerHTML='';
@@ -736,9 +736,9 @@ const DM = (function(){
         + '<div style="font-size:12px;line-height:1.5">'+x.d+'</div>'+example+'</div>';
     }).join('');
     document.getElementById('dm-rows').innerHTML='<tr><td style="padding:0"><div style="max-width:820px;margin:0 auto;padding:14px">'
-      + '<div style="color:var(--text2);font-size:12px;margin-bottom:6px">설명(desc)·요약 필드에 입력할 수 있는 변환자 토큰. @변환자는 렌더 시 한글/링크로 해소되고, 중괄호는 시트 렌더 시 값으로 치환됩니다.</div>'
+      + '<div style="color:var(--text2);font-size:12px;margin-bottom:6px">설명(desc), 요약 필드에 입력할 수 있는 변환자 토큰. @변환자는 렌더 시 한글/링크로 해소되고, 중괄호는 시트 렌더 시 값으로 치환됩니다.</div>'
       + cards + '</div></td></tr>';
-    document.getElementById('dm-status').textContent='변환자 사전 · '+ENRICHERS.length+'종';
+    document.getElementById('dm-status').textContent='변환자 사전, '+ENRICHERS.length+'종';
   }
   function renderPlaceholder(t){
     document.getElementById('dm-head').innerHTML='';
@@ -749,8 +749,8 @@ const DM = (function(){
   }
   function updateStatus(){
     document.getElementById('dm-status').innerHTML =
-      curTab.label+' · '+(rows.length?view.length+'/'+rows.length+' 행':'—')+
-      (search?' · 검색 "'+esc(search)+'"':'')+' · 정렬 '+sortKey+(sortDir>0?'↑':'↓')+' · 변경 '+diffCount();
+      curTab.label+', '+(rows.length?view.length+'/'+rows.length+' 행':'—')+
+      (search?', 검색 "'+esc(search)+'"':'')+', 정렬 '+sortKey+(sortDir>0?'↑':'↓')+', 변경 '+diffCount();
   }
 
   // ---- 셀 편집(더블클릭 → contenteditable) ----
@@ -804,16 +804,16 @@ const DM = (function(){
     const close='<span class="close" onclick="DM.closeDetail()">×</span>';
     if(r._flat){
       if(curTab.id==='traits'){
-        inner.innerHTML=close+'<h3>'+esc(cellVal(r,'name_ko'))+'</h3><div class="slug">'+esc(r.name_en)+' · '+esc(r.slug)+'</div>'+
+        inner.innerHTML=close+'<h3>'+esc(cellVal(r,'name_ko'))+'</h3><div class="slug">'+esc(r.name_en)+', '+esc(r.slug)+'</div>'+
           (r.desc_ko?'<div class="sec"><div class="sec-h">특성 설명</div><div class="descbox">'+esc(r.desc_ko)+'</div></div>'
-            :'<div class="sec"><div class="dm-empty">설명 없음 (PF2e-KR 원본에 미수록)</div></div>');
+            :'<div class="sec"><div class="dm-empty">설명 없음</div></div>');
       } else if(curTab.id==='class_progression'||curTab.id==='subclass_progression'){
         const order=['perception','fortitude','reflex','will','simple','martial','unarmed','advanced','unarmored','light','medium','heavy','classDC','spellcasting'];
         inner.innerHTML=close+'<h3>'+esc(r.name_ko)+' <small style="color:var(--text2)">L'+esc(r.level)+'</small></h3><div class="slug">'+esc(r.class)+'</div>'+
           '<div class="sec"><div class="sec-h">숙련 (U/T/E/M/L)</div><div class="layer">'+
           order.map(k=>'<b>'+(COLMETA[k]?COLMETA[k].h:k)+'</b><span>'+esc(r[k])+'</span>').join('')+'</div></div>'+
           (r.features&&r.features.length?'<div class="sec"><div class="sec-h">이 레벨 획득 클래스 특성</div><div class="layer">'+
-            r.features.map(f=>'<b>'+esc(f.name_ko||f.slug)+'</b><span style="color:var(--text2)">'+esc(f.slug)+' · '+esc(f.kind)+'</span>').join('')+'</div></div>':'')+
+            r.features.map(f=>'<b>'+esc(f.name_ko||f.slug)+'</b><span style="color:var(--text2)">'+esc(f.slug)+', '+esc(f.kind)+'</span>').join('')+'</div></div>':'')+
           (r._src?'<div class="sec"><div class="sec-h">데이터 출처</div><div>'+esc(r._src)+'</div></div>':'');
       } else {
         // 범용 파생행 상세 (크리처/해저드/공격/능력/시스템용어/UI용어집/클래스특성/서브클래스)
@@ -821,7 +821,7 @@ const DM = (function(){
         const koName=r.name_ko||r.name_en||r.owner_ko||r.owner||r.strike||r.ability||r.slug||'';
         const flds=curTab.cols.filter(c=>!['desc','text','name_ko','name_en'].includes(c));
         inner.innerHTML=close+'<h3>'+esc(koName)+'</h3>'+
-          (r.name_en?'<div class="slug">'+esc(r.name_en)+(r.slug?' · '+esc(r.slug):'')+'</div>':(r.slug?'<div class="slug">'+esc(r.slug)+'</div>':''))+
+          (r.name_en?'<div class="slug">'+esc(r.name_en)+(r.slug?', '+esc(r.slug):'')+'</div>':(r.slug?'<div class="slug">'+esc(r.slug)+'</div>':''))+
           '<div class="sec"><div class="sec-h">필드</div><div class="layer">'+
             flds.map(c=>'<b>'+esc(COLMETA[c]?COLMETA[c].h:c)+'</b><span>'+esc(rawVal(r,c))+'</span>').join('')+
           '</div></div>'+
@@ -837,19 +837,19 @@ const DM = (function(){
     const descKo=r._desc_ko||'', descEn=(r.system&&r.system.description&&r.system.description.value)||'';
     const _ovDesc=ovGet(tabKey(),slug,'desc_ko'); const _curDesc=(_ovDesc!=null?_ovDesc:descKo); const _canEditDesc=_isOwner&&isEditable('desc_ko');
     inner.innerHTML = close+
-      '<h3>'+esc(koName)+'</h3><div class="slug">'+esc(r.name_en||r.name||'')+' · '+esc(slug)+'</div>'+
+      '<h3>'+esc(koName)+'</h3><div class="slug">'+esc(r.name_en||r.name||'')+', '+esc(slug)+'</div>'+
       '<div class="sec"><div class="sec-h">레이어</div><div class="layer">'+
         '<b>BASE</b><span>'+esc(r.name_en||r.name||'')+'</span>'+
         '<b>OVL</b><span>'+esc(r.name_ko&&r.name_ko!==r.name_en?r.name_ko:'—')+'</span>'+
         '<b>OVR</b><span>'+esc(ovGet(tabKey(),slug,'name_ko')||'—')+'</span>'+
       '</div></div>'+
       (traits.length?'<div class="sec"><div class="sec-h">특성 ('+traits.length+')</div>'+traits.map(traitChip).join('')+'</div>':'')+
-      '<div class="sec"><div class="sec-h">설명 (한글)'+(_ovDesc!=null?' · <span style="color:var(--gold)">OVR</span>':'')+'</div>'+
+      '<div class="sec"><div class="sec-h">설명 (한글)'+(_ovDesc!=null?', <span style="color:var(--gold)">OVR</span>':'')+'</div>'+
         (_canEditDesc
           ? '<textarea id="desc-edit" class="descedit" spellcheck="false">'+esc(_curDesc)+'</textarea>'+
             '<div class="descedit-actions"><button class="dm-btn primary" onclick="DM.saveDesc()">설명 저장</button>'+
             (_ovDesc!=null?'<button class="dm-btn" onclick="DM.clearDesc()">되돌리기</button>':'')+
-            '<span class="descedit-hint">HTML·@UUID·@Check 등 그대로 보존</span></div>'
+            '<span class="descedit-hint">HTML, @UUID, @Check 등 그대로 보존</span></div>'
           : (_curDesc?'<div class="descbox">'+_curDesc+'</div>':'<div class="descbox" style="color:var(--text2)">(설명 없음)</div>'))+
       '</div>'+
       (descEn?'<div class="sec"><div class="sec-h">설명 (영문)</div><div class="descbox">'+descEn+'</div></div>':'')+
@@ -865,8 +865,8 @@ const DM = (function(){
     const ov=overrides.effect_groups && overrides.effect_groups[slug];
     const baked=(EG_RAW && EG_RAW[slug] && EG_RAW[slug].rows) || [];
     const src=ov || baked;
-    return '<div class="sec"><div class="sec-h">효과 override 편집 · '+esc(slug)+'</div>'+
-      '<div style="font-size:10px;color:var(--text2);margin-bottom:4px;line-height:1.4;">이 엔티티의 <b>런타임 효과행 배열</b>(JSON). 저장 시 override로 <b>통째 교체</b> → 실제 자동화(getEffectRows→applyFeatEffects) 반영. 빈 배열 <code>[]</code>=원본 복귀. 각 행 <code>{type, target?, value?, ...}</code> raw slug/enum. (표시 테이블의 fvtt 파생행 중 조건부·비적용 type은 런타임 소스에 없을 수 있음 — 여기 보이는 게 실제 적용분)</div>'+
+    return '<div class="sec"><div class="sec-h">효과 override 편집, '+esc(slug)+'</div>'+
+      '<div style="font-size:10px;color:var(--text2);margin-bottom:4px;line-height:1.4;">이 엔티티의 <b>런타임 효과행 배열</b>(JSON). 저장 시 override로 <b>통째 교체</b> → 실제 자동화(getEffectRows→applyFeatEffects) 반영. 빈 배열 <code>[]</code>=원본 복귀. 각 행 <code>{type, target?, value?, ...}</code> raw slug/enum. (표시 테이블의 fvtt 파생행 중 조건부와 비적용 type은 런타임 소스에 없을 수 있음 — 여기 보이는 게 실제 적용분)</div>'+
       '<textarea id="eg-edit" spellcheck="false" style="width:100%;height:200px;font:11px ui-monospace,monospace;background:#2b2118;color:#e8dcc0;border:1px solid var(--line2);border-radius:5px;padding:8px;box-sizing:border-box;">'+esc(JSON.stringify(src,null,1))+'</textarea>'+
       '<div style="margin-top:6px;"><button class="dm-btn primary" onclick="DM.saveEffectGroupOverride(\''+esc(slug).replace(/'/g,"\\'")+'\')">override 저장(세션)</button>'+
       (ov?' <span style="color:var(--gold);font-size:10px">● override 있음</span> <button class="dm-btn" onclick="DM.clearEffectGroupOverride(\''+esc(slug).replace(/'/g,"\\'")+'\')">되돌리기</button>':'')+
@@ -914,7 +914,7 @@ const DM = (function(){
     if(el){
       if(_isOwner) el.innerHTML='<span title="소유자 — 편집 가능"><pf-icon name=crown></pf-icon> '+esc((_user&&_user.displayName)||'소유자')+'</span> <button onclick="DM.logout()">로그아웃</button>';
       else if(_user) el.innerHTML='<span title="소유자 아님 — 읽기 전용"><pf-icon name=lock></pf-icon> 읽기 전용</span> <button onclick="DM.logout()">로그아웃</button>';
-      else el.innerHTML='<button onclick="DM.login()" title="소유자 로그인 시 편집·저장 가능"><pf-icon name=lock></pf-icon> 소유자 로그인</button>';
+      else el.innerHTML='<button onclick="DM.login()" title="소유자 로그인 시 편집과 저장 가능"><pf-icon name=lock></pf-icon> 소유자 로그인</button>';
     }
     const cloud=document.getElementById('dm-cloud'), commit=document.getElementById('dm-commit');
     if(cloud) cloud.disabled=!_isOwner;
@@ -967,7 +967,7 @@ const DM = (function(){
     ovSet(u.cat,u.slug,u.field, u.prev==null?'':u.prev);
     if(rows.length)applyView();
     if(selSlug){ const r=rows.find(x=>rowSlug(x)===selSlug); if(r)openDetail(r); }   // 상세 패널 열려 있으면 갱신(desc 편집 되돌리기 반영)
-    const st=document.getElementById('dm-status'); if(st)st.innerHTML='↩ 되돌림: <b>'+esc(u.slug)+'</b> · '+esc(u.field);
+    const st=document.getElementById('dm-status'); if(st)st.innerHTML='↩ 되돌림: <b>'+esc(u.slug)+'</b>, '+esc(u.field);
   }
 
   // ---- init ----

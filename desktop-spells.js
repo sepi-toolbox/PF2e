@@ -93,7 +93,7 @@ const DesktopSpells = (() => {
     const pick = button('ps-pick'+(ref?'':' empty'),null,()=>{
       if (fixed) openDetail(pick,sp,id,p.entry?.atk);
       else picker(p,r,i,ref);
-    }, name+(fixed?' 상세 보기':r? ' · '+r+'랭크 주문 선택':' · 캔트립 선택'));
+    }, name+(fixed?' 상세 보기':r? ': '+r+'랭크 주문 선택':': 캔트립 선택'));
     const label = node('span','ps-name',name);
     if (curriculum(p,r,i)) tag = '교육과정';
     if (!tag && r && sp && sp.rank < r) tag = '고양';
@@ -156,7 +156,7 @@ const DesktopSpells = (() => {
     for (const h of host.querySelectorAll('.ps-heading')) {
       const head = node('div','ps-columns');
       for (const s of ['','','','지속시간','사거리']) head.append(node('span','',s));
-      head.append(node('span','ps-save','내성'),node('span','ps-target','범위·대상'));
+      head.append(node('span','ps-save','내성'),node('span','ps-target','범위와 대상'));
       (h.nextElementSibling?.matches('.ps-pips') ? h.nextElementSibling : h).after(head);
     }
   }
@@ -268,7 +268,7 @@ const DesktopSpells = (() => {
       const max = free ? 0 : parseInt((x.uses || '').match(/(\d+)회/)?.[1]) || 1;
       const used = Math.min(max,usedAll[i] || 0), spent = !free && used>=max;
       const rank = can ? 0 : Number(x.rank || sp?.rank || 1);
-      const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ' · '+(max-used)+'회 남음' : '');
+      const uses = free ? (can ? '' : '자유 시전') : (x.uses || '하루 1회')+(max>1 ? ', '+(max-used)+'회 남음' : '');
       const line = plainRow(x,{
         atk:entry?.atk,
         tag:[x._source ? x._source.split(' (')[0].trim() : '',uses], spent,
@@ -295,7 +295,7 @@ const DesktopSpells = (() => {
       by.set(r,[...(by.get(r) || []),plainRow(slug,{castTime:info?.cast || '—',extra:sp ? ()=>_ritualMetaHtml(sp) : null,remove:()=>removeRitual(i)})]);
     });
     for (const r of [...by.keys()].sort((a,b)=>a-b)) group(host,r+'랭크 의식',by.get(r));
-    if (!by.size) host.append(node('div','ritual-empty','아는 의식이 없습니다. 「＋ 의식 추가」로 넣으세요.'));
+    if (!by.size) host.append(node('div','ritual-empty','아는 의식이 없습니다. ‘＋ 의식 추가’로 넣으세요.'));
     columns(host);
   }
   function draw(p,cantrips,ranks) {
@@ -354,10 +354,10 @@ const DesktopSpells = (() => {
     modalType = 'desktop-spell';
     overlay.classList.add('pc-spell-picker');
     overlay.classList.remove('hidden');
-    el('modal-title').textContent = [p.name,r?r+'랭크':'캔트립',curr?'교육과정':spontaneous(p)?'레퍼토리':'주문 준비'].join(' · ');
+    el('modal-title').textContent = [p.name,r?r+'랭크':'캔트립',curr?'교육과정':spontaneous(p)?'레퍼토리':'주문 준비'].join(', ');
     search.style.display = '';
     search.value = '';
-    search.placeholder = '주문 이름·특성 검색';
+    search.placeholder = '주문 이름과 특성 검색';
     function apply() {
       if (dirty) (state.spellbookMarks ||= {})[p.id] = marks;
       closeModal();
@@ -458,7 +458,7 @@ const DesktopSpells = (() => {
 
   function printSheet() {
     const sheet = node('article','ps-printout');
-    sheet.append(node('h2','',[el('f-name').value,_isNarrowLayout()?'주문':el('panel-spells').querySelector('.spell-subtab.active')?.textContent].filter(Boolean).join(' · ')));
+    sheet.append(node('h2','',[el('f-name').value,_isNarrowLayout()?'주문':el('panel-spells').querySelector('.spell-subtab.active')?.textContent].filter(Boolean).join(', ')));
     // PC는 현재 탭만, 모바일은 한 화면에 표시된 모든 주문을 인쇄한다.
     for (const source of el('panel-spells').querySelectorAll(':scope > [id^=spell-content-],:scope > .ps-extra')) {
       if (!source.getClientRects().length) continue;
