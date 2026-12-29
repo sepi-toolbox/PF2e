@@ -305,7 +305,7 @@ function renderSessionBooks(id) {
   if (n.dataset.id === id) return;
   n.dataset.id = id; n.textContent = '';
   const w = document.getElementById('detail-dnd'), g = document.getElementById('detail-legacy'); w.checked = g.checked = false; w.disabled = g.disabled = true;
-  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; w.checked = d.exists && d.data().world === 'dnd'; g.checked = d.exists && d.data().legacy === true; w.disabled = g.disabled = false; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중'; }).catch(() => { n.dataset.id = ''; });
+  _booksRef(id).get().then(d => { if (n.dataset.id !== id) return; w.checked = d.exists && d.data().world === 'dnd'; g.checked = d.exists && d.data().legacy === true; w.disabled = g.disabled = false; const c = d.exists ? (d.data().open || []).length : 0; n.textContent = (c ? '코어 6권과 ' + c + '권 공개 중' : '코어 6권만 공개 중') + (d.exists && (d.data().adv || []).length ? ', 모험 ' + d.data().adv.length + '권' : ''); }).catch(() => { n.dataset.id = ''; });
 }
 async function setSessionOpt(el, key) {     // 디앤디 모드·레거시 사용: 켜면 이 세션의 모든 플레이어에게 켜진다
   const id = selectedSessionId, on = el.checked; el.disabled = true;

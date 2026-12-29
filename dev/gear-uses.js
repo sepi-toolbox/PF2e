@@ -105,11 +105,12 @@ const GearUses = (() => {
       if (max) list.push({key:'c',label:'충전',max,count:true,daily:true});
     }
     const own = OWN[slug] || (slug.startsWith('bravery-baldric') ? [2,1] : null);
+    if (doc?._count) list.push({key:'q',label:doc._count[0],max:doc._count[1]*qty,count:true});   // 모험 아이템은 자료에 적혀 있다
     if (own) list.push({key:'q',label:'충전',max:own[0],count:true,up:!!own[1]});
     if (doc && (doc.type !== 'consumable' || wand)) {
       const extra = [];
       for (const [max,period,slugs] of PLAIN) if (slugs.includes(slug)) extra.push({key:'p',max,period});
-      for (const [id,max] of BY_SPELL[slug] || []) extra.push({key:'s-'+id,spell:id,max,period:'하루'});
+      for (const [id,max] of doc._spellUses || BY_SPELL[slug] || []) extra.push({key:'s-'+id,spell:id,max,period:'하루'});
       for (const [i,name] of (NAMED[slug] || []).entries()) extra.push({key:'n'+i,name,label:name,max:1,period:'하루'});
       const all = [...frequencies(doc),...extra];
       for (const t of all) {
@@ -134,7 +135,7 @@ const GearUses = (() => {
   function tagText(e) {              // 소지품 줄에 적는 남은 수
     const list = tracks(e).filter(t => !t.over), charge = list.filter(t => t.key === 'c' || t.key === 'q'), rest = list.filter(t => !charge.includes(t));
     const sum = (a,k) => a.reduce((n,t) => n + t[k],0);
-    return [...charge.map(t => `충전 ${t.left}/${t.max}`),rest.length ? `남은 횟수 ${sum(rest,'left')}/${sum(rest,'max')}` : ''].filter(Boolean).join(', ');
+    return [...charge.map(t => `${t.label} ${t.left}/${t.max}`),rest.length ? `남은 횟수 ${sum(rest,'left')}/${sum(rest,'max')}` : ''].filter(Boolean).join(', ');
   }
   const tag = (e,ref) => { const t = tagText(e); return t ? `<span class="equip-tag" data-use-tag="${ref}">${t}</span>` : ''; };
   function redraw(ref) {

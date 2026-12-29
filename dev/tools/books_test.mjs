@@ -3,7 +3,7 @@
 import { assert, write, launch, sleep, seed, docs as store, charData, openSheet, act, calm, test, finish } from './sheet_sync_lib.mjs';
 import fs from 'fs';
 const part = process.argv[2] || 'toggle', SHOT = process.argv[3], OWNER = { uid: 'D11melTRb6VFObMbKvkP4t3Flgv2', displayName: 'GM', email: 'g@test' }, DOC = 'data_overrides/books_S1', P = 'users/P1/characters/slot1';
-const GG = 'Pathfinder Guns & Gears', ALL = JSON.parse(fs.readFileSync('data/derived/books.json', 'utf8')).rows.filter(b => b.g !== 'core').map(b => b.t);
+const GG = 'Pathfinder Guns & Gears', ALL = JSON.parse(fs.readFileSync('data/derived/books.json', 'utf8')).rows.filter(b => b.g !== 'core' && b.g !== 'adv').map(b => b.t);
 setTimeout(() => { console.log('시간 초과'); process.exitCode = 1; finish(bs); }, part === 'options' ? 200000 : 110000).unref();
 const bs = await Promise.all([launch(), launch()]), shot = (s, n) => SHOT ? s.page.screenshot({ path: `${SHOT}/${n}.png` }) : 0;
 const has = (s, k) => s.page.evaluate(k => PF2eClass.classList().some(c => c.id === k), k);

@@ -17,6 +17,7 @@ const DesktopGear = (() => {
     gear: ['장비', {adventure:'모험 장비', ammo:'탄약', misc:'기타', attachment:'무기 부착물'}],
     consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'완드'}],
     magic: ['마법 아이템', {all:'전체', invested:'투자', staff:'지팡이', wand:'완드', rune:'룬'}],
+    adventure: ['모험', {all:'전체', weapon:'무기', armor:'갑옷', shield:'방패', consumable:'소모품', gear:'장비'}],   // 마스터에게만 보인다
   };
   const combatFilters = {
     weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장',proficient:'숙련 보유'},
@@ -143,10 +144,12 @@ const DesktopGear = (() => {
     const runes = getRuneCatalog();
     const runeIds = new Set(runes.map(r=>r.id));
     const entries = [];
-    for (const item of PF2eEquip.list()) {
+    const adventure = new Set(PF2eEquip.gmList());
+    for (const item of [...PF2eEquip.list(),...adventure]) {
+      const adv = adventure.has(item);
       if (runeIds.has(item.slug)) continue;
       if (['weapon','armor','shield'].includes(item.type)) {
-        entries.push({item,group:'combat',kind:item.type,training:PF2eData.ref('equipment',item.slug)?.system?.category});
+        entries.push({item,adv,group:'combat',kind:item.type,training:PF2eData.ref('equipment',item.slug)?.system?.category});
         continue;
       }
       const traits = item.traits;
@@ -156,7 +159,7 @@ const DesktopGear = (() => {
       else if (item.type === 'consumable') group = 'consumable';
       else if (traits.some(t=>['magical','arcane','occult','divine','primal','invested'].includes(t))) group = 'magic';
       else if (traits.some(t=>t.startsWith('attached'))) kind = 'attachment';
-      entries.push({item,group,kind});
+      entries.push({item,adv,group,kind});
     }
     for (const r of runes) entries.push({item:r,group:'magic',kind:'rune'});
     const staff = entries.find(e=>e.item.slug === 'staff');   // 담을 주문을 직접 고르는 지팡이
@@ -186,7 +189,8 @@ const DesktopGear = (() => {
     const query = PF2eEquip.searchKey(q);
     const rows = document.createDocumentFragment(), hit = new Map();
     for (const e of catalog) {
-      const {item,group,kind,training} = e;
+      const {item,adv,group,kind,training} = e;
+      if (recipe && adv) continue;
       if (recipe && (item.type === 'kit' || item.type === 'treasure' || item.slug === GearUses.BLANK)) continue;
       // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
       const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
@@ -196,6 +200,8 @@ const DesktopGear = (() => {
         if (sub === 'proficient') {
           if (Number(el('prof-weapon-' + training)?.value || 0) < 2) continue;
         } else if (sub && sub !== 'all' && training !== sub) continue;
+      } else if (category === 'adventure') {
+        if (!adv || (sub !== 'all' && kind !== sub && group !== sub && !(sub === 'gear' && group === 'magic'))) continue;
       } else {
         // 지팡이는 무기지만 마법 아이템에서도 찾을 수 있다
         const staff = category === 'magic' && (!sub || sub === 'all' || sub === 'staff') && kind === 'weapon' && item.traits.includes('staff');
@@ -209,7 +215,7 @@ const DesktopGear = (() => {
       const {group,kind} = hit.get(item);
       const row = button(item.name_ko || item.name_en, () => {
         if (!select(row,item.name_en || item.name_ko)) return;
-        const entry = item.slug === GearUses.BLANK ? GearUses.blankStaff() : kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.get('equipment',item.slug));
+        const entry = item.slug === GearUses.BLANK ? GearUses.blankStaff() : kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.ref('equipment',item.slug));
         if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
         modalSelected = entry;
         showEquipDetail(entry);
@@ -297,6 +303,7 @@ const DesktopGear = (() => {
     tabs.replaceChildren();
     const sections = combatType ? {standard:['표준'],magic:['마법'],custom:['사용자 지정'],all:['전체']} : groups;
     for (const [id,[title]] of Object.entries(sections)) {
+      if (id === 'adventure' && !PF2eEquip.gmList().length) continue;
       if (id === 'custom') { tabs.append(button(title,custom,'equip-tab')); continue; }
       const tab = button(title,()=>choose(id),'equip-tab');
       tab.dataset.cat = id;

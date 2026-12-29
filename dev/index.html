@@ -67,9 +67,10 @@ window.PF2eOverrideFetcher = function(cat){
 var _booksOff = null, _booksSid = null;
 // 이 기기에서 고른 것(설정 → 플레이어 시트 → 플레이어 설정). GM 시트 관리(?gmsession)에서는 쓰지 않는다. 둘 다 처음에는 꺼져 있고, 마스터가 세션에서 켠 것은 늘 켜진다. dnd = 디앤디 모드, legacy = 리마스터 전 자료까지 모두
 function _sheetOpts(){ try { var o = JSON.parse(localStorage.getItem(PF_LS('pf2e_sheet_opts')) || '{}') || {}; return { dnd: o.dnd === true, legacy: o.legacy === true }; } catch(e) { return { dnd: false, legacy: false }; } }
-function _booksMine(l){ var o = /[?&]gmsession=/.test(location.search) ? { dnd: false, legacy: false } : _sheetOpts(); window._booksForced = { dnd: l.world === 'dnd', legacy: l.legacy }; return { open: l.open, world: l.world || (o.dnd ? 'dnd' : ''), legacy: l.legacy || o.legacy }; }
-function _booksKey(l){ var o = _booksMine(l); return o.world + (o.legacy ? '+legacy' : '') + '#' + o.open.slice().sort().join('|'); }   // l = 세션 것 {open:[책], world:'' 또는 'dnd', legacy}
-function _booksClean(d){ d = d || {}; return { open: Array.isArray(d.open) ? d.open.filter(function(x){ return typeof x === 'string'; }) : [], world: d.world === 'dnd' ? 'dnd' : '', legacy: d.legacy === true }; }
+function _advMine(l){ return /[?&]gmsession=/.test(location.search) ? l.adv || [] : []; }   // 모험(마스터만 주는 아이템)은 GM 시트 관리에서만. 플레이어 화면은 바뀐 것도 알리지 않는다
+function _booksMine(l){ var o = /[?&]gmsession=/.test(location.search) ? { dnd: false, legacy: false } : _sheetOpts(); window._booksForced = { dnd: l.world === 'dnd', legacy: l.legacy }; return { open: l.open, adv: _advMine(l), world: l.world || (o.dnd ? 'dnd' : ''), legacy: l.legacy || o.legacy }; }
+function _booksKey(l){ var o = _booksMine(l); return o.world + (o.legacy ? '+legacy' : '') + '#' + o.open.concat(o.adv).sort().join('|'); }   // l = 세션 것 {open:[책], world:'' 또는 'dnd', legacy}
+function _booksClean(d){ d = d || {}; return { open: Array.isArray(d.open) ? d.open.filter(function(x){ return typeof x === 'string'; }) : [], world: d.world === 'dnd' ? 'dnd' : '', adv: Array.isArray(d.adv) ? d.adv.filter(function(x){ return typeof x === 'string'; }) : [], legacy: d.legacy === true }; }
 function _booksWatch(sid, cb){          // 그 세션의 목록을 지켜본다. cb(목록, 서버에서 온 것인지)
   if (_booksOff) { _booksOff(); _booksOff = null; }
   _booksSid = sid;
@@ -81,7 +82,7 @@ function _booksWatch(sid, cb){          // 그 세션의 목록을 지켜본다.
       if (sid !== _booksSid) return;
       if (!d.exists && d.metadata && d.metadata.fromCache) return;                 // 서버 답이 아직 없다
       var l = _booksClean(d.exists ? d.data() : null);
-      try { localStorage.setItem(key, JSON.stringify({ sid: sid, open: l.open, world: l.world, legacy: l.legacy })); } catch(e){}
+      try { localStorage.setItem(key, JSON.stringify({ sid: sid, open: l.open, adv: l.adv, world: l.world, legacy: l.legacy })); } catch(e){}
       cb(l, true);
     }, function(){ if (sid === _booksSid) cb(last, false); });
   } catch(e) { cb(last, false); }

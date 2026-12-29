@@ -90,6 +90,9 @@
     return out;
   }
 
+  // 모험 아이템: 마스터가 플레이어의 시트를 열었을 때만(그 세션에서 켠 모험의 것)
+  function gmList() { return typeof _isGM !== 'undefined' && _isGM ? PF.gmItems().map(_slim) : []; }
+
   // 상세 카드(표시용 전체)
   function card(slug) {
     const doc = PF.get('equipment', slug) || PF.closed('equipment', slug); if (!doc) return null;
@@ -172,7 +175,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, searchKey, matchesSearch, card, legacyList, toLegacy, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

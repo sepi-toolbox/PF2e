@@ -1,0 +1,65 @@
+// 모험 아이템: 공개할 책의 '모험'에서 켜면 GM 시트 관리에서만 보이고, 준 것은 플레이어 시트에서 그대로 쓰인다.
+// 사용(dev 폴더에서): sh tools/oracle/serve.zsh 뒤  [DUMP=1] node tools/adventure_test.mjs [스크린샷 폴더]
+import { assert, launch, sleep, seed, docs as store, charData, openSheet, act, calm, test, finish } from './sheet_sync_lib.mjs';
+import fs from 'fs'; import { golden } from './sheet_sync_lib.mjs';
+const SHOT = process.argv[2], OWNER = { uid: 'D11melTRb6VFObMbKvkP4t3Flgv2', displayName: 'GM', email: 'g@test' }, DOC = 'data_overrides/books_S1', P = 'users/P1/characters/slot1';
+const J = f => JSON.parse(fs.readFileSync(f, 'utf8')), ITEMS = J('data/store/adventure_items.json'), ROWS = J('data/derived/books.json').rows, ADV = ROWS.filter(b => b.g === 'adv'), T = ADV[0].t, N = ITEMS.filter(d => d.system.publication.title === T).length;
+setTimeout(() => { console.log('시간 초과'); process.exitCode = 1; finish(bs); }, 150000).unref();
+const bs = await Promise.all([launch(), launch(), launch()]), shot = (s, n) => SHOT ? s.page.screenshot({ path: `${SHOT}/${n}.png` }) : 0;
+const hero = golden('fighter-05'); hero.equip = hero.equip.filter(e => e._type); hero.containers = [];   // 짐을 덜어 소지 한계에 걸리지 않게
+ hero.fields.name = '발레로스';
+seed(P, { data: JSON.stringify(hero), name: '발레로스', sessionId: 'S1' });
+seed('sessions/S1', { gmUid: OWNER.uid, joinCode: 'ABCDEF', name: '시험 세션', players: { P1: { displayName: '플레이어', slotId: 'slot1' } } });
+seed(DOC, { open: ROWS.filter(b => b.g !== 'core' && b.g !== 'adv').map(b => b.t), legacy: true });   // 플레이어에게 열 수 있는 것은 다 열어 둔다
+const ready = s => s.page.waitForFunction(() => { try { return catalogsReady() && CharSync.isOpen(); } catch (e) { return false; } }, { timeout: 40000 });
+const picker = s => act(s, async () => { closeModal(); openEquipBrowse(); await new Promise(r => setTimeout(r, 1500)); const t = document.querySelector('#gear-cat-tabs [data-cat="adventure"]'); const r = { tab: !!t, all: document.querySelectorAll('#modal-options [data-gear^="avernus-"]').length, n: 0 }; if (t) { t.click(); r.n = document.querySelectorAll('#modal-options [data-gear]').length; } return r; });
+const give = (s, slug) => act(s, slug => { document.querySelector(`#modal-options [data-gear="${slug}"]`).click(); equipBrowseGive(); }, slug);
+try {
+  const [PL, GM, BK] = await Promise.all([openSheet(bs[0], { uid: 'P1', displayName: '플레이어', email: 'p@test' }, ''), openSheet(bs[1], OWNER, '?gmsession=S1'), openSheet(bs[2], OWNER, '', { width: 390, height: 844, isMobile: true, hasTouch: true }, 'Books.html?s=S1')]);
+  await sleep(1500); if (await PL.page.$('#books-notice button')) { await Promise.all([PL.page.waitForNavigation(), PL.page.click('#books-notice button')]); } await ready(PL); await ready(GM);
+  await test('켜기 전에는 마스터에게도 없다', async () => assert.deepEqual(await picker(GM), { tab: false, all: 0, n: 0 }));
+  await act(GM, () => closeModal());
+  await test('공개할 책: 모험에 한국어 이름으로 있고, 켜도 플레이어에게 알림이 없다', async () => {
+    await BK.page.waitForSelector('.bk', { timeout: 10000 }); assert.equal(await BK.page.$$eval('.bk-sec h2', l => l.some(h => /^모험/.test(h.textContent))), true);
+    await BK.page.type('#bk-q', '하강'); assert.deepEqual(await BK.page.$$eval('.bk b', l => l.map(e => e.textContent)), [ADV[0].ko]);
+    await BK.page.click('.bk input'); await BK.page.click('#bk-save'); await sleep(900); await shot(BK, '1책');
+    const d = store.get(DOC).fields; assert.deepEqual(d.adv, [T]); assert.ok(!d.open.includes(T)); assert.match(await BK.page.$eval('#bk-msg', e => e.textContent), /모험 1권$/);
+    await GM.page.waitForSelector('#books-notice', { timeout: 6000 }); assert.equal(await PL.page.$('#books-notice'), null);
+  });
+  await Promise.all([GM.page.waitForNavigation({ timeout: 20000 }), GM.page.click('#books-notice button')]); await ready(GM); await calm([PL, GM]);
+  await test('마스터 화면에는 모험 탭과 아이템 전부', async () => { const r = await picker(GM); assert.deepEqual(r, { tab: true, all: N, n: N }); await sleep(400); await shot(GM, '2마스터'); });
+  await test('종류별로 나뉜다', async () => { const n = await act(GM, () => [...document.querySelectorAll('#equip-subtabs [data-sub]')].map(b => { b.click(); return b.dataset.sub + document.querySelectorAll('#modal-options [data-gear]').length; })); console.log('   ', n.join(' ')); assert.equal(n.slice(1).reduce((a, x) => a + +x.replace(/\D/g, ''), 0), N); });
+  await test('플레이어에게는 탭도 검색 결과도 없다(레거시와 모든 책을 열어도)', async () => {
+    assert.deepEqual(await picker(PL), { tab: false, all: 0, n: 0 });
+    assert.deepEqual(await PL.page.evaluate(k => ({ all: PF2eData.all('equipment').filter(d => d._gm).length, list: PF2eEquip.list({ search: '자리엘' }).length, leg: PF2eEquip.legacyList({}).filter(x => x.id.startsWith(k)).length, gm: PF2eEquip.gmList().length }), 'avernus-'), { all: 0, list: 0, leg: 0, gm: 0 });
+    await PL.page.evaluate(() => { document.getElementById('modal-search').value = '영혼 동전'; filterOptions(); }); await sleep(200); assert.equal(await PL.page.$$eval('#modal-options [data-gear]', l => l.length), 0); await shot(PL, '3플레이어'); await PL.page.evaluate(() => closeModal());
+  });
+  await test('제작법에는 나오지 않는다', async () => { await act(GM, async () => { closeModal(); addFormula(); await new Promise(r => setTimeout(r, 500)); }); assert.equal(await GM.page.$$eval('#modal-options [data-gear^="avernus-"]', l => l.length), 0); await act(GM, () => closeModal()); });
+  await test('마스터가 주면 플레이어 시트에 들어오고, 수치와 횟수가 맞다', async () => {
+    for (const s of ['avernus-sword-of-zariel', 'avernus-charm-of-restoration', 'avernus-hand-of-vecna', 'avernus-hellfire-warhammer', 'avernus-shield-of-the-hidden-lord']) { assert.equal(await GM.page.evaluate(() => isOverloaded()), false, '소지 한계 ' + s); await picker(GM); await give(GM, s); await sleep(200); }
+    await calm([PL, GM]);
+    const r = await PL.page.evaluate(() => { const o = {}; state.equip.forEach((e, i) => { const id = e._data && e._data.id || ''; if (!id.startsWith('avernus-')) return; const w = state.weapons.find(w => w._fromEquip === i), k = w && PFBridge.strikeFor(w); o[id.slice(8)] = { name: e.name, uses: GearUses.tracks(e).map(t => t.label + t.max), hit: k && k.mod, dmg: k && JSON.stringify(k.damage || k.dmg || k.formula || '').slice(0, 160), hard: e._data.hardness, hp: e._data.hp }; }); return o; });
+    console.log('   ', JSON.stringify(r)); assert.equal(Object.keys(r).length, 5);
+    assert.deepEqual(r['charm-of-restoration'].uses, ['힘6']); assert.equal(r['hand-of-vecna'].uses.length, 4); assert.equal(r['sword-of-zariel'].hit - r['hellfire-warhammer'].hit, 2); assert.equal(r['shield-of-the-hidden-lord'].hard, 8); assert.equal(r['shield-of-the-hidden-lord'].hp, 84);
+    await PL.page.evaluate(() => switchTab('weapons')); await sleep(300); await PL.page.evaluate(() => { const c = [...document.querySelectorAll('.weapon-card')].find(c => /자리엘/.test(c.textContent)); if (c) c.scrollIntoView({ block: 'center' }); }); await sleep(200); await shot(PL, '4받은무기');
+  });
+  await test('받은 아이템의 횟수를 플레이어가 쓰면 마스터에게도 보인다', async () => {
+    const i = await PL.page.evaluate(() => state.equip.findIndex(e => e._data && e._data.id === 'avernus-charm-of-restoration')); await act(PL, i => GearUses.tap('e' + i, 'q'), i); await calm([PL, GM]);
+    assert.equal(await GM.page.evaluate(i => GearUses.tracks(state.equip[i])[0].left, i), 5);
+    await PL.page.evaluate(i => { switchTab('equip'); showItemDetail(state.equip[i], 'e' + i); }, i); await sleep(400); await shot(PL, '5받은가호'); await PL.page.evaluate(() => closeModal());
+  });
+  await test('전부 줘 보기: 설명, 그림, 계산', async () => {
+    const r = await GM.page.evaluate(async () => { const o = { bad: [], uses: [], spells: [] }; for (const c of PF2eEquip.gmList()) { const d = PF2eEquip.toLegacy(PF2eData.ref('equipment', c.slug)), e = { name: d.name_ko, qty: 1, _data: d }, box = document.createElement('div'); box.innerHTML = resolveDescRefs(PF2eData.enrichDesc(d.desc)); const t = box.textContent;
+      if (/@|\[\[|undefined|NaN|부록|효과: /.test(t)) o.bad.push(d.name_ko + ': ' + (t.match(/.{0,20}(@|\[\[|undefined|NaN|부록|효과: ).{0,30}/) || [])[0]); for (const l of box.querySelectorAll('[data-ref]')) if (/[a-z]{4}/i.test(l.textContent)) o.bad.push(d.name_ko + ' 링크 ' + l.textContent);
+      if ((d.traits || []).some(x => /^[a-z]/.test(x))) o.bad.push(d.name_ko + ' 특성 ' + d.traits); const im = await fetch('data/icons/' + iconRelPath('equipment', d)); if (!im.ok) o.bad.push(d.name_ko + ' 그림'); 
+      const u = GearUses.tracks(e).map(x => x.label + x.max); if (u.length) o.uses.push(d.name_ko + '=' + u.join('/')); const s = GearUses.spells(e); if (s) o.spells.push(d.name_ko + '=' + s.list.map(x => x.name + x.ranks) + (s.pick || '')); } return o; });
+    if (process.env.DUMP) console.log(r.uses.join('\n'), '\n주문', r.spells.join('\n')); assert.deepEqual(r.bad, []);
+    const miss = await PL.page.evaluate(async () => { const ids = [...new Set([...(PF2eData.whole('equipment'))].filter(d => d._gm))], keep = JSON.stringify(state.equip); for (const d of ids) { const l = PF2eEquip.toLegacy(d); state.equip.push({ name: l.name_ko, qty: 1, bulk: 0, _data: l, _type: ['weapon', 'armor', 'shield'].includes(d.type) ? d.type : null }); } recalcAll(); renderEquip(); const c = PFBridge.current(), u = ((c && c.ledger && c.ledger.unresolved) || []).filter(x => /avernus/.test(JSON.stringify(x))); state.equip = JSON.parse(keep); recalcAll(); renderEquip(); return u; }); assert.deepEqual(miss, []);
+  });
+  await test('모험을 꺼도 받은 아이템은 그대로다', async () => {
+    await BK.page.click('.bk input'); await BK.page.click('#bk-save'); await GM.page.waitForSelector('#books-notice', { timeout: 6000 }); await Promise.all([GM.page.waitForNavigation({ timeout: 20000 }), GM.page.click('#books-notice button')]); await ready(GM); await calm([PL, GM]);
+    assert.equal((await picker(GM)).tab, false); await act(GM, () => closeModal()); assert.equal(await GM.page.evaluate(() => state.equip.filter(e => (e._data && e._data.id || '').startsWith('avernus-') && GearUses.tracks(e)).length), 5); assert.ok(charData(P).equip.some(e => e.name === '자리엘의 검'));
+  });
+  await test('화면 오류 없음', async () => assert.deepEqual([PL.errors, GM.errors, BK.errors], [[], [], []]));
+} catch (e) { console.log('멈춤', e.stack.slice(0, 700)); process.exitCode = 1; }
+await finish(bs);

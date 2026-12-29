@@ -1839,19 +1839,14 @@ function toggleEquip(i) {
   }
 }
 
-// 구 누적 버그 복구(v0.319 이전): 갑옷/방패/무기 「변경」이 이전 것을 안 지워 유령 인스턴스가 쌓였다.
-//   이 유령들은 UI 어디에도 안 뜨는데(갑옷/방패=착용분만 표시) 부피만 먹어 과적→시트 봉인을 유발.
-//   ★규칙: UI에 표시되는 것만 남기고 나머지 유령 무기/갑옷/방패 equip을 전부 제거.
-//     - 갑옷/방패 = 착용 중(_equipped)인 것만 표시 → 그것만 유지(착용 없으면 전부 유령).
-//     - 무기 = 무기 탭 카드(state.weapons[]._fromEquip)가 가리키는 것만 표시 → 카드 없는 무기 equip은 유령.
-//     - 룬·일반 장비(포션·보물 등)는 항상 유지. 유령에 붙어있던 룬은 삭제 않고 분리(보존).
-//   반환 = 제거된 유령 수. 멱등(다음 로드부터 0).
+// 구 누적 버그 복구(v0.319 이전): 무기 「변경」이 이전 것을 안 지워, 어디에도 안 보이면서 부피만 먹는 무기가 쌓였다.
+//   무기 탭 카드(state.weapons[]._fromEquip)가 가리키지 않는 무기만 지운다. 붙어 있던 룬은 떼어서 남긴다.
+//   갑옷과 방패는 지우지 않는다: 착용하지 않은 것도 방어 탭의 여벌로 보인다(예전에는 여기서 지워 여벌이 사라졌다).
+//   반환 = 지운 수. 멱등(다음 로드부터 0).
 function _purgeGhostGear() {
   const keep = new Set();
-  const ai = _wornArmorEquipIdx();  if (ai >= 0) keep.add(ai);
-  const si = _wornShieldEquipIdx(); if (si >= 0) keep.add(si);
   state.weapons.forEach(w => { if (w && w._fromEquip != null) keep.add(w._fromEquip); });
-  const _isGear = e => e && (e._type === 'weapon' || e._type === 'armor' || e._type === 'shield');
+  const _isGear = e => e && e._type === 'weapon';
   if (!state.equip.some((e, i) => _isGear(e) && !keep.has(i))) return 0;
   const oldToNew = {}; const survivors = []; let removed = 0;
   state.equip.forEach((e, i) => {
