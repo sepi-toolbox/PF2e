@@ -349,6 +349,7 @@ const DesktopSpells = (() => {
     }
     let tradition = trad, rank = 0, onlyBook = false, dirty = false;
     let selected = ref && getSpell(spellSlug(ref));
+    const current = selected || null, closed = current && _closedNote('spells',current.id);   // 이 칸에 골라 둔 주문
     const overlay = el('modal-overlay'), list = el('modal-options');
     const narrow = _isNarrowLayout();
     const detail = narrow ? node('div','ps-preview') : el('modal-detail');
@@ -421,10 +422,14 @@ const DesktopSpells = (() => {
         hits.push(s);
       }
       // 고를 수 없는 주문(전통이 다르거나 이미 배운 것)은 아래에 따로 묶는다. 정렬은 저마다 묶음 안에서만 바뀐다.
-      const sorted = PickerTools.run(hits), can = s => allowed(s) && !known.has(s.id), no = sorted.filter(s => !can(s));
+      const sorted = PickerTools.run(hits), can = s => allowed(s) && !known.has(s.id);
       const head = text => fragment.append(node('div','opt-section-header',text));
-      if (no.length && no.length < sorted.length) head('고를 수 있는 주문');
-      for (const s of [...sorted.filter(can),...no]) {
+      // 골라 둔 주문은 맨 위. 목록에 없는 자료면 필터와 상관없이 보인다.
+      const pin = current && (closed ? PickerTools.match(current,search.value) : sorted.some(s=>s.id===current.id)) ? current : null;
+      const rest = sorted.filter(s => s.id !== pin?.id), no = rest.filter(s => !can(s)), yes = rest.filter(can);
+      if (pin) head(closed || _PIN_NOW);
+      for (const s of [...(pin ? [pin] : []),...yes,...no]) {
+        if (s === yes[0] && (pin || no.length)) head('고를 수 있는 주문');
         if (s === no[0]) head('고를 수 없는 주문');
         const line = node('div','ps-choice');
         line.dataset.id = s.id;
@@ -465,7 +470,6 @@ const DesktopSpells = (() => {
     listRows();
     preview(selected);
     list.scrollTop = 0;
-    list.querySelector('.selected')?.scrollIntoView({block:'nearest'});
     if (!narrow) search.focus();
   }
 
