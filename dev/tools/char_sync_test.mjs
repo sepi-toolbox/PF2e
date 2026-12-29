@@ -466,10 +466,10 @@ await test('셋이 무작위로 마구 고쳐도 끝나면 모두 같다(지연�
 
 await test('세는 값은 증감으로 합쳐진다: 셋이 마구 고쳐도 합이 정확(지연·끊김·누락·응답 유실)', async () => {
   const ops = { counter: p => /^(hp\.cur|equip\.\*\.qty)$/.test(p) };
-  for (let round = 0; round < 6; round++) {
+  for (let round = +process.env.FROM || 0, end = round + (+process.env.ROUNDS || 12); round < end; round++) {
     const srv = new Server(), h = hero(); h.hp.cur = '1000'; seed(srv, h);
     let n = 77 + round * 13, hp = 1000, qty = 3; const rnd = k => { n = (n * 1103515245 + 12345) & 0x7fffffff; return (n >> 8) % k; };
-    const S = ['GM', 'P1', 'P2'].map((w, i) => screen(srv, w, { latency: () => rnd(50 + 40 * i), ops }));
+    const S = ['GM', 'P1', 'P2'].map((w, i) => screen(srv, w, { latency: () => rnd(50 + 40 * i), ops, cfg: round % 2 ? { txTimeoutMs: 150 } : {} }));
     for (const s of S) await s.open(P);
     for (let i = 0; i < 50; i++) {
       const s = S[rnd(3)], k = rnd(6), by = rnd(9) - 4;

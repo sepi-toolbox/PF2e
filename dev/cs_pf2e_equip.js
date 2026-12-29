@@ -116,6 +116,19 @@
   function _weaponDamageStr(s) { const d = s.damage; if (!d) return ''; const t = DMG_LETTER[d.damageType] || damageTypeKo(d.damageType); return `${d.dice || 1}${d.die || ''} ${t}`.trim(); }
 
   // doc(FVTT) → 레거시 항목. type별 분기.
+  // 방패 강화 룬: 등급마다 늘어나는 경도와 HP, 그리고 그 등급으로 오를 수 있는 한계
+  const REINFORCE = [null, [3, 8, 44, 64], [3, 10, 52, 80], [3, 13, 64, 104], [5, 15, 80, 120], [5, 17, 84, 136], [7, 20, 108, 160]];
+  function _reinforced(s, n) {
+    const hardness = s.hardness || 0, hp = (s.hp && s.hp.max) || 0, r = REINFORCE[n];
+    return r ? { hardness: Math.max(hardness, Math.min(hardness + r[0], r[1])), hp: Math.max(hp, Math.min(hp + r[2], r[3])) } : { hardness, hp };
+  }
+  // 새긴 룬까지 셈한 방패의 경도와 HP
+  function shieldStats(item, runes) {
+    if (!item) return null;
+    const doc = PF2eData.ref('equipment', item.id) || PF2eData.closed('equipment', item.id), s = doc && doc.type === 'shield' ? doc.system : { hardness: item.hardness, hp: { max: item.hp } };
+    const REIN = ['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme'], cut = (runes || []).map(r => /^reinforcing-rune-(\w+)$/.exec((r._data && r._data.id) || '')).filter(Boolean).map(m => REIN.indexOf(m[1]) + 1);
+    return _reinforced(s, Math.max((s.runes && s.runes.reinforcing) || 0, ...cut));
+  }
   function toLegacy(doc) {
     if (!doc) return null;
     const s = doc.system || {};
@@ -126,7 +139,8 @@
       case 'armor':
         return Object.assign(base, { ac_bonus: s.acBonus || 0, dex_cap: s.dexCap != null ? s.dexCap : null, check_penalty: s.checkPenalty || 0, speed_penalty: s.speedPenalty || 0, strength: s.strength || 0, category: ACAT_LEGACY[s.category] || s.category || '', catSlug: s.category || '', group: (_loadLang().armorGroup || {})[s.group] || s.group || '', traits: _traitsKo(s) });
       case 'shield':
-        return Object.assign(base, { ac_bonus: s.acBonus || 0, hardness: s.hardness || 0, hp: (s.hp && s.hp.max) || 0, bt: Math.floor(((s.hp && s.hp.max) || 0) / 2), speed_penalty: s.speedPenalty || 0, traits: _traitsKo(s) });
+        { const v = _reinforced(s, (s.runes && s.runes.reinforcing) || 0);
+        return Object.assign(base, { ac_bonus: s.acBonus || 0, hardness: v.hardness, hp: v.hp, bt: Math.floor(v.hp / 2), speed_penalty: s.speedPenalty || 0, traits: _traitsKo(s) }); }
       default: // equipment/consumable/treasure/backpack/ammo/kit → 인벤토리 장비
         return Object.assign(base, { invCat: doc.type === 'consumable' ? 'consumable' : (doc.type === 'ammo' ? 'ammo' : 'gear'), traits: _traitsKo(s), _desc: PF.descKo(doc) || '', _ptype: doc.type });
     }
@@ -175,7 +189,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

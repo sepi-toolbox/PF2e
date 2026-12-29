@@ -40,7 +40,7 @@ try {
     await calm([PL, GM]);
     const r = await PL.page.evaluate(() => { const o = {}; state.equip.forEach((e, i) => { const id = e._data && e._data.id || ''; if (!id.startsWith('avernus-')) return; const w = state.weapons.find(w => w._fromEquip === i), k = w && PFBridge.strikeFor(w); o[id.slice(8)] = { name: e.name, uses: GearUses.tracks(e).map(t => t.label + t.max), hit: k && k.mod, dmg: k && JSON.stringify(k.damage || k.dmg || k.formula || '').slice(0, 160), hard: e._data.hardness, hp: e._data.hp }; }); return o; });
     console.log('   ', JSON.stringify(r)); assert.equal(Object.keys(r).length, 5);
-    assert.deepEqual(r['charm-of-restoration'].uses, ['힘6']); assert.equal(r['hand-of-vecna'].uses.length, 4); assert.equal(r['sword-of-zariel'].hit - r['hellfire-warhammer'].hit, 2); assert.equal(r['shield-of-the-hidden-lord'].hard, 8); assert.equal(r['shield-of-the-hidden-lord'].hp, 84);
+    assert.deepEqual(r['charm-of-restoration'].uses, ['힘6']); assert.equal(r['hand-of-vecna'].uses.length, 4); assert.equal(r['sword-of-zariel'].hit - r['hellfire-warhammer'].hit, 0); assert.equal(r['shield-of-the-hidden-lord'].hard, 5); assert.equal(r['shield-of-the-hidden-lord'].hp, 20);
     await PL.page.evaluate(() => switchTab('weapons')); await sleep(300); await PL.page.evaluate(() => { const c = [...document.querySelectorAll('.weapon-card')].find(c => /자리엘/.test(c.textContent)); if (c) c.scrollIntoView({ block: 'center' }); }); await sleep(200); await shot(PL, '4받은무기');
   });
   await test('받은 아이템의 횟수를 플레이어가 쓰면 마스터에게도 보인다', async () => {

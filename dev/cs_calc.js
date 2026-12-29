@@ -823,6 +823,20 @@ function _runeNameEn(ne) {
   const m = ne.match(/^(.*?)(\s*\([^)]*\))\s*$/);
   return m ? (m[1] + ' Rune' + m[2]) : (ne + ' Rune');
 }
+const _runeFields = rune => ({
+  category: 'rune', attachTo: rune.attach, runeType: rune.runeType, runeValue: rune.value,
+  runeDamage: rune.damage || null, runePersistent: rune.persistent || null,
+  runeResist: rune.resistance || null, runeNote: rune.note || '',
+});
+// 효과표에 룬 행이 없어도 새기는 물건이면 속성 룬이다(다른 책을 열었을 때)
+function _etchedRune(slug) {
+  const u = PF2eData.ref('equipment', slug)?.system?.usage?.value || '';
+  return u.startsWith('etched-onto') ? { attach: /shield/.test(u) ? 'shield' : /armor/.test(u) ? 'armor' : 'weapon', runeType: 'property' } : null;
+}
+// 모험 아이템 가운데 룬(자료의 _rune). 마스터에게만 나온다
+function gmRuneCatalog() {
+  return PF2eEquip.gmList().map(c => PF2eData.ref('equipment', c.slug)).filter(d => d && d._rune).map(d => ({ ...PF2eEquip.toLegacy(d), ..._runeFields(d._rune) }));
+}
 function getRuneCatalog() {
   if (_runeCatalogCache) return _runeCatalogCache;
   // 준비 판정: PF2eEquip엔 ready()가 없음(legacy 제거 시 삭제됨) — 장비 데이터 로드 여부는
@@ -834,13 +848,9 @@ function getRuneCatalog() {
   const out = [];
   for (const it of src) {
     const slug = it.id || it.slug; if (!slug) continue;
-    const rune = getEffectRows(slug).find(r => r && r.type === 'rune');
+    const rune = getEffectRows(slug).find(r => r && r.type === 'rune') || _etchedRune(slug);
     if (!rune) continue;
-    const base = {
-      category: 'rune', attachTo: rune.attach, runeType: rune.runeType, runeValue: rune.value,
-      runeDamage: rune.damage || null, runePersistent: rune.persistent || null,
-      runeResist: rune.resistance || null, runeNote: rune.note || '',
-    };
+    const base = _runeFields(rune);
     // 에너지 선택형 저항 룬 = 효과행 energyChoice 데이터 필드로 속성별 개별 슬러그 파생
     // (예: energy-resistant → energy-resistant-fire/cold/acid/electricity). 하드코딩 아님.
     if (Array.isArray(rune.energyChoice) && rune.energyChoice.length && rune.resistance) {

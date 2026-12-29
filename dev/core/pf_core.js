@@ -953,6 +953,9 @@
         sys: { category: rule.category || 'unarmed', group: rule.group || 'brawling', baseItem: rule.baseType || null, damage: { dice: dm.dice || 1, die: dm.die || 'd4', damageType: dm.damageType || 'bludgeoning', modifier: dm.modifier || 0 }, traits: { value: (rule.traits || []).slice(), otherTags: (rule.otherTags || []).slice() }, range: rule.range && rule.range.increment ? rule.range.increment : (num(rule.range) ? rule.range : null), runes: { potency: 0, striking: 0 }, bonus: { value: 0 }, level: { value: 0 } } });
       A.ledger.applied++;
     }
+    // 핸드랩에 새긴 룬은 모든 비무장 공격에 붙는다
+    const wraps = A.items.filter(i => i.type === 'weapon' && ((i.sys.traits && i.sys.traits.otherTags) || []).includes('handwraps-of-mighty-blows') && i.carry === 'held' && !i.broken && i.sys.runes).sort((a, b) => (b.sys.runes.potency || 0) - (a.sys.runes.potency || 0) || (b.sys.runes.striking || 0) - (a.sys.runes.striking || 0))[0];
+    if (wraps) for (const x of list) if (x.sys.category === 'unarmed') { x.sys.runes = Object.assign({}, x.sys.runes, { potency: wraps.sys.runes.potency || 0, striking: wraps.sys.runes.striking || 0 }); x.wraps = wraps.invIndex; }
     for (const i of A.items) if (i.type === 'weapon') list.push(i);
     A.items.push(...list.filter(x => x.type === 'strike'));   // ItemAlteration 이 닿게
     alterItems(A);
@@ -999,7 +1002,7 @@
         extraDice.push({ n, die: r.dieSize ? inject(r.dieSize, C) : die, type: r.damageType ? inject(r.damageType, C) : null, category: r.category || null, critical: r.critical == null ? null : r.critical, source: e.inst.slug });
       }
       R.strikes.push({ slug: w.slug, id: w.id, name: w.doc.name_ko || w.doc.name, item: w.type === 'weapon' ? w.slug : (w.builtin ? w.slug : w.slug), ability: ab, rank, mod: at.total, mods: at.mods,
-        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice, condDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: (w.carry === 'held' || w.type === 'strike') && !w.broken, ranged, inv: w.invIndex != null ? w.invIndex : null, broken: !!w.broken, builtin: !!w.builtin, fromRule: w.fromRule || null, category: s.category || null, group: s.group || null });
+        damage: { dice, die, type: s.damage ? s.damage.damageType : null, mods: dm.mods, extraDice, condDice }, dmg: damageFormula(dice, die, s.damage ? s.damage.damageType : '', dm.mods, extraDice), traits: tr.slice(), ready: (w.carry === 'held' || w.type === 'strike') && !w.broken, ranged, inv: w.invIndex != null ? w.invIndex : null, wraps: w.wraps != null ? w.wraps : null, broken: !!w.broken, builtin: !!w.builtin, fromRule: w.fromRule || null, category: s.category || null, group: s.group || null });
     }
   }
   // Foundry 가 내는 식 모양: "1d8 + 4 slashing". 같은 피해 종류·분류끼리 상수를 합치고, 분류가 다른 것(튐 등)은 따로 쓴다.

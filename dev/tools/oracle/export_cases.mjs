@@ -36,10 +36,10 @@ const CASES = [
   // 가져오기(Foundry → 앱) 시험용: 룬·방패·동전·언어·지식·가방 / 준비한 주문 / 아는 주문과 대표 주문
   { name: 'P-fighter-gear', id: 'fighter-10', swap: {}, picks: {}, run: `
       const it = (slug, q) => { const d = PF2eEquip.getEquipLegacy(slug); return { name: d.name_ko || d.name, qty: q || 1, bulk: typeof d.bulk === 'number' ? d.bulk : 0, _type: null, _data: d }; };
-      const rune = id => { modalSelected = getRuneCatalog().find(x => x.id === id); _equipGiveMode = null; equipBrowseGive(); return state.equip.length - 1; };
+      const rune = id => getRuneCatalog().find(x => x.id === id);
       renderWeapons();
-      ['weapon-potency-1', 'striking', 'flaming'].forEach(id => attachRune(rune(id), state.equip.findIndex(e => e._type === 'weapon')));
-      ['armor-potency-1', 'resilient'].forEach(id => attachRune(rune(id), state.equip.findIndex(e => e._type === 'armor' && e._equipped)));
+      ['weapon-potency-1', 'striking', 'flaming'].forEach(id => engraveRune(state.equip.findIndex(e => e._type === 'weapon'), rune(id)));
+      ['armor-potency-1', 'resilient'].forEach(id => engraveRune(state.equip.findIndex(e => e._type === 'armor' && e._equipped), rune(id)));
       state.equip.push(it('backpack'), it('healing-potion-minor', 3), it('rope'));
       state.containers = [{ name: it('backpack').name, items: [it('torch', 2), it('rations')], ignoreBulk: false }];
       state.languages = ['common', 'dwarven', 'draconic'];

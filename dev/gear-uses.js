@@ -225,6 +225,7 @@ const GearUses = (() => {
       for (const i of mine) row(state.equip[i],state.equip[i].name,i);
       if (!traitsOf(docOf(e)).includes('bomb')) rows.push(line(PFUI.icon('plus'),'룬 추가','',`GearUses.rune('${ref}')`,' add'));
     }
+    if (ref[0] === 'c') for (const r of [...(e._runes || [])].sort((a,b) => runeOrder(a._runeData) - runeOrder(b._runeData))) rows.push(line(iconImg('equipment',r),r.name,r._data?.level > 0 ? r._data.level + '레벨' : ''));   // 가방 안에서는 보기만
     const s = spells(e);
     if (s) {
       for (const x of s.list) {

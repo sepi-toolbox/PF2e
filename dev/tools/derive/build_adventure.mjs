@@ -2,7 +2,7 @@
 //   사용(dev 폴더에서): node tools/derive/build_adventure.mjs <이름> <모험 모듈의 자료.json>   예) avernus …/adv6.json
 //   그 뒤 node tools/derive/build_books.mjs (공개할 책의 '모험' 목록), node tools/adventure_test.mjs
 //   새 모험: tools/derive/adventures/<이름>.json 을 만든다. title = 책 원제(자료를 묶는 이름), ko = 보이는 이름,
-//   items = { 모듈의 아이템 번호: { en, img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번 } }
+//   items = { 모듈의 아이템 번호: { en, img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과 } }
 //   저장소가 공개라 모듈 삽화(ddb-images, modules/)와 모험 본문은 넣지 않는다. 아이템 자료만.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const [name, src] = process.argv.slice(2), OUT = 'data/store/adventure_items.json';
@@ -25,10 +25,9 @@ for (const it of adv.items) {
   if (!fs.existsSync(file)) { if (/^icons\//.test(img) && fs.existsSync(path.join(APP, img))) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.copyFileSync(path.join(APP, img), file); } else bad.push('그림 없음 ' + it.name + ' ' + img); }
   if (/@UUID|부록|undefined/.test(desc)) bad.push('남은 링크 ' + it.name + ' ' + (desc.match(/.{0,30}(@UUID|부록|undefined).{0,60}/) || [])[0]);
   Object.assign(s, { slug: name + '-' + slug(c.en), description: { value: desc }, publication: { title: conf.title, remaster: true, license: 'OGL' } });
-  const rein = it.type === 'shield' && s.runes && s.runes.reinforcing;                              // 방패 강화 룬: 시트는 합친 값을 읽는다
-  if (rein) { const [h, hp, hm, pm] = [[3, 44, 8, 64], [3, 52, 10, 80], [3, 64, 13, 104], [5, 80, 15, 120], [5, 84, 17, 136], [7, 108, 20, 160]][rein - 1]; s.hardness = Math.max(s.hardness, Math.min(s.hardness + h, hm)); s.hp.max = s.hp.value = Math.max(s.hp.max, Math.min(s.hp.max + hp, pm)); }
+  if (Object.entries(s.runes || {}).some(([k, v]) => k !== 'property' && v)) bad.push('기본 룬이 새겨져 있음 ' + it.name);   // 모험 아이템에는 속성 룬만 둔다
   for (const k of ['_migration', 'equipped', 'containerId', 'quantity', 'identification', 'subitems']) delete s[k];
-  docs.push({ _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
+  docs.push({ _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
 }
 const seen = new Set(PF.whole('equipment').filter(d => !d._gm).map(d => d.system.slug));
 for (const d of docs) { if (seen.has(d.system.slug)) bad.push('이름 겹침 ' + d.system.slug); seen.add(d.system.slug); }

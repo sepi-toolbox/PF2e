@@ -143,7 +143,8 @@ const DesktopGear = (() => {
   // 분류는 장비 문서의 타입과 특성을 기준으로 한다. 룬은 부착 가능한 카탈로그를 우선한다.
   function buildCatalog() {
     const runes = getRuneCatalog();
-    const runeIds = new Set(runes.map(r=>r.id));
+    const gmRunes = gmRuneCatalog();
+    const runeIds = new Set([...runes,...gmRunes].map(r=>r.id));
     const entries = [];
     const adventure = new Set(PF2eEquip.gmList());
     for (const item of [...PF2eEquip.list(),...adventure]) {
@@ -162,7 +163,7 @@ const DesktopGear = (() => {
       else if (traits.some(t=>t.startsWith('attached'))) kind = 'attachment';
       entries.push({item,adv,group,kind});
     }
-    for (const r of runes) entries.push({item:r,group:'magic',kind:'rune'});
+    for (const r of [...runes,...gmRunes]) entries.push({item:r,adv:gmRunes.includes(r),group:'magic',kind:'rune'});
     const staff = entries.find(e=>e.item.slug === 'staff');   // 담을 주문을 직접 고르는 지팡이
     if (staff) entries.push({...staff,item:{...staff.item,slug:GearUses.BLANK,name_ko:'빈 지팡이',name_en:'Staff (Blank)',price:'—',traits:['magical','staff',...staff.item.traits]}});
     const collator = new Intl.Collator('ko',{numeric:true});

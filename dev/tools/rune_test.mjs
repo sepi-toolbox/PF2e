@@ -46,13 +46,19 @@ const go = async width => { const { p } = await openPage(b), errs = [], mobile =
   }
   assert.ok(await ev(() => /여벌 갑옷과 방패/.test(document.getElementById('spare-defense').innerText))); await ev(() => document.getElementById('spare-defense').scrollIntoView({ block: 'end' })); await shot('여벌');
   // 방패
-  await press('#shield-card', '룬 추가'); assert.ok((await ids()).every(i => /shield|reinforcing/.test(i))); await pick('reinforcing-rune-minor'); await ok(); assert.equal((await rows('#shield-card')).length, 2);
+  await press('#shield-card', '룬 추가'); assert.ok((await ids()).every(i => /shield|reinforcing/.test(i))); const sh = () => ev(() => ['hard', 'hp', 'hp-cur'].map(k => +document.getElementById('shield-' + k).value)); assert.deepEqual(await sh(), [5, 20, 20]); await pick('reinforcing-rune-minor'); await ok(); assert.equal((await rows('#shield-card')).length, 2);
+  assert.deepEqual(await sh(), [8, 64, 64], '강화 룬이 경도와 HP에 들어간다'); assert.match(await ev(() => document.getElementById('shield-card').innerText.replace(/\s+/g, ' ')), /경도 8 HP 64 \(BT 32\)/);
+  await ev(() => { document.getElementById('shield-hp-cur').value = 50; }); await press('#shield-card', '방패 강화'); await drop(); assert.deepEqual(await sh(), [5, 20, 20], '빼면 처음으로');
   // 수치만 있는 옛 갑옷: 줄로 보이고, 눌러서 바꾸거나 뺄 수 있다
   await ev(() => { state.equip = state.equip.filter(e => !(e._isRune && state.equip[e._attachedTo]?._equipped && state.equip[e._attachedTo]._type === 'armor')); state.armorPotency = 1; state.armorResilient = 1; renderArmorCard(); });
   assert.equal((await rows(A)).length, 3); await press(A, '위력'); await drop(); assert.equal(await ev(() => state.armorPotency), 0); assert.equal(await ev(() => state.armorResilient), 1); r = await rows(A); assert.equal(r.length, 2, r);
   // 무기를 지우면 룬도 없어지고 다른 물건의 룬은 그대로
   await ev(() => removeWeapon(0)); const left = await ev(() => state.equip.filter(e => e._isRune).map(e => [e.name, state.equip[e._attachedTo]?._type])); assert.ok(left.length && left.every(x => ['armor', 'shield'].includes(x[1])), JSON.stringify(left)); assert.ok(!left.some(x => /무기/.test(x[0])));
   await ev(() => switchTab('equip')); assert.ok(!/룬/.test(await ev(() => document.getElementById('equip-list').innerText)), '소지품에 룬이 보임');
+  // 핸드랩의 룬은 비무장 공격에 붙는다
+  const nat = () => ev(() => { recalcAll(); const w = _naturalStrikeObj(PFBridge.naturalStrikes()[0].slug); return [PFBridge.strikeFor(w).mod, calcWeaponDamage(w).str]; }), f0 = await nat();
+  await ev(() => { modalSelected = PF2eEquip.toLegacy(PF2eData.ref('equipment', 'handwraps-of-mighty-blows')); equipBrowseGive(); const i = state.equip.findIndex(e => e._data?.id === 'handwraps-of-mighty-blows'); ['weapon-potency-2', 'striking', 'flaming'].forEach(id => engraveRune(state.equip.findIndex(e => e._data?.id === 'handwraps-of-mighty-blows'), getRuneCatalog().find(r => r.id === id))); });
+  const f1 = await nat(); assert.equal(f1[0], f0[0] + 2); assert.match(f1[1], /^2d4.*1d6 화염/); await ev(() => { removeWeapon(state.weapons.findIndex(w => w._dbData?.id === 'handwraps-of-mighty-blows')); }); assert.deepEqual(await nat(), f0);
   // 룬 창을 쓴 뒤에도 장비 추가 창은 그대로
   await ev(() => openEquipBrowse()); await wait(200); assert.ok((await ids()).length > 500); assert.ok(await ev(() => !!document.querySelector('#gear-cat-tabs [data-cat=magic]'))); await ev(() => closeModal());
   assert.deepEqual(errs, []); console.log(width, '룬 추가, 바꾸기, 빼기 통과'); await p.close(); };

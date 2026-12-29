@@ -100,7 +100,11 @@
       const s = it.sys, qty = s.quantity == null ? 1 : int(s.quantity);
       if (it.type === 'treasure' && (COINS[it.slug] || s.category === 'coin') && COINS[it.slug]) { money[COINS[it.slug]] += qty; return; }
       const eq = s.equipped || {}, r = s.runes || {};
-      gear.push({ id: it.id, type: it.type, slug: it.slug, base: s.baseItem || null, name: it.name, qty,
+      const sp = s.spell && s.spell.system ? s.spell : null, loc = (sp && sp.system.location) || {}, mine = it.flags['sepi-pathforge-importer'] || {}, u = s.uses || s.frequency || {};
+      gear.push({ id: it.id, type: it.type, staffText: it.type === 'weapon' && (it.slug === 'staff' || s.baseItem === 'staff') ? String((s.description && s.description.value) || '') : '',
+        // 담긴 주문: 두루마리와 완드는 Foundry 가 물건에 넣어 둔 주문, 직접 담은 지팡이는 임포터가 남긴 표식이나 설명의 목록
+        spells: sp ? [{ slug: slugOf(sp), name: sp.name, rank: int(loc.heightenedLevel) || int(sp.system.level && sp.system.level.value) || 1 }] : vals(mine.spells),
+        used: int(u.max) > 0 && u.value != null ? Math.max(0, int(u.max) - int(u.value)) : 0, slug: it.slug, base: s.baseItem || null, name: it.name, qty,
         container: (s.containerId && ids.has(s.containerId)) ? s.containerId : null,
         worn: it.type === 'armor' ? (eq.inSlot === true || (eq.carryType === 'worn' && eq.inSlot !== false)) : false,
         held: eq.carryType === 'held' || int(eq.handsHeld) > 0, invested: eq.invested === true,
@@ -325,51 +329,86 @@
 
   // 소지품
   function setGear(spec, rep, miss) {
-    const find = (g) => { let d = null; try { d = PF2eEquip.getEquipLegacy(g.slug) || (g.base ? PF2eEquip.getEquipLegacy(g.base) : null); } catch (e) {} return d; };
-    const give = (d, mode) => { const before = state.equip.length; modalSelected = d; _equipGiveMode = mode || null; equipBrowseGive(); return state.equip.length > before ? state.equip.length - 1 : state.equip.findIndex(e => e && e._data === d); };
+    const legacy = (k) => { try { return (k && PF2eEquip.getEquipLegacy(k)) || null; } catch (e) { return null; } };
+    // 모험 아이템은 이름으로 찾는다. Foundry 에서는 바탕 무기의 식별값(longsword)을 달고 있다
+    const gm = new Map(PF2eData.whole('equipment').filter(d => d._gm).map(d => [d.name_ko, d]));
+    const SHIELD_ADD = { 'shield-boss': 'boss', 'shield-spikes': 'spikes' };
+    const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
+    const find = (g) => {
+      if (gm.has(g.name)) return PF2eEquip.toLegacy(gm.get(g.name));
+      const d = legacy(g.slug) || legacy(g.base);
+      if (d && d.id === 'staff' && staffSpells(g).length) return GearUses.blankStaff() || d;
+      return cat.find(r => r.id === g.slug) || d;
+    };
+    const quiet = (fn) => { _equipQuiet = true; try { return fn(); } finally { _equipQuiet = false; } };   // 무게 한도와 주문 고르는 창을 건너뛴다
+    const give = (d, mode) => { const before = state.equip.length; modalSelected = d; _equipGiveMode = mode || null; quiet(equipBrowseGive); return state.equip.length > before ? before : state.equip.findIndex(e => e && e._data === d); };
     const typeOf = (d) => d.damage !== undefined ? 'weapon' : d.hardness !== undefined ? 'shield' : d.ac_bonus !== undefined ? 'armor' : null;
     const bulkOf = (d) => typeof d.bulk === 'number' ? d.bulk : (d.bulk === 'L' ? 0.1 : 0);
-    const plain = (d, g) => ({ name: d.name_ko || d.name, qty: g.qty, bulk: bulkOf(d), _type: typeOf(d), _data: d, _invCat: d.invCat || null, _broken: false });
-    const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
-    const rune = (ids) => { for (const id of ids) { const r = cat.find(x => x.id === id); if (r) return r; } return null; };
-    const GRADE = ['', '', '-greater', '-major'];
-    const propIds = (p) => { const k = kebab(p), m = /^(lesser|moderate|greater|major|true)-(.+)$/.exec(k); return m ? [m[2] + '-' + m[1], k] : [k]; };
-    let n = 0, wornArmor = false, heldShield = false, spareArms = 0;
-    const tops = spec.gear.filter(g => !g.container), inside = spec.gear.filter(g => g.container);
+    const plain = (d, g) => d.runeType ? Object.assign(_runeEntry(d), { qty: g.qty }) : ({ name: d.name_ko || d.name, qty: g.qty, bulk: bulkOf(d), _type: typeOf(d), _data: d, _invCat: d.invCat || null, _broken: false });
+    const GRADE = ['', '', '-greater', '-major'], REIN = ['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme'];
+    // 물건에 새긴 룬 → 우리 룬 목록의 항목
+    const runesOf = (g, t) => {
+      const r = g.runes, want = [], kind = t === 'armor' ? 'armor' : 'weapon';
+      if (t === 'shield') { if (r.reinforcing) want.push([x => x.id === 'reinforcing-rune-' + REIN[r.reinforcing - 1], '방패 강화']); }
+      else {
+        if (r.potency) want.push([x => x.id === kind + '-potency-' + r.potency, '위력 +' + r.potency]);
+        if (r.striking && t === 'weapon') want.push([x => x.id === 'striking' + GRADE[r.striking], '강타']);
+        if (r.resilient && t === 'armor') want.push([x => x.id === 'resilient' + GRADE[r.resilient], '탄력']);
+        r.property.forEach(k => want.push([x => x.attachTo === kind && x.runeType === 'property' && PFExport.runeKey(x.id) === k, k]));
+      }
+      return want.map(([hit, label]) => { const x = cat.find(hit); if (!x) miss('룬', g.name + '의 ' + label, 'Pathforge에 없거나 닫힌 책의 룬'); return x; }).filter(Boolean);
+    };
+    // 완성품은 새겨진 룬을 스스로 지니고 있다. 그보다 더 새긴 것만 옮긴다
+    const extraRunes = (d, g, t) => {
+      const doc = PF2eData.ref('equipment', d.id), b = (doc && doc.system && doc.system.runes) || {}, own = vals(b.property).filter(Boolean).map(String), r = g.runes;
+      const more = (k) => r[k] > int(b[k]) ? r[k] : 0;
+      return runesOf({ name: g.name, runes: { potency: more('potency'), striking: more('striking'), resilient: more('resilient'), reinforcing: more('reinforcing'), property: r.property.filter(k => !own.includes(k)) } }, t);
+    };
+    // 직접 만든 지팡이의 설명에서 "N랭크 주문, 주문"을 읽는다
+    function staffSpells(g) {
+      if (g.spells.length || !g.staffText) return g.spells;
+      const out = [];
+      g.staffText.split(/<strong>/i).slice(1).forEach(part => {
+        const h = /^\s*(캔트립|소마법|Cantrips?|(\d+)\s*랭크|(\d+)(?:st|nd|rd|th))/i.exec(part); if (!h) return;
+        const rank = int(h[2] || h[3]);
+        for (const m of part.matchAll(/@UUID\[([^\]]+)\](?:\{([^}]*)\})?/g)) { const doc = byUuid(m[1]); if (doc && /spells-srd/.test(m[1])) out.push({ slug: doc.system && doc.system.slug, name: m[2] || doc.name, rank }); }
+      });
+      return out;
+    }
+    // 담긴 주문과 쓴 횟수
+    const fill = (e, g) => {
+      const list = staffSpells(g), pick = list.length && GearUses.spells(e);
+      if (pick && pick.pick) {
+        const got = [];
+        list.forEach(x => { let sp = null; try { sp = PF2eSpell.getSpellLegacy(x.slug) || PF2eSpell.getSpellLegacy(x.name); } catch (e2) {} if (!sp) { miss('주문', g.name + '에 담긴 ' + x.name, 'Pathforge에 없거나 닫힌 책의 주문'); return; } got.push({ id: sp.id, name: sp.name_ko || sp.name, rank: sp.is_cantrip ? 0 : int(x.rank) || sp.rank }); });
+        if (got.length) e._spells = pick.pick === 'one' ? [Object.assign(got[0], { rank: got[0].rank && pick.rank })] : got;
+      }
+      const t = g.used ? GearUses.tracks(e).filter(x => !x.over && x.key !== 'c' && !x.up) : [];
+      if (t.length === 1) e._used = Object.assign({}, e._used, { [t[0].key]: Math.min(t[0].max, g.used) });
+    };
+    let n = 0, wornArmor = false, heldShield = -1, spareArms = 0;
+    const tops = spec.gear.filter(g => !g.container), inside = spec.gear.filter(g => g.container), adds = [];
 
     tops.forEach(g => {
       const d = find(g);
       if (!d && g.type === 'backpack' && inside.some(x => x.container === g.id)) return;   // 목록에 없는 용기: 아래에서 그 이름의 보관 용기로 만든다
       if (!d) { miss('소지품', g.name + (g.qty > 1 ? ' ×' + g.qty : ''), 'Pathforge에 없는 물건'); return; }
+      if (SHIELD_ADD[g.slug]) { adds.push(g); return; }
       const t = typeOf(d);
       try {
-        if (t === 'armor' && g.worn && !wornArmor) {
-          give(d, 'wear-armor'); wornArmor = true;
-          if (g.runes.potency) state.armorPotency = g.runes.potency;
-          if (g.runes.resilient) state.armorResilient = g.runes.resilient;
-          g.runes.property.forEach(p => miss('룬', g.name + '의 ' + p, '갑옷 속성 룬은 직접 새겨 주세요'));
-        } else if (t === 'shield' && !heldShield) {
-          give(d, 'equip-shield'); heldShield = true;
-          if (g.runes.reinforcing) miss('룬', g.name + '의 강화 룬', '방패 룬은 직접 새겨 주세요');
-        } else {
-          const idx = give(d, null);
-          if (idx >= 0) { state.equip[idx].qty = g.qty; if (g.invested) state.equip[idx]._invested = true; }
-          if (t === 'armor' || t === 'shield') spareArms++;
-          if (t === 'weapon' && idx >= 0 && (g.runes.potency || g.runes.striking || g.runes.property.length)) {
-            try { renderWeapons(); } catch (e) {}
-            const want = [];
-            if (g.runes.potency) want.push([['weapon-potency-' + g.runes.potency], '잠재력 +' + g.runes.potency]);
-            if (g.runes.striking) want.push([['striking' + GRADE[g.runes.striking]], '강타']);
-            g.runes.property.forEach(p => want.push([propIds(p), p]));
-            want.forEach(([ids, label]) => {
-              const r = rune(ids); if (!r) { miss('룬', g.name + '의 ' + label, 'Pathforge에 없는 룬'); return; }
-              engraveRune(idx, r);
-            });
-          }
-        }
+        const worn = t === 'armor' && g.worn && !wornArmor, first = t === 'shield' && heldShield < 0 && (g.held || !tops.some(x => x !== g && x.type === 'shield' && x.held));
+        let idx = give(d, worn ? 'wear-armor' : first ? 'equip-shield' : null);
+        if (worn) { wornArmor = true; idx = state.equip.findIndex(e => e && e._type === 'armor' && e._equipped); }
+        if (first) heldShield = idx = state.equip.findIndex(e => e && e._type === 'shield' && e._equipped);
+        if (idx < 0) { miss('소지품', g.name, '넣지 못함'); return; }
+        const e = state.equip[idx]; e.qty = g.qty; if (g.invested) e._invested = true;
+        if ((t === 'armor' && !worn) || (t === 'shield' && !first)) spareArms++;
+        if (t) { renderWeapons(); extraRunes(d, g, t).forEach(r => engraveRune(idx, r)); }
+        fill(e, g);
         n++;
       } catch (e) { miss('소지품', g.name, '넣는 중 오류: ' + e.message); }
     });
+    adds.forEach(g => { const r = cat.find(x => x.id === g.slug), idx = heldShield >= 0 ? heldShield : state.equip.findIndex(e => e && e._type === 'shield'); if (r && idx >= 0) { engraveRune(idx, r); n++; } else miss('소지품', g.name, '붙일 방패가 없음'); });
     // 가방 안의 물건: 가방마다 보관 용기를 하나 만든다
     const bags = {};
     inside.forEach(g => {
@@ -377,11 +416,13 @@
       if (!d) { miss('소지품', g.name + (g.qty > 1 ? ' ×' + g.qty : ''), 'Pathforge에 없는 물건'); return; }
       const bag = spec.gear.find(x => x.id === g.container), bd = bag ? find(bag) : null;
       const c = bags[g.container] || (bags[g.container] = { name: bd ? (bd.name_ko || bd.name) : ((bag && bag.name) || '가방'), items: [], ignoreBulk: false });
-      c.items.push(plain(d, g)); n++;
+      const e = plain(d, g), t = typeOf(d), rs = t && !d.runeType ? extraRunes(d, g, t) : [];
+      if (rs.length) e._runes = rs.map(_runeEntry);
+      fill(e, g); c.items.push(e); n++;
     });
     if (!state.containers) state.containers = [];
     Object.keys(bags).forEach(k => state.containers.push(bags[k]));
-    if (spareArms) rep.notes.push('입거나 들지 않은 갑옷과 방패 ' + spareArms + '개는 소지품에만 넣었습니다.');
+    if (spareArms) rep.notes.push('입거나 들지 않은 갑옷과 방패 ' + spareArms + '개는 방어 탭에 여벌로 넣었습니다.');
     ['pp', 'gp', 'sp', 'cp'].forEach(c => setv('cur-' + c, spec.money[c] || ''));
     rep.counts.gear = n;
   }

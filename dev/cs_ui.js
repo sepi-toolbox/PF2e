@@ -724,6 +724,7 @@ function calcWeaponHit(w) {
 // 무기에 새긴 속성 룬이 주는 피해: 붙인 룬 + 완성품에 처음부터 새겨진 룬. when = 늘 붙지는 않는 것(치명타, 특정 대상)
 const RUNE_TARGET = { 'giant-killing': '거인', 'giant-killing-greater': '거인', vitalizing: '언데드', 'vitalizing-greater': '언데드' };
 function weaponRuneDamage(w) {
+  if (w && w._coreStrike) { const st = PFBridge.strikeFor(w); return st && st.wraps != null ? weaponRuneDamage({_fromEquip: st.wraps}) : []; }   // 비무장 공격에는 핸드랩의 룬
   const e = w && w._fromEquip != null ? state.equip[w._fromEquip] : null; if (!e) return [];
   const out = [], seen = new Set();
   const add = (slug, name, rd) => {
@@ -1194,8 +1195,9 @@ function weaponOptionsMenu(i, ev) {
 }
 
 
+let _equipQuiet = false;   // 파일에서 불러오는 동안: 소지 한계를 묻지 않고 주문 고르는 창도 열지 않는다
 function addEquip(data) {
-  if (typeof isOverloaded === 'function' && isOverloaded()) {
+  if (!_equipQuiet && typeof isOverloaded === 'function' && isOverloaded()) {
     alert('소지 한계 초과! 더 이상 아이템을 추가할 수 없습니다.\n(최대 부피 = 근력 수정치 + 10)');
     return;
   }
@@ -1295,6 +1297,7 @@ function applyAttachedRunes(equipIdx) {
   }
 
   if (target._type === 'shield') {
+    if (target._equipped) _syncShield(target);
     // 방패 보스/스파이크: 무기카드 피해 반영
     const sw = state.weapons.find(w => w._fromEquip === equipIdx && w._isShield);
     if (sw) {
@@ -1305,6 +1308,15 @@ function applyAttachedRunes(equipIdx) {
       else { sw.dmg = ''; sw.name = target.name; }
     }
   }
+}
+
+// 든 방패의 경도와 HP를 강화 룬까지 셈해 적는다. 성했던 방패는 늘어난 만큼 채워진 채다
+function _syncShield(e) {
+  const v = PF2eEquip.shieldStats(e._data, _getAttachedRunes(state.equip.indexOf(e))), f = id => document.getElementById(id), hp = f('shield-hp'), cur = f('shield-hp-cur');
+  if (!v || !hp) return;
+  const was = parseInt(hp.value) || 0;
+  f('shield-hard').value = v.hardness; hp.value = v.hp;
+  if (cur && was !== v.hp) cur.value = parseInt(cur.value) === was ? v.hp : Math.min(parseInt(cur.value) || 0, v.hp);
 }
 
 // 룬 인덱스 재정렬 (equip splice 시)
@@ -1474,16 +1486,19 @@ function moveToContainer(itemIdx, ci) {
   if (!state.containers || ci < 0 || ci >= state.containers.length) return;
   const item = state.equip[itemIdx];
   if (!item) return;
+  // 새긴 룬은 물건을 따라간다: 가방 안에서는 물건의 _runes 에 둔다
+  _keepNumberRunes(itemIdx);
+  const runes = _getAttachedRunes(itemIdx);
   // 장착 해제 후 이동
   if (item._equipped) { toggleEquip(itemIdx); }
-  // 전체 데이터 그대로 이동
-  state.containers[ci].items.push({...item});
-  state.equip.splice(itemIdx, 1);
-  // 앞쪽 물건을 수납한 뒤에도 무기와 룬이 같은 장비를 가리켜야 한다.
-  state.weapons.forEach(w => { if (w._fromEquip > itemIdx) w._fromEquip--; });
-  _reindexRuneAttachments(itemIdx);
-  renderEquip();
-  renderContainers();
+  const packed = {...item};
+  if (runes.length) packed._runes = runes.map(({_attachedTo, ...r}) => r);
+  state.containers[ci].items.push(packed);
+  state.weapons = state.weapons.filter(w => w._fromEquip !== itemIdx);
+  _dropEquipAt(itemIdx);
+  for (let k = state.equip.length - 1; k >= 0; k--) if (runes.includes(state.equip[k])) _dropEquipAt(k);
+  renderEquip(); renderContainers(); renderWeapons(); renderSpareDefense();
+  recalcAll();
   save();
 }
 
@@ -1491,18 +1506,26 @@ function moveFromContainer(ci, ii, target) {
   if (!state.containers) return;
   const item = state.containers[ci].items[ii];
   if (!item) return;
-  if (target === 'main') {
-    state.equip.push({...item});
-  } else {
+  if (target === 'main') _unpackEquip(item);
+  else {
     const tci = parseInt(target);
     if (tci >= 0 && tci < state.containers.length) {
       state.containers[tci].items.push({...item});
     }
   }
   state.containers[ci].items.splice(ii, 1);
-  renderEquip();
-  renderContainers();
+  renderEquip(); renderContainers(); renderSpareDefense();
+  recalcAll();
   save();
+}
+// 가방에서 꺼낸 물건을 소지품에 넣고, 따라온 룬을 다시 새긴다
+function _unpackEquip({_runes, ...item}) {
+  const idx = state.equip.push(item) - 1;
+  (_runes || []).forEach(r => state.equip.push({...r, _attachedTo: idx}));
+  renderWeapons();
+  applyAttachedRunes(idx);
+  renderWeapons();
+  return idx;
 }
 
 function changeQty(i, delta) {
@@ -3542,7 +3565,7 @@ function equipBrowseGive() {
   recalcAll();
   save();
   closeModal();
-  if (state.equip.length > before) GearUses.received(state.equip.at(-1));
+  if (!_equipQuiet && state.equip.length > before) GearUses.received(state.equip.at(-1));
 }
 
 function equipBrowseBuy() {

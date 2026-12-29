@@ -37,7 +37,7 @@ const T = R.text, is = (k, str, total, detail) => { assert.equal(T[k][0], str); 
 is('smoking-sword', '1d8 참격 +1 화염', 2, '참격 1, 화염 1');
 is('stoked', '1d8 참격 + 1d6 화염', 2, '참격 1, 화염 1');
 is('searing-blade', '3d8 참격 + 1d6 화염', 4, '참격 3, 화염 1');
-is('avernus-hellfire-warhammer', '2d8 타격 + 1d6 화염', 3, '타격 2, 화염 1');
+is('avernus-hellfire-warhammer', '1d8 타격 + 1d6 화염', 2, '타격 1, 화염 1');
 is('lifes-last-breath', '3d8 참격 + 1d4 영혼 + 1d6 지속 출혈', 4, '참격 3, 영혼 1. 턴 끝에 1d6 지속 출혈');
 assert.equal(R.frost, '1d8 참격 + 1d6 냉기');
 assert.equal(R.giant[0], '1d8 참격'); assert.equal(R.giant[1][0].when, '언데드에게');
