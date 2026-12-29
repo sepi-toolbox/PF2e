@@ -26,7 +26,6 @@ try {
       await p.waitForSelector('.gear-search-reset',{visible:true,timeout:10000});
       assert.ok(failed>=2);
       assert.equal(await p.evaluate(()=>_equipDataReady),false);
-      await p.tap('.gear-filter');
       await p.type('#modal-search','강철');
       available=true;
       await p.tap('.gear-search-reset');

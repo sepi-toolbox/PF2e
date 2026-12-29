@@ -23,7 +23,6 @@ try {
     const row=slug=>'#modal-options [data-gear="'+slug+'"]';
     for(const [q,slug,type] of [['롱소드','longsword','weapon'],['비늘갑옷','scale-mail','armor'],['강철 방패','steel-shield','shield'],['밧줄','rope',null]]){
       await act(mobile?'#mobile-equip-add button':'#gear-tools button');
-      if(mobile)await act('.gear-filter');
       await search(q);
       assert.ok(await p.$(row(slug)),width+' 장비 탭에서 '+q+' 누락');
       if(process.env.SHOTS){
@@ -59,7 +58,6 @@ try {
     // 방어 탭에서 새 갑옷으로 바꿔도 앞서 획득한 여벌을 잃지 않는다.
     await act('#right-tabs [data-tab=defense]');
     await act('#armor-card [onclick="openArmorBrowse()"]');
-    if(mobile)await act('.gear-filter');
     await search('leather armor');
     await act('#modal-options .opt-row');
     await act(mobile?'.gear-action':'#modal-detail .btn-give');
@@ -69,7 +67,6 @@ try {
       for(const [type,q,slug] of [['shield','강철 방패','steel-shield'],['weapon','롱소드','longsword']]){
         if(type==='weapon')await act('#right-tabs [data-tab=weapons]');
         await act(type==='weapon'?'[onclick="openWeaponBrowse()"]':'[onclick="openShieldBrowse()"]');
-        await act('.gear-filter');
         await search(q);
         await act(row(slug));
         await act('[data-cat=magic]');
@@ -87,7 +84,7 @@ try {
         if(type==='shield')assert.ok(await p.evaluate(()=>state.equip.at(-1)._equipped));
         assert.equal(await p.evaluate(()=>getCurrencyTotalCp()),money-(type==='weapon'?100:0));
         await act(type==='weapon'?'[onclick="openWeaponBrowse()"]':'[onclick="openShieldBrowse()"]');
-        await act('#gear-cat-tabs button:nth-child(4)');
+        await act('#gear-cat-tabs button:nth-child(3)');
         await visible('#ce-name');
         await p.type('#ce-name','Test-'+type);
         await act('#custom-create-overlay [onclick="_addCustomEquip()"]');

@@ -124,6 +124,7 @@ window.PF2eBooksSession = function(sid){
 <script src="prereqs_db.js?v=1.0"></script>
 <script src="changelog.js?v=1.0"></script>
 <script src="pf-ui.js?v=1.0"></script>
+<script src="picker-tools.js?v=1.0"></script>
 <script src="gear-shell.js?v=1.0"></script>
 <script>
 // Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
@@ -2062,6 +2063,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 <link rel="stylesheet" href="pf-ui.css?v=1.0">
 <link rel="stylesheet" href="sheet-components.css?v=1.0">
 <link rel="stylesheet" href="desktop-spells.css?v=1.0">
+<link rel="stylesheet" href="picker-tools.css?v=1.0">
 <link rel="stylesheet" href="desktop-sheet.css?v=1.0">
 <link rel="stylesheet" href="desktop-pets.css?v=1.0">
 <link rel="stylesheet" href="mobile-panels.css?v=1.0" media="screen and (max-width:900px)">
@@ -2829,6 +2831,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div class="modal-list-header">
           <input class="modal-search" id="modal-search" placeholder="검색..." oninput="filterOptions()">
           <div class="modal-filters" id="modal-filterbar"></div>
+          <div id="picker-tools" hidden></div>
         </div>
         <div class="modal-list-items" id="modal-options"></div>
       </div>

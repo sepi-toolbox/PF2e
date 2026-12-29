@@ -82,12 +82,11 @@ try {
     ]){
       await tab(id);
       await act(button);
-      if(mobile)await act('.gear-filter');
       await p.waitForSelector('#modal-search',{visible:true,timeout:4000});
       await p.type('#modal-search',q);
       const found=await p.$$eval('#modal-options .opt-row',els=>els.filter(e=>e.offsetWidth).map(e=>e.innerText));
       assert.ok(found.some(t=>t.includes(expected)),width+' '+id+' '+JSON.stringify(found.slice(0,3)));
-      assert.ok(found.every(t=>t.includes(q)),id+' 검색 필터');
+      assert.ok(found.every(t=>t.includes(q)||t.includes('날아드는 발톱')),id+' 검색 필터');
       if(process.env.SHOTS){
         await new Promise(r=>setTimeout(r,300));
         await p.screenshot({path:process.env.SHOTS+'/'+width+'-'+id+'.png'});

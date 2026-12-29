@@ -50,8 +50,8 @@
 #container-list .spell-rank-header span {color:inherit!important}
 #container-list .spell-rank-section,#equip-inv-content-formula {margin:6px 0 0;border:0;border-radius:0}
 #equip-list .equip-cat-section {display:contents}
-#equip-list .equip-card {padding:7px 4px;gap:5px;margin:0;background:var(--paper);border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
-#equip-list .equip-card-name {white-space:normal;overflow-wrap:anywhere}
+:is(#equip-list,#formula-list) .equip-card {padding:7px 4px;gap:5px;margin:0;background:var(--paper);border:0;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none}
+:is(#equip-list,#formula-list) .equip-card-name {white-space:normal;overflow-wrap:anywhere}
 #panel-equip .qty-btn,#panel-equip .chip-sel {min-height:32px}
 #panel-equip .bag-edit {text-align:right;background:var(--paper);padding:5px;border-bottom:1px solid var(--edge)}
 .bag-edit button {font-size:12px;min-height:34px;padding:5px 12px}
@@ -79,19 +79,16 @@
 
 /* 모바일 선택창. 목록만 스크롤하고 분류, 잔액, 확정 버튼은 고정한다. */
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal {width:min(96vw,660px);height:94vh;height:94dvh;border:1px solid var(--edge);border-radius:6px;background:var(--bg)}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-header,
-#modal-overlay.pc-conditions .modal-list-header,#modal-overlay.pc-gear-picker .modal-list-header:not(:has(#pc-max-level:not([hidden]))) {display:none}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-header {display:none}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) :is(.modal-list,.modal-body) {min-height:0;overflow:hidden;flex:1}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) #modal-options {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 6px}
-#modal-overlay.pc-gear-picker .modal-list-header {display:flex;align-items:center;gap:5px;padding:5px}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-list-header {display:flex;flex-direction:column;gap:6px;padding:7px 8px}
 .pc-gear-picker #modal-filterbar {margin:0;flex:none}
-.pc-gear-picker #pc-max-level {width:106px;background:var(--paper);color:var(--text);padding:5px;font-size:16px;border:1px solid var(--border2)}
-.pc-gear-picker #modal-search {min-width:0;flex:1;margin:0}
+.pc-gear-picker #modal-search {min-width:0;margin:0}
 .pc-gear-picker #equip-tab-container {flex:none;background:var(--ribbon)}
 .pc-gear-picker :is(#gear-cat-tabs,#equip-subtabs) {display:flex;align-items:center;flex-wrap:wrap;background:none;border:0;justify-content:space-around;padding:0 3px}
 .pc-gear-picker #equip-subtabs:not(:empty) {border-top:1px solid #ffe9c84a}
 .pc-gear-picker #equip-tab-container button {font-family:inherit;background:none;border:0;color:#fff1dd;min-height:40px;padding:2px 4px;margin:0;font-size:clamp(12px,3.35vw,15px);font-weight:600}
-.pc-gear-picker #equip-tab-container .gear-filter {display:grid;place-items:center;width:33px}
 .pc-gear-picker #equip-tab-container :is(.active,[aria-expanded=true]) {box-shadow:inset 0 -3px #ffdc93;color:white}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .opt-row {
   display:flex;width:100%;justify-content:space-between;align-items:center;min-height:48px;gap:8px;
@@ -106,13 +103,12 @@
 .mobile-choice>:is(h3:first-child,.modal-detail-title,.modal-detail-back) {display:none}
 .mobile-choice .modal-detail-desc {font-size:14px!important;color:var(--text)}
 .mobile-choice p+p {margin-top:9px}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns: .65fr 1fr 1fr;gap:6px;padding:10px 10px var(--picker-bottom);background:var(--bg)}
-#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:.7fr repeat(3,1fr);background:var(--ribbon)}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns:.7fr 1fr;gap:6px;padding:10px 10px var(--picker-bottom);background:var(--bg)}
+#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:.7fr repeat(2,1fr);background:var(--ribbon)}
 #modal-overlay.pc-gear-picker #modal-currency {grid-column:1/-1;grid-row:1;padding:0;justify-content:space-evenly}
 .pc-gear-picker .modal-currency-item {--d:48px}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {display:flex;align-items:center;justify-content:center;min-height:41px}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer :is([aria-disabled=true],button:disabled) {opacity:.65}
-#pc-prd {order:-1}
 #pc-apply {order:1}
 @media(max-height:470px) {
   #modal-overlay.pc-gear-picker #modal-currency {display:none}

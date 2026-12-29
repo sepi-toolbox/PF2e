@@ -1424,7 +1424,7 @@ function infoCardHtml(item, type, showHeading) {
   const body = (typeof formatDescActions === 'function') ? formatDescActions(desc, item) : desc;
   let heading = '';
   if (showHeading) {
-    heading = `<div style="font-size:16px;font-weight:700;margin-bottom:2px;">${nameKoD}</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px;">${nameEnD}</div>`;
+    heading = `<div style="font-size:16px;font-weight:700;margin-bottom:2px;">${rarName(item.feat_level !== undefined ? 'feat' : item.rank !== undefined ? 'spell' : type === 'heritage' ? 'heritage' : 'equipment', item, nameKoD)}</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px;">${nameEnD}</div>`;
   } else if (nameEnD) {
     heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
   }

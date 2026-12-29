@@ -43,7 +43,6 @@ try {
   await tap('#gear-cat-tabs [data-cat=consumable]');
   await visible(gearRow('healing-potion-minor'));
   await tap('#gear-cat-tabs [data-cat=all]');
-  await tap('.gear-filter');
   await p.type('#modal-search','밧줄');
   await tap(gearRow('rope'));
   await capture('m-filter');
@@ -66,8 +65,8 @@ try {
   assert.deepEqual(await p.evaluate(()=>state.containers.map(b=>[b.name,b.ignoreBulk,b.items[0].qty])),[['여행 가방',true,2]]);
   await tap(gear+':last-child');
   await tap('#modal-options .opt-row');
-  await tap('#modal-options [onclick^=recordFormula]');
-  await visible('#formula-list .spell-del');
+  await tap('.gear-action');
+  await visible('#formula-list .formula-del');
   await tap(gear);
   await tap(gearRow('adventurers-pack'));
   await tap('.gear-action');

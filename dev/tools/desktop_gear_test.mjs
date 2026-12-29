@@ -29,10 +29,10 @@ try {
   await click(row('adventurers-pack'));
   await visible('#modal-detail .btn-give');
   await shot('gear-picker');
-  await click('.gear-filter');
-  await p.type('#pc-max-level','0');
+  await click('.pt-filter');
+  await p.type('.pt-range input[aria-label="아이템 레벨 최대"]','0');
   assert.ok(await p.$$eval('#modal-options .gear-level',nodes=>nodes.length>0 && nodes.every(e=>Number(e.textContent)===0)));
-  await click('.gear-filter');
+  await click('.pt-reset');
   await click('#gear-cat-tabs [data-cat="consumable"]');
   await visible(row('healing-potion-minor'));
   await click('#gear-cat-tabs [data-cat="magic"]');
@@ -60,7 +60,7 @@ try {
   await click('#gear-tools button:nth-child(3)');
   await click('#modal-options .opt-row');
   await click('#modal-detail .btn-give');
-  await visible('#formula-list .spell-del');
+  await visible('#formula-list .formula-del');
   await shot('gear-filled');
   await click('#container-list .chip-sel-move');
   await click('#chip-menu .chip-menu-item');

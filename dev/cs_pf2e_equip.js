@@ -63,6 +63,7 @@
     if (q === '갑옷') return item.type === 'armor';
     if (q === '소모품') return item.type === 'consumable';
     if (q === '장비') return item.type === 'equipment' || item.type === 'kit' || item.type === 'backpack';
+    if (q.length > 1) { const ts = Array.isArray(item.traits) ? item.traits : (((item.system || {}).traits || {}).value) || []; return ts.some(t => searchKey(t).startsWith(q) || searchKey(trait(t)).startsWith(q)); }
     return false;
   }
 

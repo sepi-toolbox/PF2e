@@ -92,7 +92,6 @@ try {
     await act('#pc-apply');
     await tab('equip');
     await act(mobile?'#mobile-equip-add button':'#gear-tools button');
-    await act('.gear-filter');
     await p.type('#modal-search','rope');
     await act('#modal-options [data-gear="rope"]');
     await visible(mobile?'.mobile-choice':'#modal-detail .btn-give');
