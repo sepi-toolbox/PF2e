@@ -259,7 +259,7 @@ document.addEventListener('click', () => {
 // 참조 설명 창: 본문의 밑줄 참조(ref-link[data-ref="cat.slug"]·[data-rule])와 특성 칩(trait-tag[data-trait])이 함께 쓴다.
 // 호버=미리보기 / 클릭·탭=고정(스크롤로 긴 내용 읽기, ✕·바깥클릭 닫기). 모바일도 탭으로 고정(홀드 불필요).
 (function initRefLinkTooltips() {
-  let balloon = null, pinned = false;
+  let balloon = null, pinned = false, anchor = null;   // anchor: 창을 띄운 본문 쪽 링크
   function getBalloon() {
     if (balloon) return balloon;
     balloon = document.createElement('div');
@@ -296,8 +296,12 @@ document.addEventListener('click', () => {
     const close = withClose ? '<span class="reflink-close">×</span>' : '';
     return close + '<div class="reflink-name">' + b.name + '</div>' + (b.desc ? '<div>' + b.desc + '</div>' : '<div class="reflink-sub">(설명 없음)</div>');
   }
+  // 창 안의 링크를 누르면 내용만 바뀌고 자리는 처음 누른 본문 링크를 따른다(창 안의 링크는 내용이 바뀌며 사라져 자리를 잴 수 없다)
   function place(el) {
-    const b = balloon, rect = el.getBoundingClientRect(), bRect = b.getBoundingClientRect();
+    if (!balloon.contains(el) && el.isConnected) anchor = { el: el, rect: el.getBoundingClientRect() };
+    if (!anchor) return;
+    if (anchor.el.isConnected) anchor.rect = anchor.el.getBoundingClientRect();
+    const b = balloon, rect = anchor.rect, bRect = b.getBoundingClientRect();
     let left = rect.left + rect.width / 2 - bRect.width / 2;
     let top = rect.top - bRect.height - 8;
     if (left < 4) left = 4;
@@ -313,7 +317,7 @@ document.addEventListener('click', () => {
   }
   function pin(el) {
     const html = render(_refOf(el), true); if (!html) return;
-    const b = getBalloon(); b.style.pointerEvents = 'auto'; b.innerHTML = html; b.style.display = 'block'; pinned = true; place(el);
+    const b = getBalloon(); b.style.pointerEvents = 'auto'; b.innerHTML = html; b.scrollTop = 0; b.style.display = 'block'; pinned = true; place(el);
   }
   function hide() { pinned = false; if (balloon) balloon.style.display = 'none'; }
   function _refOf(el) { return el.dataset.trait != null ? 'trait:' + el.dataset.trait : el.dataset.rule ? 'rule:' + el.dataset.rule : el.dataset.ref; }

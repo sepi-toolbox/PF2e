@@ -53,6 +53,7 @@ window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 @font-face{font-family:"Eczar";font-weight:600;font-display:swap;src:url("fonts/eczar-v16-latin-ext_latin-600.woff2") format("woff2");}
 @font-face{font-family:"Eczar";font-weight:700;font-display:swap;src:url("fonts/eczar-v16-latin-ext_latin-700.woff2") format("woff2");}
 *{box-sizing:border-box;margin:0;padding:0;}
+:where(ul,ol){padding-left:1.6em;}   /* 위에서 지운 목록 들여쓰기. 없으면 불릿이 칸 밖으로 나간다 */
 body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;color:var(--text);font-family:var(--bs);font-size:13px;min-height:100vh;}
 /* 헤더·기어 메뉴 = app-shell.css, 버튼·낱장·줄·작은 창 = sheet-components.css (플레이어 시트와 공유). 여기서 따로 정의하지 않음. */
 #main{max-width:720px;margin:0 auto;padding:24px 16px var(--action-bottom);display:flex;flex-direction:column;gap:20px;}
