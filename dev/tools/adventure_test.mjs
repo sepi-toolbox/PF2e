@@ -40,8 +40,13 @@ try {
     await calm([PL, GM]);
     const r = await PL.page.evaluate(() => { const o = {}; state.equip.forEach((e, i) => { const id = e._data && e._data.id || ''; if (!id.startsWith('avernus-')) return; const w = state.weapons.find(w => w._fromEquip === i), k = w && PFBridge.strikeFor(w); o[id.slice(8)] = { name: e.name, uses: GearUses.tracks(e).map(t => t.label + t.max), hit: k && k.mod, dmg: k && JSON.stringify(k.damage || k.dmg || k.formula || '').slice(0, 160), hard: e._data.hardness, hp: e._data.hp }; }); return o; });
     console.log('   ', JSON.stringify(r)); assert.equal(Object.keys(r).length, 5);
-    assert.deepEqual(r['charm-of-restoration'].uses, ['힘6']); assert.equal(r['hand-of-vecna'].uses.length, 4); assert.equal(r['sword-of-zariel'].hit - r['hellfire-warhammer'].hit, 0); assert.equal(r['shield-of-the-hidden-lord'].hard, 5); assert.equal(r['shield-of-the-hidden-lord'].hp, 20);
+    assert.deepEqual(r['charm-of-restoration'].uses, ['힘6']); assert.equal(r['hand-of-vecna'].uses.length, 4); assert.equal(r['sword-of-zariel'].hit - r['hellfire-warhammer'].hit, 2); assert.equal(r['shield-of-the-hidden-lord'].hard, 8); assert.equal(r['shield-of-the-hidden-lord'].hp, 84);
     await PL.page.evaluate(() => switchTab('weapons')); await sleep(300); await PL.page.evaluate(() => { const c = [...document.querySelectorAll('.weapon-card')].find(c => /자리엘/.test(c.textContent)); if (c) c.scrollIntoView({ block: 'center' }); }); await sleep(200); await shot(PL, '4받은무기');
+  });
+  await test('새겨진 룬은 공식 아이템(신성한 사슬 갑옷)과 같은 방식으로 나오고, 설명에는 적히지 않는다', async () => {
+    assert.deepEqual(ITEMS.filter(d => Object.values(d.system.runes || {}).some(v => Array.isArray(v) ? v.length : v) && /룬(이|을)? ?새겨/.test(d._desc_ko.replace(/<[^>]+>/g, ''))).map(d => d.name_ko), []);
+    const r = await PL.page.evaluate(() => { const get = id => { const l = PF2eEquip.toLegacy(PF2eData.ref('equipment', id)), i = state.equip.findIndex(e => e._data?.id === id), e = state.equip[i] || { name: l.name_ko, _type: 'armor', _data: l }, w = state.weapons.find(w => w._fromEquip === i); return { runes: _builtRunes(e).map(r => r.id), dmg: w ? calcWeaponDamage(w).str : '' }; }; return ['holy-chain', 'avernus-sword-of-zariel', 'avernus-hellfire-warhammer', 'avernus-shield-of-the-hidden-lord'].map(get); });
+    console.log('   ', JSON.stringify(r)); assert.deepEqual(r.map(x => x.runes), [['armor-potency-2', 'resilient'], ['weapon-potency-3', 'striking-greater', 'holy', 'brilliant-greater'], ['weapon-potency-1', 'striking', 'flaming'], ['reinforcing-rune-moderate']]); assert.match(r[1].dmg, /^3d8/); assert.match(r[2].dmg, /^2d8.*1d6 화염/);
   });
   await test('받은 아이템의 횟수를 플레이어가 쓰면 마스터에게도 보인다', async () => {
     const i = await PL.page.evaluate(() => state.equip.findIndex(e => e._data && e._data.id === 'avernus-charm-of-restoration')); await act(PL, i => GearUses.tap('e' + i, 'q'), i); await calm([PL, GM]);

@@ -2656,7 +2656,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           </div>
           <div class="pc-only" id="gear-tools">
             <button onclick="openEquipBrowse()">장비 추가</button>
-            <button onclick="addContainer()">배낭 추가</button>
+            <button onclick="addContainer()">수납함 추가</button>
             <button onclick="addFormula()">제조법 추가</button>
             <button class="pf-print" onclick="DesktopGear.print()">인쇄</button>
           </div>
@@ -2665,11 +2665,11 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <!-- 탭 바 -->
       <div class="spell-subtabs" id="equip-inv-tabs">
         <span class="spell-subtab active" id="equip-inv-tab-main" onclick="switchEquipInvTab('main')">인벤토리</span>
-        <span class="spell-subtab" id="equip-inv-tab-container" onclick="switchEquipInvTab('container')">배낭</span>
+        <span class="spell-subtab" id="equip-inv-tab-container" onclick="switchEquipInvTab('container')">수납함</span>
         <span class="spell-subtab" id="equip-inv-tab-formula" onclick="switchEquipInvTab('formula')">제조법</span>
         <span style="margin-left:auto;display:flex;gap:4px;align-items:center;padding-right:8px;">
           <button class="add-btn" onclick="openEquipBrowse()" style="font-size:10px;padding:4px 10px;">장비 추가</button>
-          <button class="add-btn" onclick="addContainer()" style="font-size:10px;padding:4px 10px;">배낭 추가</button>
+          <button class="add-btn" onclick="addContainer()" style="font-size:10px;padding:4px 10px;">수납함 추가</button>
         </span>
       </div>
       <!-- 메인 인벤토리 -->
@@ -2681,7 +2681,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <!-- 배낭 -->
       <div id="equip-inv-content-container" style="display:none;">
         <div id="container-list"></div>
-        <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--text2);font-style:italic;" id="container-empty-msg">배낭이 없습니다. "배낭 추가"로 추가하세요.</div>
+        <div style="text-align:center;padding:16px 0;font-size:11px;color:var(--text2);font-style:italic;" id="container-empty-msg">수납함이 없습니다. ‘수납함 추가’로 추가하세요.</div>
       </div>
       <!-- 제조법 -->
       <div id="equip-inv-content-formula" style="display:none;">

@@ -326,7 +326,7 @@ const DesktopGear = (() => {
       modalType = 'rune-pick';
       const title = el('modal-title').textContent = runeFor.title;
       tabs.replaceChildren();
-      if (runeFor.current) footer.prepend(button('룬 빼기',()=>engrave(true),'btn ps-clear'));
+      if (runeFor.own) footer.prepend(button('해제',()=>engrave(true),'btn ps-clear'));
       if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn gear-action'));
       else footer.append(footTitle(title));
     } else if (mobile()) {
@@ -351,7 +351,7 @@ const DesktopGear = (() => {
     runeFor = o;
     openEquipBrowse('rune');
   }
-  const runeLabel = () => runeFor && !overlay.classList.contains('hidden') && modalType === 'rune-pick' ? (runeFor.current ? '바꾸기' : '추가') : '';
+  const runeLabel = () => runeFor && !overlay.classList.contains('hidden') && modalType === 'rune-pick' ? (runeFor.own ? '바꾸기' : '추가') : '';
   function engrave(off) {
     if (!runeFor || (!off && !modalSelected)) return;
     const {done} = runeFor, pick = off ? null : modalSelected;

@@ -56,3 +56,4 @@
 #modal-overlay.pc-gear-picker .opt-row .item-icon {margin:0}
 #modal-overlay.pc-gear-picker .opt-row-name {flex:1;min-width:0;overflow-wrap:anywhere}
 .gear-recipe-title {margin-left:auto;color:var(--accent);font-size:14px}
+.ps-clear~.gear-recipe-title {margin-left:8px}

@@ -231,7 +231,11 @@ const GearUses = (() => {
       for (const i of mine) row(state.equip[i],state.equip[i].name,i);
       if (!traitsOf(docOf(e)).includes('bomb')) rows.push(line(PFUI.icon('plus'),'룬 추가','',`GearUses.rune('${ref}')`,' add'));
     }
-    if (ref[0] === 'c') for (const r of [...(e._runes || [])].sort((a,b) => runeOrder(a._runeData) - runeOrder(b._runeData))) rows.push(line(iconImg('equipment',r),r.name,''));   // 가방 안에서는 보기만. 장비 탭에는 레벨을 적지 않는다
+    if (ref[0] === 'c' && ['weapon','armor','shield'].includes(e._type)) {   // 장비 탭에는 레벨을 적지 않는다
+      const runes = e._runes || [];
+      for (const i of runes.map((_,i) => i).sort((a,b) => runeOrder(runes[a]._runeData) - runeOrder(runes[b]._runeData) || a - b)) rows.push(line(iconImg('equipment',runes[i]),runes[i].name,'',`GearUses.rune('${ref}',${i})`));
+      if (!traitsOf(docOf(e)).includes('bomb')) rows.push(line(PFUI.icon('plus'),'룬 추가','',`GearUses.rune('${ref}')`,' add'));
+    }
     const s = spells(e);
     if (s) {
       for (const x of s.list) {
@@ -245,15 +249,16 @@ const GearUses = (() => {
   }
   // 룬 고르기. which: 새긴 룬의 자리, 수치만 있는 룬의 종류, 없으면 새로 추가
   function rune(ref,which) {
-    const i = Number(ref.slice(1)), e = state.equip[i];
+    const i = Number(ref.slice(1)), e = at(ref), bag = ref[0] === 'c';
     if (!e) return;
     if (typeof which === 'string') {
       _keepNumberRunes(i);
       which = _getAttachedRuneIndices(i).find(k => state.equip[k]._runeData.runeType === which);
     }
     const idOf = r => r._data?.id || getRuneCatalog().find(c => c.name_ko === r.name)?.id;
-    DesktopGear.pickRune({title:e.name + ', ' + (which == null ? '룬 추가' : '룬 바꾸기'),attach:e._type,current:which == null ? null : idOf(state.equip[which]),own:which == null ? null : {...state.equip[which]._data,...state.equip[which]._runeData},
-      taken:_getAttachedRunes(i).map(idOf),done:r => engraveRune(i,r,which ?? null)});
+    const cur = which == null ? null : (bag ? e._runes : state.equip)[which];
+    DesktopGear.pickRune({title:e.name + ', ' + (cur ? '룬 바꾸기' : '룬 추가'),attach:e._type,current:cur && idOf(cur),own:cur && {...cur._data,...cur._runeData},
+      taken:(bag ? e._runes || [] : _getAttachedRunes(i)).map(idOf),done:r => bag ? engraveStowedRune(e,r,which ?? null) : engraveRune(i,r,which ?? null)});
   }
   function repaint() { renderEquip(); renderContainers(); renderWeapons(); }
   function choose(ref,index) {

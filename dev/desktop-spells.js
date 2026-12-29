@@ -373,7 +373,7 @@ const DesktopSpells = (() => {
       else if (dirty) update();
     }
     _pickerFooter(apply);
-    if (ref) overlay.querySelector('.modal-footer').prepend(button('btn ps-clear','비우기',()=>{
+    if (ref) overlay.querySelector('.modal-footer').prepend(button('btn ps-clear',p.pick ? '해제' : '비우기',()=>{
       closeModal(); if (p.pick) p.pick(null); else slot(p,r,i,null);
     }));
     function preview(s) {

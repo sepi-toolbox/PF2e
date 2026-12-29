@@ -198,12 +198,6 @@ function renderArmorCard() {
   const _aIcon = worn ? (iconImg('equipment', _aEq) || '') : '';
   card.className = 'defense-card weapon-card' + (stowed ? ' stowed' : '');
   card.innerHTML = `
-    <div class="weapon-card-header">
-      <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
-      <button class="weapon-btn" onclick="armorOptionsMenu(event)">옵션</button>
-      ${worn ? `<button class="weapon-btn mobile-only" onclick="${_aInfo}">정보</button>` : ''}
-      ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
-    </div>
     <div class="weapon-card-body">
       <div class="weapon-card-name ${worn ? rarClass('equipment', _aEq) : ''}" ${worn ? `onclick="${_aInfo}"` : ''}>
         ${_aIcon}<span class="prof-rank-badge ${profCls}">${profLetter}</span> ${displayName}
@@ -217,6 +211,12 @@ function renderArmorCard() {
         <div class="weapon-stat"><span class="stat-label">민첩 상한</span><span class="stat-val">${dexCap}</span></div>
       </div>
       ${_aIdx >= 0 ? GearUses.below(state.equip[_aIdx], 'e' + _aIdx) : ''}
+    </div>
+    <div class="weapon-card-header weapon-card-foot">
+      <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
+      <button class="weapon-btn" onclick="armorOptionsMenu(event)">옵션</button>
+      ${worn ? `<button class="weapon-btn mobile-only" onclick="${_aInfo}">정보</button>` : ''}
+      ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
     </div>`;
 }
 
@@ -256,10 +256,10 @@ function renderShieldCard() {
   card.className = 'defense-card weapon-card' + (stowed ? ' stowed' : '');
   if (!name) {
     card.innerHTML = `
-      <div class="weapon-card-header">
+      <div class="weapon-card-body"><div class="weapon-prof-line" style="color:var(--text2);">방패 없음</div></div>
+      <div class="weapon-card-header weapon-card-foot">
         <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
-      </div>
-      <div class="weapon-card-body"><div class="weapon-prof-line" style="color:var(--text2);">방패 없음</div></div>`;
+      </div>`;
     return;
   }
   const _sEq = state.equip.find(e => e._type === 'shield' && e._equipped);
@@ -267,12 +267,6 @@ function renderShieldCard() {
   const _sTraits = (_sEq && _sEq._data && _sEq._data.traits) || [];
   const _traitHtml = _sTraits.length ? `<div class="weapon-card-traits">${_sTraits.map(t => traitTag(t)).join(' ')}</div>` : '';
   card.innerHTML = `
-    <div class="weapon-card-header">
-      <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
-      <button class="weapon-btn mobile-only" onclick="${_sInfo}">정보</button>
-      <button class="weapon-btn danger" onclick="removeShield()">제거</button>
-      <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
-    </div>
     <div class="weapon-card-body">
       <div class="weapon-card-name ${rarClass('equipment', _sEq || { name })}" onclick="${_sInfo}">${iconImg('equipment', _sEq || { name_ko: name }) || ''}${name}</div>
       <div class="weapon-stat-row">
@@ -282,6 +276,12 @@ function renderShieldCard() {
       </div>
       ${_traitHtml}
       ${_sIdx >= 0 ? GearUses.below(_sEq, 'e' + _sIdx) : ''}
+    </div>
+    <div class="weapon-card-header weapon-card-foot">
+      <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
+      <button class="weapon-btn mobile-only" onclick="${_sInfo}">정보</button>
+      <button class="weapon-btn danger" onclick="removeShield()">제거</button>
+      <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
     </div>`;
 }
 
@@ -1026,7 +1026,7 @@ function renderWeapons() {
     // 수납/꺼내기 토글
     const stowBtn = w._stowed
       ? `<button class="weapon-btn" onclick="drawWeapon(${i})" title="꺼내기 (행동 1)">꺼내기</button>`
-      : `<button class="weapon-btn" onclick="stowWeapon(${i})" title="수납 (행동 1)">수납</button>`;
+      : `<button class="weapon-btn" onclick="stowWeapon(${i})" title="보관 (행동 1)">보관</button>`;
 
     // Pathbuilder의 무기 카드 순서: 이름 → 특성 → 명중(+숙련 등급·능력치·숙련·장비) → 피해 → 아래쪽 버튼 줄
     const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
@@ -1256,11 +1256,26 @@ function _keepNumberRunes(idx) {
 // 등급만 다른 같은 룬인지: 화염과 화염(상급), 방패 강화(하급)과 방패 강화(보통)
 const _runeFamily = id => String(id || '').split('-').filter(w => !['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme', 'true'].includes(w)).join('-');
 // rune = 새길 룬(없으면 빼기), oldIdx = 바꾸거나 뺄 룬의 자리
+const _runeAlike = rune => r => rune.runeType === 'property' ? _runeFamily(r._data?.id) === _runeFamily(rune.id) : r._runeData?.runeType === rune.runeType;
+// 수납함 안의 물건: 룬이 물건의 _runes 에 있다
+function engraveStowedRune(e, rune, oldIdx = null) {
+  const list = [...(e._runes || [])];
+  if (!rune) { if (oldIdx != null) list.splice(oldIdx, 1); }
+  else {
+    const same = list.findIndex((r, i) => i !== oldIdx && _runeAlike(rune)(r)), entry = _runeEntry(rune);
+    if (oldIdx != null) { list[oldIdx] = entry; if (same >= 0) list.splice(same, 1); }
+    else if (same >= 0) list[same] = entry;
+    else list.push(entry);
+  }
+  if (list.length) e._runes = list; else delete e._runes;
+  renderContainers();
+  save();
+}
 function engraveRune(targetIdx, rune, oldIdx = null) {
   _keepNumberRunes(targetIdx);
   if (rune) {
     // 위력, 강타, 탄력처럼 하나만 새기는 룬과 등급만 다른 같은 룬은 있던 것을 바꾼다
-    const alike = r => rune.runeType === 'property' ? _runeFamily(r._data?.id) === _runeFamily(rune.id) : r._runeData?.runeType === rune.runeType;
+    const alike = _runeAlike(rune);
     const same = _getAttachedRuneIndices(targetIdx).find(i => i !== oldIdx && alike(state.equip[i])) ?? -1;
     if (oldIdx == null && same >= 0) oldIdx = same;
     else if (same >= 0) { _dropEquipAt(same); if (oldIdx > same) oldIdx--; if (targetIdx > same) targetIdx--; }
@@ -1818,7 +1833,7 @@ function addContainer() {
   const overlay = document.getElementById('modal-overlay');
   overlay.classList.remove('hidden');
   modalType = 'container-add';
-  document.getElementById('modal-title').textContent = '배낭 추가';
+  document.getElementById('modal-title').textContent = '수납함 추가';
   const searchEl = document.getElementById('modal-search');
   if (searchEl) searchEl.style.display = 'none';
   const fbar = document.getElementById('modal-filterbar');
@@ -1840,7 +1855,7 @@ function addContainer() {
     {name:'허리 가방', bulk:'L', desc:'허리에 착용하는 가방.'},
   ];
   container.innerHTML = `<div style="padding:16px;">
-    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">배낭 유형을 선택하거나 직접 입력하세요.</div>
+    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">수납함 종류를 고르거나 직접 입력하세요.</div>
     ${presets.map(p => `<div class="opt-row" style="cursor:pointer;" onclick="createContainer('${p.name}')">
       <div class="opt-row-icon"><pf-icon name=pack></pf-icon></div>
       <span class="opt-row-name">${p.name}</span>
@@ -1854,7 +1869,7 @@ function addContainer() {
     </div>
     <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);cursor:pointer;">
       <input type="checkbox" id="container-ignore-bulk" style="accent-color:var(--accent);width:16px;height:16px;">
-      이 배낭 안의 아이템 부피를 총 부피에 포함하지 않음
+      이 수납함 안의 아이템 부피를 총 부피에 포함하지 않음
     </label>
   </div>`;
 }

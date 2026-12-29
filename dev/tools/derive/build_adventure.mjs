@@ -25,7 +25,6 @@ for (const it of adv.items) {
   if (!fs.existsSync(file)) { if (/^icons\//.test(img) && fs.existsSync(path.join(APP, img))) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.copyFileSync(path.join(APP, img), file); } else bad.push('그림 없음 ' + it.name + ' ' + img); }
   if (/@UUID|부록|undefined/.test(desc)) bad.push('남은 링크 ' + it.name + ' ' + (desc.match(/.{0,30}(@UUID|부록|undefined).{0,60}/) || [])[0]);
   Object.assign(s, { slug: name + '-' + slug(c.en), description: { value: desc }, publication: { title: conf.title, remaster: true, license: 'OGL' } });
-  if (Object.entries(s.runes || {}).some(([k, v]) => k !== 'property' && v)) bad.push('기본 룬이 새겨져 있음 ' + it.name);   // 모험 아이템에는 속성 룬만 둔다
   for (const k of ['_migration', 'equipped', 'containerId', 'quantity', 'identification', 'subitems']) delete s[k];
   docs.push({ _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
 }

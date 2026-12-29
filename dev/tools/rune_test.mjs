@@ -72,6 +72,12 @@ const go = async width => { const { p } = await openPage(b), errs = [], mobile =
   const b0 = await rows(B); assert.ok(b0.length === 4 && /위력/.test(b0[0]) && /강타/.test(b0[1]) && /룬 추가/.test(b0[3]), JSON.stringify(b0));
   await press(B, '강타'); assert.match(await ev(() => document.getElementById('modal-overlay').innerText), /강타/); assert.equal(await ev(() => !!document.querySelector('.ps-clear')), false); await ev(() => closeModal());
   const bh = await ev(i => calcWeaponHit(state.weapons.find(w => w._fromEquip === i)), built); await press(B, '룬 추가'); await pick('weapon-potency-3'); await ok(); const b1 = await rows(B); assert.equal(b1.filter(x => /위력/.test(x)).length, 1); assert.match(b1.find(x => /위력/.test(x)), /\+3/); assert.ok(await ev(i => calcWeaponHit(state.weapons.find(w => w._fromEquip === i)), built) > bh); await ev(i => removeWeapon(state.weapons.findIndex(w => w._fromEquip === i)), built);
+  // 수납함 안의 무기도 더하고 바꾸고 해제한다
+  await ev(() => { state.containers = [{ name: '배낭', items: [{ name: '롱소드', _type: 'weapon', qty: 1, bulk: 1, _data: PF2eEquip.toLegacy(PF2eData.ref('equipment', 'longsword')) }] }]; switchTab('equip'); renderContainers(); });
+  const BG = '#panel-equip', inBag = () => ev(() => (state.containers[0].items[0]._runes || []).map(r => r._data.id));
+  await press(BG, '룬 추가'); await pick('flaming'); await ok(); await press(BG, '룬 추가'); assert.ok(!(await ids()).includes('flaming')); await pick('flaming-greater'); await ok(); assert.deepEqual(await inBag(), ['flaming-greater']);
+  await press(BG, '룬 추가'); await pick('striking'); await ok(); await press(BG, '강타'); assert.equal(await ev(() => document.querySelector('#modal-overlay .ps-clear').innerText.trim()), '해제'); await shot('수납함'); await drop(); assert.deepEqual(await inBag(), ['flaming-greater']);
+  await press(BG, '화염'); await pick('frost'); await ok(); assert.deepEqual(await inBag(), ['frost']); await press(BG, '서리'); await drop(); assert.deepEqual(await inBag(), []);
   // 룬 창을 쓴 뒤에도 장비 추가 창은 그대로
   await ev(() => openEquipBrowse()); await wait(200); assert.ok((await ids()).length > 500); assert.ok(await ev(() => !!document.querySelector('#gear-cat-tabs [data-cat=magic]'))); await ev(() => closeModal());
   assert.deepEqual(errs, []); console.log(width, '룬 추가, 바꾸기, 빼기 통과'); await p.close(); };
