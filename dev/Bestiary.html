@@ -32,6 +32,11 @@
   .bx-chip{font-size:12px;font-weight:600;padding:3px 9px;border:1px solid #c3a574;border-radius:1px;background:#eee0bd;color:#725431;cursor:pointer;}
   .bx-chip:hover{border-color:var(--wine);color:var(--wine);}
   .bx-chip.on{background:var(--wine);color:#ffe9bc;border-color:#7e321b;}
+  #bx-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+  #bx-more .pf-note{margin:0;flex:1;min-width:150px;font-size:11px;text-align:left;}
+  #bx-more select{width:100%;}
+  #bx-more [hidden],#bx-kind[hidden]{display:none;}
+  .bx-adj{display:flex;gap:4px;justify-content:flex-end;margin-bottom:8px;}
   .bx-row-lbl{width:28px;flex:none;font-size:11px;font-weight:700;color:var(--text2);}
   /* 목록 = 납작한 줄 */
   #bx-list{flex:1;overflow-y:auto;}
@@ -61,10 +66,10 @@
     #bx-panel{padding:12px;}
   }
 </style>
-<link rel="stylesheet" href="app-shell.css?v=0.498">
-<link rel="stylesheet" href="pf-ui.css?v=0.498">
-<link rel="stylesheet" href="sheet-components.css?v=0.498">
-<script src="pf-ui.js?v=0.498"></script>
+<link rel="stylesheet" href="app-shell.css?v=0.499">
+<link rel="stylesheet" href="pf-ui.css?v=0.499">
+<link rel="stylesheet" href="sheet-components.css?v=0.499">
+<script src="pf-ui.js?v=0.499"></script>
 </head>
 <body>
 
@@ -82,6 +87,14 @@
       <input id="bx-search" class="pf-input" type="text" placeholder="이름 검색 (한글/영문)…" data-t-ph="이름 검색 (한글/영문)…" oninput="onSearch(this.value)">
       <div class="bx-chips" id="bx-src">
         <span class="bx-row-lbl" data-t="출처">출처</span>
+      </div>
+      <div id="bx-more">
+        <button class="pf-button small" id="bx-more-btn" onclick="toggleMore()" data-t="모험책·탈것까지 보기">모험책·탈것까지 보기</button>
+        <p class="pf-note" id="bx-more-note" data-t="모험에 나올 적과 함정이 그대로 보입니다. 마스터만 켜세요.">모험에 나올 적과 함정이 그대로 보입니다. 마스터만 켜세요.</p>
+        <select id="bx-pack" class="pf-input" onchange="setPack(this.value)" hidden></select>
+      </div>
+      <div class="bx-chips" id="bx-kind" hidden>
+        <span class="bx-row-lbl" data-t="종류">종류</span>
       </div>
       <div class="bx-chips" id="bx-band">
         <span class="bx-row-lbl" data-t="레벨">레벨</span>
@@ -101,14 +114,16 @@
   </main>
 </div>
 
-<script src="cs_locale.js?v=0.498"></script>
-<script src="cs_monster.js?v=0.498"></script>
+<script src="cs_locale.js?v=0.499"></script>
+<script src="cs_monster.js?v=0.499"></script>
 <script>
 'use strict';
 const SRC_LABEL = {'monster-core':'몬스터 코어','monster-core-2':'몬스터 코어 2','npc-core':'NPC 코어','bestiary':'베스티어리 1','bestiary-2':'베스티어리 2','bestiary-3':'베스티어리 3','hazards':'위험요소','npc-gallery':'NPC 갤러리'};
 function srcLabel(s){ return SRC_LABEL[s] || SRC_LABEL[String(s).replace(/^pathfinder-/,'')] || String(s).replace(/^pathfinder-/,''); }
 const BANDS = [{k:'all',ko:'전체',lo:-99,hi:99},{k:'0',ko:'0–4',lo:-1,hi:4},{k:'5',ko:'5–9',lo:5,hi:9},{k:'10',ko:'10–14',lo:10,hi:14},{k:'15',ko:'15–19',lo:15,hi:19},{k:'20',ko:'20+',lo:20,hi:99}];
 let VM = [];                 // 전체 뷰모델
+let _more = false, _morePacks = [], _pack = '', _kind = '', _adj = undefined;
+const KINDS = [['','전체'],['npc','크리처'],['hazard','위험요소'],['vehicle','탈것'],['army','군대'],['character','완성 캐릭터']];
 let _q = '', _src = new Set(), _band = BANDS[0], _sort = 'level', _selId = null;
 
 function t(s){ return (typeof PFLocale!=='undefined') ? PFLocale.t(s) : s; }
@@ -121,7 +136,7 @@ async function boot(){
   VM = MonsterDB.all().map(c=>{
     const n = MonsterDB.name(c), tr = MonsterDB.traits(c);
     return { id:c.id, ko:n.ko, en:n.en, level:MonsterDB.level(c), rarity:tr.rarity, size:tr.sizeKo,
-             source:c.source, _s:(n.ko+' '+n.en+' '+c.id).toLowerCase() };
+             source:c.source, kind:c.type||'npc', _s:(n.ko+' '+n.en+' '+c.id).toLowerCase() };
   });
   buildChips();
   // 특성 칩 설명: 패널 컨테이너에 1회 위임 바인드 → 재렌더해도 유지
@@ -130,8 +145,35 @@ async function boot(){
   render();
   document.getElementById('bx-loading').style.display='none';
   const want = decodeURIComponent(location.hash.slice(1));   // Bestiary.html#id 로 바로 열기
+  let keep=''; try{ keep=localStorage.getItem('pf_bestiary_more')||''; }catch(e){}
+  if(keep==='1' || (want && !VM.some(v=>v.id===want))) await toggleMore(true);
   if(want && VM.some(v=>v.id===want)){ select(want); const r=document.querySelector('.bx-item.sel'); if(r) r.scrollIntoView({block:'center'}); }
 }
+
+// 모험책·탈것·군대·완성 캐릭터: 켰을 때만 목록을 받아 붙인다. 본문은 고를 때 그 책만 받는다.
+async function toggleMore(on){
+  const btn = document.getElementById('bx-more-btn'), sel = document.getElementById('bx-pack'), kb = document.getElementById('bx-kind');
+  _more = on===true ? true : !_more;
+  if(_more && !_morePacks.length){
+    btn.disabled = true;
+    try{
+      const m = await MonsterDB.loadMore();
+      _morePacks = m.packs;
+      VM = VM.concat(m.rows.map(r=>({ id:r.id, ko:r.ko, en:r.en, level:r.level, rarity:r.rarity, size:r.sizeKo, source:r.pack, kind:r.type==='familiar'?'character':r.type, more:true, _s:(r.ko+' '+r.en+' '+r.id).toLowerCase() })));
+      sel.innerHTML = '<option value="">책 전체</option>'+['규칙서','어드벤처 패스','단독 모험','패스파인더 소사이어티','완성 캐릭터'].map(g=>'<optgroup label="'+g+'">'+m.packs.filter(p=>p.group===g).sort((a,b)=>a.label.localeCompare(b.label,'ko',{numeric:true})).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.label)+' ('+Object.values(p.types).reduce((a,b)=>a+b,0)+')</option>').join('')+'</optgroup>').join('');
+      KINDS.forEach(([k,n])=>{ const c=document.createElement('span'); c.className='bx-chip'+(k?'':' on'); c.dataset.t=n; c.textContent=n;
+        c.onclick=()=>{ _kind=k; kb.querySelectorAll('.bx-chip').forEach(x=>x.classList.toggle('on',x===c)); render(); }; kb.appendChild(c); });
+    }catch(e){ _more=false; btn.disabled=false; document.getElementById('bx-more-note').textContent='목록을 불러오지 못했습니다. 다시 눌러 주세요.'; return; }
+    btn.disabled = false;
+  }
+  try{ localStorage.setItem('pf_bestiary_more', _more?'1':''); }catch(e){}
+  btn.dataset.t = btn.textContent = _more ? '모험책·탈것 숨기기' : '모험책·탈것까지 보기';
+  btn.classList.toggle('on', _more);
+  sel.hidden = kb.hidden = !_more; document.getElementById('bx-more-note').hidden = _more;
+  if(!_more){ _pack=''; sel.value=''; _kind=''; kb.querySelectorAll('.bx-chip').forEach((x,i)=>x.classList.toggle('on',i===0)); }
+  render();
+}
+function setPack(p){ _pack=p; if(p){ _src.clear(); document.querySelectorAll('#bx-src .bx-chip').forEach(x=>x.classList.remove('on')); } render(); }
 
 function buildChips(){
   const srcs = [...new Set(VM.map(v=>v.source))];
@@ -139,7 +181,7 @@ function buildChips(){
   srcs.forEach(s=>{
     const c = document.createElement('span'); c.className='bx-chip'; c.dataset.src=s;
     c.dataset.t = srcLabel(s); c.textContent = srcLabel(s);
-    c.onclick = ()=>{ if(_src.has(s)) _src.delete(s); else _src.add(s); c.classList.toggle('on'); render(); };
+    c.onclick = ()=>{ if(_src.has(s)) _src.delete(s); else _src.add(s); c.classList.toggle('on'); if(_src.size){ _pack=''; document.getElementById('bx-pack').value=''; } render(); };
     srcBox.appendChild(c);
   });
   const bandBox = document.getElementById('bx-band');
@@ -157,6 +199,9 @@ function setSort(s){ _sort=s; document.querySelectorAll('#bx-sort .bx-chip').for
 function filtered(){
   let arr = VM.filter(v=>{
     if(_q && !v._s.includes(_q)) return false;
+    if(v.more && !_more) return false;
+    if(_pack && v.source!==_pack) return false;
+    if(_kind && v.kind!==_kind) return false;
     if(_src.size && !_src.has(v.source)) return false;
     if(v.level < _band.lo || v.level > _band.hi) return false;
     return true;
@@ -169,28 +214,47 @@ function filtered(){
 function render(){
   const list = document.getElementById('bx-list');
   const arr = filtered();
-  document.getElementById('bx-count').textContent = arr.length + (arr.length===VM.length?'' : ' / '+VM.length) + (PFLocale&&PFLocale.getLang()==='en'?'':'마리');
+  const total = _more ? VM.length : VM.filter(v=>!v.more).length;
+  document.getElementById('bx-count').textContent = arr.length + (arr.length===total?'' : ' / '+total) + (PFLocale&&PFLocale.getLang()==='en'?'':'마리');
   if(!arr.length){ list.innerHTML = '<p class="pf-note">'+t('검색 결과가 없습니다.')+'</p>'; return; }
-  const frag = document.createDocumentFragment();
-  for(const v of arr){
-    const row = document.createElement('div');
-    row.className = 'bx-item'+(v.id===_selId?' sel':''); row.dataset.id=v.id;
-    const rar = (v.rarity && v.rarity!=='common') ? '<span class="bx-rar rar-'+v.rarity+'" title="'+v.rarity+'"></span>' : '';
-    row.innerHTML =
-      '<div class="bx-lv" title="레벨">'+v.level+'</div>'+
-      '<div class="bx-nm"><div class="ko">'+esc(v.ko)+'</div><div class="en">'+esc(v.en)+'</div></div>'+rar;
-    row.onclick = ()=> select(v.id);
-    frag.appendChild(row);
-  }
-  list.innerHTML=''; list.appendChild(frag);
+  // 수천 줄을 한 번에 그리지 않고, 내려가면 이어 붙인다
+  let n = 0; list.innerHTML = '';
+  const add = ()=>{
+    const frag = document.createDocumentFragment();
+    for(const v of arr.slice(n, n+=300)){
+      const row = document.createElement('div');
+      row.className = 'bx-item'+(v.id===_selId?' sel':''); row.dataset.id=v.id;
+      const rar = (v.rarity && v.rarity!=='common') ? '<span class="bx-rar rar-'+v.rarity+'" title="'+v.rarity+'"></span>' : '';
+      const src = v.more ? ' · '+esc(packLabel(v.source)) : '';
+      row.innerHTML =
+        '<div class="bx-lv" title="레벨">'+v.level+'</div>'+
+        '<div class="bx-nm"><div class="ko">'+esc(v.ko)+'</div><div class="en">'+esc(v.en)+src+'</div></div>'+rar;
+      row.onclick = ()=> select(v.id);
+      frag.appendChild(row);
+    }
+    list.appendChild(frag);
+  };
+  add();
+  const at = arr.findIndex(v=>v.id===_selId); while(at>=n) add();
+  list.onscroll = ()=>{ if(n<arr.length && list.scrollTop+list.clientHeight>list.scrollHeight-600) add(); };
+  list.scrollTop = 0;
 }
+function packLabel(p){ const x=_morePacks.find(y=>y.id===p); return x?x.label:p; }
 
-function select(id){
-  _selId = id;
+async function select(id, adj){
+  _selId = id; _adj = adj;
   document.querySelectorAll('#bx-list .bx-item').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
-  const sb = document.getElementById('bx-sb');
-  sb.innerHTML = MonsterDB.renderStatBlock(id);
-  document.getElementById('bx-panel').scrollTop = 0;
+  const sb = document.getElementById('bx-sb'), v = VM.find(x=>x.id===id);
+  if(v && v.more && !MonsterDB.getCreature(id)){
+    sb.innerHTML = '<p class="pf-note">불러오는 중…</p>';
+    try{ await MonsterDB.ensure(id); }catch(e){ sb.innerHTML = '<p class="pf-note">불러오지 못했습니다. 다시 눌러 주세요.</p>'; return; }
+    if(_selId!==id) return;
+  }
+  const c = MonsterDB.getCreature(id), cur = adj!==undefined ? adj : (c && c.system.attributes && c.system.attributes.adjustment) || null;
+  const bar = v && v.kind==='npc' ? '<div class="bx-adj">'+[[null,'기본'],['elite','정예'],['weak','약화']].map(([k,n])=>'<span class="bx-chip'+(cur===k?' on':'')+'" data-adj="'+(k||'')+'">'+n+'</span>').join('')+'</div>' : '';
+  sb.innerHTML = bar + MonsterDB.renderStatBlock(id, adj!==undefined?{adjust:adj}:undefined);
+  sb.querySelectorAll('.bx-adj .bx-chip').forEach(b=>b.onclick=()=>select(id, b.dataset.adj||null));
+  if(adj===undefined) document.getElementById('bx-panel').scrollTop = 0;
 }
 
 function toggleLang(){

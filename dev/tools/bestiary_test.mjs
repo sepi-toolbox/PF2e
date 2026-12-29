@@ -1,0 +1,31 @@
+// 몬스터 도감 시험: 기본 목록, 모험책 켜기·끄기, 책·종류 고르기, 종류별 화면, 정예·약화, 주소로 바로 열기. node tools/bestiary_test.mjs [그림 폴더]
+import { launch, PORT } from './oracle/lib.mjs';
+const SH = process.argv[2], b = await launch(), p = await b.newPage(), err = []; let ok = 0, bad = 0;
+const T = (n, c, x) => { c ? ok++ : (bad++, console.log('틀린 항목', n, x ?? '')); };
+p.on('pageerror', e => err.push(String(e.message).slice(0, 200)));
+const url = 'http://localhost:' + PORT + '/Bestiary.html', sleep = ms => new Promise(r => setTimeout(r, ms));
+await p.setViewport({ width: 1200, height: 1000 });
+const ready = () => p.waitForFunction(() => document.getElementById('bx-loading').style.display === 'none', { timeout: 60000 });
+const shot = async n => { if (SH) { await sleep(500); await p.screenshot({ path: SH + '/' + n + '.png' }); } };
+const open = id => p.evaluate(async i => { await select(i); const s = document.getElementById('bx-sb'); return s.innerText; }, id);
+await p.goto(url); await ready();
+const n0 = await p.evaluate(() => ({ n: VM.length, more: _more, pack: document.getElementById('bx-pack').hidden, rows: document.querySelectorAll('.bx-item').length, c: document.getElementById('bx-count').textContent }));
+T('처음에는 모험책이 꺼져 있다', !n0.more && n0.pack && n0.n > 1700, JSON.stringify(n0));
+let t = await open('yamaraj'); await shot('1_야마라지');
+T('언어가 나온다', /언어 크토니안어/.test(t), t.slice(0, 400)); T('고양한 주문 랭크', /10랭크/.test(t)); T('모든 내성 비고', /내성 비고/.test(t)); T('감각 거리', /생명 감지 240피트/.test(t));
+const base = await p.evaluate(() => +document.querySelector('.mon-ac .mon-stat-val').textContent);
+const el = await p.evaluate(async () => { [...document.querySelectorAll('.bx-adj .bx-chip')][1].click(); await new Promise(r => setTimeout(r, 50)); return [document.querySelector('.mon-ac .mon-stat-val').textContent, document.querySelector('.mon-hp .mon-stat-val').textContent, document.querySelector('.mon-lv b').textContent, document.querySelector('.mon-traits').innerText]; });
+T('정예: AC+2 HP+30 레벨+1', +el[0] === base + 2 && el[1] === '405' && el[2] === '21' && /정예/.test(el[3]), el.join('|'));
+await p.click('#bx-more-btn'); await p.waitForFunction(() => !document.getElementById('bx-pack').hidden);
+const n1 = await p.evaluate(() => ({ n: VM.length, opt: document.querySelectorAll('#bx-pack option').length, rows: document.querySelectorAll('.bx-item').length })); T('모험책 목록', n1.n > 8000 && n1.opt >= 60 && n1.rows >= 300, JSON.stringify(n1));
+await p.select('#bx-pack', 'kingmaker-bestiary'); await sleep(100);
+const km = await p.evaluate(() => filtered().length); T('책 고르기', km === 254, km);
+const by = await p.evaluate(() => Object.fromEntries(['npc', 'hazard', 'army', 'character'].map(k => [k, filtered().find(v => v.kind === k).id])));
+for (const [k, w] of [['npc', /이동/], ['hazard', /무력화|재설정|은신/], ['army', /사기|정찰/], ['character', /클래스/]]) { t = await open(by[k]); T('킹메이커 ' + k, w.test(t) && !/undefined|NaN/.test(t), t.slice(0, 200)); await shot('2_' + k); }
+await p.select('#bx-pack', 'vehicles'); const vh = await p.evaluate(() => filtered()[3].id); t = await open(vh); T('탈것', /조종 판정/.test(t) && /충돌/.test(t), t.slice(0, 300)); await shot('3_탈것');
+await p.select('#bx-pack', ''); await p.evaluate(() => { document.getElementById('bx-search').value = '벨코라'; onSearch('벨코라'); }); T('이름 찾기', await p.evaluate(() => filtered().some(v => v.more)));
+await p.click('#bx-more-btn'); T('끄면 숨는다', await p.evaluate(() => !filtered().some(v => v.more)));
+await p.goto(url + '#' + by.npc); await p.reload(); await ready(); await sleep(1500);
+T('주소로 바로 열기', await p.evaluate(i => _selId === i && !!document.querySelector('.mon'), by.npc));
+await p.setViewport({ width: 390, height: 800 }); await sleep(300); const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); T('휴대전화 폭', ov <= 1, ov); await shot('4_휴대전화');
+T('오류 없음', !err.length, err.join(' / ')); console.log('맞음 ' + ok + ' 틀림 ' + bad); await b.close(); process.exit(bad ? 1 : 0);

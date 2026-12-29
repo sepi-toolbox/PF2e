@@ -64,7 +64,7 @@
   }
 
   // ── 색인 ──
-  const WEIGHT = { rules: 16, book: 12, conditions: 15, actions: 12, traits: 7, spells: 6, feats: 3, equipment: 3, monsters: 1 };
+  const WEIGHT = { rules: 16, book: 12, conditions: 15, actions: 12, traits: 7, spells: 6, feats: 3, equipment: 3, monsters: 1, gm: 2 };
   function create() {
     const all = [], byKey = new Map(), byEn = new Map();
     const enKey = e => norm(e).replace(/ (str|dex|con|int|wis|cha)$/, '');
@@ -76,7 +76,7 @@
     }
     const setEn = map => { for (const t of all) { const v = map[t.r.key]; if (v) { t.r.en = v; t.enBody = norm(text(v)); } } };
     const same = r => { const k = enKey(r.e); return k ? byEn.get(k).filter(x => x !== r) : []; };
-    const isDup = r => r.c === 'book' && same(r).some(x => x.c !== 'book' && x.c !== 'monsters' && x.c !== 'traits' && x.c !== 'rules');
+    const isDup = r => r.c === 'book' && same(r).some(x => x.c !== 'book' && x.c !== 'monsters' && x.c !== 'traits' && x.c !== 'gm' && x.c !== 'rules');
 
     // 영어는 낱말 첫머리부터(cover 가 recover 에 걸리지 않게), 한글은 어디든
     const matcher = w => /[a-z0-9]/.test(w[0]) ? (re => s => { const m = re.exec(s); return m ? m.index + m[1].length : -1; })(new RegExp('(^|[^a-z0-9])' + esc(w))) : s => s.indexOf(w);

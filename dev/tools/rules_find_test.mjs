@@ -45,6 +45,13 @@ await test('방향키·Enter로 열고, 본문 링크로 넘어가고, 뒤로 �
 await test('본문 링크가 모두 이어진다', async () => { const m = await P.evaluate(() => { const o = {}; ix.all.forEach(t => { for (const m of t.r.d.matchAll(/data-ref="([^"]+)"/g)) if (!ix.get(m[1])) o[m[1]] = 1; }); return Object.keys(o); }); console.log('   끊긴 링크:', m.join(', ') || '없음'); assert.ok(m.length < 15); });
 await test('꽂아 두기와 영어 원문이 남는다', async () => { await P.click('[data-do=pin]'); await P.click('[data-do=en]'); await sleep(100); assert.equal(await P.$$eval('#rx-pins .chip', l => l.length), 1); assert.ok(await P.$eval('.body blockquote', e => e.offsetHeight > 0)); });
 await test('몬스터 능력치를 바로 본다', async () => { await type(P, 'goblin warrior'); await P.click('#rx-list .pf-row'); await P.waitForFunction(() => document.querySelector('#rx-stat') && document.querySelector('#rx-stat').innerText.length > 200, { timeout: 15000 }); await shot(P, 'pc-monster'); });
+await test('마스터 자료: 굴림표를 굴리고 덱에서 뽑는다', async () => {
+  await type(P, ''); await P.waitForFunction(() => ix.all.some(t => t.r.c === 'gm'), { timeout: 12000 }); await P.evaluate(() => document.querySelector('[data-cat=gm]').click()); await sleep(150);
+  assert.ok(await P.$$eval('#rx-list details', l => l.length) >= 14); await P.evaluate(() => open(ix.all.find(t => t.r.e === 'Random Terrain Type').r.key)); await sleep(150);
+  await P.click('[data-do=roll]'); await sleep(60); assert.equal(await P.$$eval('#rx-card tr.hit', l => l.length), 1); await shot(P, 'pc-table');
+  await P.evaluate(() => open(ix.all.find(t => t.r.e === 'Critical Hit Deck').r.key)); await sleep(150); await P.click('[data-do=roll]'); await sleep(60); await P.click('#rx-roll [data-key]'); await sleep(150);
+  assert.match(await P.$eval('#rx-card h2', e => e.textContent), /치명타 덱/); const a = await P.evaluate(() => location.hash); await P.click('[data-do=draw]'); await sleep(150); assert.notEqual(a, await P.evaluate(() => location.hash)); await shot(P, 'pc-deck'); await P.evaluate(() => document.querySelector('[data-cat=""]').click());
+});
 if (BOOK) {
   await test('번역본을 올린다', async () => { const i = await P.$('#rx-file'); await Promise.all([P.waitForNavigation({ timeout: 9000 }), i.uploadFile(BOOK)]); await ready(P);
     const parts = [...server].filter(([k]) => !/meta/.test(k)), meta = server.get('playercore-meta'); console.log('   ', meta.count + '항목', parts.map(([, d]) => (Buffer.byteLength(d.data) / 1024 | 0) + 'KB').join(' ')); assert.equal(parts.length, meta.parts); assert.ok(parts.every(([, d]) => Buffer.byteLength(d.data) < 1e6)); assert.ok(meta.count > 1400);

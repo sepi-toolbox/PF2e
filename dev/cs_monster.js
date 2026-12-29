@@ -18,7 +18,7 @@
 
   // 시스템 통합 용어 사전(PF2e-KR lang 기반): skill/sense/condition/ability/save/trait slug→한글.
   // tools/rebase/build_glossary.mjs 로 생성. 미로드 시 slug 폴백(graceful).
-  let _gloss = { skill: {}, sense: {}, condition: {}, ability: {}, save: {}, trait: {}, attackEffect: {} };
+  let _gloss = { skill: {}, sense: {}, condition: {}, ability: {}, save: {}, trait: {}, attackEffect: {}, language: {} };
   let _locDesc = {};                      // @Localize 키→한글 공통 능력 설명(derived/localize.ko.json)
   let _spMeta = {};                       // 주문 시전·거리·대상·지속 영문값→한글(_spell_meta.ko.json)
   let _traitDesc = {};                     // PascalKey→한글 특성 설명(_trait_desc.ko.json). 칩 클릭 팝오버용.
@@ -53,7 +53,9 @@
   function creatureIcon(c) {                        // 토큰 파일명(상대경로) — 없으면 ''
     if (!c || !_iconMap) return '';
     const bucket = _iconMap[c.source];             // c.id 는 교차팩 충돌 시 'id--source'로 변형 → 원본 id 복원
-    const file = bucket && bucket[String(c.id).split('--')[0]];
+    const bid = String(c.id).split('--')[0];
+    let file = bucket && bucket[bid];
+    if (!file && c.more) for (const k in _iconMap) if (_iconMap[k] && _iconMap[k][bid]) { file = _iconMap[k][bid]; break; }  // 모험책에 다시 실린 같은 크리처
     return file ? _ICON_BASE + file + '?ic=' + _ICON_VER : '';
   }
 
@@ -61,7 +63,7 @@
   // tools/rebase/extract_item_icons.mjs 로 추출 → dev/data/icons/ 아래 벤더링. 미로드 시 타입별 기본 아이콘.
   let _itemImg = null, _ITEM_ICON_BASE = 'data/icons/';
   let _iconLookup = null;                 // 플레이어 시트 icon_map.json(scope→slug/name→path) 재사용(장비/주문 보강)
-  const _IIMG_VER = '0.498';
+  const _IIMG_VER = '0.499';
   // FVTT가 "고유 아트 없음"에 쓰는 제네릭(행동비용·기본) img — 깔끔한 타입별 SVG로 대체할 대상
   const _GENERIC_IMG = new Set([
     'systems/pf2e/icons/actions/Passive.webp','systems/pf2e/icons/actions/OneAction.webp',
@@ -215,6 +217,34 @@
     } catch (e) { console.warn('[MonsterDB] 아이템 아이콘 로드 실패:', e && e.message); }
     return _loaded;
   }
+  // ─── 모험책·탈것·군대·완성 캐릭터(data/creatures/more/) — 목록만 먼저, 본문은 고를 때 팩 단위로 ──
+  let _more = null, _moreP = null; const _packP = Object.create(null);
+  const _moreGet = (dir, f) => (typeof window !== 'undefined' && typeof fetch === 'function')
+    ? fetch(`${dir}more/${f}.json?v=${_IIMG_VER}`).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })
+    : Promise.resolve().then(() => JSON.parse(require('fs').readFileSync(`${dir}more/${f}.json`, 'utf8')));
+  function loadMore(dir) {
+    return _moreP = _moreP || _moreGet(dir || 'data/creatures/', 'index').then(j => {
+      _more = { packs: j.packs, byId: Object.create(null), rows: j.rows.map(r => ({ id: r[0], pack: j.packs[r[1]].id, ko: r[2], en: r[3], level: r[4], rarity: r[5], sizeKo: SIZE_KO[r[6]] || '', type: r[7] })) };
+      for (const r of _more.rows) _more.byId[r.id] = r;
+      return _more;
+    }).catch(e => { _moreP = null; throw e; });
+  }
+  async function ensure(id, dir) {
+    if (_byId[id]) return true;
+    dir = dir || 'data/creatures/';
+    await loadMore(dir);
+    const m = _more.byId[id]; if (!m) return false;
+    await (_packP[m.pack] = _packP[m.pack] || _moreGet(dir, m.pack).then(j => {
+      for (const c of j.rows) {
+        if (_byId[c.id]) continue;
+        c.more = true;
+        if (typeof c.ko.description === 'number') c.ko.description = j.texts[c.ko.description];
+        for (const it of c.items) { it._ko = { name: it.ko || it.name, description: it.d != null ? j.texts[it.d] : '' }; if (it.img && _itemImg) _itemImg[it._id] = it.img; }
+        _byId[c.id] = c; _koById[c.id] = c.ko;          // all()에는 넣지 않는다(기본 목록 유지)
+      }
+    }).catch(e => { delete _packP[m.pack]; throw e; }));
+    return !!_byId[id];
+  }
   function ingest(baseArr, koObj) { _ingest(baseArr, koObj); return _loaded; } // 직접 주입(테스트/번들)
   function _ingest(baseArr, koObj) {
     for (const c of (baseArr || [])) {
@@ -229,7 +259,7 @@
 
   // ─── 헬퍼 ──────────────────────────────────────────────────────
   const _koOf = c => _koById[c.id] || null;                        // 생물 오버레이 (id 기준)
-  const _koItem = (ent, it) => (ent && ent.items && (ent.items[it.slug+'~'+it._id] || ent.items[it.slug])) || null;   // 같은 slug가 둘이면 '~번호' 칸을 먼저
+  const _koItem = (ent, it) => it._ko || (ent && ent.items && (ent.items[it.slug+'~'+it._id] || ent.items[it.slug])) || null;   // 같은 slug가 둘이면 '~번호' 칸을 먼저
   const _txt = (ko, en) => (ko && ko.trim()) ? ko : (en || '');   // KO 우선
   const SIZE_KO = { tiny: '초소형', sm: '소형', med: '중형', lg: '대형', huge: '거대형', grg: '초대형' };
   const SAVE_KO = { fortitude: '인내', reflex: '반사', will: '의지' };
@@ -268,7 +298,7 @@
   }
   function perception(c) {
     const p = c.system?.perception || {}; const e = _koOf(c);
-    return { mod: p.mod ?? 0, senses: (p.senses || []).map(s => s.type), details: _txt(e?.perception, p.details) };
+    return { mod: p.mod ?? 0, senses: p.senses || [], details: _txt(e?.perception, p.details) };
   }
   function saves(c) {
     const s = c.system?.saves || {};
@@ -282,7 +312,8 @@
   }
   function skills(c) {
     const sk = c.system?.skills || {};
-    return Object.entries(sk).map(([k, v]) => ({ key: k, mod: v.base ?? 0 }));
+    const kd = (_koOf(c) || {}).skillsd || {};
+    return Object.entries(sk).map(([k, v]) => { const d = kd[k] || (c.more ? v : {}); return { key: k, mod: v.base ?? 0, rank: v.rank, note: d.note || '', special: d.special || [] }; });
   }
 
   // ─── 임베디드(타격/능력/주문) 접근자 ──────────────────────────
@@ -293,7 +324,7 @@
     const e = _koOf(c);
     return _items(c, 'melee').map(it => {
       const s = it.system || {};
-      const damage = Object.values(s.damageRolls || {}).map(d => ({ formula: d.damage, type: d.damageType }));
+      const damage = Object.values(s.damageRolls || {}).map(d => ({ formula: d.damage, type: d.damageType, category: d.category }));
       const ko = _koItem(e, it);
       return {
         id: it._id, slug: it.slug,
@@ -318,15 +349,16 @@
         name: { ko: (ko && ko.name) || it.name, en: it.name },
         actionType: s.actionType?.value || 'passive',  // passive/reaction/free/action
         actions: s.actions?.value ?? null,             // 1/2/3
+        frequency: s.frequency || null,
         traits: s.traits?.value || [],
         desc: { ko: _txt(ko && ko.description, s.description?.value), en: s.description?.value || '' }
       };
     });
   }
 
-  // 시전(spellcastingEntry + 소속 spell) → 블록 묶음
+  // 시전(spellcastingEntry + 소속 spell) → 블록 묶음. 랭크는 Foundry와 같게: 준비 칸 > 고양 랭크 > 캔트립·집중 자동 고양 > 기본
   function spellcasting(c) {
-    const e = _koOf(c);
+    const e = _koOf(c), lv = level(c);
     const entries = _items(c, 'spellcastingEntry').map(en => {
       const s = en.system || {}; const ko = _koItem(e, en);
       return {
@@ -336,31 +368,49 @@
         prepType: s.prepared?.value || '',
         dc: s.spelldc?.dc ?? null,
         attack: s.spelldc?.value ?? null,
+        auto: s.autoHeightenLevel?.value || Math.max(1, Math.min(10, Math.ceil(lv / 2))),
+        slots: s.slots || {},
         spells: []
       };
     });
     const byEntry = Object.create(null);
     for (const e2 of entries) byEntry[e2.id] = e2;
+    let rit = null;
     for (const it of _items(c, 'spell')) {
       const s = it.system || {}; const loc = s.location?.value;
-      const target = byEntry[loc] || entries[0];
+      let target = byEntry[loc];
+      if (!target && s.ritual) target = rit = rit || { id: 'rituals', slug: 'rituals', name: { ko: '의식', en: 'Rituals' }, prepType: 'ritual', dc: c.system?.spellcasting?.rituals?.dc ?? null, attack: null, auto: 0, slots: {}, spells: [] };
+      if (!target) target = entries[0];
       if (!target) continue;
-      const ko = _koItem(e, it);
-      target.spells.push({
+      const ko = _koItem(e, it), tr = (s.traits && s.traits.value) || [], base = s.level?.value ?? 0;
+      const cantrip = tr.includes('cantrip'), focus = tr.includes('focus') || target.prepType === 'focus';
+      const sp = {
         id: it._id, slug: it.slug,
         name: { ko: (ko && ko.name) || it.name, en: it.name },
-        rank: s.level?.value ?? 0,
+        rank: cantrip ? 0 : (s.location?.heightenedLevel || (focus ? Math.max(base, target.auto) : base)),
         // 박스+클릭 펼침(능력 카드와 동일)용 메타/설명 — 이전엔 칩이라 이름만 담았음.
         desc: { ko: _txt(ko && ko.description, s.description?.value), en: s.description?.value || '' },
-        traits: (s.traits && s.traits.value) || [],
+        traits: tr,
+        uses: s.location?.uses?.max || 0,
         time: (s.time && s.time.value) || '',
         range: (s.range && s.range.value) || '',
         area: s.area || null,
         duration: (s.duration && s.duration.value) || '',
+        sustained: !!(s.duration && s.duration.sustained),
         target: (s.target && s.target.value) || '',
+        cost: (s.cost && s.cost.value) || '',
+        ritual: s.ritual || null,
         defense: s.defense || null
-      });
+      };
+      if (target.prepType === 'prepared') {            // 준비한 칸마다 한 줄(같은 주문 여러 칸은 ×N)
+        const n = {};
+        for (const k in target.slots) for (const p of target.slots[k].prepared || []) if (p && p.id === it._id) { const r = +k.slice(4); n[r] = (n[r] || 0) + 1; }
+        const rs = Object.keys(n);
+        if (rs.length) { for (const r of rs) target.spells.push(Object.assign({}, sp, { rank: +r, times: n[r] })); continue; }
+      }
+      target.spells.push(sp);
     }
+    if (rit) entries.push(rit);
     return entries;
   }
 
@@ -410,12 +460,14 @@
       return `<span class="ref-link">${_esc(label)}</span>`;
     });
     s = s.replace(/@Template\[([^\]]+)\](\{[^}]*\})?/g, (m,body)=>{ const d=(body.match(/distance:(\d+)/)||[])[1]; const SH={emanation:'발산',burst:'폭발',cone:'원뿔',line:'직선'}; const ty=(body.match(/type:(\w+)/) || body.match(/^\s*(emanation|burst|cone|line)\b/) || [])[1]; return `<span class="ref-area">${d||''}피트 ${SH[ty]||ty||''}</span>`; });
+    // 라벨 없는 상태 링크(@link[conditions.frightened], …{1}) → 이름을 채운다
+    s = s.replace(/@link\[conditions\.([a-z-]+)\](?:\{(\d*)\})?(?!\{)/g, (m,k,n)=> _gloss.condition[k] ? _gloss.condition[k]+(n?' '+n:'') : m);
     s = s.replace(/@Localize\[[^\]]+\]/g,'');
     s = s.replace(/@[A-Za-z]+\[[^\]]*\](?:\{([^}]*)\})?/g, (m,l)=> l||'');
     return s;
   }
   // 행동비용 글리프 (Pathfinder2eActions 폰트: 1/2/3=행동, F=자유, R=반응)
-  function _glyph(a){ const x=String(a==null?'':a); return ({reaction:'R',free:'F','1':'1','2':'2','3':'3'})[x]||''; }
+  function _glyph(a){ const x=String(a==null?'':a).toLowerCase(); return ({reaction:'R',free:'F','1':'1','2':'2','3':'3'})[x]||''; }
   function _actGlyph(ab){
     const ch=_glyph(ab.actions!=null?ab.actions:ab.actionType);
     return ch?`<span class="action-glyph">${ch}</span>`:'';
@@ -428,7 +480,9 @@
     if(sp.range) m.push(`<b>사거리</b> ${_esc(ko('range',sp.range))}`);
     if(sp.area && sp.area.value!=null) m.push(`<b>영역</b> ${_esc(String(sp.area.value))}피트 ${_esc(_AREA_KO[sp.area.type]||sp.area.type||'')}`);
     if(sp.target) m.push(`<b>대상</b> ${_esc(ko('target',sp.target))}`);
-    if(sp.duration) m.push(`<b>지속</b> ${_esc(ko('duration',sp.duration))}`);
+    if(sp.duration||sp.sustained) m.push(`<b>지속</b> ${[sp.sustained?'유지':'',sp.duration?_esc(ko('duration',sp.duration)):''].filter(Boolean).join(', ')}`);
+    if(sp.cost) m.push(`<b>비용</b> ${_esc(ko('cost',sp.cost))}`);
+    if(sp.ritual){ const p=sp.ritual.primary||{}, q=sp.ritual.secondary||{}; if(p.check) m.push(`<b>주 판정</b> ${_esc(ko('ritual',p.check))}`); if(q.casters) m.push(`<b>보조 시전자</b> ${_esc(q.casters)}명${q.checks?` (${_esc(ko('ritual',q.checks))})`:''}`); }
     if(sp.defense && sp.defense.save && sp.defense.save.statistic) m.push(`<b>방어</b> ${sp.defense.save.basic?'기본 ':''}${_esc(_g('save',sp.defense.save.statistic))}`);
     return m.length?`<div class="mon-spell-meta">${m.join(' · ')}</div>`:'';
   }
@@ -441,92 +495,103 @@
   }
 
   // ─── 스탯블록 HTML 렌더 (FVTT 양피지 카드 스타일) ───────────────
-  function renderStatBlock(id){
-    const c = getCreature(id); if(!c) return '<div class="mon-empty">크리처를 찾을 수 없습니다.</div>';
-    const v = view(id), sys = c.system||{}, e=_koOf(c);
-    const imm=(sys.attributes?.immunities||[]).map(x=>_resName(x.type));
-    const res=(sys.attributes?.resistances||[]).map(x=>`${_resName(x.type)}${x.value!=null?' '+x.value:''}`);
-    const wk=(sys.attributes?.weaknesses||[]).map(x=>`${_resName(x.type)}${x.value!=null?' '+x.value:''}`);
-    const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴파기 ','Air Walk':'공중 걷기 '};
-    const sign=n=>`${n>=0?'+':''}${n}`;
-    const _ico = creatureIcon(c);
+  const _sign=n=>`${n>=0?'+':''}${n}`;
+  const KIND_KO={npc:'크리처',hazard:'위험요소',vehicle:'탈것',army:'군대',character:'캐릭터',familiar:'패밀리어'};
+  const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴파기 ','Air Walk':'공중 걷기 ','Spider Climb':'거미 등반 ','Freedom Of Movement':'자유로운 이동 ',Paddler:'물갈퀴질 '};
+  // 정예·약화 조정: Foundry와 같은 값(HP는 레벨별, 나머지 ±2, 레벨 ±1)
+  const _ADJ_HP={elite:[[20,30],[5,20],[2,15],[-99,10]],weak:[[21,-30],[6,-20],[3,-15],[-99,-10]]};
+  function _adjust(v,kind){
+    if(kind!=='elite'&&kind!=='weak') return v;
+    const s=kind==='elite'?2:-2, lv=v.level, dh=_ADJ_HP[kind].find(x=>lv>=x[0])[1];
+    v.level=kind==='elite'?(lv<=0?lv+2:lv+1):(lv===1?-1:lv-1);
+    v.ac+=s; v.hp={...v.hp,value:Math.max(1,v.hp.value+dh)};
+    v.saves.forEach(x=>x.mod+=s); v.perception.mod+=s;
+    v.skills.forEach(x=>{ x.mod+=s; x.special=x.special.map(y=>({...y,base:y.base+s})); });
+    v.lores.forEach(x=>x.mod+=s);
+    v.strikes.forEach(x=>{ x.bonus+=s; if(x.damage[0]) x.damage[0].adj=s; });
+    v.spellcasting.forEach(x=>{ if(x.dc!=null)x.dc+=s; if(x.attack!=null)x.attack+=s; });
+    return v;
+  }
+  function _iwrTxt(list,val){ return (list||[]).map(x=>{ let t=_esc(_resName(x.type)); if(val&&x.value!=null) t+=' '+x.value;
+    const nm=q=>_esc(_resName(typeof q==='string'?q:(q&&(q.label||q.type))||''));
+    const ex=(x.exceptions||[]).map(nm).filter(Boolean), dv=(x.doubleVs||[]).map(nm).filter(Boolean);
+    if(ex.length) t+=` (${ex.join(', ')} 제외)`; if(dv.length) t+=` (${dv.join(', ')}에는 두 배)`; return t; }); }
+  // 피해식 + 조정값: '2d6+5'에 +2 → '2d6+7'
+  function _dmgAdj(f,n){ if(!n) return f; const m=String(f).match(/^(.*?)([+-]\s*\d+)?$/); const k=(m[2]?+m[2].replace(/\s/g,''):0)+n; return m[1]+(k?_sign(k):''); }
+  function _head(c,v){
+    const ico=creatureIcon(c), k=KIND_KO[c.type]||KIND_KO.npc;
+    return `<div class="mon-head">${ico?`<img class="mon-portrait" src="${ico}" alt="" loading="lazy">`:`<div class="mon-portrait mon-portrait-ph"><pf-icon name=paw></pf-icon></div>`}`+
+      `<div class="mon-titles"><div class="mon-name">${_esc(v.name.ko)}</div><div class="mon-en">${_esc(v.name.en)}</div></div>`+
+      `<div class="mon-lv"><span>${k}</span><b>${v.level}</b></div></div>`;
+  }
+  function _traitRow(v,extra){
+    const t=(extra||[]).map(x=>`<span class="mon-trait">${_esc(x)}</span>`);
+    if(v.traits.rarity!=='common') t.push(`<span class="mon-trait rar-${v.traits.rarity}">${_esc(RARITY_KO[v.traits.rarity]||v.traits.rarity)}</span>`);
+    if(v.traits.sizeKo) t.push(`<span class="mon-trait">${_esc(v.traits.sizeKo)}</span>`);
+    v.traits.value.forEach(x=>t.push(_traitChip(x)));
+    return t.length?`<div class="mon-traits">${t.join('')}</div>`:'';
+  }
+  const _tile=(l,val,cls)=>`<div class="mon-stat${cls?' '+cls:''}"><div class="mon-stat-lbl">${l}</div><div class="mon-stat-val">${val}</div></div>`;
+  const _line=(l,t)=>t?`<div class="mon-line"><b>${l}</b> ${t}</div>`:'';
+  const _plain=h=>resolveFoundryRefs(h||'').replace(/^\s*<p>([\s\S]*)<\/p>\s*$/,(m,x)=>/<p>/.test(x)?m:x).trim();
+  const _note=t=>!t?'':/<[a-z]/i.test(t)?_plain(t):_esc(t);
+  const _block=(l,h)=>h?`<div class="mon-rule"><b>${l}</b><div>${resolveFoundryRefs(h)}</div></div>`:'';
+  function _desc(e,open){
+    let h=''; const d=e&&e.description?resolveFoundryRefs(e.description):'', g=e&&e.gmnotes?resolveFoundryRefs(e.gmnotes):'';
+    if(d.replace(/<[^>]+>/g,'').trim()) h+=`<details class="mon-ab mon-desc"${open?' open':''}><summary class="mon-ab-hd"><span class="mon-ab-name">설명</span><span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${d}</div></details>`;
+    if(g.replace(/<[^>]+>/g,'').trim()) h+=`<details class="mon-ab mon-desc"><summary class="mon-ab-hd"><span class="mon-ab-name">마스터 메모</span><span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${g}</div></details>`;
+    return h;
+  }
+  function _iwrLine(a){
+    const d=[],p=(l,x)=>{ if(x.length) d.push(`<b>${l}</b> ${x.join(', ')}`); };
+    p('면역',_iwrTxt(a.immunities)); p('저항',_iwrTxt(a.resistances,1)); p('약점',_iwrTxt(a.weaknesses,1));
+    return d.length?`<div class="mon-line">${d.join('; ')}</div>`:'';
+  }
+  // 소지품(무기·방어구·장비): 이름과 수량, 설명이 있으면 펼침
+  const GEAR=new Set(['weapon','armor','shield','equipment','consumable','ammo','treasure','backpack','book','kit']);
+  function gear(c){ const e=_koOf(c); return (c.items||[]).filter(i=>GEAR.has(i.type)).map(i=>{ const k=_koItem(e,i); return {type:i.type,name:(k&&k.name)||i.name,qty:i.system?.quantity||1,desc:c.more?(k&&k.description)||'':''}; }); }
+  function _gearSec(c){
+    const g=gear(c); if(!g.length) return '';
+    const nm=x=>_esc(x.name)+(x.qty>1?` ×${x.qty}`:'');
+    let h=`<div class="mon-sec"><div class="mon-sec-hd">소지품</div>`;
+    const a=g.filter(x=>!x.desc), b=g.filter(x=>x.desc);
+    if(a.length) h+=`<div class="mon-line mon-gear">${a.map(nm).join(', ')}</div>`;
+    for(const x of b) h+=`<details class="mon-ab"><summary class="mon-ab-hd"><span class="mon-ab-name">${nm(x)}</span><span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${resolveFoundryRefs(x.desc)}</div></details>`;
+    return h+'</div>';
+  }
+  function lores(c){ const e=_koOf(c); return _items(c,'lore').map(i=>{ const k=_koItem(e,i); return {name:(k&&k.name)||i.name,mod:i.system?.mod?.value??0}; }); }
 
-    let h='<div class="mon">';
-    // ── 헤더 (FVTT 붉은 배너) ──
-    h+=`<div class="mon-head">`;
-    h+= _ico?`<img class="mon-portrait" src="${_ico}" alt="" loading="lazy">`:`<div class="mon-portrait mon-portrait-ph"><pf-icon name=paw></pf-icon></div>`;
-    h+=`<div class="mon-titles"><div class="mon-name">${_esc(v.name.ko)}</div><div class="mon-en">${_esc(v.name.en)}</div></div>`;
-    h+=`<div class="mon-lv"><span>크리처</span><b>${v.level}</b></div>`;
-    h+=`</div>`;
-
-    h+=`<div class="mon-body">`;
-    // ── 특성 칩 ──
-    const traitChips=[];
-    if(v.traits.rarity!=='common') traitChips.push(`<span class="mon-trait rar-${v.traits.rarity}">${_esc(RARITY_KO[v.traits.rarity]||v.traits.rarity)}</span>`);
-    if(v.traits.sizeKo) traitChips.push(`<span class="mon-trait">${_esc(v.traits.sizeKo)}</span>`);
-    v.traits.value.forEach(t=>traitChips.push(_traitChip(t)));
-    if(traitChips.length) h+=`<div class="mon-traits">${traitChips.join('')}</div>`;
-
-    // ── 방어 타일 (AC/HP/내성/지각) ──
-    h+=`<div class="mon-def">`;
-    h+=`<div class="mon-stat mon-ac"><div class="mon-stat-lbl">AC</div><div class="mon-stat-val">${v.ac}</div></div>`;
-    h+=`<div class="mon-stat mon-hp"><div class="mon-stat-lbl">HP</div><div class="mon-stat-val">${v.hp.value}</div></div>`;
-    v.saves.forEach(s=>{ h+=`<div class="mon-stat"><div class="mon-stat-lbl">${s.ko}</div><div class="mon-stat-val">${sign(s.mod)}</div></div>`; });
-    h+=`<div class="mon-stat"><div class="mon-stat-lbl">지각</div><div class="mon-stat-val">${sign(v.perception.mod)}</div></div>`;
-    h+=`</div>`;
-
-    // ── 능력치 타일 ──
-    h+=`<div class="mon-abils">${v.abilities.map(a=>`<div class="mon-abil"><div class="mon-abil-k">${a.ko}</div><div class="mon-abil-v">${sign(a.mod)}</div></div>`).join('')}</div>`;
-
-    // ── 부가 정보 라인 (이동/감각/언어/면역·저항·약점) ──
-    const senses=v.perception.senses.map(s=>_g('sense',s));
-    h+=`<div class="mon-lines">`;
-    h+=`<div class="mon-line"><b>이동</b> ${v.speeds.map(s=>`${SPK[s.type]!==undefined?SPK[s.type]:s.type+' '}${s.value}피트`).join(', ')}</div>`;
-    const senseTxt=[senses.map(_esc).join(', '), v.perception.details?_esc(v.perception.details):''].filter(Boolean).join('; ');
-    if(senseTxt) h+=`<div class="mon-line"><b>감각</b> ${senseTxt}</div>`;
-    if(e&&e.languages) h+=`<div class="mon-line"><b>언어</b> ${_esc(e.languages)}</div>`;
-    const dw=[];
-    if(imm.length) dw.push(`<b>면역</b> ${imm.map(_esc).join(', ')}`);
-    if(res.length) dw.push(`<b>저항</b> ${res.map(_esc).join(', ')}`);
-    if(wk.length) dw.push(`<b>약점</b> ${wk.map(_esc).join(', ')}`);
-    if(dw.length) h+=`<div class="mon-line">${dw.join('; ')}</div>`;
-    if(v.hp.details) h+=`<div class="mon-line"><b>HP 비고</b> ${_esc(v.hp.details)}</div>`;
-    h+=`</div>`;
-
-    // ── 기술 칩 ──
-    if(v.skills.length) h+=`<div class="mon-skills">${v.skills.map(s=>{const ko=_g('skill',s.key);return `<span class="mon-skill">${_esc(ko)} <b>${sign(s.mod)}</b></span>`;}).join('')}</div>`;
-
-    // 라이더 효과 한글화 준비
+  function _strikeSec(c,v,e){
+    if(!v.strikes.length) return '';
     const _abMap={}; (c.items||[]).forEach(i=>{ const k=_koItem(e,i); if(i.slug&&k&&k.name) _abMap[i.slug]=_abMap[i.slug.replace(/-s-/g,'s-')]=k.name; }); (v.abilitiesList||[]).forEach(a=>{ if(a.slug) _abMap[a.slug]=a.name.ko; });
-    const _effKo=s=> _abMap[s] || _gloss.attackEffect[s] || _gloss.condition[s] || _g('trait',s);
-
-    // ── 공격(타격) 카드 ──
-    if(v.strikes.length){
-      h+=`<div class="mon-sec"><div class="mon-sec-hd">공격</div>`;
-      for(const st of v.strikes){
-        const dmg=st.damage.map(d=>`${d.formula} ${DMG_KO[d.type]!==undefined&&DMG_KO[d.type]?DMG_KO[d.type]:(d.type==='untyped'?'피해':d.type)}`).join(' + ');
-        const eff=(st.effects||[]).map(s=>_esc(_effKo(s)));
-        const lbl=_esc(st.name.ko);
-        h+=`<div class="mon-strike">`;
-        h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name">${lbl}</span><span class="mon-strike-atk">${sign(st.bonus)}</span></div>`;
-        h+=`<div class="mon-strike-bd"><span class="mon-strike-dmg">${dmg||'—'}</span>`;
-        if(st.range) h+=`<span class="mon-strike-rng">사거리 ${st.range}피트${st.reload!=null?` · 재장전 ${st.reload}`:''}</span>`;
-        h+=`</div>`;
-        if(st.traits.length||eff.length){
-          h+=`<div class="mon-strike-tr">${st.traits.map(t=>_traitChip(t,'sm')).join('')}${eff.length?`<span class="mon-plus">＋ ${eff.join(', ')}</span>`:''}</div>`;
-        }
-        h+=`</div>`;
-      }
+    const _effKo=s=> _abMap[s] || _abMap[s.normalize('NFD').replace(/[\u0300-\u036f]/g,'')] || _gloss.attackEffect[s] || _gloss.condition[s] || _g('trait',s);
+    const CAT={persistent:'지속 ',splash:'방사 ',precision:'정밀 '};
+    let h=`<div class="mon-sec"><div class="mon-sec-hd">공격</div>`;
+    for(const st of v.strikes){
+      const dmg=st.damage.filter(d=>d.formula).map(d=>`${_dmgAdj(d.formula,d.adj)} ${CAT[d.category]||''}${DMG_KO[d.type]!==undefined&&DMG_KO[d.type]?DMG_KO[d.type]:(!d.type||d.type==='untyped'?'피해':_resName(d.type))}`).join(' + ');
+      const eff=(st.effects||[]).map(s=>_esc(_effKo(s)));
+      const map=st.traits.includes('agile')?4:5;
+      h+=`<div class="mon-strike">`;
+      h+=`<div class="mon-strike-hd"><img class="mon-ico" src="${itemIcon(st,'melee')}" alt="" loading="lazy"><span class="mon-strike-type">${st.range?'원거리':'근접'}</span><span class="mon-strike-name">${_esc(st.name.ko)}</span><span class="mon-strike-atk">${_sign(st.bonus)}${c.type==='hazard'?'':` <small title="다중 공격 페널티를 넣은 둘째·셋째 공격">${_sign(st.bonus-map)} / ${_sign(st.bonus-2*map)}</small>`}</span></div>`;
+      h+=`<div class="mon-strike-bd"><span class="mon-strike-dmg">${dmg||'—'}</span>`;
+      if(st.range) h+=`<span class="mon-strike-rng">사거리 ${st.range}피트${st.reload!=null?` · 재장전 ${_esc(st.reload)}`:''}</span>`;
+      h+=`</div>`;
+      if(st.traits.length||eff.length) h+=`<div class="mon-strike-tr">${st.traits.map(t=>_traitChip(t,'sm')).join('')}${eff.length?`<span class="mon-plus">＋ ${eff.join(', ')}</span>`:''}</div>`;
       h+=`</div>`;
     }
-
-    // ── 시전(주문) 섹션 — 공격/능력처럼 박스 + 클릭 펼침(설명·메타) ──
+    return h+`</div>`;
+  }
+  // 시전(주문) — 공격/능력처럼 박스 + 클릭 펼침(설명·메타)
+  function _castSec(c,v){
+    let h='';
     for(const sc of v.spellcasting){
-      h+=`<div class="mon-sec"><div class="mon-sec-hd">${_esc(sc.name.ko)}${sc.dc!=null?`<span class="mon-sc-dc">DC ${sc.dc}</span>`:''}${sc.attack!=null?`<span class="mon-sc-dc">명중 ${sign(sc.attack)}</span>`:''}</div>`;
+      const fp=sc.prepType==='focus'&&c.system?.resources?.focus?.max;
+      h+=`<div class="mon-sec"><div class="mon-sec-hd">${_esc(sc.name.ko)}${sc.dc!=null?`<span class="mon-sc-dc">DC ${sc.dc}</span>`:''}${sc.attack!=null?`<span class="mon-sc-dc">명중 ${_sign(sc.attack)}</span>`:''}${fp?`<span class="mon-sc-dc">집중 점수 ${fp}</span>`:''}</div>`;
       const byRank={};
       sc.spells.forEach(sp=>{ (byRank[sp.rank]=byRank[sp.rank]||[]).push(sp); });
       Object.keys(byRank).map(Number).sort((a,b)=>b-a).forEach(r=>{
-        h+=`<div class="mon-spell-rankhd">${r===0?'캔트립':r+'레벨'}</div>`;
+        const n=sc.prepType==='spontaneous'&&r>0&&sc.slots['slot'+r]?.max;
+        h+=`<div class="mon-spell-rankhd">${r===0?`캔트립 (${sc.auto}랭크)`:r+'랭크'}${n?` (칸 ${n}개)`:''}</div>`;
         for(const sp of byRank[r]){
           const spico=`<img class="mon-ico mon-ico-sm" src="${itemIcon(sp,'spell')}" alt="" loading="lazy">`;
           const ch=_glyph(sp.time);
@@ -534,40 +599,128 @@
           const trs=(sp.traits||[]).map(t=>_traitChip(t,'sm')).join('');
           const meta=_spellMetaLine(sp);
           const desc=sp.desc.ko?resolveFoundryRefs(sp.desc.ko):'';
-          if(desc||meta){
-            h+=`<details class="mon-ab"><summary class="mon-ab-hd">${spico}${gl}<span class="mon-ab-name">${_esc(sp.name.ko)}</span>${trs}<span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${meta}${desc}</div></details>`;
-          } else {
-            h+=`<div class="mon-ab no-desc"><div class="mon-ab-hd">${spico}${gl}<span class="mon-ab-name">${_esc(sp.name.ko)}</span>${trs}</div></div>`;
-          }
+          const nm=_esc(sp.name.ko)+(sp.times>1?` ×${sp.times}`:'')+(sp.uses>1&&sp.uses<99?` <small>1일 ${sp.uses}회</small>`:'');
+          if(desc||meta) h+=`<details class="mon-ab"><summary class="mon-ab-hd">${spico}${gl}<span class="mon-ab-name">${nm}</span>${trs}<span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${meta}${desc}</div></details>`;
+          else h+=`<div class="mon-ab no-desc"><div class="mon-ab-hd">${spico}${gl}<span class="mon-ab-name">${nm}</span>${trs}</div></div>`;
         }
       });
       h+=`</div>`;
     }
-
-    // ── 능력(행동) 카드 (설명 있으면 펼침 아코디언) ──
-    if(v.abilitiesList.length){
-      h+=`<div class="mon-sec"><div class="mon-sec-hd">능력</div>`;
-      for(const ab of v.abilitiesList){
-        // 아이콘: 테마 매칭되면 이미지, 아니면 깔끔한 행동비용 글리프 배지(밋밋한 기본 대신)
-        const themed=_abilThemeIcon((ab.name.en||'').toLowerCase());
-        const ch=_glyph(ab.actions!=null?ab.actions:ab.actionType);
-        const ico = themed
-          ? `<img class="mon-ico" src="${_ITEM_ICON_BASE+themed}?v=${_IIMG_VER}" alt="" loading="lazy">`
-          : (ch ? `<span class="mon-ico mon-ico-glyph action-glyph">${ch}</span>`
-                : `<img class="mon-ico" src="${itemIcon(ab,'action')}" alt="" loading="lazy">`);
-        const g = themed ? _actGlyph(ab) : '';   // 테마 이미지일 때만 행동경제 글리프 별도 표기(배지면 중복 생략)
-        const trs=(ab.traits||[]).map(t=>_traitChip(t,'sm')).join('');
-        const desc=ab.desc.ko?resolveFoundryRefs(ab.desc.ko):'';
-        if(desc){
-          h+=`<details class="mon-ab"><summary class="mon-ab-hd">${ico}${g}<span class="mon-ab-name">${_esc(ab.name.ko)}</span>${trs}<span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${desc}</div></details>`;
-        } else {
-          h+=`<div class="mon-ab no-desc"><div class="mon-ab-hd">${ico}${g}<span class="mon-ab-name">${_esc(ab.name.ko)}</span>${trs}</div></div>`;
-        }
-      }
-      h+=`</div>`;
+    return h;
+  }
+  const PER_KO={turn:'턴마다',round:'라운드마다',day:'하루',hour:'1시간에',minute:'1분에',PT1M:'1분에',PT10M:'10분에',PT1H:'1시간에',PT24H:'24시간에',P1W:'일주일에',P1M:'한 달에',P1Y:'1년에'};
+  // 능력(행동) 카드 (설명 있으면 펼침 아코디언)
+  function _abilSec(v,title){
+    if(!v.abilitiesList.length) return '';
+    let h=`<div class="mon-sec"><div class="mon-sec-hd">${title||'능력'}</div>`;
+    for(const ab of v.abilitiesList){
+      // 아이콘: 테마 매칭되면 이미지, 아니면 깔끔한 행동비용 글리프 배지(밋밋한 기본 대신)
+      const themed=_abilThemeIcon((ab.name.en||'').toLowerCase());
+      const ch=_glyph(ab.actions!=null?ab.actions:ab.actionType);
+      const ico = themed
+        ? `<img class="mon-ico" src="${_ITEM_ICON_BASE+themed}?v=${_IIMG_VER}" alt="" loading="lazy">`
+        : (ch ? `<span class="mon-ico mon-ico-glyph action-glyph">${ch}</span>`
+              : `<img class="mon-ico" src="${itemIcon(ab,'action')}" alt="" loading="lazy">`);
+      const g = themed ? _actGlyph(ab) : '';   // 테마 이미지일 때만 행동경제 글리프 별도 표기(배지면 중복 생략)
+      const trs=(ab.traits||[]).map(t=>_traitChip(t,'sm')).join('');
+      const fr=ab.frequency&&ab.frequency.max?`<div class="mon-spell-meta"><b>빈도</b> ${PER_KO[ab.frequency.per]||''} ${ab.frequency.max}회</div>`:'';
+      const desc=ab.desc.ko?resolveFoundryRefs(ab.desc.ko):'';
+      if(desc) h+=`<details class="mon-ab"><summary class="mon-ab-hd">${ico}${g}<span class="mon-ab-name">${_esc(ab.name.ko)}</span>${trs}<span class="mon-ab-caret">▾</span></summary><div class="mon-ab-bd">${fr&&!/빈도/.test(desc)?fr:''}${desc}</div></details>`;
+      else h+=`<div class="mon-ab no-desc"><div class="mon-ab-hd">${ico}${g}<span class="mon-ab-name">${_esc(ab.name.ko)}</span>${trs}</div></div>`;
     }
+    return h+`</div>`;
+  }
+  const _num=x=>typeof x==='number'?x:(x&&typeof x==='object'?(x.value??null):(x==null||x===''?null:+x));
 
-    return h+'</div></div>';
+  function _npc(c,v,e){
+    const a=c.system.attributes||{}, sd=e?.savesd||{}, sv=c.system.saves||{};
+    let h=_traitRow(v,v.adj?[v.adj==='elite'?'정예':'약화']:null);
+    h+=`<div class="mon-def">${_tile('AC',v.ac,'mon-ac')}${_tile('HP',v.hp.value,'mon-hp')}${v.saves.map(s=>_tile(s.ko,_sign(s.mod))).join('')}${_tile('지각',_sign(v.perception.mod))}</div>`;
+    h+=`<div class="mon-abils">${v.abilities.map(x=>`<div class="mon-abil"><div class="mon-abil-k">${x.ko}</div><div class="mon-abil-v">${_sign(x.mod)}</div></div>`).join('')}</div>`;
+    const senses=v.perception.senses.map(s=>_esc(_g('sense',s.type))+(s.acuity&&s.acuity!=='precise'&&s.range!=null?`(${s.acuity==='vague'?'막연':'부정확'})`:'')+(s.range!=null&&isFinite(s.range)?` ${s.range}피트`:''));
+    const more=e?.speeds?`; ${_esc(e.speeds)}`:'';
+    h+=`<div class="mon-lines">`;
+    if(e?.blurb) h+=`<div class="mon-line mon-blurb">${_esc(e.blurb)}</div>`;
+    h+=_line('이동',v.speeds.filter(s=>s.value||s.type==='land').map(s=>`${SPK[s.type]!==undefined?SPK[s.type]:s.type+' '}${s.value}피트`).join(', ')+more);
+    h+=_line('감각',[senses.join(', '),v.perception.details?_esc(v.perception.details):''].filter(Boolean).join('; '));
+    const lg=(c.system.details?.languages?.value||[]).map(x=>_esc(_g('language',x)));
+    h+=_line('언어',[lg.join(', '),e?.languages?_esc(e.languages):''].filter(Boolean).join('; '));
+    h+=_line('AC 비고',e?.acdetails?_esc(e.acdetails):'');
+    h+=_line('내성 비고',[e?.allsaves||'',...['fortitude','reflex','will'].map(k=>{ const t=c.more?sv[k]?.saveDetail:sd[k]; return t?`${SAVE_KO[k]} ${t}`:''; })].filter(Boolean).map(_esc).join('; '));
+    const hard=_num(a.hardness); if(hard) h+=_line('경도',hard);
+    h+=_iwrLine(a);
+    h+=_line('HP 비고',_note(v.hp.details));
+    h+=`</div>`;
+    const chips=v.skills.map(s=>`<span class="mon-skill">${_esc(_g('skill',s.key))} <b>${_sign(s.mod)}</b>${[...s.special.map(x=>`${_esc(x.label)} ${_sign(x.base)}`),s.note?_esc(s.note):''].filter(Boolean).map(x=>` <small>(${x})</small>`).join('')}</span>`)
+      .concat(v.lores.map(s=>`<span class="mon-skill">${_esc(s.name)} <b>${_sign(s.mod)}</b></span>`));
+    if(chips.length) h+=`<div class="mon-skills">${chips.join('')}</div>`;
+    return h+_strikeSec(c,v,e)+_castSec(c,v)+_abilSec(v)+_gearSec(c)+_desc(e);
+  }
+  function _hazard(c,v,e){
+    const s=c.system, a=s.attributes||{}, st=_num(a.stealth), hard=_num(a.hardness), max=v.hp.max||v.hp.value;
+    let h=_traitRow({...v,traits:{...v.traits,sizeKo:''}},[s.details?.isComplex?'복합':'단순']);
+    const t=[]; if(st!=null) t.push(_tile('은신 DC',st+10));
+    if(a.ac?.value) t.push(_tile('AC',a.ac.value,'mon-ac'));
+    v.saves.forEach(x=>{ if(x.mod) t.push(_tile(x.ko,_sign(x.mod))); });
+    if(hard) t.push(_tile('경도',hard));
+    if(max) t.push(_tile('HP',max,'mon-hp'),_tile('BT',Math.floor(max/2)));
+    if(t.length) h+=`<div class="mon-def">${t.join('')}</div>`;
+    h+=`<div class="mon-lines">`;
+    if(st!=null||e?.stealth) h+=_line('은신',[st!=null?_sign(st):'',_plain(e?.stealth)].filter(Boolean).join(' '));
+    h+=_iwrLine(a)+_line('HP 비고',_note(v.hp.details))+`</div>`;
+    h+=_block('설명',e?.description)+_block('무력화',e?.disable);
+    h+=_strikeSec(c,v,e)+_castSec(c,v)+_abilSec(v)+_block('일과',e?.routine)+_block('재설정',e?.reset);
+    return h+_gearSec(c)+(e?.gmnotes?_desc({gmnotes:e.gmnotes}):'');
+  }
+  function _vehicle(c,v,e){
+    const s=c.system, a=s.attributes||{}, sp=s.details?.space||{}, max=v.hp.max||0;
+    let h=_traitRow(v);
+    h+=`<div class="mon-def">${_tile('AC',a.ac?.value??0,'mon-ac')}${_tile('인내',_sign(s.saves?.fortitude?.value??0))}${_num(a.hardness)?_tile('경도',_num(a.hardness)):''}${_tile('HP',max,'mon-hp')}${_tile('BT',Math.floor(max/2))}</div><div class="mon-lines">`;
+    h+=_line('가격',s.details?.price?`${s.details.price}gp`:'');
+    if(sp.long||sp.wide||sp.high) h+=_line('공간',`길이 ${sp.long||0}피트, 너비 ${sp.wide||0}피트, 높이 ${sp.high||0}피트`);
+    h+=_line('승무원',_esc(e?.crew||''))+_line('승객',_esc(e?.passengers||''))+_line('조종 판정',_esc(e?.piloting||''))+_line('속도',_esc(e?.speeds||''));
+    const cd=_num(a.collisionDC), dm=a.collisionDamage?.value;
+    if(dm||cd) h+=_line('충돌',[dm?`${_esc(dm)} 피해`:'',cd?`DC ${cd}`:''].filter(Boolean).join(', '));
+    h+=_iwrLine(a)+_line('HP 비고',_note(v.hp.details))+`</div>`;
+    return h+_strikeSec(c,v,e)+_abilSec(v)+_gearSec(c)+_desc(e,true);
+  }
+  const ARMY_KO={infantry:'보병',cavalry:'기병',skirmisher:'척후병',siege:'공성'};
+  function _army(c,v,e){
+    const s=c.system, a=s.attributes||{}, w=s.weapons||{};
+    const t={...v,traits:{...v.traits,sizeKo:'',value:v.traits.value.filter(x=>!ARMY_KO[x])}};
+    let h=_traitRow(t,v.traits.value.filter(x=>ARMY_KO[x]).map(x=>ARMY_KO[x]));
+    h+=`<div class="mon-def">${_tile('AC',a.ac?.value??0,'mon-ac')}${_tile('HP',a.hp?.max??0,'mon-hp')}${_tile('기동',_sign(s.saves?.maneuver??0))}${_tile('사기',_sign(s.saves?.morale??0))}${_tile('정찰',_sign(s.scouting??0))}</div><div class="mon-lines">`;
+    h+=_line('모집 DC',s.recruitmentDC||'')+_line('소비',s.consumption||'')+_line('패주 한계',a.hp?.routThreshold?`HP ${a.hp.routThreshold}`:'');
+    const wp=(l,x)=>x&&x.name?_line(l,_esc(x.name)+(x.potency?` (+${x.potency})`:'')):'';
+    h+=wp('근접 무기',w.melee)+wp('원거리 무기',w.ranged)+(w.ranged?.name&&s.resources?.ammunition?.max?_line('탄약',`${s.resources.ammunition.max}회`):'')+`</div>`;
+    const f=_items(c,'campaignFeature').map(i=>({id:i._id,slug:i.slug,name:{ko:_koItem(e,i)?.name||i.name,en:i.name},actionType:'passive',actions:null,traits:[],desc:{ko:_koItem(e,i)?.description||''}}));
+    return h+_abilSec({abilitiesList:v.abilitiesList.concat(f)},'전술과 능력')+_desc(e,true);
+  }
+  const BIO_KO={appearance:'외모',backstory:'배경 이야기',attitude:'태도',beliefs:'신념',likes:'좋아하는 것',dislikes:'싫어하는 것',catchphrases:'말버릇',birthPlace:'출생지',campaignNotes:'캠페인 메모',allies:'동료',enemies:'적',organizations:'조직'};
+  const RANK_KO=['비숙련','숙련','전문가','달인','전설'];
+  function _character(c,v,e){
+    const s=c.system, it=c.items||[], nm=i=>_koItem(e,i)?.name||i.name, pick=t=>it.filter(i=>i.type===t).map(nm).map(_esc).join(', ');
+    let h=_traitRow({...v,traits:{...v.traits,sizeKo:''}})+`<div class="mon-lines">`;
+    h+=_line('혈통',[pick('ancestry'),pick('heritage')].filter(Boolean).join(' / '))+_line('배경',pick('background'))+_line('클래스',pick('class'))+_line('신격',pick('deity'));
+    h+=_line('주인',c.type==='familiar'&&e.creature?_esc(e.creature):'')+_line('성별',_esc(e.gender||''))+_line('나이',_esc(e.age||''));
+    if(s.attributes?.hp?.value&&c.type!=='familiar') h+=_line('HP',s.attributes.hp.value);
+    const ab=s.boosts||{}, bk=Object.keys(ab).filter(k=>ab[k]?.length);
+    h+=_line('능력치 부양',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join('·')}`).join(', '));
+    h+=_line('기술',Object.entries(s.skills||{}).map(([k,x])=>`${_esc(_g('skill',k))} ${RANK_KO[x.rank]||''}`).concat(it.filter(i=>i.type==='lore').map(i=>`${_esc(nm(i))} ${RANK_KO[i.system?.proficient?.value]||''}`)).join(', '));
+    h+=_line('언어',(s.languages||[]).map(x=>_esc(_g('language',x))).join(', '));
+    h+=_line('권장 행동',(e.edicts||[]).map(_esc).join(', '))+_line('금기',(e.anathema||[]).map(_esc).join(', '))+`</div>`;
+    const list=(t,ty)=>{ const x=it.filter(i=>i.type===ty).map(nm); return x.length?`<div class="mon-sec"><div class="mon-sec-hd">${t}</div><div class="mon-line mon-gear">${x.map(_esc).join(', ')}</div></div>`:''; };
+    h+=list('재주와 클래스 특징','feat')+_abilSec({...v,abilitiesList:v.abilitiesList})+_castSec(c,v)+_gearSec(c);
+    for(const [k,t] of e.bio||[]) h+=_block(BIO_KO[k]||k,/</.test(t)?t:_esc(t));
+    return h;
+  }
+  const _RENDER={hazard:_hazard,vehicle:_vehicle,army:_army,character:_character,familiar:_character};
+  function renderStatBlock(id,opts){
+    const c = getCreature(id); if(!c) return '<div class="mon-empty">크리처를 찾을 수 없습니다.</div>';
+    const e=_koOf(c)||{}, v=view(id);
+    v.lores=lores(c);
+    if(!c.type||c.type==='npc'){ v.adj=opts&&opts.adjust!==undefined?opts.adjust:(c.system.attributes?.adjustment||null); _adjust(v,v.adj); }
+    return `<div class="mon">${_head(c,v)}<div class="mon-body">${(_RENDER[c.type]||_npc)(c,v,e)}</div></div>`;
   }
 
   // ─── 특성 칩 클릭 → 설명 팝오버 (이벤트 위임 → 재렌더 안전) ──
@@ -686,6 +839,14 @@
 .mon-skills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
 .mon-skill{font-size:12px;background:#eee0bd;border:1px solid #c3a574;border-radius:1px;padding:2px 8px;}
 .mon-skill b{color:var(--m-accent);}
+.mon-skill small,.mon-ab-name small{font-size:11px;font-weight:400;color:var(--m-text2);}
+.mon-strike-atk small{font-size:12px;font-weight:600;color:var(--m-text2);}
+.mon-blurb{color:var(--m-text2);}
+.mon-gear{padding:5px 8px;line-height:1.7;}
+.mon-rule{margin:9px 0;font-size:13px;line-height:1.65;}
+.mon-rule>b{color:var(--m-accent);}
+.mon-rule p{margin:3px 0 6px;}
+.mon-desc{margin-top:13px;border-top:1px solid var(--m-fine);}
 .mon-spell-rankhd{font-size:11px;font-weight:800;color:var(--m-accent);margin:9px 0 4px;letter-spacing:.3px;}
 .mon-spell-meta{font-size:11.5px;color:var(--m-text2);margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--m-border);line-height:1.7;}
 .mon-spell-meta b{color:var(--m-text);font-weight:700;}
@@ -734,9 +895,9 @@ details.mon-ab[open] .mon-ab-hd{background:#eddbb5;box-shadow:inset 3px 0 var(--
     (doc.head || doc.documentElement).appendChild(s);
   }
 
-  const API = { load, ingest, getCreature, all, search, view,
+  const API = { load, loadMore, ensure, ingest, getCreature, all, search, view,
     name, level, traits, abilities, ac, hp, perception, saves, speeds, skills,
-    strikes, abilitiesList, spellcasting, resolveFoundryRefs, renderStatBlock,
+    strikes, abilitiesList, spellcasting, gear, lores, resolveFoundryRefs, renderStatBlock,
     bindInfo, injectStyles, STYLES, creatureIcon, itemIcon };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.MonsterDB = API;
