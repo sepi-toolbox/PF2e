@@ -15,8 +15,8 @@ const DesktopGear = (() => {
   const groups = {
     all: ['전체', {all:'전체', weapon:'무기', armor:'갑옷', shield:'방패'}],
     gear: ['장비', {adventure:'모험 장비', ammo:'탄약', misc:'기타', attachment:'무기 부착물'}],
-    consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'마법봉'}],
-    magic: ['마법 아이템', {all:'전체', invested:'투자', wand:'마법봉', rune:'룬'}],
+    consumable: ['소모품', {all:'전체', alchemical:'연금술', potion:'물약', oil:'기름', scroll:'두루마리', talisman:'부적', wand:'완드'}],
+    magic: ['마법 아이템', {all:'전체', invested:'투자', staff:'지팡이', wand:'완드', rune:'룬'}],
   };
   const combatFilters = {
     weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장',proficient:'숙련 보유'},
@@ -159,6 +159,8 @@ const DesktopGear = (() => {
       entries.push({item,group,kind});
     }
     for (const r of runes) entries.push({item:r,group:'magic',kind:'rune'});
+    const staff = entries.find(e=>e.item.slug === 'staff');   // 담을 주문을 직접 고르는 지팡이
+    if (staff) entries.push({...staff,item:{...staff.item,slug:GearUses.BLANK,name_ko:'빈 지팡이',name_en:'Staff (Blank)',price:'—',traits:['magical','staff',...staff.item.traits]}});
     const collator = new Intl.Collator('ko',{numeric:true});
     entries.sort((a,b) => Number(b.item.type==='kit')-Number(a.item.type==='kit') ||
       collator.compare(a.item.name_ko || '', b.item.name_ko || ''));
@@ -185,7 +187,7 @@ const DesktopGear = (() => {
     const rows = document.createDocumentFragment(), hit = new Map();
     for (const e of catalog) {
       const {item,group,kind,training} = e;
-      if (recipe && (item.type === 'kit' || item.type === 'treasure')) continue;
+      if (recipe && (item.type === 'kit' || item.type === 'treasure' || item.slug === GearUses.BLANK)) continue;
       // 무기에 새기는 룬도 무기 부착물에서 찾을 수 있다.
       const weaponRune = category === 'gear' && sub === 'attachment' && kind === 'rune' && item.attachTo === 'weapon';
       if (combatType) {
@@ -195,7 +197,9 @@ const DesktopGear = (() => {
           if (Number(el('prof-weapon-' + training)?.value || 0) < 2) continue;
         } else if (sub && sub !== 'all' && training !== sub) continue;
       } else {
-        if (!weaponRune && category !== 'all' && group !== category) continue;
+        // 지팡이는 무기지만 마법 아이템에서도 찾을 수 있다
+        const staff = category === 'magic' && (!sub || sub === 'all' || sub === 'staff') && kind === 'weapon' && item.traits.includes('staff');
+        if (!weaponRune && !staff && category !== 'all' && group !== category) continue;
         if (!weaponRune && sub && sub !== 'all' && kind !== sub && !item.traits?.includes(sub)) continue;
       }
       if (!PF2eEquip.matchesSearch(item,query)) continue;
@@ -205,7 +209,7 @@ const DesktopGear = (() => {
       const {group,kind} = hit.get(item);
       const row = button(item.name_ko || item.name_en, () => {
         if (!select(row,item.name_en || item.name_ko)) return;
-        const entry = kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.get('equipment',item.slug));
+        const entry = item.slug === GearUses.BLANK ? GearUses.blankStaff() : kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.get('equipment',item.slug));
         if (item.type === 'kit') entry.bulk = kitContents(entry)?.bulk ?? entry.bulk;
         modalSelected = entry;
         showEquipDetail(entry);

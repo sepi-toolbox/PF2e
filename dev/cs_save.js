@@ -228,7 +228,7 @@ function _syncBlock(info) {
 
 // ── 지시를 적용하는 방법 ──
 // 세는 값: 결과 값이 아니라 증감으로 보낸다(피해 10 → -10). 두 사람의 지시가 겹쳐도 둘 다 셈에 들어간다.
-var _SYNC_COUNTERS = /^(hp\.(cur|temp)|shieldHpCur|currency\.(pp|gp|sp|cp)|fields\.xp|heroPoints|spell\.fpCur|divineFontUsed|innateSpellsUsed\..+|equip\.\*\.qty|containers\.\*\.items\.\*\.qty)$/;
+var _SYNC_COUNTERS = /^(hp\.(cur|temp)|shieldHpCur|currency\.(pp|gp|sp|cp)|fields\.xp|heroPoints|spell\.fpCur|divineFontUsed|innateSpellsUsed\..+|equip\.\*\.(qty|_used\..+)|containers\.\*\.items\.\*\.(qty|_used\..+))$/;
 // 화면이 다시 계산하는 값: 겹쳐도 알릴 필요가 없다
 var _SYNC_DERIVED = /^(hp\.max|profs\.|skillProfs\.|spell\.(fpMax|tradition|type)|spellSlots\.|cantripSlots|bonusSpellSlots|trainableSkillSlots|armor\.(ac|dex)|shield\.(ac|hard|hp)$|vision|size|fields\.speed|equip\.\*\.(_attachedTo)$|weapons\.\*\.(_fromEquip|_eq)$)/;
 var _SYNC_TEXT = /^fields\.(notes|combatNotes|equipNotes)$/;

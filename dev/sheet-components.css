@@ -397,3 +397,21 @@ body:has(#dice-tray.open,.modal-overlay:not(.hidden),.pf-veil:not(.hidden),#gear
 .reflink-balloon .reflink-close {float:right;margin:-2px -4px 0 8px;color:var(--wine);font-size:17px;font-weight:700;line-height:1;cursor:pointer}
 .reflink-balloon :is(p,ul) {margin:5px 0}
 .reflink-balloon hr {border:0;border-top:1px solid var(--fine);margin:6px 0}
+/* 아이템 아래에 붙는 룬과 주문, 설명 위의 횟수 단추 */
+.use-bar {display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.use-btn {display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-family:inherit;font-size:13px;font-weight:600;line-height:1.4;cursor:pointer}
+.use-btn.off {opacity:.45}
+.sub-l {margin:6px 0 4px 6px;border-left:2px solid var(--border)}
+.sub-r {display:flex;align-items:center;gap:8px;width:100%;min-height:30px;padding:2px 6px 2px 10px;box-sizing:border-box;font-family:inherit;font-size:13px;text-align:left;color:var(--text);background:none;border:0;border-radius:0}
+button.sub-r {cursor:pointer}
+button.sub-r:hover {background:var(--accent-bg)}
+.sub-r+.sub-r {border-top:1px solid var(--border)}
+#app-layout .sub-r img {width:22px;height:22px;margin:0;border:1px solid var(--rule);border-radius:2px;flex:none}
+.sub-r>pf-icon,.sub-r>svg,.sub-ph {width:22px;flex:none;text-align:center}
+.sub-n {flex:1;min-width:0;overflow-wrap:anywhere}
+.sub-n.add {color:var(--wine)}
+.sub-m {flex:none;font-size:11px;color:var(--text2)}
+.equip-card>.sub-l {flex:1 1 100%;margin:0 0 2px 3px}
+#container-list .sub-l {margin:0 0 6px 6px}
+.ps-ranks {display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
+@media (max-width:900px) {.sub-r {min-height:38px} .use-btn {min-height:36px}}

@@ -21,7 +21,7 @@ try {
       await open(f); let a = await look();
       assert.ok(a.same, f + ' 다른 창'); assert.equal(a.title, title); if (!mobile) assert.equal(a.foot, title); assert.equal(a.tabs, '표준,마법,사용자 지정,전체'); assert.equal(a.subs, subs);
       assert.ok(a.rows.length > 3 && a.rows.some(r => r.coin), f + ' 값'); assert.ok(a.rows.every(r => r.w), f + ' 줄 넘침'); assert.ok(a.rows.every(r => r.lv !== '0레벨')); await shot(title.replace(/ /g, ''));
-      await p.evaluate(() => document.querySelector('[data-cat=magic]').click()); await wait(200); a = await look(); assert.ok(a.rows.length > 3 && a.rows.every(r => /^\d+레벨$/.test(r.lv)), f + ' 마법 레벨'); assert.ok(a.rows.every(r => r.w), f + ' 마법 줄 넘침'); if (a.rows.some(r => r.cut)) console.log(width, title, '이름 잘림', a.rows.filter(r => r.cut).map(r => r.n).join(' / ')); await shot(title.replace(/ /g, '') + '-마법');
+      await p.evaluate(() => document.querySelector('[data-cat=magic]').click()); await wait(200); a = await look(); assert.ok(a.rows.length > 3 && a.rows.every(r => /^\d+레벨$/.test(r.lv) || r.n === '빈 지팡이'), f + ' 마법 레벨'); assert.ok(a.rows.every(r => r.w), f + ' 마법 줄 넘침'); if (a.rows.some(r => r.cut)) console.log(width, title, '이름 잘림', a.rows.filter(r => r.cut).map(r => r.n).join(' / ')); await shot(title.replace(/ /g, '') + '-마법');
     }
     // 숙련 보유: 화면의 숙련과 맞는가
     await open('openWeaponBrowse()'); const cnt = await p.evaluate(() => { const q = c => { [...document.querySelectorAll('#equip-subtabs button')].find(e => e.textContent === c).click(); return document.querySelectorAll('#modal-options .opt-row').length; }; const o = {}; for (const [c, s] of [['단순', 'simple'], ['군용', 'martial'], ['특수', 'advanced'], ['비무장', 'unarmed']]) o[c] = [q(c), +(document.getElementById('prof-weapon-' + s)?.value || 0) >= 2]; return { sum: Object.values(o).reduce((t, [n, ok]) => t + (ok ? n : 0), 0), got: q('숙련 보유'), o }; });
@@ -33,12 +33,12 @@ try {
     await open('openShieldBrowse()'); await pick('steel shield'); await give(); assert.ok(await p.evaluate(() => state.equip.at(-1)._equipped), '방패 장착');
     await open('openEquipBrowse(null)'); await pick('leather armor'); await give(); assert.ok(await p.evaluate(() => !state.equip.at(-1)._equipped), '장비 추가로 받은 갑옷은 여벌');
     await open('openWeaponBrowse()'); await pick('longsword'); await give(); assert.equal(await p.evaluate(() => state.equip.at(-1)._type), 'weapon');
-    // 고르는 창 설명, 가방 줄, 펼친 설명의 레벨
+    // 고르는 창 설명과 펼친 설명에는 레벨이 있고, 가방 줄에는 없다
     await open('openEquipBrowse()'); await pick('staff of fire'); if (!mobile) assert.equal(await p.$eval('#modal-detail .gear-level', e => e.textContent), '3레벨'); await shot('설명');
     await open('openEquipBrowse()'); await pick('Healing Potion (Lesser)'); const lv = await p.evaluate(() => modalSelected.level); await give(); assert.ok(lv > 0);
     await p.evaluate(() => { _equipGiveMode = null; modalSelected = PF2eEquip.getEquipLegacy('backpack') || PF2eEquip.getEquipLegacy('rope'); equipBrowseGive(); switchTab('equip'); }); await wait(200);
-    const bag = await p.evaluate(() => { const c = [...document.querySelectorAll('#equip-list .equip-card')]; const f = c.find(e => /레벨/.test(e.querySelector('.equip-card-sub').innerText)); f.querySelector('.equip-card-main').click(); return { t: f.innerText, none: c.filter(e => !/레벨/.test(e.querySelector('.equip-card-sub').innerText)).length, d: document.querySelector('.equip-inline-detail .tag-meta')?.textContent, over: document.documentElement.scrollWidth > innerWidth }; });
-    assert.ok(bag.t.includes(lv + '레벨'), bag.t); assert.ok(bag.none >= 1, '0레벨은 안 적는다'); assert.equal(bag.d, lv + '레벨'); assert.ok(!bag.over); await p.evaluate(() => document.querySelector('.equip-inline-detail').scrollIntoView({ block: 'center' })); await shot('가방');
+    const bag = await p.evaluate(() => { const c = [...document.querySelectorAll('#equip-list .equip-card')]; const f = c.find(e => /치유 물약/.test(e.innerText)); f.querySelector('.equip-card-main').click(); return { t: f.innerText, lv: c.filter(e => /레벨/.test(e.querySelector('.equip-card-sub').innerText)).length, d: document.querySelector('.equip-inline-detail .tag-meta')?.textContent, over: document.documentElement.scrollWidth > innerWidth }; });
+    assert.equal(bag.lv, 0, '가방 줄의 레벨'); assert.equal(bag.d, lv + '레벨'); assert.ok(!bag.over); await p.evaluate(() => document.querySelector('.equip-inline-detail').scrollIntoView({ block: 'center' })); await shot('가방');
     // 제조법 창은 그대로
     await open('addFormula()'); const r = await look(); assert.ok(r.same && r.rows.length > 100); if (!mobile) assert.equal(r.foot, '제조법 추가'); await p.evaluate(() => closeModal());
     assert.deepEqual(errs, []); console.log(width, '통과'); await p.close();

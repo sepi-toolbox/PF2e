@@ -42,6 +42,10 @@ function openRestModal() {
         <input type="checkbox" id="rest-spells" checked style="accent-color:var(--accent);width:18px;height:18px;">
         주문 슬롯 회복
       </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
+        <input type="checkbox" id="rest-items" checked style="accent-color:var(--accent);width:18px;height:18px;">
+        아이템의 충전과 하루 횟수 회복
+      </label>
     </div>
     ${_restDailyOn() ? _restDailyHtml() : (_hasAncestralLongevity() ? `
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
@@ -167,6 +171,7 @@ function applyRest() {
     // 선천 주문 사용 초기화
     state.innateSpellsUsed = {};
   }
+  if (document.getElementById('rest-items')?.checked) { GearUses.rest(); renderEquip(); }
   // 매일 준비 때 고르는 효과(계산 코어의 목록)
   document.querySelectorAll('#modal-options .rest-daily').forEach(sel => _setCoreToggleSub(sel.dataset.opt, sel.value));
   // 조상의 장수 임시 숙련 (계산 코어를 끈 경우의 옛 칸)
@@ -4540,13 +4545,14 @@ function _buildActionCard(costKey, nameKo, nameEn, traits, summary) {
   </div>`;
 }
 
-function showItemDetail(item) {
+function showItemDetail(item, ref) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
 
   const nameKo = item.name || item.name_ko || '';
   const nameEn = item.en || item.name_en || '';
-  let desc = item.desc || item.summary || '';
+  let desc = enrichRawDesc(item.desc || item.summary || '');
+  const levelTag = item.level > 0 ? `<span class="tag-meta">${item.level}레벨</span> ` : '';
 
   let tags = '';
   if (item.feat_level !== undefined) {
@@ -4564,9 +4570,9 @@ function showItemDetail(item) {
     desc = spellMeta + desc;
   } else if (item.damage !== undefined) {
     const wpTraits = (item.traits||[]).map(t=>traitTag(t)).join('');
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.damage||''}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
+    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">${item.damage||''}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
   } else if (item.ac_bonus !== undefined) {
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">AC+${item.ac_bonus}</span> <span class="tag-meta">${item.category||''}</span>
+    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">AC+${item.ac_bonus}</span> <span class="tag-meta">${item.category||''}</span>
             ${item.dex_cap!==null&&item.dex_cap!==undefined?`<span class="tag-meta">DEX상한: ${item.dex_cap}</span>`:''}
             ${item.hardness!==undefined?`<span class="tag-meta">경도: ${item.hardness}</span>`:''}
             ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (BT: ${item.bt})</span>`:''}
@@ -4581,6 +4587,9 @@ function showItemDetail(item) {
     tags = ancTraits ? `<div style="margin-bottom:2px;">${ancTraits}</div>` : '';
   } else if (item.subclass_type) {
     tags = `<span class="tag hl">${item.subclass_type}</span>`;
+  } else if (ref) {   // 가진 장비와 룬
+    const gearTraits = (item.traits || []).map(t => traitTag(t)).join('');
+    tags = (levelTag ? `<div style="margin-bottom:4px;">${levelTag}</div>` : '') + (gearTraits ? `<div style="margin-bottom:6px;">${gearTraits}</div>` : '');
   }
 
   // ── 클래스/배경/혈통: 초기 선택 UI 포함 상세 패널 ──
@@ -4620,6 +4629,7 @@ function showItemDetail(item) {
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${nameKo}</div>
     <div class="modal-detail-en">${nameEn}</div>
+    ${ref ? GearUses.bar(ref) : ''}
     <div class="modal-detail-tags">${tags}</div>
     <hr style="border:none;border-top:1px solid var(--border);margin:0 0 10px 0;">
     <div class="modal-detail-desc">${formatDescActions(desc, item)}${spellNotes}${_buildFeatActionCard(item)}</div>

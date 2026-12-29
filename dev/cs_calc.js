@@ -1383,7 +1383,7 @@ function enrichRawDesc(desc) {
   try { if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) return PF2eData.enrichDesc(desc); } catch (e) {}
   return desc;
 }
-function infoCardHtml(item, type, showHeading) {
+function infoCardHtml(item, type, showHeading, ref) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
@@ -1429,12 +1429,13 @@ function infoCardHtml(item, type, showHeading) {
   } else if (nameEnD) {
     heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
   }
-  return `${heading}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
+  return `${heading}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
 }
 
-function showInfo(type, name) {
+// ref: 가진 물건이면 그 자리(gear-uses.js). 충전과 횟수 단추가 설명 위에 붙는다
+function showInfo(type, name, ref) {
   if (!name) return;
-  const item = _infoResolveItem(type, name);
+  const item = (ref && GearUses.entry(GearUses.at(ref))) || _infoResolveItem(type, name);
 
   const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'갑옷 정보', shield:'방패 정보', gear:'장비 정보'};
   document.getElementById('modal-overlay').classList.remove('hidden');
@@ -1450,11 +1451,11 @@ function showInfo(type, name) {
   // Mobile: detail을 list 영역에 직접 표시
   if (window.innerWidth <= 900) {
     const listItems = document.getElementById('modal-options');
-    if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true)}</div>`;
+    if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true, ref)}</div>`;
   } else {
     const listEl = document.querySelector('#modal-overlay .modal-list');
     if (listEl) listEl.style.display = 'none';
-    showItemDetail(item);
+    showItemDetail(item, ref);
   }
 }
 
