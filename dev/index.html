@@ -286,6 +286,7 @@ body{
 .gear-box{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg3);display:flex;flex-direction:column;gap:7px;}
 .gear-box-label{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.5px;}
 /* 상세 설정 창 */
+#sheet-settings,#module-info{z-index:100002;}   /* 첫 화면(#mode-select 100000)에서도 위에 뜨게 */
 .set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;}
 .set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
 .set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
