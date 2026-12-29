@@ -526,7 +526,7 @@ function _applyOneEffect(fb, eff, feat, level) {
           _fromFeat: _fEN,
           _potency: 0, _striking: 0, _propertyRunes: [], _stowed: false, _twoHand: false
         };
-        state.weapons.push({id:'w-'+Date.now(), ...wData});
+        state.weapons.push({id:'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), ...wData});
       }
       break;
     }

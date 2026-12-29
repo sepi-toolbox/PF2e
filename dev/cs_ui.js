@@ -105,7 +105,7 @@ function iconCircle(scope, item, fallback) {
 
 function addWeapon(data) {
   const d = data || {name:'',atk:'',dmg:'',traits:''};
-  const id = 'w-'+Date.now();
+  const id = 'w-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
   // Ensure rune/stow fields exist
   if (d._potency === undefined) d._potency = 0;
   if (d._striking === undefined) d._striking = 0;
@@ -925,7 +925,7 @@ function _ensureWeaponCards() {
     const d = e._data || {};
     const isShield = false;
     state.weapons.push({
-      id: 'w-' + Date.now() + '-' + i,
+      id: 'w-' + Date.now() + '-' + i + Math.random().toString(36).slice(2, 6),
       name: d.name_ko || e.name || (isShield ? '방패' : '무기'),
       dmg: isShield ? '' : (d.damage || ''),
       traits: isShield ? '' : (d.traits || []).join(', '),
@@ -1739,7 +1739,8 @@ function toggleEquip(i) {
 function _purgeGhostGear() {
   const keep = new Set();
   state.weapons.forEach(w => { if (w && w._fromEquip != null) keep.add(w._fromEquip); });
-  const _isGear = e => e && e._type === 'weapon';
+  // 번호가 i 로 시작하는 것은 이 버그가 없어진 뒤에 받은 물건이다. 동시에 고치다 카드만 빠진 것이라 지우지 않는다(카드는 무기 탭이 다시 만든다)
+  const _isGear = e => e && e._type === 'weapon' && !/^i/.test(e._uid || '');
   if (!state.equip.some((e, i) => _isGear(e) && !keep.has(i))) return 0;
   const oldToNew = {}; const survivors = []; let removed = 0;
   state.equip.forEach((e, i) => {
