@@ -95,7 +95,7 @@ const what = b => [(b.classes || []).length ? '클래스 ' + b.classes.join(', '
 const hits = () => { const q = $('bk-q').value.trim().toLowerCase(); return q ? books.filter(b => (name(b) + ' ' + b.t + ' ' + (b.classes || []).join(' ') + ' ' + (b.ancestries || []).join(' ')).toLowerCase().includes(q)) : books; };
 function draw() {
   if (!loaded) return; const l = hits(), q = $('bk-q').value.trim();
-  $('bk-list').innerHTML = GR.map(([g, t, note]) => { const r = l.filter(b => b.g === g); if (!r.length) return ''; const n = r.filter(b => on.has(b.t)).length, fold = folded[g] && !q;
+  $('bk-list').innerHTML = '<p class="pf-note">「리마스터 전」이 붙은 책의 자료는 레거시 사용을 켰을 때만 보입니다. GM 로비의 세션 화면에서 모두에게 켤 수 있습니다.</p>' + GR.map(([g, t, note]) => { const r = l.filter(b => b.g === g); if (!r.length) return ''; const n = r.filter(b => on.has(b.t)).length, fold = folded[g] && !q;
     return `<section class="pf-card bk-sec"><h2 class="pf-band">${t} <small>${g === 'core' ? note : n + '/' + r.length + '권'}</small>${g === 'etc' && !q ? `<button class="pf-button small" data-fold="${g}" aria-expanded="${!fold}">${fold ? '펼치기' : '접기'}</button>` : ''}</h2>${fold ? '' : r.map(b => `<label class="bk ${g === 'core' ? 'fix' : ''}"><input type="checkbox" data-t="${esc(b.t)}" ${g === 'core' ? 'checked disabled' : on.has(b.t) ? 'checked' : ''}><span><b>${esc(name(b))}${b.old ? '<i>리마스터 전</i>' : ''}</b>${what(b).map(x => `<small>${esc(x)}</small>`).join('')}</span></label>`).join('')}</section>`; }).join('') || '<p class="pf-note">찾는 책이 없습니다.</p>';
   foot();
 }

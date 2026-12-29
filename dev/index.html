@@ -65,8 +65,11 @@ window.PF2eOverrideFetcher = function(cat){
 // 마스터가 연 책 목록 — 세션마다 따로(GM 로비 → 세션 → 「공개할 책」). 문서 = data_overrides*/books_<세션ID>, 읽기는 누구나, 쓰기는 소유자만.
 //   세션에 들어 있지 않으면 코어만. 연결이 느리거나 끊기면 이 기기가 그 세션에서 마지막으로 받은 목록을 쓴다.
 var _booksOff = null, _booksSid = null;
-function _booksKey(o){ return o.world + '#' + o.open.slice().sort().join('|'); }   // o = {open:[책], world:'' 또는 'dnd'}
-function _booksClean(d){ d = d || {}; return { open: Array.isArray(d.open) ? d.open.filter(function(x){ return typeof x === 'string'; }) : [], world: d.world === 'dnd' ? 'dnd' : '' }; }
+// 이 기기에서 고른 것(설정 → 상세 설정). 둘 다 처음에는 꺼져 있고, 마스터가 세션에서 켠 것은 늘 켜진다. dnd = 디앤디 모드, legacy = 리마스터 전 자료까지 모두
+function _sheetOpts(){ try { var o = JSON.parse(localStorage.getItem(PF_LS('pf2e_sheet_opts')) || '{}') || {}; return { dnd: o.dnd === true, legacy: o.legacy === true }; } catch(e) { return { dnd: false, legacy: false }; } }
+function _booksMine(l){ var o = _sheetOpts(); window._booksForced = { dnd: l.world === 'dnd', legacy: l.legacy }; return { open: l.open, world: l.world || (o.dnd ? 'dnd' : ''), legacy: l.legacy || o.legacy }; }
+function _booksKey(l){ var o = _booksMine(l); return o.world + (o.legacy ? '+legacy' : '') + '#' + o.open.slice().sort().join('|'); }   // l = 세션 것 {open:[책], world:'' 또는 'dnd', legacy}
+function _booksClean(d){ d = d || {}; return { open: Array.isArray(d.open) ? d.open.filter(function(x){ return typeof x === 'string'; }) : [], world: d.world === 'dnd' ? 'dnd' : '', legacy: d.legacy === true }; }
 function _booksWatch(sid, cb){          // 그 세션의 목록을 지켜본다. cb(목록, 서버에서 온 것인지)
   if (_booksOff) { _booksOff(); _booksOff = null; }
   _booksSid = sid;
@@ -78,7 +81,7 @@ function _booksWatch(sid, cb){          // 그 세션의 목록을 지켜본다.
       if (sid !== _booksSid) return;
       if (!d.exists && d.metadata && d.metadata.fromCache) return;                 // 서버 답이 아직 없다
       var l = _booksClean(d.exists ? d.data() : null);
-      try { localStorage.setItem(key, JSON.stringify({ sid: sid, open: l.open, world: l.world })); } catch(e){}
+      try { localStorage.setItem(key, JSON.stringify({ sid: sid, open: l.open, world: l.world, legacy: l.legacy })); } catch(e){}
       cb(l, true);
     }, function(){ if (sid === _booksSid) cb(last, false); });
   } catch(e) { cb(last, false); }
@@ -90,7 +93,7 @@ function _bootSessionId(){
 window.PF2eBooksFetcher = function(){
   if (!window._booksPromise) window._booksPromise = new Promise(function(res){
     _booksWatch(_bootSessionId(), function(l, live){
-      if (window._booksApplied === undefined) { window._booksApplied = _booksKey(l); return res(l); }
+      if (window._booksApplied === undefined) { window._booksApplied = _booksKey(l); return res(_booksMine(l)); }
       if (!live) return;
       window._booksStale = _booksKey(l) !== window._booksApplied;
       if (typeof window._showBooksNotice === 'function') window._showBooksNotice(window._booksStale);
@@ -282,6 +285,12 @@ body{
 /* 박스로 묶는 컨트롤 그룹(주사위 색상 등) */
 .gear-box{border:1px solid var(--border);border-radius:8px;padding:8px;background:var(--bg3);display:flex;flex-direction:column;gap:7px;}
 .gear-box-label{font-size:10px;font-weight:700;color:var(--text2);letter-spacing:.5px;}
+/* 상세 설정 창 */
+.set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;}
+.set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
+.set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
+.set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
+#set-msg{flex:1;min-width:0;align-self:center;font-size:12px;line-height:1.4;color:var(--text2);word-break:keep-all;}
 /* 저장 슬롯 드롭다운(모달 대체) */
 .slot-caret{color:var(--text2);font-size:10px;}
 .slot-dropdown{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow-y:auto;padding:4px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;}
@@ -2141,6 +2150,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <button id="gear-sec-lobby" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="showModeSelect();"><pf-icon name=back></pf-icon> 로비로 돌아가기</button>
   <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 로그<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
+  <button id="gear-detail-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openSheetSettings()"><pf-icon name=settings></pf-icon> 상세 설정</button>
   <button id="gear-bug-btn" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
 
   <!-- ═══ 플레이어 시트 (플레이어 모드에서만) ═══ -->
@@ -2149,27 +2159,42 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button id="gear-join-session" class="btn btn-green" style="width:100%;justify-content:center;" onclick="if(typeof openJoinSessionModal==='function')openJoinSessionModal()"><pf-icon name=link></pf-icon> 세션 참가</button>
     <button class="btn btn-save-now" style="width:100%;justify-content:center;" onclick="saveToCloud();"><pf-icon name=save></pf-icon> 지금 저장 (클라우드)</button>
     <div id="slot-bar" style="display:none;"></div>
-    <div class="gear-box">
-      <div class="gear-box-label">Foundry VTT</div>
-      <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="if(window.PFExport)PFExport.download();"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
-      <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="if(window.PFImport)PFImport.pick();"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
-    </div>
-    <div class="gear-box">
-      <div class="gear-box-label">3D 주사위 색상</div>
-      <div id="dice-color-swatches" class="dice-swatches">
-        <button class="dice-sw" data-c="" style="background:linear-gradient(135deg,#d9c8a2 50%,#8a6a1f 50%)" onclick="setDiceColor('')" title="테마 기본"></button>
-        <button class="dice-sw" data-c="#6e1414" style="background:#6e1414" onclick="setDiceColor('#6e1414')" title="딥레드"></button>
-        <button class="dice-sw" data-c="#b5912f" style="background:#b5912f" onclick="setDiceColor('#b5912f')" title="골드"></button>
-        <button class="dice-sw" data-c="#2f5d7a" style="background:#2f5d7a" onclick="setDiceColor('#2f5d7a')" title="블루"></button>
-        <button class="dice-sw" data-c="#3f7a3f" style="background:#3f7a3f" onclick="setDiceColor('#3f7a3f')" title="그린"></button>
-        <button class="dice-sw" data-c="#6b3fa0" style="background:#6b3fa0" onclick="setDiceColor('#6b3fa0')" title="퍼플"></button>
-        <button class="dice-sw" data-c="#1f1f24" style="background:#1f1f24" onclick="setDiceColor('#1f1f24')" title="블랙"></button>
-        <button class="dice-sw" data-c="#efe9da" style="background:#efe9da" onclick="setDiceColor('#efe9da')" title="화이트"></button>
-      </div>
-    </div>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
   </div>
   <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) · <span>v1.0</span></div>
+</div>
+
+<!-- ═══════════════ 상세 설정 (설정 메뉴 → 범용 → 상세 설정) ═══════════════ -->
+<div id="sheet-settings" class="pf-veil hidden" onclick="if(event.target===this)closeSheetSettings()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="sheet-settings-title">
+    <h3 class="pf-band" id="sheet-settings-title">상세 설정</h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec">
+        <h4>자료</h4>
+        <label class="set-row"><span><b>디앤디 모드</b><small id="set-dnd-n"></small></span><input type="checkbox" id="set-dnd" onchange="_markSheetSettings()"></label>
+        <label class="set-row"><span><b>레거시 사용</b><small id="set-legacy-n"></small></span><input type="checkbox" id="set-legacy" onchange="_markSheetSettings()"></label>
+      </section>
+      <section class="set-sec">
+        <h4>3D 주사위 색상</h4>
+        <div id="dice-color-swatches" class="dice-swatches">
+          <button class="dice-sw" data-c="" style="background:linear-gradient(135deg,#d9c8a2 50%,#8a6a1f 50%)" onclick="setDiceColor('')" title="테마 기본"></button>
+          <button class="dice-sw" data-c="#6e1414" style="background:#6e1414" onclick="setDiceColor('#6e1414')" title="딥레드"></button>
+          <button class="dice-sw" data-c="#b5912f" style="background:#b5912f" onclick="setDiceColor('#b5912f')" title="골드"></button>
+          <button class="dice-sw" data-c="#2f5d7a" style="background:#2f5d7a" onclick="setDiceColor('#2f5d7a')" title="블루"></button>
+          <button class="dice-sw" data-c="#3f7a3f" style="background:#3f7a3f" onclick="setDiceColor('#3f7a3f')" title="그린"></button>
+          <button class="dice-sw" data-c="#6b3fa0" style="background:#6b3fa0" onclick="setDiceColor('#6b3fa0')" title="퍼플"></button>
+          <button class="dice-sw" data-c="#1f1f24" style="background:#1f1f24" onclick="setDiceColor('#1f1f24')" title="블랙"></button>
+          <button class="dice-sw" data-c="#efe9da" style="background:#efe9da" onclick="setDiceColor('#efe9da')" title="화이트"></button>
+        </div>
+      </section>
+      <section class="set-sec" id="set-foundry">
+        <h4>Foundry VTT</h4>
+        <button class="pf-button" onclick="if(window.PFExport)PFExport.download();"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
+        <button class="pf-button" onclick="closeSheetSettings();if(window.PFImport)PFImport.pick();"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
+      </section>
+    </div>
+    <div class="pf-dialog-foot"><span id="set-msg" role="status"></span><button class="pf-button" onclick="closeSheetSettings()">닫기</button><button class="pf-button primary" id="set-apply" onclick="applySheetSettings()" disabled>적용</button></div>
+  </div>
 </div>
 
 <!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
@@ -2873,13 +2898,44 @@ function toggleGearMenu(ev) {
   const dd = document.getElementById('slot-dropdown'); if (dd) dd.style.display = 'none';  // 슬롯 드롭다운은 항상 닫힌 채로 열기
   const open = m.classList.toggle('open');
   syncGearButton();
-  if (open && typeof _markDiceColorActive === 'function') _markDiceColorActive();
 }
 function closeGearMenu() {
   const m = document.getElementById('gear-menu');
   if (m) m.classList.remove('open');
   syncGearButton();
 }
+// ── 상세 설정 창 ── 주사위 색은 누르는 즉시, 자료 두 가지는 「적용」을 누르면 저장하고 새로 읽는다.
+let _setBack = null;
+function openSheetSettings() {
+  const o = _sheetOpts(), forced = window._booksForced || {}, text = {
+    dnd: '신격, 지명, 언어, 혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.',
+    legacy: '켜면 리마스터 전 판본까지 모든 책의 자료가 나옵니다. 끄면 리마스터 자료만 나옵니다. 이미 고른 것은 꺼도 그대로 남습니다.' };
+  closeGearMenu();
+  for (const k of ['dnd', 'legacy']) {                                  // 마스터가 세션에서 켠 것은 여기서 끌 수 없다
+    const el = document.getElementById('set-' + k);
+    el.checked = !!forced[k] || o[k]; el.disabled = !!forced[k];
+    document.getElementById('set-' + k + '-n').textContent = forced[k] ? '마스터가 이 세션에서 켰습니다.' : text[k];
+  }
+  document.getElementById('set-foundry').hidden = !document.getElementById('mode-select').classList.contains('hidden');   // 시트를 열었을 때만
+  _markDiceColorActive(); _markSheetSettings();
+  _setBack = document.activeElement;
+  document.getElementById('sheet-settings').classList.remove('hidden');
+  document.querySelector('#sheet-settings .pf-dialog-foot .pf-button').focus({ preventScroll: true });
+}
+function closeSheetSettings() { document.getElementById('sheet-settings').classList.add('hidden'); if (_setBack && _setBack.focus) _setBack.focus({ preventScroll: true }); _setBack = null; }
+function _pickedSheetOpts() { const o = _sheetOpts(); for (const k of ['dnd', 'legacy']) { const el = document.getElementById('set-' + k); if (!el.disabled) o[k] = el.checked; } return o; }
+function _markSheetSettings() {
+  const o = _sheetOpts(), n = _pickedSheetOpts(), changed = o.dnd !== n.dnd || o.legacy !== n.legacy;
+  document.getElementById('set-apply').disabled = !changed;
+  document.getElementById('set-msg').textContent = changed ? '적용하면 저장한 뒤 새로 불러옵니다.' : '';
+}
+function applySheetSettings() {
+  try { localStorage.setItem(PF_LS('pf2e_sheet_opts'), JSON.stringify(_pickedSheetOpts())); }
+  catch (e) { document.getElementById('set-msg').textContent = '이 브라우저에 저장하지 못했습니다.'; return; }
+  closeSheetSettings(); _applyVersionUpdate();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('sheet-settings').classList.contains('hidden')) closeSheetSettings(); });
+
 // 바깥 클릭 시 닫기
 document.addEventListener('click', function(e) {
   const m = document.getElementById('gear-menu');
