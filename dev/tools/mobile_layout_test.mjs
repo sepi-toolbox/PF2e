@@ -37,7 +37,7 @@ try {
   await tap(slot);
   await visible('#modal-options .opt-row');
   await capture('pick');
-  await tap('#modal-options .opt-row');
+  await tap('#modal-options .opt-row:not(.expanded)');   // 맨 위는 이미 고른 재주라 펴져 있다
   await capture('preview');
   await tap('#modal-options .opt-row.expanded');
   assert.ok(await p.$eval('#modal-overlay .modal-footer .btn-confirm',b=>b.disabled));
@@ -47,7 +47,7 @@ try {
   await tap('#modal-overlay .btn-cancel');
   assert.equal(await feats(),before);
   await tap(slot);
-  await tap('#modal-options .opt-row');
+  await tap('#modal-options .opt-row:not(.expanded)');
   await tap('#modal-overlay .btn-confirm');
   await p.waitForSelector('#modal-overlay.hidden',{timeout:4000});
   assert.notEqual(await feats(),before);
@@ -90,7 +90,7 @@ try {
   await tab('growth');
   const level=await p.evaluate(()=>getLevel()+1);
   const beforePlan=await feats();
-  await tap('#future-plan section[data-level="'+level+'"] button.growth-slot-body:not([data-plan])');
+  await tap('#future-plan section[data-level="'+level+'"] button.growth-slot-body');
   await tap('#modal-options .opt-row');
   await tap('#modal-overlay .btn-confirm');
   assert.equal(await feats(),beforePlan);

@@ -414,7 +414,7 @@ let _gmSwitching = false;
 
 async function enterGMSessionMode(sessionId) {
   // 세션 조회와 첫 시트가 올라올 때까지 화면을 덮는다(빈 시트가 비치지 않게)
-  _showBootLoading();
+  _showBootLoading('gm');
   try {
     const doc = await _sessionRef(sessionId).get();
     if (!doc.exists) { alert('세션을 찾을 수 없습니다.'); return; }
@@ -451,7 +451,7 @@ async function enterGMSessionMode(sessionId) {
     console.error('[enterGMSessionMode]', e);
     alert('세션 로드 실패: ' + e.message);
   } finally {
-    _hideBootLoading();
+    _hideBootLoading('gm'); _hideBootLoading('init');
   }
 }
 
@@ -482,7 +482,7 @@ function gmSwitchTab(uid, force) {
   _gmSwitching = true;
   _hideEmptyPartyMessage();
   return openCharacterDoc(uid, slotId, {
-    shared: true, extra: { sessionId: _currentSession.id }, loader: 'boot',
+    shared: true, extra: { sessionId: _currentSession.id }, loader: 'mini',
     before: function () { _gmActiveTab = uid; _gmActiveSlot = slotId; _updateGMSwitchPopup(); }
   }).then(function (ok) { _gmSwitching = false; _updateGMSwitchPopup(); return _gmRecheckAfterSwitch(ok); },
           function (e) { _gmSwitching = false; console.error('[gmSwitchTab]', e); return _gmRecheckAfterSwitch(false); });

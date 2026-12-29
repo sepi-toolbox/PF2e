@@ -343,7 +343,7 @@ var _openSeq = 0;
 function openCharacterDoc(uid, slotId, o) {
   o = o || {};
   var my = ++_openSeq;
-  var show = o.loader === 'boot' ? _showBootLoading : showMiniLoader, hide = o.loader === 'boot' ? _hideBootLoading : hideMiniLoader;
+  var big = o.loader === 'boot', show = function () { big ? _showBootLoading('open') : showMiniLoader(); }, hide = function () { big ? _hideBootLoading('open') : hideMiniLoader(); };
   var closing = Promise.resolve(true);
   if (CharSync.isOpen()) {
     // 저장이 금방 끝나면 창을 띄우지 않는다. 늦어질 때만 "저장을 마치는 중"으로 붙잡는다
@@ -366,7 +366,7 @@ function openCharacterDoc(uid, slotId, o) {
         hide();
         return !(r && r.superseded);
       }, function (e) {
-        hide();
+        hide(); _hideBootLoading('init');   // 안내 창이 보이게
         console.error('[openCharacterDoc]', e);
         if (my !== _openSeq) return false;
         return new Promise(function (res) { _syncBlock({ kind: 'open-failed', retry: function () { res(attempt()); } }); });
@@ -1136,6 +1136,8 @@ function _checkReady() {
     _loadComplete = true;
     // 완전 빈 캐릭터면 기본 빌드(혈통/클래스/배경) 적용 — 아무것도 선택 안 된 상태 방지.
     if (typeof _maybeApplyDefaultBuild === 'function') _maybeApplyDefaultBuild();
+    const done = () => _hideBootLoading('init');
+    _ensureAllCatalogs().then(done, done);
   }
 }
 const _origRecalcAll = recalcAll;

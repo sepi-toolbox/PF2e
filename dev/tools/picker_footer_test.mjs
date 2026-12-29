@@ -117,4 +117,4 @@ try {
     console.log(width,'갑옷 옵션·상태이상·장비 검색 통과');
     await p.close();
   }
-}finally{await browser.close()}
+}finally{await Promise.race([browser.close(),new Promise(r=>setTimeout(r,5000))]);browser.process()?.kill('SIGKILL')}

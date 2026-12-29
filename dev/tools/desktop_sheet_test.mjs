@@ -95,7 +95,7 @@ try{
     assert.ok(prints.every(([size,buttons])=>size>30 && !buttons));
   }
   const lv=await p.evaluate(()=>getLevel()+1);
-  const planned='#future-plan section[data-level="'+lv+'"] button.growth-slot-body:not([data-plan])';
+  const planned='#future-plan section[data-level="'+lv+'"] button.growth-slot-body';
   const live=()=>p.evaluate(()=>JSON.stringify([state.feats,state.growth,getLevel()]));
   const snapshot=await live();
   await click(planned);
