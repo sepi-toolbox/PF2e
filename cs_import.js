@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════
 //  Foundry VTT → Pathforge 가져오기 (PFImport)
 //
-//  Foundry에서 캐릭터를 우클릭해 받는 「데이터 내보내기」 파일(액터 JSON)을 읽어,
+//  Sepi's Pathforge Importer의 「Pathforge용 파일 받기」나 Foundry의 「데이터 내보내기」로 받은 파일(액터 JSON)을 읽어,
 //  빌더의 실제 함수(혈통·클래스 확정, 증강, 재주 칸, 선택 칸, 장비 넣기)를 차례로 불러 같은 캐릭터를 만든다.
 //  저장 형식을 손으로 짜 맞추지 않는다: 화면에서 사람이 고르는 것과 같은 길로 들어가야 계산 코어가 그대로 돈다.
 //
@@ -38,8 +38,8 @@
   // ═══ 1. 파일 → 중립 자료 ═══
   function parse(actor) {
     if (!actor || typeof actor !== 'object') throw new Error('파일을 읽을 수 없습니다.');
-    if (actor.build && !actor.items) throw new Error('Pathbuilder 형식 파일입니다. Foundry에서 캐릭터를 우클릭해 「데이터 내보내기」로 받은 파일을 골라 주세요.');
-    if (!Array.isArray(actor.items) || !actor.system) throw new Error('Foundry 캐릭터 파일이 아닙니다. 캐릭터를 우클릭해 「데이터 내보내기」로 받은 파일을 골라 주세요.');
+    if (actor.build && !actor.items) throw new Error('Pathbuilder 형식 파일입니다. Foundry 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.');
+    if (!Array.isArray(actor.items) || !actor.system) throw new Error('Foundry 캐릭터 파일이 아닙니다. 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.');
     if (actor.type && actor.type !== 'character') throw new Error('플레이어 캐릭터만 가져올 수 있습니다. (이 파일의 종류: ' + actor.type + ')');
     const sysId = (actor.flags && actor.flags.exportSource && actor.flags.exportSource.system) || (actor._stats && actor._stats.systemId) || 'pf2e';
     if (sysId !== 'pf2e') throw new Error('패스파인더 2판 캐릭터가 아닙니다. (게임 시스템: ' + sysId + ')');
@@ -593,7 +593,7 @@
       const f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
       const rd = new FileReader();
       rd.onerror = function () { alert('파일을 읽지 못했습니다.'); };
-      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { alert('JSON 파일이 아닙니다. Foundry에서 캐릭터를 우클릭해 「데이터 내보내기」로 받은 파일을 골라 주세요.'); return; } run(j); };
+      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { alert('JSON 파일이 아닙니다. Foundry 캐릭터 시트의 Pathforge Importer에서 「Pathforge용 파일 받기」로 받은 파일을 골라 주세요.'); return; } run(j); };
       rd.readAsText(f);
     };
     document.body.appendChild(inp); inp.click();
