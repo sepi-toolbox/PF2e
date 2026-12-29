@@ -2192,7 +2192,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </section>
       <section class="set-sec">
         <h4>Foundry 모듈</h4>
-        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 번역 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 다운로드</button>
         <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 다운로드</button>
       </section>
     </div>
@@ -2977,10 +2978,12 @@ function applyPlayerSettings() {
 
 // ── 모듈 소개 창 ── 주소는 늘 최신 판을 가리킨다.
 const _MODULES = {
+  system: { id: 'sepi-fvtt-system-translation', name: "Sepi's FVTT System Translation", text: 'Foundry VTT의 기본 화면을 한국어로 바꿉니다. 어떤 게임 시스템에서도 쓸 수 있습니다.',
+    list: ['설정, 사이드바, 장면, 토큰, 저널, 전투 추적기 등 기본 프로그램의 문구를 번역합니다.', '설치한 뒤 프로그램 설정의 기본 언어에서 한국어를 고르면 설정 화면도 한국어로 나옵니다.', '게임 시스템의 번역은 들어 있지 않습니다. 패스파인더는 패스파인더 번역 모듈을 함께 쓰세요.', 'Foundry 14판이 필요합니다. 다른 기본 화면 번역 모듈은 끄세요.'] },
   translation: { id: 'sepi-pf2e-pathforge-translation', name: "Sepi's PF2e Pathforge Translation", text: 'Foundry VTT의 패스파인더 2판 시스템을 한국어로 바꿉니다. Pathforge와 같은 번역과 용어를 씁니다.',
     list: ['주문, 재주, 장비, 몬스터, 규칙과 시트 화면을 번역합니다.', '한글 글꼴이 들어 있고 글자 크기를 바꿀 수 있습니다.', '영문 이름을 함께 볼지 고를 수 있습니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 다른 패스파인더 번역 모듈은 끄세요.'] },
   importer: { id: 'sepi-pathforge-importer', name: "Sepi's Pathforge Importer", text: 'Pathforge와 Foundry VTT 사이에서 캐릭터를 옮깁니다.',
-    list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
+    list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 패스파인더 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
 let _modBack = null;
 function openModuleInfo(key) {
   const m = _MODULES[key], $ = id => document.getElementById('module-info' + id);
