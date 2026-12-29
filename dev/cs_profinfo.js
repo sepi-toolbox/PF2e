@@ -144,7 +144,7 @@
       let dmg = ''; try { dmg = calcWeaponDamage(w).str || ''; } catch (e) {}
       const ab = st.ability || 'str';
       return {
-        title: w.name || st.name, label: '명중', mod: hit, rank: (st.rank || 0) * 2, _strike: st,
+        title: w.name || st.name, label: '명중', mod: hit, rank: (st.rank || 0) * 2, _strike: st, _weapon: w,
         cols: [{ h: ATTR_KO[ab] || ab, v: 0 }, { h: '숙련', v: 0 }, { h: '장비', v: 0 }],
         desc: '피해 ' + dmg, actions: null,
         roll: { category: 'attack', label: (w.name || st.name) + ' 명중', mod: hit },
@@ -274,14 +274,17 @@
     return html + '</div>';
   }
   // 타격의 피해 내역: 늘 붙는 것 + 조건이 맞을 때만 붙는 주사위(암습 등)
-  function _damageCard(st, line) {
+  function _damageCard(st, line, w) {
     const d = st.damage || {}; const dt = t => { try { return (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; } catch (e) { return t; } };
     const CAT = { precision: '정밀', splash: '방사', persistent: '지속' };
     let html = `<div class="pi-card"><div class="pi-sec-h">피해</div><div class="pi-mod"><span class="pi-mod-n">${_esc(line.replace(/^피해\s*/, ''))}</span></div>`;
     html += `<div class="pi-mod"><span class="pi-mod-n">무기 주사위</span><span class="pi-mod-v">${d.dice || 0}${_esc(d.die || '')}</span></div>`;
     for (const m of (d.mods || [])) if (m.enabled && m.value) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(_modLabel(m))}</span><span class="pi-mod-v">${_fmt(m.value)}</span></div>`;
     for (const x of (d.extraDice || [])) html += `<div class="pi-mod"><span class="pi-mod-n">${_esc(x.source || '추가 주사위')}${x.critical === true ? ' <span class="pi-mod-w">치명타 때</span>' : ''}</span><span class="pi-mod-v">+${x.n}${_esc(x.die || '')}${x.category && CAT[x.category] ? ' ' + CAT[x.category] : ''}${x.type ? ' ' + _esc(dt(x.type)) : ''}</span></div>`;
-    const seen = new Set(), cond = [];
+    const runes = w && typeof weaponRuneDamage === 'function' ? weaponRuneDamage(w) : [];
+    const runeRow = r => `<div class="pi-mod${r.when ? ' off' : ''}"><span class="pi-mod-n">${_esc(r.name)}${r.when ? ` <span class="pi-mod-w">${_esc(r.when)}</span>` : ''}</span><span class="pi-mod-v">+${_esc(r.dice)}${r.persistent ? ' 지속' : ''} ${_esc(dt(r.type))}</span></div>`;
+    html += runes.filter(r => !r.when).map(runeRow).join('');
+    const seen = new Set(), cond = runes.filter(r => r.when).map(runeRow);
     for (const x of (d.condDice || [])) { const k = x.source + '|' + x.n + x.die; if (seen.has(k)) continue; seen.add(k);
       cond.push(`<div class="pi-mod off"><span class="pi-mod-n">${_esc(x.sourceName || x.source)} <span class="pi-mod-w">${_esc(_predText(x.pred) || '조건이 맞을 때')}</span></span><span class="pi-mod-v">+${x.n}${_esc(x.die || '')}${x.category && CAT[x.category] ? ' ' + CAT[x.category] : ''}${x.type ? ' ' + _esc(dt(x.type)) : ''}</span></div>`); }
     for (const m of (d.mods || [])) { if (m.enabled || !m.value || m.why !== 'predicate') continue; const k = 'm' + m.slug + m.value; if (seen.has(k)) continue; seen.add(k);
@@ -332,7 +335,7 @@
     if (!cfg) return;
     const _st = cfg._lore || cfg._strike || ((kind === 'skill' || kind === 'save' || kind === 'perc' || kind === 'classdc' || kind === 'ac') ? _coreStat(kind, id) : null);
     _colsFromCore(cfg, _st);
-    cfg.modsHtml = _modsCard(_st) + (cfg._strike ? _damageCard(cfg._strike, cfg.desc) : '');
+    cfg.modsHtml = _modsCard(_st) + (cfg._strike ? _damageCard(cfg._strike, cfg.desc, cfg._weapon) : '');
     if (cfg._strike) cfg.desc = '';
     closeProfInfo();
     _pendingRoll = cfg.roll ? Object.assign({}, cfg.roll) : null;

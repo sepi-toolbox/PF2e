@@ -7,7 +7,7 @@ let _ICON_MAP = null, _FEAT_ICONS = null;   // _FEAT_ICONS = 시스템이 기본
 function _loadIconMap() {
   if (_ICON_MAP) return;
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([get('data/icon_map.json?v=1.02'), get('data/feat_icons.json?v=1.02')]).then(([m, f]) => {
+  Promise.all([get('data/icon_map.json?v=1.03'), get('data/feat_icons.json?v=1.03')]).then(([m, f]) => {
     if (!m) return;
     _ICON_MAP = m; _FEAT_ICONS = f;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -400,7 +400,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=1.02')
+  _armorMatPromise = fetch('data/armor_materials.json?v=1.03')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -785,6 +785,27 @@ function calcWeaponHit(w) {
   return abilMod + profBonus + itemBonus + brokenPen;
 }
 
+// 무기에 새긴 속성 룬이 주는 피해: 붙인 룬 + 완성품에 처음부터 새겨진 룬. when = 늘 붙지는 않는 것(치명타, 특정 대상)
+const RUNE_TARGET = { 'giant-killing': '거인', 'giant-killing-greater': '거인', vitalizing: '언데드', 'vitalizing-greater': '언데드' };
+function weaponRuneDamage(w) {
+  const e = w && w._fromEquip != null ? state.equip[w._fromEquip] : null; if (!e) return [];
+  const out = [], seen = new Set();
+  const add = (slug, name, rd) => {
+    const base = slug.replace(/-greater$/, ''); if (!rd || seen.has(base)) return; seen.add(base);
+    const when = RUNE_TARGET[slug] ? RUNE_TARGET[slug] + '에게' : '';
+    if (rd.damage) out.push({ slug, name, dice: rd.damage.dice, type: rd.damage.type, when });
+    if (rd.persistent) out.push({ slug, name, dice: rd.persistent.dice, type: rd.persistent.type, persistent: true, when: rd.persistent.on === 'crit' ? '치명타 때' : when });
+  };
+  _getAttachedRunes(w._fromEquip).forEach(r => { if (r._runeData && r._runeData.runeType === 'property') add(String(r._data && r._data.id || r.name), r.name, r._runeData); });
+  const id = (e._data && e._data.id) || (w._dbData && w._dbData.id), doc = id && typeof PF2eData !== 'undefined' ? PF2eData.ref('equipment', id) : null;
+  Object.values((doc && doc.system.runes && doc.system.runes.property) || {}).forEach(k => {
+    const slug = String(k).replace(/^greater(?=[A-Z])/, '').replace(/^[A-Z]/, c => c.toLowerCase()).replace(/[A-Z]/g, c => '-' + c.toLowerCase()) + (/^greater[A-Z]/.test(k) ? '-greater' : '');
+    const rune = PF2eData.ref('equipment', slug);
+    add(slug, rune ? PF2eData.nameKo(rune) : slug, getEffectRows(slug).find(r => r.type === 'rune' && r.runeType === 'property'));
+  });
+  return out;
+}
+
 function calcWeaponDamage(w) {
   const _st = (typeof PFBridge !== 'undefined') ? PFBridge.strikeFor(w) : null;
   if (_st) {
@@ -794,13 +815,13 @@ function calcWeaponDamage(w) {
     const _catKo = c => ({ precision: ' 정밀', splash: ' 방사', persistent: ' 지속' }[c] || '');
     (D.extraDice || []).forEach(d => { if (d.critical === true) return; if (!d.category && !d.type && d.die === D.die) dice += d.n; else if (!d.type || d.type === D.type) { if (!d.category && d.die === D.die) dice += d.n; else xd.push(d.n + d.die + _catKo(d.category)); } else xd.push(d.n + d.die + _catKo(d.category) + ' ' + dk(d.type)); });
     const others = [];
-    (D.mods || []).forEach(m => { if (!m.enabled || !m.value || m.critical === true) return; if (m.damageType && m.damageType !== D.type) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + dk(m.damageType)); return; } if (m.damageCategory) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + ({ splash: '방사', persistent: '지속', precision: '정밀' }[m.damageCategory] || m.damageCategory)); return; } c += m.value; });
+    (D.mods || []).forEach(m => { if (!m.enabled || !m.value || m.critical === true) return; if (m.damageType && m.damageType !== D.type && m.damageType[0] !== '{') { others.push((m.value > 0 ? '+' : '') + m.value + _catKo(m.damageCategory) + ' ' + dk(m.damageType)); return; } if (m.damageCategory) { others.push((m.value > 0 ? '+' : '') + m.value + ' ' + ({ splash: '방사', persistent: '지속', precision: '정밀' }[m.damageCategory] || m.damageCategory)); return; } c += m.value; });
     let str = dice ? dice + D.die : '';
     if (c > 0) str += '+' + c; else if (c < 0) str += c;
     if (!str) str = '0';
     if (D.type) str += ' ' + dk(D.type);
     xd.forEach(x => { str += ' + ' + x; }); others.forEach(x => { str += ' ' + x; });
-    (w._runeDamage || []).filter(d => !d.persistent).forEach(d => { str += ' + ' + d.dice + ' ' + dk(d.type); });
+    weaponRuneDamage(w).filter(d => !d.when).forEach(d => { str += ' + ' + d.dice + (d.persistent ? ' 지속' : '') + ' ' + dk(d.type); });
     const am = (D.mods || []).find(m => m.type === 'ability' && m.enabled);
     return { str, abilMod: am ? am.value : 0 };
   }
@@ -2377,7 +2398,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.02').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.03').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -4178,7 +4199,7 @@ const BARDING_DB = [
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=1.02').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=1.03').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -4188,7 +4209,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=1.02').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=1.03').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -4859,13 +4880,13 @@ const FAMILIAR_ABILITY_ICONS = {
 };
 const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
 const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=1.02'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=1.02'; }
+function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=1.03'; }
+function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=1.03'; }
 
 // 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
 function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
   return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=1.02'">
+    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=1.03'">
     <div style="flex:1;min-width:0;">
       <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
       ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}

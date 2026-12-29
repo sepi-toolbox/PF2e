@@ -55,7 +55,7 @@ try {
   await p.type('#modal-search','롱소드');
   await visible('#modal-options .opt-row');
   assert.ok((await p.$eval('#modal-options',n=>n.textContent)).includes('롱소드'));
-  await click('#modal-overlay .modal-close');
+  await p.evaluate(() => [...document.querySelectorAll('#modal-overlay button')].find(b => b.offsetWidth && /취소|닫기/.test(b.textContent)).click());
   console.log('기술·지식·지각·내성·방어도·HP·주사위·상태이상·무기 검색 통과');
   const after = await snapshot();
   for (const width of [1440,1024,901,900,390,360,1280]) {

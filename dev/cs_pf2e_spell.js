@@ -56,6 +56,7 @@
     _list.sort((a, b) => (a.rank - b.rank) || (a.name_ko || '').localeCompare(b.name_ko || '', 'ko'));
   }
 
+  const DMG_CAT = { persistent: '지속', splash: '방사', precision: '정밀' };
   function spellToLegacy(doc) {
     const s = doc.system || {};
     const traitsV = (s.traits && s.traits.value) || [];
@@ -64,7 +65,7 @@
     const isFocus = traitsV.includes('focus');
     // 공격 주문 = 'attack' 트레잇(정본, defense는 null인 경우 많음). 피해 = FVTT damage 객체(다중 타입 가능).
     const isAttack = traitsV.includes('attack');
-    const damageParts = Object.values(s.damage || {}).filter(d => d && d.formula).map(d => ({ formula: d.formula, type: d.type || '' }));
+    const damageParts = Object.values(s.damage || {}).filter(d => d && d.formula).map(d => ({ formula: d.formula, type: d.type || '', category: d.category || '' }));
     return {
       id: doc.system.slug, name_ko: PF.nameKo(doc), name_en: doc.name_en || doc.name,
       rank, is_cantrip: isCantrip, is_focus: isFocus,
@@ -77,7 +78,7 @@
       target: doc._target_ko || (s.target && s.target.value) || '',
       isAttack,
       damageParts,
-      damageFormula: damageParts.map(d => d.formula).join('+'),   // 굴림용 합산 공식
+      damageFormula: damageParts.map(d => [d.formula, DMG_CAT[d.category], d.type && PF2eEquip.damageTypeKo(d.type)].filter(Boolean).join(' ')).join(' + '),   // 굴림용. 종류까지 적는다
       summary: '', desc: PF.enrichDesc(PF.descKo(doc) || ''),
       img: doc.img || null, _fvtt: true, _doc: doc,
     };

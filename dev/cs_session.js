@@ -188,7 +188,7 @@ function _startRollSharing(who) {
       _sessionRef(_currentSession.id).collection('rolls').add({
         uid: currentUser.uid, characterName: who(),
         label: entry.label, dice: entry.dice, modifier: entry.modifier || 0,
-        total: entry.total, isNat20: !!entry.isNat20, isNat1: !!entry.isNat1,
+        total: entry.total, detail: entry.detail || '', isNat20: !!entry.isNat20, isNat1: !!entry.isNat1,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       }).catch(function (e) { console.warn('[sessionRoll]', e); });
     });
