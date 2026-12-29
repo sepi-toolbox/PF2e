@@ -289,7 +289,27 @@ document.addEventListener('click', () => {
     const name = t.name_ko || t.name || slug;
     let desc = t._desc_ko || (t.system && t.system.description && t.system.description.value) || '';
     try { if (desc) desc = PF2eData.enrichDesc(desc); } catch (e) {}
-    return (cache[ref] = { name: name, desc: desc });
+    return (cache[ref] = { name: name + costGlyph(cat, slug, t), desc: desc });
+  }
+  // 제목 옆 행동 비용: 행동·재주는 자기 행동 종류(재주가 지속이면 같은 이름의 행동), 주문은 시전 시간이 행동일 때만(분·시간은 표시 없음)
+  function costGlyph(cat, slug, t) {
+    if (typeof getActionIcons !== 'function') return '';
+    const s = t.system || {};
+    let html = '';
+    if (cat === 'spells') {
+      const v = String((s.time && s.time.value) || '').toLowerCase();
+      if (/^([123]|reaction|free|[123] (to|or) [123])$/.test(v)) html = getActionIcons(v);
+      else if (/^[123]행동~\d+라운드$/.test(v)) html = getActionIcons(v[0]) + v.slice(3);
+    } else if (cat === 'actions' || cat === 'feats') {
+      const code = x => {
+        const k = x && x.system && x.system.actionType && x.system.actionType.value;
+        return k === 'action' ? x.system.actions && x.system.actions.value : k === 'reaction' || k === 'free' ? k : null;
+      };
+      let c = code(t);
+      if (!c && cat === 'feats') { try { c = code(PF2eData.get('actions', slug)); } catch (e) {} }
+      html = c ? getActionIcons(c) : '';
+    }
+    return html ? ' <span class="reflink-cost" title="행동 비용">' + html + '</span>' : '';
   }
   function render(ref, withClose) {
     const b = body(ref); if (!b) return null;
