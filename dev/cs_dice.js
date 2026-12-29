@@ -13,6 +13,8 @@ const DiceRoller = (() => {
   const DICE_COLORS = {4:'#e74c3c',6:'#e67e22',8:'#f1c40f',10:'#2ecc71',12:'#3498db',20:'#9b59b6',100:'#95a5a6'};
   const MAX_LOG = 50;
   const TOAST_DURATION = 4000;
+  const MAX_TOAST = 8;       // 연달아 굴려도 결과 창은 이만큼만 쌓는다
+  const MAX_FLAT = 3;        // 평면 주사위로 한꺼번에 보여 줄 굴림 수
 
   // ── 상태 ──
   let pool = [];          // 현재 풀에 담긴 주사위 [{sides, count}]
@@ -71,6 +73,16 @@ const DiceRoller = (() => {
     if (logOpen) renderLog();
   }
 
+  // 3D 주사위를 던지고 멈춘 눈으로 결과를 만든다. 3D로 굴릴 수 없으면 평면 주사위로 보여 준다.
+  function _throw(dice, build) {
+    const flat = why => {
+      if (why) console.warn('[DiceRoller] 평면 주사위로 굴림:', why);
+      _emitEntry(build(_rollLocalDice(dice)), true);
+    };
+    if (!window.PFDice || !window.PFDice.available()) return flat();
+    window.PFDice.roll(dice.map(d => ({ qty: d.count, sides: d.sides }))).then(res => _emitEntry(build(res), false), flat);
+  }
+
   function rollPool(label, modifier) {
     if (pool.length === 0 && modifier === undefined) return;
     const mod = modifier || 0;
@@ -78,23 +90,9 @@ const DiceRoller = (() => {
     const poolCopy = pool.map(d => ({ sides: d.sides, count: d.count }));
     clearPool();
 
-    // 3D 물리 주사위 우선 (가능 시) — dice-box가 굴린 실제 결과값을 사용. 실패하면 2D 폴백
-    if (typeof window !== 'undefined' && window.PFDice && window.PFDice.available && window.PFDice.available()) {
-      const notation = poolCopy.map(d => ({ qty: d.count, sides: d.sides }));
-      window.PFDice.roll(notation).then(res => {
-        if (!res || !res.length) throw new Error('빈 결과');
-        _emitEntry(_buildEntry(label, mod, res), false);   // 3D가 이미 굴렀으니 2D 애니 생략
-        setTimeout(() => { try { window.PFDice.clear(); } catch(e) {} }, 4500);
-      }).catch(e => {
-        console.warn('[DiceRoller] 3D 실패 → 2D 폴백', e);
-        _emitEntry(_buildEntry(label, mod, _rollLocalDice(poolCopy)), true);
-      });
-      return;   // 호출부는 반환값 미사용 (비동기 처리)
-    }
-
-    const entry = _buildEntry(label, mod, _rollLocalDice(poolCopy));
-    _emitEntry(entry, true);
-    return entry;
+    // 고정 수치만 있으면 굴릴 주사위가 없다.
+    if (!poolCopy.length) { _emitEntry(_buildEntry(label, mod, []), false); return; }
+    _throw(poolCopy, res => _buildEntry(label, mod, res));
   }
 
   function rollQuick(sides, count, modifier, label) {
@@ -120,21 +118,7 @@ const DiceRoller = (() => {
     return entry;
   }
   function rollAdvDis(isDis) {
-    // 3D 물리 주사위 우선 (가능 시) — dice-box가 굴린 실제 d20 두 값을 사용. 실패하면 2D 폴백
-    if (typeof window !== 'undefined' && window.PFDice && window.PFDice.available && window.PFDice.available()) {
-      window.PFDice.roll([{ qty: 2, sides: 20 }]).then(res => {
-        if (!res || res.length < 2) throw new Error('빈 결과');
-        _emitEntry(_buildAdvEntry(isDis, res[0].value, res[1].value), false);   // 3D가 이미 굴렀으니 2D 애니 생략
-        setTimeout(() => { try { window.PFDice.clear(); } catch(e) {} }, 4500);
-      }).catch(e => {
-        console.warn('[DiceRoller] 3D 유리/불리 실패 → 2D 폴백', e);
-        _emitEntry(_buildAdvEntry(isDis, roll(20), roll(20)), true);
-      });
-      return;   // 비동기 처리 — 반환값 미사용
-    }
-    const entry = _buildAdvEntry(isDis, roll(20), roll(20));
-    _emitEntry(entry, true);
-    return entry;
+    _throw([{ sides: 20, count: 2 }], res => _buildAdvEntry(isDis, res[0].value, res[1].value));
   }
 
   // "2d8+4 참격" 같은 문자열 파싱 → 굴림
@@ -279,6 +263,7 @@ const DiceRoller = (() => {
     `;
 
     container.prepend(toast);
+    while (container.children.length > MAX_TOAST) container.lastElementChild.remove();
     requestAnimationFrame(() => toast.classList.add('show'));
     setTimeout(() => {
       toast.classList.remove('show');
@@ -297,7 +282,7 @@ const DiceRoller = (() => {
     return el;
   }
 
-  // ── 3D 주사위 애니메이션 ──
+  // ── 평면 주사위 애니메이션 ── 굴림마다 한 줄씩 쌓이고 저마다 사라진다
   function showRollAnimation(entry, callback) {
     let overlay = document.getElementById('dice-anim-overlay');
     if (!overlay) {
@@ -305,44 +290,19 @@ const DiceRoller = (() => {
       overlay.id = 'dice-anim-overlay';
       document.body.appendChild(overlay);
     }
-    overlay.innerHTML = '';
-    overlay.classList.remove('hidden');
-    overlay.classList.add('active');
-
-    const diceToAnimate = entry.dice.slice(0, 8); // 성능: 최대 8개
-
-    diceToAnimate.forEach((d, i) => {
-      const die = document.createElement('div');
-      die.className = 'dice-3d';
-      die.style.setProperty('--color', DICE_COLORS[d.sides] || '#666');
-      die.style.animationDelay = (i * 0.07) + 's';
-
-      // 면체 시각화
-      const face = document.createElement('div');
-      face.className = 'dice-3d-face';
-      face.textContent = d.value;
-      die.appendChild(face);
-
-      const label = document.createElement('div');
-      label.className = 'dice-3d-label';
-      label.textContent = 'd' + d.sides;
-      die.appendChild(label);
-
-      overlay.appendChild(die);
-    });
-
-    // 전체 합산 표시
-    const totalEl = document.createElement('div');
-    totalEl.className = 'dice-anim-total' + (entry.isNat20 ? ' nat20' : '') + (entry.isNat1 ? ' nat1' : '');
+    const dice = entry.dice.slice(0, 8).map((d, i) => `<div class="dice-3d" style="--color:${DICE_COLORS[d.sides] || '#666'};animation-delay:${(i * 0.07).toFixed(2)}s">
+        <div class="dice-3d-face">${d.value}</div><div class="dice-3d-label">d${d.sides}</div></div>`).join('');
     const modStr = entry.modifier ? ` (${fmtMod(entry.modifier)})` : '';
-    totalEl.innerHTML = `<span class="dice-anim-total-num">${entry.total}</span><span class="dice-anim-total-label">${labelText(entry.label)}${modStr}</span>`;
-    overlay.appendChild(totalEl);
-
+    const row = document.createElement('div');
+    row.className = 'dice-anim-roll';
+    row.innerHTML = `${dice}<div class="dice-anim-total${entry.isNat20 ? ' nat20' : ''}${entry.isNat1 ? ' nat1' : ''}"><span class="dice-anim-total-num">${entry.total}</span><span class="dice-anim-total-label">${labelText(entry.label)}${modStr}</span></div>`;
+    overlay.appendChild(row);
+    while (overlay.children.length > MAX_FLAT) overlay.firstElementChild.remove();
+    overlay.classList.add('active');
     setTimeout(() => {
-      overlay.classList.remove('active');
-      overlay.classList.add('hidden');
-      setTimeout(() => { overlay.innerHTML = ''; }, 300);
-      if (callback) callback();
+      row.remove();
+      if (!overlay.children.length) overlay.classList.remove('active');
+      callback();
     }, 1200);
   }
 
@@ -634,6 +594,7 @@ const DiceRoller = (() => {
     `;
 
     container.prepend(toast);
+    while (container.children.length > MAX_TOAST) container.lastElementChild.remove();
     requestAnimationFrame(() => toast.classList.add('show'));
     setTimeout(() => {
       toast.classList.remove('show');
