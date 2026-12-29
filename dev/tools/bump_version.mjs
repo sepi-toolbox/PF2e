@@ -35,8 +35,11 @@ if (fs.existsSync('index.html')) {
 if (fs.existsSync('changelog.js')) {
   let s = fs.readFileSync('changelog.js', 'utf8');
   s = s.replace(/(window\.CHANGELOG\s*=\s*\[\s*\{\s*v:\s*')[0-9.]+(')/, `$1${ver}$2`);  // 최신 항목 v
+  // 업데이트 로그는 최신 20개만 남긴다
+  const entries = s.split(/^(?=  \{ v: ')/m);
+  if (entries.length > 21) s = entries.slice(0, 21).join('') + '];\n';
   fs.writeFileSync('changelog.js', s);
-  console.log('  changelog.js: CHANGELOG[0].v');
+  console.log(`  changelog.js: CHANGELOG[0].v (${Math.min(entries.length - 1, 20)}개)`);
 }
 
 // 3) cs_monster.js — 동적 캐시버스터 변수

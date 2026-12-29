@@ -2692,7 +2692,7 @@ function growthSignatureCardHTML(lv) {
   let html = `<div class="growth-slot ${allFilled ? 'filled' : ''}" style="flex-wrap:wrap;cursor:default;">
     <div class="growth-slot-icon"><pf-icon name=medal></pf-icon></div>
     <div class="growth-slot-body">
-      <div class="growth-slot-label">시그니처 주문 Signature Spells</div>
+      <div class="growth-slot-label">대표 주문 Signature Spells</div>
       <div class="growth-slot-value">${filledCount}/${totalRanks} 랭크 지정</div>
     </div>
     ${!allFilled ? `<div class="growth-slot-badge">${totalRanks - filledCount}</div>` : ''}

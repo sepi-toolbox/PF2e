@@ -77,9 +77,9 @@ for (const name of names) {
 if (!only || only === true) {
   const A = n => JSON.parse(fs.readFileSync(path.join(DIR, n + '.json'), 'utf8')), out = [], before = bad;
   const a = A('P-fighter-gear'); a.name = '시험 전사';
-  a.items.push({ _id: 'x1', name: 'Starlit Sentinel Dedication', type: 'feat', system: { slug: 'starlit-sentinel-dedication', category: 'class', location: 'class-2', level: { value: 2 }, rules: [] }, flags: {} });
+  a.items.push({ _id: 'x1', name: 'No Such Dedication', type: 'feat', system: { slug: 'no-such-dedication', category: 'class', location: 'class-2', level: { value: 2 }, rules: [] }, flags: {} });
   a.items.push({ _id: 'x2', name: 'Fleet', type: 'feat', system: { slug: 'fleet', category: 'general', location: null, level: { value: 1 }, rules: [] }, flags: {} });
-  a.items.push({ _id: 'x3', name: "Gunner's Bandolier", type: 'equipment', system: { slug: 'gunners-bandolier', quantity: 1, equipped: { carryType: 'worn' }, rules: [] }, flags: {} });
+  a.items.push({ _id: 'x3', name: "No Such Bandolier", type: 'equipment', system: { slug: 'no-such-bandolier', quantity: 1, equipped: { carryType: 'worn' }, rules: [] }, flags: {} });
   a.items.push({ _id: 'x4', name: 'Mining Lore', type: 'lore', system: { proficient: { value: 2 }, rules: [] }, flags: {} });
   a.system.attributes.hp.value = 97; a.system.resources.heroPoints.value = 2; a.system.details.xp = { value: 420 };
   const so = A('R-sorcerer-known'); so.items.filter(i => i.type === 'spell' && ['fear', 'dispel-magic'].includes(i.system.slug)).forEach(i => { i.system.location.signature = true; });
@@ -95,7 +95,7 @@ if (!only || only === true) {
     o.errs = [err(npc), err({ success: true, build: {} }), err({ foo: 1 }), err(null)].map(m => !!m && /[가-힣]/.test(m));
     return o;
   }, a, so, { name: 'x', type: 'npc', system: {}, items: [] });
-  row('손본 파일', '옮기지 못한 것', r.missing, ["소지품:Gunner's Bandolier", '재주:Fleet', '재주:Starlit Sentinel Dedication'], out);
+  row('손본 파일', '옮기지 못한 것', r.missing, ["소지품:No Such Bandolier", '재주:Fleet', '재주:No Such Dedication'], out);
   row('손본 파일', '지금 HP·영웅 점수·경험치', [r.hp, r.hero, r.xp], ['97/148', '2', '420'], out);
   row('손본 파일', '지식', r.lores, ['E 광업', 'T 용병', 'T 전쟁'], out);
   row('손본 파일', '대표 주문', r.sig, { 1: 'fear', 2: 'dispel-magic' }, out);

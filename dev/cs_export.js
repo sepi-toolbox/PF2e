@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════
 //  Foundry VTT로 내보내기 — Pathbuilder 2e 형식 JSON
-//  Foundry PF2e 시스템에서 Pathmuncher 모듈의 「JSON 파일」 또는 「JSON 붙여넣기」로 가져온다.
+//  Foundry PF2e 시스템에서 Sepi's Pathforge Importer 모듈의 「파일」 또는 「붙여 넣기」로 가져온다.
 //
 //  구조: snapshot()      지금 앱 상태를 중립 자료로 읽는다 (화면·state 접근은 여기에만 둔다)
 //        toPathbuilder() 중립 자료 → Pathbuilder 형식 (순수 변환, 화면을 모른다)
@@ -202,7 +202,7 @@
       (c.items || []).forEach(e => putEquip(e, key));
     });
     if (stowedArms) warn.push('가방 안에 넣은 무기·갑옷·방패는 꺼낸 상태로 들어갑니다(들거나 입지는 않은 상태).');
-    // 사역마: 이름과 고른 능력. 동물 동료는 Pathmuncher만으로는 들어가지 않는다
+    // 사역마: 이름과 고른 능력. 동물 동료는 가져오기 모듈만으로는 들어가지 않는다
     const familiars = [];
     (st.pets || []).forEach(p => {
       if (!p) return;
@@ -418,7 +418,7 @@
       document.body.appendChild(a); a.click();
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
       if (typeof closeGearMenu === 'function') closeGearMenu();
-      const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 Pathmuncher 버튼 → 「JSON 파일」에서 이 파일을 고르면 됩니다.';
+      const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 위쪽의 망치 단추(Pathforge Importer) → 「파일」에서 이 파일을 고르면 됩니다.';
       alert(out.warnings.length ? head + '\n\n확인할 점\n· ' + out.warnings.join('\n· ') : head);
     } catch (e) { alert('내보내기 실패: ' + e.message); }
   }

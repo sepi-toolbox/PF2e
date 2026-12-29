@@ -101,9 +101,9 @@ const DesktopSpells = (() => {
     pick.append(label,...cells(sp));
     line.append(pick);
     if (fixed) line.classList.add('ps-fixed');
-    if (shared && p.source === 'class' && ref && r && getLevel() >= 3 && tag !== '시그니처') {
+    if (shared && p.source === 'class' && ref && r && getLevel() >= 3 && tag !== '대표 주문') {
       const on = spellSame(state.signatureSpells?.[r],id);
-      const sig = button('ps-sig',null,()=>setSignatureSpell(r,on?null:id),name+' 시그니처 '+(on?'해제':'지정'));
+      const sig = button('ps-sig',null,()=>setSignatureSpell(r,on?null:id),name+' 대표 주문 '+(on?'해제':'지정'));
       sig.innerHTML = PFUI.icon('medal');
       sig.setAttribute('aria-pressed',String(on));
       line.append(sig);
@@ -144,7 +144,7 @@ const DesktopSpells = (() => {
       for (const [rank,id] of Object.entries(state.signatureSpells || {})) {
         if (!id || +rank === r || ids.has(id) || !(getSpell(id)?.rank <= r)) continue;
         if (![...choices(p,+rank),...granted(p,+rank)].some(x=>spellSame(x,id))) continue;
-        section.append(row(p,r,-1,id,'시그니처',next));
+        section.append(row(p,r,-1,id,'대표 주문',next));
         ids.add(id);
       }
     }

@@ -90,5 +90,6 @@ await Promise.all(Object.entries(cases).map(async ([name, run]) => {
   try { const p = await run(); assert.deepEqual(p.errors, []); console.log('통과', name); }
   catch (e) { failed++; console.log('실패', name, '\n', e.message.slice(0, 600)); }
 }));
-await browser.close();
-if (failed) process.exit(1);
+await Promise.race([browser.close(), sleep(5000)]);   // 그래픽을 끊은 뒤에는 브라우저가 안 닫힐 때가 있다
+browser.process()?.kill('SIGKILL');
+process.exit(failed ? 1 : 0);
