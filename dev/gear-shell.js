@@ -150,7 +150,7 @@
     var esc = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
     var html = '<div class="cl-info">'
       + '<div class="cl-info-row">제작자: 네이버 TRPG 카페 Sepi</div>'
-      + '<div class="cl-info-row">번역 참조: <a href="https://github.com/Rutz179/PF2e-KR" target="_blank" rel="noopener">github.com/Rutz179/PF2e-KR</a></div>'
+      + '<div class="cl-info-row">초기 작업에 Rutz님의 번역을 참고했습니다.</div>'
       + '<div class="cl-info-row">현재 버전: v' + _latest() + '</div>'
       + '<div class="cl-info-thanks">사용해주셔서 감사합니다.</div>'
       + '</div><div class="cl-log-head">업데이트 로그</div><div class="cl-log">';

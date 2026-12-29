@@ -290,6 +290,7 @@ body{
 .set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
 .set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
 .set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
+.set-sec p{margin:0;font-size:13px;line-height:1.6;word-break:keep-all;} .set-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.6;word-break:keep-all;} #module-info-url{font-size:12px;}
 #set-msg{flex:1;min-width:0;align-self:center;font-size:12px;line-height:1.4;color:var(--text2);word-break:keep-all;}
 /* 저장 슬롯 드롭다운(모달 대체) */
 .slot-caret{color:var(--text2);font-size:10px;}
@@ -2099,7 +2100,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   </div><!-- /.mode-select-body -->
   <div class="lobby-credit">
     제작자: 네이버 TRPG 카페 Sepi<br>
-    번역 참조: <a href="https://github.com/Rutz179/PF2e-KR" target="_blank" rel="noopener">https://github.com/Rutz179/PF2e-KR</a>
+    초기 작업에 Rutz님의 번역을 참고했습니다.
   </div>
 </div>
 
@@ -2192,8 +2193,30 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <button class="pf-button" onclick="if(window.PFExport)PFExport.download();"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
         <button class="pf-button" onclick="closeSheetSettings();if(window.PFImport)PFImport.pick();"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
       </section>
+      <section class="set-sec">
+        <h4>Foundry 모듈</h4>
+        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 번역 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 다운로드</button>
+      </section>
     </div>
     <div class="pf-dialog-foot"><span id="set-msg" role="status"></span><button class="pf-button" onclick="closeSheetSettings()">닫기</button><button class="pf-button primary" id="set-apply" onclick="applySheetSettings()" disabled>적용</button></div>
+  </div>
+</div>
+
+<!-- 모듈 소개 + 매니페스트 주소 (상세 설정 → Foundry 모듈) -->
+<div id="module-info" class="pf-veil hidden" onclick="if(event.target===this)closeModuleInfo()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="module-info-title">
+    <h3 class="pf-band" id="module-info-title"></h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec"><p id="module-info-text"></p><ul id="module-info-list"></ul></section>
+      <section class="set-sec">
+        <h4>매니페스트 주소</h4>
+        <input class="pf-input" id="module-info-url" readonly aria-label="매니페스트 주소" onfocus="this.select()">
+        <button class="pf-button primary" id="module-info-copy" onclick="copyModuleManifest()">매니페스트 복사</button>
+      </section>
+      <section class="set-sec"><h4>설치</h4><p>Foundry 첫 화면의 애드온 모듈 → 모듈 설치에서 맨 아래 「매니페스트 URL」 칸에 붙여 넣고 설치를 누릅니다. 그다음 월드의 모듈 관리에서 켭니다.</p></section>
+    </div>
+    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeModuleInfo()">닫기</button></div>
   </div>
 </div>
 
@@ -2934,6 +2957,28 @@ function applySheetSettings() {
   catch (e) { document.getElementById('set-msg').textContent = '이 브라우저에 저장하지 못했습니다.'; return; }
   closeSheetSettings(); _applyVersionUpdate();
 }
+// ── 모듈 소개 창 ── 주소는 늘 최신 판을 가리킨다.
+const _MODULES = {
+  translation: { id: 'sepi-pf2e-pathforge-translation', name: "Sepi's PF2e Pathforge Translation", text: 'Foundry VTT의 패스파인더 2판 시스템을 한국어로 바꿉니다. Pathforge와 같은 번역과 용어를 씁니다.',
+    list: ['주문, 재주, 장비, 몬스터, 규칙과 시트 화면을 번역합니다.', '한글 글꼴이 들어 있고 글자 크기를 바꿀 수 있습니다.', '영문 이름을 함께 볼지 고를 수 있습니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 다른 패스파인더 번역 모듈은 끄세요.'] },
+  importer: { id: 'sepi-pathforge-importer', name: "Sepi's Pathforge Importer", text: 'Pathforge와 Foundry VTT 사이에서 캐릭터를 옮깁니다.',
+    list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
+let _modBack = null;
+function openModuleInfo(key) {
+  const m = _MODULES[key], $ = id => document.getElementById('module-info' + id);
+  $('-title').textContent = m.name; $('-text').textContent = m.text;
+  $('-list').replaceChildren(...m.list.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+  $('-url').value = 'https://github.com/sepi-toolbox/' + m.id + '/releases/latest/download/module.json';
+  $('-copy').textContent = '매니페스트 복사'; _modBack = document.activeElement;
+  $('').classList.remove('hidden'); $('-copy').focus({ preventScroll: true });
+}
+function closeModuleInfo() { document.getElementById('module-info').classList.add('hidden'); if (_modBack) _modBack.focus({ preventScroll: true }); _modBack = null; }
+async function copyModuleManifest() {
+  const url = document.getElementById('module-info-url'), btn = document.getElementById('module-info-copy'); let ok = false;
+  try { await navigator.clipboard.writeText(url.value); ok = true; } catch (e) { url.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
+  btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사하세요';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('module-info').classList.contains('hidden')) { closeModuleInfo(); e.stopImmediatePropagation(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('sheet-settings').classList.contains('hidden')) closeSheetSettings(); });
 
 // 바깥 클릭 시 닫기
