@@ -178,7 +178,6 @@
 #sheet-vitals .sheet-saves .pbr {border-bottom:none}
 @media(max-width:900px) {
  #header #hdr-brand:has(+ #sheet-caption:not(:empty)){font-size:0}
- #app-layout #right-tabs .tab {padding:10px 11px;min-width:clamp(56px,16vw,86px)}
  #app-layout #sidebar .growth-slot {min-height:57px;padding:8px 10px}
  #app-layout #sidebar .growth-slot-value {font-size:15px}
  #app-layout #sidebar .growth-slot.gcf-box {min-height:45px}
@@ -307,8 +306,6 @@
 #mode-select .mode-card:not(.gm-locked):hover {background:#faecc3;border-color:var(--accent)}
 #mode-select .mode-card-title {font:700 21px/1.35 var(--title-face)}
 @media(max-width:900px) {
- #app-layout #sheet-identity .attr-box {background:none;border:0;border-bottom:1px solid var(--fine);border-radius:0}
- #app-layout #sheet-identity .attr-name {background:var(--leather);border-radius:1px}
  #app-layout #sheet-skills {padding:1px 6px}
  #app-layout #sheet-skills .skill-row {border-radius:0}
  #app-layout #sheet-skills .skill-row:nth-child(even) {background:#9f713612}
@@ -480,3 +477,12 @@ button.sub-r:hover {background:var(--accent-bg)}
 .equip-card>.sub-l {flex:1 1 100%;margin:0 0 2px 3px}
 .ps-ranks {display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:6px 0}
 @media (max-width:900px) {.sub-r {min-height:38px} .use-btn {min-height:36px}}
+/* 행동 거르기: 누르면 켜고 끄는 칩. 꺼진 것은 흐리고 줄이 그어진다 */
+.action-checks label {position:relative;display:flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;min-height:30px;padding:3px 13px;border:1px solid var(--rule);border-radius:2px;background:var(--face);font-size:13px;cursor:pointer}
+.action-checks label:has(:checked) {background:#f3dfb4;border-color:var(--wine);color:var(--wine);font-weight:700}
+.action-checks label:not(:has(:checked)) {opacity:.6;text-decoration:line-through}
+.action-checks label:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:1px}
+.action-checks input {position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.action-checks .action-glyph {font-size:17px;color:var(--wine)}
+/* 메모: 적는 칸 아래에 저장 */
+#profile-notes .sheet-command {margin-top:8px}

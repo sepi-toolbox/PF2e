@@ -1011,16 +1011,7 @@ function switchTab(id) {
   const active = tabs.querySelector('.active');
   if (active && active.offsetWidth) {
     const dx = active.getBoundingClientRect().left - tabs.getBoundingClientRect().left;
-    if (_isNarrowLayout()) {
-      // 양 끝 탭을 누르면 다음 탭까지 드러낸다. 이름이 반쯤 잘리지 않도록 칸 단위로 옮긴다.
-      const style = getComputedStyle(tabs);
-      const pad = parseFloat(style.paddingLeft) || 0;
-      const step = active.getBoundingClientRect().width + (parseFloat(style.columnGap) || 0);
-      if (dx <= pad + 1 || dx + active.offsetWidth >= tabs.clientWidth - pad - 1) {
-        const center = tabs.scrollLeft + dx + (active.offsetWidth - tabs.clientWidth)/2;
-        tabs.scrollLeft = Math.round(center / step) * step;
-      }
-    } else if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth) {
+    if (dx < 0 || dx + active.offsetWidth > tabs.clientWidth) {
       tabs.scrollLeft += dx + (active.offsetWidth - tabs.clientWidth) / 2;
     }
   }
@@ -1042,7 +1033,6 @@ function switchTab(id) {
   });
   function arrange(first) {
     const mobile = sheetNarrow.matches;
-    layout.querySelector('[data-tab="weapons"] span').textContent = mobile ? '공격' : '무기';
     for (const { node, origin } of parts) {
       const target = mobile ? node.dataset.mobile : node.dataset.desktop;
       if (target) document.getElementById(target).append(node);

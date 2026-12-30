@@ -1927,7 +1927,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <!-- Tab bar -->
   <div id="right-tabs">
     <button class="tab tab-mobile-only" data-tab="growth" onclick="switchTab('growth')"><pf-icon name=branch></pf-icon>빌드</button>
-    <button class="tab active" data-tab="weapons" onclick="switchTab('weapons')"><pf-icon name=sword></pf-icon><span>무기</span></button>
+    <button class="tab active" data-tab="weapons" onclick="switchTab('weapons')"><pf-icon name=sword></pf-icon>공격</button>
     <button class="tab" data-tab="defense" onclick="switchTab('defense')"><pf-icon name=shield></pf-icon>방어</button>
     <button class="tab" data-tab="equip" onclick="switchTab('equip')"><pf-icon name=pack></pf-icon>장비</button>
     <button class="tab tab-mobile-only" data-tab="skills" onclick="switchTab('skills')"><pf-icon name=compass></pf-icon>기술</button>
@@ -2011,8 +2011,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <div class="box" id="profile-notes">
       <div class="mobile-only box-title">메모</div>
-      <button class="sheet-command" type="button" onclick="autoSaveNow()">메모 저장</button>
       <textarea id="f-notes" oninput="save()" placeholder="외모, 성격, 믿는 것, 기억해 둘 일…" style="width:100%;min-height:96px;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px;font-size:13px;line-height:1.5;resize:vertical;font-family:inherit;"></textarea>
+      <button class="sheet-command" type="button" onclick="autoSaveNow()">메모 저장</button>
     </div>
     </div><!-- /#panel-about -->
 
@@ -2220,7 +2220,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
     <!-- ── 주문 Spells ── -->
     <div id="panel-spells" class="panel" style="padding:0;">
-      <button class="mobile-only wtop-btn" id="restore-slots" onclick="restoreSpellSlots()">주문 슬롯 모두 회복</button>
+      <button class="mobile-only sheet-command" id="restore-slots" onclick="restoreSpellSlots()">슬롯 모두 회복</button>
       <!-- Sub-tabs -->
       <div class="spell-subtabs" style="display:flex;align-items:center;">
         <span class="spell-subtab active" id="spell-subtab-class" onclick="switchSpellSubtab('class')">주문</span>

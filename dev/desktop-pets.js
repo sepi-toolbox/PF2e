@@ -358,7 +358,6 @@ const DesktopPets = (() => {
     }
     for(const a of d.attacks){
       const attack=section('pet-strike');
-      attack.append(btn('굴리기',()=>strike(v,a)));
       const line=node('div','pet-attack');
       line.append(node('b','',a.name));
       const hit=btn('명중 '+signed(a.hit),()=>roll(v,a.name+' 명중',a.hit),'pet-roll');
@@ -368,6 +367,7 @@ const DesktopPets = (() => {
       line.append(hit,damage,node('small','',a.type));
       for(const t of a.traits||[])line.append(node('span','trait-tag',t));
       attack.append(line);
+      attack.append(btn('굴리기',()=>strike(v,a)));
     }
     const checks=section('pet-saves');
     for(const [k,name] of Object.entries(saves)){

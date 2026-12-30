@@ -54,16 +54,20 @@
   #bx-sb{max-width:760px;margin:0 auto;}
   #bx-sb .bx-hint{margin-top:60px;font-size:14px;}
   #bx-sb .bx-hint pf-icon{display:block;margin:0 auto 10px;font-size:40px;opacity:.5;}
+  #bx-back{display:none;}
   /* 로딩 */
   #bx-loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;z-index:100;gap:14px;color:var(--text2);}
   .bx-spin{width:38px;height:38px;border:3px solid var(--rule);border-top-color:var(--wine);border-radius:50%;animation:bxspin .8s linear infinite;}
   @keyframes bxspin{to{transform:rotate(360deg);}}
   /* 모바일 */
   @media(max-width:820px){
-    html,body{height:auto;}
-    #bx{flex-direction:column;overflow:visible;}
-    #bx-side{width:100%;max-height:45vh;border-right:none;border-bottom:1px solid var(--rule);}
-    #bx-panel{padding:12px;}
+    /* 한 번에 하나: 목록이 화면을 다 쓰고, 고르면 몬스터만 보인다 */
+    #bx-side{width:100%;overflow-y:auto;border-right:none;}
+    #bx-list{flex:none;overflow:visible;}
+    #bx-panel{display:none;padding:12px;}
+    body.bx-open #bx-side{display:none;}
+    body.bx-open #bx-panel{display:block;}
+    #bx-back{display:inline-flex;margin-bottom:10px;}
   }
 </style>
 <link rel="stylesheet" href="app-shell.css?v=1.05">
@@ -108,6 +112,7 @@
     <div id="bx-list"></div>
   </aside>
   <main id="bx-panel">
+    <button class="pf-button small" id="bx-back" onclick="closeMonster()" data-t="목록으로">목록으로</button>
     <div id="bx-sb">
       <div class="bx-hint pf-note"><pf-icon name=paw></pf-icon><span data-t="목록에서 몬스터를 선택하세요.">목록에서 몬스터를 선택하세요.</span></div>
     </div>
@@ -124,6 +129,8 @@ const BANDS = [{k:'all',ko:'전체',lo:-99,hi:99},{k:'0',ko:'0–4',lo:-1,hi:4},
 let VM = [];                 // 전체 뷰모델
 let _more = false, _morePacks = [], _pack = '', _kind = '', _adj = undefined;
 const KINDS = [['','전체'],['npc','크리처'],['hazard','위험요소'],['vehicle','탈것'],['army','군대'],['character','완성 캐릭터']];
+const _narrow = matchMedia('(max-width:820px)');
+let _listTop = 0;
 let _q = '', _src = new Set(), _band = BANDS[0], _sort = 'level', _selId = null;
 
 function t(s){ return (typeof PFLocale!=='undefined') ? PFLocale.t(s) : s; }
@@ -236,12 +243,27 @@ function render(){
   };
   add();
   const at = arr.findIndex(v=>v.id===_selId); while(at>=n) add();
-  list.onscroll = ()=>{ if(n<arr.length && list.scrollTop+list.clientHeight>list.scrollHeight-600) add(); };
-  list.scrollTop = 0;
+  // PC는 목록이, 폰은 거르기까지 든 왼쪽 칸 전체가 스크롤된다
+  const box = _narrow.matches ? document.getElementById('bx-side') : list;
+  list.onscroll = document.getElementById('bx-side').onscroll = ()=>{ if(n<arr.length && box.clientHeight && box.scrollTop+box.clientHeight>box.scrollHeight-600) add(); };
+  box.scrollTop = 0;
 }
 function packLabel(p){ const x=_morePacks.find(y=>y.id===p); return x?x.label:p; }
 
+// 폰: 몬스터를 열면 주소에 남겨 뒤로 가기로도 목록에 돌아온다. 목록은 보던 자리 그대로다.
+function openMonster(id){
+  if(document.body.classList.contains('bx-open')) return;
+  _listTop = document.getElementById('bx-side').scrollTop;
+  document.body.classList.add('bx-open');
+  if(_narrow.matches && decodeURIComponent(location.hash.slice(1))!==id) history.pushState({bx:1},'','#'+encodeURIComponent(id));
+}
+function closeMonster(){ if(history.state && history.state.bx) history.back(); else { history.replaceState(null,'',location.pathname+location.search); showList(); } }
+function showList(){ document.body.classList.remove('bx-open'); document.getElementById('bx-side').scrollTop = _listTop; }
+window.addEventListener('popstate', ()=>{ const id = decodeURIComponent(location.hash.slice(1)); if(id && VM.some(v=>v.id===id)) select(id); else showList(); });
+_narrow.addEventListener('change', render);
+
 async function select(id, adj){
+  openMonster(id);
   _selId = id; _adj = adj;
   document.querySelectorAll('#bx-list .bx-item').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
   const sb = document.getElementById('bx-sb'), v = VM.find(x=>x.id===id);

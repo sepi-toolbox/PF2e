@@ -1,9 +1,10 @@
 /* 모바일 세로 시트. 색, 종이, 테두리는 공통 테마에서 가져온다. */
 #app-layout {--pc-gap:8px;--pc-font:14px;--tap:40px;-webkit-tap-highlight-color:#8b36251a}
-#app-layout #right-tabs {padding:2px 5px;gap:3px;scrollbar-width:none;overscroll-behavior-x:contain}
-#app-layout #right-tabs .tab {min-width:0;flex:0 0 max(10% - 3px, min(16.6667% - 2.5px,75px));border:1px solid transparent;padding:0 4px;min-height:42px;transition:none;border-radius:4px}
+#app-layout #right-tabs {flex-wrap:wrap;padding:2px 3px}
+#app-layout #right-tabs .tab {min-width:0;flex:0 0 20%;border:1px solid transparent;padding:0;min-height:38px;transition:none;border-radius:4px}
 #app-layout #right-tabs .tab.active {color:#fff6df!important;background:#6b1616!important;box-shadow:none;border-color:#f1d7ab}
 #app-layout #right-tabs .tab:not(.active):hover {background:transparent}
+@media(min-width:600px) {#app-layout #right-tabs .tab {flex-basis:10%;min-height:42px}}
 #app-layout .sheet-command,#panel-spells .spell-bonus-btn {
   min-height:var(--tap);border:1px solid var(--rule);background:var(--face);font:inherit;color:var(--wine);padding:4px 10px;border-radius:3px
 }
@@ -27,14 +28,14 @@
 #feat-pending {order:-1;text-align:center;color:var(--wine);font-size:13px;line-height:1.6}
 #feat-pending:empty {display:none}
 #app-layout #sheet-identity {grid-template-columns:minmax(0,1fr) 27%;gap:6px 8px}
-#sheet-identity .sheet-fields>div:has(#f-level) {min-height:57px;justify-content:center}
-#sheet-identity .sheet-fields label[for=f-level],#sheet-identity .sheet-fields #f-level {font-size:25px!important}
+#sheet-identity .sheet-fields #f-level {font-size:19px!important}
 #sheet-identity #f-xp {min-width:85px}
-#sheet-identity #f-level {flex:0 0 90px;text-align:center!important}
-#sheet-identity .attr-grid {width:min(100%,310px);margin:auto}
-#sheet-identity .attr-box {justify-content:center;background:none;border:0}
-#sheet-identity .attr-name {min-width:49px;padding:4px;font-size:13px}
-#sheet-identity .attr-score {min-width:36px;font-size:16px}
+#app-layout #sheet-identity .attr-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:6px;padding:0}
+#app-layout #sheet-identity .attr-box {display:block;padding:4px 0;border:0;border-radius:0;border-left:1px solid var(--fine);background:none;text-align:center}
+#app-layout #sheet-identity .attr-box:first-child {border-left:0}
+#app-layout #sheet-identity .attr-name {min-width:0;padding:0;background:none;color:var(--text2);font-size:13px}
+#app-layout #sheet-identity .attr-score {min-width:0;font-size:20px}
+#app-layout #sheet-identity .attr-mod {font-size:11px;white-space:nowrap}
 #sheet-identity .sheet-movement {flex-direction:row-reverse;justify-content:space-between;gap:8px!important;align-items:center;flex-wrap:wrap}
 #app-layout #profile-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
 #app-layout #profile-grid :is(.box,.profile-field) {margin:0;padding:6px 10px;min-width:0}
@@ -46,7 +47,7 @@
 #app-layout #about-deity .growth-slot {border:0;background:none;min-height:54px;padding:4px;box-shadow:none}
 #about-deity .growth-slot-icon {display:none}
 #profile-notes .box-title {display:none}
-#profile-notes .sheet-command {width:100%;margin-bottom:6px}
+#profile-notes .sheet-command {width:100%}
 #profile-notes textarea {font-size:16px!important}
 /* 방어 · 공격 · 기술 */
 #sheet-vitals #shield-info-row,#panel-defense .weapon-top,#panel-actions .action-query {display:none!important}
@@ -86,7 +87,7 @@
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */
 #app-layout #panel-spells.active {display:flex;flex-direction:column}
 #panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-save,.ps-target,.ps-blank) {display:none!important}
-#panel-spells #restore-slots {order:-2;margin:0}
+#app-layout #panel-spells #restore-slots {order:-2;align-self:flex-end;width:auto;min-height:36px;margin:0 0 6px;padding:6px 14px}
 #spell-content-focus {order:-1}
 #panel-spells .ps-extra {order:1}
 #spell-content-innate {order:2}
@@ -164,9 +165,8 @@
 #panel-feats .feat-detail,.pc-action .action-description {font-size:14px;overflow-wrap:anywhere;line-height:1.65}
 #panel-feats .feat-detail img,.action-description img {max-width:100%}
 #action-tools .sheet-band {margin:0}
-#action-tools .action-checks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px 4%;border-bottom:1px solid var(--rule)}
-#action-tools .action-checks label {display:flex;align-items:center;gap:6px;min-height:38px;padding-left:8%;font-size:14px}
-.action-checks input {width:17px;height:17px;margin:0;accent-color:var(--wine)}
+#action-tools .action-checks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-top:5px}
+#action-tools .action-checks label {min-height:40px;padding:0}
 #action-tools .action-commands {text-align:right;margin-bottom:8px}
 #action-tools #reset-actions {padding:3px 9px;margin-top:4px;font-size:13px}
 .pc-action summary {font-size:14px;font-weight:600;cursor:pointer}
@@ -175,7 +175,7 @@
 .action-description {padding:0 10px 8px}
 .action-english {display:block;color:var(--text2);font-size:12px}
 .action-description .cfb-desc {font-size:14px;padding:6px 0}
-.action-checks .action-glyph,.pc-action .action-icon {font-size:17px;color:var(--wine)}
+.pc-action .action-icon {font-size:17px;color:var(--wine)}
 /* 공통 조작 영역 */
 #app-layout #sidebar .growth-core-section {border:none;box-shadow:none;background:none}
 #sheet-identity .sheet-movement>div:first-child {text-align:right}
