@@ -1275,7 +1275,7 @@ function infoCardHtml(item, type, showHeading, ref) {
   let metaBlock = '';
 
   if (item.feat_level !== undefined) {
-    tags = `<span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${item.category||''}</span>`;
+    tags = `<span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}`;
   } else if (item.rank !== undefined) {
     // 주문
     tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':item.rank+'랭크'}</span> <span class="spell-actions">${item.actions||''}</span>`;

@@ -1,4 +1,6 @@
 const _catKo = {ancestry:'혈통',class:'클래스',general:'일반',skill:'기술',archetype:'원형',bard:'바드',cleric:'클레릭',druid:'드루이드',fighter:'파이터',ranger:'레인저',rogue:'로그',witch:'위치',wizard:'위저드'};
+// 재주 분류를 적는 태그. 표에 없는 분류는 영어를 그대로 찍지 않고 비운다(자동으로 받는 클래스 특성은 ‘클래스 특성’).
+function featCatTag(item) { const t = _catKo[item.category] || (item.category === 'feature' && (item._classSlugs || []).length ? '클래스 특성' : ''); return t ? ` <span class="tag-meta">${t}</span>` : ''; }
 
 // ═══════════════════════════════════════════════
 //  REST & CONDITION MODALS
@@ -3064,7 +3066,7 @@ function selectOption(item, row) {
       let tags = '';
       if (item.feat_level !== undefined) {
         const mfTraits = (item.traits||[]).map(t2=>traitTag(t2)).join('');
-        tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${_catKo[item.category]||item.category||''}</span></div>${mfTraits?'<div style="margin-bottom:6px;">'+mfTraits+'</div>':''}`;
+        tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}</div>${mfTraits?'<div style="margin-bottom:6px;">'+mfTraits+'</div>':''}`;
         // 선행 문구는 설명(desc)에서 관리 — 영어 원문 미표시. 기계 conds 미충족 시 경고 배너만 앞에 붙임.
         mDesc = _prereqWarnBanner(item) + (mDesc || '');
       }
@@ -3209,7 +3211,7 @@ function showItemDetail(item, ref) {
   let tags = '';
   if (item.feat_level !== undefined) {
     const traitsHtml = (item.traits||[]).map(t=>traitTag(t)).join('');
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${_catKo[item.category]||item.category||''}</span></div>${traitsHtml?'<div style="margin-bottom:6px;">'+traitsHtml+'</div>':''}`;
+    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}</div>${traitsHtml?'<div style="margin-bottom:6px;">'+traitsHtml+'</div>':''}`;
     // 선행 문구는 설명(desc)에서 관리 — 영어 원문 미표시. 기계 conds 미충족 시 경고 배너만 앞에 붙임.
     desc = _prereqWarnBanner(item) + (desc || '');
   } else if (item.rank !== undefined) {
