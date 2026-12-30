@@ -28,7 +28,7 @@ try {
     assert.equal(g.st.shared, true); assert.equal(p.st.shared, true);
   });
   await test('플레이어 쪽은 다른 기기에서 열어도 세션 화면으로 들어간다', async () => {
-    assert.equal(await PL.page.evaluate(() => _sessionMode && !_isGM && document.getElementById('session-bar').style.display), 'flex');
+    assert.equal(await PL.page.evaluate(() => _sessionMode && !_isGM && !document.getElementById('session-bar') && [...document.querySelectorAll('#auth-area .menu-row')].map(e => e.querySelector('span').firstChild.textContent + '/' + !!e.querySelector('small')).join()), '세션 나가기/true');
     assert.equal(await GM.page.evaluate(() => document.getElementById('hdr-brand').textContent), '시험 세션 (GM)');
   });
   await test('GM이 고치면 플레이어에게, 플레이어가 고치면 GM에게 — 되받아 쓰지 않는다', async () => {

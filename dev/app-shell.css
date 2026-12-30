@@ -58,7 +58,14 @@
 .menu-row small{display:block;font-size:12px;color:var(--text2);}
 .menu-row:hover{background:#e4cc9d80;}
 .menu-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
-.menu-row.plain{cursor:default;background:none;font-weight:700;}
+/* 로그인한 계정: 이름은 띠 가운데, 로그아웃은 같은 띠의 오른쪽 */
+.menu-account{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:46px;padding:4px 82px;background:var(--leather);color:#ffefc8;font-size:14px;}
+.menu-account b{display:flex;align-items:center;gap:8px;min-width:0;}
+.menu-account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.menu-account pf-icon{flex:none;width:18px;height:18px;color:#e4c382;--inlay:#511010;}
+.menu-account button{position:absolute;right:0;top:0;bottom:0;padding:0 14px;background:none;border:0;color:#e4c382;font:inherit;font-size:12px;cursor:pointer;}
+.menu-account button:hover{color:#ffefc8;text-decoration:underline;}
+.menu-account button:focus-visible{outline:2px solid #e4c382;outline-offset:-4px;}
 .menu-row.danger,.menu-row.danger pf-icon{color:#a3231c;}
 .menu-row .menu-caret{width:14px;height:14px;transition:transform .15s;}
 .menu-row[aria-expanded=true] .menu-caret{transform:rotate(90deg);}

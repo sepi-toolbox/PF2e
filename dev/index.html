@@ -126,7 +126,7 @@ window.PF2eBooksSession = function(sid){
 <script src="pf-ui.js?v=1.08"></script>
 <script src="picker-tools.js?v=1.08"></script>
 <script src="gear-shell.js?v=1.08"></script>
-<link rel="stylesheet" href="app-shell.css?v=1.08">
+<link rel="stylesheet" href="app-shell.css?v=1.08.1">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -170,7 +170,7 @@ body{
    ══════════════════════════════════ */
 /* ══════════════════════════════════
    TOP CHROME — 응집된 헤더 스택
-   (auth-bar · slot-bar · session-bar · header)
+   (auth-bar · slot-bar · header)
    ══════════════════════════════════ */
 #save-status{color:var(--text2);font-size:11px;}
 
@@ -1671,7 +1671,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 <link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.08">
 <link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.08">
 <link rel="stylesheet" href="pf-ui.css?v=1.08">
-<link rel="stylesheet" href="sheet-components.css?v=1.08">
+<link rel="stylesheet" href="sheet-components.css?v=1.08.1">
 <link rel="stylesheet" href="desktop-spells.css?v=1.08">
 <link rel="stylesheet" href="picker-tools.css?v=1.08">
 <link rel="stylesheet" href="desktop-sheet.css?v=1.08">
@@ -1756,7 +1756,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button id="hdr-gear" class="hdr-gear-btn" type="button" onclick="toggleGearMenu(event)" title="메뉴" aria-label="메뉴"><pf-icon name=menu></pf-icon></button>
   </div>
 </div>
-<div id="session-bar"></div>
 
 <!-- ═══════════════ 메뉴 (줄 모양 .menu-row → app-shell.css, GM 로비와 공유) ═══════════════ -->
 <div id="gear-menu" onclick="event.stopPropagation()">
@@ -2445,7 +2444,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 <script src="cs_feat_effects.js?v=1.08"></script>
 <script src="cs_sync.js?v=1.08"></script>
 <script src="cs_save.js?v=1.08"></script>
-<script src="cs_session.js?v=1.08"></script>
+<script src="cs_session.js?v=1.08.1"></script>
 <script src="cs_dice.js?v=1.08"></script>
 <script src="cs_profinfo.js?v=1.08"></script>
 <script src="cs_export.js?v=1.08"></script>
@@ -2487,7 +2486,7 @@ function updateGearMenuSections() {
   const joinBtn = document.getElementById('gear-join-session');
   if (joinBtn) {
     const isGmSession = !!new URLSearchParams(location.search).get('gmsession');
-    joinBtn.style.display = inMode && !isGmSession ? '' : 'none';
+    joinBtn.style.display = inMode && !isGmSession && !_sessionMode ? '' : 'none';   // 세션 중에는 ‘세션 나가기’만
     document.getElementById('gear-player-settings').style.display = isGmSession ? 'none' : '';   // GM 화면은 세션 설정만 따른다
   }
 }
@@ -2814,8 +2813,9 @@ function _markDiceColorActive() {
 function renderAuthArea() {
   const row = (icon, label, run, cls) => '<button type="button" class="menu-row' + (cls || '') + '" onclick="' + run + '"><pf-icon name=' + icon + '></pf-icon><span>' + label + '</span></button>';
   document.getElementById('auth-area').innerHTML = !currentUser ? row('person', 'Google 로그인', 'googleLogin()')
-    : '<div class="menu-row plain"><pf-icon name=person></pf-icon><span>' + PFUI.attr(currentUser.displayName || currentUser.email) + '</span></div>'
-      + (_sessionMode && !_isGM ? row('close', '세션 나가기', 'leaveSession()', ' danger') : '') + row('arrow', '로그아웃', 'googleLogout()');
+    : '<div class="menu-account"><b><pf-icon name=person></pf-icon><span>' + PFUI.attr(currentUser.displayName || currentUser.email) + '</span></b><button type="button" onclick="googleLogout()">로그아웃</button></div>'
+      + (_sessionMode && !_isGM ? row('close', '세션 나가기' + (_currentSession && _currentSession.name ? '<small>' + PFUI.attr(_currentSession.name) + '</small>' : ''), 'leaveSession()', ' danger') : '');
+  updateGearMenuSections();   // 세션에 들어가거나 나오면 ‘세션 참가’도 함께 바뀐다
 }
 // 머리줄 왼쪽의 뒤로 가기: 시트에서 첫 화면으로. GM 시트 관리에서는 GM 로비로
 function goBack() {
@@ -2858,8 +2858,6 @@ function updateAuthUI(user) {
     if (typeof stopSessionListeners === 'function') stopSessionListeners();
     if (typeof _sessionMode !== 'undefined' && _sessionMode) {
       _sessionMode = false; _currentSession = null; _isGM = false;
-      var sBar = document.getElementById('session-bar');
-      if (sBar) sBar.style.display = 'none';
     }
     _cloudResolved = true; _checkReady();
   }

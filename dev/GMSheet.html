@@ -34,10 +34,10 @@ window.PF_COL = { characters: PF_ENV === 'dev' ? 'characters_dev' : 'characters'
                   sessions:   PF_ENV === 'dev' ? 'sessions_dev'   : 'sessions' };
 window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 </script>
-<link rel="stylesheet" href="app-shell.css?v=1.08">
+<link rel="stylesheet" href="app-shell.css?v=1.08.1">
 <script src="changelog.js?v=1.08"></script>
 <link rel="stylesheet" href="pf-ui.css?v=1.08">
-<link rel="stylesheet" href="sheet-components.css?v=1.08">
+<link rel="stylesheet" href="sheet-components.css?v=1.08.1">
 <script src="pf-ui.js?v=1.08"></script>
 <script src="gear-shell.js?v=1.08"></script>
 <style>
@@ -187,8 +187,8 @@ auth.onAuthStateChanged(user => {
   const main = document.getElementById('main');
   const prompt = document.getElementById('login-prompt');
   if (user) {
-    area.innerHTML = '<div class="menu-row plain"><pf-icon name=person></pf-icon><span>' + PFUI.attr(user.displayName || user.email) + '</span></div>' +
-      '<button type="button" class="menu-row" onclick="auth.signOut()"><pf-icon name=arrow></pf-icon><span>로그아웃</span></button>';
+    area.innerHTML = '<div class="menu-account"><b><pf-icon name=person></pf-icon><span>' + PFUI.attr(user.displayName || user.email) + '</span></b>' +
+      '<button type="button" onclick="auth.signOut()">로그아웃</button></div>';
     // GM 도구는 소유자 전용 — 비소유자는 차단(진짜 잠금은 firestore.rules). UX 차원 게이트.
     if (user.uid !== PF2E_OWNER_UID) {
       prompt.innerHTML = '<p class="pf-note"><pf-icon name=lock></pf-icon> GM 도구는 소유자 전용입니다.</p>';

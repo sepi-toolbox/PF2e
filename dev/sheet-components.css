@@ -440,10 +440,7 @@
 .pf-input.pf-code {text-align:center;text-transform:uppercase;font-size:20px;letter-spacing:5px}
 .pf-input.pf-code::placeholder {font-family:var(--bs,sans-serif);font-size:13px;font-weight:400;letter-spacing:0}
 
-/* 세션: 참가 중 띠 / GM의 플레이어 전환 / 빈 파티 / 저장 대기 */
-#session-bar {display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 16px;background:#e6d2a9;border-bottom:1px solid var(--rule);font-size:12px;color:var(--text2)}
-#session-bar b {font:600 14px/1.3 var(--title-face);color:var(--wine)}
-#session-bar .pf-button {margin-left:auto}
+/* 세션: GM의 플레이어 전환 / 빈 파티 / 저장 대기 */
 #gm-switch-fab {position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:9000;display:none;align-items:center;justify-content:center;width:var(--dice-size);height:var(--dice-size);padding:0;border-radius:50%;border:1px solid var(--gilt);background:var(--leather);color:var(--vellum);--inlay:var(--wine);font-size:23px;cursor:pointer;box-shadow:0 2px 6px #32150f66,inset 0 0 0 2px var(--dark-wine)}
 #gm-switch-fab:hover {color:var(--gilt)}
 @media(max-width:900px) { #gm-switch-fab {font-size:22px} }
