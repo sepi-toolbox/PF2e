@@ -49,11 +49,11 @@ try {
       await click('#right-tabs [data-tab="'+tab+'"]');
       await inspect(tab);
     }
-    await click(mobile?'#menu-handle':'#hdr-gear');
-    await p.waitForSelector('#gear-menu.open',{visible:true});
+    await click('#hdr-gear');
+    assert.equal(await p.$eval('#hdr-gear pf-icon',e=>e.getAttribute('name')),'close');
     await inspect('menu');
-    await click('#side-menu .menu-close');
-    assert.equal(await p.$('#gear-menu.open'),null);
+    await click('#hdr-gear');
+    assert.equal(await p.$eval('#hdr-gear pf-icon',e=>e.getAttribute('name')),mobile?'menu':'settings');
     await p.evaluate(()=>openFeatChoiceModal('ancestry',0,{label:'기술 선택',type:'skill_multi',count:2}));
     const first='#modal-options button.pf-multi-row:first-child',second='#modal-options button.pf-multi-row:nth-child(2)';
     const disabled=()=>p.$eval('#skill-multi-confirm',e=>e.disabled);

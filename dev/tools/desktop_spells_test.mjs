@@ -18,8 +18,7 @@ const load = async name => {
   await p.evaluate(a=>PFImport.apply(a),JSON.parse(fs.readFileSync(HERE+'/actors/'+name+'.json')));
   await p.evaluate(()=>{switchTab('spells');document.querySelector('#right-content').scrollTop=0;});
 };
-// 폰에서는 화면 구석의 주사위 단추 밑에 놓일 수 있어, 사람이 하듯 가운데로 올린 뒤 누른다
-const click = async sel => {if(!touch) return p.click(sel); await p.$eval(sel,e=>e.scrollIntoView({block:'center'})); return p.tap(sel);};
+const click = sel => touch?p.tap(sel):p.click(sel);
 const count = sel => p.$$eval(sel,rows=>rows.length);
 const active = () => p.$eval('.spell-subtab.active',t=>t.id || t.dataset.tab);
 const rank = '#spell-ranks-container [data-rank="1"] ';

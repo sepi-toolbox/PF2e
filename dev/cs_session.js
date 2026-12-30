@@ -270,7 +270,8 @@ function _onCharAccessDenied() {
 //  UI: 세션 화면 전환 (플레이어)
 // ═══════════════════════════════════════════════
 function enterSessionUI() {
-  updateSlotBar();
+  const slotBar = document.getElementById('slot-bar');
+  if (slotBar) slotBar.style.display = 'none';
   const bar = document.getElementById('session-bar');
   if (bar) bar.style.display = 'flex';
   updateSessionBar();
@@ -287,6 +288,8 @@ function exitSessionUI() {
   if (bar) bar.style.display = 'none';
   _updateHeaderBrand();
   if (!currentUser) return;
+  const slotBar = document.getElementById('slot-bar');
+  if (slotBar) slotBar.style.display = 'flex';
   updateSlotBar();
   loadSlotNames(currentUser.uid);
   loadFromCloud();   // 같은 슬롯을 개인 문서로 다시 연다
@@ -433,7 +436,8 @@ async function enterGMSessionMode(sessionId) {
       }
     } catch (e) { console.warn('[rolls cleanup]', e); }
 
-    updateSlotBar();
+    const slotBar = document.getElementById('slot-bar');
+    if (slotBar) slotBar.style.display = 'none';
     _updateHeaderBrand();
 
     _startRollSharing(function () { return 'GM'; });

@@ -24,11 +24,9 @@ try {
   await p.waitForFunction(()=>catalogsReady() && _loadComplete,{timeout:120000});
   await visible('#sidebar.mobile-active #f-name');
   await capture('new');
-  await tap('#menu-handle');
+  await tap('#hdr-gear');
   await visible('#gear-menu.open');
-  await new Promise(r=>setTimeout(r,300));
-  await tap('#side-menu .menu-close');
-  await new Promise(r=>setTimeout(r,300));
+  await tap('#hdr-gear');
   await tap('#dice-fab');
   await tap('#dice-tray.open .dice-tray-close');
   await load('P-fighter-gear');
