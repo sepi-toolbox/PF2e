@@ -510,6 +510,7 @@
 
   async function apply(actor) {
     const spec = parse(actor);
+    if (typeof _cleanSaveText === 'function') _cleanSaveText(spec);   // 받은 파일의 이름과 글도 저장본처럼 거른다(옮기는 동안 화면에 그려진다)
     if (typeof catalogsReady === 'function' && !catalogsReady()) throw new Error('자료를 불러오는 중입니다. 잠시 뒤에 다시 해 주세요.');
     const rep = { name: spec.name, level: spec.level, missing: [], notes: [], counts: {} };
     const miss = (kind, name, why) => rep.missing.push({ kind, name: String(name || ''), why: why || '' });
@@ -529,6 +530,7 @@
     root.alert = function (m) { rep.notes.push(String(m).split('\n')[0]); }; root.confirm = function () { return true; };
     root.save = function () {}; if (keep.autoSaveNow) root.autoSaveNow = function () {};
     if (keep.isOverloaded) root.isOverloaded = function () { return false; };
+    const before = JSON.parse(JSON.stringify(collectData()));
     try {
       try { closeModal(); } catch (e) {}
       _resetSheetForSwitch();
@@ -589,6 +591,11 @@
       await sleep(120);
       rep.unanswered = ((core() || {}).choices || []).filter(c => c.how == null && c.value == null).map(c => (c.itemName || c.item) + ' — ' + (c.prompt || c.flag));
       rep.data = data;
+    } catch (e) {
+      // 옮기다 멈추면 반쯤 만든 캐릭터가 남아 다음 저장 때 원래 캐릭터를 덮는다: 원래 캐릭터로 되돌린다
+      try { closeModal(); } catch (e2) {}
+      try { _resetSheetForSwitch(); loadData(before); if (typeof _rebuildAllUI === 'function') _rebuildAllUI(); recalcAll(); } catch (e2) { console.error('[가져오기 되돌리기]', e2); }
+      throw e;
     } finally {
       root.alert = keep.alert; root.confirm = keep.confirm; root.save = keep.save;
       if (keep.autoSaveNow) root.autoSaveNow = keep.autoSaveNow;

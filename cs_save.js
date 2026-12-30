@@ -96,6 +96,10 @@ function _resetSheetForSwitch() {
   state.coreChoices = {}; state.coreToggles = {}; state.extraCasters = {}; state.customLores = []; state.tempSkillTrained = null; state.tempSkillExpert = null; state.classSkillChoices = []; state.initialChoices = null;
   state.shieldRaised = false; state.trainableSkillSlots = 0;
   delete state.armorPotency; delete state.armorResilient; delete state.armorStowed; delete state.shieldStowed;
+  // 저장본에 값이 있을 때만 읽는 칸과 빈 시트에서는 읽지 않는 칸: 비우지 않으면 앞 캐릭터의 값이 다음 캐릭터에 저장된다
+  state.devotionSpell = null; state.championBlessing = null; state._deityWeapon = null;
+  state.innateSpellsUsed = {}; state.bonusSpellSlots = {}; state.armorMaterial = null; state.armorBulkOverride = null;
+  state.vision = null; state.size = null;
 
   // ── DOM 입력/버튼 리셋(loadData가 '존재 시에만' 세팅하는 값들) ──
   var g = function(id){ return document.getElementById(id); };
@@ -106,6 +110,8 @@ function _resetSheetForSwitch() {
   setv('hero-points','1'); if (typeof loadHeroPoints === 'function') { try { loadHeroPoints(1); } catch(e){} }
   ['ac','fort','ref','will','perc','classdc','spatk'].forEach(function(p){ setv('prof-'+p, '0'); });
   ['simple','martial','advanced','unarmed'].forEach(function(c){ setv('prof-weapon-'+c, '0'); });
+  ['light','medium','heavy','unarmored'].forEach(function(c){ setv('prof-armor-'+c, '0'); });
+  setv('spell-tradition', ''); setv('spell-type', '');
   if (typeof SKILLS !== 'undefined') SKILLS.forEach(function(sk){ setv('sk-prof-'+sk.id, '0'); setv('lore-name-'+sk.id, ''); });
   ['name','ac','dex'].forEach(function(k){ setv('armor-'+k, k==='name' ? '' : '0'); });
   ['name','ac','hard','hp'].forEach(function(k){ setv('shield-'+k, k==='name' ? '' : '0'); });
@@ -207,7 +213,7 @@ function _syncBlock(info) {
     msg.textContent = '바꾼 내용을 서버에 올린 뒤 넘어갑니다.';
   } else if (info.kind === 'open-failed') {
     title.textContent = '캐릭터를 불러오지 못했습니다';
-    msg.textContent = '서버에서 저장본을 받지 못했습니다. 저장본을 받기 전에는 고칠 수 없습니다(빈 화면이 저장본을 덮지 않게).';
+    msg.textContent = '서버에서 저장본을 받지 못했습니다. 저장본을 받기 전에는 고칠 수 없습니다(빈 화면이 저장본을 덮지 않게).' + (info.why ? ' ' + info.why : '');
     btns.push(['다시 시도', info.retry]);
   } else if (info.kind === 'apply-failed') {
     title.textContent = '받은 변경을 화면에 올리지 못했습니다';
@@ -378,7 +384,8 @@ function openCharacterDoc(uid, slotId, o) {
         hide(); _hideBootLoading('init');   // 안내 창이 보이게
         console.error('[openCharacterDoc]', e);
         if (my !== _openSeq) return false;
-        return new Promise(function (res) { _syncBlock({ kind: 'open-failed', retry: function () { res(attempt()); } }); });
+        var code = e && e.code, why = code === 'timeout' ? '서버 응답이 늦습니다.' : code === 'permission-denied' ? '이 캐릭터를 볼 권한이 없습니다.' : code === 'unavailable' ? '서버에 연결하지 못했습니다.' : '';
+        return new Promise(function (res) { _syncBlock({ kind: 'open-failed', why: why, retry: function () { res(attempt()); } }); });
       });
     }
     return attempt();
@@ -610,6 +617,35 @@ function _defaultHoldMode(e) {
   if (!e._holdMode) e._holdMode = 'carried';
 }
 
+// 저장본의 글은 설명처럼 태그가 섞인 채 화면에 들어간다. 남이 만든 저장본(세션에서 GM이 여는 플레이어 시트, 받은 변경, 받은 파일)에
+// 스크립트를 부르는 태그나 속성이 들어 있으면 떼어 낸다. 자료에 쓰이는 태그와 속성만 있는 글은 한 글자도 바꾸지 않는다.
+const _TEXT_DROP = new Set('script style iframe frame frameset object embed applet svg math img image video audio source track picture link meta base form input textarea select option button template noscript canvas dialog slot portal marquee'.split(' '));
+const _TEXT_ATTR = /^(class|title|rowspan|colspan|border|start|data-[\w-]+)$/;
+function _cleanText(s) {
+  if (s.indexOf('<') < 0) return s;
+  const box = document.createElement('template');
+  box.innerHTML = s;
+  let changed = false;
+  for (const el of Array.from(box.content.querySelectorAll('*'))) {
+    if (!el.isConnected && !box.content.contains(el)) continue;   // 이미 부모째 떼어 낸 것
+    if (_TEXT_DROP.has(el.localName) || el.namespaceURI !== 'http://www.w3.org/1999/xhtml') { el.remove(); changed = true; continue; }
+    if (el.localName === 'a') { el.replaceWith(...el.childNodes); changed = true; continue; }   // 링크는 글만 남긴다
+    for (const a of Array.from(el.attributes)) {
+      const ok = _TEXT_ATTR.test(a.name) || (a.name === 'style' && !/url\s*\(|expression|@import|position\s*:|behavior/i.test(a.value));
+      if (!ok) { el.removeAttribute(a.name); changed = true; }
+    }
+  }
+  return changed ? box.innerHTML : s;
+}
+function _cleanSaveText(o, depth) {
+  if (!o || typeof o !== 'object' || (depth || 0) > 12) return;
+  for (const k of Object.keys(o)) {
+    const v = o[k];
+    if (typeof v === 'string') { if (k !== 'notes' && v.indexOf('<') >= 0 && !/^data:image\//.test(v)) o[k] = _cleanText(v); }   // 메모는 글 칸에만 들어가므로 적은 그대로 둔다
+    else if (v && typeof v === 'object') _cleanSaveText(v, (depth || 0) + 1);
+  }
+}
+
 let _loadError = null;   // 마지막 불러오기에서 난 오류. 있으면 화면에는 저장본의 일부만 올라가 있다
 function loadData(d) {
   if (!d) return;
@@ -625,20 +661,31 @@ function loadData(d) {
     // 로드 중 자동저장 방지
     _loadComplete = false;
     _loadError = null;
+    _cleanSaveText(d);
     // 깨진 목록 손질: 배열이 아니면 빈 목록으로, 빈 원소는 빼고 (화면을 그리는 쪽은 온전한 목록만 받는다)
     for (const k of ['weapons', 'equip', 'containers', 'formulas', 'languages', 'pets', 'customLores']) {
       if (d[k] == null) continue;
       if (!Array.isArray(d[k])) d[k] = []; else if (d[k].includes(null)) d[k] = d[k].filter(x => x != null);
     }
     if (d.conditions && (typeof d.conditions !== 'object' || Array.isArray(d.conditions))) d.conditions = {};   // 이름 → 수치 객체
-    (d.containers || []).forEach(c => { if (!Array.isArray(c.items)) c.items = []; });
-    if (d.boosts) for (const k in d.boosts) if (/^lv\d+$/.test(k) && !Array.isArray(d.boosts[k])) d.boosts[k] = [];
+    const list = a => !Array.isArray(a) ? [] : a.includes(null) ? a.filter(x => x != null) : a;
+    if (d.containers) d.containers = d.containers.filter(c => typeof c === 'object');
+    (d.containers || []).forEach(c => { c.items = list(c.items); });
+    (d.equip || []).forEach(e => { if (e && e._spells != null) e._spells = list(e._spells); });
+    // 재주와 주문도 갈래마다 목록이다. 빈 원소가 하나라도 있으면 계산이 멈춰 수치가 모두 비었다
+    for (const k of ['feats', 'spells']) {
+      if (d[k] == null) continue;
+      if (typeof d[k] !== 'object' || Array.isArray(d[k])) { d[k] = {}; continue; }
+      for (const c of Object.keys(d[k])) d[k][c] = list(d[k][c]);
+    }
+    if (d.boosts) for (const k in d.boosts) if (k !== 'cls' && !Array.isArray(d.boosts[k])) d.boosts[k] = [];
+    if (d.boosts && d.boosts.cls != null && typeof d.boosts.cls !== 'string') d.boosts.cls = null;
 
     // Fields
     if (d.boosts) {
       Object.assign(state.boosts, d.boosts);
     }
-    state.portrait = d.portrait || null;
+    state.portrait = (typeof d.portrait === 'string' && /^data:image\//.test(d.portrait)) ? d.portrait : null;   // 초상은 올린 그림(data:)만 받는다. 받은 파일에 바깥 주소가 적혀 있으면 열 때 그 주소로 요청이 나간다
     state.plannedFeats = d.plannedFeats || {};
     state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? { ...d.coreChoices } : {};
     state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};

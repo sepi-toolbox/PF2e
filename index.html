@@ -119,14 +119,14 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="class_features_db.js?v=1.06"></script>
-<script src="effects_db.js?v=1.06"></script>
-<script src="prereqs_db.js?v=1.06"></script>
-<script src="changelog.js?v=1.06"></script>
-<script src="pf-ui.js?v=1.06"></script>
-<script src="picker-tools.js?v=1.06"></script>
-<script src="gear-shell.js?v=1.06"></script>
-<link rel="stylesheet" href="app-shell.css?v=1.06">
+<script src="class_features_db.js?v=1.07"></script>
+<script src="effects_db.js?v=1.07"></script>
+<script src="prereqs_db.js?v=1.07"></script>
+<script src="changelog.js?v=1.07"></script>
+<script src="pf-ui.js?v=1.07"></script>
+<script src="picker-tools.js?v=1.07"></script>
+<script src="gear-shell.js?v=1.07"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.07">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -961,7 +961,6 @@ body{
 .modal-detail{flex:1;overflow-y:auto;padding:16px;background:var(--bg3);}
 .modal-detail-empty{color:var(--text2);text-align:center;padding:40px 16px;font-size:13px;}
 .modal-detail-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:2px;}
-.modal-detail-en{font-size:12px;color:var(--text2);margin-bottom:10px;}
 .modal-detail-tags{margin-bottom:12px;}
 .modal-detail-desc{font-size:13px;color:var(--text);line-height:1.7;}
 .modal-detail-desc strong{color:var(--accent);}
@@ -1706,17 +1705,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=1.06">
-<link rel="stylesheet" href="desktop-gear.css?v=1.06">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.06">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.06">
-<link rel="stylesheet" href="pf-ui.css?v=1.06">
-<link rel="stylesheet" href="sheet-components.css?v=1.06">
-<link rel="stylesheet" href="desktop-spells.css?v=1.06">
-<link rel="stylesheet" href="picker-tools.css?v=1.06">
-<link rel="stylesheet" href="desktop-sheet.css?v=1.06">
-<link rel="stylesheet" href="desktop-pets.css?v=1.06">
-<link rel="stylesheet" href="mobile-panels.css?v=1.06" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=1.07">
+<link rel="stylesheet" href="desktop-gear.css?v=1.07">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.07">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.07">
+<link rel="stylesheet" href="pf-ui.css?v=1.07">
+<link rel="stylesheet" href="sheet-components.css?v=1.07">
+<link rel="stylesheet" href="desktop-spells.css?v=1.07">
+<link rel="stylesheet" href="picker-tools.css?v=1.07">
+<link rel="stylesheet" href="desktop-sheet.css?v=1.07">
+<link rel="stylesheet" href="desktop-pets.css?v=1.07">
+<link rel="stylesheet" href="mobile-panels.css?v=1.07" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -1817,7 +1816,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
   <button id="gear-bug-btn" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
   <button id="gear-sec-lobby" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="showModeSelect();"><pf-icon name=back></pf-icon> 로비로 돌아가기</button>
-  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge <span>v1.06</span></div>
+  <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge <span>v1.07</span></div>
 </div>
 
 <!-- ═══════════════ 상세 설정 (설정 메뉴 → 앱 → 상세 설정) ═══════════════ -->
@@ -1958,7 +1957,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <input id="f-xp" placeholder="0" type="number" min="0" value="0" oninput="checkXpLevelUp()" style="width:100%;background:var(--bg3);border:none;border-bottom:1px solid var(--border2);color:var(--text);padding:4px 6px;font-size:13px;text-align:center;">
         </div>
       </div>
-      <div id="sheet-hero" data-desktop="sheet-fields" style="display:flex;align-items:center;gap:4px;margin-bottom:6px;">
+      <div id="sheet-hero" data-desktop="sheet-fields">
         <span style="font-size:10px;color:var(--text2);">영웅 점수</span>
         <span class="hero-star" onclick="toggleHeroStar(1)"></span>
         <span class="hero-star" onclick="toggleHeroStar(2)"></span>
@@ -2093,7 +2092,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div>
           <div class="ac-label">방어도 (AC)</div>
           <div style="display:flex;align-items:center;gap:6px;margin-top:3px;">
-            <button id="shield-raise-btn" onclick="toggleShieldRaise()" style="padding:3px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> <span>방패 들기</span></button>
+            <button id="shield-raise-btn" onclick="toggleShieldRaise()" style="border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> <span>방패 들기</span></button>
           </div>
         </div>
       </div>
@@ -2146,7 +2145,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="sheet-saves">
       <div class="stat-row pbr">
         <button class="quick-check" type="button" title="인내 바로 굴리기"></button>
-        <span class="stat-label">인내 <span>Fortitude</span></span>
+        <span class="stat-label">인내</span>
         <span class="prof-rank-badge" id="rank-fort">U</span>
         <select id="prof-fort" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-fort">+0</span>
@@ -2154,7 +2153,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </div>
       <div class="stat-row pbr">
         <button class="quick-check" type="button" title="반사 바로 굴리기"></button>
-        <span class="stat-label">반사 <span>Reflex</span></span>
+        <span class="stat-label">반사</span>
         <span class="prof-rank-badge" id="rank-ref">U</span>
         <select id="prof-ref" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-ref">+0</span>
@@ -2162,7 +2161,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </div>
       <div class="stat-row pbr">
         <button class="quick-check" type="button" title="의지 바로 굴리기"></button>
-        <span class="stat-label">의지 <span>Will</span></span>
+        <span class="stat-label">의지</span>
         <span class="prof-rank-badge" id="rank-will">U</span>
         <select id="prof-will" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <span class="stat-val" id="val-will">+0</span>
@@ -2460,43 +2459,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=1.06"></script>
-<script src="cs_calc.js?v=1.06"></script>
+<script src="cs_data.js?v=1.07"></script>
+<script src="cs_calc.js?v=1.07"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=1.06"></script>
-<script src="cs_adventure.js?v=1.06"></script>
-<script src="cs_pf2e_equip.js?v=1.06"></script>
-<script src="cs_pf2e_anc.js?v=1.06"></script>
-<script src="cs_pf2e_bg.js?v=1.06"></script>
-<script src="cs_pf2e_spell.js?v=1.06"></script>
-<script src="cs_pf2e_deity.js?v=1.06"></script>
-<script src="cs_pf2e_action.js?v=1.06"></script>
-<script src="cs_pf2e_feat.js?v=1.06"></script>
-<script src="cs_pf2e_class.js?v=1.06"></script>
-<script src="core/pf_doc.js?v=1.06"></script>
-<script src="core/pf_core.js?v=1.06"></script>
-<script src="core/pf_bridge.js?v=1.06"></script>
-<script src="cs_ui.js?v=1.06"></script>
-<script src="gear-uses.js?v=1.06"></script>
-<script src="cs_modal.js?v=1.06"></script>
-<script src="desktop-gear.js?v=1.06"></script>
-<script src="desktop-spells.js?v=1.06"></script>
-<script src="desktop-sheet.js?v=1.06"></script>
-<script src="desktop-pets.js?v=1.06"></script>
-<script src="cs_feat_effects.js?v=1.06"></script>
-<script src="cs_sync.js?v=1.06"></script>
-<script src="cs_save.js?v=1.06"></script>
-<script src="cs_session.js?v=1.06"></script>
-<script src="cs_dice.js?v=1.06"></script>
-<script src="cs_profinfo.js?v=1.06"></script>
-<script src="cs_export.js?v=1.06"></script>
-<script src="cs_import.js?v=1.06"></script>
+<script src="cs_pf2e.js?v=1.07"></script>
+<script src="cs_adventure.js?v=1.07"></script>
+<script src="cs_pf2e_equip.js?v=1.07"></script>
+<script src="cs_pf2e_anc.js?v=1.07"></script>
+<script src="cs_pf2e_bg.js?v=1.07"></script>
+<script src="cs_pf2e_spell.js?v=1.07"></script>
+<script src="cs_pf2e_deity.js?v=1.07"></script>
+<script src="cs_pf2e_action.js?v=1.07"></script>
+<script src="cs_pf2e_feat.js?v=1.07"></script>
+<script src="cs_pf2e_class.js?v=1.07"></script>
+<script src="core/pf_doc.js?v=1.07"></script>
+<script src="core/pf_core.js?v=1.07"></script>
+<script src="core/pf_bridge.js?v=1.07"></script>
+<script src="cs_ui.js?v=1.07"></script>
+<script src="gear-uses.js?v=1.07"></script>
+<script src="cs_modal.js?v=1.07"></script>
+<script src="desktop-gear.js?v=1.07"></script>
+<script src="desktop-spells.js?v=1.07"></script>
+<script src="desktop-sheet.js?v=1.07"></script>
+<script src="desktop-pets.js?v=1.07"></script>
+<script src="cs_feat_effects.js?v=1.07"></script>
+<script src="cs_sync.js?v=1.07"></script>
+<script src="cs_save.js?v=1.07"></script>
+<script src="cs_session.js?v=1.07"></script>
+<script src="cs_dice.js?v=1.07"></script>
+<script src="cs_profinfo.js?v=1.07"></script>
+<script src="cs_export.js?v=1.07"></script>
+<script src="cs_import.js?v=1.07"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.06"></script>
-<script src="cs_i18n.js?v=1.06"></script>
+<script src="cs_locale.js?v=1.07"></script>
+<script src="cs_i18n.js?v=1.07"></script>
 
 <!-- 3D 물리 주사위. 굴릴 수 없으면 cs_dice가 평면 주사위로 보여 준다 -->
-<script type="module" src="cs_dice3d.js?v=1.06"></script>
+<script type="module" src="cs_dice3d.js?v=1.07"></script>
 
 
 <!-- Firebase Auth + Cloud Save -->
@@ -2865,7 +2864,7 @@ function updateAuthUI(user) {
     // GM 세션 모드 감지 (?gmsession=ID)
     var gmSessionId = new URLSearchParams(window.location.search).get('gmsession');
     if (gmSessionId && typeof enterGMSessionMode === 'function') {
-      area.innerHTML = '<span class="auth-user">' + (user.displayName || user.email) + '</span>' +
+      area.innerHTML = '<span class="auth-user">' + PFUI.attr(user.displayName || user.email) + '</span>' +
         /* 저장 버튼은 톱니 메뉴로 이동 */ '' +
         '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
       // 헤더 브랜드는 enterGMSessionMode→_buildPlayerTabBar에서 "세션명 (GM)"으로 설정됨
@@ -2873,7 +2872,7 @@ function updateAuthUI(user) {
       return;
     }
     // 플레이어 모드 — 세션 복귀 시도
-    area.innerHTML = '<span class="auth-user">' + (user.displayName || user.email) + '</span>' +
+    area.innerHTML = '<span class="auth-user">' + PFUI.attr(user.displayName || user.email) + '</span>' +
       /* 세션 참가는 플레이어 시트 섹터로 이동 */ '' +
       '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
     slotBar.style.display = 'flex';

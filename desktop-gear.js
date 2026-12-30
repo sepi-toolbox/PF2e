@@ -21,7 +21,7 @@ const DesktopGear = (() => {
   };
   const combatFilters = {
     weapon: {all:'전체',simple:'단순',martial:'군용',advanced:'특수',unarmed:'비무장',proficient:'숙련 보유'},
-    armor: {all:'전체',light:'경장',medium:'중장',heavy:'중량',unarmored:'비무장'},
+    armor: {all:'전체',light:'경갑',medium:'평갑',heavy:'중갑',unarmored:'비무장'},
     shield: {},
     rune: {all:'전체',base:'기본 룬',property:'속성 룬'},
   };

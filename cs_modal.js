@@ -1,4 +1,6 @@
 const _catKo = {ancestry:'혈통',class:'클래스',general:'일반',skill:'기술',archetype:'원형',bard:'바드',cleric:'클레릭',druid:'드루이드',fighter:'파이터',ranger:'레인저',rogue:'로그',witch:'위치',wizard:'위저드'};
+// 재주 분류를 적는 태그. 표에 없는 분류는 영어를 그대로 찍지 않고 비운다(자동으로 받는 클래스 특성은 ‘클래스 특성’).
+function featCatTag(item) { const t = _catKo[item.category] || (item.category === 'feature' && (item._classSlugs || []).length ? '클래스 특성' : ''); return t ? ` <span class="tag-meta">${t}</span>` : ''; }
 
 // ═══════════════════════════════════════════════
 //  REST & CONDITION MODALS
@@ -1226,7 +1228,6 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
   const kids = gm.childrenOf[slug] || [];
   const kidsHtml = kids.length ? `<div class="gcf-grants">${kids.map(c => _growthGrantChildHtml(c, gm, 1)).join('')}</div>` : '';
   const nameKo = (f.name_ko || (featData && featData.name_ko) || slug).split(' (')[0].trim();
-  const nameEn = f.name_en || (featData && featData.name_en) || '';
   const badge = (opts && opts.granted) ? `<span class="gcf-gbadge">${opts.grantedFrom ? String(opts.grantedFrom).replace(/[<>&"]/g, '') + ' 부여' : '부여 재주'}</span>` : '';
   // 무료 재주(배경 부여)는 예시(Pathbuilder)처럼 특성 배지(General·Skill 등)도 함께 표시.
   let _traitsHtml = '';
@@ -1276,7 +1277,6 @@ function _growthVisionBoxHtml() {
     ? `<img class="item-icon gcf-ic" src="data/icons/${rel}" loading="lazy" onerror="this.style.display='none'">`
     : '<span style="font-size:11px;"><pf-icon name=eye></pf-icon></span>';
   const nameKo = def.name_ko || vid;
-  const nameEn = def.name_en || '';
   const desc = def.desc || '';
   const hasBody = !!desc;
   return `<div class="growth-slot filled gcf-box">
@@ -1378,7 +1378,7 @@ function _bloodlineExemplarMeta(e) {
 function _growthBloodlineExemplarHTML(blId, bl) {
   const cur = state.bloodlineExemplar || '';
   const e = cur ? bl.exemplars.find(x => x.name_en === cur) : null;
-  return _growthFieldHTML('<pf-icon name=branch></pf-icon>', _bloodlineExemplarLabel(blId), e ? e.name_ko + ' (' + e.name_en + ')' : '', false,
+  return _growthFieldHTML('<pf-icon name=branch></pf-icon>', _bloodlineExemplarLabel(blId), e ? e.name_ko : '', false,
     `openBloodlineExemplarPicker('${blId}')`, cur ? "_onGrowthBloodlineExemplar('')" : null);
 }
 function openBloodlineExemplarPicker(blId) {
@@ -1737,7 +1737,7 @@ function renderGrowthPlan() {
     if (!plan) continue;
     const g = state.growth[lv] || {};
 
-    html += `<div class="growth-level-header">레벨 ${lv}<span style="font-size:10px;color:var(--text2);font-weight:400;">Level ${lv}</span></div>`;
+    html += `<div class="growth-level-header">레벨 ${lv}</div>`;
 
     // ── 기어 행(카운터형 선택): 능력치 증강 / 기술 훈련(lv1) / 신격 기술(lv1 클레릭) / 기술 증가 ──
     {
@@ -2812,29 +2812,18 @@ function canTakeDedication(f) {
   if (!featHasTrait(f, 'dedication', '헌신')) return true;
   // 자기 클래스 헌신 차단: 헌신 재주 slug = "<class>-dedication" (name_en 파싱 대신 slug)
   if (featHasTrait(f, 'multiclass', '멀티클래스') && state.selectedClass && f.id === state.selectedClass.id + '-dedication') return false;
-  // 이미 보유한 헌신 재주 목록
-  const allFeats = Object.values(state.feats).flat().filter(ff => ff?.name);
-  const ownedDedications = allFeats.filter(ff => {
-    const nameKo = ff.name.split(' (')[0].trim();
-    const dbEntry = getFeat(nameKo);
-    return featHasTrait(dbEntry, 'dedication', '헌신');
-  });
-  if (ownedDedications.length === 0) return true; // 첫 헌신은 자유
-
-  // 각 보유 헌신에 대해: 해당 원형의 비헌신 재주 2개 이상 있는지 확인
-  for (const ded of ownedDedications) {
-    const dedNameKo = ded.name.split(' (')[0].trim();
-    // 해당 원형의 비헌신 재주 수 (같은 원형 = name_ko에 같은 클래스명 포함)
-    const classWord = dedNameKo.replace(' 헌신', '');
-    const archFeats = allFeats.filter(ff => {
-      if (ff.name === ded.name) return false; // 헌신 자체 제외
-      const fNameKo = ff.name.split(' (')[0].trim();
-      const fDb = getFeat(fNameKo);
-      return fDb?.category === 'archetype' && fDb?.prerequisites?.includes(classWord);
-    });
-    if (archFeats.length < 2) return false;
-  }
-  return true;
+  // 이미 가진 헌신마다 그 원형의 다른 재주가 둘 이상 있어야 새 헌신을 고를 수 있다. 지금 바꾸려는 칸에 든 재주는 세지 않는다.
+  const editing = modalType === 'feat' && growthPendingKey !== null ? state.growth?.[growthPendingLevel]?.[growthPendingKey] : null;
+  const skip = editing ? featSlug(editing) : null;
+  const owned = Object.values(state.feats).flat().filter(ff => ff && !(skip && ff.level === growthPendingLevel && featSlug(ff) === skip)).map(ff => featSlug(ff)).filter(Boolean);
+  const deds = owned.filter(sl => featHasTrait(getFeat(sl), 'dedication', '헌신'));
+  return deds.every(d => owned.filter(sl => sl !== d && _featOfArchetype(sl, d)).length >= 2);
+}
+// 그 헌신의 원형에 속한 재주인가: 선행 조건에 그 헌신이 있다(다른 원형 재주를 거쳐도 된다)
+function _featOfArchetype(slug, dedSlug, depth) {
+  if (!slug || (depth || 0) > 4 || typeof PREREQ_STRUCT === 'undefined') return false;
+  const flat = c => c.or ? c.or.flatMap(flat) : [c];
+  return (PREREQ_STRUCT[slug] || []).flatMap(flat).some(c => c.featSlug && (c.featSlug === dedSlug || _featOfArchetype(c.featSlug, dedSlug, (depth || 0) + 1)));
 }
 
 function filterFeats() {   // 검색은 renderOptions가 모든 창에 똑같이 한다
@@ -3006,19 +2995,14 @@ function renderOptions(data) {
 
     const rClass = `r${Math.min(levelNum, 10)}`;
     // FVTT 아이콘: modalType→scope 매핑 (없으면 📄)
-    const _scope = {spell:'spell',feat:'feat',heritage:'heritage',ancestry:'ancestry',background:'background',deity:'deity',class:'class'}[modalType]
-      || ((modalType||'').startsWith('equip') ? 'equipment' : null);
+    const _scope = {spell:'spell',feat:'feat',heritage:'heritage',ancestry:'ancestry',background:'background',deity:'deity',class:'class'}[modalType] || null;
     const _ico = _scope && typeof iconImg === 'function' ? iconImg(_scope, item) : '';
     row.innerHTML = `
       ${_ico ? `<div class="opt-row-icon" style="background:none;">${_ico}</div>` : '<div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>'}
       <span class="opt-row-name" ${prereqFail ? 'style="opacity:0.5;"' : ''}>${_scope ? rarName(_scope, item, nameKo) : nameKo}${_featGlyph}</span>
       ${prereqFail ? `<span style="font-size:10px;color:#f44336;flex-shrink:0;" title="${_prereqMissingText(item).replace(/"/g, '&quot;')}"><pf-icon name=alert></pf-icon></span>` : ''}
       ${(!_isFeatRow && actionsHtml) ? `<span class="opt-row-actions">${actionsHtml}</span>` : ''}
-      ${levelText !== '' ? (
-        (modalType === 'equip-browse' && item.price && item.price !== '—')
-          ? `<span class="opt-row-price">${typeof priceWithIcons==='function'?priceWithIcons(item.price,14):levelText}</span>`
-          : `<span class="opt-row-level ${rClass}">${levelText}</span>`
-      ) : ''}`;
+      ${levelText !== '' ? `<span class="opt-row-level ${rClass}">${levelText}</span>` : ''}`;
 
     row.onclick = () => selectOption(item, row);
     return row;
@@ -3060,29 +3044,7 @@ function selectOption(item, row) {
     document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
     // Build detail HTML
     let detailHtml = '';
-    if (modalType === 'equip-browse' || modalType === 'formula-pick') {
-      const i = item;
-      const p = i.price && i.price !== '—' ? `<div style="display:flex;align-items:center;gap:4px;"><strong>가격:</strong> ${typeof priceWithIcons==='function'?priceWithIcons(i.price,16):i.price}</div>` : '';
-      const b = `<div><strong>부피:</strong> ${i.bulk==='L'?'L':i.bulk==='—'?'—':i.bulk}</div>`;
-      const d = i.damage ? `<div><strong>피해:</strong> ${PF2eEquip.damageText(i.damage)}</div>` : '';
-      const ac = i.ac_bonus!==undefined ? `<div><strong>AC:</strong> +${i.ac_bonus}</div>` : '';
-      const traits = (i.traits||[]).length ? `<div style="margin-top:4px;">${i.traits.map(t=>traitTag(t)).join(' ')}</div>` : '';
-      // 설명(desc) — 데스크톱 showEquipDetail과 동일하게 모바일 아코디언에도 표시 (누락 버그 수정)
-      let _descRaw = i.desc || i._desc || (i._runeData && i._runeData.desc) || '';
-      let _descHtml = '';
-      if (_descRaw) {
-        if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) { try { _descRaw = PF2eData.enrichDesc(_descRaw); } catch (e) {} }
-        const _rendered = (typeof resolveDescRefs === 'function') ? resolveDescRefs(_descRaw) : _descRaw;
-        _descHtml = `<div class="opt-row-desc" style="margin-top:8px;font-size:12px;line-height:1.6;border-top:1px solid var(--border);padding-top:8px;">${_rendered}</div>`;
-      }
-      detailHtml = `${p}${b}${d}${ac}${traits}${_descHtml}
-        <div style="display:flex;gap:6px;margin-top:8px;">
-          ${modalType === 'formula-pick'
-            ? `<button onclick="recordFormula('${(item.name_ko||item.name||'').replace(/'/g,"\\\\'")}')" style="flex:1;padding:8px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:4px;color:var(--accent);cursor:pointer;"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
-            : `<button class="btn-give" onclick="equipBrowseGive()" style="flex:1;padding:8px;background:var(--bg4);border:1px solid var(--border2);border-radius:4px;color:var(--text);cursor:pointer;">획득</button>
-               <button class="btn-buy" onclick="equipBrowseBuy()" style="flex:1;padding:8px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:4px;color:var(--accent);cursor:pointer;">구매</button>`}
-        </div>`;
-    } else if ((modalType === 'class' || modalType === 'background' || modalType === 'ancestry') && _buildInitialChoicesUI) {
+    if ((modalType === 'class' || modalType === 'background' || modalType === 'ancestry') && _buildInitialChoicesUI) {
       // _buildInitialChoicesUI는 선택 UI가 없어도(빈 '') _modalChoices를 세팅. 데스크톱 showItemDetail과 동일하게
       // 빈 choicesHtml이어도 스탯블록·설명을 렌더한다(모바일에서 종족/클래스/배경 정보가 안 뜨던 버그 수정).
       const choicesHtml = _buildInitialChoicesUI(modalType, item);
@@ -3104,11 +3066,11 @@ function selectOption(item, row) {
       let tags = '';
       if (item.feat_level !== undefined) {
         const mfTraits = (item.traits||[]).map(t2=>traitTag(t2)).join('');
-        tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${_catKo[item.category]||item.category||''}</span></div>${mfTraits?'<div style="margin-bottom:6px;">'+mfTraits+'</div>':''}`;
+        tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}</div>${mfTraits?'<div style="margin-bottom:6px;">'+mfTraits+'</div>':''}`;
         // 선행 문구는 설명(desc)에서 관리 — 영어 원문 미표시. 기계 conds 미충족 시 경고 배너만 앞에 붙임.
         mDesc = _prereqWarnBanner(item) + (mDesc || '');
       }
-      else if (item.rank !== undefined) tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':'랭크 '+item.rank}</span>`;
+      else if (item.rank !== undefined) tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':item.rank+'랭크'}</span>`;
       else if (item.damage) tags = `<span class="tag-meta">${PF2eEquip.damageText(item.damage)}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span>`;
       else if (item.ac_bonus !== undefined) tags = `<span class="tag-meta">AC+${item.ac_bonus}</span>`;
       const mSpellNotes = (item.rank !== undefined && typeof getSpellFeatNotes === 'function') ? getSpellFeatNotes(item.name||item.name_ko||'') : '';
@@ -3135,8 +3097,7 @@ function selectOption(item, row) {
   // Desktop: standard behavior
   document.querySelectorAll('.opt-row').forEach(c => c.classList.remove('selected'));
   if (row) row.classList.add('selected');
-  if (modalType === 'equip-browse' || modalType === 'formula-pick') showEquipDetail(item);
-  else showItemDetail(item);
+  showItemDetail(item);   // 장비 창은 DesktopGear가 목록과 상세를 직접 그린다
 }
 
 // 설명 텍스트에서 행동 블록([반응], [1행동] 등)을 행동 탭과 완전히 동일한 카드로 변환
@@ -3152,7 +3113,7 @@ function _buildFeatActionCard(item) {
   rawDesc = _stripTraitLine(rawDesc);
   const desc = typeof resolveDescRefs==='function' ? resolveDescRefs(rawDesc) : rawDesc;
   // 카드 렌더는 단일 정본 _buildActionCard로 위임(원칙#1) — 비용/이름/트레잇/요약 처리 일원화.
-  return _buildActionCard(costKey, item.name_ko||item.name||'', item.name_en||item.en||'', item.traits||[], desc);
+  return _buildActionCard(costKey, item.name_ko||item.name||'', item.traits||[], desc);
 }
 
 function formatDescActions(text, item) {
@@ -3202,7 +3163,7 @@ function formatDescActions(text, item) {
     const dbAction = getAction(nameKo) || (nameEn ? getAction(nameEn) : null);
     if (dbAction) {
       return (prefixText ? prefixText + '<br>' : '') +
-        _buildActionCard(dbAction.cost, dbAction.name_ko, dbAction.name_en, dbAction.traits||[], dbAction.summary);
+        _buildActionCard(dbAction.cost, dbAction.name_ko, dbAction.traits||[], dbAction.summary);
     }
   }
 
@@ -3210,11 +3171,10 @@ function formatDescActions(text, item) {
   // 이름이 없으면 item(재주/유산)의 이름 사용
   if (!nameKo && item) {
     nameKo = item.name_ko || item.name || '';
-    nameEn = nameEn || item.name_en || item.en || '';
   }
   const itemTraits = (!nameKo && item?.traits) ? item.traits : [];
   return (prefixText ? prefixText + '<br>' : '') +
-    _buildActionCard(costKey, nameKo, nameEn, itemTraits, restText);
+    _buildActionCard(costKey, nameKo, itemTraits, restText);
 }
 
 // summary 본문 맨 앞에 박혀 있는 "특성: ..." 텍스트 줄 제거 (칩으로 일원화).
@@ -3223,7 +3183,7 @@ function _stripTraitLine(s) {
   return (s || '').replace(/^\s*<strong>특성:<\/strong>[^<]*(?:<br>\s*)+/, '');
 }
 
-function _buildActionCard(costKey, nameKo, nameEn, traits, summary) {
+function _buildActionCard(costKey, nameKo, traits, summary) {
   const costIcon = getActionCostIcon(costKey);
   const traitsHtml = (traits||[]).map(t => typeof traitTag==='function' ? traitTag(t) : `<span class="tag">${t}</span>`).join('');
   summary = _stripTraitLine(summary);
@@ -3244,7 +3204,6 @@ function showItemDetail(item, ref) {
   if (!detail) return;
 
   const nameKo = item.name || item.name_ko || '';
-  const nameEn = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
   if (item.hardness !== undefined) desc = dropShieldTable(desc);
   const levelTag = item.level > 0 ? `<span class="tag-meta">${item.level}레벨</span> ` : '';
@@ -3252,11 +3211,11 @@ function showItemDetail(item, ref) {
   let tags = '';
   if (item.feat_level !== undefined) {
     const traitsHtml = (item.traits||[]).map(t=>traitTag(t)).join('');
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${_catKo[item.category]||item.category||''}</span></div>${traitsHtml?'<div style="margin-bottom:6px;">'+traitsHtml+'</div>':''}`;
+    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}</div>${traitsHtml?'<div style="margin-bottom:6px;">'+traitsHtml+'</div>':''}`;
     // 선행 문구는 설명(desc)에서 관리 — 영어 원문 미표시. 기계 conds 미충족 시 경고 배너만 앞에 붙임.
     desc = _prereqWarnBanner(item) + (desc || '');
   } else if (item.rank !== undefined) {
-    const rankStr = item.is_cantrip?'캔트립':item.is_focus?'집중':`랭크 ${item.rank}`;
+    const rankStr = item.is_cantrip?'캔트립':item.is_focus?'집중':`${item.rank}랭크`;
     const spTraits = [...(item.traditions||[]),...(item.traits||[])].map(t=>traitTag(t)).join('');
     tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${rankStr}</span> <span class="spell-actions">${item.actions||''}</span></div>${spTraits?'<div style="margin-bottom:6px;">'+spTraits+'</div>':''}`;
     // 주문 메타 필드 구조화 (공용 정본 _spellMetaHtml/_stripSpellMetaFromDesc — cs_calc.js)
@@ -3467,7 +3426,7 @@ function _deityBoxHtml(d, savedSanct) {
   // 신격 설명(flavor) — 기본 펼침(open). 원하면 접을 수 있는 details 유지.
   const descHtml = d.desc ? `<details open style="margin-top:6px;"><summary style="cursor:pointer;font-size:9px;color:var(--text2);outline:none;"><pf-icon name=scroll></pf-icon> 신격 설명</summary><div style="font-size:10px;line-height:1.6;margin-top:4px;max-height:280px;overflow:auto;padding-right:4px;">${d.desc}</div></details>` : '';
   return `<div style="padding:8px 10px;background:var(--bg4);border-radius:6px;border-left:2px solid var(--accent);">
-    <div style="display:flex;align-items:center;gap:6px;font-weight:600;"><span class="gcf-gic">${diHtml}</span><span>${d.name_ko} <span style="color:var(--text2);font-size:10px;font-weight:400;">${d.name_en || ''}</span></span></div>
+    <div style="display:flex;align-items:center;gap:6px;font-weight:600;"><span class="gcf-gic">${diHtml}</span><span>${d.name_ko}</span></div>
     <div style="font-size:10px;margin-top:4px;"><b>영역:</b> ${doms}</div>
     <div style="font-size:10px;"><pf-icon name=book></pf-icon> ${skillName}, <pf-icon name=sword></pf-icon> ${weaponRefHtml(d.weapon, true)}</div>
     ${sanctHtml}
@@ -3519,7 +3478,7 @@ function _champDevotionSpellBox(slug) {
   const siHtml = (si && String(si).indexOf('<') === 0) ? si : '<span class="gcf-emoji"><pf-icon name=star></pf-icon></span>';
   return `<div style="padding:6px 8px;background:var(--bg4);border-radius:6px;border-left:2px solid var(--accent);">
     <div class="desc-ref" data-ref-type="spell" data-ref-key="${String(slug).replace(/"/g, '&quot;')}" style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><span class="gcf-gic">${siHtml}</span><span>${sp.name_ko} <span style="color:var(--text2);font-weight:400;font-size:10px;">${sp.name_en || ''}</span></span></div>
-    <div style="font-size:10px;color:var(--text2);margin-top:4px;line-height:1.6;">헌신 주문(집중 주문) — 집중 점수 1점으로 시전, 재충전(Refocus)으로 회복.</div>
+    <div style="font-size:10px;color:var(--text2);margin-top:4px;line-height:1.6;">헌신 주문(집중 주문) — 집중 점수 1점으로 시전, 재집중으로 회복.</div>
   </div>`;
 }
 
@@ -3617,7 +3576,7 @@ function _ancestryStatBlockHtml(anc) {
 //   룰북 클래스 스탯블록 형식. 데이터는 레거시 필드(hp/key_attrs/saves/perc/skills) + 진행표 레벨1 숙련
 //   (PF2eClass.classProfTable — 무기/갑옷/클래스DC/주문)에서 조립(하드코딩 없음).
 const _PROF_RANK_KO = { 0: '미숙련', 2: '숙련', 4: '전문가', 6: '달인', 8: '전설' };
-const _TRADITION_KO = { arcane: '비전', divine: '신성', occult: '신비', primal: '원시' };
+const _TRADITION_KO = { arcane: '비전', divine: '신성', occult: '오컬트', primal: '원시' };
 function _classStatBlockHtml(cls) {
   if (!cls) return '';
   const A = (typeof ATTR_KO !== 'undefined') ? ATTR_KO : {};

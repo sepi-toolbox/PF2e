@@ -123,8 +123,8 @@
       return Promise.resolve();
     }
     return Promise.all([
-      fetch('data/derived/familiar_progression.json?v=1.06').then(r => r.json()).then(_fillFamProg).catch(() => {}),
-      fetch('data/derived/familiar_abilities.json?v=1.06').then(r => r.json()).then(j => _fillFamAbil(j.rows)).catch(() => {}),
+      fetch('data/derived/familiar_progression.json?v=1.07').then(r => r.json()).then(_fillFamProg).catch(() => {}),
+      fetch('data/derived/familiar_abilities.json?v=1.07').then(r => r.json()).then(j => _fillFamAbil(j.rows)).catch(() => {}),
     ]).then(() => {});
   }
 
@@ -132,7 +132,7 @@
     if (_subProfTable) return _subProfTable;
     let rows = null;
     if (isNode) { const fs = require("fs"); for (const p of ["data/derived/subclass_progression.json", "dev/data/derived/subclass_progression.json"]) { try { rows = JSON.parse(fs.readFileSync(p, "utf8")).rows; break; } catch (e) {} } }
-    if (rows == null) { try { const r = await fetch("data/derived/subclass_progression.json?v=1.06"); rows = ((await r.json()).rows) || []; } catch (e) { rows = []; } }
+    if (rows == null) { try { const r = await fetch("data/derived/subclass_progression.json?v=1.07"); rows = ((await r.json()).rows) || []; } catch (e) { rows = []; } }
     _subProfTable = _buildSubProfTable(rows || []);
     _subGrantTable = _buildSubGrantTable(rows || []);   // 같은 rows에서 부여표도 동시 구축
     return _subProfTable;
@@ -144,7 +144,7 @@
   async function _ensureProfTable() {
     if (_profTable) return _profTable;
     let rows = _profRows();
-    if (rows == null) { try { const r = await fetch("data/derived/class_progression.json?v=1.06"); rows = ((await r.json()).rows) || []; } catch(e){ rows = []; } }
+    if (rows == null) { try { const r = await fetch("data/derived/class_progression.json?v=1.07"); rows = ((await r.json()).rows) || []; } catch(e){ rows = []; } }
     _profTable = _buildProfTable(rows);
     _featRoster = _buildFeatRoster(rows);   // 레벨별 특성 로스터(같은 성장표 rows에서)
     root.CLASS_PROF_TABLE = _profTable;   // 전역 노출(cs_modal 소비)
@@ -167,9 +167,9 @@
     if (_spellSlotsLoaded) return Promise.resolve();
     if (isNode) { try { const fs = require('fs'); for (const p of ['data/derived/spell_slots.json', 'dev/data/derived/spell_slots.json']) { try { _fillSpellSlots(JSON.parse(fs.readFileSync(p, 'utf8'))); break; } catch (e) {} } } catch (e) {} return Promise.resolve(); }
     return Promise.all([
-      fetch('data/derived/spell_slots.json?v=1.06').then(r => r.json()).then(_fillSpellSlots).catch(() => {}),
+      fetch('data/derived/spell_slots.json?v=1.07').then(r => r.json()).then(_fillSpellSlots).catch(() => {}),
       // 본문에서 뽑아 보태는 규칙(집중 주문 부여 등) — 계산 코어가 쓴다
-      fetch('data/derived/rule_supplements.json?v=1.06').then(r => r.json()).then(j => { if (root.PFCore && root.PFCore.setSupplements) root.PFCore.setSupplements(j); }).catch(() => {}),
+      fetch('data/derived/rule_supplements.json?v=1.07').then(r => r.json()).then(j => { if (root.PFCore && root.PFCore.setSupplements) root.PFCore.setSupplements(j); }).catch(() => {}),
     ]);
   }
   // 제한 시전자 슬롯표(PF2e 정본 근사 — 검수 대상). cantrips + ranks[1..10]
@@ -420,7 +420,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/cleric_doctrines.json?v=1.06').then(r => r.json()).then(j => { _injectDoctrines(j.rows); _doctrinesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/cleric_doctrines.json?v=1.07').then(r => r.json()).then(j => { _injectDoctrines(j.rows); _doctrinesLoaded = true; }).catch(() => {});
   }
 
   // 서브클래스 단일소스 = data/derived/subclasses.json → 런타임 SUBCLASS_DB 채움.
@@ -439,7 +439,7 @@
       }
       return Promise.resolve();
     }
-    return Promise.all([fetch('data/derived/subclasses.json?v=1.06').then(r => r.json()), PF.loadAllowed ? PF.loadAllowed() : null]).then(([j]) => { inject(PF.worldRows(j.rows)); _subclassesLoaded = true; }).catch(() => {});
+    return Promise.all([fetch('data/derived/subclasses.json?v=1.07').then(r => r.json()), PF.loadAllowed ? PF.loadAllowed() : null]).then(([j]) => { inject(PF.worldRows(j.rows)); _subclassesLoaded = true; }).catch(() => {});
   }
 
   // 소서러 혈통 정본 메타 = data/derived/bloodlines.json → 런타임 BLOODLINE_DB 채움.
@@ -460,7 +460,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/bloodlines.json?v=1.06').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _bloodlinesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/bloodlines.json?v=1.07').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _bloodlinesLoaded = true; }).catch(() => {});
   }
 
   // 오라클 신비 정본 메타 = data/derived/oracle_mysteries.json → 런타임 MYSTERY_DB 채움.
@@ -480,7 +480,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/oracle_mysteries.json?v=1.06').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _mysteriesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/oracle_mysteries.json?v=1.07').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _mysteriesLoaded = true; }).catch(() => {});
   }
 
   // 위저드 비전 학파 정본 메타 = data/derived/wizard_schools.json → 런타임 WIZARD_SCHOOL_DB 채움.
@@ -500,7 +500,7 @@
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/wizard_schools.json?v=1.06').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _wizardSchoolsLoaded = true; }).catch(() => {});
+    return fetch('data/derived/wizard_schools.json?v=1.07').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _wizardSchoolsLoaded = true; }).catch(() => {});
   }
 
   async function init() {

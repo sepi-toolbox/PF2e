@@ -12,7 +12,7 @@
 
   // 내성·지각·클래스 난이도 정본 설명 (Player Core 기반, 간결)
   const STAT_DESC = {
-    fort: '건강 내성은 몸을 쇠약하게 만드는 능력이나 질병의 효과를 줄여 줍니다. 건강 수정치를 사용합니다.',
+    fort: '인내 내성은 몸을 쇠약하게 만드는 능력이나 질병의 효과를 줄여 줍니다. 건강 수정치를 사용합니다.',
     ref: '반사 내성은 위험을 재빨리 피하는 능력입니다. 민첩 수정치를 사용합니다.',
     will: '의지 내성은 정신과 의지력에 대한 공격을 견뎌 냅니다. 지혜 수정치를 사용합니다.',
     perc: '지각은 주변을 인지하는 능력으로, 모든 크리처가 가지며 감각의 한계 안에서 작동합니다. 인지에 기반한 판정을 할 때마다 지각 판정을 하며, 지혜 수정치를 사용합니다.',
@@ -26,7 +26,7 @@
     athletics: '운동은 등반, 수영, 도약과 붙잡기, 밀기, 넘어뜨리기 같은 육체적 위업을 수행하는 능력입니다.',
     crafting: '제작은 물품을 만들고 수리하며 그 원리를 이해하고, 자원으로 소득을 올리는 능력입니다.',
     deception: '기만은 거짓말, 변장, 페인트, 주의 분산으로 상대를 오도하는 능력입니다.',
-    diplomacy: '교섭은 요청, 설득, 정보 수집을 통해 사람들에게 우호적으로 영향을 주는 능력입니다.',
+    diplomacy: '외교는 요청, 설득, 정보 수집을 통해 사람들에게 우호적으로 영향을 주는 능력입니다.',
     intimidation: '위협은 협박과 위압으로 상대를 굴복시키거나 사기를 꺾는 능력입니다.',
     medicine: '의학은 부상을 치료하고 응급 처치를 하며 질병과 독에 대응하는 능력입니다.',
     nature: '자연학은 자연 지형, 동물, 원소, 자연 마법과 자연계에 대한 지식을 다룹니다.',
@@ -91,7 +91,7 @@
       };
     }
     if (kind === 'save') {
-      const map = { fort: ['건강 내성', 'con'], ref: ['반사 내성', 'dex'], will: ['의지 내성', 'wis'] };
+      const map = { fort: ['인내 내성', 'con'], ref: ['반사 내성', 'dex'], will: ['의지 내성', 'wis'] };
       const [label, attr] = map[id] || [];
       if (!label) return null;
       const rank = _rankOf('prof-' + id);
@@ -121,7 +121,7 @@
       return {
         title: '무기 숙련', label: catKo, mod: profB, rank,
         cols: [{ h: '숙련', v: profB }],
-        desc: '이 무기 범주로 공격할 때 명중 굴림에 더하는 숙련 보너스입니다. 숙련되지 않으면 명중에 아무 보너스도 얻지 못합니다.\n(수련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
+        desc: '이 무기 범주로 공격할 때 명중 굴림에 더하는 숙련 보너스입니다. 숙련되지 않으면 명중에 아무 보너스도 얻지 못합니다.\n(숙련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
         actions: null, roll: null,
       };
     }
@@ -132,7 +132,7 @@
       return {
         title: '갑옷 숙련', label: catKo, mod: profB, rank,
         cols: [{ h: '숙련', v: profB }],
-        desc: '이 갑옷 범주를 착용했을 때(비무장은 갑옷을 안 입었을 때) 방어 등급(AC)에 더하는 숙련 보너스입니다.\n(수련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
+        desc: '이 갑옷 범주를 착용했을 때(비무장은 갑옷을 안 입었을 때) 방어도(AC)에 더하는 숙련 보너스입니다.\n(숙련 등급: 미숙련 U, 숙련 T, 전문가 E, 달인 M, 전설 L)',
         actions: null, roll: null,
       };
     }
@@ -209,7 +209,7 @@
     }
     const div = document.createElement('div');
     div.className = 'pi-act-detail';
-    div.innerHTML = desc || '<em style="color:var(--text2);">설명 없음</em>';
+    div.innerHTML = desc || '<em style="color:var(--text2);">상세 설명이 없습니다.</em>';
     rowEl.after(div);
   }
 

@@ -14,7 +14,9 @@
 .feat-empty {color:var(--text2);font-size:12px;padding:8px 0}
 #sheet-identity .sheet-fields > div, #sheet-identity input {min-width:0}
 #sheet-identity .sheet-fields label, .sheet-movement > div > div:first-child {font-size:10px!important}
+#sheet-hero {display:flex;align-items:center;gap:4px;margin-bottom:6px}
 #sheet-hero > span:first-child {font-size:12px!important;margin-right:5px}
+#sheet-vitals #shield-raise-btn {padding:3px 10px}
 #sheet-hero .hero-star {height:17px;width:17px}
 #panel-feats .feat-card-header::after {content:'▾';margin-left:auto;color:var(--accent)}
 #panel-feats .expanded .feat-card-header::after {transform:rotate(180deg)}
@@ -49,7 +51,6 @@
   #sidebar .growth-core-header {display:none}
   #sidebar .growth-level-header {justify-content:center;margin:10px 0 6px;padding:3px;gap:8px;border:0}
   #sidebar .growth-level-header:before,#sidebar .growth-level-header:after {content:'';height:1px;flex:1;background:var(--border)}
-  #sidebar .growth-level-header span {display:none}
   #sidebar .growth-core-section {margin-bottom:0}
   #sidebar .growth-slot-icon {width:32px;height:32px}
   #sidebar, #sheet-checks, #right-content, #summary-effects {overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
@@ -101,7 +102,6 @@
   #active-conditions-list > div {padding:5px!important;background:var(--accent-bg)}
   #active-conditions-list > div > span:last-child {font-size:14px!important;padding:4px 8px}
   #sheet-vitals .sheet-saves .pbr .stat-label {white-space:nowrap;font-size:12px}
-  .sheet-saves .pbr .stat-label span {font-size:10px;color:var(--text2)}
   #sheet-checks .pbr:has(.quick-check) {gap:6px}
   #sheet-perception .pbr:has(#val-classdc),#sheet-checks #initiative-roll {gap:6px}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:12px}
@@ -110,7 +110,7 @@
   #sheet-vitals #resistances-display {order:1;grid-column:1/-1;padding:5px 2px 0;border-top:1px solid var(--fine)}
   #sheet-checks {grid-area:checks;display:block;padding:0 8px 15px;border-right:1px solid var(--border);overflow-y:auto;background:rgba(231,216,184,.45)}
   #sheet-checks .box {background:none;box-shadow:none;border:0;padding:0;margin:0}
-  #sheet-hero {flex:none;gap:6px!important;margin:0!important;white-space:nowrap}
+  #sheet-hero {flex:none;gap:6px;margin:0;white-space:nowrap}
   #sheet-perception {display:flex;flex-direction:column}
   #sheet-perception .stat-row:has(#val-classdc) {order:-1}
   #sheet-checks .box-title {font-size:12px;margin:6px 0 0;padding:5px 4px}
@@ -147,7 +147,6 @@
   #right-tabs .tab {flex:1;padding:9px 4px;font-size:13px}
   #right-content {padding:6px}
   #sheet-vitals {grid-template-columns:auto minmax(0,1fr) 115px}
-  .sheet-saves .pbr .stat-label span {display:none}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:11px}
   #sheet-checks .pbr {padding-inline:1px}
 }

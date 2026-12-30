@@ -277,7 +277,7 @@ function enterSessionUI() {
   updateSessionBar();
   const area = document.getElementById('auth-area');
   if (area) {
-    area.innerHTML = '<span class="auth-user">' + (currentUser.displayName || currentUser.email) + '</span>' +
+    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
       '<button class="btn btn-danger" onclick="leaveSession()">세션 나가기</button>' +
       '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
   }
@@ -295,7 +295,7 @@ function exitSessionUI() {
   loadFromCloud();   // 같은 슬롯을 개인 문서로 다시 연다
   const area = document.getElementById('auth-area');
   if (area) {
-    area.innerHTML = '<span class="auth-user">' + (currentUser.displayName || currentUser.email) + '</span>' +
+    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
       '<button class="btn btn-ghost" onclick="loadFromCloud()">불러오기</button>' +
       '<button class="btn btn-green" onclick="if(typeof openJoinSessionModal===\'function\')openJoinSessionModal()">세션 참가</button>' +
       '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
@@ -577,9 +577,9 @@ function _updateGMSwitchPopup() {
   uids.forEach(function (uid) {
     var p = players[uid];
     // 추방은 로비(GMSheet)에서만
-    html += '<button class="pf-row' + (uid === _gmActiveTab ? ' on' : '') + '" onclick="_gmFabSwitchTo(\'' + uid + '\')">' +
+    html += '<button class="pf-row' + (uid === _gmActiveTab ? ' on' : '') + '" onclick="_gmFabSwitchTo(\'' + PFUI.arg(uid) + '\')">' +
       '<span class="pf-row-main"><b>' + _esc(p.displayName || '???') + '</b>' +
-      '<small id="gm-fab-char-' + uid + '">…</small></span>' +
+      '<small id="gm-fab-char-' + PFUI.attr(uid) + '">…</small></span>' +
     '</button>';
   });
   popup.innerHTML = html + lobbyLink;

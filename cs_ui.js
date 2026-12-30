@@ -7,7 +7,7 @@ let _ICON_MAP = null, _FEAT_ICONS = null;   // _FEAT_ICONS = 시스템이 기본
 function _loadIconMap() {
   if (_ICON_MAP) return;
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([get('data/icon_map.json?v=1.06'), get('data/feat_icons.json?v=1.06')]).then(([m, f]) => {
+  Promise.all([get('data/icon_map.json?v=1.07'), get('data/feat_icons.json?v=1.07')]).then(([m, f]) => {
     if (!m) return;
     _ICON_MAP = m; _FEAT_ICONS = f;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -193,7 +193,7 @@ function renderArmorCard() {
   // 착용 갑옷 아이콘 = 착용 equip 인스턴스의 _data.img (무기 카드와 동일 방식). equip 없으면 이름으로 icon_map 폴백.
   const _aEq = worn ? (_wornArmorEquipIdx() >= 0 ? state.equip[_wornArmorEquipIdx()] : { name_ko: name }) : null;
   const _aIdx = worn ? _wornArmorEquipIdx() : -1, _aRunes = _aIdx >= 0 && _getAttachedRuneIndices(_aIdx).length > 0;
-  const _aInfo = `showInfo('armor','${name.replace(/'/g, "\\'")}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})`;
+  const _aInfo = `showInfo('armor','${PFUI.arg(name)}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})`;
   const _aIcon = worn ? (iconImg('equipment', _aEq) || '') : '';
   card.className = 'defense-card weapon-card' + (stowed ? ' stowed' : '');
   card.innerHTML = `
@@ -248,7 +248,7 @@ function renderShieldCard() {
     return;
   }
   const _sEq = state.equip.find(e => e._type === 'shield' && e._equipped);
-  const _sIdx = state.equip.indexOf(_sEq), _sInfo = `showInfo('shield','${name.replace(/'/g, "\\'")}'${_sIdx >= 0 ? `,'e${_sIdx}'` : ''})`;
+  const _sIdx = state.equip.indexOf(_sEq), _sInfo = `showInfo('shield','${PFUI.arg(name)}'${_sIdx >= 0 ? `,'e${_sIdx}'` : ''})`;
   const _sTraits = (_sEq && _sEq._data && _sEq._data.traits) || [];
   const _traitHtml = _sTraits.length ? `<div class="weapon-card-traits">${_sTraits.map(t => traitTag(t)).join(' ')}</div>` : '';
   card.innerHTML = `
@@ -286,7 +286,7 @@ function renderSpareDefense() {
     const can = !!e._data;
     return `<div class="spare-def-row">
       ${(typeof iconImg === 'function' && iconImg('equipment', e)) || ''}
-      <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}','e${i}')"` : ''}>${e.name}</span>
+      <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${PFUI.arg(e.name)}','e${i}')"` : ''}>${e.name}</span>
       <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
       ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
       <button class="weapon-btn danger" onclick="askRemoveGear('spare',${i})">삭제</button>
@@ -356,11 +356,11 @@ function _wornShieldEquipIdx() { return state.equip.findIndex(e => e._type === '
 // ★ 정밀 재질 = 런타임 로드 데이터(data/armor_materials.json). 상수표 하드코딩 금지.
 let _armorMatData = null, _armorMatPromise = null;
 function _armorMaterials() { return (_armorMatData && _armorMatData.materials) || []; }
-function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armorMatData.grade_ko[g]) || ({ low: '하급', standard: '표준급', high: '상급' })[g] || g; }
+function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armorMatData.grade_ko[g]) || ({ low: '낮은 등급', standard: '표준 등급', high: '높은 등급' })[g] || g; }
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=1.06')
+  _armorMatPromise = fetch('data/armor_materials.json?v=1.07')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -535,7 +535,7 @@ function _aoptRow(item, sel) {
   return `<div class="opt-row${sel ? ' selected' : ''}" data-pk="${item._pk}" onclick="_aoptSelectPick('${item._pk}')">
     <div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>
     <span class="opt-row-name">${item.name_ko}</span>
-    <span class="opt-row-level r${Math.min(item.level,10)}">Lv ${item.level}</span>
+    <span class="opt-row-level r${Math.min(item.level,10)}">${item.level}</span>
     <span class="opt-row-price">${typeof priceWithIcons==='function'?priceWithIcons(item.price,14):item.price}</span>
   </div>`;
 }
@@ -924,7 +924,7 @@ function renderWeapons() {
     const isDropped = w._dropped || false;
     card.className = 'weapon-card' + (w._stowed ? ' stowed' : '') + (isDropped ? ' dropped' : '');
 
-    const escapedName = (w.name||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    const escapedName = PFUI.arg(w.name);
     const traits = getWeaponTraits(w);
     const traitHtml = traits.map(t=>traitTag(t)).join(' ');
 
@@ -936,7 +936,7 @@ function renderWeapons() {
 
     // Range info
     const range = w._dbData?.range || w.range || null;
-    const rangeHtml = range ? `<div class="weapon-card-range">사거리 ${range} ft.</div>` : '';
+    const rangeHtml = range ? `<div class="weapon-card-range">사거리 ${range}피트</div>` : '';
 
     // Rune indicator text
     const _ref = w._fromEquip != null && state.equip[w._fromEquip] ? 'e' + w._fromEquip : '', _refArg = _ref ? `,'${_ref}'` : '';
@@ -1143,7 +1143,7 @@ function weaponOptionsMenu(i, ev) {
       : `<button onclick="toggleGrip(${i});_closeWeaponPopup()">양손으로 잡기 <span class="action-glyph">1</span></button>`);
   }
   rows.push(`<button onclick="toggleWeaponBroken(${i});_closeWeaponPopup()">${w._broken ? '파손 해제' : '파손 표시'}</button>`);
-  rows.push(`<button onclick="_closeWeaponPopup();showInfo('weapon','${(w.name || '').replace(/'/g, "\\'")}'${w._fromEquip != null ? `,'e${w._fromEquip}'` : ''})">상세 정보</button>`);
+  rows.push(`<button onclick="_closeWeaponPopup();showInfo('weapon','${PFUI.arg(w.name)}'${w._fromEquip != null ? `,'e${w._fromEquip}'` : ''})">상세 정보</button>`);
   _openWeaponPopup(ev, `<div class="wpop-title">옵션</div>${rows.join('')}`);
 }
 
@@ -1427,7 +1427,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
     <option value="carried"${hm==='carried'?' selected':''}>휴대</option>
     <option value="stowed"${hm==='stowed'?' selected':''}>보관</option>
     ${!isTwoOnly ? `<option value="one"${hm==='one'?' selected':''}>한손 들기</option>` : ''}
-    <option value="two"${hm==='two'?' selected':''}>두손 들기</option>
+    <option value="two"${hm==='two'?' selected':''}>양손 들기</option>
     ${isArmor ? `<option value="worn"${hm==='worn'?' selected':''}>장착</option>` : ''}
     <option value="dropped"${hm==='dropped'?' selected':''}>떨구기</option>
   </select>`);
@@ -1820,7 +1820,7 @@ function renderContainers() {
     }
     c.items.forEach((item, ii) => {
       const bulkDisplay = item.bulk === 'L' ? 'L' : (item.bulk || '\u2014');
-      const eqEscName = (item.name||'').replace(/'/g,"\\'");
+      const eqEscName = PFUI.arg(item.name);
       const eqType = item._type === 'weapon' ? 'weapon' : (item._type === 'armor' ? 'armor' : (item._type === 'shield' ? 'shield' : 'gear'));
       const ref = `c${ci}.${ii}`;
       html += `<div class="equip-card${item._broken ? ' broken' : ''}" data-ref="${ref}">
@@ -2025,9 +2025,9 @@ function renderFormulas() {
       <div class="equip-card-fig">${iconImg('equipment', e) || '<span class="equip-fig-ph">▫</span>'}</div>
       <div class="equip-card-main">
         <div class="equip-card-name ${rarClass('equipment', e)}">${f.name}</div>
-        <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${d.price}</span>` : ''}</div>
+        <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${priceWithIcons(d.price, 12)}</span>` : ''}</div>
       </div>
-      <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${f.name} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
+      <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${PFUI.attr(f.name)} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
     row.querySelector('.equip-card-main').onclick = ev => toggleGearInline(ev.currentTarget, kind, f.name);
     el.appendChild(row);
   });
@@ -2112,7 +2112,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.06').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.07').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -2166,7 +2166,7 @@ function openRitualPicker() {
       search: true,
       hint: '의식을 고르면 시전 시간, 비용, 판정과 설명이 표시됩니다.',
       options: list.map(sp => ({
-        id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: '랭크 ' + sp.rank,
+        id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: sp.rank + '랭크',
         desc: () => `<div class="ritual-meta" style="margin-bottom:10px;">${_ritualMetaHtml(sp)}</div>${sp.desc || ''}`,
       })),
       onSelect: id => { closeModal(); addRitual(id); },
@@ -2556,7 +2556,7 @@ function cascadeRemoveFeats() {
 //   memorize·상세 팝업·인라인 아코디언 3곳 공용 → 여기 한 곳만 고치면 전 표면 반영.
 function _learnSpellDetailHtml(item, spellAttack) {
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
-  const rankStr = item.is_cantrip ? '캔트립' : item.is_focus ? '집중' : `랭크 ${item.rank}`;
+  const rankStr = item.is_cantrip ? '캔트립' : item.is_focus ? '집중' : `${item.rank}랭크`;
   const spTraits = [...(item.traditions || []), ...(item.traits || [])].map(_tt).join('');
   const tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${rankStr}</span> <span class="spell-actions">${item.actions || ''}</span></div>${spTraits ? '<div style="margin-bottom:6px;">' + spTraits + '</div>' : ''}`;
   // ── 주사위 굴림 버튼(공격/피해) — 공격 주문=주문 명중, 피해 있는 주문=피해 굴림 ──
@@ -2797,7 +2797,6 @@ function showEquipDetail(item) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
   item = PFAdventure.forMaster(item); const named = item, nameKo = named.name_ko || item.name || '';
-  const nameEn = named.name_en || '';
   let infoHtml = '';
 
   if (item.damage !== undefined) {
@@ -2806,7 +2805,7 @@ function showEquipDetail(item) {
       <div><strong>피해:</strong> ${PF2eEquip.damageText(item.damage)}</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
       <div><strong>손:</strong> ${item.hands}</div>
-      ${item.range?`<div><strong>사거리:</strong> ${item.range}ft</div>`:''}
+      ${item.range?`<div><strong>사거리:</strong> ${item.range}피트</div>`:''}
       ${item.reload!==null&&item.reload!==undefined?`<div><strong>재장전:</strong> ${item.reload}</div>`:''}
       <div><strong>분류:</strong> ${item.category||''}</div>
       <div><strong>그룹:</strong> ${item.group||''}</div>
@@ -2856,7 +2855,7 @@ function showEquipDetail(item) {
     ${descHtml}
     <div class="equip-give-buy">
       ${DesktopGear.runeLabel() ? `<button class="btn-give" onclick="DesktopGear.engrave()">${DesktopGear.runeLabel()}</button>` : modalType === 'formula-pick'
-        ? `<button class="btn-give" onclick="recordFormula('${nameKo.replace(/'/g,"\\'")}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
+        ? `<button class="btn-give" onclick="recordFormula('${PFUI.arg(nameKo)}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
         : `<label style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--text2);margin-bottom:6px;cursor:pointer;"><input type="checkbox" id="equip-broken-check"> 파손 상태로 획득</label>
            <button class="btn-give" onclick="equipBrowseGive()">획득</button>
            <button class="btn-buy" onclick="equipBrowseBuy()">구매</button>`}
@@ -3146,7 +3145,7 @@ function _updateCustomTypeFields() {
             ${_chipSel(`<select id="ce-category">
               <option value="단순 근접">단순 근접</option><option value="단순 원거리">단순 원거리</option>
               <option value="군용 근접">군용 근접</option><option value="군용 원거리">군용 원거리</option>
-              <option value="고급 근접">고급 근접</option><option value="고급 원거리">고급 원거리</option>
+              <option value="특수 근접">특수 근접</option><option value="특수 원거리">특수 원거리</option>
               <option value="비무장">비무장</option>
             </select>`, { block: true })}
           </div>
@@ -3326,7 +3325,7 @@ function _addCustomEquip() {
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=1.06').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=1.07').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -3336,7 +3335,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=1.06').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=1.07').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
@@ -3361,7 +3360,7 @@ function editPet(i) {
   const row = (list, cls = '') => `<div class="form-pair ${cls}">${list.join('')}</div>`;
   _openFormModal({ type: 'pet-edit', title: p.name + ' 편집', ok: '저장', onOk: () => applyPetEdit(i), html:
     row([box('name', '이름', p.name, 'text'), box('type', '유형', p.type, 'text')])
-    + row([box('ac', 'AC', p.ac), box('hpmax', 'HP 최대', p.hp.max), box('speed', '이동 속도', p.speed), box('size', '크기', p.size || '소형', 'text')])
+    + row([box('ac', 'AC', p.ac), box('hpmax', 'HP 최대', (p.hp || {}).max || 0), box('speed', '이동 속도', p.speed), box('size', '크기', p.size || '소형', 'text')])
     + '<h3 class="form-head">능력치 수정치</h3>' + row(ATTRIBUTES.map(a => box(a, ATTR_KO[a], p[a] || 0)), 'tight')
     + '<h3 class="form-head">내성과 지각</h3>' + row([['fort', '인내'], ['ref', '반사'], ['will', '의지'], ['perc', '지각']].map(([k, l]) => box(k, l, p[k] || 0)), 'tight')
     + box('senses', '감각', p.senses, 'text')
@@ -3374,6 +3373,7 @@ function applyPetEdit(i) {
   p.name = document.getElementById('pe-name').value || p.name;
   p.type = document.getElementById('pe-type').value;
   p.ac = parseInt(document.getElementById('pe-ac').value)||10;
+  if (!p.hp || typeof p.hp !== 'object') p.hp = { cur: 0, max: 0 };   // HP 칸이 없는 받은 저장본
   p.hp.max = parseInt(document.getElementById('pe-hpmax').value)||0;
   if (p.hp.cur > p.hp.max) p.hp.cur = p.hp.max;
   if (p.hp.cur === 0 && p.hp.max > 0) p.hp.cur = p.hp.max;

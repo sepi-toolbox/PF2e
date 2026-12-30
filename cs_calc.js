@@ -64,7 +64,7 @@ function syncAllProfRanks() {
   const _G = (typeof PF2eAnc !== 'undefined' && PF2eAnc._glossary) || null;
   if (sizeEl) sizeEl.textContent = (_S && _G && _G.sizeKo && _G.sizeKo(_S.size)) || state.selectedAncestry?.size || state.size || '중형';
   const speedDisp = document.getElementById('speed-display');
-  if (speedDisp) { speedDisp.textContent = _S ? _S.speeds.land.value : '—'; speedDisp.dataset.bonusPicks = '[]'; }
+  if (speedDisp) { speedDisp.textContent = _S ? _S.speeds.land.value : '—'; }
   // 감각 표시 (유산 vision이 혈통 vision보다 우선)
   const sensesEl = document.getElementById('char-senses');
   if (sensesEl && _S) {
@@ -179,57 +179,6 @@ document.addEventListener('click', () => {
   document.querySelectorAll('.spell-tip.tip-open').forEach(t => { t.classList.remove('tip-open'); const b = t.querySelector('.spell-balloon'); if (b) b.style.display = 'none'; });
 });
 
-// 활성 보너스 출처 툴팁: data-bonus-picks 속성 있는 요소에 마우스/터치 시 출처 풍선 (v530~)
-(function initBonusTooltips() {
-  let balloon = null;
-  function getBalloon() {
-    if (balloon) return balloon;
-    balloon = document.createElement('div');
-    balloon.className = 'bonus-balloon';
-    balloon.style.cssText = 'position:fixed;display:none;background:#222;color:#fff;border:1px solid var(--gold);padding:8px 10px;border-radius:6px;font-size:12px;z-index:10000;max-width:280px;line-height:1.5;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,0.4)';
-    document.body.appendChild(balloon);
-    return balloon;
-  }
-  function show(el) {
-    let picks;
-    try { picks = JSON.parse(el.dataset.bonusPicks || '[]'); } catch(e) { return; }
-    if (!picks.length) return;
-    const html = picks.map(p => {
-      const t = p.bonus_type ? `<span style="color:var(--gold);font-weight:600">[${({circumstance:'상황',status:'상태',item:'아이템'})[p.bonus_type] || p.bonus_type}]</span> ` : '';
-      const sign = (typeof p.value === 'number' && p.value < 0) ? '' : '+';
-      const cond = p.condition ? `<div style="color:#aaa;font-size:11px;margin-left:8px">└ ${p.condition}</div>` : '';
-      return `<div>${t}${sign}${p.value} <em style="color:#ddd">${p.source||''}</em>${cond}</div>`;
-    }).join('');
-    const b = getBalloon();
-    b.innerHTML = '<div style="color:var(--gold);font-weight:600;margin-bottom:4px">활성 보너스</div>' + html;
-    b.style.display = 'block';
-    const rect = el.getBoundingClientRect();
-    const bRect = b.getBoundingClientRect();
-    let left = rect.left + rect.width/2 - bRect.width/2;
-    let top = rect.top - bRect.height - 6;
-    if (left < 4) left = 4;
-    if (left + bRect.width > window.innerWidth - 4) left = window.innerWidth - bRect.width - 4;
-    if (top < 4) top = rect.bottom + 6;
-    b.style.left = left + 'px';
-    b.style.top = top + 'px';
-  }
-  function hide() { if (balloon) balloon.style.display = 'none'; }
-  document.addEventListener('mouseover', e => {
-    const el = e.target.closest('[data-bonus-picks]');
-    if (el && el.dataset.bonusPicks && el.dataset.bonusPicks !== '[]') show(el);
-  });
-  document.addEventListener('mouseout', e => {
-    if (e.target.closest('[data-bonus-picks]')) hide();
-  });
-  document.addEventListener('touchstart', e => {
-    const el = e.target.closest('[data-bonus-picks]');
-    if (el && el.dataset.bonusPicks && el.dataset.bonusPicks !== '[]') {
-      show(el);
-      setTimeout(hide, 3000);
-    } else hide();
-  }, {passive: true});
-})();
-
 // 참조 설명 창: 본문의 밑줄 참조(ref-link[data-ref="cat.slug"]·[data-rule])와 특성 칩(trait-tag[data-trait])이 함께 쓴다.
 // 호버=미리보기 / 클릭·탭=고정(스크롤로 긴 내용 읽기, ✕·바깥클릭 닫기). 모바일도 탭으로 고정(홀드 불필요).
 (function initRefLinkTooltips() {
@@ -254,7 +203,7 @@ document.addEventListener('click', () => {
     if (ref.indexOf('rule:') === 0) {   // 규칙 퀵레퍼런스 사전
       const r = PF2eData.rule && PF2eData.rule(ref.slice(5)); if (!r) return null;
       const src = r.src ? String(r.src).replace(/^([A-Z0-9]+)\s+(.+)$/, (m, b, pg) => (_PUB_KO[b] || b) + ' ' + pg + '쪽') : '';
-      return (cache[ref] = { name: r.name_ko + (r.name_en ? ' <span class="reflink-sub">' + r.name_en + '</span>' : ''), desc: r.desc_ko + (src ? '<div class="reflink-sub" style="margin-top:6px">출처: ' + src + '</div>' : '') });
+      return (cache[ref] = { name: r.name_ko, desc: r.desc_ko + (src ? '<div class="reflink-sub" style="margin-top:6px">출처: ' + src + '</div>' : '') });
     }
     const dot = ref.indexOf('.'); if (dot < 0) return (cache[ref] = null);
     const cat = ref.slice(0, dot), slug = ref.slice(dot + 1);
@@ -663,11 +612,11 @@ function getBackgroundEffects(b) {
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=1.06').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=1.07').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
-    try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {}
+    try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) { console.error('[recalcAll]', e); }
   }).catch(() => {});
 }
 // ── 효과 조건엔진(v0.163): 정적조건(cond=raw predicate) 행을 캐릭터 상태로 평가. 못 푸는 원자=미해소→행 skip(안전, 무회귀). ──
@@ -1245,7 +1194,7 @@ function _infoResolveItem(type, name) {
     } else {
       item = {
         name_ko: nameKo, name_en: nameEn,
-        summary: 'DB에 상세 정보가 없습니다.',
+        summary: '상세 정보가 없습니다.',
         ...(type === 'feat' ? {feat_level:'?', category:'-', traits:[], prerequisites:''} : {}),
         ...(type === 'spell' ? {rank:0, is_cantrip:false, is_focus:false, traditions:[], traits:[], actions:''} : {}),
       };
@@ -1320,17 +1269,16 @@ function infoCardHtml(item, type, showHeading, ref) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
-  const nameEnD = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
   if (item.hardness !== undefined) desc = dropShieldTable(desc);
   let tags = '';
   let metaBlock = '';
 
   if (item.feat_level !== undefined) {
-    tags = `<span class="tag-meta">${item.feat_level}레벨</span> <span class="tag-meta">${item.category||''}</span>`;
+    tags = `<span class="tag-meta">${item.feat_level}레벨</span>${featCatTag(item)}`;
   } else if (item.rank !== undefined) {
     // 주문
-    tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':'랭크 '+item.rank}</span> <span class="spell-actions">${item.actions||''}</span>`;
+    tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':item.rank+'랭크'}</span> <span class="spell-actions">${item.actions||''}</span>`;
     const spTraits = [...(item.traditions||[]),...(item.traits||[])].map(_tt).join('');
     if (spTraits) metaBlock += `<div style="margin-bottom:6px;">${spTraits}</div>`;
     metaBlock += _spellMetaHtml(item);   // 공용 주문 메타 블록(9필드 정본 — 구 6필드 subset 통일)
@@ -1344,14 +1292,14 @@ function infoCardHtml(item, type, showHeading, ref) {
     const addm = (l, v) => { if (v !== undefined && v !== null && v !== '' && v !== '—') ml += `<div><strong>${l}:</strong> ${v}</div>`; };
     if (item.damage !== undefined || item.group !== undefined) {            // 무기
       addm('피해', PF2eEquip.damageText(item.damage)); addm('무기군', item.group); addm('분류', item.category);
-      addm('손', item.hands); addm('사거리', item.range ? item.range + ' ft.' : ''); addm('재장전', item.reload);
+      addm('손', item.hands); addm('사거리', item.range ? item.range + '피트' : ''); addm('재장전', item.reload);
     } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 갑옷
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('민첩 상한', item.dex_cap !== undefined ? '+' + item.dex_cap : '');
       addm('판정 페널티', item.check_penalty); addm('이동 속도 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
     } else if (item.hardness !== undefined || item.bt !== undefined) {       // 방패
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('경도', item.hardness); addm('HP', item.hp); addm('파손 한계', item.bt);
     }
-    addm('가격', item.price); addm('부피', item.bulk);
+    addm('가격', priceWithIcons(item.price)); addm('부피', item.bulk);
     if (ml) metaBlock += `<div style="font-size:12px;line-height:1.6;padding:6px 0;margin-bottom:6px;border-bottom:1px solid var(--border);color:var(--text2);">${ml}</div>`;
   }
 
@@ -1359,9 +1307,7 @@ function infoCardHtml(item, type, showHeading, ref) {
   const body = (typeof formatDescActions === 'function') ? formatDescActions(desc, item) : desc;
   let heading = '';
   if (showHeading) {
-    heading = `<div style="font-size:16px;font-weight:700;margin-bottom:2px;">${rarName(item.feat_level !== undefined ? 'feat' : item.rank !== undefined ? 'spell' : type === 'heritage' ? 'heritage' : 'equipment', item, nameKoD)}</div><div style="font-size:12px;color:var(--text2);margin-bottom:10px;">${nameEnD}</div>`;
-  } else if (nameEnD) {
-    heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
+    heading = `<div style="font-size:16px;font-weight:700;margin-bottom:10px;">${rarName(item.feat_level !== undefined ? 'feat' : item.rank !== undefined ? 'spell' : type === 'heritage' ? 'heritage' : 'equipment', item, nameKoD)}</div>`;
   }
   return `${heading}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>${PFAdventure.callout(ref)}`;
 }
@@ -2310,9 +2256,8 @@ function _recalcAllBody() {
   renderWeapons();
   renderGrowthPlan();
   if (typeof renderGiftNotice === 'function') renderGiftNotice();   // 재주·클래스가 주는 물건 안내
-  const _focusChanged = _syncCoreFocusSpells() | _syncCoreInnateSpells();   // 재주·특성·유산이 주는 집중 주문과 선천 주문
+  _syncCoreFocusSpells(); _syncCoreInnateSpells();   // 재주·특성·유산이 주는 집중 주문과 선천 주문
   _syncSpellSlots(_tradChanged);   // 하루 주문 슬롯(전통이 방금 바뀌었으면 주문 탭도 다시 그린다)
-  if (_focusChanged && typeof renderSpells === 'function') renderSpells();
   syncAllProfRanks();
   // 주문 탭 렌더링 (선천 주문 포함)
   if (typeof renderSpells === 'function') renderSpells();
@@ -2341,7 +2286,7 @@ function recalcAC() {
   if (_S) {
     const st = _S.ac, mv = slug => { const m = st.mods.find(x => x.slug === slug && x.enabled); return m ? m.value : 0; };
     const acEl = document.getElementById('val-ac');
-    if (acEl) { _paintStat(acEl, st, { plain: true }); acEl.dataset.bonusPicks = '[]'; }
+    if (acEl) { _paintStat(acEl, st, { plain: true }); }
     ['prof-ac', 'prof-ac2'].forEach(id => { const el = document.getElementById(id); if (el) el.value = String(st.rank * 2); });
     const set = (id, v, sign) => { const el = document.getElementById(id); if (el) el.textContent = (sign || v >= 0 ? '+' : '') + v; };
     set('ac-item-display', mv('armor'), true); set('ac-dex-display', mv('dex')); set('ac-prof-display', mv('proficiency'), true);
@@ -2353,7 +2298,7 @@ function recalcAC() {
 function recalcSaves() {
   const _S = _core();
   if (_S) {
-    [['fortitude', 'val-fort'], ['reflex', 'val-ref'], ['will', 'val-will']].forEach(([k, id]) => { const el = document.getElementById(id); _paintStat(el, _S.saves[k]); if (el) el.dataset.bonusPicks = '[]'; });
+    [['fortitude', 'val-fort'], ['reflex', 'val-ref'], ['will', 'val-will']].forEach(([k, id]) => { const el = document.getElementById(id); _paintStat(el, _S.saves[k]); });
     return;
   }
 }
@@ -2363,10 +2308,10 @@ function recalcPerc() {
   if (_S) {
     const pe = document.getElementById('val-perc'), ie = document.getElementById('val-init');
     _paintStat(document.getElementById('mobile-perception'), _S.perception);
-    _paintStat(pe, _S.perception); if (pe) pe.dataset.bonusPicks = '[]';
+    _paintStat(pe, _S.perception);
     // 우선권 줄에는 우선권 굴림에만 붙는 보너스(우선권 합계 − 지각)만 보여 주고, 없으면 줄을 숨긴다
     const ini = _S.initiative || _S.perception, extra = (ini.value || 0) - (_S.perception.value || 0);
-    if (ie) { ie.textContent = fmtBonus(extra); ie.dataset.total = String(ini.value || 0); ie.dataset.bonusPicks = '[]'; ie.style.color = extra < 0 ? 'var(--red-light)' : ''; }
+    if (ie) { ie.textContent = fmtBonus(extra); ie.dataset.total = String(ini.value || 0); ie.style.color = extra < 0 ? 'var(--red-light)' : ''; }
     const iRow = document.getElementById('initiative-roll'); if (iRow) iRow.hidden = !extra;
     return;
   }
@@ -2703,7 +2648,6 @@ function recalcSpeed(isEncumbered) {
   if (dispEl) {
     dispEl.textContent = _S ? _S.speeds.land.value : '—';
     dispEl.style.color = isEncumbered ? '#9a4a00' : '';
-    dispEl.dataset.bonusPicks = '[]';
   }
   const effLabel = document.getElementById('speed-enc-label');
   if (effLabel) { effLabel.textContent = isEncumbered ? '(과적)' : ''; effLabel.style.display = isEncumbered ? 'inline' : 'none'; }
@@ -2795,7 +2739,7 @@ let _hpCondRecalcQueued = false;
 // 쓰러짐·회복으로 상태이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
 function _queueRecalcAfterHpCond() {
   if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
-  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
+  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) { console.error('[recalcAll]', e); } }, 0);
 }
 function checkHpZero() {
   const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');
