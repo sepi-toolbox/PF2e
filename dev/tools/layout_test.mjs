@@ -21,17 +21,12 @@ try {
     await p.evaluate(() => document.fonts.ready);
     await p.screenshot({path: shots + '/' + name + '.png'});
   }
-  await click('#plan-toggle');
-  await capture('plan-hidden');
-  assert.equal(await p.$eval('#sidebar', n => n.offsetWidth),0);
-  await click('#plan-toggle');
-  await visible('#sidebar');
   await tab('feats');
   await click('#panel-feats .feat-entry .feat-card-header');
   await visible('#panel-feats .expanded .feat-detail');
   assert.equal(await snapshot(),original);
   assert.equal(await p.$$eval('#panel-feats input,#panel-feats select,#panel-feats .feat-choice-ctrl', els=>els.length),0);
-  console.log('빌드 접기와 재주 열람 통과');
+  console.log('재주 열람 통과');
   for (const target of ['#skills-list .skill-name','#lore-list .skill-name','#val-perc','#val-fort','#val-ac']) {
     await click(target);
     if (target === '#lore-list .skill-name') {

@@ -192,6 +192,6 @@ async function test(name, fn) {
 // 크롬이 닫히지 않고 매달리는 일이 있어, 잠깐 기다린 뒤 우리가 띄운 크롬만 끈다
 export async function finish(browsers) {
   await Promise.all(browsers.map(async b => { const p = b.process(); await Promise.race([b.close().catch(() => {}), sleep(2000)]); if (p && p.exitCode === null) p.kill('SIGKILL'); }));
-  process.exit(process.exitCode || 0);
+  process.exit(process.exitCode || (failed ? 1 : 0));   // 하나라도 떨어졌으면 실패로 끝낸다
 }
 export { assert, launch, sleep, clone, golden, docs, commits, writesLog, write, seed, charData, openSheet, act, setHp, setNotes, addItem, view, calm, test, passed, failed, SCREENS };

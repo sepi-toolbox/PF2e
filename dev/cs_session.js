@@ -275,12 +275,7 @@ function enterSessionUI() {
   const bar = document.getElementById('session-bar');
   if (bar) bar.style.display = 'flex';
   updateSessionBar();
-  const area = document.getElementById('auth-area');
-  if (area) {
-    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
-      '<button class="btn btn-danger" onclick="leaveSession()">세션 나가기</button>' +
-      '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
-  }
+  renderAuthArea();
 }
 
 function exitSessionUI() {
@@ -289,17 +284,11 @@ function exitSessionUI() {
   _updateHeaderBrand();
   if (!currentUser) return;
   const slotBar = document.getElementById('slot-bar');
-  if (slotBar) slotBar.style.display = 'flex';
+  if (slotBar) slotBar.style.display = 'block';
   updateSlotBar();
   loadSlotNames(currentUser.uid);
   loadFromCloud();   // 같은 슬롯을 개인 문서로 다시 연다
-  const area = document.getElementById('auth-area');
-  if (area) {
-    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
-      '<button class="btn btn-ghost" onclick="loadFromCloud()">불러오기</button>' +
-      '<button class="btn btn-green" onclick="if(typeof openJoinSessionModal===\'function\')openJoinSessionModal()">세션 참가</button>' +
-      '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
-  }
+  renderAuthArea();
 }
 
 function updateSessionBar() {

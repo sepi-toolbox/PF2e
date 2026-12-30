@@ -38,8 +38,7 @@
     grid-template-rows:auto auto minmax(0,1fr);
     grid-template-areas:'plan summary summary' 'plan checks tabs' 'plan checks content';
   }
-  #app-layout.plan-hidden {--plan-width:0px}
-  #app-layout.plan-hidden #sidebar, .mobile-only {display:none}
+  .mobile-only {display:none}
   .pc-only {display:inline}
   #app-layout > * {min-width:0;min-height:0}
   #sidebar {grid-area:plan;padding:8px 10px}
@@ -70,7 +69,6 @@
     cursor:pointer;padding:6px 8px;word-break:keep-all;
   }
   .sheet-tools button:hover {border-color:var(--accent);color:var(--accent);background:var(--bg4)}
-  #plan-toggle {display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;margin-right:2px;cursor:pointer}
   .sheet-attributes {display:flex;align-items:center;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;gap:6px}
   .sheet-attributes .attr-grid {flex:1;min-width:0}
   .sheet-attributes .attr-box {padding:0;min-width:0}
@@ -172,9 +170,6 @@
 @media(max-width:900px) { :root {--dice-size:44px} }
 body {--sheet-bottom:var(--widget-row)}
 body.gm-sheet {--sheet-bottom:calc(var(--widget-row) + var(--dice-size) + 12px)}
-@media(min-width:901px) {
-  body:has(#dice-fab.left) #app-layout.plan-hidden #sheet-checks #sheet-skills {padding-bottom:var(--widget-row)}
-}
 #header {flex-wrap:nowrap}
 #sheet-caption {font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 #hdr-brand {flex-shrink:0}

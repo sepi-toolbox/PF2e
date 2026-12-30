@@ -138,7 +138,7 @@
   }
   function updateChangelogDot() {
     var unseen = _unseen();
-    document.querySelectorAll('#hdr-gear, .hdr-gear-btn').forEach(function (b) { b.classList.toggle('has-update', unseen); });
+    document.querySelectorAll('.hdr-actions .hdr-gear-btn').forEach(function (b) { b.classList.toggle('has-update', unseen); });
     var d = document.getElementById('gear-changelog-dot');
     if (d) d.style.display = unseen ? '' : 'none';
   }

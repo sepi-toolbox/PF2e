@@ -53,7 +53,7 @@ try {
     assert.equal(await p.$eval('#hdr-gear pf-icon',e=>e.getAttribute('name')),'close');
     await inspect('menu');
     await click('#hdr-gear');
-    assert.equal(await p.$eval('#hdr-gear pf-icon',e=>e.getAttribute('name')),mobile?'menu':'settings');
+    assert.equal(await p.$eval('#hdr-gear pf-icon',e=>e.getAttribute('name')),'menu');
     await p.evaluate(()=>openFeatChoiceModal('ancestry',0,{label:'기술 선택',type:'skill_multi',count:2}));
     const first='#modal-options button.pf-multi-row:first-child',second='#modal-options button.pf-multi-row:nth-child(2)';
     const disabled=()=>p.$eval('#skill-multi-confirm',e=>e.disabled);
