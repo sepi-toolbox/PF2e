@@ -783,6 +783,7 @@ function _closedNote(cats, id) {
     if (PF2eData.get(cat, id)) return null;
     const d = PF2eData.closed(cat, id); if (!d) continue;
     const pub = (d.system || {}).publication || {};
+    if (PFAdventure.is(d)) return '현재 선택';
     return '현재 선택' + (d._world ? '' : pub.remaster === false ? ' (레거시)' : ' (목록에 없는 자료)');
   }
   return null;
@@ -4240,6 +4241,7 @@ function renderOptions(data) {
   container.innerHTML = '';
   if (detail) detail.innerHTML = '<div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div>';
 
+  const advs = PFAdventure.options(modalType), advIds = new Set(advs.map(o => o.id)); if (advs.length) data = (data || []).concat(advs);
   const pin = _currentPick(modalType); let showPin = !!pin && pin.closed && PickerTools.match(pin.item, PickerTools.query());
   if (pin && pin.closed && data) data = data.filter(i => i.id !== pin.item.id);
   if (data && PickerTools.kind()) {
@@ -4278,6 +4280,14 @@ function renderOptions(data) {
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(item);
     });
+  }
+
+  // 모험용은 고를 수 있는 것 아래에 따로 묶는다
+  const advRows = data.filter(i => advIds.has(i.id));
+  if (advRows.length) {
+    const out = i => !advIds.has(i.id), rest = data.filter(out);
+    if (grouped) for (const k in grouped) { grouped[k] = grouped[k].filter(out); if (!grouped[k].length) delete grouped[k]; }
+    grouped = { ...(grouped || (rest.length && { [_PIN_REST]: rest })), [PFAdventure.LABEL]: advRows };
   }
 
   function renderItem(item) {
@@ -4629,7 +4639,7 @@ function showItemDetail(item, ref) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${nameKo}</div>
-    <div class="modal-detail-en">${nameEn}</div>${trueNameHtml(item)}
+    <div class="modal-detail-en">${nameEn}</div>${PFAdventure.trueNameHtml(item)}
     ${ref ? GearUses.bar(ref) : ''}
     <div class="modal-detail-tags">${tags}</div>
     <hr style="border:none;border-top:1px solid var(--border);margin:0 0 10px 0;">

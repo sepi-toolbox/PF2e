@@ -3413,12 +3413,6 @@ function renderEquipBrowseItems() {
   if (document.getElementById('modal-overlay')?.classList.contains('pc-gear-picker')) DesktopGear.render();
 }
 
-// 마스터에게만 보이는 진짜 이름(플레이어에게는 생김새로 지은 이름이 보인다)
-function trueNameHtml(item) {
-  const n = PF2eEquip.trueName(item);
-  return n ? `<div class="gm-true"><strong>진짜 이름</strong> ${n} <span>(마스터에게만 보임)</span></div>` : '';
-}
-
 function showEquipDetail(item) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
@@ -3478,7 +3472,7 @@ function showEquipDetail(item) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${rarName('equipment', modalSelected || item, nameKo)}</div>
-    <div class="modal-detail-en">${nameEn}</div>${trueNameHtml(item)}
+    <div class="modal-detail-en">${nameEn}</div>${PFAdventure.trueNameHtml(item)}
     ${infoHtml}
     ${descHtml}
     <div class="equip-give-buy">

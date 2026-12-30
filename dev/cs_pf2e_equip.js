@@ -56,14 +56,9 @@
   function searchKey(value) {
     return String(value || '').normalize('NFC').toLowerCase().replace(/\s+/g, '');
   }
-  // 정체가 드러나지 않게 다른 이름으로 보이는 모험 아이템의 진짜 이름. 마스터 화면에서만 값이 있다
-  function trueName(item) {
-    if (!item || typeof _isGM === 'undefined' || !_isGM) return '';
-    const d = PF.ref('equipment', item.slug || (item.system && item.system.slug) || item.id); return (d && d._gm && d._true) || '';
-  }
   function matchesSearch(item, q) {
     if (!q) return true;
-    if (searchKey(trueName(item)).includes(q)) return true;
+    if (typeof PFAdventure !== 'undefined' && searchKey(PFAdventure.trueName(item)).includes(q)) return true;
     if (searchKey(item.name_ko || item.name).includes(q) || searchKey(item.name_en || item.name).includes(q)) return true;
     if (q === item.type || q === ITEMTYPE_KO[item.type]) return true;
     if (q === '갑옷') return item.type === 'armor';
@@ -95,9 +90,6 @@
     out.sort((a, b) => a.level - b.level || a.name_ko.localeCompare(b.name_ko, 'ko'));
     return out;
   }
-
-  // 모험 아이템: 마스터가 플레이어의 시트를 열었을 때만(그 세션에서 켠 모험의 것)
-  function gmList() { return typeof _isGM !== 'undefined' && _isGM ? PF.gmItems().map(_slim) : []; }
 
   // 상세 카드(표시용 전체)
   function card(slug) {
@@ -198,7 +190,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, gmList, trueName, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, brief: _slim, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

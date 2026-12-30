@@ -330,12 +330,10 @@
   // 소지품
   function setGear(spec, rep, miss) {
     const legacy = (k) => { try { return (k && PF2eEquip.getEquipLegacy(k)) || null; } catch (e) { return null; } };
-    // 모험 아이템은 이름으로 찾는다. Foundry 에서는 바탕 무기의 식별값(longsword)을 달고 있다
-    const gm = new Map(PF2eData.whole('equipment').filter(d => d._gm).flatMap(d => [[d.name_ko, d], ...(d._true ? [[d._true, d]] : [])]));
     const SHIELD_ADD = { 'shield-boss': 'boss', 'shield-spikes': 'spikes' };
     const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
     const find = (g) => {
-      if (gm.has(g.name)) return PF2eEquip.toLegacy(gm.get(g.name));
+      const adv = PFAdventure.byName('equipment', g.name); if (adv) return PF2eEquip.toLegacy(adv);
       const d = legacy(g.slug) || legacy(g.base);
       if (d && d.id === 'staff' && staffSpells(g).length) return GearUses.blankStaff() || d;
       return cat.find(r => r.id === g.slug) || d;
@@ -521,7 +519,8 @@
     const cls = get(PF2eClass.getClassLegacy, spec.cls && spec.cls.slug), anc = get(PF2eAnc.getAncestryLegacy, spec.ancestry && spec.ancestry.slug);
     if (!spec.cls || !spec.ancestry) throw new Error('혈통이나 클래스가 없는 캐릭터입니다. Foundry에서 먼저 골라 주세요.');
     if (!cls || !anc) throw new Error([!cls && ('클래스 ‘' + spec.cls.name + '’'), !anc && ('혈통 ‘' + spec.ancestry.name + '’')].filter(Boolean).join(', ') + '은(는) Pathforge가 다루는 책에 없어 가져올 수 없습니다.');
-    const bg = get(PF2eBg.getBackgroundLegacy, spec.background && spec.background.slug), her = get(PF2eAnc.getHeritageLegacy, spec.heritage && spec.heritage.slug);
+    const advBg = spec.background && PFAdventure.byName('backgrounds', spec.background.name);
+    const bg = get(PF2eBg.getBackgroundLegacy, advBg ? advBg.system.slug : spec.background && spec.background.slug), her = get(PF2eAnc.getHeritageLegacy, spec.heritage && spec.heritage.slug);
     if (spec.background && !bg) miss('배경', spec.background.name, 'Pathforge에 없는 배경');
     if (spec.heritage && !her) miss('유산', spec.heritage.name, 'Pathforge에 없는 유산');
 

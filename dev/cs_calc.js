@@ -802,7 +802,7 @@ function getEffectRows(slug) {
   if (!slug) return [];
   let rows;
   if (_EFFECT_OVERRIDE && Object.prototype.hasOwnProperty.call(_EFFECT_OVERRIDE, slug)) rows = _EFFECT_OVERRIDE[slug] || [];
-  else rows = (typeof EFFECTS_DB !== 'undefined' && EFFECTS_DB[slug] && EFFECTS_DB[slug].rows) || [];
+  else rows = (typeof EFFECTS_DB !== 'undefined' && EFFECTS_DB[slug] && EFFECTS_DB[slug].rows) || PFAdventure.effects(slug);
   if (!rows.length) return rows;
   let ctx = null;
   return rows.filter(r => { if (!r.cond) return true; if (!ctx) ctx = _effectCondCtx(); return _evalEffectCondition(r.cond, ctx); });
@@ -832,10 +832,6 @@ const _runeFields = rune => ({
 function _etchedRune(slug) {
   const u = PF2eData.ref('equipment', slug)?.system?.usage?.value || '';
   return u.startsWith('etched-onto') ? { attach: /shield/.test(u) ? 'shield' : /armor/.test(u) ? 'armor' : 'weapon', runeType: 'property' } : null;
-}
-// 모험 아이템 가운데 룬(자료의 _rune). 마스터에게만 나온다
-function gmRuneCatalog() {
-  return PF2eEquip.gmList().map(c => PF2eData.ref('equipment', c.slug)).filter(d => d && d._rune).map(d => ({ ...PF2eEquip.toLegacy(d), ..._runeFields(d._rune) }));
 }
 function getRuneCatalog() {
   if (_runeCatalogCache) return _runeCatalogCache;
@@ -1447,7 +1443,7 @@ function infoCardHtml(item, type, showHeading, ref) {
   } else if (nameEnD) {
     heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
   }
-  return `${heading}${trueNameHtml(item)}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
+  return `${heading}${PFAdventure.trueNameHtml(item)}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
 }
 
 // ref: 가진 물건이면 그 자리(gear-uses.js). 충전과 횟수 단추가 설명 위에 붙는다

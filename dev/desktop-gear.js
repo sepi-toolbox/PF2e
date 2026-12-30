@@ -143,10 +143,10 @@ const DesktopGear = (() => {
   // 분류는 장비 문서의 타입과 특성을 기준으로 한다. 룬은 부착 가능한 카탈로그를 우선한다.
   function buildCatalog() {
     const runes = getRuneCatalog();
-    const gmRunes = gmRuneCatalog();
+    const gmRunes = PFAdventure.runes();
     const runeIds = new Set([...runes,...gmRunes].map(r=>r.id));
     const entries = [];
-    const adventure = new Set(PF2eEquip.gmList());
+    const adventure = new Set(PFAdventure.items());
     for (const item of [...PF2eEquip.list(),...adventure]) {
       const adv = adventure.has(item);
       if (runeIds.has(item.slug)) continue;
@@ -219,8 +219,16 @@ const DesktopGear = (() => {
       if (!PF2eEquip.matchesSearch(item,query)) continue;
       hit.set(item,e);
     }
-    for (const item of PickerTools.run([...hit.keys()])) {
+    // 묶음: 현재 선택(새겨 둔 룬), 고를 수 있는 것, 모험용. 정렬은 저마다 묶음 안에서만 바뀐다. 묶을 것이 없으면 머리말도 없다
+    const sorted = PickerTools.run([...hit.keys()]), isNow = i => !!runeFor?.current && i.id === runeFor.current, isAdv = i => !!hit.get(i).adv;
+    const now = sorted.filter(isNow), adv = sorted.filter(i => !isNow(i) && isAdv(i)), rest = sorted.filter(i => !isNow(i) && !isAdv(i));
+    const head = new Map();
+    if (now.length) head.set(now[0],_PIN_NOW);
+    if (rest.length && (now.length || adv.length)) head.set(rest[0],runeFor ? '고를 수 있는 룬' : '고를 수 있는 아이템');
+    if (adv.length && category !== 'adventure') head.set(adv[0],PFAdventure.LABEL);
+    for (const item of [...now,...rest,...adv]) {
       const {group,kind} = hit.get(item);
+      if (head.has(item)) rows.append(document.createRange().createContextualFragment(_pinHeader(head.get(item))));
       const row = button(item.name_ko || item.name_en, () => {
         if (!select(row,item.name_en || item.name_ko)) return;
         const entry = item.slug === GearUses.BLANK ? GearUses.blankStaff() : kind === 'rune' ? item : PF2eEquip.toLegacy(PF2eData.ref('equipment',item.slug));
@@ -244,7 +252,7 @@ const DesktopGear = (() => {
       const label = document.createElement('span');
       label.className = 'opt-row-name ' + rarClass('equipment',item);
       label.textContent = row.textContent;
-      const real = PF2eEquip.trueName(item);
+      const real = PFAdventure.trueName(item);
       if (real) { const t = document.createElement('small'); t.className = 'gm-true-row'; t.textContent = real; label.append(' ',t); }
       row.replaceChildren(iconNode('equipment',{...item,id:item.slug || item.id}),label);
       // 오른쪽에 값과 아이템 레벨. 0레벨은 적지 않는다.
@@ -314,7 +322,7 @@ const DesktopGear = (() => {
     tabs.replaceChildren();
     const sections = runeFor ? {all:['전체']} : combatType ? {standard:['표준'],magic:['마법'],custom:['사용자 지정'],all:['전체']} : groups;
     for (const [id,[title]] of Object.entries(sections)) {
-      if (id === 'adventure' && !PF2eEquip.gmList().length) continue;
+      if (id === 'adventure' && !PFAdventure.items().length) continue;
       if (id === 'custom') { tabs.append(button(title,custom,'equip-tab')); continue; }
       const tab = button(title,()=>choose(id),'equip-tab');
       tab.dataset.cat = id;

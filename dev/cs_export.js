@@ -186,7 +186,7 @@
     const more = (e) => {
       const o = {}, d = docAt(e && e._data && e._data.id), sp = (e && e._spells || []).map(x => ({ slug: x.id, name: spellEn(x) || x.name, rank: int(x.rank) }));
       if (sp.length) o.spells = sp;
-      if (d && d._gm) o.ko = d.name_ko;
+      if (PFAdventure.is(d)) o.ko = PFAdventure.exportName(d);
       const t = (typeof GearUses !== 'undefined' && e && !e._isRune) ? GearUses.tracks(e).filter(x => !x.over && x.key !== 'c' && !x.up) : [];
       if (t.length === 1 && t[0].left < t[0].max) o.used = t[0].max - t[0].left;
       return o;

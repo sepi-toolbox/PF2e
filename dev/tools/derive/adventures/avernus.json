@@ -2,6 +2,7 @@
   "title": "Baldur's Gate: Descent into Avernus",
   "ko": "아베르누스로의 하강",
   "items": {
+    "EMU3C06VINrAhsSa": { "en": "Faceless", "lore": ["Theater Lore"] },
     "reVLJugBOrwFwxhs": {"en": "Shield of the Hidden Lord", "see": "Worn Steel Shield", "img": "icons/equipment/shield/heater-steel-worn.webp"},
     "manowzld69e2lpez": {"en": "Infernal Puzzle Box", "see": "Puzzle Box", "img": "icons/commodities/treasure/puzzle-cube.webp"},
     "FEqX0FaXHQo8K97h": {"en": "Bag of Beans", "img": "icons/containers/bags/sack-open-grain-tan.webp"},

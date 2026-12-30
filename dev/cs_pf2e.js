@@ -107,7 +107,7 @@
     return t || '';
   }
   function _isAllowedDoc(cat, d) {
-    if (d._gm) return false;                                      // 모험 아이템: 레거시를 켜도 고르는 목록에는 없다. 마스터만 gmItems() 로 본다
+    if (d._gm) return false;                                      // 모험 요소(cs_adventure.js): 레거시를 켜도 고르는 목록에는 없다
     if (_worldHides(cat, d)) return false;
     if (d._world) return true;
     const a = _allowed; if (!a || !a.enabled) return true;         // 미로드/비활성 = 전부 허용(안전 폴백)
@@ -183,17 +183,24 @@
     if (_index[cat]) return _index[cat];
     _ensureAllowedSync();
     // 단일 소스: data/store/{cat}.json (materialized — name_ko/_desc_ko 및 기계데이터 baked).
-    const rawAll = _worldDocs(cat, (_readJSON(`${STORE_DIR}/${cat}.json`) || []).concat(cat === 'equipment' ? _readJSON(ADV_FILE) || [] : []));
+    const rawAll = _worldDocs(cat, (_readJSON(`${STORE_DIR}/${cat}.json`) || []).concat(_advOf(cat, _readJSON(ADV_FILE) || [])));
     const store = _filterAllowed(cat, rawAll);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
     _buildRef(cat, rawAll, store);
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = {};
     return _buildIndex(cat, store, {});
   }
-  // 모험 아이템(data/store/adventure_items.json, 생성: tools/derive/build_adventure.mjs). 늘 '닫힌 자료'로만 읽어 두어, 받은 캐릭터는 수치·횟수를 그대로 쓴다.
+  // 모험 요소의 자료를 읽어 분류에 붙인다. 늘 '닫힌 자료'가 되고, 어디에 어떻게 보일지는 cs_adventure.js 가 정한다
   const ADV_FILE = `${STORE_DIR}/adventure_items.json`;
-  async function _fetchAdventure() { for (let i = 0; i < 2; i++) try { const j = await _fetchJSON(i ? ADV_FILE + '?retry=' + Date.now() : ADV_FILE); if (Array.isArray(j)) return j; } catch (e) {} console.warn('[모험 아이템] 불러오지 못했습니다.'); return []; }
-  // 마스터가 줄 수 있는 모험 아이템: 이 세션에서 켠 모험의 것만. 부르는 쪽(PF2eEquip.gmList)이 마스터인지 본다
-  function gmItems() { const a = _allowed; return a && a.adv.size ? [...new Set((_ref.equipment || new Map()).values())].filter(d => d._gm && a.adv.has(_pubOf(d))) : []; }
+  const _advOf = (cat, docs) => docs.filter(d => (d._cat || 'equipment') === cat);
+  let _advP = null;        // 한 번만 읽는다(여러 분류가 함께 부른다)
+  function _fetchAdventure() {
+    return _advP || (_advP = (async () => {
+      for (let i = 0; i < 2; i++) try { const j = await _fetchJSON(i ? ADV_FILE + '?retry=' + Date.now() : ADV_FILE); if (Array.isArray(j)) return j; } catch (e) {}
+      console.warn('[모험 요소] 불러오지 못했습니다.'); return [];
+    })());
+  }
+  // 이 세션에서 켠 모험의 것만
+  function adventureDocs(cat) { const a = _allowed; return a && a.adv.size ? [...new Set((_ref[cat] || new Map()).values())].filter(d => d._gm && a.adv.has(_pubOf(d))) : []; }
   const _loadPromises = {}; // 브라우저 in-flight dedup — 동시 호출(어댑터 init + 전체 게이트)이 같은 대용량 파일을 중복 fetch하지 않게
   async function loadCategory(cat) {
     if (_index[cat]) return _index[cat];
@@ -207,8 +214,8 @@
     loadOldNames();        // 옛 이름 표는 검색에만 쓰므로 기다리지 않는다
     const path = `${STORE_DIR}/${cat}.json`;
     let rawAll;
+    const adv = _fetchAdventure();
     if (cat === 'equipment') {
-      const adv = _fetchAdventure();
       // 오류 응답이나 빈 파일을 정상 카탈로그로 캐시하면 이후 검색까지 모두 비게 된다.
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
@@ -219,9 +226,8 @@
           if (attempt) throw error;
         }
       }
-      rawAll = rawAll.concat(await adv);
     } else rawAll = (await _fetchJSON(path)) || [];
-    rawAll = _worldDocs(cat, rawAll);
+    rawAll = _worldDocs(cat, rawAll.concat(_advOf(cat, await adv)));
     const store = _filterAllowed(cat, rawAll);
     if (cat === 'equipment' && !store.length) throw new Error('장비 목록을 구성할 수 없습니다.');
     _buildRef(cat, rawAll, store);
@@ -769,7 +775,7 @@
   }
 
   const API = {
-    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, gmItems, hasExtra: () => _hasExtra(_allowed), isExtra: _isExtra, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, adventureDocs, hasExtra: () => _hasExtra(_allowed), isExtra: _isExtra, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
