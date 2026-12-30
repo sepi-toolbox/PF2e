@@ -100,7 +100,7 @@ function _resetSheetForSwitch() {
   // ── DOM 입력/버튼 리셋(loadData가 '존재 시에만' 세팅하는 값들) ──
   var g = function(id){ return document.getElementById(id); };
   var setv = function(id, v){ var el = g(id); if (el) el.value = v; };
-  ['f-name','name','f-xp','xp','f-age','f-gender','f-notes','notes','combat-notes','equip-notes','hp-cur','hp-max','hp-temp','shield-hp-cur'].forEach(function(id){ setv(id, ''); });
+  ['f-name','name','f-xp','xp','f-age','f-gender','f-notes','notes','hp-cur','hp-max','hp-temp','shield-hp-cur'].forEach(function(id){ setv(id, ''); });
   setv('f-level','1'); setv('level','1'); setv('speed','25');
   setv('dying','0'); setv('wounded','0'); setv('fp-cur','0'); setv('fp-max','0');
   setv('hero-points','1'); if (typeof loadHeroPoints === 'function') { try { loadHeroPoints(1); } catch(e){} }
@@ -109,10 +109,7 @@ function _resetSheetForSwitch() {
   if (typeof SKILLS !== 'undefined') SKILLS.forEach(function(sk){ setv('sk-prof-'+sk.id, '0'); setv('lore-name-'+sk.id, ''); });
   ['name','ac','dex'].forEach(function(k){ setv('armor-'+k, k==='name' ? '' : '0'); });
   ['name','ac','hard','hp'].forEach(function(k){ setv('shield-'+k, k==='name' ? '' : '0'); });
-  for (var r=1; r<=10; r++) { setv('slots-max-'+r, '0'); }
   ['gp','sp','cp','pp'].forEach(function(c){ setv('cur-'+c, ''); });
-  [['btn-class','클래스 선택...'],['btn-subclass','서브클래스...'],['btn-ancestry','혈통 선택...'],['btn-background','배경 선택...'],['btn-heritage','유산...']].forEach(function(p){ var b = g(p[0]); if (b) { b.textContent = p[1]; b.classList.remove('filled'); } });
-  var subBtn = g('btn-subclass'); if (subBtn) subBtn.style.display = 'none';
 }
 
 // 서버본 하나를 화면에 올린다. obj 가 없으면 빈 시트.
@@ -442,9 +439,6 @@ function collectData() {
       age: document.getElementById('f-age')?.value,
       gender: document.getElementById('f-gender')?.value,
       notes: document.getElementById('f-notes')?.value,
-      languages: document.getElementById('f-languages')?.value,
-      combatNotes: document.getElementById('combat-notes')?.value,
-      equipNotes: document.getElementById('equip-notes')?.value,
       speed: document.getElementById('speed')?.value,
     },
     boosts: state.boosts,
@@ -483,7 +477,7 @@ function collectData() {
     selectedHeritage:   state.selectedHeritage?.id   || null,
     weapons: state.weapons, equip: state.equip, containers: state.containers || [], formulas: state.formulas || [], languages: state.languages || [], pets: state.pets || [],
     petSheets: state.petSheets || {},
-    spells: state.spells, spellSlots: state.spellSlots, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
+    spells: state.spells, spellSlotsUsed: state.spellSlotsUsed, cantripSlots: state.cantripSlots || 5, bonusSpellSlots: state.bonusSpellSlots || {},
     feats: state.feats, conditions: state.conditions,
     customLores: state.customLores || [],
     rituals: (state.rituals && state.rituals.length) ? state.rituals : undefined,   // 아는 의식(슬러그). 없으면 저장하지 않는다
@@ -538,11 +532,7 @@ function collectData() {
     if (hasAutoSlots) {
       data.spellSlots[r] = _ssNum(_ssSrc[r]);
     } else {
-      const domMax = document.getElementById(`slots-max-${r}`)?.value;
-      data.spellSlots[r] = {
-        max: domMax !== undefined ? domMax : _ssNum(_ssSrc[r]),
-        checks: Array.from(document.querySelectorAll(`#slot-checks-${r} input`)).map(c=>c.checked),
-      };
+      data.spellSlots[r] = { max: _ssNum(_ssSrc[r]), checks: [] };
     }
   }
   return data;
@@ -649,12 +639,16 @@ function loadData(d) {
       if (input) input.value = d.fields?.[field] ?? '';
     }
     if (d.fields) {
-      ['name','level','xp','notes','languages','speed'].forEach(f => {
+      ['name','level','xp','notes','speed'].forEach(f => {
         const el = document.getElementById('f-'+f) || document.getElementById(f);
         if (el && d.fields[f] !== undefined) el.value = d.fields[f];
       });
-      if (d.fields.combatNotes) document.getElementById('combat-notes').value = d.fields.combatNotes;
-      if (d.fields.equipNotes) document.getElementById('equip-notes').value = d.fields.equipNotes;
+      // 옛 저장본의 전투 메모·장비 메모는 칸이 없어졌다: 글을 잃지 않게 메모 뒤에 붙인다(다음 저장부터 메모 하나로 남는다)
+      const memo = document.getElementById('f-notes');
+      for (const [k, label] of [['combatNotes', '전투 메모'], ['equipNotes', '장비 메모']]) {
+        const t = String(d.fields[k] || '').trim();
+        if (t && memo && !memo.value.includes(t)) memo.value = (memo.value ? memo.value.trimEnd() + '\n\n' : '') + label + ': ' + t;
+      }
       if (d.fields.speed) document.getElementById('speed').value = d.fields.speed;
     }
     // Attrs: now calculated from boosts (no direct attr input)
@@ -741,19 +735,6 @@ function loadData(d) {
       if (d.spell.fpCur !== undefined) document.getElementById('fp-cur').value = d.spell.fpCur;
       if (d.spell.fpMax !== undefined) document.getElementById('fp-max').value = d.spell.fpMax;
     }
-    // Spell slots
-    if (d.spellSlots) {
-      for (let r=1;r<=10;r++) {
-        if (d.spellSlots[r]) {
-          const maxEl = document.getElementById(`slots-max-${r}`);
-          if (maxEl) { maxEl.value = d.spellSlots[r].max||0; updateSlotChecks(r); }
-          setTimeout(() => {
-            const checks = document.querySelectorAll(`#slot-checks-${r} input`);
-            (d.spellSlots[r].checks||[]).forEach((v,i) => { if(checks[i]) checks[i].checked = v; });
-          }, 50);
-        }
-      }
-    }
     // Currency
     if (d.currency) {
       ['gp','sp','cp','pp'].forEach(c => {
@@ -764,47 +745,19 @@ function loadData(d) {
     // State objects
     if (d.selectedClass) {
       state.selectedClass = (typeof PF2eClass !== 'undefined' && PF2eClass.getClassLegacy(d.selectedClass)) || null;
-      if (state.selectedClass) {
-        const btn = document.getElementById('btn-class');
-        if (btn) { btn.textContent = `${state.selectedClass.name} (${state.selectedClass.en})`; btn.classList.add('filled'); }
-        const subBtn = document.getElementById('btn-subclass');
-        if (subBtn) {
-          const hasSub = SUBCLASS_DB.some(s => s.class_id === state.selectedClass.id);
-          subBtn.style.display = hasSub ? '' : 'none';
-        }
-      }
     }
     if (d.selectedSubclass) {
       try { if (d.selectedSubclass && PF2eClass.reviveSubclass) PF2eClass.reviveSubclass(d.selectedSubclass, d.selectedClass); } catch (e) { console.warn('[닫힌 책 하위 클래스]', e); }
       state.selectedSubclass = SUBCLASS_DB.find(s=>s.id===d.selectedSubclass)||null;
-      if (state.selectedSubclass) {
-        const btn = document.getElementById('btn-subclass');
-        if (btn) {
-          btn.textContent = `${state.selectedSubclass.subclass_type}: ${state.selectedSubclass.name_ko}`;
-          btn.classList.add('filled');
-        }
-      }
     }
     if (d.selectedAncestry) {
       state.selectedAncestry = (typeof PF2eAnc !== 'undefined' && PF2eAnc.getAncestryLegacy(d.selectedAncestry)) || null;
-      if (state.selectedAncestry) {
-        const btn = document.getElementById('btn-ancestry');
-        if (btn) { btn.textContent = `${state.selectedAncestry.name} (${state.selectedAncestry.en})`; btn.classList.add('filled'); }
-      }
     }
     if (d.selectedBackground) {
       state.selectedBackground = (typeof PF2eBg !== 'undefined' && PF2eBg.getBackgroundLegacy(d.selectedBackground)) || null;
-      if (state.selectedBackground) {
-        const btn = document.getElementById('btn-background');
-        if (btn) { btn.textContent = `${state.selectedBackground.name} (${state.selectedBackground.en})`; btn.classList.add('filled'); }
-      }
     }
     if (d.selectedHeritage) {
       state.selectedHeritage = (typeof PF2eAnc !== 'undefined' && PF2eAnc.getHeritageLegacy(d.selectedHeritage)) || null;
-      if (state.selectedHeritage) {
-        const btn = document.getElementById('btn-heritage');
-        if (btn) { btn.textContent = state.selectedHeritage.name_ko; btn.classList.add('filled'); }
-      }
     }
     if (d.weapons) { state.weapons = d.weapons; renderWeapons(); }
     if (d.equip) {
@@ -1170,7 +1123,6 @@ recalcAll = function() {
 window.onload = function() {
   buildSkills();
   buildConditions();
-  buildSpellSlots();
   initAllTemlButtons();
   initWeaponProfBadges();
   initArmorProfBadges();

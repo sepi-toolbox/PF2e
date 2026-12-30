@@ -95,8 +95,6 @@
   #app-layout #sheet-checks #initiative-roll:before {width:41px}
   #app-layout #sidebar .future-level {color:var(--wine);background:transparent;border:0;box-shadow:none}
   #app-layout #sidebar .future-level:before,#app-layout #sidebar .future-level:after {background:var(--rule)}
-  #app-layout #sidebar .future-info {padding:6px 10px;color:var(--text2);font-size:12px;background:#f4e7c9}
-  #app-layout #sidebar .future-info:empty {display:none}
   #app-layout #sidebar .future-plan .growth-slot {min-height:44px}
   #app-layout #sidebar .future-plan .growth-slot:not(.filled) .growth-slot-value {color:var(--text2)}
   #app-layout #sidebar .future-plan .growth-slot-icon {opacity:.8}

@@ -33,14 +33,7 @@ var CLASS_FEATURE_NAMES = {};
 //   있었고, 이 const는 그걸 손으로 재선언한 중복이었음. CLASS_FEATURE_NAMES가 성장표 로스터에서 slug+kind를
 //   실어오므로(cs_pf2e_class.classFeatureRoster) applyClassFeatures의 featureNames 주입이 전량 커버. 파리티 검증됨.
 
-// ═══════════════════════════════════════════════
-//  AUTO-GRANTED SPELLS — added to spell tab (type: 'cantrip' | 'focus' | 'known')
-// ═══════════════════════════════════════════════
-// ⚠ CLASS_AUTO_SPELLS 비움(v0.159) — 클래스특성이 부여하는 집중주문은 그 특성의 효과(자동화) 슬러그가 정본:
-//   작곡 주문(composition-spells) → 용기의 찬가+대항 공연 / 소환사 시전(summoner-spellcasting) → 에이돌론 강화.
-//   전부 data/override/effect_groups.json의 grant_focus_spell 행 → getEffectRows(slug)가 applyFeatEffects에서
-//   부여(클래스특성이 auto 재주로 주입되므로 재주와 동일 경로). 하드코딩 목록 폐기. (센티널로 var는 유지)
-var CLASS_AUTO_SPELLS = {};
+// 클래스 특성이 주는 집중 주문(작곡 주문, 소환사 시전 등)은 data/override/effect_groups.json 의 grant_focus_spell 행이 정본이다.
 
 // ═══════════════════════════════════════════════
 //  SUBCLASS FEATURE NAMES — for display
@@ -58,41 +51,12 @@ var DOMAIN_DB = {}; // 영역 데이터 = DataManager 단일소스(data/derived/
 // 소서러 혈통(BLOODLINE_DB) = DataManager 단일소스(data/derived/bloodlines.json). cs_pf2e_class.loadBloodlines()가 런타임 채움.
 //   {slug:{name,tradition,skills,initial,advanced,greater,granted,blood_magic,exemplars,...}} — 혈통 집중주문(초/중/고급)·부여 레퍼토리·표본 선택.
 var BLOODLINE_DB = {};
-// 「혈통 항목 읽는 법」 정본 용어 설명(전 혈통 공통, bloodline-spells 항목 파생) — [{term,def},...].
-var BLOODLINE_GUIDE = [];
 // 오라클 신비(MYSTERY_DB) = DataManager 단일소스(data/derived/oracle_mysteries.json). cs_pf2e_class.loadMysteries()가 런타임 채움.
 //   {slug:{name,tradition,mystery_skill,granted_spells,revelation:{initial,advanced,greater},domains,curse,oracle_feat}} — 미스터리 기술·부여 레퍼토리·계시주문(초/상/고급).
 var MYSTERY_DB = {};
-// 「신비 항목 읽는 법」 정본 용어 설명(전 신비 공통, oracle_mysteries.json guide) — [{term,def},...].
-var MYSTERY_GUIDE = [];
 // 위저드 비전 학파(WIZARD_SCHOOL_DB) = DataManager 단일소스(data/derived/wizard_schools.json). cs_pf2e_class.loadWizardSchools()가 런타임 채움.
 //   {slug:{name,tradition,curriculum:{rank:[{spell}]},school_spell:{initial,advanced}}} — 교육과정 풀·학파 주문(초/상급).
 var WIZARD_SCHOOL_DB = {};
-// 「학파 항목 읽는 법」 정본 용어 설명(전 학파 공통, wizard_schools.json guide) — [{term,def},...].
-var WIZARD_SCHOOL_GUIDE = [];
-// 바드 뮤즈 「항목 읽는 법」 가이드 = data/derived/bard_muses.json → cs_pf2e_class.loadBardMuses()가 채움.
-var BARD_MUSE_GUIDE = [];
-// 마녀 후원자 「항목 읽는 법」 가이드 = data/derived/witch_patrons.json → cs_pf2e_class.loadWitchPatrons()가 채움.
-var WITCH_PATRON_GUIDE = [];
-// 드루이드 교단 「항목 읽는 법」 가이드 = data/derived/druid_orders.json → cs_pf2e_class.loadDruidOrders()가 채움.
-var DRUID_ORDER_GUIDE = [];
-// 레인저 사냥 방식 「항목 읽는 법」 가이드 = data/derived/ranger_edges.json → cs_pf2e_class.loadRangerEdges()가 채움.
-var RANGER_EDGE_GUIDE = [];
-// 로그 수법 「항목 읽는 법」 가이드 = data/derived/rogue_rackets.json → cs_pf2e_class.loadRogueRackets()가 채움.
-var ROGUE_RACKET_GUIDE = [];
-// 챔피언 원인 「항목 읽는 법」 가이드 = data/derived/champion_causes.json → cs_pf2e_class.loadChampionCauses()가 채움.
-var CHAMPION_CAUSE_GUIDE = [];
-// 바바리안 본능 「항목 읽는 법」 가이드 = data/derived/barbarian_instincts.json → cs_pf2e_class.loadBarbarianInstincts()가 채움.
-var BARBARIAN_INSTINCT_GUIDE = [];
-// 수사관 방법론 「항목 읽는 법」 가이드 = data/derived/investigator_methodologies.json → cs_pf2e_class.loadInvestigatorMethodologies()가 채움.
-var INVESTIGATOR_METHODOLOGY_GUIDE = [];
-// 스워시버클러 스타일 「항목 읽는 법」 가이드 = data/derived/swashbuckler_styles.json → cs_pf2e_class.loadSwashbucklerStyles()가 채움.
-var SWASHBUCKLER_STYLE_GUIDE = [];
-// 연금술사 연구 분야 「항목 읽는 법」 가이드 = data/derived/alchemist_research_fields.json → cs_pf2e_class.loadAlchemistResearchFields()가 채움.
-var ALCHEMIST_RESEARCH_FIELD_GUIDE = [];
-// 파이터/몽크 「클래스 핵심 특징」 가이드(서브클래스 없는 클래스) = data/derived/{fighter,monk}_features.json → cs_pf2e_class.load{Fighter,Monk}Features()가 채움.
-var FIGHTER_GUIDE = [];
-var MONK_GUIDE = [];
 
 // ═══════════════════════════════════════════════
 //  WITCH PATRON → SPELL TRADITION MAPPING

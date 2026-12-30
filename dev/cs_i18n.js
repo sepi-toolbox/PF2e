@@ -107,7 +107,6 @@
     _syncToggle();
   }
   function getLang() { return _on ? 'en' : 'ko'; }
-  function retranslate() { if (_on) _process(document.body); }   // 외부 강제 재번역 훅
 
   // ── 좌하단 토글 버튼 자동 주입 ──
   function _syncToggle() {
@@ -169,7 +168,7 @@
     _syncToggle();
   }
 
-  const API = { init, setLang, getLang, setEnabled, retranslate, injectToggle: _injectToggle };
+  const API = { init, setLang, getLang, setEnabled, injectToggle: _injectToggle };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.I18n = API;
 

@@ -8,7 +8,7 @@ const files = [];
 for (const d of ['data/overlay', 'data/creatures', 'data/derived', 'data/override']) {
   for (const f of fs.readdirSync(path.join(DEV, d))) if (f.endsWith('.json')) files.push(path.join(DEV, d, f));
 }
-for (const f of ['cs_data.js', 'class_features_db.js', 'equipment_db.js']) files.push(path.join(DEV, f));
+for (const f of ['cs_data.js', 'class_features_db.js']) files.push(path.join(DEV, f));
 
 const MASKS = [/어깨로 체크/g, /체크 표시/g, /체크박스/g, /체크리스트/g, /체크무늬/g];
 const COND = { '조이기': '붙잡힘', '억제': '포박', '멍청함': '멍함', '넘어뜨려짐': '넘어짐' };

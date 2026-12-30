@@ -184,7 +184,6 @@ function renderArmorCard() {
   const profMap = {0:['U',''],2:['T','trained'],4:['E','expert'],6:['M','master'],8:['L','legendary']};
   const [profLetter,profCls] = profMap[profVal]||['U',''];
 
-  const runeNames = ['','강화 +1','강화 +2','강화 +3'];
   const resNames = ['','탄력 (회피 +1)','탄력 (중급, +2)','탄력 (상급, +3)'];
 
   const worn = !!name;
@@ -218,19 +217,6 @@ function renderArmorCard() {
       ${worn ? `<button class="weapon-btn mobile-only" onclick="${_aInfo}">정보</button>` : ''}
       ${worn ? `<button class="weapon-btn" onclick="toggleArmorStow()">${stowed ? '장착' : '보관'}</button>` : ''}
     </div>`;
-}
-
-function clearArmor() {
-  document.getElementById('armor-name').value = '';
-  document.getElementById('armor-ac').value = 0;
-  document.getElementById('armor-dex').value = '-';
-  document.getElementById('armor-category').value = 'unarmored';
-  state.armorPotency = 0;
-  state.armorResilient = 0;
-  state.armorStowed = false;
-  renderArmorCard();
-  recalcAC();
-  save();
 }
 
 function toggleArmorStow() {
@@ -345,19 +331,6 @@ function renderAboutDeity() {
   el.dataset.k = key;
   el.innerHTML = _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
     "openDeityPicker()", state.deity ? "clearDeity()" : null, rarClass('deity', d));
-}
-
-function clearShield() {
-  document.getElementById('shield-name').value = '';
-  document.getElementById('shield-ac').value = 0;
-  document.getElementById('shield-hard').value = 0;
-  document.getElementById('shield-hp').value = 0;
-  const hpCur = document.getElementById('shield-hp-cur');
-  if (hpCur) hpCur.value = 0;
-  state.shieldStowed = false;
-  renderShieldCard();
-  updateShieldGauge();
-  save();
 }
 
 function toggleShieldStow() {
@@ -487,7 +460,6 @@ function _renderArmorOpt() {
   body.classList.remove('detail-open');
   const name = document.getElementById('armor-name')?.value || '';
   const worn = !!name;
-  const displayName = worn ? name : '비무장';
   if (titleEl) titleEl.textContent = '갑옷 옵션';
   const p = _armorOptAcParts();
   const matLabel = _matKo(state.armorMaterial) || '재질 없음';
@@ -620,14 +592,6 @@ function _aoptRemovePick() {
   state.armorMaterial = null;
   _aoptApply();
   _aoptGo('main');
-}
-
-function _removeWornArmor() {
-  const idx = _wornArmorEquipIdx();
-  if (idx >= 0) removeEquip(idx);
-  if (typeof _unwearArmor === 'function') _unwearArmor();
-  if (typeof recalcAll === 'function') recalcAll();
-  save();
 }
 
 function removeShield() {
@@ -825,37 +789,12 @@ function calcWeaponDamage(w) {
   return { str, abilMod };
 }
 
-// ── Popup helpers ──
-let activeRunePopup = null;
-function closeRunePopup() {
-  const p = document.getElementById('rune-popup-active');
-  if (p) p.remove();
-  activeRunePopup = null;
-}
-function closeRunePopupOutside(e) {
-  if (activeRunePopup && !activeRunePopup.contains(e.target)) {
-    closeRunePopup();
-  }
-}
 
 // ── Stow toggle ──
-function toggleWeaponStow(idx) {
-  const w = state.weapons[idx];
-  if (!w) return;
-  w._stowed = !w._stowed;
-  if (w._stowed) { w._dropped = false; w._twoHand = false; }
-  renderWeapons();
-  save();
-}
 
 // ═══════════════════════════════════════════════
 //  WEAPON ACTIONS (들기/넣기/떨구기/줍기/그립)
 // ═══════════════════════════════════════════════
-
-function _hasTwoHandTrait(w) {
-  const traits = getWeaponTraits(w);
-  return traits.some(t => t.includes('양손') || t.toLowerCase().includes('two-hand'));
-}
 
 // 무기탭 → 장비탭 동기화 헬퍼
 function _syncEquipHoldMode(w, mode) {
@@ -1084,7 +1023,6 @@ function _renderNaturalStrikes(list) {
   arr.forEach(st => {
     const w = _naturalStrikeObj(st.slug);
     const dmg = calcWeaponDamage(w).str || '—';
-    const [tl, tn, tc] = TEML[st.rank || 0] || TEML[0];
     const src = st.fromRule ? (S.items.find(i => i.slug === st.fromRule) || {}).name : '';
     const traitHtml = (st.traits || []).map(t => traitTag(t)).join(' ');
     const card = document.createElement('div'); card.className = 'weapon-card weapon-nat'; card.dataset.strike = st.slug;
@@ -1456,8 +1394,6 @@ function renderEquip() {
 
 function _renderEquipRow(list, e, i, hasContainers) {
   const row = document.createElement('div');
-  const eqType = e._type === 'weapon' ? 'weapon' : (e._type === 'armor' ? 'armor' : (e._type === 'shield' ? 'shield' : 'gear'));
-  const eqEscName = (e.name||'').replace(/'/g,"\\'");
   const bulkDisplay = e.bulk === 'L' ? 'L' : (e.bulk || '\u2014');
 
   // 기본값 = 'carried'(휴대). 이전엔 'stowed'라 새로 추가/구버전 저장 장비가 전부 흐림(딤)으로 떴다.
@@ -1498,26 +1434,6 @@ function _renderEquipRow(list, e, i, hasContainers) {
   list.appendChild(row);
 
   row.insertAdjacentHTML('beforeend', GearUses.below(e, 'e' + i));
-}
-
-function toggleBroken(i) {
-  const item = state.equip[i];
-  item._broken = !item._broken;
-  // 장착된 무기 파손 상태 동기화
-  if (item._equipped && item._type === 'weapon') {
-    const wIdx = state.weapons.findIndex(w => w._fromEquip === i);
-    if (wIdx >= 0) state.weapons[wIdx]._broken = item._broken;
-    renderWeapons();
-  }
-  // 장착된 갑옷/방패 파손 → AC 재계산
-  if (item._equipped && (item._type === 'armor' || item._type === 'shield')) {
-    renderArmorCard();
-    renderShieldCard();
-    recalcAC();
-  }
-  renderEquip();
-  renderWeapons();
-  save();
 }
 
 function moveToContainer(itemIdx, ci) {
@@ -1885,14 +1801,6 @@ function createContainer(name) {
   closeModal();
 }
 
-function addContainerItem(ci) {
-  const name = prompt('아이템 이름:');
-  if (!name) return;
-  state.containers[ci].items.push({name, qty:1, bulk:0});
-  renderContainers();
-  save();
-}
-
 function changeContainerQty(ci, ii, delta) {
   const item = state.containers[ci].items[ii];
   if (!item) return;
@@ -1989,26 +1897,6 @@ function recordFormula(name) {
   renderFormulas();
   save();
   closeModal();
-}
-
-function addFormulaManual() {
-  const name = prompt('제조법 이름 (아이템 이름):');
-  if (!name) return;
-  if (!state.formulas) state.formulas = [];
-  if (!state.formulas.some(f => f.name === name)) {
-    state.formulas.push({name, level:1});
-    renderFormulas();
-    save();
-  }
-}
-
-function addFormulaByName(name, level) {
-  if (!state.formulas) state.formulas = [];
-  if (!state.formulas.some(f => f.name === name)) {
-    state.formulas.push({name, level: level||1});
-    renderFormulas();
-    save();
-  }
 }
 
 function removeFormula(i) {
@@ -2182,25 +2070,7 @@ function renderFormulas() {
   });
 }
 
-function addSpell(rank) {
-  const name = prompt(`${rank===0?'캔트립':'주문'} 이름:`);
-  if (!name) return;
-  const target = rank===0 ? state.spells.cantrip : state.spells.known;
-  target.push({name, rank});
-  renderSpells();
-  save();
-}
-
-function addFocusSpell() {
-  const name = prompt('집중 주문 이름:');
-  if (!name) return;
-  state.spells.focus.push({name});
-  renderSpells();
-  save();
-}
-
 // ── Spell slot pending for modal pick ──
-let _spellSlotPending = null;
 
 function getActionIcons(actions) {
   if (!actions) return '';
@@ -2408,33 +2278,12 @@ function _xcastData(name) {
   if (!Array.isArray(d.cantrips)) d.cantrips = []; if (!d.slots || typeof d.slots !== 'object') d.slots = {}; if (!d.used || typeof d.used !== 'object') d.used = {};
   return d;
 }
-function _xcastEntry(name) { const S = (typeof _core === 'function') ? _core() : null; return S ? (S.casting.find(c => c.source === 'archetype' && c.name === name) || null) : null; }
-function xcastPick(name, rank, idx) {
-  const c = _xcastEntry(name); if (!c) return;
-  if (!c.tradition) { alert('이 헌신의 주문 전통이 아직 정해지지 않았습니다. 성장 빌더에서 먼저 선택하세요.'); return; }
-  _spellSlotPending = { type: rank === 0 ? 'cantrip' : 'known', rank, slotIndex: idx, xcast: name, tradition: c.tradition };
-  openModal('spell', rank === 0 ? 'cantrip' : 'known');
-}
-function xcastSet(name, rank, idx, sp) {
-  const d = _xcastData(name), rec = { id: sp.id || null, name: sp.name_ko || sp.name };
-  if (rank === 0) d.cantrips[idx] = rec; else { (d.slots[rank] = d.slots[rank] || [])[idx] = rec; if (d.used[rank]) delete d.used[rank][idx]; }
-  renderSpells(); save();
-}
-function xcastClear(name, rank, idx) {
-  const d = _xcastData(name);
-  if (rank === 0) d.cantrips[idx] = null; else { if (d.slots[rank]) d.slots[rank][idx] = null; if (d.used[rank]) delete d.used[rank][idx]; }
-  renderSpells(); save();
-}
 function xcastToggle(name, rank, idx) {
   const d = _xcastData(name); const u = d.used[rank] || (d.used[rank] = {});
   if (u[idx]) delete u[idx]; else u[idx] = true;
   renderSpells(); save();
 }
 function xcastRestAll() { const all = state.extraCasters || {}; for (const k in all) if (all[k]) all[k].used = {}; }
-function pickSpellForSlot(type, rank, slotIndex) {
-  _spellSlotPending = {type, rank, slotIndex};
-  openModal('spell', type === 'cantrip' ? 'cantrip' : 'known');
-}
 
 function renderSpells() {
   const back = _scrollMark();
@@ -2492,47 +2341,6 @@ function renderSpells() {
   back();
 }
 
-function toggleSpellCast(rank, slotIdx) {
-  state.spellSlotsUsed = state.spellSlotsUsed || {};
-  state.spellSlotsUsed[rank] = state.spellSlotsUsed[rank] || {};
-  state.spellSlotsUsed[rank][slotIdx] = !state.spellSlotsUsed[rank][slotIdx];
-  renderSpells();
-  save();
-}
-
-// Star-rating style for spell slot fires
-function getSpellSlotUsedCount(rank, max) {
-  if (!state.spellSlotsUsed?.[rank]) return 0;
-  let count = 0;
-  for (let i = 0; i < max; i++) { if (state.spellSlotsUsed[rank][i]) count++; else break; }
-  return count;
-}
-function toggleSpellSlotStar(rank, idx, total) {
-  state.spellSlotsUsed = state.spellSlotsUsed || {};
-  state.spellSlotsUsed[rank] = state.spellSlotsUsed[rank] || {};
-  const curUsed = getSpellSlotUsedCount(rank, 20);
-  const remaining = total - curUsed;
-  let newUsed;
-  if (idx < remaining) { newUsed = total - idx; }       // click bright: use down to here
-  else { newUsed = total - idx - 1; }                    // click dim: restore up to here
-  newUsed = Math.max(0, Math.min(newUsed, total));
-  // Set progressive flags
-  for (let i = 0; i < 20; i++) state.spellSlotsUsed[rank][i] = i < newUsed;
-  renderSpells();
-  save();
-}
-
-function removeSpellFromSlot(type, index) {
-  if (type === 'cantrip') {
-    state.spells.cantrip.splice(index, 1);
-  }
-  renderSpells();
-  save();
-}
-
-function renderSpellSlotChecks(parentEl, rank) {
-  renderSpells();
-}
 
 function togglePreparedCast(rank, slotIdx) {
   state.spellSlotsUsed = state.spellSlotsUsed || {};
@@ -2545,31 +2353,6 @@ function togglePreparedCast(rank, slotIdx) {
 function removeSpell(type, i) {
   state.spells[type].splice(i,1);
   renderSpells();
-  save();
-}
-
-function addFeat(type) {
-  const name = prompt('재주/능력 이름:');
-  if (!name) return;
-  // DB에서 영문명 매칭
-  let fullName = name;
-  let _fd = null;
-  if (!name.includes('(')) {
-    _fd = getFeat(name.trim());
-    if (_fd?.name_en) fullName = `${_fd.name_ko} (${_fd.name_en})`;
-  } else {
-    _fd = getFeat(name) || getFeat(name.split(' (')[0].trim());
-  }
-  state.feats[type].push({id: _fd?.id || null, name: fullName, level:getLevel()});
-  // 선택이 필요한 재주면 선택 모달 열기
-  if (typeof checkFeatChoice === 'function' && checkFeatChoice(fullName, type, state.feats[type].length - 1)) {
-    recalcAll();
-    renderFeats();
-    save();
-    return;
-  }
-  recalcAll();
-  renderFeats();
   save();
 }
 
@@ -2644,7 +2427,6 @@ function renderFeats() {
       const div = document.createElement('div');
       div.className = 'feat-entry';
       div.style.cursor = 'pointer';
-      const srcLabel = isAuto ? `Lv ${f.level||1} — 클래스 특성` : `Lv ${f.level||1}`;
       // DB에서 설명 가져오기 — slug 기반(featSlug). 이름 lookup 폐지.
       let featData = getFeat(featSlug(f));
       // 클래스 특성 desc 보충 = CLASS_FEATURE_NAMES / 서브클래스 features[] 중 같은 slug 항목(이름 아님).
@@ -2814,264 +2596,9 @@ function cascadeRemoveFeats() {
   }
 }
 
-function removeFeat(t, i) {
-  const feat = state.feats[t][i];
-  const featName = feat?.name?.split(' (')[0].trim() || '';
-  // 재주로 얻은 선천 주문 + 집중 주문 제거 (출처 slug 기준 공용 정본)
-  if (feat?.name) removeSpellsBySource(feat);
-  // 재주로 부여된 무기 제거 (grant_weapon) — slug 기준(이름 편집 무관, applyFeatEffects 정리와 일치)
-  if (feat) {
-    const _fslug = featSlug(feat);
-    if (_fslug) state.weapons = state.weapons.filter(w => featSlug(w._fromFeat) !== _fslug);
-  }
-
-  // 부여 효과(지식·기술숙련·숙련도 등) 정리는 출처 기반 — splice 후 recalcAll이 이 재주를 수집/재적용하지
-  //   않으므로 자동으로 사라진다(applyFeatEffects의 clear+rebuild가 prevRank로 복원, assignLoreSlots가 재배정).
-  //   ⚠ 이름·값 기반 수동 정리(if 숙련===2 then 0) 금지: base나 다른 출처의 동일 부여를 오삭제한다.
-  state.feats[t].splice(i,1);
-  cascadeRemoveFeats();
-  recalcAll(); renderFeats(); save();
-}
-
 // ═══════════════════════════════════════════════
 //  LEARN SPELLS — 주문 배우기 (주문 탭에서 직접)
 // ═══════════════════════════════════════════════
-
-function _hasUnlearnedSpells() {
-  if (!state.selectedClass?.casting) return false;
-  const lv = getLevel();
-  const cid = state.selectedClass.id;
-  const spellData = (typeof CLASS_SPELL_TABLE !== 'undefined' && CLASS_SPELL_TABLE[cid]) ? CLASS_SPELL_TABLE[cid][Math.min(lv,20)] : null;
-  if (!spellData) return false;
-
-  if (state.selectedClass.casting === 'spontaneous') {
-    // 캔트립 체크
-    const cantripMax = (spellData.cantrips || 5) + (state._fb?.cantrip_bonus || 0);
-    const cantripCount = (state.spells.cantrip || []).filter(s => s).length;
-    if (cantripCount < cantripMax) return true;
-    // 각 랭크 주문
-    const slots = spellData.slots || [];
-    for (let r = 1; r <= 10; r++) {
-      const max = slots[r-1] || 0;
-      if (max <= 0) continue;
-      const known = (state.spells.known || []).filter(s => s.rank === r && !s._auto).length;
-      if (known < max) return true;
-    }
-  } else if (state.selectedClass.casting === 'prepared') {
-    // 주문서 캐스터 (wizard/witch): familiarSpells 체크
-    if (typeof FAMILIAR_INIT !== 'undefined' && FAMILIAR_INIT[cid]) {
-      const init = FAMILIAR_INIT[cid];
-      // 캔트립
-      const cantripMax = init.cantrip || 5;
-      const cantripCount = (state.familiarSpells?.cantrip || []).length;
-      if (cantripCount < cantripMax) return true;
-      // 1랭크 초기 주문
-      const rank1Max = init.rank1 || 5;
-      const rank1Count = (state.familiarSpells?.[1] || []).length;
-      if (rank1Count < rank1Max) return true;
-    }
-  }
-  return false;
-}
-
-var _learnSpellRank = 0; // 현재 선택된 배우기 탭 (0=캔트립)
-
-function openLearnSpellsPanel() {
-  if (!state.selectedClass?.casting) return;
-  const cid = state.selectedClass.id;
-  const lv = getLevel();
-
-  // 랭크별 슬롯 정보 계산
-  const ranks = _calcLearnableRanks(cid, lv);
-  if (!ranks) return;
-
-  // 첫 번째 미완료 랭크 찾기
-  _learnSpellRank = 0;
-  for (const r of ranks) {
-    if (r.current < r.max) { _learnSpellRank = r.rank; break; }
-  }
-
-  _learnSpellRanks = ranks;
-  _renderLearnSpellsModal();
-}
-
-function _calcLearnableRanks(cid, lv) {
-  const ranks = [];
-  const casting = state.selectedClass?.casting;
-
-  if (casting === 'spontaneous') {
-    const spellData = (typeof CLASS_SPELL_TABLE !== 'undefined' && CLASS_SPELL_TABLE[cid])
-      ? CLASS_SPELL_TABLE[cid][Math.min(lv,20)] : null;
-    if (!spellData) return null;
-    // 캔트립
-    const cantripMax = (spellData.cantrips || 5) + (state._fb?.cantrip_bonus || 0);
-    const cantripCount = (state.spells.cantrip || []).filter(s => s).length;
-    ranks.push({rank:0, label:'캔트립', max:cantripMax, current:cantripCount});
-    // 랭크별
-    const slots = spellData.slots || [];
-    for (let r = 1; r <= 10; r++) {
-      const max = slots[r-1] || 0;
-      if (max <= 0) continue;
-      const known = (state.spells.known || []).filter(s => s.rank === r && !s._auto).length;
-      ranks.push({rank:r, label:`${r}랭크`, max, current:known});
-    }
-  } else if (casting === 'prepared' && typeof FAMILIAR_INIT !== 'undefined' && FAMILIAR_INIT[cid]) {
-    // 주문서 캐스터 (위저드/위치)
-    const init = FAMILIAR_INIT[cid];
-    const maxRank = Math.min(10, Math.ceil(lv / 2));
-    // 캔트립
-    const cantripMax = init.cantrip || 10;
-    const cantripCount = (state.familiarSpells?.cantrip || []).length;
-    ranks.push({rank:0, label:'캔트립', max:cantripMax, current:cantripCount});
-    // 1랭크 초기
-    const rank1Max = init.rank1 || 5;
-    const rank1Count = (state.familiarSpells?.[1] || []).length;
-    ranks.push({rank:1, label:'1랭크', max:rank1Max, current:rank1Count});
-    // 2랭크 이상: 레벨업마다 2개씩 (간소화 — 최대 랭크까지 표시)
-    for (let r = 2; r <= maxRank; r++) {
-      const count = (state.familiarSpells?.[r] || []).length;
-      ranks.push({rank:r, label:`${r}랭크`, max:count + 99, current:count}); // 주문서는 제한 없음
-    }
-  }
-  return ranks.length > 0 ? ranks : null;
-}
-
-var _learnSpellRanks = [];
-
-// 주문 배우기 모달 진행도 탭 바 HTML — 랭크별 current/max·경고색. 공용 정본(구: 렌더/갱신 2곳 동일 복붙).
-function _learnSpellTabBarHtml() {
-  let tabHtml = '';
-  _learnSpellRanks.forEach(r => {
-    const active = _learnSpellRank === r.rank ? 'active' : '';
-    const isFull = r.current >= r.max;
-    const warn = (!isFull && r.max < 99) ? ' style="color:#f44336;"' : '';
-    const countStr = r.max >= 99 ? `${r.current}` : `${r.current}/${r.max}`;
-    tabHtml += `<span class="spell-subtab ${active}" onclick="_learnSpellRank=${r.rank};_refreshLearnSpellsList()">${r.label} <b${warn}>${countStr}</b></span>`;
-  });
-  return `<div style="display:flex;flex-wrap:wrap;gap:2px;padding:4px 0;">${tabHtml}</div>`;
-}
-
-function _renderLearnSpellsModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  document.getElementById('modal-title').textContent = '주문 배우기';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
-  const fbar = document.getElementById('modal-filterbar');
-  const footer = document.querySelector('#modal-overlay .modal-footer');
-  if (footer) footer.style.display = 'none';
-
-  // ── 진행도 탭 바 생성 (공용 _learnSpellTabBarHtml) ──
-  if (fbar) fbar.innerHTML = _learnSpellTabBarHtml();
-
-  // 인라인 아코디언 방식 — 우측 상세 패널 숨기고 목록을 전체폭으로 (closeModal이 초기화)
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-
-  _refreshLearnSpellsList();
-  modalType = 'learn-spells';
-}
-
-function _refreshLearnSpellsList() {
-  // 탭 active 상태 갱신
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) {
-    fbar.querySelectorAll('.spell-subtab').forEach(tab => {
-      const match = tab.textContent.match(/^(\d)랭크/) || tab.textContent.match(/^캔트립/);
-      if (!match) return;
-      const rank = tab.textContent.startsWith('캔트립') ? 0 : parseInt(match[1]);
-      tab.classList.toggle('active', rank === _learnSpellRank);
-    });
-  }
-
-  // 주문 목록 필터링
-  const r = _learnSpellRank;
-  const q = (document.getElementById('modal-search')?.value || '').toLowerCase();
-  let classTrad = state.selectedClass?.tradition || '';
-  if (classTrad === 'any' && state.selectedSubclass) {
-    classTrad = (typeof _subclassTradition === 'function' ? _subclassTradition() : state.selectedSubclass.tradition) || classTrad;
-  }
-
-  const _deitySet = (typeof deitySpellSlugSet === 'function') ? deitySpellSlugSet() : new Set();  // 신격 주문=전통 무관 편입
-  const filtered = (typeof _allSpells === 'function' ? _allSpells() : []).filter(sp => {
-    if (classTrad && classTrad !== 'any' && sp.traditions && !sp.traditions.includes(classTrad) && !_deitySet.has(sp.id)) return false;
-    if (r === 0) { if (!sp.is_cantrip) return false; }
-    else { if (sp.is_cantrip || sp.is_focus) return false; if (sp.rank !== r) return false; }
-    if (sp.is_focus) return false;
-    if (q && !sp.name_ko.includes(q) && !sp.name_en.toLowerCase().includes(q)) return false;
-    return true;
-  });
-
-  // 이미 배운 주문 표시 (slug 기준 — 번역명 무관)
-  const _sSlug = (typeof spellSlug === 'function') ? spellSlug : (x => (x && x.name) || x);
-  const learnedNames = new Set();
-  const isSpellbook = state.selectedClass?.casting === 'prepared';
-  if (isSpellbook) {
-    // 주문서 캐스터: familiarSpells에서 확인
-    if (r === 0) { (state.familiarSpells?.cantrip || []).forEach(n => { if (n) learnedNames.add(_sSlug(n)); }); }
-    else { (state.familiarSpells?.[r] || []).forEach(n => { if (n) learnedNames.add(_sSlug(n)); }); }
-  } else {
-    if (r === 0) { (state.spells.cantrip || []).forEach(s => { if (s?.name || s?.id) learnedNames.add(_sSlug(s)); }); }
-    else { (state.spells.known || []).filter(s => s.rank === r).forEach(s => { if (s?.name || s?.id) learnedNames.add(_sSlug(s)); }); }
-  }
-
-  const container = document.getElementById('modal-options');
-  if (!container) return;
-  container.innerHTML = '';
-  if (!filtered.length) {
-    container.innerHTML = '<div style="padding:24px 16px;text-align:center;color:var(--text2);font-size:13px;">해당 조건에 맞는 주문이 없습니다.</div>';
-    return;
-  }
-  filtered.forEach(sp => {
-    const isLearned = learnedNames.has(_sSlug(sp));
-    const row = document.createElement('div');
-    row.className = 'opt-row' + (isLearned ? ' selected' : '');
-    const actions = (typeof getActionIcons === 'function') ? getActionIcons(sp.actions) : '';
-    const ic = (typeof iconImg === 'function') ? iconImg('spell', sp) : '';
-    row.innerHTML = `
-      <span class="opt-row-name" style="flex:1;display:inline-flex;align-items:center;min-width:0;">${ic}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${sp.name_ko} <span style="color:var(--text2);font-size:11px;">${sp.name_en}</span></span></span>
-      ${actions ? `<span style="font-size:11px;color:var(--accent);margin-right:6px;">${actions}</span>` : ''}
-      <button class="ls-learn-btn${isLearned ? ' learned' : ''}">${isLearned ? '취소' : '배우기'}</button>
-      <span class="ls-chevron">▾</span>`;
-    // 습득/취소 — 행 펼침과 분리 (정보만 보고 싶을 때 습득되지 않도록)
-    const btn = row.querySelector('.ls-learn-btn');
-    if (btn) btn.onclick = (e) => {
-      e.stopPropagation();
-      if (isLearned) _unlearnSpellFromModal(sp, r);
-      else _learnSpellFromModal(sp, r);
-    };
-    // 행 클릭 → 인라인 아코디언 펼침/접힘 (재주 탭과 동일)
-    row.onclick = () => _toggleLearnSpellRow(row, sp);
-    container.appendChild(row);
-  });
-
-}
-
-// 주문 한 항목 아코디언 토글 (재주 탭 패턴 — 인라인 상세, 데스크톱/모바일 공통)
-function _toggleLearnSpellRow(row, sp) {
-  const existing = row.nextElementSibling;
-  if (existing && existing.classList.contains('opt-row-detail') && existing.classList.contains('open')) {
-    existing.classList.remove('open');
-    row.classList.remove('expanded');
-    return;
-  }
-  const container = document.getElementById('modal-options');
-  if (container) {
-    container.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-    container.querySelectorAll('.opt-row.expanded').forEach(rr => rr.classList.remove('expanded'));
-  }
-  row.classList.add('expanded');
-  let dd = row.nextElementSibling;
-  if (!dd || !dd.classList.contains('opt-row-detail')) {
-    dd = document.createElement('div');
-    dd.className = 'opt-row-detail';
-    row.after(dd);
-  }
-  dd.innerHTML = _learnSpellDetailHtml(sp);
-  dd.classList.add('open');
-}
 
 // 주문 상세 HTML (showItemDetail의 주문 분기와 동일 포맷 — 메타 + 본문 + 주사위 버튼 + 출처)
 //   memorize·상세 팝업·인라인 아코디언 3곳 공용 → 여기 한 곳만 고치면 전 표면 반영.
@@ -3165,102 +2692,6 @@ function toggleGearInline(mainEl, eqType, name, ref) {
   card.insertAdjacentElement('afterend', detail);
 }
 
-// 행동 카드 클릭 시 팝업 대신 인라인 아코디언으로 전체 설명 펼침/접힘 (주문·장비와 동일 언어, v0.44 FVTT 이행)
-function toggleActionInline(cardEl) {
-  const detail = cardEl.nextElementSibling;
-  if (!detail || !detail.classList || !detail.classList.contains('action-inline-detail')) return;
-  const isOpen = detail.classList.contains('open');
-  // 한 번에 하나 (탭 전체)
-  document.querySelectorAll('.action-inline-detail.open').forEach(d => {
-    d.classList.remove('open');
-    if (d.previousElementSibling) d.previousElementSibling.classList.remove('action-card-open');
-  });
-  if (!isOpen) { detail.classList.add('open'); cardEl.classList.add('action-card-open'); }
-}
-
-function _learnSpellFromModal(sp, rank) {
-  const isSpellbook = state.selectedClass?.casting === 'prepared';
-
-  if (isSpellbook) {
-    // 주문서 캐스터: familiarSpells에 추가
-    if (!state.familiarSpells) state.familiarSpells = {};
-    const key = rank === 0 ? 'cantrip' : rank;
-    if (!state.familiarSpells[key]) state.familiarSpells[key] = [];
-    // (familiarSpells는 아직 name 기반 저장 — growth 파생과 정합 유지. slug 전환은 growth 서브시스템 동시 이관 필요=후속)
-    const _sameSp = (a, b) => (typeof spellSame === 'function') ? spellSame(a, b) : (a?.name || a) === (b?.name || b);
-    if (!state.familiarSpells[key].some(x => _sameSp(x, sp))) {
-      state.familiarSpells[key].push(sp.name_ko);
-    }
-  } else {
-    // 즉흥형: spells에 추가 (id=slug 저장, name=표시캐시)
-    if (rank === 0) {
-      const cantripSlots = state.cantripSlots || 5;
-      const cantrips = state.spells.cantrip || [];
-      let idx = cantrips.findIndex(s => !s);
-      if (idx < 0 && cantrips.length < cantripSlots) idx = cantrips.length;
-      if (idx < 0) return;
-      state.spells.cantrip[idx] = {id: sp.id, name: sp.name_ko, rank: 0};
-    } else {
-      if (!state.spells.known) state.spells.known = [];
-      state.spells.known.push({id: sp.id, name: sp.name_ko, rank: rank});
-    }
-  }
-
-  renderSpells();
-  save();
-  _refreshLearnSpellsUI();
-}
-
-function _unlearnSpellFromModal(sp, rank) {
-  const isSpellbook = state.selectedClass?.casting === 'prepared';
-
-  const _same = (a, b) => (typeof spellSame === 'function') ? spellSame(a, b) : (a?.name || a) === (b?.name || b);
-  if (isSpellbook) {
-    const key = rank === 0 ? 'cantrip' : rank;
-    if (state.familiarSpells?.[key]) {
-      const idx = state.familiarSpells[key].findIndex(x => _same(x, sp));
-      if (idx >= 0) state.familiarSpells[key].splice(idx, 1);
-    }
-  } else {
-    if (rank === 0) {
-      const idx = (state.spells.cantrip || []).findIndex(s => s && _same(s, sp) && !s._auto);
-      if (idx >= 0) state.spells.cantrip.splice(idx, 1);
-    } else {
-      const idx = (state.spells.known || []).findIndex(s => s && _same(s, sp) && s.rank === rank && !s._auto);
-      if (idx >= 0) state.spells.known.splice(idx, 1);
-    }
-  }
-
-  renderSpells();
-  save();
-  _refreshLearnSpellsUI();
-}
-
-function _refreshLearnSpellsUI() {
-  const cid = state.selectedClass?.id;
-  const lv = getLevel();
-  _learnSpellRanks = _calcLearnableRanks(cid, lv) || [];
-  // 탭 바 진행도 갱신
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = _learnSpellTabBarHtml();   // 공용 정본
-  // 목록 갱신
-  _refreshLearnSpellsList();
-}
-
-function updateSlotChecks(rank) {
-  const max = parseInt(document.getElementById(`slots-max-${rank}`)?.value||0);
-  const td = document.getElementById(`slot-checks-${rank}`);
-  if (!td) return;
-  td.innerHTML = '';
-  for (let i=0; i<max; i++) {
-    const cb = document.createElement('input');
-    cb.type = 'checkbox';
-    cb.className = 'slot-check';
-    cb.onchange = () => save();
-    td.appendChild(cb);
-  }
-}
-
 // ═══════════════════════════════════════════════
 //  EQUIPMENT BROWSE MODAL
 // ═══════════════════════════════════════════════
@@ -3307,14 +2738,12 @@ function openEquipBrowse(combatType = null, spare = false) {
   </div>
   <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
 
-  if (typeof _hideCustomEquipForm === 'function') _hideCustomEquipForm();
   DesktopGear.open(combatType);
 }
 
 // ── FVTT 장비 카탈로그 로드 게이트 (P3) ──
 let _equipDataReady = false;
 let _equipDataPromise = null;
-function _equipUseFvtt() { return typeof PF2eEquip !== 'undefined' && typeof PF2eData !== 'undefined' && _equipDataReady; }
 function _ensureEquipData() {
   if (_equipDataReady) return Promise.resolve(true);
   if (_equipDataPromise) return _equipDataPromise;
@@ -3636,17 +3065,6 @@ function equipBrowseBuy() {
 let _customEquipType = 'gear'; // 현재 선택된 커스텀 타입
 let _customTraits = []; // 커스텀 장비 선택된 특성 목록
 
-function _hideCustomEquipForm() {
-  const container = document.getElementById('custom-equip-form');
-  if (container) container.style.display = 'none';
-  const body = document.getElementById('modal-body');
-  if (!body) return;
-  const list = body.querySelector('#modal-overlay .modal-list');
-  const detail = body.querySelector('.modal-detail');
-  if (list) list.style.display = '';
-  if (detail) detail.style.display = '';
-}
-
 // 카테고리별 커스텀 아이템 생성 — 별도 오버레이 모달
 let _customInvCat = null;
 
@@ -3720,81 +3138,6 @@ function openCustomCreateModal(createType, catId, equipMode = null) {
 
 function closeCustomCreateModal() {
   document.getElementById('custom-create-overlay')?.remove();
-}
-
-function _renderCustomEquipForm() {
-  if (!_customEquipType) _customEquipType = 'gear';
-  const body = document.getElementById('modal-body');
-  if (!body) return;
-
-  // modal-list, modal-detail 숨기기
-  const list = body.querySelector('#modal-overlay .modal-list');
-  const detail = body.querySelector('.modal-detail');
-  if (list) list.style.display = 'none';
-  if (detail) detail.style.display = 'none';
-
-  // 커스텀 폼 컨테이너 생성 (이미 있으면 재사용)
-  let container = document.getElementById('custom-equip-form');
-  if (!container) {
-    container = document.createElement('div');
-    container.id = 'custom-equip-form';
-    container.style.cssText = 'flex:1;overflow-y:auto;';
-    body.appendChild(container);
-  }
-  container.style.display = '';
-
-  const s = 'width:100%;padding:8px 10px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;box-sizing:border-box;';
-  container.innerHTML = `
-    <div style="padding:12px;overflow-y:auto;flex:1;">
-      <div style="font-size:13px;font-weight:600;color:var(--accent);margin-bottom:10px;">커스텀 아이템 추가</div>
-
-      <!-- 타입 선택 -->
-      <div style="display:flex;gap:6px;margin-bottom:12px;" id="custom-type-btns">
-        ${_customInvCat==='weapon-shield' ? `
-          <button onclick="_setCustomType('weapon')" class="custom-type-btn${_customEquipType==='weapon'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='weapon'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='weapon'?'var(--bg)':'var(--text)'};">무기</button>
-          <button onclick="_setCustomType('shield')" class="custom-type-btn${_customEquipType==='shield'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='shield'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='shield'?'var(--bg)':'var(--text)'};">방패</button>
-        ` : _customInvCat==='armor' ? `
-          <button onclick="_setCustomType('armor')" class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">갑옷</button>
-        ` : `
-          <button onclick="_setCustomType('gear')" class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">장비</button>
-        `}
-      </div>
-
-      <!-- 공통 필드 -->
-      <div style="margin-bottom:8px;">
-        <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">이름 *</div>
-        <input id="ce-name" type="text" placeholder="아이템 이름" style="${s}">
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:8px;">
-        <div style="flex:1;">
-          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">부피</div>
-          ${_chipSel(`<select id="ce-bulk" style="${s}">
-            <option value="0">— (없음)</option>
-            <option value="L">L (가벼움)</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
-            <option value="4">4</option><option value="5">5</option>
-          </select>`)}
-        </div>
-        <div style="flex:1;">
-          <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">가격</div>
-          <input id="ce-price" type="text" placeholder="예: 5gp" style="${s}">
-        </div>
-      </div>
-
-      <!-- 타입별 추가 필드 -->
-      <div id="ce-type-fields"></div>
-
-      <!-- 설명 -->
-      <div style="margin-bottom:12px;">
-        <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">설명 / 특수 능력</div>
-        <textarea id="ce-desc" rows="3" placeholder="아이템의 특수 효과나 설명" style="${s}resize:vertical;"></textarea>
-      </div>
-
-      <!-- 추가 버튼 -->
-      <button onclick="_addCustomEquip()" style="width:100%;padding:12px;background:var(--accent);color:var(--bg);border:none;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;">아이템 추가</button>
-    </div>`;
-
-  _updateCustomTypeFields();
 }
 
 function _setCustomType(type) {
@@ -4059,15 +3402,6 @@ function _addCustomEquip() {
 //  PETS (반려동물)
 // ═══════════════════════════════════════════════
 
-const BARDING_DB = [
-  {name:'없음', ac:0, dex:99, check:0, speed:0, bulk:0, category:'없음'},
-  {name:'패딩 마갑', ac:1, dex:5, check:-1, speed:0, bulk:2, category:'경갑'},
-  {name:'가죽 마갑', ac:2, dex:4, check:-2, speed:-5, bulk:2, category:'경갑'},
-  {name:'사슬 마갑', ac:3, dex:3, check:-2, speed:-5, bulk:3, category:'경갑'},
-  {name:'합성 마갑', ac:4, dex:2, check:-3, speed:-10, bulk:4, category:'중갑'},
-  {name:'반판 마갑', ac:5, dex:1, check:-3, speed:-10, bulk:4, category:'중갑'},
-];
-
 // 동물 동료(Animal Companion) 정본 스탯블록 = data/derived/companions.json 단일소스(DataManager 편집 가능, 하드코딩 폐기).
 //   id=저장 키(불변, companionId로 저장) → 이관해도 저장 캐릭터 호환. 아래 로더가 채움(픽커는 사용자 액션으로 열려 로드 후 접근).
 let COMPANION_DB = [];
@@ -4089,111 +3423,6 @@ function _loadConditions() {
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}
     }
   }).catch(() => {});
-}
-
-function addPet() {
-  if (!state.pets) state.pets = [];
-  // 동물 동료 선택 모달
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-add';
-  document.getElementById('modal-title').textContent = '동료 추가';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) { searchEl.style.display = ''; searchEl.value = ''; }
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">동물을 선택하면 상세 정보가 표시됩니다.</div>'; }
-
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-
-  // 커스텀 옵션
-  const customRow = document.createElement('div');
-  customRow.className = 'opt-row';
-  customRow.style.cursor = 'pointer';
-  customRow.innerHTML = '<div class="opt-row-icon"><pf-icon name=quill></pf-icon></div><span class="opt-row-name">직접 입력 (커스텀)</span>';
-  customRow.onclick = () => {
-    closeModal();
-    const name = prompt('동료 이름:');
-    if (!name) return;
-    state.pets.push({name, type:'커스텀', hp:{cur:0,max:0}, ac:10, speed:25, size:'소형',
-      str:0,dex:0,con:0,int:-4,wis:0,cha:0, fort:0,ref:0,will:0,perc:0, senses:'', attacks:[], notes:''});
-    renderPets(); save();
-  };
-  container.appendChild(customRow);
-
-  // 동물 동료 목록
-  const header = document.createElement('div');
-  header.className = 'opt-section-header';
-  header.textContent = '동물 동료 Animal Companions';
-  container.appendChild(header);
-
-  COMPANION_DB.forEach(c => {
-    const row = document.createElement('div');
-    row.className = 'opt-row';
-    row.style.cursor = 'pointer';
-    row.innerHTML = `
-      <div class="opt-row-icon"><pf-icon name=paw></pf-icon></div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${c.name_ko} <span style="color:var(--text2);font-size:10px;">${c.name_en}</span></div>
-        <div style="font-size:10px;color:var(--text2);">${c.size} | 속도 ${c.speed}피트 | HP ${c.hp}/Lv</div>
-      </div>`;
-    row.addEventListener('click', () => {
-      container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-      row.classList.add('selected');
-      if (detail && window.innerWidth > 900) {
-        const speedStr = [c.speed + '피트', ...Object.entries(c.speeds||{}).map(([k,v])=>({climb:'등반',swim:'수영',fly:'비행',burrow:'굴착'}[k]||k)+' '+v+'피트')].join(', ');
-        detail.innerHTML = `
-          <div class="modal-detail-title">${c.name_ko}</div>
-          <div class="modal-detail-en">${c.name_en}</div>
-          <div class="modal-detail-desc" style="margin-top:10px;">
-            <strong>크기:</strong> ${c.size}<br>
-            <strong>HP:</strong> ${c.hp} + (6+CON)×레벨<br>
-            <strong>속도:</strong> ${speedStr}<br>
-            <strong>감각:</strong> ${c.senses}<br>
-            <strong>기술:</strong> ${c.skill}<br>
-            <strong>능력치:</strong> 근${c.str>=0?'+':''}${c.str} 민${c.dex>=0?'+':''}${c.dex} 건${c.con>=0?'+':''}${c.con} 지${c.int>=0?'+':''}${c.int} 혜${c.wis>=0?'+':''}${c.wis} 매${c.cha>=0?'+':''}${c.cha}<br><br>
-            <strong>공격:</strong><br>
-            ${c.attacks.map(a => `• ${a.name} — ${a.dmg}${a.traits.length ? ' ('+a.traits.join(', ')+')' : ''}`).join('<br>')}
-          </div>
-          <button onclick="createCompanionPet('${c.id}')" style="width:100%;margin-top:12px;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">추가</button>`;
-      }
-    });
-    container.appendChild(row);
-  });
-}
-
-function createCompanionPet(compId) {
-  const c = COMPANION_DB.find(x => x.id === compId);
-  if (!c) return;
-  const name = prompt(c.name_ko + '의 이름:', c.name_ko);
-  if (!name) return;
-  const lv = getLevel();
-  const hpMax = c.hp + (6 + c.con) * lv;
-  // AC = 10 + DEX + 숙련(trained=2) + 레벨
-  const ac = 10 + Math.min(c.dex, 99) + 2 + lv;
-  // 내성/지각 = 속성 + 숙련(trained=2) + 레벨
-  const profBonus = 2 + lv;
-  state.pets.push({
-    name, type: c.name_ko, companionId: c.id,
-    hp: {cur: hpMax, max: hpMax},
-    ac: ac, speed: c.speed, size: c.size,
-    str: c.str, dex: c.dex, con: c.con, int: c.int, wis: c.wis, cha: c.cha,
-    fort: c.con + profBonus, ref: c.dex + profBonus, will: c.wis + profBonus,
-    perc: c.wis + profBonus,
-    senses: c.senses,
-    attacks: c.attacks.map(a => ({name: a.name, hit: '+' + (Math.max(c.str, c.dex) + profBonus), dmg: a.dmg})),
-    speeds: c.speeds || {},
-    skill: c.skill,
-    notes: '',
-    mount: c.mount || false,
-  });
-  renderPets(); save(); closeModal();
 }
 
 function removePet(i) {
@@ -4274,88 +3503,6 @@ function applyPetEdit(i) {
   closeModal();
 }
 
-function openPetHpModal(i) {
-  const p = state.pets[i];
-  const cur = p.hp.cur || 0;
-  const max = p.hp.max || 0;
-  const temp = p.hp.temp || 0;
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-hp';
-  document.getElementById('modal-title').textContent = p.name + ' HP';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('#modal-overlay .modal');
-  if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
-
-  const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="text-align:center;margin-bottom:16px;">
-      <div style="font-size:12px;color:var(--text2);">현재 HP</div>
-      <div style="font-size:28px;font-weight:700;color:var(--text);">${cur} <span style="color:var(--text2);font-size:16px;">/ ${max}</span></div>
-      ${temp > 0 ? '<div style="font-size:12px;color:#999;">임시 HP: +' + temp + '</div>' : ''}
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=heart></pf-icon> 회복</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="pet-hp-heal" min="0" value="0" onkeydown="if(event.key==='Enter')applyPetHp(${i},'heal')" style="${inputStyle}">
-          <button onclick="applyPetHp(${i},'heal')" style="padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=sword></pf-icon> 피해</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="pet-hp-dmg" min="0" value="0" onkeydown="if(event.key==='Enter')applyPetHp(${i},'dmg')" style="${inputStyle}">
-          <button onclick="applyPetHp(${i},'dmg')" style="padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=tool></pf-icon> HP 직접 설정</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="pet-hp-set" min="0" value="${cur}" onkeydown="if(event.key==='Enter')applyPetHp(${i},'set')" style="${inputStyle}">
-          <button onclick="applyPetHp(${i},'set')" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=shield></pf-icon> 임시 HP</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="pet-hp-temp" min="0" value="${temp}" onkeydown="if(event.key==='Enter')applyPetHp(${i},'temp')" style="${inputStyle}">
-          <button onclick="applyPetHp(${i},'temp')" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
-        </div>
-      </div>
-    </div>
-  </div>`;
-}
-
-function applyPetHp(i, action) {
-  const p = state.pets[i];
-  if (action === 'heal') {
-    const val = parseInt(document.getElementById('pet-hp-heal').value) || 0;
-    p.hp.cur = Math.min(p.hp.max, p.hp.cur + val);
-  } else if (action === 'dmg') {
-    let val = parseInt(document.getElementById('pet-hp-dmg').value) || 0;
-    let temp = p.hp.temp || 0;
-    if (temp > 0) { const absorbed = Math.min(temp, val); temp -= absorbed; val -= absorbed; p.hp.temp = temp; }
-    p.hp.cur = Math.max(0, p.hp.cur - val);
-  } else if (action === 'set') {
-    p.hp.cur = Math.min(p.hp.max, Math.max(0, parseInt(document.getElementById('pet-hp-set').value) || 0));
-  } else if (action === 'temp') {
-    p.hp.temp = Math.max(0, parseInt(document.getElementById('pet-hp-temp').value) || 0);
-  }
-  renderPets(); save(); closeModal();
-}
-
 // 현재 캐릭터의 사역마 사양(데이터 파생) — 대원칙 0: 개수는 familiar_progression 표에서, 후원자 고정 능력은
 //   subclass_progression grant_familiar 칸에서 직접 읽음(하드코딩 없음). {total: 총 능력 수, patron: {slug,name,desc}|null}.
 function _familiarSpec() {
@@ -4407,289 +3554,7 @@ function renderPets() {
   DesktopPets.render();
 }
 
-// ── 마갑 모달 ──
-function openPetBarding(i) {
-  const p = state.pets[i];
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-barding';
-  document.getElementById('modal-title').textContent = p.name + ' — 마갑 선택';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">마갑을 선택하면 상세 정보가 표시됩니다.</div>'; }
-
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-
-  // 섹션 헤더
-  const addHeader = (title) => {
-    const h = document.createElement('div');
-    h.className = 'opt-section-header';
-    h.textContent = title;
-    container.appendChild(h);
-  };
-
-  let lastCat = '';
-  BARDING_DB.forEach(b => {
-    if (b.category !== lastCat) { addHeader(b.category === '없음' ? '기본' : b.category); lastCat = b.category; }
-    const isCur = (p.barding === b.name);
-    const row = document.createElement('div');
-    row.className = 'opt-row' + (isCur ? ' selected' : '');
-    row.style.cursor = 'pointer';
-    const priceText = b.ac > 0 ? (b.bulk >= 4 ? b.name.includes('합성') ? '12gp' : '20gp' : b.name.includes('패딩') ? '4sp' : b.name.includes('가죽') ? '4gp' : '10gp') : '';
-    row.innerHTML = `
-      <div class="opt-row-icon">${isCur ? '<pf-icon name=check></pf-icon>' : '<pf-icon name=shield></pf-icon>'}</div>
-      <span class="opt-row-name" style="flex:1;">${b.name}</span>
-      ${priceText ? `<span style="font-size:11px;color:var(--text2);">${priceText}</span>` : ''}`;
-
-    row.addEventListener('click', () => {
-      container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-      row.classList.add('selected');
-
-      if (window.innerWidth > 900) {
-        // PC: 디테일 패인에 상세 + 장착 버튼
-        showBardingDetail(i, b);
-      } else {
-        // 모바일: 아코디언
-        document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-        document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
-        row.classList.add('expanded');
-        let dd = row.nextElementSibling;
-        if (!dd || !dd.classList.contains('opt-row-detail')) { dd = document.createElement('div'); dd.className = 'opt-row-detail'; row.after(dd); }
-        dd.innerHTML = buildBardingDetailHtml(b) + `<div style="display:flex;gap:6px;margin-top:8px;">
-          <button onclick="applyBarding(${i},'${b.name}')" style="flex:1;padding:10px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:13px;cursor:pointer;">획득</button>
-          <button onclick="buyBarding(${i},'${b.name}')" style="flex:1;padding:10px;background:var(--accent-bg);color:var(--accent);border:1px solid var(--accent);border-radius:4px;font-size:13px;cursor:pointer;">구매</button>
-        </div>`;
-        dd.classList.add('open');
-      }
-    });
-    container.appendChild(row);
-  });
-}
-
-function buildBardingDetailHtml(b) {
-  if (b.ac === 0) return '<div style="font-size:13px;color:var(--text);">마갑을 장착하지 않습니다.</div>';
-  const prices = {'패딩 마갑':'4sp','가죽 마갑':'4gp','사슬 마갑':'10gp','합성 마갑':'12gp','반판 마갑':'20gp'};
-  return `<div style="font-size:13px;line-height:1.8;">
-    <strong>가격:</strong> ${prices[b.name]||'—'}<br>
-    <strong>AC 보너스:</strong> +${b.ac}<br>
-    <strong>민첩 상한:</strong> +${b.dex}<br>
-    <strong>판정 페널티:</strong> ${b.check}<br>
-    <strong>이동 속도 페널티:</strong> ${b.speed === 0 ? '—' : b.speed + '피트'}<br>
-    <strong>부피:</strong> ${b.bulk}<br>
-    <strong>분류:</strong> ${b.category}
-  </div>`;
-}
-
-function showBardingDetail(petIdx, b) {
-  const detail = document.getElementById('modal-detail');
-  if (!detail) return;
-  detail.innerHTML = `
-    <div class="modal-detail-title">${b.name}</div>
-    ${b.category !== '없음' ? `<div class="modal-detail-tags"><span class="tag hl">${b.category}</span></div>` : ''}
-    <div class="modal-detail-desc" style="margin-bottom:16px;">${buildBardingDetailHtml(b)}</div>
-    <div class="equip-give-buy">
-      <button class="btn-give" onclick="applyBarding(${petIdx},'${b.name}')">획득</button>
-      <button class="btn-buy" onclick="buyBarding(${petIdx},'${b.name}')">구매</button>
-    </div>`;
-}
-
-function buyBarding(petIdx, bardingName) {
-  const prices = {'패딩 마갑':4,'가죽 마갑':400,'사슬 마갑':1000,'합성 마갑':1200,'반판 마갑':2000}; // in cp
-  const costCp = prices[bardingName] || 0;
-  if (costCp > 0) {
-    const totalCp = getCurrencyTotalCp();
-    if (totalCp < costCp) {
-      alert('소지금이 부족합니다! (필요: ' + (costCp >= 100 ? Math.floor(costCp/100)+'gp' : costCp >= 10 ? Math.floor(costCp/10)+'sp' : costCp+'cp') + ')');
-      return;
-    }
-    deductCurrency(costCp);
-  }
-  applyBarding(petIdx, bardingName);
-}
-
-function togglePetBardingBroken(i) {
-  state.pets[i].bardingBroken = !state.pets[i].bardingBroken;
-  renderPets(); save();
-}
-
-function applyBarding(petIdx, bardingName) {
-  const p = state.pets[petIdx];
-  const b = BARDING_DB.find(x => x.name === bardingName);
-  p.barding = bardingName === '없음' ? null : bardingName;
-  p.bardingData = bardingName === '없음' ? null : b;
-  renderPets(); save(); closeModal();
-}
-
-// ── 스킬 모달 ──
-function openPetSkills(i) {
-  const p = state.pets[i];
-  if (!p.skills) p.skills = {};
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-skills';
-  document.getElementById('modal-title').textContent = p.name + ' — 기술';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  modalSelected = null;
-  // 리스트만 표시, 디테일 숨김, 모달 축소
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('#modal-overlay .modal');
-  if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '400px'; modalEl.style.height = '70vh'; }
-
-  renderPetSkillList(i);
-}
-
-function renderPetSkillList(i) {
-  const p = state.pets[i];
-  if (!p.skills) p.skills = {};
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-  const lv = getLevel();
-  SKILLS.forEach(sk => {
-    const rank = parseInt(p.skills[sk.id] || 0);
-    const mod = p[sk.attr] || 0;
-    const total = mod + rankBonus(rank, lv);   // 공용 정본(cs_calc)
-    const rankLabel = RANK_LABELS[String(rank)] || '미숙련';
-    const rankClass = RANK_CLASSES[String(rank)] || '';
-    const row = document.createElement('div');
-    row.className = 'opt-row';
-    row.innerHTML = `
-      <span class="prof-rank-badge ${rankClass}" style="flex-shrink:0;">${RANK_LETTERS[String(rank)]||'U'}</span>
-      <span style="flex:1;font-size:12px;color:var(--text);">${sk.name} <span style="color:var(--text2);font-size:10px;">${sk.en}</span></span>
-      <span style="font-size:13px;font-weight:700;color:var(--accent);width:30px;text-align:right;">${total>=0?'+':''}${total}</span>`;
-    row.style.cursor = 'pointer';
-    row.addEventListener('click', () => {
-      // 숙련 순환: 0→2→4→6→8→0
-      const next = rank >= 8 ? 0 : rank + 2;
-      p.skills[sk.id] = next;
-      save();
-      renderPetSkillList(i);
-    });
-    container.appendChild(row);
-  });
-}
-
 // ── 상태이상 모달 ──
-function openPetConditions(i) {
-  const p = state.pets[i];
-  if (!p.conditions) p.conditions = {};
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-conditions';
-  document.getElementById('modal-title').textContent = p.name + ' — 상태이상';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) {
-    searchEl.style.display = '';
-    searchEl.value = '';
-    searchEl.oninput = () => renderPetCondList(i);
-  }
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  // PC: 리스트+디테일 모두 표시
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">상태이상을 선택하면 상세 정보가 표시됩니다.</div>'; }
-
-  renderPetCondList(i);
-}
-
-function renderPetCondList(i) {
-  const p = state.pets[i];
-  if (!p.conditions) p.conditions = {};
-  const q = document.getElementById('modal-search')?.value?.toLowerCase() || '';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-
-  CONDITIONS_DATA.forEach(c => {
-    if (c.id === 'broken') return; // 장비 상태이므로 제외
-    if (c.class_only) return; // 클래스 전용 상태이상(저주에 묶인=오라클)은 펫에 해당 없음
-    if (q && !c.name.includes(q) && !c.en.toLowerCase().includes(q)) return;
-    const current = p.conditions[c.name] || 0;
-    const isActive = c.valued ? current > 0 : !!current;
-    const row = document.createElement('div');
-    row.className = 'opt-row';
-    row.style.cursor = 'pointer';
-    row.innerHTML = `
-      <div class="opt-row-icon" style="${isActive ? 'background:var(--red-bg);color:var(--red-light);' : ''}">${isActive ? '<pf-icon name=alert></pf-icon>' : '◻'}</div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${c.name} <span style="color:var(--text2);font-size:10px;">${c.en}</span></div>
-        <div style="font-size:10px;color:var(--text2);margin-top:2px;">${c.desc.substring(0, 60)}...</div>
-      </div>
-      ${isActive ? '<span style="color:var(--red-light);font-size:11px;font-weight:600;">' + (c.valued ? current : '활성') + '</span>' : ''}`;
-    row.onclick = () => {
-      const curVal = p.conditions[c.name] || 0;
-      const statusText = c.valued ? `현재 수치: ${curVal}` + (c.max ? ` / ${c.max}` : '') : (curVal ? '활성' : '비활성');
-      const btnHtml = `<div style="display:flex;gap:6px;margin-top:12px;">
-        <button onclick="event.stopPropagation();petCondChange(${i},'${c.name}',1)" style="flex:1;padding:8px;background:var(--red-bg);color:var(--red-light);border:1px solid var(--red);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '+1 증가' : '적용'}</button>
-        <button onclick="event.stopPropagation();petCondChange(${i},'${c.name}',-1)" style="flex:1;padding:8px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:12px;">${c.valued ? '-1 감소' : '해제'}</button>
-      </div>`;
-
-      if (window.innerWidth > 900) {
-        // PC: 디테일 패인
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        const detail = document.getElementById('modal-detail');
-        if (detail) {
-          detail.innerHTML = `<div class="modal-detail-title">${c.name}</div><div class="modal-detail-en">${c.en}</div>
-            <div style="font-size:11px;color:var(--red-light);margin:8px 0;">${statusText}</div>
-            <div class="modal-detail-desc">${c.desc}</div>${btnHtml}`;
-        }
-      } else {
-        // 모바일: 아코디언
-        const existing = row.nextElementSibling;
-        if (existing && existing.classList.contains('opt-row-detail') && existing.classList.contains('open')) {
-          existing.classList.remove('open'); row.classList.remove('expanded'); return;
-        }
-        document.querySelectorAll('.opt-row-detail.open').forEach(d => d.classList.remove('open'));
-        document.querySelectorAll('.opt-row.expanded').forEach(r => r.classList.remove('expanded'));
-        row.classList.add('expanded');
-        let detailDiv = row.nextElementSibling;
-        if (!detailDiv || !detailDiv.classList.contains('opt-row-detail')) {
-          detailDiv = document.createElement('div'); detailDiv.className = 'opt-row-detail'; row.after(detailDiv);
-        }
-        detailDiv.innerHTML = `<div style="font-size:12px;line-height:1.6;margin-bottom:8px;">${c.desc}</div>
-          <div style="font-size:11px;color:var(--red-light);margin-bottom:8px;">${statusText}</div>${btnHtml}`;
-        detailDiv.classList.add('open');
-      }
-    };
-    container.appendChild(row);
-  });
-}
-
-function petCondChange(i, name, dir) {
-  const p = state.pets[i];
-  if (!p.conditions) p.conditions = {};
-  const cdata = CONDITIONS_DATA.find(c => c.name === name);
-  if (!cdata) return;
-  if (cdata.valued) {
-    let cur = p.conditions[name] || 0;
-    cur = dir > 0 ? Math.min(cur + 1, cdata.max || 99) : Math.max(cur - 1, 0);
-    p.conditions[name] = cur;
-  } else {
-    p.conditions[name] = dir > 0 ? 1 : 0;
-  }
-  renderPets();
-  save();
-  renderPetCondList(i);
-}
 
 // ═══════════════════════════════════════════════
 //  FAMILIARS (사역마)
@@ -4731,290 +3596,10 @@ const FAMILIAR_ABILITIES = [
   {id:'valet',name:'시종',en:'Valet',desc:'명령을 받으면 이번 턴이 끝나기 전에 두 번까지, 당신이 착용한 부피가 가벼움 이하인 아이템을 꺼내 빈손에 쥐여 줍니다.'},
 ];
 
-// 사역마 능력 아이콘 = FVTT 번들 아이콘(data/icons/). FVTT엔 능력별 고유 아트가 없어(전부 제네릭 Passive) →
-//   능력 의미에 맞는 FVTT 게임 아이콘을 매핑(자연무기 테마 아이콘과 동일 방식, cs_monster _abilThemeIcon 참고).
-const FAMILIAR_ABILITY_ICON_BASE = 'data/icons/';
-const FAMILIAR_ABILITY_ICONS = {
-  amphibious: 'icons/magic/water/water-hand.webp', burrower: 'icons/tools/hand/shovel-spade-steel-grey.webp',
-  climber: 'icons/skills/movement/figure-running-gray.webp', darkvision: 'icons/magic/perception/eye-slit-orange.webp',
-  echolocation: 'icons/magic/sonic/explosion-shock-sound-wave.webp', fast: 'icons/skills/movement/feet-winged-boots-blue.webp',
-  flier: 'icons/creatures/abilities/wing-batlike-purple-blue.webp', 'manual-dex': 'icons/skills/social/diplomacy-handshake.webp',
-  scent: 'icons/creatures/abilities/wolf-heads-swirl-purple.webp', tough: 'icons/magic/life/heart-glowing-red.webp',
-  accompanist: 'icons/tools/instruments/drum-brown-red.webp', construct: 'icons/creatures/magical/construct-stone-earth-gray.webp',
-  'damage-avoid': 'icons/magic/defensive/shield-barrier-deflect-gold.webp', dragon: 'icons/creatures/reptiles/dragon-winged-blue.webp',
-  elemental: 'icons/magic/water/elemental-water.webp', 'focused-rejuv': 'icons/magic/life/heart-cross-green.webp',
-  fungus: 'icons/magic/nature/leaf-glow-maple-green.webp', independent: 'icons/creatures/abilities/paw-glowing-yellow.webp',
-  kinspeech: 'icons/skills/trades/music-singing-voice-blue.webp', 'major-resist': 'icons/magic/defensive/barrier-shield-dome-blue-purple.webp',
-  'master-form': 'icons/magic/control/silhouette-hold-change-blue.webp', 'partner-crime': 'icons/magic/control/mouth-smile-deception-purple.webp',
-  plant: 'icons/magic/nature/leaf-glow-green.webp', 'plant-form': 'icons/magic/nature/leaf-armor-scale-green.webp',
-  resistance: 'icons/magic/defensive/shield-barrier-blue.webp', skilled: 'icons/sundries/books/book-embossed-blue.webp',
-  speech: 'icons/skills/trades/music-singing-voice-blue.webp', spellcasting: 'icons/magic/control/silhouette-aura-energy.webp',
-  toolbearer: 'icons/tools/hand/shovel-spade-steel-grey.webp', 'touch-telepathy': 'icons/commodities/biological/organ-brain-pink-purple.webp',
-  valet: 'icons/skills/social/diplomacy-handshake-yellow.webp',
-};
-const FAMILIAR_PATRON_ICON = 'icons/magic/light/explosion-star-glow-blue.webp';   // 후원자 고정 능력(고유)
-const FAMILIAR_DEFAULT_ICON = 'icons/creatures/abilities/paw-print-tan.webp';
-function _familiarAbilityIconUrl(id) { return FAMILIAR_ABILITY_ICON_BASE + (FAMILIAR_ABILITY_ICONS[id] || FAMILIAR_DEFAULT_ICON) + '?v=1.05'; }
-function _familiarPatronIconUrl() { return FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_PATRON_ICON + '?v=1.05'; }
-
-// 사역마 능력 박스(재주 카드형): 아이콘 + 이름 + 설명. locked=후원자 고정(강조 테두리 + 🔒).
-function _familiarAbilityBoxHtml(icon, name, sub, desc, locked) {
-  return `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;background:var(--bg3);border:1px solid ${locked ? 'var(--accent)' : 'var(--border2)'};border-radius:6px;">
-    <img src="${icon}" loading="lazy" style="width:28px;height:28px;border-radius:5px;flex-shrink:0;object-fit:cover;" onerror="this.src='${FAMILIAR_ABILITY_ICON_BASE + FAMILIAR_DEFAULT_ICON}?v=1.05'">
-    <div style="flex:1;min-width:0;">
-      <div style="font-size:11px;font-weight:600;color:var(--text);">${locked ? '<pf-icon name=lock></pf-icon> ' : ''}${name}${sub ? ` <span style="color:var(--text2);font-weight:400;font-size:9px;">${sub}</span>` : ''}</div>
-      ${desc ? `<div style="font-size:9.5px;color:var(--text2);line-height:1.45;margin-top:2px;">${desc}</div>` : ''}
-    </div>
-  </div>`;
-}
-// 사역마 활성화 능력 전체 섹션(후원자 고정 + 자유 선택) — 펫 시트 능력치 아래 표시.
-function _familiarAbilitiesSectionHtml(p, petIdx) {
-  if (!p.isFamiliar) return '';
-  const boxes = [];
-  if (p.patronAbility) boxes.push(_familiarAbilityBoxHtml(_familiarPatronIconUrl(), p.patronAbility.name, '후원자 고정', p.patronAbility.desc || '', true));
-  for (const g of (p.featGrantedAbilities || [])) boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(g.slug), g.name, g.bonus ? '재주 부여, 보너스' : '재주 부여', g.desc || '', true));
-  for (const id of (p.familiarAbilities || [])) {
-    const a = FAMILIAR_ABILITIES.find(x => x.id === id);
-    if (a) boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(id), a.name, a.en, a.desc || '', false));
-    else boxes.push(_familiarAbilityBoxHtml(_familiarAbilityIconUrl(id), id, '', '', false));
-  }
-  const total = p.maxAbilities || 2, used = (p.patronAbility ? 1 : 0) + (p.featGrantedAbilities || []).length + (p.familiarAbilities || []).length;
-  const header = `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
-      <span style="font-size:10px;color:var(--text2);"><pf-icon name=paw></pf-icon> 사역마 능력 <span style="color:var(--text);">${used}/${total}</span></span>
-      <button class="defense-btn" style="padding:1px 8px;font-size:10px;" onclick="openFamiliarAbilities(${petIdx})">능력 선택</button>
-    </div>`;
-  const body = boxes.length ? `<div style="display:grid;grid-template-columns:1fr;gap:4px;">${boxes.join('')}</div>`
-    : `<div style="font-size:10px;color:var(--text2);padding:4px 0;">아직 선택한 능력이 없습니다. ‘능력 선택’을 누르세요.</div>`;
-  return `<div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">${header}${body}</div>`;
-}
-
-function addFamiliar() {
-  if (!state.pets) state.pets = [];
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'familiar-add';
-  document.getElementById('modal-title').textContent = '사역마 추가';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-
-  const lv = getLevel();
-  const spellAttr = state.selectedClass?.id === 'magus' ? 'int' : (getClassKeyAttr() || 'cha');
-  const spellMod = getMod(spellAttr);
-  const hp = 5 * lv;
-  // AC/내성 = 주인과 동일
-  const masterAC = parseInt(document.getElementById('val-ac')?.textContent || 10);
-  const masterFort = parseInt(document.getElementById('val-fort')?.textContent || 0);
-  const masterRef = parseInt(document.getElementById('val-ref')?.textContent || 0);
-  const masterWill = parseInt(document.getElementById('val-will')?.textContent || 0);
-  const percMod = Math.max(spellMod + lv, 3 + lv);
-
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="border-left:3px solid var(--accent);padding-left:10px;margin-bottom:12px;">
-      <div style="font-size:12px;color:var(--text2);line-height:1.6;">
-        사역마는 마법적 유대로 연결된 작은 크리처입니다.<br>
-        <strong>HP:</strong> 5 × 레벨 = <strong style="color:var(--text);">${hp}</strong><br>
-        <strong>AC:</strong> 주인과 동일 = <strong style="color:var(--text);">${masterAC}</strong><br>
-        <strong>내성:</strong> 주인과 동일 (인내 ${masterFort>=0?'+':''}${masterFort}, 반사 ${masterRef>=0?'+':''}${masterRef}, 의지 ${masterWill>=0?'+':''}${masterWill})<br>
-        <strong>지각/곡예/은신:</strong> 주문시전 속성(${spellAttr.toUpperCase()}) + 레벨 = <strong style="color:var(--text);">${percMod>=0?'+':''}${percMod}</strong><br>
-        <strong>크기:</strong> 극소형 (Tiny)<br>
-        <strong>속도:</strong> 25피트<br>
-        ${(() => { const s = _familiarSpec(); const free = s.total - (s.patron ? 1 : 0); return `<strong>능력:</strong> 총 ${s.total}개${s.patron ? ` (후원자 고정 «${s.patron.name}» 1개 + 자유 선택 ${free}개)` : ` (자유 선택, 재주로 증가 가능)`}`; })()}
-      </div>
-    </div>
-    <div style="margin-bottom:12px;">
-      <label style="font-size:10px;color:var(--text2);">사역마 이름</label>
-      <input id="familiar-name" placeholder="이름..." style="width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;font-size:14px;">
-    </div>
-    <div style="margin-bottom:12px;">
-      <label style="font-size:10px;color:var(--text2);">외형 (박쥐, 고양이, 여우, 까마귀, 뱀 등)</label>
-      <input id="familiar-form" placeholder="고양이" style="width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;font-size:13px;">
-    </div>
-    <button onclick="createFamiliar()" style="width:100%;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">생성</button>
-  </div>`;
-}
-
-function createFamiliar() {
-  const name = document.getElementById('familiar-name')?.value;
-  const form = document.getElementById('familiar-form')?.value || '고양이';
-  if (!name) { alert('이름을 입력하세요.'); return; }
-
-  const lv = getLevel();
-  const spellAttr = state.selectedClass?.id === 'magus' ? 'int' : (getClassKeyAttr() || 'cha');
-  const spellMod = getMod(spellAttr);
-  const hp = 5 * lv;
-  const masterAC = parseInt(document.getElementById('val-ac')?.textContent || 10);
-  const masterFort = parseInt(document.getElementById('val-fort')?.textContent || 0);
-  const masterRef = parseInt(document.getElementById('val-ref')?.textContent || 0);
-  const masterWill = parseInt(document.getElementById('val-will')?.textContent || 0);
-  const percMod = Math.max(spellMod + lv, 3 + lv);
-
-  if (!state.pets) state.pets = [];
-  state.pets.push({
-    name, type: '사역마', isFamiliar: true, familiarForm: form,
-    hp: {cur: hp, max: hp},
-    ac: masterAC, speed: 25, size: '극소형',
-    str: -1, dex: 1, con: 0, int: -1, wis: 1, cha: -1,
-    fort: masterFort, ref: masterRef, will: masterWill,
-    perc: percMod,
-    senses: '저조도 시야',
-    attacks: [],
-    familiarAbilities: [], // 자유 선택 능력 ID 목록
-    maxAbilities: _familiarSpec().total,   // 데이터 파생(familiar_progression) — 하드코딩 제거
-    ownerClass: state.selectedClass?.id || '',
-    notes: '외형: ' + form,
-  });
-  const _np = state.pets[state.pets.length - 1];
-  _syncFamiliarDerived(_np);   // 후원자 고정 능력 즉시 부착
-  renderPets(); save(); closeModal();
-}
-
 // 자유 선택 가능 능력 수 = 기본 한도 − 잠금(한도 내) 능력. 후원자 고정·재주 부여(비보너스)는 한도를 차지, 보너스(레시)는 한도 밖이라 자유 슬롯 차감 안 함.
 function _familiarFreeMax(p) {
   const nonBonus = (p.patronAbility ? 1 : 0) + ((p.featGrantedAbilities || []).filter(a => !a.bonus).length);
   return Math.max(0, (p.abilityLimit != null ? p.abilityLimit : (p.maxAbilities || 2)) - nonBonus);
-}
-
-function openFamiliarAbilities(petIdx) {
-  const p = state.pets[petIdx];
-  if (!p.familiarAbilities) p.familiarAbilities = [];
-  _syncFamiliarDerived(p);   // 개수·후원자 고정 능력 데이터 최신화
-  const max = _familiarFreeMax(p);
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'familiar-abilities';
-  document.getElementById('modal-title').textContent = p.name + ' — 능력 선택 (' + p.familiarAbilities.length + '/' + max + ')';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) {
-    searchEl.style.display = '';
-    searchEl.value = '';
-    searchEl.oninput = () => renderFamiliarAbilityList(petIdx);
-  }
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
-  modalSelected = null;
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = ''; listEl.style.borderRight = ''; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) { detail.style.display = ''; detail.innerHTML = '<div class="modal-detail-empty">능력을 선택하면 상세 정보가 표시됩니다.</div>'; }
-
-  renderFamiliarAbilityList(petIdx);
-}
-
-function renderFamiliarAbilityList(petIdx) {
-  const p = state.pets[petIdx];
-  const selected = p.familiarAbilities || [];
-  const max = _familiarFreeMax(p);
-  const isFull = selected.length >= max;
-  const q = document.getElementById('modal-search')?.value?.toLowerCase() || '';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = '';
-
-  const titleEl = document.getElementById('modal-title');
-  if (titleEl) titleEl.textContent = p.name + ' — 능력 선택 (' + selected.length + '/' + max + ')';
-
-  // 후원자 고정 능력(잠금) — 서브클래스 성장 데이터에서 부여. 해제 불가, 자유 슬롯을 차지하지 않음.
-  if (p.patronAbility) {
-    const pa = p.patronAbility;
-    const lock = document.createElement('div');
-    lock.className = 'opt-row selected';
-    lock.style.cursor = 'default';
-    lock.innerHTML = `
-      <div class="opt-row-icon"><pf-icon name=lock></pf-icon></div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${pa.name} <span style="color:var(--text2);font-size:10px;">후원자 고정</span></div>
-      </div>`;
-    lock.addEventListener('click', () => {
-      const detail = document.getElementById('modal-detail');
-      if (detail && window.innerWidth > 900) {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        lock.classList.add('selected');
-        detail.innerHTML = `<div class="modal-detail-title">${pa.name}</div>
-          <div class="modal-detail-en">후원자가 부여한 고정 사역마 능력 — 항상 선택됨</div>
-          <div class="modal-detail-desc" style="margin-top:10px;">${pa.desc || '후원자 설명 참조.'}</div>`;
-      }
-    });
-    container.appendChild(lock);
-  }
-  // 재주 부여(레시 등) 잠금 능력 — 후원자 고정과 동일한 잠금 행. bonus는 한도 밖.
-  for (const g of (p.featGrantedAbilities || [])) {
-    const lock = document.createElement('div');
-    lock.className = 'opt-row selected';
-    lock.style.cursor = 'default';
-    const tag = g.bonus ? '재주 부여, 보너스' : '재주 부여';
-    lock.innerHTML = `
-      <div class="opt-row-icon"><pf-icon name=lock></pf-icon></div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${g.name} <span style="color:var(--text2);font-size:10px;">${tag}</span></div>
-      </div>`;
-    lock.addEventListener('click', () => {
-      const detail = document.getElementById('modal-detail');
-      if (detail && window.innerWidth > 900) {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        lock.classList.add('selected');
-        detail.innerHTML = `<div class="modal-detail-title">${g.name}</div>
-          <div class="modal-detail-en">재주가 부여한 사역마 능력 — 항상 선택됨${g.bonus ? ' (한도 밖 보너스)' : ''}</div>
-          <div class="modal-detail-desc" style="margin-top:10px;">${g.desc || ''}</div>`;
-      }
-    });
-    container.appendChild(lock);
-  }
-
-  FAMILIAR_ABILITIES.forEach(a => {
-    if (q && !a.name.includes(q) && !a.en.toLowerCase().includes(q)) return;
-    const isSelected = selected.includes(a.id);
-    const row = document.createElement('div');
-    row.className = 'opt-row' + (isSelected ? ' selected' : '');
-    if (!isSelected && isFull) row.style.opacity = '0.4';
-    row.innerHTML = `
-      <div class="opt-row-icon">${isSelected ? '<pf-icon name=check></pf-icon>' : '<pf-icon name=star></pf-icon>'}</div>
-      <div style="flex:1;">
-        <div class="opt-row-name">${a.name} <span style="color:var(--text2);font-size:10px;">${a.en}</span></div>
-      </div>`;
-    row.style.cursor = (isSelected || !isFull) ? 'pointer' : 'default';
-
-    row.addEventListener('click', () => {
-      // PC: 디테일 표시
-      const detail = document.getElementById('modal-detail');
-      if (detail && window.innerWidth > 900) {
-        container.querySelectorAll('.opt-row').forEach(r => r.classList.remove('selected'));
-        row.classList.add('selected');
-        detail.innerHTML = `<div class="modal-detail-title">${a.name}</div>
-          <div class="modal-detail-en">${a.en}</div>
-          <div class="modal-detail-desc" style="margin-top:10px;">${a.desc}</div>
-          <button onclick="toggleFamiliarAbility(${petIdx},'${a.id}')" style="width:100%;margin-top:12px;padding:8px;background:${isSelected?'var(--red-bg)':'var(--accent)'};color:${isSelected?'var(--red-light)':'#000'};border:${isSelected?'1px solid var(--red)':'none'};border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">${isSelected ? '해제' : '선택'}</button>`;
-      } else {
-        // 모바일: 직접 토글
-        toggleFamiliarAbility(petIdx, a.id);
-      }
-    });
-    container.appendChild(row);
-  });
-}
-
-function toggleFamiliarAbility(petIdx, abilityId) {
-  const p = state.pets[petIdx];
-  if (!p.familiarAbilities) p.familiarAbilities = [];
-  const max = _familiarFreeMax(p);
-  const idx = p.familiarAbilities.indexOf(abilityId);
-  if (idx >= 0) {
-    p.familiarAbilities.splice(idx, 1);
-  } else if (p.familiarAbilities.length < max) {
-    p.familiarAbilities.push(abilityId);
-  }
-  renderPets(); save();
-  renderFamiliarAbilityList(petIdx);
 }
 
 // ═══════════════════════════════════════════════

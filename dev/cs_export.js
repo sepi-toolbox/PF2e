@@ -177,7 +177,7 @@
         if (d.runeType === 'potency') o.pot = int(d.runeValue); else if (d.runeType === 'striking') o.str = int(d.runeValue); else if (d.runeType === 'resilient') o.res = int(d.runeValue);
         else if (/^reinforcing/.test(id)) o.rein = REIN.indexOf(id.split('-').pop()) + 1;
         else if (d.runeType === 'boss' || d.runeType === 'spikes') o.add.push(d.runeType === 'boss' ? 'Shield Boss' : 'Shield Spikes');
-        else { const k = runeKey(id); if (k) o.prop.push(k.replace(/[A-Z]/g, ' $&').replace(/^./, c => c.toUpperCase())); else gear.push(Object.assign({ name: runeEn(r), qty: 1 }, more(r))), warn.push('Foundry 룬 목록에 없어 물건으로 따로 넣은 룬: ' + r.name); }
+        else { const k = runeKey(id); if (k) o.prop.push(k.replace(/[A-Z]/g, ' $&').replace(/^./, c => c.toUpperCase())); else { gear.push(Object.assign({ name: runeEn(r), qty: 1 }, more(r))); warn.push('Foundry 룬 목록에 없어 물건으로 따로 넣은 룬: ' + r.name); } }
       });
       // 완성품이 처음부터 지닌 위력, 강타, 탄력 룬도 적는다. 임포터가 이 숫자로 덮어쓰므로 0으로 나가면 룬이 사라진다. 속성 룬은 물건에 그대로 있어 적지 않는다
       const own = (docAt(e && e._data && e._data.id) || {}).system, R = (own && own.runes) || {};

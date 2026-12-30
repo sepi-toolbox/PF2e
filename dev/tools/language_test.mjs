@@ -67,13 +67,9 @@ try {
     await p.type('#modal-search','desna');
     await p.waitForSelector('#modal-options [data-id=desna]',{visible:true,timeout:3000});
     await act(cancel);
-    // 같은 검색창을 사용하는 동료/사역마 편집 창을 열었다 닫아도 장비 필터가 동작해야 한다.
+    // 같은 검색창을 사용하는 상태이상 창을 열었다 닫아도 장비 필터가 동작해야 한다.
     await p.evaluate(()=>{
-      state.pets.push({name:'테스트',isFamiliar:true,familiarAbilities:[],conditions:{}});
-      const i=state.pets.length-1;
-      openPetConditions(i); closeModal();
-      openFamiliarAbilities(i); closeModal();
-      state.pets.pop();
+      openConditionModal(); closeModal();
     });
     for(const [id,button,q,expected] of [
       ['equip',mobile?'#mobile-equip-add button':'#gear-tools button','밧줄','밧줄'],

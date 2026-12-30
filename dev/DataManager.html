@@ -220,14 +220,14 @@ const DM = (function(){
     name_en:{h:'영문명',w:170}, name_ko:{h:'한글명',w:180,edit:true},
     level:{h:'Lv',w:44,cls:'num',num:true}, rank:{h:'랭크',w:50,cls:'num',num:true},
     traits_ko:{h:'특성',w:200,edit:false}, source:{h:'출처',w:120},
-    category:{h:'분류',w:110}, class:{h:'클래스',w:120,edit:false}, type:{h:'종류',w:100}, actions:{h:'비용',w:56,cls:'num'},
+    category:{h:'분류',w:110}, actions:{h:'비용',w:56,cls:'num'},
     frequency:{h:'빈도',w:110}, rules_n:{h:'RE',w:44,cls:'num',num:true},
     range:{h:'사거리',w:80}, area:{h:'범위',w:90}, defense:{h:'방어',w:80}, duration:{h:'지속',w:90},
     price:{h:'가격',w:90}, bulk:{h:'부피',w:56,cls:'num'}, damage:{h:'피해',w:110},
-    keyAbility:{h:'핵심능력',w:90}, casting:{h:'시전',w:92}, tradition:{h:'전통',w:70}, hp:{h:'HP',w:50,cls:'num'}, perception:{h:'지각',w:50,cls:'num'},
+    keyAbility:{h:'핵심능력',w:90}, casting:{h:'시전',w:92}, hp:{h:'HP',w:50,cls:'num'}, perception:{h:'지각',w:50,cls:'num'},
     saves:{h:'내성(F/R/W)',w:110}, attacks:{h:'공격숙련',w:150}, defenses:{h:'방어숙련',w:150},
     valued:{h:'수치형',w:60,cls:'num'}, group:{h:'그룹',w:90},
-    size:{h:'크기',w:60}, speed:{h:'속도',w:56,cls:'num'}, vision:{h:'시야',w:90}, languages:{h:'언어',w:150},
+    speed:{h:'속도',w:56,cls:'num'}, vision:{h:'시야',w:90}, languages:{h:'언어',w:150},
     ancestry:{h:'혈통',w:110}, boosts:{h:'능력증가',w:150}, trainedSkills:{h:'훈련기술',w:170},
     boost_fixed:{h:'고정증강',w:100,cls:'key',edit:true}, boost_free:{h:'자유수',w:56,cls:'num',num:true,edit:true},
     boost_choice:{h:'택1풀',w:110,cls:'key',edit:true}, boost_flaws:{h:'결함',w:80,cls:'key',edit:true},
@@ -247,7 +247,7 @@ const DM = (function(){
     complex:{h:'복합',w:44,cls:'num'}, hardness:{h:'경도',w:44,cls:'num'}, stealth:{h:'은신',w:44,cls:'num'},
     owner:{h:'소유(크리처)',w:150,cls:'key'}, owner_ko:{h:'크리처(한글)',w:130}, strike:{h:'공격명',w:130}, strike_ko:{h:'공격(한글)',w:120},
     bonus:{h:'명중',w:50,cls:'num'}, ability:{h:'능력명',w:150}, ability_ko:{h:'능력(한글)',w:140},
-    type:{h:'유형',w:110}, desc:{h:'설명',w:340}, ref:{h:'부가',w:80}, text:{h:'한글 / HTML',w:600},
+    type:{h:'유형',w:110}, ref:{h:'부가',w:80}, text:{h:'한글 / HTML',w:600},
     fortitude:{h:'인내',w:44,cls:'num'}, reflex:{h:'반사',w:44,cls:'num'}, will:{h:'의지',w:44,cls:'num'},
     simple:{h:'단순',w:44,cls:'num'}, martial:{h:'군용',w:44,cls:'num'}, unarmed:{h:'비무장',w:52,cls:'num'}, advanced:{h:'고급',w:44,cls:'num'},
     unarmored:{h:'미착용',w:52,cls:'num'}, light:{h:'경장',w:44,cls:'num'}, medium:{h:'중장',w:44,cls:'num'}, heavy:{h:'중장갑',w:52,cls:'num'},
@@ -393,10 +393,7 @@ const DM = (function(){
     }catch(e){ console.warn('term load 실패',e); TERM._loaded=true; }
   }
   const koTrait=s=>TERM.trait[s]||s;
-  const koSkill=s=>TERM.skill[s]||s;
-  const koDamage=s=>TERM.damageType[s]||s;
   const traitDescOf=s=>TRAITDESC[_norm(s)]||'';
-  function traitsKo(r){ const t=r.system&&r.system.traits&&r.system.traits.value; if(!Array.isArray(t))return''; return t.map(koTrait).join(', '); }
 
   // ---- 상태 ----
   let curTab=TABS[0], rows=[], view=[], sortKey='slug', sortDir=1, search='', selSlug=null;
@@ -506,7 +503,6 @@ const DM = (function(){
     if(sc) sc.scrollTop=Math.max(0, idx*ROWH - Math.floor((sc.clientHeight||400)/2));
     setTimeout(()=>{ document.querySelectorAll('#dm-rows tr.sel').forEach(x=>x.classList.remove('sel')); const esc2=(window.CSS&&CSS.escape)?CSS.escape(slug):slug; const tr=document.querySelector('#dm-rows tr[data-slug="'+esc2+'"]'); if(tr)tr.classList.add('sel'); openDetail(view[idx]); }, 40);
   }
-  const TYPE_KO={ability:'능력치',skill:'기술',sense:'감각',save:'내성',damage_type:'피해유형',weapon_group:'무기군',armor_group:'갑옷군',armor_category:'갑옷종류',weapon_category:'무기종류',size:'크기',rarity:'희귀도',language:'언어'};
   // 데이터 관리 툴 — 저장된 raw 값(slug/enum) 그대로 표시. 치환 없음(한글은 hover 툴팁으로만 보조).
   // 효과 행을 한글 한 문장으로 요약(컬럼만 봐도 뜻이 보이도록). 데이터 무변경 — 표시 파생.
   function _effSummary(r){

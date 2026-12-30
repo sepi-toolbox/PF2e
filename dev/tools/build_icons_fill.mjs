@@ -21,7 +21,7 @@ const norm = s => lc(s).replace(/\([^)]*\)/g, '').replace(/[^a-z0-9]+/g, '').tri
 const sb = { window: {}, console };
 sb.document = { addEventListener() {}, getElementById() { return null; }, createElement() { return { appendChild() {}, style: {}, classList: { add() {} } }; }, body: { appendChild() {} } };
 vm.createContext(sb);
-for (const f of ['cs_data.js', 'equipment_db.js']) {
+for (const f of ['cs_data.js']) {
   let s = fs.readFileSync(path.join(DEV, f), 'utf8').replace(/^const /gm, 'var ').replace(/^let /gm, 'var ');
   try { vm.runInContext(s, sb, { filename: f }); } catch (e) { console.log('load warn', f, e.message); }
 }

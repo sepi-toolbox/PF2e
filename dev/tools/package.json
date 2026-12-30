@@ -1,10 +1,11 @@
 {
   "name": "tools",
   "version": "1.0.0",
-  "description": "",
+  "description": "Pathforge 시험과 검사 도구",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "sh test_all.sh",
+    "lint": "node lint.cjs"
   },
   "keywords": [],
   "author": "",
@@ -12,5 +13,11 @@
   "type": "commonjs",
   "dependencies": {
     "sharp": "^0.35.2"
+  },
+  "devDependencies": {
+    "acorn": "^8",
+    "eslint-scope": "^8",
+    "postcss": "^8",
+    "postcss-selector-parser": "^7"
   }
 }

@@ -4,7 +4,7 @@ const width = +(process.argv[2] || 1280), mobile = width <= 900, SH = process.en
 const b = await launch(); let bad = 0;
 const OPEN = {
   ancestry: () => openModal('ancestry'), heritage: () => openModal('heritage'), background: () => openModal('background'), class: () => openModal('class'), deity: () => openDeityPicker(), subclass: () => openDoctrinePicker(),
-  classFeat: () => growthPickFeat(2, 'classFeat', 'class'), skillFeat: () => growthPickFeat(2, 'skillFeat', 'skill'), ancestryFeat: () => growthPickFeat(1, 'ancestryFeat', 'ancestry'), growthSpell: () => openGrowthSpellPicker(1, 'rank1', 0, 1),
+  classFeat: () => growthPickFeat(2, 'classFeat', 'class'), skillFeat: () => growthPickFeat(2, 'skillFeat', 'skill'), ancestryFeat: () => growthPickFeat(1, 'ancestryFeat', 'ancestry'),
   gear: () => openEquipBrowse(), weapon: () => openWeaponBrowse(), armor: () => openArmorBrowse(), shield: () => openShieldBrowse(), condition: () => openConditionModal(), sheetSpell: () => { switchTab('spells'); document.querySelector('#panel-spells .ps-pick').click(); },
 };
 try {

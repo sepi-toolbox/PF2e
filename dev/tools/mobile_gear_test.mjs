@@ -26,7 +26,7 @@ try {
   const cancel='.pc-conditions .modal-footer button:nth-child(2)';
   const qty=()=>p.evaluate(()=>state.equip.length);
   const money=()=>p.evaluate(()=>getCurrencyTotalCp());
-  const fear=()=>p.evaluate(()=>state.conditions[getCondition('frightened').name]||0);
+  const fear=()=>p.evaluate(()=>state.conditions[_condName('frightened')]||0);
   const checkWidth=async s=>assert.ok(await p.$eval(s,n=>n.scrollWidth<=n.clientWidth+1),s);
   await tab('equip');
   await capture('m-inventory');

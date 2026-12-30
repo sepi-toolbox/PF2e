@@ -149,10 +149,6 @@
   // 레거시형 목록(브라우즈용): list() 필터 적용 + toLegacy 매핑
   function legacyList(opts) { return list(opts).map(c => toLegacy(PF.ref('equipment', c.slug))).filter(Boolean); }
 
-  // 타입별 개수(탭 뱃지용)
-  function typeCounts() {
-    const c = {}; for (const d of PF.all('equipment')) c[d.type] = (c[d.type] || 0) + 1; return c;
-  }
 
   // ── 단일 소스 리졸버 (getWeapon/getArmor/getShield/getGear 공통) ──
   // 구 큐레이션 DB(WEAPON/ARMOR/SHIELD/GEAR)가 쓰던 slug·이름 중 FVTT와 어긋나는 것만 매핑.
@@ -190,7 +186,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, brief: _slim, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, brief: _slim, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

@@ -17,7 +17,7 @@ try {
   const row=slug=>'#modal-options [data-gear="'+slug+'"]';
   const cond=slug=>'#modal-options [data-condition="'+slug+'"]';
   const addCond='.sheet-tools button:nth-child(2)';
-  const val=()=>p.evaluate(()=>state.conditions[getCondition('frightened').name]||0);
+  const val=()=>p.evaluate(()=>state.conditions[_condName('frightened')]||0);
   const ac=()=>p.$eval('#val-ac',e=>parseInt(e.textContent));
   const money=()=>p.evaluate(()=>getCurrencyTotalCp());
   const qty=()=>p.evaluate(()=>state.equip.length);

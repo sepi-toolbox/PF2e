@@ -97,7 +97,7 @@
           else if (t.alias.some(a => a.includes(vt))) s = 45;
           else {
             let title = 0, ok = true;
-            for (const { w, at } of words) {
+            for (const { at } of words) {
               if (at(t.ko) >= 0 || at(t.en) >= 0) title++;
               else if (!(at(t.ex) >= 0 || at(t.body) >= 0 || at(t.enBody) >= 0)) { ok = false; break; }
             }

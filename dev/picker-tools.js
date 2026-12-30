@@ -26,7 +26,7 @@ window.PickerTools = (() => {
   const purse = () => Object.keys(RATE).reduce((n, k) => n + (Number((el('cur-' + k) || {}).value) || 0) * RATE[k], 0);
   const cost = x => { const t = x.actionType, a = x.actions; if (t === 'reaction' || t === 'free' || t === 'passive') return t; const s = String(a == null || a === '' ? (t ? 'passive' : 'long') : a); return /^[123]$/.test(s) ? s : /반응|reaction/i.test(s) ? 'reaction' : /자유|free/i.test(s) ? 'free' : /[123].*[123]/.test(s) && !/분|시간|라운드/.test(s) ? 'var' : s === 'passive' ? s : 'long'; };
   const COST = { 1: '1행동', 2: '2행동', 3: '3행동', var: '1~3행동', reaction: '반응', free: '자유 행동', passive: '행동 없음', long: '1분 이상' };
-  const learnable = f => { try { return !((f.prereq_group_id || f.prerequisites) && !_checkPrereqs(f)) && !(featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)); } catch (e) { return true; } };
+  const learnable = f => { try { return !(f.prerequisites && !_checkPrereqs(f)) && !(featHasTrait(f, 'dedication', '헌신') && !canTakeDedication(f)); } catch (e) { return true; } };
 
   // ── 필터 ── vals: 항목이 가진 값들, name: 칩 이름, order: 칩 순서, find: 값이 많아 이름으로 찾는 묶음, on: 켜고 끄는 단추 하나, num: 최소~최대
   const RARITY = { id: 'rarity', label: '희귀도', vals: x => [x.rarity || (sys(x).traits || {}).rarity || 'common'], name: trait, order: ['common', 'uncommon', 'rare', 'unique'] };

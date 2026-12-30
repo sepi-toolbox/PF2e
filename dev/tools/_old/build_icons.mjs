@@ -28,7 +28,7 @@ function loadLegacy(files) {
   }
   return sb;
 }
-const sb = loadLegacy(['equipment_db.js', 'class_features_db.js', 'cs_data.js']);
+const sb = loadLegacy(['class_features_db.js', 'cs_data.js']);
 
 // ── BASE 인덱스: system.slug → img, name(lower) → img ──
 // 정규화: 소문자 + 아포스트로피 제거 + 비영숫자→하이픈

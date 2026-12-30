@@ -105,7 +105,7 @@
 
 ## 5. 생성 파이프라인 (tools/derive/*.mjs)
 
-- **부트스트랩**: build_subclasses → build_effects → build_subclass_progression / build_class_growth(kind) / 가이드 빌더(독립).
-- **가이드(항목 읽는 법)**: build_{bloodlines,oracle_mysteries,wizard_schools,bard_muses,witch_patrons,druid_orders,ranger_edges,rogue_rackets,champion_causes,barbarian_instincts,investigator_methodologies,swashbuckler_styles,alchemist_research_fields,fighter_features,monk_features}.mjs → 각 `*_*.json`(guide[]).
+- **부트스트랩**: build_subclasses → build_effects → build_subclass_progression / build_class_growth(kind).
+- **서브클래스 메타**: build_{bloodlines,oracle_mysteries,wizard_schools}(독립).
 - **이 문서**: build_schema_doc.mjs(DataManager TABS에서 추출).
 - 데이터 수정 → 해당 빌더 재실행 → `node tools/bump_version.mjs <v>`(캐시버스터).
