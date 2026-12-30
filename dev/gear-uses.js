@@ -79,6 +79,7 @@ const GearUses = (() => {
     const out = [], parts = html.split(/(?=<strong>활성화)/);
     parts.forEach((part,i) => {
       const name = part.match(/^<strong>활성화\s*[—–-]\s*([^<]+)<\/strong>/)?.[1].trim();
+      if (doc._own?.includes(name)) return;     // 물건이 스스로 쓰는 것. 소유자가 세지 않는다
       const nth = parts[0].startsWith('<strong>활성화') ? i : i - 1;
       for (const m of part.matchAll(/<strong>빈도<\/strong>\s*([\s\S]*?)(?=<\/p>|<br|;|<strong>|$)/g)) {
         const text = m[1].replace(/<[^>]+>/g,'').trim(), each = text.match(/^(주문|구슬)마다/);

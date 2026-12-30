@@ -3,10 +3,12 @@
 //   그 뒤 node tools/derive/build_books.mjs (공개할 책의 '모험' 목록), node tools/adventure_test.mjs
 //   새 모험: tools/derive/adventures/<이름>.json 을 만든다. title = 책 원제(자료를 묶는 이름), ko = 보이는 이름,
 //   items = { 모듈의 아이템 번호: { en, see(이름이 정체를 드러낼 때 대신 보일 영문 이름. 한국어 진짜 이름은 모듈의 flags trueName 에서 가져와 마스터에게만 보인다), img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과, lore: 배경이 주는 지식의 영문 이름 } }
+//   감정: 모듈 자료 옆의 true.json({ 번호: { name, desc, traits } })에서 정체가 드러난 뒤의 글을 읽어 '감정한 문서'(식별값 끝이 -known, _known = 감정 전 식별값)를 하나 더 만든다. own: 물건이 스스로 쓰는 활성화(횟수 단추를 만들지 않는다)
 //   저장소가 공개라 모듈 삽화(ddb-images, modules/)와 모험 본문은 넣지 않는다. 아이템 자료만.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const [name, src] = process.argv.slice(2), OUT = 'data/store/adventure_items.json';
 const conf = JSON.parse(fs.readFileSync(`tools/derive/adventures/${name}.json`, 'utf8'));
+const TRUE_FILE = path.join(path.dirname(src), 'true.json'), KNOWN = fs.existsSync(TRUE_FILE) ? JSON.parse(fs.readFileSync(TRUE_FILE, 'utf8')) : {};
 let adv = JSON.parse(fs.readFileSync(src, 'utf8')); if (!adv.items) adv = Object.values(adv)[0];
 const PF = createRequire(import.meta.url)(path.resolve('cs_pf2e.js')); process.env.PF_LEGACY = '1'; for (const c of PF.CATEGORIES) PF.loadCategorySync(c);
 const APP = process.env.FOUNDRY_ICONS || '/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app/public', CAT = { background: 'backgrounds' }, KIND = new Set(['background', 'weapon', 'armor', 'shield', 'equipment', 'consumable', 'treasure', 'backpack', 'ammo', 'kit']), bad = [];
@@ -37,7 +39,14 @@ for (const it of adv.items) {
     // 효과 줄: effects_db.js 와 같은 모양
     more._effects_rows = [...s.trainedSkills.value.map(x => ({ type: 'skill_trained', target: x })), ...s.trainedSkills.lore.map(x => ({ type: 'grant_lore', target: x.replace(/\s*Lore$/, '') })), ...feats.map(x => ({ type: 'grant_feat', target: x }))];
   }
-  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(tn ? { _true: tn, _true_en: c.en } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
+  const uses = t => c.spellUses ? { _spellUses: [...new Set([...t.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {};
+  const k = KNOWN[it._id]; if (!!k !== !!c.see || (k && k.name !== tn)) bad.push('true.json 과 짝이 안 맞음 ' + it.name);
+  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(tn ? { _true: tn, _true_en: c.en } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...uses(desc) });
+  if (k) {
+    const t = text(k.desc), hid = docs.at(-1), sys = JSON.parse(JSON.stringify(s)); if (/@UUID|부록|undefined/.test(t)) bad.push('남은 링크(감정한 글) ' + tn);
+    Object.assign(sys, { slug: s.slug + '-known', description: { value: t } }); sys.traits.value = k.traits;
+    docs.push({ ...hid, _id: it._id + '-known', name: c.en, name_en: c.en, name_ko: tn, system: sys, _desc_ko: t, _known: s.slug, _true: undefined, _true_en: undefined, ...(c.own ? { _own: c.own } : {}), ...uses(t) });
+  }
 }
 const seen = new Set(PF.whole('equipment').filter(d => !d._gm).map(d => d.system.slug));
 for (const x of new Set(Object.values(CAT))) for (const d of PF.whole(x)) if (!d._gm) seen.add(d.system.slug);
@@ -45,4 +54,4 @@ for (const d of docs) { if (seen.has(d.system.slug)) bad.push('이름 겹침 ' +
 const old = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')).filter(d => d.system.publication.title !== conf.title) : [];
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 fs.writeFileSync(OUT, JSON.stringify([...old, ...docs]));
-console.log(conf.ko, docs.length, '개, 모두', old.length + docs.length, '개', (fs.statSync(OUT).size / 1024).toFixed(0) + 'KB');
+const cnt = l => l.filter(d => !d._known).length; console.log(conf.ko, cnt(docs), '개(감정한 글', docs.length - cnt(docs), '개), 모두', cnt([...old, ...docs]), '개', (fs.statSync(OUT).size / 1024).toFixed(0) + 'KB');

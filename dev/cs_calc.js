@@ -1443,7 +1443,7 @@ function infoCardHtml(item, type, showHeading, ref) {
   } else if (nameEnD) {
     heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
   }
-  return `${heading}${PFAdventure.trueNameHtml(item)}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
+  return `${heading}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>${PFAdventure.callout(ref)}`;
 }
 
 // ref: 가진 물건이면 그 자리(gear-uses.js). 충전과 횟수 단추가 설명 위에 붙는다

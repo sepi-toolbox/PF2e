@@ -4588,7 +4588,7 @@ function showItemDetail(item, ref) {
             ${item.hardness!==undefined?`<span class="tag-meta">경도: ${item.hardness}</span>`:''}
             ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (파손 한계 ${item.bt})</span>`:''}
             ${item.speed_penalty?`<span class="tag-meta" style="color:var(--red-light);">이동 속도 페널티: ${item.speed_penalty}</span>`:''}
-            <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>`;
+            <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${(item.traits||[]).length?'<div style="margin-bottom:6px;">'+item.traits.map(t=>traitTag(t)).join('')+'</div>':''}`;
   } else if (item.hp !== undefined && item.key_attrs !== undefined) {
     // 클래스 — HP/핵심능력치/주문은 아래 스탯블록(_classStatBlockHtml)이 표시하므로 상단 칩은 생략.
     tags = '';
@@ -4639,11 +4639,11 @@ function showItemDetail(item, ref) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${nameKo}</div>
-    <div class="modal-detail-en">${nameEn}</div>${PFAdventure.trueNameHtml(item)}
+    <div class="modal-detail-en">${nameEn}</div>
     ${ref ? GearUses.bar(ref) : ''}
     <div class="modal-detail-tags">${tags}</div>
     <hr style="border:none;border-top:1px solid var(--border);margin:0 0 10px 0;">
-    <div class="modal-detail-desc">${formatDescActions(desc, item)}${spellNotes}${_buildFeatActionCard(item)}</div>
+    <div class="modal-detail-desc">${formatDescActions(desc, item)}${spellNotes}${_buildFeatActionCard(item)}</div>${PFAdventure.callout(ref)}
     ${featChoiceUI}`;
 }
 

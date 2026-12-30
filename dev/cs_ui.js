@@ -1464,7 +1464,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
   const hm = e._holdMode || 'carried';
   // FVTT식 카드: 들고/착용=사용중(좌측 강조), 휴대=기본(정상), 보관=흐림, 떨구기=점선, 파손=적색
   const stateCls = hm === 'dropped' ? 'dropped' : (hm === 'stowed' ? 'stowed' : (hm === 'carried' ? '' : 'held'));
-  row.className = 'equip-card ' + stateCls + (e._broken ? ' broken' : '');
+  row.className = 'equip-card ' + stateCls + (e._broken ? ' broken' : ''); row.dataset.ref = 'e' + i;
   const isArmor = e._type === 'armor';
   const isTwoOnly = e._type === 'weapon' && e._data && e._data.hands === 2;
   const HOLD_LABEL = { carried:'휴대', stowed:'보관', one:'한손', two:'양손', worn:'착용', dropped:'떨어뜨림' };
@@ -1952,7 +1952,7 @@ function renderContainers() {
       const eqEscName = (item.name||'').replace(/'/g,"\\'");
       const eqType = item._type === 'weapon' ? 'weapon' : (item._type === 'armor' ? 'armor' : (item._type === 'shield' ? 'shield' : 'gear'));
       const ref = `c${ci}.${ii}`;
-      html += `<div class="equip-card${item._broken ? ' broken' : ''}">
+      html += `<div class="equip-card${item._broken ? ' broken' : ''}" data-ref="${ref}">
         <div class="equip-card-fig">${iconImg('equipment', item) || '<span class="equip-fig-ph">▫</span>'}</div>
         <div class="equip-card-main" onclick="toggleGearInline(this,'${eqType}','${eqEscName}','${ref}')">
           <div class="equip-card-name ${rarClass('equipment', item)}">${item._broken?'파손된 ':''}${item.name||'아이템'}</div>
