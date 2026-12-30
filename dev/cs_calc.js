@@ -667,7 +667,7 @@ function _loadEffectOverride() {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
-    try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {}
+    try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) { console.error('[recalcAll]', e); }
   }).catch(() => {});
 }
 // ── 효과 조건엔진(v0.163): 정적조건(cond=raw predicate) 행을 캐릭터 상태로 평가. 못 푸는 원자=미해소→행 skip(안전, 무회귀). ──
@@ -2795,7 +2795,7 @@ let _hpCondRecalcQueued = false;
 // 쓰러짐·회복으로 상태이상이 바뀌면 수치(무의식의 AC·지각·반사 페널티 등)를 다시 계산한다. 계산 도중에 불려도 한 번만, 끝난 뒤에.
 function _queueRecalcAfterHpCond() {
   if (_hpCondRecalcQueued) return; _hpCondRecalcQueued = true;
-  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) {} }, 0);
+  setTimeout(() => { _hpCondRecalcQueued = false; try { if (typeof recalcAll === 'function') recalcAll(); } catch (e) { console.error('[recalcAll]', e); } }, 0);
 }
 function checkHpZero() {
   const maxEl = document.getElementById('hp-max'), curEl = document.getElementById('hp-cur');

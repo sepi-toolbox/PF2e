@@ -140,6 +140,10 @@ window.PFUI = (() => {
     document.body.append(el);
     return el;
   }
+  // 저장본의 이름을 태그의 속성에 넣을 때(attr), 단추의 코드 onclick="f('…')" 안에 넣을 때(arg) 쓴다.
+  // 따옴표나 꺾쇠가 든 이름이 속성과 코드를 깨고 새어 나가지 않게 한다.
+  const attr = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const arg = s => attr(String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' '));
   // 브라우저의 confirm 대신 쓰는 확인 창. 답을 약속으로 돌려준다: 확인이면 true, 취소, 바깥 누르기, Esc 는 false.
   // 모든 페이지에서 쓰도록 작은 창 부품(pf-veil, pf-dialog: sheet-components.css)으로 만든다.
   // o = {title, text(글자 그대로, 줄바꿈은 \n), ok(주 단추 이름), danger(지우는 일), only(단추를 하나만)}
@@ -206,5 +210,5 @@ window.PFUI = (() => {
     </button>`;
   }
 
-  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, confirm: confirmBox, notice, slot, counter, rankScale, quantity, clearButton });
+  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, attr, arg, confirm: confirmBox, notice, slot, counter, rankScale, quantity, clearButton });
 })();

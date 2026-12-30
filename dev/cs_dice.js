@@ -379,7 +379,7 @@ const DiceRoller = (() => {
       const diceStr = e.dice.map(d => `d${d.sides}:${d.value}`).join(', ');
       const modStr = e.modifier ? ` ${fmtMod(e.modifier)}` : '';
       const cls = e.isNat20 ? 'nat20' : e.isNat1 ? 'nat1' : '';
-      const whoStr = e.who ? `<span class="dice-log-who">${e.who}</span> ` : '';
+      const whoStr = e.who ? `<span class="dice-log-who">${labelText(e.who)}</span> ` : '';
       html += `<div class="dice-log-entry ${cls}${e._remote ? ' remote' : ''}">
         <div class="dice-log-top"><span class="dice-log-label">${whoStr}${labelText(e.label)}</span><span class="dice-log-total">${e.total}</span></div>
         <div class="dice-log-bottom"><span class="dice-log-detail">[${diceStr}]${modStr}${e.detail ? '<br>' + labelText(e.detail) : ''}</span><span class="dice-log-time">${timeStr}</span></div>
@@ -562,6 +562,10 @@ const DiceRoller = (() => {
 
   // ── 원격 주사위 토스트 (세션 공유용) ──
   function showRemoteToast(data) {
+    // 남이 보낸 값이다. 수는 수로 바꿔 받고, 글은 그릴 때 labelText 로 거른다
+    const num = v => Number(v) || 0;
+    data = Object.assign({}, data, { total: num(data.total), modifier: num(data.modifier),
+      dice: (Array.isArray(data.dice) ? data.dice : []).slice(0, 60).map(d => ({ sides: num(d && d.sides), value: num(d && d.value) })) });
     const container = getToastContainer();
     const toast = document.createElement('div');
     toast.className = 'dice-toast dice-toast-remote' + (data.isNat20 ? ' nat20' : '') + (data.isNat1 ? ' nat1' : '');
@@ -574,7 +578,7 @@ const DiceRoller = (() => {
     const modStr = data.modifier ? ` ${fmtMod(data.modifier)}` : '';
 
     toast.innerHTML = `
-      <div class="dice-toast-who"><pf-icon name=die></pf-icon> ${data.characterName || '???'}</div>
+      <div class="dice-toast-who"><pf-icon name=die></pf-icon> ${labelText(data.characterName || '???')}</div>
       <div class="dice-toast-header">
         <span class="dice-toast-label">${labelText(data.label || '')}</span>
         <span class="dice-toast-total">${data.total}</span>

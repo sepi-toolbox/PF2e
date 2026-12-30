@@ -193,7 +193,7 @@ function renderArmorCard() {
   // 착용 갑옷 아이콘 = 착용 equip 인스턴스의 _data.img (무기 카드와 동일 방식). equip 없으면 이름으로 icon_map 폴백.
   const _aEq = worn ? (_wornArmorEquipIdx() >= 0 ? state.equip[_wornArmorEquipIdx()] : { name_ko: name }) : null;
   const _aIdx = worn ? _wornArmorEquipIdx() : -1, _aRunes = _aIdx >= 0 && _getAttachedRuneIndices(_aIdx).length > 0;
-  const _aInfo = `showInfo('armor','${name.replace(/'/g, "\\'")}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})`;
+  const _aInfo = `showInfo('armor','${PFUI.arg(name)}'${_aIdx >= 0 ? `,'e${_aIdx}'` : ''})`;
   const _aIcon = worn ? (iconImg('equipment', _aEq) || '') : '';
   card.className = 'defense-card weapon-card' + (stowed ? ' stowed' : '');
   card.innerHTML = `
@@ -248,7 +248,7 @@ function renderShieldCard() {
     return;
   }
   const _sEq = state.equip.find(e => e._type === 'shield' && e._equipped);
-  const _sIdx = state.equip.indexOf(_sEq), _sInfo = `showInfo('shield','${name.replace(/'/g, "\\'")}'${_sIdx >= 0 ? `,'e${_sIdx}'` : ''})`;
+  const _sIdx = state.equip.indexOf(_sEq), _sInfo = `showInfo('shield','${PFUI.arg(name)}'${_sIdx >= 0 ? `,'e${_sIdx}'` : ''})`;
   const _sTraits = (_sEq && _sEq._data && _sEq._data.traits) || [];
   const _traitHtml = _sTraits.length ? `<div class="weapon-card-traits">${_sTraits.map(t => traitTag(t)).join(' ')}</div>` : '';
   card.innerHTML = `
@@ -286,7 +286,7 @@ function renderSpareDefense() {
     const can = !!e._data;
     return `<div class="spare-def-row">
       ${(typeof iconImg === 'function' && iconImg('equipment', e)) || ''}
-      <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}','e${i}')"` : ''}>${e.name}</span>
+      <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${PFUI.arg(e.name)}','e${i}')"` : ''}>${e.name}</span>
       <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
       ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
       <button class="weapon-btn danger" onclick="askRemoveGear('spare',${i})">삭제</button>
@@ -924,7 +924,7 @@ function renderWeapons() {
     const isDropped = w._dropped || false;
     card.className = 'weapon-card' + (w._stowed ? ' stowed' : '') + (isDropped ? ' dropped' : '');
 
-    const escapedName = (w.name||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+    const escapedName = PFUI.arg(w.name);
     const traits = getWeaponTraits(w);
     const traitHtml = traits.map(t=>traitTag(t)).join(' ');
 
@@ -1143,7 +1143,7 @@ function weaponOptionsMenu(i, ev) {
       : `<button onclick="toggleGrip(${i});_closeWeaponPopup()">양손으로 잡기 <span class="action-glyph">1</span></button>`);
   }
   rows.push(`<button onclick="toggleWeaponBroken(${i});_closeWeaponPopup()">${w._broken ? '파손 해제' : '파손 표시'}</button>`);
-  rows.push(`<button onclick="_closeWeaponPopup();showInfo('weapon','${(w.name || '').replace(/'/g, "\\'")}'${w._fromEquip != null ? `,'e${w._fromEquip}'` : ''})">상세 정보</button>`);
+  rows.push(`<button onclick="_closeWeaponPopup();showInfo('weapon','${PFUI.arg(w.name)}'${w._fromEquip != null ? `,'e${w._fromEquip}'` : ''})">상세 정보</button>`);
   _openWeaponPopup(ev, `<div class="wpop-title">옵션</div>${rows.join('')}`);
 }
 
@@ -1820,7 +1820,7 @@ function renderContainers() {
     }
     c.items.forEach((item, ii) => {
       const bulkDisplay = item.bulk === 'L' ? 'L' : (item.bulk || '\u2014');
-      const eqEscName = (item.name||'').replace(/'/g,"\\'");
+      const eqEscName = PFUI.arg(item.name);
       const eqType = item._type === 'weapon' ? 'weapon' : (item._type === 'armor' ? 'armor' : (item._type === 'shield' ? 'shield' : 'gear'));
       const ref = `c${ci}.${ii}`;
       html += `<div class="equip-card${item._broken ? ' broken' : ''}" data-ref="${ref}">
@@ -2027,7 +2027,7 @@ function renderFormulas() {
         <div class="equip-card-name ${rarClass('equipment', e)}">${f.name}</div>
         <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${d.price}</span>` : ''}</div>
       </div>
-      <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${f.name} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
+      <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${PFUI.attr(f.name)} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
     row.querySelector('.equip-card-main').onclick = ev => toggleGearInline(ev.currentTarget, kind, f.name);
     el.appendChild(row);
   });
@@ -2855,7 +2855,7 @@ function showEquipDetail(item) {
     ${descHtml}
     <div class="equip-give-buy">
       ${DesktopGear.runeLabel() ? `<button class="btn-give" onclick="DesktopGear.engrave()">${DesktopGear.runeLabel()}</button>` : modalType === 'formula-pick'
-        ? `<button class="btn-give" onclick="recordFormula('${nameKo.replace(/'/g,"\\'")}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
+        ? `<button class="btn-give" onclick="recordFormula('${PFUI.arg(nameKo)}')"><pf-icon name=scroll></pf-icon> 제조법 기록</button>`
         : `<label style="display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--text2);margin-bottom:6px;cursor:pointer;"><input type="checkbox" id="equip-broken-check"> 파손 상태로 획득</label>
            <button class="btn-give" onclick="equipBrowseGive()">획득</button>
            <button class="btn-buy" onclick="equipBrowseBuy()">구매</button>`}

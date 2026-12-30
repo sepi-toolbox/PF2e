@@ -26,7 +26,7 @@
     if (labelsAsked || typeof fetch !== 'function') return; labelsAsked = true;
     fetch('data/derived/rule_labels.json' + (VER ? '?v=' + VER : '')).then(r => r.ok ? r.json() : null).then(j => {
       if (!j || !j.labels) return; PFCore.setLabels(j.labels); key = null;
-      try { if (sheet && typeof recalcAll === 'function') recalcAll(); } catch (e) {}
+      try { if (sheet && typeof recalcAll === 'function') recalcAll(); } catch (e) { console.error('[recalcAll]', e); }
     }).catch(() => {});
   }
   const $ = id => document.getElementById(id);

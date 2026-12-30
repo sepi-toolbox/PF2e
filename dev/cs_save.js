@@ -610,6 +610,35 @@ function _defaultHoldMode(e) {
   if (!e._holdMode) e._holdMode = 'carried';
 }
 
+// 저장본의 글은 설명처럼 태그가 섞인 채 화면에 들어간다. 남이 만든 저장본(세션에서 GM이 여는 플레이어 시트, 받은 변경, 받은 파일)에
+// 스크립트를 부르는 태그나 속성이 들어 있으면 떼어 낸다. 자료에 쓰이는 태그와 속성만 있는 글은 한 글자도 바꾸지 않는다.
+const _TEXT_DROP = new Set('script style iframe frame frameset object embed applet svg math img image video audio source track picture link meta base form input textarea select option button template noscript canvas dialog slot portal marquee'.split(' '));
+const _TEXT_ATTR = /^(class|title|rowspan|colspan|border|start|data-[\w-]+)$/;
+function _cleanText(s) {
+  if (s.indexOf('<') < 0) return s;
+  const box = document.createElement('template');
+  box.innerHTML = s;
+  let changed = false;
+  for (const el of Array.from(box.content.querySelectorAll('*'))) {
+    if (!el.isConnected && !box.content.contains(el)) continue;   // 이미 부모째 떼어 낸 것
+    if (_TEXT_DROP.has(el.localName) || el.namespaceURI !== 'http://www.w3.org/1999/xhtml') { el.remove(); changed = true; continue; }
+    if (el.localName === 'a') { el.replaceWith(...el.childNodes); changed = true; continue; }   // 링크는 글만 남긴다
+    for (const a of Array.from(el.attributes)) {
+      const ok = _TEXT_ATTR.test(a.name) || (a.name === 'style' && !/url\s*\(|expression|@import|position\s*:|behavior/i.test(a.value));
+      if (!ok) { el.removeAttribute(a.name); changed = true; }
+    }
+  }
+  return changed ? box.innerHTML : s;
+}
+function _cleanSaveText(o, depth) {
+  if (!o || typeof o !== 'object' || (depth || 0) > 12) return;
+  for (const k of Object.keys(o)) {
+    const v = o[k];
+    if (typeof v === 'string') { if (k !== 'notes' && v.indexOf('<') >= 0 && !/^data:image\//.test(v)) o[k] = _cleanText(v); }   // 메모는 글 칸에만 들어가므로 적은 그대로 둔다
+    else if (v && typeof v === 'object') _cleanSaveText(v, (depth || 0) + 1);
+  }
+}
+
 let _loadError = null;   // 마지막 불러오기에서 난 오류. 있으면 화면에는 저장본의 일부만 올라가 있다
 function loadData(d) {
   if (!d) return;
@@ -625,6 +654,7 @@ function loadData(d) {
     // 로드 중 자동저장 방지
     _loadComplete = false;
     _loadError = null;
+    _cleanSaveText(d);
     // 깨진 목록 손질: 배열이 아니면 빈 목록으로, 빈 원소는 빼고 (화면을 그리는 쪽은 온전한 목록만 받는다)
     for (const k of ['weapons', 'equip', 'containers', 'formulas', 'languages', 'pets', 'customLores']) {
       if (d[k] == null) continue;
