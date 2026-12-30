@@ -23,7 +23,6 @@
 #app-layout #sidebar .growth-gear-label {order:-1}
 #mobile-build-name>div {display:grid;gap:0;padding:6px 12px}
 #mobile-build-name #f-name {height:25px;text-align:left;padding:0}
-#future-plan .future-info:not(:empty) {text-align:center;margin:6px;color:var(--text2);font-size:13px}
 #mobile-dc {display:flex;flex-direction:column}
 #feat-pending {order:-1;text-align:center;color:var(--wine);font-size:13px;line-height:1.6}
 #feat-pending:empty {display:none}

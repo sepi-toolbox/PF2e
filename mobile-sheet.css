@@ -39,8 +39,6 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 .growth-gear-label .en {display:none}
 .growth-gear-label .growth-gear-sub {display:inline;font-size:10px;margin-left:3px}
 .growth-gear-circle {width:30px;height:30px;margin-top:auto}
-#growth-plan .cfb-head {min-height:43px}
-#growth-plan .cfb-name {font-size:13px}
 
 /* 정보 */
 #sheet-identity {display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:5px 10px}

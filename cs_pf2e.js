@@ -11,9 +11,6 @@
   const _cfg = (!isNode && root.PF2eDataConfig) || {};
   const _dataRoot = _cfg.dataRoot || 'data';
   const STORE_DIR = _cfg.storeDir || (_dataRoot + '/store'); // 단일 소스(materialized: 기계데이터 + 한글 baked)
-  const BASE_DIR = _cfg.baseDir || (_dataRoot + '/base');    // (레거시, store 전환으로 미사용)
-  const OVL_DIR = _cfg.ovlDir || (_dataRoot + '/overlay');   // (레거시, store 전환으로 미사용)
-  const OVR_DIR = _cfg.ovrDir || (_dataRoot + '/override'); // L3 OVERRIDE(관리툴 편집본, 최종 적용)
 
   // 비크리처 카테고리(단일 파일). 크리처는 별도(팩 분할 + _index).
   const CATEGORIES = ['equipment', 'spells', 'feats', 'actions', 'backgrounds',
@@ -240,13 +237,6 @@
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = merged;
     return _buildIndex(cat, store, merged);
   }
-  // 파일 override(a) 위에 클라우드 override(b)를 슬러그 단위 병합(b 우선). 원본 불변.
-  function _mergeOvr(a, b) {
-    const out = Object.assign({}, a || {});
-    for (const slug in b) { out[slug] = Object.assign({}, (a && a[slug]) || {}, b[slug]); }
-    return out;
-  }
-
   function _slugOf(d) { return (d.system && d.system.slug) || d._id; }
 
   // 참조 전용 색인: 정본 필터가 걸러 낸 문서. 고를 수 있는 목록(all/get)에는 안 나오지만,

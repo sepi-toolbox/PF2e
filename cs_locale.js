@@ -20,7 +20,6 @@
     }
     return _en;
   }
-  function ingest(map) { _en = map || {}; }                 // 번들/직접 주입
   function setLang(l) {
     _lang = (l === 'en') ? 'en' : 'ko';
     try { root.localStorage && root.localStorage.setItem('pf_lang', _lang); } catch (e) {}
@@ -32,7 +31,7 @@
   function t(ko) { return (_lang === 'en' && _en[ko] != null) ? _en[ko] : ko; }
   function has(ko) { return _en[ko] != null; }
 
-  const API = { load, ingest, setLang, getLang, t, has };
+  const API = { load, setLang, getLang, t, has };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.PFLocale = API;
   root.t = t;               // 전역 단축 (t('재주') → 'Feat')

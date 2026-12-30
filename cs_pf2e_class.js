@@ -2,7 +2,6 @@
  * FVTT classes.base(27) ⊕ 한글 OVERLAY → 빌더 CLASS 형태(콘텐츠 + L1 스탯).
  * ⚠ 숙련 진행표는 FVTT 컴펜디움에 없음(파운드리 시스템 코드에만 존재) → 숙련표는 DataManager 단일소스(class_progression.json)에서 런타임 구성.
  *   L1 contrib는 FVTT classes.base에서 확인(앵커), 상위 레벨 브레이크포인트는 PC1/PC2 정본 진행.
- * 레거시 8클래스(bard/cleric/druid/fighter/ranger/rogue/witch/wizard)는 기존 CLASS_PROF_TABLE 권위 유지.
  * 의존: cs_pf2e.js(PF2eData). 미준비 시 레거시 CLASSES 폴백.
  */
 (function (root) {
@@ -12,12 +11,10 @@
 
   let _ready = false, _index = null, _list = null;
 
-  const LEGACY = new Set(['bard', 'cleric', 'druid', 'fighter', 'ranger', 'rogue', 'witch', 'wizard']);
   const RANK = { 0: 0, 1: 2, 2: 4, 3: 6, 4: 8 };  // FVTT rank → contrib
   const RANK_KO = { 0: '미숙련', 2: '숙련', 4: '전문가', 6: '달인', 8: '전설' };
-  const KEY_KO = { str: '근력', dex: '민첩', con: '건강', int: '지능', wis: '지혜', cha: '매력' };
   const _FOCUS_ONLY = new Set(['champion']); // spellcasting=1이지만 집중 주문 전용(슬롯 없음) — 가드 예외
-  // 시전 방식/전통/신격기술 = 데이터 단일 소스 `data/override/classes.json` (slug→{casting,tradition,deity_skill}).
+  // 시전 방식/전통/신격기술 = 데이터 단일 소스 `data/store/classes.json`에 함께 들어 있는 칸 (slug→{casting,tradition,deity_skill}).
   // FVTT classes.base엔 spellcasting:0|1(시전자 여부)만 있고 준비/즉흥·전통은 없음(시스템 TS 코드 영역) → 큐레이션 필수.
   // 코드 맵으로 두면 신규 클래스 추가 시 무음 누락(v0.92 회귀: 코어 8클래스 casting=null → 주문 탭 미표시) →
   // 데이터로 이전 + _build()의 spellcasting=1 정합 가드가 누락을 즉시 경고. 선택형 전통(소서러 혈통 등)='any'.
@@ -454,23 +451,16 @@
     if (!DB) { DB = root.BLOODLINE_DB = {}; }
     for (const r of (rows || [])) { if (r && r.slug) DB[r.slug] = r; }
   }
-  function _fillBloodlineGuide(guide) {
-    // 「혈통 항목 읽는 법」 공통 용어 설명(전 혈통 공통) → 전역 BLOODLINE_GUIDE.
-    if (!Array.isArray(guide)) return;
-    const G = (typeof BLOODLINE_GUIDE !== 'undefined') ? BLOODLINE_GUIDE : root.BLOODLINE_GUIDE;
-    if (!G) { root.BLOODLINE_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
   function loadBloodlines() {
     if (_bloodlinesLoaded) return Promise.resolve();
     if (isNode) {
       const fs = require('fs');
       for (const p of ['data/derived/bloodlines.json', 'dev/data/derived/bloodlines.json', '/tmp/PF2e-publish/dev/data/derived/bloodlines.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillBloodlineDB(j.rows); _fillBloodlineGuide(j.guide); _bloodlinesLoaded = true; break; } catch (e) {}
+        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillBloodlineDB(j.rows); _bloodlinesLoaded = true; break; } catch (e) {}
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/bloodlines.json?v=1.05').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _fillBloodlineGuide(j.guide); _bloodlinesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/bloodlines.json?v=1.05').then(r => r.json()).then(j => { _fillBloodlineDB(j.rows); _bloodlinesLoaded = true; }).catch(() => {});
   }
 
   // 오라클 신비 정본 메타 = data/derived/oracle_mysteries.json → 런타임 MYSTERY_DB 채움.
@@ -481,300 +471,36 @@
     if (!DB) { DB = root.MYSTERY_DB = {}; }
     for (const r of (rows || [])) { if (r && r.slug) DB[r.slug] = r; }
   }
-  function _fillMysteryGuide(guide) {
-    // 「신비 항목 읽는 법」 공통 용어 설명(전 신비 공통) → 전역 MYSTERY_GUIDE.
-    if (!Array.isArray(guide)) return;
-    const G = (typeof MYSTERY_GUIDE !== 'undefined') ? MYSTERY_GUIDE : root.MYSTERY_GUIDE;
-    if (!G) { root.MYSTERY_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
   function loadMysteries() {
     if (_mysteriesLoaded) return Promise.resolve();
     if (isNode) {
       const fs = require('fs');
       for (const p of ['data/derived/oracle_mysteries.json', 'dev/data/derived/oracle_mysteries.json', '/tmp/PF2e-publish/dev/data/derived/oracle_mysteries.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillMysteryDB(j.rows); _fillMysteryGuide(j.guide); _mysteriesLoaded = true; break; } catch (e) {}
+        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillMysteryDB(j.rows); _mysteriesLoaded = true; break; } catch (e) {}
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/oracle_mysteries.json?v=1.05').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _fillMysteryGuide(j.guide); _mysteriesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/oracle_mysteries.json?v=1.05').then(r => r.json()).then(j => { _fillMysteryDB(j.rows); _mysteriesLoaded = true; }).catch(() => {});
   }
 
-  // 위저드 비전 학파 정본 메타 = data/derived/wizard_schools.json → 런타임 WIZARD_SCHOOL_DB/GUIDE 채움.
-  //   cs_feat_effects($school_advanced)/모달 가이드가 소비. 소서러 BLOODLINE_DB·오라클 MYSTERY_DB와 동일 패턴.
+  // 위저드 비전 학파 정본 메타 = data/derived/wizard_schools.json → 런타임 WIZARD_SCHOOL_DB 채움.
+  //   cs_feat_effects($school_advanced)가 소비. 소서러 BLOODLINE_DB·오라클 MYSTERY_DB와 동일 패턴.
   let _wizardSchoolsLoaded = false;
   function _fillWizardSchoolDB(rows) {
     let DB = (typeof WIZARD_SCHOOL_DB !== 'undefined') ? WIZARD_SCHOOL_DB : root.WIZARD_SCHOOL_DB;
     if (!DB) { DB = root.WIZARD_SCHOOL_DB = {}; }
     for (const r of (rows || [])) { if (r && r.slug) DB[r.slug] = r; }
   }
-  function _fillWizardSchoolGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof WIZARD_SCHOOL_GUIDE !== 'undefined') ? WIZARD_SCHOOL_GUIDE : root.WIZARD_SCHOOL_GUIDE;
-    if (!G) { root.WIZARD_SCHOOL_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
   function loadWizardSchools() {
     if (_wizardSchoolsLoaded) return Promise.resolve();
     if (isNode) {
       const fs = require('fs');
       for (const p of ['data/derived/wizard_schools.json', 'dev/data/derived/wizard_schools.json', '/tmp/PF2e-publish/dev/data/derived/wizard_schools.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillWizardSchoolDB(j.rows); _fillWizardSchoolGuide(j.guide); _wizardSchoolsLoaded = true; break; } catch (e) {}
+        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillWizardSchoolDB(j.rows); _wizardSchoolsLoaded = true; break; } catch (e) {}
       }
       return Promise.resolve();
     }
-    return fetch('data/derived/wizard_schools.json?v=1.05').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _fillWizardSchoolGuide(j.guide); _wizardSchoolsLoaded = true; }).catch(() => {});
-  }
-
-  // 바드 뮤즈 가이드 = data/derived/bard_muses.json → BARD_MUSE_GUIDE 채움(모달 「뮤즈 항목 읽는 법」).
-  //   뮤즈별 부여는 subclasses.json 소유 → 여기선 guide만.
-  let _bardMusesLoaded = false;
-  function _fillBardMuseGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof BARD_MUSE_GUIDE !== 'undefined') ? BARD_MUSE_GUIDE : root.BARD_MUSE_GUIDE;
-    if (!G) { root.BARD_MUSE_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadBardMuses() {
-    if (_bardMusesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/bard_muses.json', 'dev/data/derived/bard_muses.json', '/tmp/PF2e-publish/dev/data/derived/bard_muses.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillBardMuseGuide(j.guide); _bardMusesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/bard_muses.json?v=1.05').then(r => r.json()).then(j => { _fillBardMuseGuide(j.guide); _bardMusesLoaded = true; }).catch(() => {});
-  }
-
-  // 마녀 후원자 가이드 = data/derived/witch_patrons.json → WITCH_PATRON_GUIDE(모달 「후원자 항목 읽는 법」).
-  let _witchPatronsLoaded = false;
-  function _fillWitchPatronGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof WITCH_PATRON_GUIDE !== 'undefined') ? WITCH_PATRON_GUIDE : root.WITCH_PATRON_GUIDE;
-    if (!G) { root.WITCH_PATRON_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadWitchPatrons() {
-    if (_witchPatronsLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/witch_patrons.json', 'dev/data/derived/witch_patrons.json', '/tmp/PF2e-publish/dev/data/derived/witch_patrons.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillWitchPatronGuide(j.guide); _witchPatronsLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/witch_patrons.json?v=1.05').then(r => r.json()).then(j => { _fillWitchPatronGuide(j.guide); _witchPatronsLoaded = true; }).catch(() => {});
-  }
-
-  // 드루이드 교단 가이드 = data/derived/druid_orders.json → DRUID_ORDER_GUIDE(모달 「교단 항목 읽는 법」).
-  //   교단별 부여는 subclasses.json 소유 → 여기선 guide만.
-  let _druidOrdersLoaded = false;
-  function _fillDruidOrderGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof DRUID_ORDER_GUIDE !== 'undefined') ? DRUID_ORDER_GUIDE : root.DRUID_ORDER_GUIDE;
-    if (!G) { root.DRUID_ORDER_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadDruidOrders() {
-    if (_druidOrdersLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/druid_orders.json', 'dev/data/derived/druid_orders.json', '/tmp/PF2e-publish/dev/data/derived/druid_orders.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillDruidOrderGuide(j.guide); _druidOrdersLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/druid_orders.json?v=1.05').then(r => r.json()).then(j => { _fillDruidOrderGuide(j.guide); _druidOrdersLoaded = true; }).catch(() => {});
-  }
-
-  // 레인저 사냥 방식 가이드 = data/derived/ranger_edges.json → RANGER_EDGE_GUIDE(모달 「사냥 방식 항목 읽는 법」).
-  //   방식별 효과는 subclasses.json 소유 → 여기선 guide만. 레인저=주문 없음(전통/집중주문/금기 없음).
-  let _rangerEdgesLoaded = false;
-  function _fillRangerEdgeGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof RANGER_EDGE_GUIDE !== 'undefined') ? RANGER_EDGE_GUIDE : root.RANGER_EDGE_GUIDE;
-    if (!G) { root.RANGER_EDGE_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadRangerEdges() {
-    if (_rangerEdgesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/ranger_edges.json', 'dev/data/derived/ranger_edges.json', '/tmp/PF2e-publish/dev/data/derived/ranger_edges.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillRangerEdgeGuide(j.guide); _rangerEdgesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/ranger_edges.json?v=1.05').then(r => r.json()).then(j => { _fillRangerEdgeGuide(j.guide); _rangerEdgesLoaded = true; }).catch(() => {});
-  }
-
-  // 로그 수법 가이드 = data/derived/rogue_rackets.json → ROGUE_RACKET_GUIDE(모달 「수법 항목 읽는 법」).
-  //   라켓별 효과는 subclasses.json 소유 → 여기선 guide만. 로그=주문 없음(비전 트릭스터=APG 미보유, 제거).
-  let _rogueRacketsLoaded = false;
-  function _fillRogueRacketGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof ROGUE_RACKET_GUIDE !== 'undefined') ? ROGUE_RACKET_GUIDE : root.ROGUE_RACKET_GUIDE;
-    if (!G) { root.ROGUE_RACKET_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadRogueRackets() {
-    if (_rogueRacketsLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/rogue_rackets.json', 'dev/data/derived/rogue_rackets.json', '/tmp/PF2e-publish/dev/data/derived/rogue_rackets.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillRogueRacketGuide(j.guide); _rogueRacketsLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/rogue_rackets.json?v=1.05').then(r => r.json()).then(j => { _fillRogueRacketGuide(j.guide); _rogueRacketsLoaded = true; }).catch(() => {});
-  }
-
-  // 챔피언 원인 가이드 = data/derived/champion_causes.json → CHAMPION_CAUSE_GUIDE(모달 「원인 항목 읽는 법」).
-  //   원인별 신조/금기/반응은 subclasses.json 소유 → 여기선 guide만. 신격·성별화·헌신 주문=모달 인라인 컨트롤.
-  let _championCausesLoaded = false;
-  function _fillChampionCauseGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof CHAMPION_CAUSE_GUIDE !== 'undefined') ? CHAMPION_CAUSE_GUIDE : root.CHAMPION_CAUSE_GUIDE;
-    if (!G) { root.CHAMPION_CAUSE_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadChampionCauses() {
-    if (_championCausesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/champion_causes.json', 'dev/data/derived/champion_causes.json', '/tmp/PF2e-publish/dev/data/derived/champion_causes.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillChampionCauseGuide(j.guide); _championCausesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/champion_causes.json?v=1.05').then(r => r.json()).then(j => { _fillChampionCauseGuide(j.guide); _championCausesLoaded = true; }).catch(() => {});
-  }
-
-  // 바바리안 본능 가이드 = data/derived/barbarian_instincts.json → BARBARIAN_INSTINCT_GUIDE(모달 「본능 항목 읽는 법」).
-  //   본능별 능력은 subclasses.json(FVTT _desc_ko) 소유 → 여기선 guide만. 바바리안=주문 없음(분노 기반).
-  let _barbarianInstinctsLoaded = false;
-  function _fillBarbarianInstinctGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof BARBARIAN_INSTINCT_GUIDE !== 'undefined') ? BARBARIAN_INSTINCT_GUIDE : root.BARBARIAN_INSTINCT_GUIDE;
-    if (!G) { root.BARBARIAN_INSTINCT_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadBarbarianInstincts() {
-    if (_barbarianInstinctsLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/barbarian_instincts.json', 'dev/data/derived/barbarian_instincts.json', '/tmp/PF2e-publish/dev/data/derived/barbarian_instincts.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillBarbarianInstinctGuide(j.guide); _barbarianInstinctsLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/barbarian_instincts.json?v=1.05').then(r => r.json()).then(j => { _fillBarbarianInstinctGuide(j.guide); _barbarianInstinctsLoaded = true; }).catch(() => {});
-  }
-
-  // 수사관 방법론 가이드 = data/derived/investigator_methodologies.json → INVESTIGATOR_METHODOLOGY_GUIDE(모달 「방법론 항목 읽는 법」).
-  //   방법론별 상세는 subclasses.json(build_subclasses investigator 브랜치) 소유 → 여기선 guide만. 수사관=주문 없음(계략 세우기 기반).
-  let _investigatorMethodologiesLoaded = false;
-  function _fillInvestigatorMethodologyGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof INVESTIGATOR_METHODOLOGY_GUIDE !== 'undefined') ? INVESTIGATOR_METHODOLOGY_GUIDE : root.INVESTIGATOR_METHODOLOGY_GUIDE;
-    if (!G) { root.INVESTIGATOR_METHODOLOGY_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadInvestigatorMethodologies() {
-    if (_investigatorMethodologiesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/investigator_methodologies.json', 'dev/data/derived/investigator_methodologies.json', '/tmp/PF2e-publish/dev/data/derived/investigator_methodologies.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillInvestigatorMethodologyGuide(j.guide); _investigatorMethodologiesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/investigator_methodologies.json?v=1.05').then(r => r.json()).then(j => { _fillInvestigatorMethodologyGuide(j.guide); _investigatorMethodologiesLoaded = true; }).catch(() => {});
-  }
-
-  // 스워시버클러 스타일 가이드 = data/derived/swashbuckler_styles.json → SWASHBUCKLER_STYLE_GUIDE(모달 「스타일 항목 읽는 법」).
-  //   스타일별 상세는 subclasses.json(build_subclasses swashbuckler 브랜치) 소유 → 여기선 guide만. 스워시버클러=주문 없음(판아슈 기반).
-  let _swashbucklerStylesLoaded = false;
-  function _fillSwashbucklerStyleGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof SWASHBUCKLER_STYLE_GUIDE !== 'undefined') ? SWASHBUCKLER_STYLE_GUIDE : root.SWASHBUCKLER_STYLE_GUIDE;
-    if (!G) { root.SWASHBUCKLER_STYLE_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadSwashbucklerStyles() {
-    if (_swashbucklerStylesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/swashbuckler_styles.json', 'dev/data/derived/swashbuckler_styles.json', '/tmp/PF2e-publish/dev/data/derived/swashbuckler_styles.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillSwashbucklerStyleGuide(j.guide); _swashbucklerStylesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/swashbuckler_styles.json?v=1.05').then(r => r.json()).then(j => { _fillSwashbucklerStyleGuide(j.guide); _swashbucklerStylesLoaded = true; }).catch(() => {});
-  }
-
-  // 연금술사 연구 분야 가이드 = data/derived/alchemist_research_fields.json → ALCHEMIST_RESEARCH_FIELD_GUIDE(모달 「연구 분야 항목 읽는 법」).
-  //   분야별 상세는 subclasses.json(FVTT _desc_ko) 소유 → 여기선 guide만(바바리안 방식). 연금술사=주문 없음.
-  let _alchemistResearchFieldsLoaded = false;
-  function _fillAlchemistResearchFieldGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof ALCHEMIST_RESEARCH_FIELD_GUIDE !== 'undefined') ? ALCHEMIST_RESEARCH_FIELD_GUIDE : root.ALCHEMIST_RESEARCH_FIELD_GUIDE;
-    if (!G) { root.ALCHEMIST_RESEARCH_FIELD_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadAlchemistResearchFields() {
-    if (_alchemistResearchFieldsLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/alchemist_research_fields.json', 'dev/data/derived/alchemist_research_fields.json', '/tmp/PF2e-publish/dev/data/derived/alchemist_research_fields.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillAlchemistResearchFieldGuide(j.guide); _alchemistResearchFieldsLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/alchemist_research_fields.json?v=1.05').then(r => r.json()).then(j => { _fillAlchemistResearchFieldGuide(j.guide); _alchemistResearchFieldsLoaded = true; }).catch(() => {});
-  }
-
-  // 파이터 「클래스 핵심 특징」 가이드 = data/derived/fighter_features.json → FIGHTER_GUIDE(모달 「클래스 핵심 특징」 박스).
-  //   ⚠ 파이터=서브클래스 없음 → 서브클래스 드롭다운 대신 이 안내만 표시(cs_modal). 여기선 guide만.
-  let _fighterFeaturesLoaded = false;
-  function _fillFighterGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof FIGHTER_GUIDE !== 'undefined') ? FIGHTER_GUIDE : root.FIGHTER_GUIDE;
-    if (!G) { root.FIGHTER_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadFighterFeatures() {
-    if (_fighterFeaturesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/fighter_features.json', 'dev/data/derived/fighter_features.json', '/tmp/PF2e-publish/dev/data/derived/fighter_features.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillFighterGuide(j.guide); _fighterFeaturesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/fighter_features.json?v=1.05').then(r => r.json()).then(j => { _fillFighterGuide(j.guide); _fighterFeaturesLoaded = true; }).catch(() => {});
-  }
-
-  // 몽크 「클래스 핵심 특징」 가이드 = data/derived/monk_features.json → MONK_GUIDE(모달 「클래스 핵심 특징」 박스).
-  //   ⚠ 몽크=서브클래스 없음 → 서브클래스 드롭다운 대신 이 안내만 표시(cs_modal). 여기선 guide만.
-  let _monkFeaturesLoaded = false;
-  function _fillMonkGuide(guide) {
-    if (!Array.isArray(guide)) return;
-    const G = (typeof MONK_GUIDE !== 'undefined') ? MONK_GUIDE : root.MONK_GUIDE;
-    if (!G) { root.MONK_GUIDE = guide.slice(); return; }
-    G.length = 0; for (const g of guide) G.push(g);
-  }
-  function loadMonkFeatures() {
-    if (_monkFeaturesLoaded) return Promise.resolve();
-    if (isNode) {
-      const fs = require('fs');
-      for (const p of ['data/derived/monk_features.json', 'dev/data/derived/monk_features.json', '/tmp/PF2e-publish/dev/data/derived/monk_features.json']) {
-        try { const j = JSON.parse(fs.readFileSync(p, 'utf8')); _fillMonkGuide(j.guide); _monkFeaturesLoaded = true; break; } catch (e) {}
-      }
-      return Promise.resolve();
-    }
-    return fetch('data/derived/monk_features.json?v=1.05').then(r => r.json()).then(j => { _fillMonkGuide(j.guide); _monkFeaturesLoaded = true; }).catch(() => {});
+    return fetch('data/derived/wizard_schools.json?v=1.05').then(r => r.json()).then(j => { _fillWizardSchoolDB(j.rows); _wizardSchoolsLoaded = true; }).catch(() => {});
   }
 
   async function init() {
@@ -785,19 +511,7 @@
     if (isNode) { _ensureProfTable(); _ensureSubProfTable(); } else { await _ensureProfTable(); await _ensureSubProfTable(); }
     if (isNode) loadBloodlines(); else await loadBloodlines();  // 소서러 혈통 메타(subclassList 보강 전 필요)
     if (isNode) loadMysteries(); else await loadMysteries();    // 오라클 신비 메타(subclassList 보강 전 필요)
-    if (isNode) loadWizardSchools(); else await loadWizardSchools();  // 위저드 학파 메타($school_advanced·가이드용)
-    if (isNode) loadBardMuses(); else await loadBardMuses();          // 바드 뮤즈 가이드
-    if (isNode) loadWitchPatrons(); else await loadWitchPatrons();    // 마녀 후원자 가이드
-    if (isNode) loadDruidOrders(); else await loadDruidOrders();      // 드루이드 교단 가이드
-    if (isNode) loadRangerEdges(); else await loadRangerEdges();      // 레인저 사냥 방식 가이드
-    if (isNode) loadRogueRackets(); else await loadRogueRackets();    // 로그 수법 가이드
-    if (isNode) loadChampionCauses(); else await loadChampionCauses();  // 챔피언 원인 가이드
-    if (isNode) loadBarbarianInstincts(); else await loadBarbarianInstincts();  // 바바리안 본능 가이드
-    if (isNode) loadInvestigatorMethodologies(); else await loadInvestigatorMethodologies();  // 수사관 방법론 가이드
-    if (isNode) loadSwashbucklerStyles(); else await loadSwashbucklerStyles();  // 스워시버클러 스타일 가이드
-    if (isNode) loadAlchemistResearchFields(); else await loadAlchemistResearchFields();  // 연금술사 연구 분야 가이드
-    if (isNode) loadFighterFeatures(); else await loadFighterFeatures();  // 파이터 핵심 특징 가이드(서브클래스 없음)
-    if (isNode) loadMonkFeatures(); else await loadMonkFeatures();  // 몽크 핵심 특징 가이드(서브클래스 없음)
+    if (isNode) loadWizardSchools(); else await loadWizardSchools();  // 위저드 학파 메타($school_advanced용)
     if (isNode) loadFamiliarData(); else await loadFamiliarData();    // 사역마 능력 개수표 + 능력 사전(펫 시스템)
     if (isNode) loadSubclasses(); else await loadSubclasses();  // 단일소스 로드(비었을 때). 채워지면 아래 조립은 자연 스킵.
     if (isNode) loadDoctrines(); else await loadDoctrines();    // (subclasses.json에 cleric 포함 → 가드로 스킵. 빌드 하니스 조립 경로에서만 실주입)
@@ -818,7 +532,7 @@
       // v0.92 회귀(코어 8클래스 casting 누락→주문 탭 미표시)가 무음으로 재발하지 못하게.
       // 예외: 집중 주문 전용 클래스(슬롯 시전 아님 → casting 없음이 정상).
       if (doc.system.spellcasting === 1 && !_FOCUS_ONLY.has(slug) && !leg.casting && typeof console !== 'undefined')
-        console.warn('[PF2eClass] 시전 클래스인데 casting 큐레이션 누락(주문 탭 미표시 위험):', slug, '→ data/override/classes.json에 casting/tradition 추가 필요');
+        console.warn('[PF2eClass] 시전 클래스인데 casting 큐레이션 누락(주문 탭 미표시 위험):', slug, '→ data/store/classes.json 의 그 클래스에 casting/tradition 추가 필요');
     }
     _list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'ko'));
   }
@@ -850,7 +564,7 @@
       key_attrs: key.slice(),  // 핵심 속성 옵션(단일이면 자동 선택, ['dex','str']면 빌더에서 택1)
       saves: { fort: RANK_KO[RANK[s.savingThrows.fortitude]], ref: RANK_KO[RANK[s.savingThrows.reflex]], will: RANK_KO[RANK[s.savingThrows.will]] },
       perc: RANK_KO[RANK[s.perception]] || '미숙련',
-      tradition: doc.tradition || null, casting: doc.casting || null,   // ← data/override/classes.json (L3 조인 부착)
+      tradition: doc.tradition || null, casting: doc.casting || null,   // ← data/store/classes.json 의 casting/tradition
       deity_skill: !!doc.deity_skill,  // 클레릭: 신격 선택 시 자동 숙련 게이트(cs_modal deitySkill)
       // 성장 계획 = 클래스별 재주/기술 획득 레벨(FVTT system.*FeatLevels). getGrowthTable가 파생.
       growth: {
@@ -869,9 +583,7 @@
     };
   }
 
-  // 숙련 진행표: 레거시는 기존 CLASS_PROF_TABLE, 신규는 CLASS_PROF_EXT
   function classProfTable(slug) { return (_profTable && _profTable[slug]) || null; }
-  function isLegacy(slug) { return LEGACY.has(slug); }
 
   function classList() { return _list ? _list.slice() : []; }
   // 닫힌 책에서 이미 고른 항목(목록에는 안 나온다). 못 찾은 것도 기억해 다시 찾지 않는다.
@@ -881,7 +593,7 @@
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성
   function rebuild() { if (_ready) _build(); }
-const API = { init, ready, rebuild, reviveSubclass, classList, getClassLegacy, classToLegacy, classProfTable, subclassProfTable, subclassGrantTable, isLegacy, classFeatures, classFeatureRoster, subclassList, spellTable, loadBloodlines, loadMysteries, loadWizardSchools, loadBardMuses, loadWitchPatrons, loadDruidOrders, loadRangerEdges, loadRogueRackets, loadChampionCauses, loadBarbarianInstincts, familiarAbilityCount, familiarAbility };
+const API = { init, ready, rebuild, reviveSubclass, classList, getClassLegacy, classToLegacy, classProfTable, subclassProfTable, subclassGrantTable, classFeatures, classFeatureRoster, subclassList, spellTable, loadBloodlines, loadMysteries, loadWizardSchools, familiarAbilityCount, familiarAbility };
   root.PF2eClass = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

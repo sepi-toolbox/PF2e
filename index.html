@@ -119,7 +119,6 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="equipment_db.js?v=1.05"></script>
 <script src="class_features_db.js?v=1.05"></script>
 <script src="effects_db.js?v=1.05"></script>
 <script src="prereqs_db.js?v=1.05"></script>
@@ -127,24 +126,6 @@ window.PF2eBooksSession = function(sid){
 <script src="pf-ui.js?v=1.05"></script>
 <script src="picker-tools.js?v=1.05"></script>
 <script src="gear-shell.js?v=1.05"></script>
-<script>
-// Verify class_features_db loaded (센티널 = CLASS_AUTO_SPELLS; CLASS_AUTO_FEATS는 v0.158 폐기)
-if (typeof CLASS_AUTO_SPELLS === 'undefined') {
-  console.error('⚠ class_features_db.js FAILED — creating fallback');
-  var CLASS_PROF_TABLE = {};
-  var SUBCLASS_PROF_TABLE = {};
-  var CLASS_FEATURE_NAMES = {};
-  var SUBCLASS_AUTO_FEATS = {};
-  var CLASS_AUTO_SPELLS = {};
-  var SUBCLASS_AUTO_SPELLS = {};
-  var SUBCLASS_FEATURE_NAMES = {};
-  var PATRON_TRADITION = {};
-  var DOMAIN_DB = {};
-  var DIVINE_FONT_SLOTS = {};
-} else {
-  console.log('✓ class_features_db.js loaded — 클래스 자동부여=성장표 로스터(CLASS_FEATURE_NAMES)');
-}
-</script>
 <link rel="stylesheet" href="app-shell.css?v=1.05">
 <style>
 /* ═══════════════════════════════════════════
@@ -191,13 +172,6 @@ body{
    TOP CHROME — 응집된 헤더 스택
    (auth-bar · slot-bar · session-bar · header)
    ══════════════════════════════════ */
-#auth-bar{
-  position:sticky;top:0;z-index:9999;
-  background:#141414;
-  padding:6px 16px;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  font-size:12px;
-}
 #save-status{color:var(--text2);font-size:11px;}
 /* #auth-area · .auth-user · .btn-google → app-shell.css(공유) */
 #slot-bar{
@@ -208,18 +182,6 @@ body{
 }
 
 /* MAIN HEADER (#header, .app-header) → app-shell.css(공유) */
-.btn-select{
-  background:transparent;border:1px solid var(--border2);color:var(--text2);
-  padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;
-  text-align:left;white-space:nowrap;
-}
-.btn-select:hover{border-color:var(--accent);color:var(--accent);}
-.btn-select.filled{border-color:var(--accent);color:var(--accent);}
-.heritage-chip{
-  display:inline-block;background:var(--bg3);border:1px solid var(--border2);
-  border-radius:3px;padding:2px 8px;font-size:10px;color:var(--text2);cursor:pointer;margin-top:2px;
-}
-.heritage-chip.filled{border-color:var(--accent);color:var(--accent);}
 /* .hdr-actions → app-shell.css(공유) */
 .btn{padding:5px 12px;border-radius:4px;cursor:pointer;font-size:11px;border:1px solid;line-height:1.2;transition:background .12s,border-color .12s,color .12s;display:inline-flex;align-items:center;gap:5px;}
 .btn-confirm{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
@@ -230,8 +192,6 @@ body{
 .btn-cancel{background:var(--bg3);border-color:var(--border2);color:var(--text2);}
 .btn-cancel:hover{border-color:var(--red);color:var(--red);}
 /* ── 공통 시맨틱 버튼 (상단 바·헤더 액션) ── */
-.btn-accent{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-.btn-accent:hover{background:#3a2200;}
 /* .btn-ghost → app-shell.css(공유) */
 .btn-danger{background:var(--red-bg);border-color:var(--red);color:var(--red-light);}
 .btn-danger:hover{background:#3a1410;border-color:var(--red-light);}
@@ -314,8 +274,6 @@ body{
 /* 업데이트로그·버그제보 모달 CSS → gear-shell.js(공유 주입) */
 /* .gear-update-dot · 톱니 has-update 레드닷 → app-shell.css(공유) */
 /* ── 방어 능력 박스 헤더의 아이콘 버튼 (휴식/상태이상) ── */
-.def-icon-btn{background:var(--bg4);border:1px solid var(--border2);color:var(--text2);width:26px;height:24px;border-radius:5px;cursor:pointer;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;transition:border-color .12s,color .12s;}
-.def-icon-btn:hover{border-color:var(--accent);color:var(--accent);}
 /* ── FVTT pf2e 스타일 프레임 아이콘 (.item-image.framed 차용) ──
    24px 정사각 + 1px 암색 + 2px 청동(#9f725b) 이중 링 + 내부 그림자 */
 .item-icon{width:24px;height:24px;border-radius:2px;object-fit:cover;flex-shrink:0;margin-right:8px;vertical-align:middle;
@@ -569,13 +527,6 @@ body{
   padding:3px 4px;border-radius:4px;transition:background .1s;
 }
 .skill-row:hover{background:var(--bg3);}
-.skill-gear{font-size:10px;color:var(--text2);width:14px;flex-shrink:0;}
-.skill-prof{
-  background:var(--bg3);border:1px solid var(--border2);color:var(--text2);
-  padding:1px 3px;border-radius:2px;font-size:10px;cursor:pointer;
-  min-width:30px;text-align:center;
-}
-.skill-prof option{background:var(--bg2);}
 .skill-attr{font-size:10px;color:var(--text2);width:26px;flex-shrink:0;}
 .skill-name{font-size:12px;flex:1;color:var(--text);}
 .skill-total{font-size:13px;font-weight:700;color:var(--accent);width:28px;text-align:right;}
@@ -583,18 +534,6 @@ body{
 /* ══════════════════════════════════
    SIDEBAR (left col)
    ══════════════════════════════════ */
-.sidebar-section{
-  background:var(--bg3);border:1px solid var(--border);border-radius:6px;
-  padding:8px;margin-bottom:8px;
-}
-.sidebar-section-title{
-  font-size:9px;color:var(--accent);text-transform:uppercase;
-  letter-spacing:1px;margin-bottom:6px;font-weight:600;
-}
-.sidebar-row{
-  display:flex;align-items:center;gap:6px;margin-bottom:5px;
-}
-.sidebar-row label{font-size:10px;color:var(--text2);min-width:44px;}
 
 /* ══════════════════════════════════
    WEAPON PROFICIENCY BAR
@@ -676,43 +615,6 @@ body{
   background:var(--bg3);overflow:hidden;transition:opacity .2s;
 }
 .defense-card.stowed{opacity:.45;border-style:dashed;}
-.defense-card-header{
-  display:flex;align-items:center;gap:4px;padding:4px 8px;
-  background:var(--bg4);border-bottom:1px solid var(--border);
-  flex-wrap:wrap;
-}
-.defense-card-body{padding:6px 10px;}
-.defense-card-name{
-  font-size:13px;font-weight:700;color:var(--text);
-  display:flex;align-items:center;gap:4px;
-  margin-bottom:2px;
-}
-.defense-card-stats{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  font-size:11px;color:var(--text2);
-}
-.defense-card-stats .stat-item{
-  display:flex;align-items:center;gap:3px;
-}
-.defense-card-stats .stat-val{color:var(--text);font-weight:600;}
-.defense-btn{
-  background:var(--bg2);border:1px solid var(--border2);color:var(--text2);
-  padding:2px 6px;border-radius:3px;cursor:pointer;font-size:10px;
-  transition:border-color .15s,color .15s;
-}
-.defense-btn:hover{border-color:var(--accent);color:var(--accent);}
-.defense-btn.danger:hover{border-color:var(--red);color:var(--red-light);}
-.defense-panel-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;
-}
-@media(max-width:600px){
-  .defense-panel-grid{grid-template-columns:1fr;}
-}
-.defense-panel-left{border-right:1px solid var(--border);}
-@media(max-width:600px){
-  .defense-panel-left{border-right:none;border-bottom:1px solid var(--border);}
-}
-.defense-conditions{padding:8px 10px;}
 
 .weapon-card.dropped{opacity:.35;border-style:dotted;border-color:var(--red-light,#c66);}
 .weapon-btn.action-cost{font-size:8px;color:var(--text2);margin-left:1px;}
@@ -766,10 +668,8 @@ body{
 .weapon-reorder:disabled{opacity:.3;cursor:default;}
 .weapon-popup{position:fixed;z-index:10003;background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;border:1px solid var(--border2);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.4);padding:8px;min-width:200px;max-width:280px;max-height:70vh;overflow-y:auto;}
 .weapon-popup .wpop-title{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--border);}
-.weapon-popup .wpop-sec{font-size:10px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.4px;margin:8px 0 4px;}
 .weapon-popup > button{display:flex;align-items:center;gap:6px;width:100%;text-align:left;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:5px;padding:8px 10px;margin-bottom:4px;font-size:12px;cursor:pointer;font-family:var(--bs);}
 .weapon-popup > button:hover{border-color:var(--accent);color:var(--accent);}
-.weapon-popup .wpop-note{font-size:11px;color:var(--text2);line-height:1.5;padding:2px 0 4px;}
 .weapon-btn.wb-roll{background:#6e1414 url("data/fvtt-assets/sheet/red_bg.webp") repeat;border-color:#7a1d1d;color:#f3e7cd;font-weight:700;}
 .weapon-btn.wb-roll:hover{filter:brightness(1.1);color:#fff;}
 .weapon-stat{
@@ -871,7 +771,6 @@ body{
 .spell-slot-row{display:flex;align-items:center;padding:6px 12px;border-bottom:1px solid var(--border);gap:6px;transition:background .12s,box-shadow .12s;}
 .spell-slot-row:hover{background:var(--bg4);box-shadow:inset 3px 0 0 var(--accent);}
 /* FVTT식 아이템 이름 셀 (아이콘+이름 정렬) — 인라인 정리용 공용 클래스 */
-.item-name-cell{display:flex;align-items:center;min-width:0;}
 .spell-slot-name{flex:1;font-size:13px;color:var(--text);cursor:pointer;}
 .spell-slot-name .spell-actions-inline{font-size:11px;color:var(--accent);margin-left:4px;}
 .spell-slot-name.empty{color:var(--text2);font-style:italic;}
@@ -884,8 +783,6 @@ body{
   width:40px;font-size:10px;font-weight:600;color:var(--accent);text-align:center;
   cursor:pointer;user-select:none;
 }
-.spell-cast-label.cast-used{color:var(--text2);text-decoration:line-through;}
-.spell-slot-row.slot-used{opacity:0.35;}
 
 /* Slot fire icons */
 .spell-slots-used{display:flex;gap:3px;padding:4px 12px;align-items:center;}
@@ -901,7 +798,6 @@ body{
   text-align:center;border:1px solid var(--border);
 }
 .spell-slot-table td{padding:3px 6px;border:1px solid var(--border);text-align:center;}
-.slot-check{width:14px;height:14px;cursor:pointer;accent-color:var(--red);}
 .spell-entry{display:flex;gap:6px;align-items:center;padding:3px 4px;border-radius:3px;margin-bottom:2px;cursor:pointer;}
 .spell-entry:hover{background:var(--bg3);}
 .spell-entry:hover .spell-entry-name{color:var(--accent);}
@@ -925,13 +821,6 @@ body{
   background:transparent;border:none;color:var(--text);outline:none;font-size:12px;
 }
 .feat-entry input:focus{background:var(--bg4);padding:1px 3px;border-radius:2px;}
-.feat-entry-header{display:flex;align-items:center;gap:4px;margin-bottom:2px;}
-.feat-name-display{
-  flex:1;font-size:12px;color:var(--text);cursor:pointer;
-  padding:2px 3px;border-radius:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.feat-name-display:hover{color:var(--accent);background:var(--bg4);}
 .feat-src{font-size:10px;color:var(--text2);display:flex;align-items:center;gap:4px;}
 .feat-traits-row{
   display:none;padding:4px 8px 0;
@@ -944,59 +833,22 @@ body{
 }
 .feat-entry.expanded .feat-detail{display:block;}
 .feat-entry.expanded{border-color:var(--accent);background:var(--bg2);}
-.feat-choice-ctrl select,.feat-choice-ctrl input{
-  -webkit-appearance:none;appearance:none;font-family:inherit;
-  min-height:36px;box-sizing:border-box;
-}
-.feat-choice-ctrl button{min-height:36px;}
-@media(max-width:600px){
-  .feat-choice-ctrl select,.feat-choice-ctrl input{font-size:16px!important;min-height:40px;}
-  .feat-choice-ctrl button{min-height:40px;font-size:14px!important;}
-}
 
 /* ══════════════════════════════════
    EQUIPMENT
    ══════════════════════════════════ */
-.equip-row{
-  display:flex;gap:6px;align-items:center;padding:6px 4px;
-  border-bottom:1px solid var(--border);font-size:12px;
-}
 .qty-btn{
   width:24px;height:24px;border:1px solid var(--border2);border-radius:4px;
   background:var(--bg4);color:var(--text);font-size:14px;font-weight:700;
   cursor:pointer;display:flex;align-items:center;justify-content:center;
 }
 .qty-btn:hover{border-color:var(--accent);color:var(--accent);}
-.equip-toggle{
-  font-size:10px;padding:3px 8px;border:1px solid var(--border2);border-radius:4px;
-  background:var(--bg4);color:var(--text2);cursor:pointer;white-space:nowrap;
-}
-.equip-toggle:hover{border-color:var(--accent);color:var(--accent);}
-.equip-toggle.equipped{background:var(--accent-bg);color:var(--accent);border-color:var(--accent);}
 .equip-hold-select{
   font-size:9px;padding:2px 2px;border:1px solid var(--border2);border-radius:4px;
   background:var(--bg4);color:var(--text2);cursor:pointer;width:72px;
   -webkit-appearance:none;appearance:none;text-align:center;
 }
 .equip-hold-select.active{background:var(--accent-bg);color:var(--accent);border-color:var(--accent);}
-.move-wrap{position:relative;width:28px;height:24px;display:inline-flex;align-items:center;justify-content:center;}
-.move-wrap::after{content:'▾';font-size:16px;color:var(--text2);pointer-events:none;}
-.move-wrap select{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:11px;}
-.currency-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;}
-.currency-box{
-  background:var(--bg3);border:1px solid var(--border2);border-radius:4px;
-  padding:5px;text-align:center;
-}
-.currency-box label{font-size:10px;color:var(--accent);display:block;margin-bottom:2px;}
-.currency-box input{
-  background:transparent;border:none;color:var(--text);font-size:14px;
-  font-weight:700;width:50px;text-align:center;outline:none;
-}
-.currency-card{
-  flex:1;border:1px solid var(--border2);border-radius:6px;
-  padding:6px 4px;text-align:center;background:var(--bg3);
-}
-.currency-label{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;display:flex;align-items:center;justify-content:center;gap:3px;font-weight:600;}
 /* 재화 동전 아이콘 (FVTT treasure/currency) — item-icon과 동일한 청동 프레임 */
 .coin-ic{display:inline-block;vertical-align:middle;object-fit:contain;border-radius:3px;background:#1a1512;
   box-shadow:0 0 0 1px #181410, 0 0 0 2px #9f725b, inset 0 0 3px rgba(0,0,0,.5);}
@@ -1020,18 +872,11 @@ body{
 /* ══════════════════════════════════
    NOTES / TEXTAREA
    ══════════════════════════════════ */
-.notes-area{
-  background:var(--bg3);border:1px solid var(--border2);border-radius:4px;
-  width:100%;min-height:70px;resize:vertical;color:var(--text);
-  padding:6px;font-size:12px;font-family:inherit;
-}
-.notes-area:focus{outline:none;border-color:var(--accent);}
 
 /* ══════════════════════════════════
    CONDITIONS
    ══════════════════════════════════ */
 /* ── Conditions Grid ── */
-.condition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px;}
 .cond-item{
   display:flex;align-items:center;gap:4px;
   padding:5px 8px;background:var(--bg3);border:1px solid var(--border);
@@ -1054,10 +899,6 @@ body{
 /* ══════════════════════════════════
    ACTIONS TAB
    ══════════════════════════════════ */
-.action-group-title{
-  font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;
-  border-bottom:1px solid var(--border);padding-bottom:4px;margin-bottom:6px;
-}
 .actions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;}
 .action-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;}
 .action-card:hover{border-color:var(--border2);}
@@ -1066,17 +907,11 @@ body{
 /* ── pf2e 행동 심볼 폰트 (시스템 내장 리소스) — 1/2/3=행동, F=자유, R=반응 ── */
 @font-face{font-family:"Pathfinder2eActions";src:url("fonts/pathfinder-2e-actions.woff2") format("woff2");font-display:swap;}
 .action-glyph{font-family:"Pathfinder2eActions",sans-serif;font-weight:normal;font-style:normal;letter-spacing:0;}
-.weapon-btn .wb-glyph{font-size:13px;margin-left:4px;color:inherit;vertical-align:-1px;}
 .action-name-ko{font-size:13px;font-weight:700;color:var(--text);flex:1;}
 .action-name-en{font-size:10px;color:var(--text2);}
 .action-traits{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px;}
 .action-summary{font-size:11px;color:var(--text2);line-height:1.5;}
-.action-req{font-size:10px;color:var(--text2);margin-top:3px;font-style:italic;}
 /* FVTT 이행(v0.44): 행동 카드 클릭 → 전체 설명 인라인 아코디언(그리드 전폭 스팬, 한 번에 하나) */
-.action-card-click{cursor:pointer;}
-.action-card-open{border-color:var(--accent);}
-.action-inline-detail{display:none;grid-column:1/-1;margin:-2px 0 6px;padding:10px 12px;border:1px solid var(--accent);border-radius:6px;background:var(--bg2);font-size:12px;line-height:1.6;color:var(--text);animation:spellAccIn .12s ease;}
-.action-inline-detail.open{display:block;}
 /* 상태이상 카드: 클릭 토글 + 수치 스테퍼 */
 .cond-card:hover{border-color:var(--red-light)!important;}
 /* 재주·클래스가 주는 물건 안내 (장비 탭) */
@@ -1093,11 +928,6 @@ body{
 .tg-card.on{border-left:3px solid var(--accent)!important;}
 .tg-card .tg-sub{width:100%;margin-top:6px;padding:5px 8px;font-size:12px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:4px;}
 .cond-card.on:hover{border-color:var(--red)!important;}
-.cond-stepper{display:inline-flex;align-items:center;gap:4px;}
-.cond-stepper button{width:20px;height:20px;border:1px solid var(--border2);background:var(--bg3);color:var(--accent);border-radius:4px;cursor:pointer;font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;}
-.cond-stepper button:hover{border-color:var(--accent);}
-.cond-stepper button:disabled{opacity:0.35;cursor:default;}
-.cond-stepper-val{font-size:12px;font-weight:700;color:var(--red-light);min-width:14px;text-align:center;}
 
 /* ══════════════════════════════════
    MODAL — Pathbuilder split-pane style
@@ -1141,12 +971,12 @@ body{
 .modal-detail-desc{font-size:13px;color:var(--text);line-height:1.7;}
 .modal-detail-desc strong{color:var(--accent);}
 /* 설명문 내 불릿 목록 들여쓰기(리셋으로 사라진 기본 여백 복원) */
-.modal-detail-desc ul,.equip-inline-detail ul,.spell-inline-detail ul,.cfb-desc ul,.action-summary ul,.learn-detail ul,.ref-tip ul,.br-body ul,#cls-subclass-info ul{padding-left:1.4em;margin:6px 0;}
-.modal-detail-desc li,.equip-inline-detail li,.spell-inline-detail li,.cfb-desc li,.action-summary li,.learn-detail li,.ref-tip li,.br-body li,#cls-subclass-info li{list-style:disc;margin:3px 0;}
+.modal-detail-desc ul,.equip-inline-detail ul,.spell-inline-detail ul,.cfb-desc ul,.action-summary ul,.br-body ul{padding-left:1.4em;margin:6px 0;}
+.modal-detail-desc li,.equip-inline-detail li,.spell-inline-detail li,.cfb-desc li,.action-summary li,.br-body li{list-style:disc;margin:3px 0;}
 /* 설명문 내 문단 간격(리셋 margin:0 복원) — <p><strong>라벨</strong> 값 블록들이 다닥다닥 붙던 문제 해소 */
-.modal-detail-desc p,.equip-inline-detail p,.spell-inline-detail p,.cfb-desc p,.action-summary p,.learn-detail p,.ref-tip p,.br-body p,#cls-subclass-info p{margin:6px 0;}
-.modal-detail-desc p:first-child,.equip-inline-detail p:first-child,.spell-inline-detail p:first-child,.cfb-desc p:first-child,.action-summary p:first-child,.learn-detail p:first-child,.ref-tip p:first-child,.br-body p:first-child,#cls-subclass-info p:first-child{margin-top:0;}
-.modal-detail-desc p:last-child,.equip-inline-detail p:last-child,.spell-inline-detail p:last-child,.cfb-desc p:last-child,.action-summary p:last-child,.learn-detail p:last-child,.ref-tip p:last-child,.br-body p:last-child,#cls-subclass-info p:last-child{margin-bottom:0;}
+.modal-detail-desc p,.equip-inline-detail p,.spell-inline-detail p,.cfb-desc p,.action-summary p,.br-body p{margin:6px 0;}
+.modal-detail-desc p:first-child,.equip-inline-detail p:first-child,.spell-inline-detail p:first-child,.cfb-desc p:first-child,.action-summary p:first-child,.br-body p:first-child{margin-top:0;}
+.modal-detail-desc p:last-child,.equip-inline-detail p:last-child,.spell-inline-detail p:last-child,.cfb-desc p:last-child,.action-summary p:last-child,.br-body p:last-child{margin-bottom:0;}
 /* 규칙 설명 속 표(@enrich된 pf2e 표) — 액션·주문·재주 설명 공용. 그동안 스타일이 없어 셀이 글자만 이어져 보이던 것 수정 */
 table.pf2e{border-collapse:collapse;width:100%;margin:8px 0;font-size:11px;line-height:1.4;table-layout:fixed;}
 table.pf2e th,table.pf2e td{border:1px solid var(--border);padding:4px 8px;text-align:left;vertical-align:top;word-break:break-word;}
@@ -1188,31 +1018,12 @@ table.pf2e p{margin:0;}
 .opt-row-detail{display:none;}
 .opt-row-detail.open{display:block;padding:12px;background:var(--bg3);border-bottom:1px solid var(--border);font-size:13px;color:var(--text);line-height:1.6;}
 .opt-row.expanded{background:var(--accent-bg);border-left:3px solid var(--accent);}
-.ls-learn-btn{flex-shrink:0;padding:4px 12px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;}
-.ls-learn-btn.learned{background:var(--bg4);color:var(--text2);border-color:var(--border2);}
-.ls-chevron{flex-shrink:0;margin-left:8px;color:var(--text2);font-size:11px;transition:transform .15s;}
-.opt-row.expanded .ls-chevron{transform:rotate(180deg);}
 /* 주문 기억 모달 — 우측 주문 목록 아코디언 */
-.mem-spell{border:1px solid var(--border);border-radius:6px;margin:4px 0;background:var(--bg3);overflow:hidden;}
-.mem-spell-row{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;}
-.mem-spell:hover{border-color:var(--border2);}
-.mem-spell.expanded{border-color:var(--accent);}
-.mem-spell.expanded .ls-chevron{transform:rotate(180deg);}
-.mem-spell-name{flex:1;font-weight:500;font-size:13px;color:var(--text);}
-.mem-spell-note{font-size:9px;opacity:0.7;flex-shrink:0;}
-.mem-prep-btn{flex-shrink:0;padding:4px 12px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:#fff;}
-.mem-spell-detail{display:none;padding:10px 12px;border-top:1px solid var(--border);font-size:12px;line-height:1.6;background:var(--bg2);}
-.mem-spell.expanded .mem-spell-detail{display:block;}
 /* Section header in list */
 .opt-section-header{padding:6px 12px;font-size:12px;font-weight:700;color:var(--accent);background:var(--bg2);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1;}
-/* Legacy compat */
-.option-card{display:none;} /* hidden, replaced by opt-row */
-.opt-name{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px;}
-.opt-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
 .tag{background:var(--bg4);border:1px solid var(--border2);border-radius:3px;padding:1px 6px;font-size:10px;color:var(--text2);}
 .tag.hl{border-color:var(--accent);color:var(--accent);}
 .tag-meta{font-size:10px;color:var(--text2);font-weight:600;}
-.opt-desc{font-size:11px;color:var(--text2);line-height:1.6;margin-top:4px;}
 .modal-footer{
   padding:10px 16px;border-top:1px solid var(--border);
   display:flex;justify-content:flex-end;gap:8px;
@@ -1297,7 +1108,6 @@ table.pf2e p{margin:0;}
    ARMOR OPTIONS MODAL (강화/탄력 룬·재질·부피)
    ══════════════════════════════════ */
 .aopt-config{flex:1;min-width:0;padding:18px;overflow-y:auto;}
-.aopt-title{font-family:"Eczar",var(--bs);font-size:20px;font-weight:700;color:var(--accent);margin-bottom:12px;}
 .aopt-acbox{background:linear-gradient(180deg,rgba(255,250,238,.5),rgba(231,216,184,.5)),var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
 .aopt-acname{font-size:15px;font-weight:700;color:var(--text);}
 .aopt-acname b{color:var(--accent);font-size:18px;}
@@ -1312,20 +1122,6 @@ table.pf2e p{margin:0;}
 .aopt-pick{min-width:150px;text-align:center;padding:8px 12px;background:var(--card);border:1px solid var(--border2);border-radius:6px;font-size:13px;color:var(--text);cursor:pointer;font-family:var(--bs);transition:all .12s;}
 .aopt-select{min-width:150px;padding:8px 10px;background:var(--card);border:1px solid var(--border2);border-radius:6px;font-size:13px;color:var(--text);font-family:var(--bs);cursor:pointer;}
 .aopt-desc{font-size:13px;line-height:1.7;color:var(--text2);border-top:1px solid var(--border);padding-top:10px;}
-.aopt-picklist{display:flex;flex-direction:column;}
-.aopt-pk-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 8px;border-bottom:1px solid rgba(191,165,114,.3);cursor:pointer;border-radius:6px;transition:background .12s;}
-.aopt-pk-row:hover{background:rgba(191,165,114,.18);}
-.aopt-pk-row.sel{background:rgba(110,20,20,.14);box-shadow:inset 3px 0 0 var(--accent);}
-.aopt-pk-name{font-size:14px;color:var(--text);font-weight:600;}
-.aopt-pk-name small{color:var(--text2);font-weight:400;}
-.aopt-pk-meta{display:inline-flex;align-items:center;gap:10px;}
-.aopt-lvl{font-size:11px;font-weight:800;color:#f3e7cd;background:var(--accent);border-radius:4px;padding:2px 7px;}
-.aopt-price{font-size:12px;color:var(--text2);min-width:64px;text-align:right;}
-.aopt-foot{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border2);flex-shrink:0;}
-.aopt-btn{flex:1;padding:11px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--bs);transition:filter .12s;}
-.aopt-btn:hover{filter:brightness(1.06);}
-.aopt-btn.dis,.aopt-btn[disabled]{opacity:.4;cursor:default;}
-.aopt-accept,.aopt-buy{background:#6e1414 url("data/fvtt-assets/sheet/red_bg.webp") repeat;border-color:#7a1d1d;color:#f3e7cd;}
 @media(max-width:900px){ .aopt-acbreak{margin-left:0;width:100%;justify-content:flex-start;margin-top:4px;} .aopt-pick,.aopt-select{min-width:120px;} }
 @media(min-width:901px){
   .modal-detail-back{display:none;}
@@ -1356,11 +1152,6 @@ table.pf2e p{margin:0;}
 .modal-currency{display:flex;align-items:center;gap:16px;margin-left:auto;}
 .modal-currency-item{display:flex;align-items:center;gap:5px;font-size:12px;}
 .modal-currency-item .coin{width:24px;height:24px;border-radius:50%;display:inline-block;}
-.coin-pp{background:linear-gradient(135deg,#d0d0d0,#a0a0a0);}
-.coin-gp{background:linear-gradient(135deg,#e8c547,#c9a020);}
-.coin-sp{background:linear-gradient(135deg,#c0c0c0,#909090);}
-.coin-cp{background:linear-gradient(135deg,#cd8c52,#a06830);}
-.modal-currency-item .coin-label{color:var(--text2);font-size:11px;}
 .modal-currency-item .coin-val{color:var(--text);font-weight:700;font-size:14px;}
 
 /* FVTT 인라인 참조 렌더(enrichDesc: @UUID/@Damage/@Check/[[굴림]]) — 클릭 기능 없는 읽기용 강조 */
@@ -1395,16 +1186,6 @@ table.pf2e p{margin:0;}
   transition:opacity .15s;
 }
 .desc-ref:hover{opacity:.8;}
-.info-btn{
-  color:var(--text2);cursor:pointer;font-size:10px;padding:1px 5px;
-  user-select:none;flex-shrink:0;border:1px solid var(--border2);border-radius:3px;
-  background:var(--bg4);
-}
-.info-btn:hover{color:var(--accent);border-color:var(--accent);}
-.info-badge{
-  display:inline-block;background:var(--bg4);border:1px solid var(--border2);
-  border-radius:3px;padding:1px 5px;font-size:10px;color:var(--text2);margin:1px;
-}
 hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 
 /* ══════════════════════════════════
@@ -1447,13 +1228,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .growth-slot.filled .growth-slot-value{color:var(--accent);}
-.growth-slot-badge{
-  width:22px;height:22px;border-radius:50%;
-  background:var(--accent);color:#fff;
-  font-size:10px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-}
 /* ── 성장 플랜: 클래스 특성 박스 + 부여(재주/주문) 중첩 ── */
 .gcf-box{flex-direction:column;align-items:stretch;gap:0;border-left:2px solid var(--accent);background:var(--accent-bg);}
 .gcf-main{display:flex;align-items:center;gap:8px;}
@@ -1477,17 +1251,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .growth-gear.filled .growth-gear-label{color:var(--text);}
 .growth-gear-label .en{display:block;font-size:8px;color:var(--text2);font-weight:400;}
 .growth-gear-sub{display:block;font-size:9px;color:var(--accent);font-weight:700;margin-top:2px;}
-.growth-field{margin:8px 0 0;}
-.growth-field-label{font-size:11px;font-weight:700;color:var(--text);margin-bottom:3px;}
-.growth-field-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;border:1px solid var(--border);border-radius:7px;background:var(--bg3);cursor:pointer;transition:border-color .12s;}
-.growth-field-box:hover{border-color:var(--accent);}
-.growth-field-box.filled{border-color:var(--accent);}
-.growth-field-inner{flex:1;min-width:0;}
-.growth-field-ph{font-size:9px;color:var(--text2);}
-.growth-field-val{font-size:12px;color:var(--text2);margin-top:1px;}
-.growth-field-box.filled .growth-field-val{color:var(--accent);font-weight:600;}
-.growth-field-val.warn{color:#ff9800 !important;}
-.growth-field-clear{color:var(--red);font-size:13px;padding:0 2px;cursor:pointer;flex-shrink:0;}
 /* 클래스 특성 = 하단 아코디언 */
 .growth-feats-section{margin-top:10px;}
 /* 드롭다운 대신 쓰는 칩 + 그 자리에서 열리는 메뉴 */
@@ -1526,41 +1289,10 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .gcf-desc{font-size:11px;line-height:1.6;color:var(--text2);}
 .gcf-desc p{margin:5px 0;}
 .gcf-traits{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
-.gcf-choice{margin-top:8px;padding:6px 8px;background:var(--bg4);border-radius:4px;border-left:2px solid var(--accent);}
-.gcf-choice-label{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px;}
-.gcf-choice-sel{width:100%;padding:5px 8px;font-size:12px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:4px;cursor:pointer;}
-.gcf-need{font-size:8px;color:#ff9800;border:1px solid #ff9800;border-radius:3px;padding:0 4px;flex-shrink:0;font-weight:700;}
 .gcf-desc-prompt{font-style:italic;color:var(--text2);opacity:.85;}
 .gcf-gname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .gcf-gbadge{font-size:8px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 4px;flex-shrink:0;opacity:.85;}
 .gcf-emoji{font-size:10px;}
-.growth-skill-select {
-  width:100%;
-  background:var(--bg3);
-  border:1px solid var(--border2);
-  color:var(--text);
-  padding:4px 6px;
-  border-radius:4px;
-  font-size:11px;
-  margin-top:3px;
-}
-.growth-skill-select:focus { border-color:var(--accent); outline:none; }
-.growth-skill-select.filled { border-color:var(--accent); color:var(--accent); }
-.growth-skill-training-wrap {
-  padding:4px 10px 6px 12px;
-}
-.growth-skill-training-wrap .growth-slot-label {
-  margin-bottom:4px;
-}
-.growth-auto-feat{
-  font-size:11px;color:var(--text2);padding:3px 10px 3px 12px;
-  margin-bottom:4px;display:flex;align-items:center;gap:4px;
-}
-.growth-auto-feat .auto-label{color:var(--accent);font-weight:600;font-size:10px;}
-.growth-section-mini{
-  font-size:10px;color:var(--text2);text-transform:uppercase;
-  letter-spacing:.8px;padding:4px 4px 2px;margin-top:2px;
-}
 #growth-plan{padding-bottom:20px;}
 .growth-core-header{
   font-size:14px;font-weight:700;color:var(--accent);
@@ -1574,18 +1306,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 /* ══════════════════════════════════
    BOOST MODAL
    ══════════════════════════════════ */
-.boost-section{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:8px;margin-bottom:8px;}
-.boost-section-title{font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;}
-.boost-section-desc{font-size:10px;color:var(--text2);margin-bottom:6px;}
-.boost-radio-group{display:flex;flex-wrap:wrap;gap:6px;}
-.boost-radio-group label{
-  display:flex;align-items:center;gap:4px;font-size:12px;cursor:pointer;
-  padding:2px 8px;border:1px solid var(--border2);border-radius:3px;transition:all .15s;
-}
-.boost-radio-group label:hover{border-color:var(--accent);}
-.boost-radio-group label.selected{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-.boost-radio-group label.fixed{background:var(--bg4);color:var(--text2);cursor:default;}
-.boost-radio-group label.flaw{background:var(--red-bg);border-color:var(--red);color:var(--red);}
 .boost-summary-bar{display:flex;gap:8px;padding:8px;background:var(--bg4);border-radius:4px;margin-bottom:8px;}
 .boost-summary-attr{text-align:center;flex:1;}
 .boost-summary-attr .bsa-name{font-size:9px;color:var(--text2);text-transform:uppercase;}
@@ -1644,13 +1364,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 /* ── 공용 선택 피커(성별화·교리·신성원천) v0.265~ ── */
 .choice-tag{font-size:10px;color:var(--text2);font-weight:600;flex:0 0 auto;margin-left:8px;}
 .choice-src{margin-top:10px;font-size:10px;color:var(--text2);font-style:italic;}
-.boost-grid{display:grid;grid-template-columns:90px repeat(6,1fr);gap:3px;font-size:11px;margin-top:4px;}
-.boost-grid .bg-head{color:var(--accent);font-size:10px;text-align:center;padding:2px;}
-.boost-grid .bg-src{color:var(--text2);font-size:10px;display:flex;align-items:center;padding:2px 0;}
-.boost-cell{text-align:center;}
-.boost-cell input[type=checkbox]{width:14px;height:14px;accent-color:var(--accent);cursor:pointer;}
-.boost-cell input[type=checkbox]:disabled{accent-color:var(--red);cursor:default;}
-.flaw-cell input[type=checkbox]{accent-color:var(--red)!important;}
 
 /* ══════════════════════════════════
    SAVE STATUS
@@ -1659,12 +1372,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 /* ══════════════════════════════════
    HERO POINTS & MISC BADGES
    ══════════════════════════════════ */
-.hero-pts-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
-.hero-dot{
-  width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);
-  background:transparent;display:inline-block;
-}
-.hero-dot.filled{background:var(--accent);}
 
 /* grid panels */
 .panel-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
@@ -1855,7 +1562,7 @@ body{
 /* 메인 헤더 붉은 배너(#header/.app-header) → app-shell.css(공유) */
 
 /* 상단 유틸 바(auth/slot/session): 양피지 톤으로 통일 */
-#auth-bar,#slot-bar{ background:#d9c8a2 !important; color:var(--text); border-bottom:1px solid var(--border); }
+#slot-bar{ background:#d9c8a2 !important; color:var(--text); border-bottom:1px solid var(--border); }
 #save-status{ color:var(--text2); }
 
 /* 우측 탭바 / 좌측·중앙 컬럼 경계 */
@@ -1933,9 +1640,9 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .feat-entry, .action-card{
   border:1px solid var(--border) !important; border-radius:6px !important; background:var(--bg3) !important;
 }
-.spell-entry, .currency-card, .currency-box, .spell-dc-atk-box{ border-radius:6px; }
+.spell-entry, .spell-dc-atk-box{ border-radius:6px; }
 /* 카드형 헤더 바: 무기/방어 카드 헤더와 동일 톤 */
-.weapon-card-header, .defense-card-header{ background:var(--bg4); border-bottom:1px solid var(--border); }
+.weapon-card-header{ background:var(--bg4); border-bottom:1px solid var(--border); }
 /* 상단 탭/헤더 바: 양피지 프레임 톤 일관 */
 .spell-subtabs, .equip-tabs, .weapon-prof-bar, .armor-prof-bar{ background:var(--bg2); }
 .spell-header-bar, .equip-subtabs, .spell-controls-row, .spell-breakdown{ background:var(--bg3); }
@@ -1957,20 +1664,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 @keyframes spellAccIn{ from{ opacity:0; } to{ opacity:1; } }
 
 /* ── 클래스 모달: 클래스/서브클래스 특성 = 표준 아코디언 박스 + 아이콘 (.cfb-*) ── */
-.cfb-card{ border:1px solid var(--border); border-radius:6px; margin-bottom:6px; background:var(--bg2); overflow:hidden; }
-.cfb-head{ display:flex; align-items:center; gap:8px; padding:7px 10px; }
-.cfb-head.cfb-clickable{ cursor:pointer; }
-.cfb-head.cfb-clickable:hover{ background:var(--bg3); }
-.cfb-icon{ flex:0 0 auto; display:inline-flex; align-items:center; }
-.cfb-icon .item-icon,.cfb-icon img.cfb-ic{ width:30px; height:30px; }
-.cfb-emoji{ width:30px; height:30px; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
-.cfb-name{ flex:1; font-size:12px; font-weight:600; color:var(--text); line-height:1.35; }
-.cfb-en{ font-weight:400; color:var(--text2); font-size:10px; }
-.cfb-subtag{ flex:0 0 auto; font-size:9px; color:var(--accent); background:var(--bg3); padding:1px 5px; border-radius:3px; }
-.cfb-chev{ flex:0 0 auto; color:var(--text2); font-size:11px; transition:transform .15s ease; }
-.cfb-head-open .cfb-chev{ transform:rotate(180deg); }
-.cfb-body{ display:none; padding:8px 10px 10px; border-top:1px solid var(--border); font-size:11px; color:var(--text2); line-height:1.6; animation:spellAccIn .12s ease; }
-.cfb-body.cfb-open{ display:block; }
 .cfb-desc{ font-size:11px; color:var(--text2); line-height:1.6; }
 
 /* ── 장비 탭: 카테고리=가벼운 섹션(헤더 라벨) + 아이템=FVTT식 컴팩트 카드 ── */
@@ -2033,7 +1726,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 .action-card-head{ background:var(--bg4); border-bottom:1px solid var(--border); padding:6px 8px; margin-bottom:0; }
 .action-card .action-traits{ padding:6px 8px 0; }
 .action-card .action-summary{ padding:4px 8px 8px; }
-.action-card .action-req{ padding:0 8px 8px; }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>

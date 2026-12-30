@@ -30,8 +30,6 @@ const VISION_DEFS = [
   { "id": "darkvision",          "name_ko": "암시야",      "name_en": "Darkvision",          "rank": 2, "desc": "어둠과 어두운 빛 속에서도 밝은 빛에서처럼 잘 볼 수 있지만, 어둠 속에서 보는 모든 것은 흑백으로만 보입니다. 마법적 어둠 속의 일부 대상은 여전히 가려져 보일 수 있습니다." },
   { "id": "greater-darkvision",  "name_ko": "상급 암시야", "name_en": "Greater Darkvision",  "rank": 3, "desc": "암시야와 같지만, 마법으로 만들어진 어둠조차 꿰뚫어 볼 수 있습니다. 마법적 어둠 속에서도 대상이 가려지지 않습니다." }
 ];
-// 코드 호환을 위한 매핑 (VISION_DEFS에서 자동 빌드)
-const VISION_TYPES = VISION_DEFS.map(v => v.id);
 const VISION_KO = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.name_ko]));
 const VISION_EN = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.name_en]));
 const VISION_RANK = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.rank]));
@@ -3340,13 +3338,6 @@ const TRAIT_DB = [
 ];
 
 // ═══════════════════════════════════════════════
-//  PREREQ_GROUPS — FEAT_DB.prereq_group_id 1:N 정규화 (v528~)
-//  같은 group_id 행 = 묶인 조건. logic=and(모두) / or(하나)
-//  type: 능력치 enum / SKILLS.id / perception / lore / feat / ancestry / heritage / subclass / vision
-// ═══════════════════════════════════════════════
-const PREREQ_GROUPS = []; // v0.x~ dead — 선행조건 정본=prereqs_db.js(PREREQ_STRUCT). FEAT_DB.prereq_group_id 미설정으로 도달불가(가드 유지용 빈 배열).
-
-// ═══════════════════════════════════════════════
 //  EFFECT_GROUPS — FEAT_DB.effect_group_id 1:N 정규화 (v532~ Phase 3a)
 //  공통 효과 + 옵션별 효과 (choiceEffects)를 단일 테이블에 통합.
 //  group_id 패턴: eg-{feat.id} (공통) / eg-{feat.id}-{option.id} (옵션별)
@@ -3365,9 +3356,6 @@ const EFFECT_GROUPS = []; // v0.28~ 효과 단일화로 제거 — 정본=effect
 //  런타임 쿼리(filter 메타 활용) — 옵션 행 없음.
 // ═══════════════════════════════════════════════
 const CHOICE_OPTIONS = []; // v0.28~ 제거 — choice는 effects_db.js EFFECTS_DB[slug].choice 로 통합.
-
-
-
 
 // 상태이상 카탈로그 = data/derived/conditions.json 단일소스(DataManager 편집 가능, 하드코딩 폐기). name(한글)=저장 키 불변.
 //   표시·조회용(페널티 수학은 state.conditions 값 별도) → cs_ui _loadConditions 로더가 채우고 buildConditions·활성표시 재렌더.
@@ -3540,9 +3528,7 @@ const CONDITIONS = [
 // 능력치 enum + 한글 매핑 (전역 사용)
 const ATTRIBUTES = ['str','dex','con','int','wis','cha'];
 const ATTR_KO = { str:'근력', dex:'민첩', con:'건강', int:'지능', wis:'지혜', cha:'매력' };
-const ATTR_EN = { str:'STR', dex:'DEX', con:'CON', int:'INT', wis:'WIS', cha:'CHA' };
 
-// PROF_RANKS 제거(v0.x~ 죽은코드, 참조 0). 숙련 라벨↔값은 RANK_LABELS/RANK_KO 사용.
 
 // ═══════════════════════════════════════════════
 //  STATE

@@ -33,7 +33,6 @@
   const effects = slug => { for (const [cat] of Object.values(PICK)) { const d = PF2eData.ref(cat, slug); if (is(d) && d._effects_rows) return d._effects_rows; } return []; };
 
   // ── 진짜 이름(마스터 화면에서만 값이 있다) ──
-  const trueName = item => { const d = isMaster() && docOf(item); return (d && d._true) || ''; };
   const names = item => { const d = isMaster() && docOf(item); return d && d._true ? [d.name_ko, d._true] : []; };      // 검색은 두 이름 모두로
 
   // ── 감정 ──
@@ -65,5 +64,5 @@
   const exportName = d => is(d) ? d.name_ko : '';     // 미감정이면 미감정 이름이 나간다. 임포터가 어느 이름과 맞는지 보고 감정 상태를 정한다
   const byName = (cat, name) => all(cat).find(d => d.name_ko === name) || null;     // 미감정 이름이면 감정 전 문서, 진짜 이름이면 감정한 문서
 
-  root.PFAdventure = { LABEL, is, items, forMaster, names, runes, options, effects, trueName, callout, identify, exportName, byName };
+  root.PFAdventure = { LABEL, is, items, forMaster, names, runes, options, effects, callout, identify, exportName, byName };
 })(typeof window !== 'undefined' ? window : globalThis);

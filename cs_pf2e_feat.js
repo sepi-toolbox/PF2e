@@ -17,12 +17,8 @@
   // 다중클래스 재주(공유 스펠셰이프 등)는 슬러그 여러 개 → 단일 category로 불가능한 케이스까지 커버.
   const CLASS_SLUGS = new Set(['alchemist','animist','barbarian','bard','champion','cleric','commander','druid','exemplar','fighter','guardian','gunslinger','inventor','investigator','kineticist','magus','monk','necromancer','oracle','psychic','ranger','rogue','runesmith','sorcerer','summoner','swashbuckler','thaumaturge','witch','wizard']);
   const SKIP = new Set(['deityboon', 'pfsboon', 'curse', 'calling', 'kingdom-feature', 'kingdom-activity', 'kingdom-feat', 'army-war-action', 'army-tactic']);
-  const VISION_MAP = { 'low-light-vision': 'low-light', 'low-light': 'low-light', darkvision: 'darkvision', 'greater-darkvision': 'greater-darkvision' };
-  const VISION_RANK = { none: 0, 'low-light': 1, darkvision: 2, 'greater-darkvision': 3 };
 
   function _traitKo(slug) { return PF.traitKo(slug); }  // 공용 글로서리(cs_pf2e.js) 단일 소스로 위임
-  function _dmgKo(slug) { return (PF.glossary().damageType || {})[slug] || slug; }
-  function _senseKo(slug) { return (root.PF2eAnc && root.PF2eAnc._glossary) ? root.PF2eAnc._glossary.senseKo(slug) : slug; }
 
   async function init() {
     if (_ready) return;

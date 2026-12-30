@@ -245,7 +245,6 @@
     }).catch(e => { delete _packP[m.pack]; throw e; }));
     return !!_byId[id];
   }
-  function ingest(baseArr, koObj) { _ingest(baseArr, koObj); return _loaded; } // 직접 주입(테스트/번들)
   function _ingest(baseArr, koObj) {
     for (const c of (baseArr || [])) {
       let id = c.id;
@@ -895,7 +894,7 @@ details.mon-ab[open] .mon-ab-hd{background:#eddbb5;box-shadow:inset 3px 0 var(--
     (doc.head || doc.documentElement).appendChild(s);
   }
 
-  const API = { load, loadMore, ensure, ingest, getCreature, all, search, view,
+  const API = { load, loadMore, ensure, getCreature, all, search, view,
     name, level, traits, abilities, ac, hp, perception, saves, speeds, skills,
     strikes, abilitiesList, spellcasting, gear, lores, resolveFoundryRefs, renderStatBlock,
     bindInfo, injectStyles, STYLES, creatureIcon, itemIcon };

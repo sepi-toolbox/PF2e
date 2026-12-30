@@ -21,7 +21,6 @@
   const int = (v) => { const n = parseInt(v, 10); return isNaN(n) ? 0 : n; };
   const sluggify = (s) => String(s || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   const camel = (s) => String(s || '').replace(/-([a-z0-9])/g, (m, c) => c.toUpperCase());
-  const kebab = (s) => String(s || '').replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
   const vals = (o) => Array.isArray(o) ? o : (o && typeof o === 'object' ? Object.keys(o).sort((a, b) => a - b).map(k => o[k]) : []);
   const byUuid = (u) => { try { return (u && typeof PF2eData !== 'undefined' && PF2eData.getByUuid) ? PF2eData.getByUuid(u) : null; } catch (e) { return null; } };
 
