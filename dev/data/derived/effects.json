@@ -6403,7 +6403,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "clumsy",
-   "name": "둔함",
+   "name": "서투름",
    "condition": "",
    "cond_value": ""
   },
@@ -9457,7 +9457,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "clumsy",
-   "name": "둔함",
+   "name": "서투름",
    "condition": "",
    "cond_value": ""
   },
@@ -9602,7 +9602,7 @@
    "rule": "GrantItem",
    "type": "grant_item",
    "target": "blinded",
-   "name": "눈멈",
+   "name": "실명",
    "condition": "",
    "cond_value": ""
   },
