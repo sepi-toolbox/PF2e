@@ -300,7 +300,7 @@
 #modal-overlay #modal-options .opt-row:is(.selected,.expanded) {background:#eddbb5;box-shadow:inset 3px 0 var(--accent);border-left-color:var(--accent)}
 #modal-overlay .opt-row-name {font-size:14px;font-weight:600}
 #modal-overlay .opt-row-icon {border-radius:2px}
-#modal-overlay .modal-detail,#modal-overlay :is(.mobile-choice,.opt-inline-detail,.opt-row-detail) {background:#fbf0d6;line-height:1.65}
+#modal-overlay .modal-detail,#modal-overlay :is(.mobile-choice,.opt-row-detail) {background:#fbf0d6;line-height:1.65}
 #modal-overlay .modal-detail-title {color:var(--wine);font-weight:700}
 #modal-overlay .modal-footer .btn:disabled {filter:saturate(.45);opacity:.55}
 #gear-menu .gear-sec-head {background:var(--leather);color:#fae8c5;padding:6px 9px;letter-spacing:.05em;font-weight:700}

@@ -2,7 +2,7 @@
 //   node tools/lint.cjs            문제를 보이고, 있으면 1로 끝난다
 //   node tools/lint.cjs --css      죽은 CSS 선택자까지 지운 결과를 파일에 쓴다
 // 보는 것: 문법, 정의 없는 이름, 같은 페이지에서 두 번 정의한 이름, 아무도 부르지 않는 최상위 이름,
-//          단추가 부르는데 없는 함수, 찾는데 만드는 곳이 없는 id, 페이지가 부르는데 없는 파일, 밖에 내놓았는데 아무도 안 쓰는 이름, 죽은 CSS
+//          단추가 부르는데 없는 함수, 찾는데 만드는 곳이 없는 id, 페이지가 부르는데 없는 파일, 밖에 내놓았는데 아무도 안 쓰는 이름, 죽은 CSS, 늘어난 !important
 // 준비(처음 한 번): cd tools && npm install
 // 한계: 이름을 조각내어 만드는 호출(window['render' + x])은 못 본다. 지금은 cs_ui.js 맨 위 목록 하나뿐이고 낱말로 적혀 있다.
 const fs = require('fs'), path = require('path'); process.chdir(path.join(__dirname, '..'));
@@ -101,6 +101,12 @@ const all = pageText + '\n' + js.map(f => src[f] ? src[f].clean : '').join('\n')
   const bad = sel => { let b = null; selParser(r => r.walk(x => { if (x.type !== 'class' && x.type !== 'id') return; for (let q = x.parent; q; q = q.parent) if (q.type === 'pseudo') return; if (dead(x.value)) b = x.value; })).processSync(sel); return b; };
   const run = (css, name) => { const r = postcss.parse(css); let n = 0; r.walkRules(rule => { if (rule.parent.type === 'atrule' && /keyframes/.test(rule.parent.name)) return; const live = rule.selectors.filter(s => { const b = bad(s); if (b) { n++; say('죽은 CSS', `${name} ${b}`); } return !b; }); if (live.length === rule.selectors.length) return; if (live.length) rule.selectors = live; else rule.remove(); }); return n ? r.toString() : css; };
   for (const f of [...fs.readdirSync('.').filter(f => f.endsWith('.css')), ...PAGES]) { const t = read(f), o = f.endsWith('.css') ? run(t, f) : t.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, b, c) => a + run(b, f) + c); if (o !== t && process.argv.includes('--css')) fs.writeFileSync(f, o); }
+}
+// 6. 늘어난 !important: 파일마다 지금 수를 넘으면 안 된다. 줄였으면 여기 숫자도 내린다.
+//    남은 것은 대부분 코드나 HTML이 요소에 직접 써넣는 모양(style="…", el.style.…)을 이기려는 것이다. 그 직접 써넣기를 CSS로 옮긴 다음에 지운다.
+{
+  const MAX = { 'desktop-gear.css': 11, 'desktop-pets.css': 2, 'desktop-sheet.css': 27, 'mobile-gear.css': 18, 'mobile-panels.css': 20, 'mobile-sheet.css': 22, 'pf-ui.css': 1, 'picker-tools.css': 5, 'player-layout.css': 21, 'sheet-components.css': 27, 'index.html': 35, 'Books.html': 1, 'Rules.html': 1 };
+  for (const f of [...fs.readdirSync('.').filter(f => f.endsWith('.css')), ...PAGES]) { const n = (read(f).match(/!\s*important/g) || []).length; if (n > (MAX[f] || 0)) say('늘어난 !important', `${f} ${MAX[f] || 0} → ${n}`); }
 }
 let last = ''; for (const [k, t] of [...new Map(problems.map(p => [p.join('|'), p])).values()]) { if (k !== last) console.log('\n[' + k + ']'); last = k; console.log('  ' + t); }
 console.log(problems.length ? '\n문제 ' + problems.length : '깨끗합니다: 파일 ' + js.length + '개, 페이지 ' + PAGES.length + '개'); process.exit(problems.length ? 1 : 0);

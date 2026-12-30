@@ -81,7 +81,7 @@
   #app-layout .weapon-card-header .weapon-btn {font-size:12px}
 }
 #app-layout #panel-equip .equip-card:has(.chip-sel) .equip-tag.hold {display:none}
-#app-layout #panel-equip :is(.qty-btn,.chip-sel,.equip-move-btn) {min-height:37px;min-width:33px}
+#app-layout #panel-equip :is(.qty-btn,.chip-sel) {min-height:37px;min-width:33px}
 #app-layout #panel-equip .currency-chip {border-radius:50%;aspect-ratio:1;width:min(17vw,72px);flex:none;height:auto}
 #app-layout #panel-equip .currency-row {justify-content:space-around}
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */

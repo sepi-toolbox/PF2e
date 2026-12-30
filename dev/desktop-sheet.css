@@ -34,7 +34,6 @@
   #app-layout #sheet-identity .sheet-attributes .attr-name {font-size:13px}
   #app-layout #sheet-identity .sheet-attributes .attr-score {font-size:20px;line-height:1.15}
   #app-layout #sheet-identity .attr-mod {font-size:11px}
-  #app-layout #sheet-identity .sheet-attributes .attr-name span,#app-layout .sheet-saves .stat-label span {display:none}
   #app-layout #sheet-vitals {gap:6px;grid-template-columns:auto 1fr minmax(118px,29%)}
   #app-layout #sheet-vitals .sheet-gauges {min-width:0}
   #sheet-vitals :is(.hp-gauge-bar,.shield-gauge-bar),#summary-no-shield {height:21px}
