@@ -1900,7 +1900,7 @@ function renderGrowthPlan() {
 
     // General Feat
     if (plan.generalFeat) {
-      html += growthFeatSlotHTML(lv, 'generalFeat', '<pf-icon name=tool></pf-icon>', '일반 재주', 'general', g.generalFeat);
+      html += growthFeatSlotHTML(lv, 'generalFeat', '<pf-icon name=star></pf-icon>', '일반 재주', 'general', g.generalFeat);
       html += _growthFeatSlotChoicesHtml(lv, 'generalFeat', 'general', g.generalFeat, gm);
     }
 

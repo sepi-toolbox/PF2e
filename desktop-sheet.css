@@ -13,8 +13,8 @@
     --pc-gap:6px;--pc-row:31px;--pc-btn:27px;--pc-title:15px;--pc-font:13px;
     --pc-tool-width:min(100%,440px);
   }
-  body:has(#app-layout:not(.plan-hidden)) #header #sheet-caption {display:none}
-  #app-layout:not(.plan-hidden) {--plan-width:clamp(252px,24.5vw,392px)}
+  #header #sheet-caption {display:none}
+  #app-layout {--plan-width:clamp(252px,24.5vw,392px)}
   #app-layout #sidebar {padding:6px 9px var(--widget-row)}
   #app-layout #sidebar .growth-slot {min-height:50px;padding:5px 8px}
   #app-layout #sidebar .growth-slot-label {font-size:11px}

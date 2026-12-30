@@ -1079,8 +1079,7 @@ function switchTab(id) {
 
 (function initSheetLayout() {
   const layout = document.getElementById('app-layout');
-  const toggle = document.getElementById('plan-toggle');
-  if (!layout || !toggle) return;
+  if (!layout) return;
   // 원래 자리에 표식을 남겨 같은 입력 요소를 이동한다. 저장·계산·이벤트 연결은 그대로 유지한다.
   const parts = Array.from(layout.querySelectorAll('[data-desktop],[data-mobile]'), node => {
     const origin = document.createComment(node.id);
@@ -1106,12 +1105,6 @@ function switchTab(id) {
     }
     switchTab(first && mobile ? 'growth' : active || 'weapons');
   }
-  toggle.addEventListener('click', () => {
-    const hidden = layout.classList.toggle('plan-hidden');
-    toggle.setAttribute('aria-expanded', String(!hidden));
-    toggle.title = hidden ? '빌드 열기' : '빌드 접기';
-    toggle.setAttribute('aria-label', toggle.title);
-  });
   sheetNarrow.addEventListener('change', () => arrange(false));
   arrange(true);
 })();

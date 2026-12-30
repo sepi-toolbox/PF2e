@@ -33,36 +33,57 @@
   padding:8px 16px;
   display:flex;align-items:center;gap:12px;flex-wrap:wrap;
 }
-#header .btn-ghost, .app-header .btn-ghost{ color:#f3e2c2; }
 /* 헤더 브랜드(타이틀) */
 .app-brand{ color:var(--gold-light, #edc783);font-size:13px;font-weight:700; }
 /* 헤더 우측 액션 영역 */
 .hdr-actions{ display:flex;gap:6px;margin-left:auto;flex-shrink:0;align-items:center; }
 
-/* 톱니(⚙) 버튼 */
-#hdr-gear, .hdr-gear-btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text2);width:30px;height:28px;border-radius:5px;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:border-color .12s,color .12s,transform .2s;}
-#hdr-gear:hover, .hdr-gear-btn:hover{border-color:var(--accent);color:var(--accent);}
-#hdr-gear.open, .hdr-gear-btn.open{transform:rotate(60deg);border-color:var(--accent);color:var(--accent);}
+/* 머리줄 단추: 왼쪽 뒤로 가기, 오른쪽 메뉴 */
+.hdr-gear-btn{display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;background:none;border:0;border-radius:3px;color:#f2d99f;cursor:pointer;text-decoration:none;}
+.hdr-gear-btn pf-icon{width:21px;height:21px;}
+.hdr-gear-btn:hover{background:#ffffff1a;}
+.hdr-gear-btn:focus-visible{outline:2px solid #f2d99f;outline-offset:-2px;}
 /* 미열람 업데이트 레드닷 */
-#hdr-gear.has-update, .hdr-gear-btn.has-update{position:relative;}
-#hdr-gear.has-update::after, .hdr-gear-btn.has-update::after{content:'';position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#e03131;border:1px solid var(--bg2);}
-.gear-update-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e03131;margin-left:5px;vertical-align:middle;}
+.hdr-gear-btn.has-update{position:relative;}
+.hdr-gear-btn.has-update::after{content:'';position:absolute;top:4px;right:3px;width:8px;height:8px;border-radius:50%;background:#e03131;border:1px solid #fff6df;}
+.gear-update-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#e03131;}
 
-/* 기어 팝업 메뉴 */
-#gear-menu{position:fixed;top:46px;right:10px;z-index:100001;background:var(--bg2);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.45);width:240px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 46px - var(--action-bottom));overflow-y:auto;padding:12px;display:none;flex-direction:column;gap:7px;}
-#gear-menu.open{display:flex;}
-/* 섹터 헤더(범용 / 플레이어 시트) */
-.gear-sec-head{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;border-bottom:1px solid var(--border2);padding-bottom:5px;margin-bottom:1px;}
-/* 팝업 안 모든 동작 버튼 = 전체폭 세로 스택 + 통일 규격(각 페이지 .btn 기본값에 의존하지 않도록 전부 명시) */
-#gear-menu .btn{width:100%;justify-content:center;margin:0;padding:5px 12px;border-radius:4px;font-size:11px;font-weight:400;line-height:1.2;display:inline-flex;align-items:center;gap:5px;}
-#gear-menu #auth-area{display:flex;flex-direction:column;align-items:stretch;gap:6px;}
-#gear-menu .auth-user{max-width:none;margin:0 0 2px;text-align:center;font-size:12px;color:var(--text);}
+/* 메뉴. 모든 줄은 .menu-row 하나로 그린다: 아이콘, 이름, 오른쪽 표시. 줄마다 따로 꾸미지 않는다 */
+#gear-menu{position:fixed;top:50px;right:8px;z-index:100001;display:none;width:272px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 50px - var(--action-bottom));overflow-y:auto;overscroll-behavior:contain;}
+#gear-menu.open{display:block;}
+.gear-sec-head{padding:12px 14px 5px;color:var(--accent);font-size:12px;font-weight:700;border-bottom:1px solid var(--rule);}
+.menu-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:0 12px;box-sizing:border-box;width:100%;min-height:42px;margin:0;padding:6px 14px;background:none;border:0;border-bottom:1px solid var(--fine);color:var(--text);font:inherit;font-size:14px;line-height:1.35;text-align:left;cursor:pointer;}
+.menu-row pf-icon{width:18px;height:18px;color:var(--text2);}
+.menu-row span,.menu-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.menu-row small{display:block;font-size:12px;color:var(--text2);}
+.menu-row:hover{background:#e4cc9d80;}
+.menu-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;}
+/* 로그인한 계정: 띠 가운데에 이름, 그 아래 로그아웃 */
+.menu-account{display:flex;flex-direction:column;align-items:center;box-sizing:border-box;padding:12px 14px 4px;background:var(--leather);color:#ffefc8;font-size:15px;}
+.menu-account b{display:flex;align-items:center;gap:8px;max-width:100%;}
+.menu-account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.menu-account pf-icon{flex:none;width:18px;height:18px;color:#e4c382;--inlay:#511010;}
+.menu-account button{min-height:36px;padding:0 16px;background:none;border:0;color:#e4c382;font:inherit;font-size:12px;cursor:pointer;}
+.menu-account button:hover{color:#ffefc8;text-decoration:underline;}
+.menu-account button:focus-visible{outline:2px solid #e4c382;outline-offset:-4px;}
+/* 세션 참가와 나가기: 줄이 아니라 가운데 놓인 단추. 둘은 같은 모양이고 하나만 보인다 */
+.menu-key{padding:12px 14px;text-align:center;}
+.menu-key .pf-button{width:100%;min-height:42px;justify-content:center;font-size:14px;}
+.menu-row.danger,.menu-row.danger pf-icon{color:#a3231c;}
+.menu-row .menu-caret{width:14px;height:14px;transition:transform .15s;}
+.menu-row[aria-expanded=true] .menu-caret{transform:rotate(90deg);}
+/* 펼친 저장 슬롯: 같은 줄을 한 단 들여 놓는다 */
+#slot-dropdown{background:#e9d7b1;}
+#slot-dropdown .menu-row{padding-left:26px;}
+#slot-dropdown .menu-row b{font-weight:700;color:var(--accent);text-align:center;}
+#slot-dropdown .menu-row.cur{box-shadow:inset 3px 0 var(--accent);font-weight:700;}
+#slot-dropdown .menu-row.cur small{font-weight:400;}
+.menu-ver{padding:9px 14px;text-align:center;font-size:12px;color:var(--text2);}
+@media (max-width:900px){
+  .hdr-gear-btn{width:40px;height:40px;}
+  .app-header{padding:3px 4px;gap:6px;}
+  #lobby-header{padding-left:16px;}
+  #gear-menu{right:6px;}
+  .menu-row{min-height:46px;}
+}
 
-/* 헤더/기어에서 쓰는 버튼 변종 */
-.btn-ghost{background:var(--bg3);border-color:var(--border2);color:var(--text2);}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
-.btn-google{background:#fff;border-color:#dadce0;color:#3c4043;font-weight:700;}
-.btn-google:hover{background:#f1f3f4;}
-/* 계정 영역(로그인/사용자) */
-#auth-area{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.auth-user{color:var(--text2);font-size:11px;margin-right:2px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}

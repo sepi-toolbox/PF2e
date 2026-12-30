@@ -34,12 +34,12 @@ window.PF_COL = { characters: PF_ENV === 'dev' ? 'characters_dev' : 'characters'
                   sessions:   PF_ENV === 'dev' ? 'sessions_dev'   : 'sessions' };
 window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 </script>
-<link rel="stylesheet" href="app-shell.css?v=1.07">
-<script src="changelog.js?v=1.07"></script>
-<link rel="stylesheet" href="pf-ui.css?v=1.07">
-<link rel="stylesheet" href="sheet-components.css?v=1.07">
-<script src="pf-ui.js?v=1.07"></script>
-<script src="gear-shell.js?v=1.07"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.1">
+<script src="changelog.js?v=1.1"></script>
+<link rel="stylesheet" href="pf-ui.css?v=1.1">
+<link rel="stylesheet" href="sheet-components.css?v=1.1">
+<script src="pf-ui.js?v=1.1"></script>
+<script src="gear-shell.js?v=1.1"></script>
 <style>
 /* FVTT 양피지 테마 — CharacterSheet.html과 통일 */
 :root{
@@ -61,34 +61,30 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 #detail-code{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--fine);}
 #detail-code .pf-code{font-size:20px;}
 #detail-code .pf-button.primary{margin-left:auto;}
-/* 기어 메뉴 안 버튼의 바탕(나머지는 app-shell.css) */
-.btn{border:1px solid;cursor:pointer;font-family:inherit;}
 </style>
 </head>
 <body>
 
-<!-- 헤더 = 플레이어/로비 헤더와 완전 동일 구조 (.app-header: 브랜드 + 우측 ⚙) -->
+<!-- 헤더 = 플레이어/로비 헤더와 완전 동일 구조 (.app-header: 뒤로 가기, 브랜드, 우측 메뉴) -->
 <div id="top-bar" class="app-header">
+  <button id="hdr-back" class="hdr-gear-btn" type="button" onclick="(window.top||window).location.href='./'" title="모드 선택으로" aria-label="모드 선택으로"><pf-icon name=back></pf-icon></button>
   <span class="app-brand">Pathforge - GM</span>
-  <div style="flex:1;"></div>
   <div class="hdr-actions">
-    <button class="hdr-gear-btn" onclick="toggleGearMenu(event)" title="계정, 모드 선택" aria-label="설정"><pf-icon name=settings></pf-icon></button>
+    <button class="hdr-gear-btn" type="button" onclick="toggleGearMenu(event)" title="메뉴" aria-label="메뉴" aria-expanded="false"><pf-icon name=menu></pf-icon></button>
   </div>
 </div>
 
-<!-- 설정/계정 팝업 (톱니바퀴) — 플레이어 시트와 동일 패턴 -->
+<!-- 메뉴 (줄 모양 .menu-row → app-shell.css, 플레이어 시트와 공유) -->
 <div id="gear-menu" onclick="event.stopPropagation()">
-  <div class="gear-sec-head">계정</div>
-  <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
+  <div id="auth-area"><button type="button" class="menu-row" onclick="googleLogin()"><pf-icon name=person></pf-icon><span>Google 로그인</span></button></div>
   <div class="gear-sec-head">앱</div>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="(window.top||window).location.href='./'"><pf-icon name=back></pf-icon> 모드 선택으로</button>
-  <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
+  <button type="button" class="menu-row" id="gear-downloads" onclick="openDownloads()"><pf-icon name=download></pf-icon><span>다운로드</span></button>
+  <button type="button" class="menu-row" onclick="openChangelog()"><pf-icon name=scroll></pf-icon><span>업데이트 내역</span><i id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></i></button>
+  <button type="button" class="menu-row" onclick="openBugReport()"><pf-icon name=bug></pf-icon><span>버그 제보</span></button>
 </div>
 
 <div id="login-prompt">
-  <p class="pf-note">우측 상단 설정 메뉴에서 Google 로그인을 해주세요.</p>
+  <p class="pf-note">오른쪽 위의 메뉴에서 Google 로그인을 해 주세요.</p>
 </div>
 
 <div id="main" style="display:none;">
@@ -169,22 +165,18 @@ function googleLogin() {
 // 기어 메뉴 토글 — 플레이어 시트와 동일 동작
 function toggleGearMenu(ev) {
   if (ev) ev.stopPropagation();
-  const m = document.getElementById('gear-menu');
-  const g = document.querySelector('.hdr-gear-btn');
-  if (!m) return;
-  const open = m.classList.toggle('open');
-  if (g) g.classList.toggle('open', open);
+  _setGearMenu(!document.getElementById('gear-menu').classList.contains('open'));
 }
-function closeGearMenu() {
-  const m = document.getElementById('gear-menu');
-  const g = document.querySelector('.hdr-gear-btn');
-  if (m) m.classList.remove('open');
-  if (g) g.classList.remove('open');
+function closeGearMenu() { _setGearMenu(false); }
+function _setGearMenu(open) {
+  const b = document.querySelector('.hdr-actions .hdr-gear-btn');
+  document.getElementById('gear-menu').classList.toggle('open', open);
+  b.setAttribute('aria-expanded', String(open)); b.querySelector('pf-icon').setAttribute('name', open ? 'close' : 'menu');
 }
 document.addEventListener('click', function(e) {
   const m = document.getElementById('gear-menu');
   if (!m || !m.classList.contains('open')) return;
-  if (e.target.closest && (e.target.closest('#gear-menu') || e.target.closest('.hdr-gear-btn'))) return;
+  if (e.target.closest && (e.target.closest('#gear-menu') || e.target.closest('.hdr-actions'))) return;
   closeGearMenu();
 });
 
@@ -194,8 +186,8 @@ auth.onAuthStateChanged(user => {
   const main = document.getElementById('main');
   const prompt = document.getElementById('login-prompt');
   if (user) {
-    area.innerHTML = '<span class="auth-user">' + PFUI.attr(user.displayName || user.email) + '</span>' +
-      '<button class="btn btn-ghost" onclick="auth.signOut()">로그아웃</button>';
+    area.innerHTML = '<div class="menu-account"><b><pf-icon name=person></pf-icon><span>' + PFUI.attr(user.displayName || user.email) + '</span></b>' +
+      '<button type="button" onclick="auth.signOut()">로그아웃</button></div>';
     // GM 도구는 소유자 전용 — 비소유자는 차단(진짜 잠금은 firestore.rules). UX 차원 게이트.
     if (user.uid !== PF2E_OWNER_UID) {
       prompt.innerHTML = '<p class="pf-note"><pf-icon name=lock></pf-icon> GM 도구는 소유자 전용입니다.</p>';
@@ -210,7 +202,7 @@ auth.onAuthStateChanged(user => {
     main.style.display = '';
     startListening();
   } else {
-    area.innerHTML = '<button class="btn btn-google" onclick="googleLogin()">Google 로그인</button>';
+    area.innerHTML = '<button type="button" class="menu-row" onclick="googleLogin()"><pf-icon name=person></pf-icon><span>Google 로그인</span></button>';
     prompt.style.display = 'flex';
     main.style.display = 'none';
     stopListening();
@@ -467,7 +459,7 @@ function startGMSheets() {
 }
 </script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.07"></script>
-<script src="cs_i18n.js?v=1.07"></script>
+<script src="cs_locale.js?v=1.1"></script>
+<script src="cs_i18n.js?v=1.1"></script>
 </body>
 </html>

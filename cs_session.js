@@ -239,7 +239,8 @@ function startSessionListeners() {
       PFUI.notice('세션', '세션에서 퇴장되었습니다.');
       return;
     }
-    updateSessionBar();
+    _updateHeaderBrand();
+    renderAuthArea();
     // 다른 기기에서 다른 슬롯으로 다시 참가했다 → 그 슬롯을 연다
     if (mine.slotId && mine.slotId !== currentSlot) _openSessionCharacter();
   }, function () {                                 // GM이 세션을 삭제함
@@ -272,46 +273,21 @@ function _onCharAccessDenied() {
 function enterSessionUI() {
   const slotBar = document.getElementById('slot-bar');
   if (slotBar) slotBar.style.display = 'none';
-  const bar = document.getElementById('session-bar');
-  if (bar) bar.style.display = 'flex';
-  updateSessionBar();
-  const area = document.getElementById('auth-area');
-  if (area) {
-    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
-      '<button class="btn btn-danger" onclick="leaveSession()">세션 나가기</button>' +
-      '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
-  }
+  _updateHeaderBrand();
+  renderAuthArea();
 }
 
 function exitSessionUI() {
-  const bar = document.getElementById('session-bar');
-  if (bar) bar.style.display = 'none';
   _updateHeaderBrand();
   if (!currentUser) return;
   const slotBar = document.getElementById('slot-bar');
-  if (slotBar) slotBar.style.display = 'flex';
+  if (slotBar) slotBar.style.display = 'block';
   updateSlotBar();
   loadSlotNames(currentUser.uid);
   loadFromCloud();   // 같은 슬롯을 개인 문서로 다시 연다
-  const area = document.getElementById('auth-area');
-  if (area) {
-    area.innerHTML = '<span class="auth-user">' + _esc(currentUser.displayName || currentUser.email) + '</span>' +
-      '<button class="btn btn-ghost" onclick="loadFromCloud()">불러오기</button>' +
-      '<button class="btn btn-green" onclick="if(typeof openJoinSessionModal===\'function\')openJoinSessionModal()">세션 참가</button>' +
-      '<button class="btn btn-ghost" onclick="googleLogout()">로그아웃</button>';
-  }
+  renderAuthArea();
 }
 
-function updateSessionBar() {
-  _updateHeaderBrand();
-  const bar = document.getElementById('session-bar');
-  if (!bar || !_currentSession || _isGM) return;
-  const playerCount = Object.keys(_currentSession.players || {}).length;
-  bar.innerHTML =
-    '<b>' + _esc(_currentSession.name || '세션') + '</b>' +
-    '<span>플레이어로 참가 중, 참가자 ' + playerCount + '명</span>' +
-    '<button class="pf-button small" onclick="leaveSession()">세션 나가기</button>';
-}
 function _esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
 // 헤더 로고 자리: 소속 세션명(플레이어) / "세션명 (GM)"(GM) / 미소속 시 기본 로고
@@ -502,7 +478,7 @@ function _showEmptyPartyMessage() {
   if (header) header.style.display = 'none';
   var appLayout = document.getElementById('app-layout');
   if (appLayout) appLayout.style.display = 'none';
-  var anchor = document.getElementById('session-bar') || document.getElementById('slot-bar');
+  var anchor = document.getElementById('header');
   if (anchor) {
     anchor.insertAdjacentHTML('afterend',
       '<div id="gm-empty-msg"><div class="pf-dialog">' +

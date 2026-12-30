@@ -16,8 +16,6 @@
 #header,.app-header {border-top:0;border-bottom:3px double var(--gilt);box-shadow:0 2px 5px #5132162a}
 #header .app-brand,.app-header .app-brand {font:600 18px/1.25 Eczar,serif;color:#f1d38c;letter-spacing:.01em}
 #header #sheet-caption {font-size:14px;letter-spacing:.02em}
-#header :is(#hdr-gear,#plan-toggle),.app-header .hdr-gear-btn {background:transparent;color:#f2d99f;border:none}
-#header :is(#hdr-gear,#plan-toggle) pf-icon,.app-header .hdr-gear-btn pf-icon {width:21px;height:21px;--inlay:var(--wine)}
 #header #save-status {color:#f2d99f!important}
 /* 빌드는 낱장의 목록, 성장 단계는 금박 띠와 남은 횟수 표식 */
 #app-layout #sidebar {background:#e1cfa9;border-right:1px solid var(--rule);box-shadow:inset -3px 0 0 #f6e9cb}
@@ -303,10 +301,6 @@
 #modal-overlay .modal-detail,#modal-overlay :is(.mobile-choice,.opt-row-detail) {background:#fbf0d6;line-height:1.65}
 #modal-overlay .modal-detail-title {color:var(--wine);font-weight:700}
 #modal-overlay .modal-footer .btn:disabled {filter:saturate(.45);opacity:.55}
-#gear-menu .gear-sec-head {background:var(--leather);color:#fae8c5;padding:6px 9px;letter-spacing:.05em;font-weight:700}
-#gear-menu .btn.btn-ghost {border:none;border-radius:0;border-bottom:1px solid var(--fine);background:none}
-#gear-menu .btn.btn-ghost:hover {background:#e4cc9d}
-#gear-menu .gear-box {border-radius:2px;background:#ecd8b3}
 /* 로비 */
 #mode-select .mode-card,#mode-select .mode-card.gm-locked {border:1px solid var(--rule);border-radius:2px;box-shadow:inset 0 0 0 3px var(--vellum),inset 0 0 0 4px var(--fine);background:var(--face)}
 #mode-select .mode-card.gm-locked {background:#e6d5b0;box-shadow:inset 0 0 0 3px #e6d5b0,inset 0 0 0 4px var(--fine)}
@@ -446,10 +440,7 @@
 .pf-input.pf-code {text-align:center;text-transform:uppercase;font-size:20px;letter-spacing:5px}
 .pf-input.pf-code::placeholder {font-family:var(--bs,sans-serif);font-size:13px;font-weight:400;letter-spacing:0}
 
-/* 세션: 참가 중 띠 / GM의 플레이어 전환 / 빈 파티 / 저장 대기 */
-#session-bar {display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:5px 16px;background:#e6d2a9;border-bottom:1px solid var(--rule);font-size:12px;color:var(--text2)}
-#session-bar b {font:600 14px/1.3 var(--title-face);color:var(--wine)}
-#session-bar .pf-button {margin-left:auto}
+/* 세션: GM의 플레이어 전환 / 빈 파티 / 저장 대기 */
 #gm-switch-fab {position:fixed;bottom:var(--widget-row);right:var(--edge-right);z-index:9000;display:none;align-items:center;justify-content:center;width:var(--dice-size);height:var(--dice-size);padding:0;border-radius:50%;border:1px solid var(--gilt);background:var(--leather);color:var(--vellum);--inlay:var(--wine);font-size:23px;cursor:pointer;box-shadow:0 2px 6px #32150f66,inset 0 0 0 2px var(--dark-wine)}
 #gm-switch-fab:hover {color:var(--gilt)}
 @media(max-width:900px) { #gm-switch-fab {font-size:22px} }
@@ -506,3 +497,11 @@ button.sub-r:hover {background:var(--accent-bg)}
 .action-checks input {position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
 .action-checks .action-glyph {font-size:17px;color:var(--wine)}
 /* 메모: 적는 칸 아래에 저장 */
+
+/* 설정 창과 다운로드 창 */
+#downloads,#player-settings,#module-info{z-index:100002;}   /* 첫 화면(#mode-select 100000)에서도 위에 뜨게 */
+.set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;} .set-sec[hidden]:first-child + .set-sec{border-top:0;padding-top:0;}
+.set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
+.set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
+.set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
+.set-sec p{margin:0;font-size:13px;line-height:1.6;word-break:keep-all;} .set-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.6;word-break:keep-all;} #module-info-url{font-size:12px;}

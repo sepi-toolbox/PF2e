@@ -162,7 +162,7 @@ const DesktopSheet = (() => {
     save();
   }
   const featKinds = {ancestry:'혈통',class:'클래스',skill:'기술',general:'일반'};
-  const featIcons = {ancestry:'branch',class:'sword',skill:'book',general:'tool'};
+  const featIcons = {ancestry:'branch',class:'sword',skill:'book',general:'star'};
   function future(table,level) {
     const host = el('future-plan');
     host.replaceChildren();
