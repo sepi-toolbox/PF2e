@@ -412,9 +412,8 @@ const DesktopPets = (() => {
     });
     const notes=section('pet-notes'),memo=node('textarea','');
     memo.value=p.notes||'';memo.placeholder='동료 메모';memo.setAttribute('aria-label','동료 메모');
-    const record=btn('메모 저장',()=>{commit(v,{notes:memo.value},false);record.textContent='메모 반영됨'});
-    memo.oninput=()=>{record.textContent='메모 저장';commit(v,{notes:memo.value},false)};
-    notes.append(record,memo);
+    memo.oninput=()=>commit(v,{notes:memo.value},false);   // 쓰는 대로 저장한다
+    notes.append(memo);
     if(v.i!=null&&v.kind==='custom')notes.append(btn('동료 삭제',()=>removePet(v.i)));
   }
   return {render,reset};

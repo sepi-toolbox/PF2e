@@ -42,7 +42,7 @@
     nature: '자연학', occultism: '오컬티즘', performance: '공연', religion: '종교학',
     society: '사회', stealth: '은신', survival: '생존', thievery: '도둑질', lore: '지식',
   };
-  const FONT_KO = { harm: '해악(Harm)', heal: '치유(Heal)' };
+  const FONT_KO = { harm: '해악', heal: '치유' };
   const SANCT_KO = { holy: '신성(Holy)', unholy: '불경(Unholy)' };
 
   function skillKo(slug) { return SKILL_KO[slug] || slug; }

@@ -762,7 +762,6 @@ body{
 /* Rank sections */
 .spell-rank-section{border-bottom:1px solid var(--border);}
 .spell-rank-header{padding:8px 12px;font-size:14px;font-weight:700;color:var(--accent);background:var(--bg2);text-align:center;}
-.spell-rank-header .en{font-size:11px;color:var(--text2);font-weight:400;}
 .spell-slot-col-header{display:flex;padding:4px 12px;font-size:10px;color:var(--text2);border-bottom:1px solid var(--border);}
 .spell-slot-row{display:flex;align-items:center;padding:6px 12px;border-bottom:1px solid var(--border);gap:6px;transition:background .12s,box-shadow .12s;}
 .spell-slot-row:hover{background:var(--bg4);box-shadow:inset 3px 0 0 var(--accent);}
@@ -1215,7 +1214,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .gcf-fic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--accent);color:#fff;overflow:hidden;}
 .gcf-fic img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;}
 .gcf-fname{flex:1;min-width:0;font-size:11px;font-weight:600;color:var(--accent);line-height:1.35;}
-.gcf-fen{color:var(--text2);font-weight:400;font-size:9px;}
 .gcf-grants{margin:5px 0 0 12px;padding-left:8px;border-left:1px dashed var(--border2);display:flex;flex-direction:column;gap:3px;}
 .gcf-grant{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--text);}
 .gcf-gic{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--bg4);border:1px solid var(--border2);overflow:hidden;font-size:10px;}
@@ -1230,7 +1228,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .growth-gear-num{position:relative;font-size:14px;font-weight:800;color:#fff;}
 .growth-gear-label{font-size:10px;color:var(--text2);line-height:1.25;font-weight:600;}
 .growth-gear.filled .growth-gear-label{color:var(--text);}
-.growth-gear-label .en{display:block;font-size:8px;color:var(--text2);font-weight:400;}
 .growth-gear-sub{display:block;font-size:9px;color:var(--accent);font-weight:700;margin-top:2px;}
 /* 클래스 특성 = 하단 아코디언 */
 .growth-feats-section{margin-top:10px;}
@@ -1598,7 +1595,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 /* ── 무기·방어(및 동급 카드형) 탭 외형 통일 ──
    1) 상단 숙련 바: 무기 바도 방어 바처럼 배경+하단 테두리 프레임 */
 .weapon-prof-bar{ background:var(--bg2); border-bottom:1px solid var(--border); padding:0; margin:0; }
-/* ── 무기 탭 상단바(숙련 pill + 무기추가/인쇄) — Pathbuilder식 ── */
+/* ── 무기 탭 상단바(숙련 pill + 무기 추가) — Pathbuilder식 ── */
 .weapon-top{ background:var(--bg2); border-bottom:1px solid var(--border); padding:10px 12px; }
 .weapon-prof-row{ display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:center; }
 .wp-pill{ display:inline-flex; flex-direction:column; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--text); cursor:pointer; padding:4px 8px; border-radius:8px; transition:background .12s; }
@@ -1791,6 +1788,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 <!-- ═══════════════ CHARACTER HEADER (단일 통합 바) ═══════════════ -->
 <div id="header">
+  <button id="plan-toggle" class="pc-only" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="빌드 접기" title="빌드 접기"><pf-icon name=menu></pf-icon></button>
   <span id="hdr-brand" class="app-brand">Pathforge (dev)</span>
   <span id="sheet-caption"></span>
   <div class="hdr-actions">
@@ -1802,28 +1800,27 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 <!-- ═══════════════ 설정/계정 팝업 (톱니바퀴) ═══════════════ -->
 <div id="gear-menu" onclick="event.stopPropagation()">
-  <!-- ═══ 범용 ═══ -->
-  <div class="gear-sec-head">범용</div>
+  <!-- 묶음: 계정과 세션 / 캐릭터(플레이어 모드에서만) / 앱 -->
+  <div class="gear-sec-head">계정과 세션</div>
   <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
-  <button id="gear-sec-lobby" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="showModeSelect();"><pf-icon name=back></pf-icon> 로비로 돌아가기</button>
-  <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
-  <button id="gear-detail-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openSheetSettings()"><pf-icon name=settings></pf-icon> 상세 설정</button>
-  <button id="gear-bug-btn" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
-
-  <!-- ═══ 플레이어 시트 (플레이어 모드에서만) ═══ -->
+  <button id="gear-join-session" class="btn btn-green" style="width:100%;justify-content:center;display:none;" onclick="if(typeof openJoinSessionModal==='function')openJoinSessionModal()"><pf-icon name=link></pf-icon> 세션 참가</button>
   <div id="gear-sec-player" style="display:none;">
-    <div class="gear-sec-head">플레이어 시트</div>
-    <button id="gear-join-session" class="btn btn-green" style="width:100%;justify-content:center;" onclick="if(typeof openJoinSessionModal==='function')openJoinSessionModal()"><pf-icon name=link></pf-icon> 세션 참가</button>
+    <div class="gear-sec-head">캐릭터</div>
     <button class="btn btn-save-now" style="width:100%;justify-content:center;" onclick="saveToCloud();"><pf-icon name=save></pf-icon> 지금 저장 (클라우드)</button>
     <div id="slot-bar" style="display:none;"></div>
     <button id="gear-player-settings" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openPlayerSettings()"><pf-icon name=person></pf-icon> 플레이어 설정</button>
     <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 캐릭터 초기화</button>
   </div>
+  <div class="gear-sec-head">앱</div>
+  <button id="gear-detail-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openSheetSettings()"><pf-icon name=settings></pf-icon> 상세 설정</button>
+  <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
+  <button id="gear-bug-btn" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
+  <button id="gear-sec-lobby" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="showModeSelect();"><pf-icon name=back></pf-icon> 로비로 돌아가기</button>
   <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) <span>v1.05</span></div>
 </div>
 
-<!-- ═══════════════ 상세 설정 (설정 메뉴 → 범용 → 상세 설정) ═══════════════ -->
+<!-- ═══════════════ 상세 설정 (설정 메뉴 → 앱 → 상세 설정) ═══════════════ -->
 <div id="sheet-settings" class="pf-veil hidden" onclick="if(event.target===this)closeSheetSettings()">
   <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="sheet-settings-title">
     <h3 class="pf-band" id="sheet-settings-title">상세 설정</h3>
@@ -1921,7 +1918,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div id="sheet-effects-body" tabindex="-1" autofocus></div>
     <footer class="pf-dialog-foot"><button class="pf-button" onclick="this.closest('dialog').close()">닫기</button></footer>
   </dialog>
-  <aside id="sheet-checks" aria-label="영웅 점수와 판정"></aside>
+  <aside id="sheet-checks" aria-label="판정"></aside>
 
   <!-- Tab bar -->
   <div id="right-tabs">
@@ -1943,8 +1940,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <!-- ── 정보 About ── -->
     <div id="panel-about" class="panel">
     <div class="box" id="sheet-identity" data-desktop="summary-stats" style="padding:8px 10px;">
-      <div class="sheet-fields" style="display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;">
-        <button id="plan-toggle" class="pc-only" type="button" aria-controls="sidebar" aria-expanded="true">빌드 접기</button>
+      <div class="sheet-fields" id="sheet-fields" style="display:flex;align-items:flex-end;gap:8px;margin-bottom:6px;">
         <div id="char-portrait" data-desktop="profile-photo" role="button" tabindex="0" aria-label="초상화 선택" onclick="onPickPortrait()" title="초상 업로드 (맵 토큰에 사용)">
           <span id="char-portrait-ph">＋</span>
         </div>
@@ -1962,7 +1958,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <input id="f-xp" placeholder="0" type="number" min="0" value="0" oninput="checkXpLevelUp()" style="width:100%;background:var(--bg3);border:none;border-bottom:1px solid var(--border2);color:var(--text);padding:4px 6px;font-size:13px;text-align:center;">
         </div>
       </div>
-      <div id="sheet-hero" data-desktop="sheet-checks" style="display:flex;align-items:center;gap:4px;margin-bottom:6px;">
+      <div id="sheet-hero" data-desktop="sheet-fields" style="display:flex;align-items:center;gap:4px;margin-bottom:6px;">
         <span style="font-size:10px;color:var(--text2);">영웅 점수</span>
         <span class="hero-star" onclick="toggleHeroStar(1)"></span>
         <span class="hero-star" onclick="toggleHeroStar(2)"></span>
@@ -2011,7 +2007,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div class="box" id="profile-notes">
       <div class="mobile-only box-title">메모</div>
       <textarea id="f-notes" oninput="save()" placeholder="외모, 성격, 믿는 것, 기억해 둘 일…" style="width:100%;min-height:96px;box-sizing:border-box;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:8px;font-size:13px;line-height:1.5;resize:vertical;font-family:inherit;"></textarea>
-      <button class="sheet-command" type="button" onclick="autoSaveNow()">메모 저장</button>
     </div>
     </div><!-- /#panel-about -->
 
@@ -2055,7 +2050,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         </div>
         <div class="weapon-top-btns">
           <button class="wtop-btn" onclick="openWeaponBrowse()"><pf-icon name=plus></pf-icon> 무기 추가</button>
-          <button class="pf-print sheet-command pc-only" onclick="DesktopSheet.print('weapons')">인쇄</button>
         </div>
         <select id="prof-weapon-simple" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <select id="prof-weapon-martial" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
@@ -2198,7 +2192,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div class="weapon-top-btns">
           <button class="wtop-btn" onclick="openArmorBrowse(true)">여벌 갑옷 추가</button>
           <button class="wtop-btn" onclick="openShieldBrowse(true)">여벌 방패 추가</button>
-          <button class="pf-print sheet-command pc-only" onclick="DesktopSheet.print('defense')">인쇄</button>
         </div>
         <select id="prof-armor-light" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
         <select id="prof-armor-medium" style="display:none;"><option value="0"></option><option value="2"></option><option value="4"></option><option value="6"></option><option value="8"></option></select>
@@ -2241,6 +2234,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
             <div style="text-align:center;"><div class="bd-label">장비</div><div class="bd-val" id="spell-item-val" style="font-weight:700;color:var(--text);">0</div></div>
           </div>
           <button class="spell-bonus-btn" onclick="openBonusSpellsModal()">보너스 주문</button>
+          <button class="spell-bonus-btn pc-only" onclick="restoreSpellSlots()">슬롯 모두 회복</button>
           <span id="rank-spell" style="display:none;"></span>
         </div>
         <!-- Hidden selects for save/load (계열/시전 표시는 예시식 헤더에서 제거) -->
@@ -2266,7 +2260,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <!-- Divine Font (Cleric only) -->
         <div class="spell-rank-section" id="spell-divine-font-section" style="display:none;">
           <div class="spell-rank-header">
-            신성 원천 <span class="en" id="divine-font-label">Divine Font</span>
+            신성 원천
           </div>
           <div id="divine-font-body"></div>
         </div>
@@ -2331,7 +2325,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
             <button onclick="openEquipBrowse()">장비 추가</button>
             <button onclick="editContainer()">수납함 추가</button>
             <button onclick="addFormula()">제조법 추가</button>
-            <button class="pf-print" onclick="DesktopGear.print()">인쇄</button>
           </div>
         </div>
       </div>
@@ -2364,9 +2357,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <h3 class="pc-only gear-heading">제조법</h3>
         <div id="formula-list"></div>
       </div>
-      <button type="button" class="pf-print mobile-only" id="mobile-gear-print" aria-label="장비 목록 인쇄" onclick="DesktopGear.print()">
-        <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V3h14v4M6 17H2V7h20v10h-4m-12-4h12v8H6zM9 16h6m-6 2h6m2-8h2"/></svg>
-      </button>
     </div><!-- /#panel-equip -->
 
     <!-- ── 기술 Skills ── -->
@@ -2405,7 +2395,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="feat-empty">아직 얻은 재주가 없습니다. 빌드에서 재주를 선택하세요.</div>
       <div id="feat-pending" data-mobile="mobile-dc"></div>
       <div class="feat-column" id="feat-choices">
-      <button class="pf-print sheet-command feat-print" onclick="DesktopSheet.print('choices')">인쇄</button>
       <h2 class="mobile-only sheet-band">재주</h2>
       <div class="box"><div class="box-title">혈통 재주</div><div id="feats-ancestry"></div></div>
       <div class="box"><div class="box-title">클래스 재주</div><div id="feats-class"></div></div>
@@ -2415,7 +2404,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <div class="box"><div class="box-title">기타 재주</div><div id="feats-other"></div></div>
       </div>
       <div class="feat-column" id="feat-features">
-      <button class="pf-print sheet-command feat-print" onclick="DesktopSheet.print('features')">인쇄</button>
       <h2 class="mobile-only sheet-band">특성</h2>
       <div class="box"><div class="box-title">클래스 특성</div><div id="feats-special"></div></div>
       <div class="box"><div class="box-title" id="feats-subclass-title">서브클래스</div><div id="feats-subclass"></div></div>
@@ -2433,7 +2421,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <span id="action-scope" class="action-scope" role="group" aria-label="검색 범위"></span>
         </div>
         <div class="action-commands">
-          <button class="pf-print sheet-command pc-only" onclick="DesktopSheet.print('actions')">인쇄</button>
           <button class="sheet-command" id="reset-actions" hidden>필터 초기화</button>
         </div>
       </div>
@@ -2521,7 +2508,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 let currentUser = null;
 let currentSlot = localStorage.getItem(PF_LS('pf2e_lastSlot')) || 'slot1';
 
-// GM 모드는 소유자(bsg9072@gmail.com) 전용 — 실제 잠금은 firestore.rules(세션 create=이 uid),
+// GM 모드는 소유자 전용 — 실제 잠금은 firestore.rules(세션 create=이 uid),
 // 여기 게이트는 UX(클라이언트는 우회 가능하므로 보안 경계 아님).
 const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';
 function isOwnerUser() { return !!currentUser && currentUser.uid === PF2E_OWNER_UID; }
@@ -2532,7 +2519,7 @@ function updateGmCardVisibility() {
 }
 
 // ── 설정/계정 톱니 팝업 ──
-// 기어 메뉴 섹터 표시: 로비에선 범용만, 모드 진입(플레이어 시트) 시 로비복귀+플레이어 섹터 노출
+// 기어 메뉴 묶음 표시: 로비에선 계정과 앱만, 모드 진입(플레이어 시트) 시 세션 참가, 캐릭터 묶음, 로비로 돌아가기가 나온다
 function updateGearMenuSections() {
   const ms = document.getElementById('mode-select');
   const inMode = !!(ms && ms.classList.contains('hidden'));  // 모드선택 숨김 = 모드 진입 상태
@@ -2544,7 +2531,7 @@ function updateGearMenuSections() {
   const joinBtn = document.getElementById('gear-join-session');
   if (joinBtn) {
     const isGmSession = !!new URLSearchParams(location.search).get('gmsession');
-    joinBtn.style.display = isGmSession ? 'none' : '';
+    joinBtn.style.display = inMode && !isGmSession ? '' : 'none';
     document.getElementById('gear-player-settings').style.display = isGmSession ? 'none' : '';   // GM 화면은 세션 설정만 따른다
   }
 }
@@ -2775,8 +2762,8 @@ document.addEventListener('visibilitychange', function () {
 var _leaveGmSheet = function (url) { location.replace(url); }; // 헤드리스 테스트 오버라이드 지점
 function _exitGmSheet(mode) {
   if (!new URLSearchParams(location.search).get('gmsession')) return false;
-  CharSync.close({ flush: true, strict: true }).then(function (ok) {
-    if (!ok && !confirm('바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 나갈까요?')) return;
+  CharSync.close({ flush: true, strict: true }).then(async function (ok) {
+    if (!ok && !await PFUI.confirm({ title: '저장 실패', text: '바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 나갈까요?', ok: '나가기', danger: true })) return;
     CharSync.close();
     try { if (mode) sessionStorage.setItem('pf2e_resume_mode', mode); else sessionStorage.removeItem('pf2e_resume_mode'); } catch (e) {}
     _leaveGmSheet(location.pathname);
@@ -2790,8 +2777,8 @@ function selectMode(mode) {
   var ms = document.getElementById('mode-select');
   if (mode === 'gm') {
     // 소유자 전용 게이트 (UX 차원 — 진짜 잠금은 firestore.rules). 콘솔로 우회해도 규칙이 세션 생성 차단.
-    if (!currentUser) { alert('GM 모드는 소유자 전용입니다. 먼저 소유자 계정으로 로그인하세요.'); return; }
-    if (!isOwnerUser()) { alert('GM 모드는 소유자 전용입니다.'); return; }
+    if (!currentUser) { PFUI.notice('GM 모드', 'GM 모드는 소유자 전용입니다. 먼저 소유자 계정으로 로그인하세요.'); return; }
+    if (!isOwnerUser()) { PFUI.notice('GM 모드', 'GM 모드는 소유자 전용입니다.'); return; }
     // GM 로비를 같은 페이지에 임베드(전체화면 iframe) — iframe 로드는 오버레이 뒤에서 병행
     var fr = document.getElementById('gm-lobby-frame');
     if (fr && !fr.src) fr.src = 'GMSheet.html?embed=1&_cb=' + Date.now();
@@ -2924,7 +2911,7 @@ function googleLogin() {
   const provider = new firebase.auth.GoogleAuthProvider();
   auth.signInWithPopup(provider).catch(function(e) {
     if (e.code !== 'auth/cancelled-popup-request' && e.code !== 'auth/popup-closed-by-user') {
-      alert('로그인 실패: ' + e.message);
+      PFUI.notice('로그인 실패', e.message);
     }
   }).finally(function() { _loginPending = false; });
 }
@@ -2940,12 +2927,12 @@ auth.onAuthStateChanged(function(user) {
 });
 
 function saveToCloud() {
-  if (!currentUser) { alert('로그인이 필요합니다.'); return; }
+  if (!currentUser) { PFUI.notice('로그인 필요', '로그인이 필요합니다.'); return; }
   autoSaveNow();
 }
 
 function loadFromCloud() {
-  if (!currentUser) { alert('로그인이 필요합니다.'); return; }
+  if (!currentUser) { PFUI.notice('로그인 필요', '로그인이 필요합니다.'); return; }
   // 세션 중이면 세션 캐릭터를 다시 연다
   if (typeof _sessionMode !== 'undefined' && _sessionMode && typeof reopenSessionCharacter === 'function') { reopenSessionCharacter(); return; }
   openCharacterDoc(currentUser.uid, currentSlot, { loader: 'mini' }).then(function (ok) {

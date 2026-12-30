@@ -103,7 +103,7 @@ const DesktopGear = (() => {
         if (!select(row,c.en)) return;
         condition = c;
         const heading = document.createElement('h3');
-        heading.textContent = c.name + ' ' + c.en;
+        heading.textContent = c.name;
         const desc = document.createElement('p');
         desc.textContent = c.desc;
         detail.replaceChildren(heading,desc);
@@ -413,32 +413,6 @@ const DesktopGear = (() => {
     closeModal();
     return true;
   }
-  function print() {
-    el('gear-print')?.remove();
-    const paper = document.createElement('article');
-    paper.id = 'gear-print';
-    const line = (tag,content) => {
-      const node = document.createElement(tag);
-      node.textContent = content;
-      paper.append(node);
-    };
-    line('h1', (el('f-name').value || '캐릭터')+': 장비');
-    line('p', Array.from(document.querySelectorAll('.currency-chip'),c=>c.title+' '+c.querySelector('input').value).join(', '));
-    line('p','총 부피 '+el('bulk-total').textContent+'   /   과적 기준 '+el('bulk-max').textContent+'   /   한계 '+el('bulk-limit').textContent);
-    const items = (name, list) => {
-      line('h2',name);
-      for (const it of list) line('div',it.name+' × '+(it.qty || 1)+'     부피 '+(it.bulk || '—'));
-    };
-    items('기본 소지품',state.equip.filter(e=>!['weapon-shield','armor'].includes(_getInvCat(e)) && !(e._isRune && e._attachedTo != null)));
-    for (const c of state.containers || []) items(c.name,c.items);
-    if (state.formulas?.length) {
-      line('h2','제조법');
-      for (const f of state.formulas) line('div',f.name+', '+(_formulaItem(f.name)?.level ?? f.level)+'레벨');
-    }
-    document.body.append(paper);
-    window.addEventListener('afterprint',()=>paper.remove(),{once:true});
-    window.print();
-  }
   el('active-conditions-list').addEventListener('click',event=>{
     const label = event.target.closest('.cond-current');
     if (label) conditions(label.dataset.condition);
@@ -447,5 +421,5 @@ const DesktopGear = (() => {
     if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
         (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
   });
-  return {open, pickRune, engrave, runeLabel, recipes, conditions, render, print, receiveKit};
+  return {open, pickRune, engrave, runeLabel, recipes, conditions, render, receiveKit};
 })();

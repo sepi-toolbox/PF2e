@@ -150,7 +150,7 @@ const DM = (function(){
   'use strict';
 
   // ---- 인증: 소유자(GM 모드와 동일)만 편집·저장. 실제 잠금=firestore.rules. ----
-  const OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';   // bsg9072@gmail.com
+  const OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';
   let _isOwner = false, _user = null;
   const _undo = [];                                   // Ctrl+Z 되돌리기 스택: {cat,slug,field,prev}
 

@@ -156,25 +156,6 @@ const DesktopSheet = (() => {
     }
     if (count) host.append(node('div','','현재 레벨까지 빌드에서 선택하지 않은 재주가 '+count+'개 있습니다.'));
   }
-  function print(kind) {
-    const sections = {weapons:['무기','#weapons-list'], defense:['방어','#armor-card,#shield-card,#spare-defense'],
-      choices:['재주','#feat-choices'],features:['특성','#feat-features'],actions:['행동','#actions-content']};
-    const [name,selector] = sections[kind];
-    el('sheet-paper')?.remove();
-    const paper = node('article');
-    paper.id='sheet-paper';
-    paper.append(node('h1','',[el('f-name').value,name].filter(Boolean).join(', ')));
-    for (const src of document.querySelectorAll(selector)) {
-      const copy = src.cloneNode(true);
-      copy.querySelectorAll('button,input,select,img,pf-icon,.mobile-only,.feat-traits-row:empty,.teml-c:not(.on)').forEach(n=>n.remove());
-      for (const n of copy.querySelectorAll('.feat-detail,.feat-src,.feat-traits-row')) n.style.setProperty('display','block','important');
-      for (const n of [copy,...copy.querySelectorAll('[id]')]) n.removeAttribute('id');
-      paper.append(copy);
-    }
-    document.body.append(paper);
-    window.addEventListener('afterprint',()=>paper.remove(),{once:true});
-    window.print();
-  }
   async function clearPhoto() {
     if (!state.portrait || !await PFUI.confirm({ title: '초상화 삭제', text: '이 캐릭터의 초상화를 삭제할까요?', ok: '삭제', danger: true })) return;
     state.portrait=null;
@@ -241,5 +222,5 @@ const DesktopSheet = (() => {
   el('language-list').onclick = e=>{
     if (!_isNarrowLayout() && !e.target.closest('.spell-del')) addLanguage();
   };
-  return {pending,actions,print,clearPhoto,future,clearPlan};
+  return {pending,actions,clearPhoto,future,clearPlan};
 })();

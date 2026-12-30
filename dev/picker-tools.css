@@ -52,7 +52,6 @@
 #modal-overlay .ps-option {grid-template-columns:auto 1fr 65px 46px}
 .pc-gear-picker .modal-footer .gear-action:nth-child(2):nth-last-child(1) {grid-column:2/-1}
 @media (max-width:900px) {#modal-overlay.pc-spell-picker .ps-option .item-icon {order:-2;margin-right:0}}
-.ps-printout .item-icon {display:none}
 #modal-overlay.pc-gear-picker .opt-row .item-icon {margin:0}
 #modal-overlay.pc-gear-picker .opt-row-name {flex:1;min-width:0;overflow-wrap:anywhere}
 /* 마스터에게만 보이는 메모(cs_adventure.js). FVTT 의 GM 메모와 같은 모양 */

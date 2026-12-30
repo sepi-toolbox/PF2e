@@ -77,7 +77,7 @@ window.PickerTools = (() => {
       { id: 'weapon', label: '선호 무기', vals: d => d.weapon ? [d.weapon] : [], name: v => weaponRefHtml(v), find: true }, RARITY], sorts: [NAME] },
     heritage: { filters: [{ id: 'kind', label: '종류', vals: h => [h.ancestry == null ? 1 : 0], name: v => v ? '다재다능한 유산' : '혈통 유산' }, RARITY], sorts: [BASE, NAME] },
     choice: { filters: [{ id: 'tag', label: '분류', vals: o => o.tag ? [o.tag] : [], name: same }], sorts: [BASE, NAME] },
-    condition: { filters: [{ id: 'on', label: '적용 중인 것만', on: c => !!state.conditions[c.name] }], sorts: [NAME, { id: 'en', label: '영문 이름', key: c => c.en }] },
+    condition: { filters: [{ id: 'on', label: '적용 중인 것만', on: c => !!state.conditions[c.name] }], sorts: [NAME] },
   };
 
   const clean = s => String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[\s-]+/g, '');

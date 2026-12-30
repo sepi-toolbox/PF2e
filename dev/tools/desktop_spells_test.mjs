@@ -102,21 +102,6 @@ try {
   assert.equal(await count('#divine-font-body .ps-line.spent'),1);
   assert.equal(await count(rank+'.spent'),0);
   await shot('font');
-  // 인쇄 대화상자를 띄우지 않고 실제 인쇄 직전 DOM을 검사한다.
-  const printed = await p.evaluate(()=>{
-    let parts;
-    const orig = window.print;
-    window.print=()=>{
-      const sheet=document.querySelector('.ps-printout');
-      parts=[sheet.querySelectorAll('.ps-line').length,sheet.querySelectorAll('.ps-line.spent').length];
-      window.dispatchEvent(new Event('afterprint'));
-    };
-    document.querySelector('#spell-content-class .ps-print').click();
-    window.print=orig;
-    return parts;
-  });
-  if(touch) {assert.ok(printed[0]>await p.evaluate(()=>getDivineFontSlots()));assert.equal(printed[1],1);}
-  else assert.deepEqual(printed,[await p.evaluate(()=>getDivineFontSlots()),1]);
   await p.evaluate(()=>{resetUsedSpellSlots();renderSpells();});
   assert.equal(await count('#divine-font-body .ps-line.spent'),0);
   await p.evaluate(()=>{clearDivineFont();switchSpellSubtab('font');});
@@ -201,17 +186,16 @@ try {
   await shot('same-ritual-open');
   assert.equal(await count('#ritual-list .ps-ritual-info'),1);
   assert.ok(!/\d (day|hour|minute)/.test(await p.$eval('#ritual-list .spell-inline-detail',e=>e.innerText)));
-  assert.equal(await count('#spells-innate .spell-header-bar .ps-print'),2);
   await click('#ritual-list .ps-remove');
   assert.equal(await p.evaluate(()=>state.rituals.length),1);
   await load('A-fighter');
   assert.equal(await active(),'spell-subtab-ritual');
   assert.equal(await count('#spell-ranks-container .ps-line'),0);
   await shot('ritual');
-  // 인쇄 버튼은 코드만 남기고 어느 탭에서도 보이지 않아야 한다.
+  // 인쇄 기능은 없앴다. 어느 탭에도 인쇄 단추가 없어야 한다.
   for(const t of ['weapons','defense','equip','spells','feats','actions']) {
     await p.evaluate(x=>{try{switchTab(x)}catch(e){}},t);
-    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>/인쇄/.test(b.textContent+(b.getAttribute('aria-label')||''))&&b.getClientRects().length).length),0,t);
+    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>/인쇄/.test(b.textContent+(b.getAttribute('aria-label')||''))).length),0,t);
   }
   assert.deepEqual(log.filter(x=>x.startsWith('PAGEERR')),[]);
   console.log(touch?'PASS 모바일 주문':'PASS PC 주문');

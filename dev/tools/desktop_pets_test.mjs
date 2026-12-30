@@ -103,7 +103,6 @@ try{
   await toolbar(5);await pick('가벼운 마갑');assert.equal(await text('.pet-health .ac-shield'),'17');
   await check(/35피트/);
   await input('.pet-notes textarea','숲에서 만난 동료');
-  await click('.pet-notes button');
   await click('.pet-gauge');await input('#pet-window input','9');await click(ok);
   await click('.pet-effects .pet-tools button');await pick('공포');
   assert.equal(await text('.pet-health .ac-shield'),'16');

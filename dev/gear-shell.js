@@ -177,7 +177,7 @@
   function openBugReport() {
     if (typeof G.closeGearMenu === 'function') G.closeGearMenu();
     var cu = _cu();
-    if (!cu) { alert('버그 제보는 로그인 후 이용할 수 있습니다.'); return; }
+    if (!cu) { G.PFUI.notice('버그 제보', '버그 제보는 로그인 후 이용할 수 있습니다.'); return; }
     var ov = document.getElementById('bugreport-modal'); if (!ov) return;
     _bugImageData = null;
     var nameEl = document.getElementById('br-name');
@@ -247,7 +247,7 @@
       _deferredInstall.prompt();
       _deferredInstall.userChoice.finally(function () { _deferredInstall = null; });
     } else {
-      alert('이미 설치되었거나 이 브라우저는 자동 설치를 지원하지 않습니다.\n\n• iPhone(Safari): 공유 → "홈 화면에 추가"\n• Android/데스크톱(Chrome): 주소창 메뉴 → "앱 설치"');
+      G.PFUI.notice('웹앱 설치', '이미 설치되었거나 이 브라우저는 자동 설치를 지원하지 않습니다.\n\n아이폰 사파리: 공유 단추에서 ‘홈 화면에 추가’\n안드로이드와 PC 크롬: 주소창 메뉴에서 ‘앱 설치’');
     }
   }
 

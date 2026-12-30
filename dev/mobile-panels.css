@@ -14,7 +14,6 @@
 }
 #app-layout #sidebar .growth-slot:not(.filled):not(.gcf-box) {background:var(--face)}
 #app-layout #sidebar .growth-slot:not(.filled) .growth-slot-value {color:#9a261a}
-#app-layout #sidebar :is(.growth-slot-label small,.pf-en,.gcf-fen),#about-deity .growth-slot-label small {display:none}
 #app-layout #sidebar .growth-slot-icon {border-radius:50%;overflow:hidden}
 #app-layout #sidebar .growth-slot-icon img {object-fit:cover}
 #app-layout #sidebar .growth-slot.gcf-box {margin-bottom:5px}
@@ -47,7 +46,6 @@
 #app-layout #about-deity .growth-slot {border:0;background:none;min-height:54px;padding:4px;box-shadow:none}
 #about-deity .growth-slot-icon {display:none}
 #profile-notes .box-title {display:none}
-#profile-notes .sheet-command {width:100%}
 #profile-notes textarea {font-size:16px!important}
 /* 방어 · 공격 · 기술 */
 #sheet-vitals #shield-info-row,#panel-defense .weapon-top {display:none!important}
@@ -72,7 +70,6 @@
 #app-layout #panel-weapons .weapon-card-foot .weapon-reorder:nth-last-child(2) {right:39px}
 #app-layout .weapon-card-header .weapon-btn {flex:1;padding:4px 1px;min-width:0;min-height:39px;white-space:nowrap;font-size:13px}
 #app-layout .weapon-card-header .weapon-btn.danger {flex:0 0 34px}
-#app-layout .weapon-card-header .wb-roll pf-icon {display:none}
 @media(max-width:355px) {
   #app-layout #right-content .pbr:not(#initiative-roll) {gap:3px}
   #app-layout .pbr :is(.stat-label,.skill-name,.skill-total,.stat-val) {font-size:13px}
@@ -124,7 +121,6 @@
 #modal-overlay.pc-spell-picker .ps-level {margin-left:auto;white-space:nowrap}
 .ps-preview {background:var(--face);line-height:1.6;padding:8px 10px;border:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
 .ps-preview .modal-detail-title {display:none}
-.ps-preview .modal-detail-en {font-size:13px;color:var(--text2)}
 #modal-overlay:not(.pf-form) .modal-footer {padding:10px 12px var(--picker-bottom)}
 #modal-overlay .modal-footer .btn {margin:0}
 #modal-overlay .modal-footer {flex-shrink:0}
@@ -152,7 +148,6 @@
 #panel-feats .feat-entry:not(.expanded) :is(.feat-original,.feat-src,.feat-traits-row),
 #panel-feats .feat-card-header:after {display:none!important}
 #app-layout #panel-feats .box-title {display:block;font-size:13px;font-weight:500;margin:4px 0;border:0}
-#app-layout #panel-feats .feat-print {order:2;align-self:flex-end;min-width:62px;font-size:13px}
 #app-layout #right-content #panel-feats .feat-column .feat-entry,#actions-content .pc-action {
   background:var(--face)!important;padding:0;border:1px solid var(--rule)!important;border-top:4px solid #875648!important;border-radius:4px!important;margin:0 0 6px;box-shadow:none
 }
@@ -200,4 +195,3 @@
 #app-layout #panel-defense #shield-card .weapon-card-header .weapon-btn.danger {flex:1}
 #app-layout #panel-weapons .weapon-card-foot .weapon-reorder:disabled {opacity:.48}
 #app-layout #panel-equip .currency-chip {background-image:radial-gradient(ellipse at 33% 18%,#ffffff94,transparent 65%)}
-#app-layout #panel-equip #mobile-gear-print {border-radius:50%}

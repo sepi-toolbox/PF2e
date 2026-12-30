@@ -63,14 +63,13 @@
   .sheet-fields {align-items:stretch!important;gap:6px!important;margin:0!important}
   .sheet-fields label {display:block;letter-spacing:0!important}
   .sheet-fields input {height:25px!important;font-family:inherit;border-bottom-width:1px!important}
-  .sheet-fields > div:has(#f-name) {order:3}
-  .sheet-tools button, #plan-toggle {
+  .sheet-tools button {
     line-height:1.25;font-family:inherit;font-size:12px;font-weight:600;
     background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--text);
     cursor:pointer;padding:6px 8px;word-break:keep-all;
   }
-  .sheet-tools button:hover, #plan-toggle:hover {border-color:var(--accent);color:var(--accent);background:var(--bg4)}
-  #plan-toggle {width:46px;padding:2px 4px;color:var(--accent)}
+  .sheet-tools button:hover {border-color:var(--accent);color:var(--accent);background:var(--bg4)}
+  #plan-toggle {display:grid;place-items:center;flex:none;width:34px;height:34px;padding:0;margin-right:2px;cursor:pointer}
   .sheet-attributes {display:flex;align-items:center;margin-top:6px;border-top:1px solid var(--border);padding-top:5px;gap:6px}
   .sheet-attributes .attr-grid {flex:1;min-width:0}
   .sheet-attributes .attr-box {padding:0;min-width:0}
@@ -111,7 +110,7 @@
   #resistances-display {order:1}
   #sheet-checks {grid-area:checks;display:block;padding:0 8px 15px;border-right:1px solid var(--border);overflow-y:auto;background:rgba(231,216,184,.45)}
   #sheet-checks .box {background:none;box-shadow:none;border:0;padding:0;margin:0}
-  #sheet-hero {height:39px;border-bottom:1px solid var(--border);justify-content:center;gap:6px!important}
+  #sheet-hero {flex:none;gap:6px!important;margin:0!important;white-space:nowrap}
   #sheet-perception {display:flex;flex-direction:column}
   #sheet-perception .stat-row:has(#val-classdc) {order:-1}
   #sheet-checks .box-title {font-size:12px;margin:6px 0 0;padding:5px 4px}

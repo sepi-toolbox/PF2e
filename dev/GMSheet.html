@@ -78,8 +78,9 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 
 <!-- 설정/계정 팝업 (톱니바퀴) — 플레이어 시트와 동일 패턴 -->
 <div id="gear-menu" onclick="event.stopPropagation()">
-  <div class="gear-sec-head">범용</div>
+  <div class="gear-sec-head">계정</div>
   <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
+  <div class="gear-sec-head">앱</div>
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="(window.top||window).location.href='./'"><pf-icon name=back></pf-icon> 모드 선택으로</button>
   <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
@@ -139,7 +140,7 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 // ═══════════════════════════════════════════════
 //  상태
 // ═══════════════════════════════════════════════
-const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';  // GM 도구 소유자(bsg9072@gmail.com). 실제 잠금은 firestore.rules.
+const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';  // GM 도구 소유자. 실제 잠금은 firestore.rules.
 let currentUser = null;
 let mySessions = [];       // [{id, name, joinCode, gmUid, players, createdAt}]
 let selectedSessionId = new URLSearchParams(location.search).get('s') || null;   // 「공개할 책」에서 돌아올 때 그 세션을 펼친 채로
@@ -161,7 +162,7 @@ function googleLogin() {
   _loginPending = true;
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => {
     if (e.code !== 'auth/cancelled-popup-request' && e.code !== 'auth/popup-closed-by-user')
-      alert('로그인 실패: ' + e.message);
+      PFUI.notice('로그인 실패', e.message);
   }).finally(() => { _loginPending = false; });
 }
 

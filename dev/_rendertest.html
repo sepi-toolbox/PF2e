@@ -638,7 +638,7 @@ async function runFlow(flow, Q){
         state.feats.archetype.push({ name: (_df.name_ko||'')+' ('+(_df.name_en||'')+')', slug: 'domain-initiate', level: 1 });
         assert('5.uses-deity-after', _buildUsesDeity() === true, '재주 추가 후 _buildUsesDeity='+_buildUsesDeity());
         renderGrowthPlan();
-        assert('6.deity-field-appears', deitySlot()?.querySelector('.growth-slot-label')?.textContent.trim() === '신격 Deity', '신격 사용 재주 추가 후 신격 필드 파생돼야');
+        assert('6.deity-field-appears', deitySlot()?.querySelector('.growth-slot-label')?.textContent.trim() === '신격', '신격 사용 재주 추가 후 신격 필드 파생돼야');
       }
 
     } else if (flow === 'default-build') {

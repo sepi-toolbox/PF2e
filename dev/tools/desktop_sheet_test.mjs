@@ -77,23 +77,6 @@ try{
   }
   await shot('spares');
   console.log('여벌 갑옷과 방패 추가 시 현재 장비 보존 통과');
-  for(const t of ['weapons','defense','feats','actions']) {
-    await tab(t);
-    const prints=await p.evaluate(()=>{
-      const paper=[];
-      const old=window.print;
-      window.print=()=>{
-        const a=document.querySelector('#sheet-paper');
-        paper.push([a.textContent.trim().length,a.querySelectorAll('button').length]);
-        window.dispatchEvent(new Event('afterprint'));
-      };
-      for(const n of document.querySelectorAll('#right-content .panel.active .sheet-command')) if(n.textContent==='인쇄')n.click();
-      window.print=old;
-      return paper;
-    });
-    assert.equal(prints.length,t==='feats'?2:1);
-    assert.ok(prints.every(([size,buttons])=>size>30 && !buttons));
-  }
   const lv=await p.evaluate(()=>getLevel()+1);
   const planned='#future-plan section[data-level="'+lv+'"] button.growth-slot-body';
   const live=()=>p.evaluate(()=>JSON.stringify([state.feats,state.growth,getLevel()]));
@@ -114,7 +97,7 @@ try{
   assert.ok(await p.evaluate(l=>modalSelected?.id && modalSelected.id===Object.values(state.plannedFeats[l])[0].id,lv),'계획한 재주 자동 선택');
   await click('#modal-overlay .btn-confirm');
   assert.ok(await p.evaluate(l=>!Object.keys(state.plannedFeats[l] || {}).length,lv));
-  console.log('탭별 인쇄 분리, 미래 재주 계획 저장·현재 시트 격리·레벨 도달 후 확정 통과');
+  console.log('미래 재주 계획 저장·현재 시트 격리·레벨 도달 후 확정 통과');
   for(const w of [901,1024,1304,1600]) {
     await size(w);
     assert.ok(await p.$eval('#dice-fab pf-icon',n=>n.offsetWidth>0 && n.offsetHeight>0),'주사위 표시');

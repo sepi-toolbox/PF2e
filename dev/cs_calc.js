@@ -1017,7 +1017,7 @@ function resolveDescRefs(html) {
   return html.replace(_DESC_REF_RE, (match, type, key) => {
     const data = _lookupDescRef(type, key);
     if (!data) return match;
-    const label = data.ko ? `${data.ko}(${data.en})` : data.en;
+    const label = data.ko || data.en;
     return `<span class="desc-ref" data-ref-type="${type}" data-ref-key="${key.replace(/"/g,'&quot;')}">${label}</span>`;
   });
 }
@@ -1044,7 +1044,6 @@ function resolveDescRefs(html) {
     const typeLabel = {spell:'주문',feat:'재주',condition:'상태',trait:'특성',action:'행동'}[type]||type;
     const typeBadge = `<span style="display:inline-block;background:var(--gold,#d4a843);color:#000;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;margin-right:6px;">${typeLabel}</span>`;
     const titleKo = data.ko || data.en;
-    const titleEn = data.en && data.en !== data.ko ? `<span style="color:var(--text2,#999);font-size:11px;margin-left:4px;">${data.en}</span>` : '';
     let body = data.desc || data.summary || '';
     // 안전한 태그만 유지 (strong, em, br), 나머지 제거
     let safe = body.replace(/<(?!\/?(?:strong|em|br)\b)[^>]*>/gi, '');
@@ -1061,7 +1060,7 @@ function resolveDescRefs(html) {
       }
       safe = safe.substring(0, cut) + '…';
     }
-    popup.innerHTML = `<div style="margin-bottom:6px;">${typeBadge}<strong>${titleKo}</strong>${titleEn}</div><div style="color:var(--text2,#bbb);font-size:11px;line-height:1.5;">${safe}</div>`;
+    popup.innerHTML = `<div style="margin-bottom:6px;">${typeBadge}<strong>${titleKo}</strong></div><div style="color:var(--text2,#bbb);font-size:11px;line-height:1.5;">${safe}</div>`;
     popup.style.display = 'block';
     const rect = el.getBoundingClientRect();
     const pRect = popup.getBoundingClientRect();
@@ -1553,7 +1552,7 @@ function toggleCondDesc(name) {
     const detail = document.createElement('div');
     detail.className = 'cond-detail open';
     detail.dataset.name = name;
-    detail.innerHTML = `<strong>${cdata.name}</strong> <span style="color:var(--text2);">${cdata.en}</span>${cdata.valued ? ' (최대 '+(cdata.max||4)+')' : ''}<br>${resolveDescRefs(cdata.desc)}`;
+    detail.innerHTML = `<strong>${cdata.name}</strong>${cdata.valued ? ' (최대 '+(cdata.max||4)+')' : ''}<br>${resolveDescRefs(cdata.desc)}`;
     // Insert after the clicked item
     const item = grid.querySelector(`.cond-item[data-name="${name}"]`);
     if (item) item.after(detail);

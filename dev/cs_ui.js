@@ -265,7 +265,7 @@ function renderShieldCard() {
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
       <button class="weapon-btn mobile-only" onclick="${_sInfo}">정보</button>
-      <button class="weapon-btn danger" onclick="removeShield()">삭제</button>
+      <button class="weapon-btn danger" onclick="askRemoveGear('shield')">삭제</button>
       <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
     </div>`;
 }
@@ -289,7 +289,7 @@ function renderSpareDefense() {
       <span class="spare-def-name ${rarClass('equipment', e)}" ${can ? `onclick="showInfo('${isArmor ? 'armor' : 'shield'}','${String(e.name).replace(/'/g, "\\'")}','e${i}')"` : ''}>${e.name}</span>
       <span class="spare-def-kind">${isArmor ? '갑옷' : '방패'}</span>
       ${can ? `<button class="weapon-btn" onclick="${isArmor ? 'wearSpareArmor' : 'equipSpareShield'}(${i})">${isArmor ? '입기' : '들기'}</button>` : ''}
-      <button class="weapon-btn danger" onclick="removeSpareDefense(${i})">삭제</button>
+      <button class="weapon-btn danger" onclick="askRemoveGear('spare',${i})">삭제</button>
     </div>${GearUses.below(e, 'e' + i)}`;
   }).join('');
 }
@@ -328,7 +328,7 @@ function renderAboutDeity() {
   const key = (state.deity || '') + '|' + (d ? d.name_ko : '');
   if (el.dataset.k === key && el.innerHTML) return;
   el.dataset.k = key;
-  el.innerHTML = _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격 Deity', d ? (d.name_ko || d.name_en) : '', false,
+  el.innerHTML = _growthFieldHTML('<pf-icon name=sun></pf-icon>', '신격', d ? (d.name_ko || d.name_en) : '', false,
     "openDeityPicker()", state.deity ? "clearDeity()" : null, rarClass('deity', d));
 }
 
@@ -569,7 +569,6 @@ function _aoptSelectPick(pk) {
   d.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${item.name_ko}</div>
-    <div class="modal-detail-en">${item.name_en}</div>
     <div style="margin:12px 0;font-size:13px;line-height:2.2;">
       <div><strong>레벨:</strong> ${item.level}</div>
       <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
@@ -593,6 +592,17 @@ function _aoptRemovePick() {
   state.armorMaterial = null;
   _aoptApply();
   _aoptGo('main');
+}
+
+// 카드의 삭제 단추: 물어본 뒤 지운다. 지우는 함수는 가져오기와 시험이 바로 부르므로 묻지 않는다.
+async function askRemoveGear(kind, i) {
+  const item = kind === 'weapon' ? state.weapons[i] : kind === 'spare' ? state.equip[i] : null;
+  const word = kind === 'weapon' ? '무기' : kind === 'shield' || (item && item._type === 'shield') ? '방패' : '갑옷';
+  const name = kind === 'shield' ? document.getElementById('shield-name')?.value : item && item.name;
+  if (!await PFUI.confirm({ title: word + ' 삭제', text: (name ? '‘' + name + '’ ' : '') + word + (word === '갑옷' ? '을' : '를') + ' 삭제할까요?', ok: '삭제', danger: true })) return;
+  if (kind === 'weapon') { const at = state.weapons.indexOf(item); if (at >= 0) removeWeapon(at); }
+  else if (kind === 'spare') { const at = state.equip.indexOf(item); if (at >= 0) removeSpareDefense(at); }
+  else removeShield();
 }
 
 function removeShield() {
@@ -978,6 +988,7 @@ function renderWeapons() {
         ${wpProfVal > 0 ? (_bd ? '' : `<div class="weapon-prof-line"><span class="prof-rank-badge ${wpProfCls}">${wpTemlLetter}</span> ${wpCatLabel} 무기 ${wpProfName}</div>`) : `<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> ${wpCatLabel} 무기 미숙련</div>`}
         <div class="weapon-stat-row weapon-atk-row">
           <div class="weapon-stat"${_st ? ` onclick="event.stopPropagation();openProfInfo('strike', ${i})" style="cursor:pointer;" title="명중과 피해 계산 내역"` : ' title="명중 굴림"'}>
+            <button class="weapon-die" type="button" onclick="event.stopPropagation();rollWeapon(${i})" title="명중 굴리기" aria-label="명중 굴리기"><pf-icon name=die></pf-icon></button>
             <span class="stat-label">명중</span>
             <span class="stat-val" style="${w._broken?'color:var(--red-light);':''}">${hitStr}</span>
           </div>
@@ -985,6 +996,7 @@ function renderWeapons() {
         </div>
         <div class="weapon-stat-row">
           <div class="weapon-stat weapon-stat-dmg" data-dmg="${(dmgResult.str||'').replace(/"/g,'&quot;')}" title="피해 굴림">
+            <button class="weapon-die" type="button" title="피해 굴리기" aria-label="피해 굴리기"${dmgResult.str && dmgResult.str !== '—' ? '' : ' disabled'}><pf-icon name=die></pf-icon></button>
             <span class="stat-label">피해</span>
             <span class="stat-val dmg">${dmgStr}</span>
           </div>
@@ -993,11 +1005,10 @@ function renderWeapons() {
         ${_below}
       </div>
       <div class="weapon-card-header weapon-card-foot">
-        <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴리기</button>
         <button class="weapon-btn" onclick="weaponOptionsMenu(${i},event)" title="옵션">옵션</button>
         <button class="weapon-btn mobile-only" onclick="showInfo('weapon','${escapedName}'${_refArg})" title="정보">정보</button>
         ${stowBtn}
-        <button class="weapon-btn danger" onclick="removeWeapon(${i})" title="삭제">×</button>
+        <button class="weapon-btn danger" onclick="askRemoveGear('weapon',${i})" title="삭제">×</button>
         <span style="flex:1;"></span>
         <button class="weapon-reorder" onclick="moveWeapon(${i},-1)" title="위로 이동" ${isFirst?'disabled':''}>▲</button>
         <button class="weapon-reorder" onclick="moveWeapon(${i},1)" title="아래로 이동" ${isLast?'disabled':''}>▼</button>
@@ -1032,6 +1043,7 @@ function _renderNaturalStrikes(list) {
         ${st.rank > 0 ? '' : '<div class="weapon-prof-line warn"><pf-icon name=alert></pf-icon> 비무장 공격 미숙련</div>'}
         <div class="weapon-stat-row weapon-atk-row">
           <div class="weapon-stat" onclick="event.stopPropagation();openProfInfo('strike', 'core:${esc(st.slug)}')" style="cursor:pointer;" title="명중과 피해 계산 내역">
+            <button class="weapon-die" type="button" onclick="event.stopPropagation();rollNaturalStrike('${esc(st.slug)}')" title="명중 굴리기" aria-label="명중 굴리기"><pf-icon name=die></pf-icon></button>
             <span class="stat-label">명중</span>
             <span class="stat-val">${fmtBonus(st.mod)}</span>
           </div>
@@ -1039,6 +1051,7 @@ function _renderNaturalStrikes(list) {
         </div>
         <div class="weapon-stat-row">
           <div class="weapon-stat weapon-stat-dmg" data-dmg="${esc(dmg)}" title="피해 굴림">
+            <button class="weapon-die" type="button" title="피해 굴리기" aria-label="피해 굴리기"${dmg !== '—' ? '' : ' disabled'}><pf-icon name=die></pf-icon></button>
             <span class="stat-label">피해</span>
             <span class="stat-val dmg">${esc(dmg)}</span>
           </div>
@@ -1060,7 +1073,13 @@ function removeWeapon(i) {
   save();
 }
 
-// ── 무기 카드 액션(굴림/순서/옵션/룬/파손/인쇄) ──
+// ── 무기 카드 액션(굴림/순서/옵션/룬/파손) ──
+// 타고난 공격 카드의 명중 주사위
+function rollNaturalStrike(slug) {
+  const st = (PFBridge.naturalStrikes() || []).find(s => s.slug === slug);
+  if (st && typeof DiceRoller !== 'undefined' && DiceRoller.rollCheck) DiceRoller.rollCheck(st.mod, st.name + ' 명중');
+}
+
 function rollWeapon(i) {
   const w = state.weapons[i]; if (!w) return;
   const hitMod = calcWeaponHit(w);
@@ -2329,7 +2348,7 @@ function renderFeats() {
   const _subSelSlugs = new Set(((_subIsThisClass && typeof CLASS_FEATURE_NAMES !== 'undefined' && CLASS_FEATURE_NAMES[state.selectedClass?.id]) || []).filter(c => c.kind === 'subclass').map(c => c.slug || c.id));
   if (subEl) {
     subEl.innerHTML = '';
-    if (subTitleEl) subTitleEl.textContent = (_subIsThisClass && _selSub.subclass_type) ? _selSub.subclass_type : '서브클래스';
+    if (subTitleEl) subTitleEl.textContent = _subIsThisClass ? subclassKind(_selSub) : '서브클래스';
     if (_subIsThisClass) {
       const sdiv = document.createElement('div');
       sdiv.className = 'feat-entry';
@@ -2339,7 +2358,7 @@ function renderFeats() {
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
           <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('feat',_selSub):''}${_selSub.name_ko}</span>
         </div>
-        <div class="feat-src"><span class="tag-meta">${_selSub.subclass_type||'서브클래스'}</span></div>
+        <div class="feat-src"><span class="tag-meta">${subclassKind(_selSub)}</span></div>
         <div class="feat-detail"><div style="line-height:1.6;">${sdesc}</div></div>`;
       sdiv.addEventListener('click', () => _toggleFeatAccordion(sdiv));
       subEl.appendChild(sdiv);
@@ -2833,7 +2852,6 @@ function showEquipDetail(item) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${rarName('equipment', modalSelected || item, nameKo)}</div>
-    <div class="modal-detail-en">${nameEn}</div>
     ${infoHtml}
     ${descHtml}
     <div class="equip-give-buy">
@@ -3485,7 +3503,7 @@ function onPortraitFile(event) {
     state.portrait = r.dataUrl;
     renderPortrait();
     save();
-  }).catch(function(err) { console.error('[portrait]', err); alert('초상 업로드 실패: ' + err); });
+  }).catch(function(err) { console.error('[portrait]', err); PFUI.notice('초상 업로드 실패', String(err && err.message || err)); });
 }
 function renderPortrait() {
   const el = document.getElementById('char-portrait');

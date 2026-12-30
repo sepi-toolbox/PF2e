@@ -1,5 +1,4 @@
 /* PC 플레이어 시트의 장비 및 상태이상 */
-#gear-print {display:none}
 @media screen and (min-width:901px) {
   #panel-equip .equip-topbar {flex-direction:column;gap:6px;padding:3px 0}
   #panel-equip .currency-row {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(100%,450px);gap:4px}
@@ -70,13 +69,6 @@
   #modal-overlay.pc-gear-picker .modal-detail-desc {font-size:14px!important}
   #modal-overlay.pc-gear-picker .modal-currency {margin:0 auto 0 0;gap:14px}
   #modal-overlay.pc-gear-picker .modal-currency-item {font-size:13px}
-}
-@media print {
-  body:has(#gear-print) {display:block;height:auto;overflow:visible;background:white;color:black}
-  body:has(#gear-print)>:not(#gear-print) {display:none!important}
-  #gear-print {display:block;font-size:12pt}
-  #gear-print h1,#gear-print h2 {margin:1em 0 .5em;break-after:avoid}
-  #gear-print div {border-bottom:1px solid #ddd;padding:5pt;break-inside:avoid}
 }
 @media screen and (min-width:901px) {
   #active-conditions-list .cond-current {cursor:pointer}

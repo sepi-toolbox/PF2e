@@ -177,12 +177,11 @@ window.PFUI = (() => {
     }
   });
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '', rar = '' }) {
-    const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z](?:[^<>()]|\([^<>()]*\))*\))$/, ' <span class="pf-en">$1</span>');
-    const caption = String(label || '').replace(/ ([A-Z][a-zA-Z ]+)$/, ' <small>$1</small>');
+    const display = String(value || '선택 안 됨').replace(/ \([A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');   // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>
-        <div class="growth-slot-label">${caption}</div>
+        <div class="growth-slot-label">${label || ''}</div>
         <div class="growth-slot-value${rar ? ' ' + rar : ''}">${display}${valueGlyph}</div>${bodyExtra}
       </div>${trailing || (onclick ? icon('next') : '')}
     </div>`;
@@ -196,12 +195,12 @@ window.PFUI = (() => {
     const step = (n, label) => `<button type="button" class="qty-btn" aria-label="수량 ${label}" onclick="event.stopPropagation();${action(n)}">${n > 0 ? '+' : '−'}</button>`;
     return `<span class="equip-qty">${step(-1,'줄이기')}<b>${Number(amount) || 1}</b>${step(1,'늘리기')}</span>`;
   }
-  function counter(num, labelKo, labelEn, onclickStr, filled, sub) {
+  function counter(num, labelKo, onclickStr, filled, sub) {
     const subHtml = sub ? `<span class="growth-gear-sub">${sub}</span>` : '';
     const inner = filled ? icon('check') : num;
     return `<button type="button" class="growth-gear ${filled ? 'filled' : ''}" onclick="${onclickStr}">
       <span class="growth-gear-circle"><span class="growth-gear-num"${filled ? ' aria-label="완료" role="img"' : ''}>${inner}</span></span>
-      <span class="growth-gear-label">${labelKo}<span class="en">${labelEn}</span>${subHtml}</span>
+      <span class="growth-gear-label">${labelKo}${subHtml}</span>
     </button>`;
   }
 

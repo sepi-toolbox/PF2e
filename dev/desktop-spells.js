@@ -259,7 +259,6 @@ const DesktopSpells = (() => {
       parts.append(box);
     }
     bar.append(node('div','spell-header-dc',prefix+'DC '+c.dc+' (주문 명중 '+fmtBonus(c.atk)+')'),teml,parts);
-    addPrint(bar);
   }
   function drawInnate() {
     // Pathbuilder처럼 전통마다 DC 줄과 묶음을 따로 둔다.
@@ -388,7 +387,7 @@ const DesktopSpells = (() => {
       }
       detail.replaceChildren();
       if (s) {
-        detail.append(node('div','modal-detail-title '+rarClass('spell',s),s.name_ko), node('div','modal-detail-en',s.name_en));
+        detail.append(node('div','modal-detail-title '+rarClass('spell',s),s.name_ko));
         if (known.has(s.id)) detail.append(node('p','ps-warning','이미 같은 랭크에 등록된 주문입니다.'));
         else if (!allowed(s)) detail.append(node('p','ps-warning',traditions[trad]+' 전통의 주문만 선택할 수 있습니다.'));
         else if (r && s.rank < r && !p.many) detail.append(node('p','ps-warning',s.rank+'랭크에서 '+r+'랭크로 고양'));
@@ -489,30 +488,6 @@ const DesktopSpells = (() => {
     if (!narrow) search.focus();
   }
 
-  function printSheet() {
-    const sheet = node('article','ps-printout');
-    sheet.append(node('h2','',[el('f-name').value,_isNarrowLayout()?'주문':el('panel-spells').querySelector('.spell-subtab.active')?.textContent].filter(Boolean).join(', ')));
-    // PC는 현재 탭만, 모바일은 한 화면에 표시된 모든 주문을 인쇄한다.
-    for (const source of el('panel-spells').querySelectorAll(':scope > [id^=spell-content-],:scope > .ps-extra')) {
-      if (!source.getClientRects().length) continue;
-      const copy = source.cloneNode(true);
-      const nodes = copy.querySelectorAll('*');
-      source.querySelectorAll('*').forEach((orig,i)=>{
-        if (orig.matches('.ps-duration,.ps-range,.ps-save,.ps-target,.ps-columns,.ps-blank')) return;
-        if (nodes[i] && getComputedStyle(orig).display==='none') nodes[i].remove();
-      });
-      copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
-      copy.removeAttribute('id');
-      sheet.append(copy);
-    }
-    document.body.append(sheet);
-    const cleanup = ()=>sheet.remove();
-    window.addEventListener('afterprint',cleanup,{once:true});
-    window.print();
-  }
-  function addPrint(bar) {
-    if (bar && !bar.querySelector('.ps-print')) bar.append(button('spell-bonus-btn ps-print pf-print','인쇄',printSheet));
-  }
   function selectExtra(tab) {
     el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra').forEach(n=>{
       if (n.classList.contains('ps-extra-tab')) n.classList.toggle('active',n.dataset.tab===tab);
@@ -522,7 +497,7 @@ const DesktopSpells = (() => {
   let last;
   function resetLayout() {
     if (modalType==='desktop-spell') closeModal();
-    el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra,.ps-print,.ps-band').forEach(n=>n.remove());
+    el('panel-spells').querySelectorAll('.ps-extra-tab,.ps-extra,.ps-band').forEach(n=>n.remove());
     if (!el('panel-spells').querySelector('.spell-subtab.active')) switchSpellSubtab('class');
     last = null;
   }
@@ -531,10 +506,6 @@ const DesktopSpells = (() => {
     const prev = panel.querySelector('.spell-subtab.active');
     const old = prev?.dataset.tab || prev?.id.replace('spell-subtab-','');
     panel.querySelectorAll('.ps-extra-tab,.ps-extra,#spell-extra-casters').forEach(n=>n.remove());
-    const header = el('spell-content-class').querySelector('.spell-header-bar');
-    addPrint(header);
-    addPrint(el('spell-content-focus').querySelector('.spell-header-bar'));
-    addPrint(el('spell-content-ritual').querySelector('.ritual-top'));
     drawFocus();
     drawInnate();
     drawRituals();
@@ -554,7 +525,7 @@ const DesktopSpells = (() => {
       block.dataset.tab = tab;
       const bar = node('div','spell-header-bar');
       statBar(bar,c);
-      bar.querySelector('.ps-print').before(node('span','ps-trad',traditions[c.tradition] || '전통 선택 안 됨'));
+      bar.append(node('span','ps-trad',traditions[c.tradition] || '전통 선택 안 됨'));
       const can = node('div','ps-can'), ranks = node('div','ps-levels');
       const data = state.extraCasters?.[c.name] || {};
       draw({...c,entry:c,id:c.name,extra:true,name,data,used:data.used},can,ranks);

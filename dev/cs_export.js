@@ -439,9 +439,9 @@
   }
   function download() {
     try {
-      if (typeof catalogsReady === 'function' && !catalogsReady()) { alert('자료를 불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요.'); return; }
+      if (typeof catalogsReady === 'function' && !catalogsReady()) { PFUI.notice('내보내기', '자료를 불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요.'); return; }
       const out = build();
-      if (!out.json.build.class || !out.json.build.ancestry) { alert('혈통과 클래스를 먼저 골라 주세요.'); return; }
+      if (!out.json.build.class || !out.json.build.ancestry) { PFUI.notice('내보내기', '혈통과 클래스를 먼저 골라 주세요.'); return; }
       const blob = new Blob([JSON.stringify(out.json, null, 1)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -451,8 +451,8 @@
       setTimeout(function () { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
       if (typeof closeGearMenu === 'function') closeGearMenu();
       const head = 'Foundry용 파일을 받았습니다.\n\nFoundry에서 캐릭터 시트를 열고 위쪽의 망치 단추(Pathforge Importer) → ‘파일’에서 이 파일을 고르면 됩니다.';
-      alert(out.warnings.length ? head + '\n\n확인할 점\n- ' + out.warnings.join('\n- ') : head);
-    } catch (e) { alert('내보내기 실패: ' + e.message); }
+      PFUI.notice('Foundry용 파일', out.warnings.length ? head + '\n\n확인할 점\n- ' + out.warnings.join('\n- ') : head);
+    } catch (e) { PFUI.notice('내보내기 실패', e.message); }
   }
 
   root.PFExport = { runeKey, snapshot, toPathbuilder, build, download, _enOf: enOf };

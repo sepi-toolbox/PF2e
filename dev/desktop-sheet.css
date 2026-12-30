@@ -1,6 +1,6 @@
 /* PC 공통 규격. 본문, 기술, 빌드는 서로의 스크롤 위치를 바꾸지 않는다. */
 .profile-edit {font:inherit;display:flex;justify-content:space-between;align-items:center;border:none;background:none;width:100%;cursor:pointer;color:var(--wine)}
-#sheet-paper,.profile-remove {display:none}
+.profile-remove {display:none}
 @media (max-width:900px) {
   #profile-grid,.feat-column {display:contents}
   #profile-langs .profile-edit {font-size:14px;font-weight:bold;padding:6px 0}
@@ -17,7 +17,6 @@
   #app-layout:not(.plan-hidden) {--plan-width:clamp(252px,24.5vw,392px)}
   #app-layout #sidebar {padding:6px 9px var(--widget-row)}
   #app-layout #sidebar .growth-slot {min-height:50px;padding:5px 8px}
-  #app-layout #sidebar .growth-slot :is(.pf-en,.growth-slot-label small) {display:none}
   #app-layout #sidebar .growth-slot-label {font-size:11px}
   #app-layout #sidebar .growth-slot-value {font-size:var(--pc-font)}
   #app-layout #sidebar .growth-gear {flex:1;min-height:62px}
@@ -49,7 +48,6 @@
   #app-layout #summary-tools .sheet-tools button pf-icon {display:none}
   #app-layout #sheet-checks {display:flex;flex-direction:column;gap:4px;padding:4px 6px;overflow:hidden}
   #app-layout #sheet-checks>div {flex-shrink:0}
-  #app-layout #sheet-checks #sheet-hero {min-height:36px;margin:0!important}
   #app-layout #sheet-checks #sheet-skills {flex:1;min-height:0;overflow:auto;padding-bottom:var(--action-bottom);scrollbar-width:thin;overscroll-behavior:contain}
   #app-layout #sheet-checks #sheet-skills>.box-title {display:none}
   #app-layout #sheet-checks .pbr {min-height:24px;border:0;gap:4px;padding:2px}
@@ -137,7 +135,6 @@
   #app-layout #right-content :is(.weapon-top-btns,#gear-tools) button:not(.mobile-only),
   #app-layout #right-content .weapon-card-header button.weapon-btn:not(.mobile-only) {display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0}
   #app-layout #sheet-identity .attr-name {line-height:21px;text-align:center}
-  #app-layout #sidebar .growth-slot .gcf-fen {display:none}
   #app-layout #sidebar .growth-gear .growth-gear-sub {font-size:10px}
   #app-layout #sidebar .growth-gear-label {line-height:1.2}
   #app-layout #sidebar .growth-gear-label .growth-gear-sub {display:block;margin:2px 0 0}
@@ -218,15 +215,6 @@
   #app-layout #right-content .weapon-card-header .weapon-btn {padding-inline:7px!important}
   #app-layout #right-content #panel-spells .spell-header-bar {gap:6px;padding:6px 3px}
   #app-layout #right-content #panel-spells .spell-header-bar .spell-bonus-btn {padding-inline:5px!important}
-}
-@media print {
-  html:has(#sheet-paper),body:has(#sheet-paper) {background:white!important;height:auto!important;overflow:visible!important;display:block}
-  body:has(#sheet-paper)>:not(#sheet-paper) {display:none!important}
-  #sheet-paper {display:block}
-  #sheet-paper * {color:black!important;background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible;max-height:none}
-  #sheet-paper .weapon-card-name {margin:0}
-  #sheet-paper :is(.feat-entry,.weapon-card,.pc-action) {break-inside:avoid;border-bottom:1px solid #bbb!important;padding:6px}
-  #sheet-paper .action-kind {float:right}
 }
 @media screen {
   #app-layout #future-plan {display:block}
