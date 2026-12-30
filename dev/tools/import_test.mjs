@@ -93,6 +93,12 @@ if (!only || only === true) {
     o.sig = state.signatureSpells; o.unanswered2 = r2.unanswered; o.lores2 = Array.from(document.querySelectorAll('#lore-list .skill-row')).map(r => r.querySelector('.skill-name').textContent.trim().replace(/부여$/, '')).sort();
     const err = (x) => { try { PFImport.parse(x); return null; } catch (e) { return e.message; } };
     o.errs = [err(npc), err({ success: true, build: {} }), err({ foo: 1 }), err(null)].map(m => !!m && /[가-힣]/.test(m));
+    // 옮기다 멈추면 반쯤 만든 캐릭터가 아니라 원래 캐릭터가 남아야 한다
+    const keepLv = window.onLevelChange, was = JSON.stringify(collectData());
+    window.onLevelChange = function () { throw new Error('시험용 오류'); };
+    let failed = false; try { await PFImport.apply(a); } catch (e) { failed = true; }
+    window.onLevelChange = keepLv;
+    o.rollback = [failed, JSON.stringify(collectData()) === was];
     return o;
   }, a, so, { name: 'x', type: 'npc', system: {}, items: [] });
   row('손본 파일', '옮기지 못한 것', r.missing, ["소지품:No Such Bandolier", '재주:Fleet', '재주:No Such Dedication'], out);
@@ -101,7 +107,8 @@ if (!only || only === true) {
   row('손본 파일', '대표 주문', r.sig, { 1: 'fear', 2: 'dispel-magic' }, out);
   row('손본 파일', '이름을 적는 지식', [r.lores2.includes('약초학') || r.lores2.includes('Herbalism'), r.unanswered2.some(x => /지식/.test(x))], [true, false], out);
   row('손본 파일', '잘못된 파일은 한국어로 거절', r.errs, [true, true, true, true], out);
-  console.log((bad === before ? ' ✔ ' : ' ✘ ') + '손본 파일 6가지'); if (out.length) console.log(out.join('\n'), '\n   ', JSON.stringify(r).slice(0, 600));
+  row('손본 파일', '옮기다 멈추면 원래 캐릭터로', r.rollback, [true, true], out);
+  console.log((bad === before ? ' ✔ ' : ' ✘ ') + '손본 파일 7가지'); if (out.length) console.log(out.join('\n'), '\n   ', JSON.stringify(r).slice(0, 600));
 }
 await b.close();
 console.log('== Foundry 파일 가져오기 · 주문·룬·가방 경우 ==');

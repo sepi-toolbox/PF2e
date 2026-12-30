@@ -59,7 +59,7 @@ try {
             try { new Function('scope', 'with(scope){' + src + '\n}').call(stub, scope); } catch (x) { if (x instanceof SyntaxError) out.broken++; }
           }
         };
-        for (const tab of ['growth', 'about', 'defense', 'weapons', 'gear', 'skills', 'spells', 'pets', 'feats', 'actions']) {
+        for (const tab of ['growth', 'about', 'defense', 'weapons', 'equip', 'skills', 'spells', 'pets', 'feats', 'actions']) {
           switchTab(tab); await wait(120);
           for (const e of [...document.querySelectorAll('#panel-' + tab + ' [onclick*="showInfo"], #panel-' + tab + ' .feat-entry, #panel-' + tab + ' .equip-card-main')].slice(0, 25)) {
             try { e.click(); } catch (x) { if (x instanceof SyntaxError) out.broken++; } await wait(25);

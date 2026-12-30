@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'; import fs from 'fs'; import path from 'path'; import { launch, openPage, HERE } from './oracle/lib.mjs';
 const b = await launch(), { p, log } = await openPage(b); let ok = 0; const t = (n, f) => { f(); ok++; console.log('  통과', n); };
 const base = JSON.parse(fs.readFileSync(path.join(HERE, 'golden', 'wizard-10.json'))).save;
-const load = d => p.evaluate(d => { _resetSheetForSwitch(); loadData(structuredClone(d)); recalcAll(); return { save: JSON.parse(JSON.stringify(collectData())), notes: document.getElementById('f-notes').value }; }, d);
+const load = d => p.evaluate(d => { _resetSheetForSwitch(); loadData(structuredClone(d)); recalcAll(); return { save: JSON.parse(JSON.stringify(collectData())), notes: document.getElementById('f-notes').value, calc: PFBridge.error ? String(PFBridge.error).split('\n')[0] : null, hp: document.getElementById('hp-max').value }; }, d);
 try {
   const clean = await load(base); log.length = 0;
   const old = structuredClone(base); Object.assign(old.fields, { notes: '내 메모', combatNotes: '횃불을 든다', equipNotes: '밧줄은 말에게', languages: '특성: 인간' });
@@ -19,6 +19,10 @@ try {
   const n = await load(nest); t('겹겹이 싸인 옛 슬롯 값도 읽는다', () => { assert.deepEqual(log, []); assert.ok(typeof n.save.spellSlots[1].max !== 'object'); });
   const broken = structuredClone(base); broken.equip = [null, ...broken.equip]; broken.containers = {}; broken.formulas = {}; broken.boosts.lv5 = null;
   const f = await load(broken); t('깨진 목록이 섞여 있어도 나머지를 살린다', () => { assert.deepEqual(log, []); assert.equal(f.save.equip.length, clean.save.equip.length); });
+  // 재주, 주문, 가방 속 물건의 목록에 빈 원소가 끼어도 계산이 멈추지 않는다(전에는 수치가 모두 비었다)
+  const holes = structuredClone(base); holes.feats.class = [null, ...holes.feats.class]; holes.feats.skill = 'x'; holes.spells.focus = [null, ...holes.spells.focus]; holes.spells.known = null;
+  holes.containers = [{ name: '자루', items: [null, { name: '밧줄', qty: 1, bulk: 0 }] }, 'x']; holes.boosts.ancFree = 'x'; holes.boosts.cls = ['int'];
+  const h = await load(holes); t('목록 안의 빈 원소를 빼고 계산한다', () => { assert.deepEqual(log, []); assert.equal(h.calc, null); assert.equal(h.hp, clean.hp); assert.equal(h.save.feats.class.length, clean.save.feats.class.length); assert.equal(h.save.containers[0].items.length, 1); });
   // 표본 캐릭터에는 비어 있는 칸(상태 이상, 화폐, 상시 효과 등)도 채워서, 불러왔다 저장해도 그대로인지 본다
   const full = structuredClone(clean.save), cn = await p.evaluate(() => CONDITIONS_DATA.map(c => c.name));
   Object.assign(full, { conditions: { [cn[0]]: 1, [cn[3]]: 2 }, customLores: [{ name: '시험 지식', rank: 2 }], formulas: ['rope'], containers: [{ id: 'c1', name: '배낭', items: [] }],

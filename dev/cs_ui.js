@@ -3360,7 +3360,7 @@ function editPet(i) {
   const row = (list, cls = '') => `<div class="form-pair ${cls}">${list.join('')}</div>`;
   _openFormModal({ type: 'pet-edit', title: p.name + ' 편집', ok: '저장', onOk: () => applyPetEdit(i), html:
     row([box('name', '이름', p.name, 'text'), box('type', '유형', p.type, 'text')])
-    + row([box('ac', 'AC', p.ac), box('hpmax', 'HP 최대', p.hp.max), box('speed', '이동 속도', p.speed), box('size', '크기', p.size || '소형', 'text')])
+    + row([box('ac', 'AC', p.ac), box('hpmax', 'HP 최대', (p.hp || {}).max || 0), box('speed', '이동 속도', p.speed), box('size', '크기', p.size || '소형', 'text')])
     + '<h3 class="form-head">능력치 수정치</h3>' + row(ATTRIBUTES.map(a => box(a, ATTR_KO[a], p[a] || 0)), 'tight')
     + '<h3 class="form-head">내성과 지각</h3>' + row([['fort', '인내'], ['ref', '반사'], ['will', '의지'], ['perc', '지각']].map(([k, l]) => box(k, l, p[k] || 0)), 'tight')
     + box('senses', '감각', p.senses, 'text')
@@ -3373,6 +3373,7 @@ function applyPetEdit(i) {
   p.name = document.getElementById('pe-name').value || p.name;
   p.type = document.getElementById('pe-type').value;
   p.ac = parseInt(document.getElementById('pe-ac').value)||10;
+  if (!p.hp || typeof p.hp !== 'object') p.hp = { cur: 0, max: 0 };   // HP 칸이 없는 받은 저장본
   p.hp.max = parseInt(document.getElementById('pe-hpmax').value)||0;
   if (p.hp.cur > p.hp.max) p.hp.cur = p.hp.max;
   if (p.hp.cur === 0 && p.hp.max > 0) p.hp.cur = p.hp.max;

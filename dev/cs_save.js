@@ -96,6 +96,10 @@ function _resetSheetForSwitch() {
   state.coreChoices = {}; state.coreToggles = {}; state.extraCasters = {}; state.customLores = []; state.tempSkillTrained = null; state.tempSkillExpert = null; state.classSkillChoices = []; state.initialChoices = null;
   state.shieldRaised = false; state.trainableSkillSlots = 0;
   delete state.armorPotency; delete state.armorResilient; delete state.armorStowed; delete state.shieldStowed;
+  // 저장본에 값이 있을 때만 읽는 칸과 빈 시트에서는 읽지 않는 칸: 비우지 않으면 앞 캐릭터의 값이 다음 캐릭터에 저장된다
+  state.devotionSpell = null; state.championBlessing = null; state._deityWeapon = null;
+  state.innateSpellsUsed = {}; state.bonusSpellSlots = {}; state.armorMaterial = null; state.armorBulkOverride = null;
+  state.vision = null; state.size = null;
 
   // ── DOM 입력/버튼 리셋(loadData가 '존재 시에만' 세팅하는 값들) ──
   var g = function(id){ return document.getElementById(id); };
@@ -106,6 +110,8 @@ function _resetSheetForSwitch() {
   setv('hero-points','1'); if (typeof loadHeroPoints === 'function') { try { loadHeroPoints(1); } catch(e){} }
   ['ac','fort','ref','will','perc','classdc','spatk'].forEach(function(p){ setv('prof-'+p, '0'); });
   ['simple','martial','advanced','unarmed'].forEach(function(c){ setv('prof-weapon-'+c, '0'); });
+  ['light','medium','heavy','unarmored'].forEach(function(c){ setv('prof-armor-'+c, '0'); });
+  setv('spell-tradition', ''); setv('spell-type', '');
   if (typeof SKILLS !== 'undefined') SKILLS.forEach(function(sk){ setv('sk-prof-'+sk.id, '0'); setv('lore-name-'+sk.id, ''); });
   ['name','ac','dex'].forEach(function(k){ setv('armor-'+k, k==='name' ? '' : '0'); });
   ['name','ac','hard','hp'].forEach(function(k){ setv('shield-'+k, k==='name' ? '' : '0'); });
@@ -661,8 +667,18 @@ function loadData(d) {
       if (!Array.isArray(d[k])) d[k] = []; else if (d[k].includes(null)) d[k] = d[k].filter(x => x != null);
     }
     if (d.conditions && (typeof d.conditions !== 'object' || Array.isArray(d.conditions))) d.conditions = {};   // 이름 → 수치 객체
-    (d.containers || []).forEach(c => { if (!Array.isArray(c.items)) c.items = []; });
-    if (d.boosts) for (const k in d.boosts) if (/^lv\d+$/.test(k) && !Array.isArray(d.boosts[k])) d.boosts[k] = [];
+    const list = a => !Array.isArray(a) ? [] : a.includes(null) ? a.filter(x => x != null) : a;
+    if (d.containers) d.containers = d.containers.filter(c => typeof c === 'object');
+    (d.containers || []).forEach(c => { c.items = list(c.items); });
+    (d.equip || []).forEach(e => { if (e && e._spells != null) e._spells = list(e._spells); });
+    // 재주와 주문도 갈래마다 목록이다. 빈 원소가 하나라도 있으면 계산이 멈춰 수치가 모두 비었다
+    for (const k of ['feats', 'spells']) {
+      if (d[k] == null) continue;
+      if (typeof d[k] !== 'object' || Array.isArray(d[k])) { d[k] = {}; continue; }
+      for (const c of Object.keys(d[k])) d[k][c] = list(d[k][c]);
+    }
+    if (d.boosts) for (const k in d.boosts) if (k !== 'cls' && !Array.isArray(d.boosts[k])) d.boosts[k] = [];
+    if (d.boosts && d.boosts.cls != null && typeof d.boosts.cls !== 'string') d.boosts.cls = null;
 
     // Fields
     if (d.boosts) {
