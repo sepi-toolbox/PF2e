@@ -213,7 +213,7 @@ function _syncBlock(info) {
     msg.textContent = '바꾼 내용을 서버에 올린 뒤 넘어갑니다.';
   } else if (info.kind === 'open-failed') {
     title.textContent = '캐릭터를 불러오지 못했습니다';
-    msg.textContent = '서버에서 저장본을 받지 못했습니다. 저장본을 받기 전에는 고칠 수 없습니다(빈 화면이 저장본을 덮지 않게).';
+    msg.textContent = '서버에서 저장본을 받지 못했습니다. 저장본을 받기 전에는 고칠 수 없습니다(빈 화면이 저장본을 덮지 않게).' + (info.why ? ' ' + info.why : '');
     btns.push(['다시 시도', info.retry]);
   } else if (info.kind === 'apply-failed') {
     title.textContent = '받은 변경을 화면에 올리지 못했습니다';
@@ -384,7 +384,8 @@ function openCharacterDoc(uid, slotId, o) {
         hide(); _hideBootLoading('init');   // 안내 창이 보이게
         console.error('[openCharacterDoc]', e);
         if (my !== _openSeq) return false;
-        return new Promise(function (res) { _syncBlock({ kind: 'open-failed', retry: function () { res(attempt()); } }); });
+        var code = e && e.code, why = code === 'timeout' ? '서버 응답이 늦습니다.' : code === 'permission-denied' ? '이 캐릭터를 볼 권한이 없습니다.' : code === 'unavailable' ? '서버에 연결하지 못했습니다.' : '';
+        return new Promise(function (res) { _syncBlock({ kind: 'open-failed', why: why, retry: function () { res(attempt()); } }); });
       });
     }
     return attempt();
