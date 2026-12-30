@@ -144,6 +144,10 @@
 #app-layout .weapon-card-traits {margin:3px 0 6px}
 #app-layout .trait-tag {background:#ddc798;color:#4a2b15;border:0;border-left:2px solid #976937;border-radius:0;padding:2px 6px;font-size:11px}
 #app-layout .weapon-stat-row {margin-top:5px}
+/* 저항, 약점, 면역: 누르는 것이 아니라서 글로 적는다 */
+#resistances-display {padding:4px 2px}
+#resistances-list {display:flex;flex-wrap:wrap;gap:2px 16px;font-size:13px;line-height:1.5;color:var(--text)}
+#resistances-list .iwr-label {margin-right:6px;font-size:12px;font-weight:600;color:var(--accent)}
 #app-layout .weapon-stat {gap:9px;align-items:center}
 #app-layout .weapon-die {display:inline-grid;place-items:center;flex:none;width:30px;height:28px;padding:0;border:1px solid #5d1810;border-radius:2px;background:var(--leather);color:#fff0c9;--inlay:#bd9251;cursor:pointer}
 #app-layout .weapon-die pf-icon {width:16px;height:16px}

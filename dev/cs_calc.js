@@ -2600,12 +2600,14 @@ function renderResistances() {
   if (_S) _S.resist.forEach(r => { if (r.type && r.type !== 'custom' && r.value > 0) collected.push({ type: r.type, value: r.value, source: _coreSourceName(r.source) }); });
   // 종류가 정해진 피해 유형이 아닌 것(예: 「불경한 타격·관통·참격 피해」에 저항)은 규칙의 문구 그대로 보여 준다.
   const _iwrText = r => { const t = (r.label && typeof PFCore !== 'undefined' && PFCore.label) ? PFCore.label(r.label) : ''; return (t && !/^PF2E\./.test(t)) ? t : '특수'; };
-  const _customTags = [];
+  // 저항, 약점, 면역은 누르는 것이 아니므로 칩이 아니라 글로 적는다: "저항 화염 5, 냉기 5"
   const _esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+  const _item = (text, src) => `<span class="iwr-item" title="출처: ${_esc(src)}">${text}</span>`;
+  const groups = { resist: [], weak: [], immune: [] };
   if (_S) {
-    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> ${_esc(_iwrText(r))} ${r.value}</span>`); });
-    _S.weak.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${_esc(_iwrText(r))} ${r.value}</span>`); });
-    _S.immune.forEach(r => { if (r.type === 'custom') _customTags.push(`<span class="tag" title="출처: ${_esc(_coreSourceName(r.source))}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${_esc(_iwrText(r))}</span>`); });
+    _S.resist.forEach(r => { if (r.type === 'custom' && r.value > 0) groups.resist.push(_item(_esc(_iwrText(r)) + ' ' + r.value, _coreSourceName(r.source))); });
+    _S.weak.forEach(r => { if (r.type === 'custom') groups.weak.push(_item(_esc(_iwrText(r)) + ' ' + r.value, _coreSourceName(r.source))); });
+    _S.immune.forEach(r => { if (r.type === 'custom') groups.immune.push(_item(_esc(_iwrText(r)), _coreSourceName(r.source))); });
   }
   // 착용(_equipped) 갑옷에 부착된 속성 룬의 저항 — 출처 기반, 갑옷/룬 제거 시 자동 소멸
   if (typeof _getAttachedRunes === 'function' && Array.isArray(state.equip)) {
@@ -2631,22 +2633,14 @@ function renderResistances() {
   const _IWR_KO = { 'critical-hits': '치명타', 'precision': '정밀 피해', 'physical': '물리', 'energy': '에너지', 'all-damage': '모든 피해', 'spells': '주문', 'magical': '마법', 'non-magical': '비마법', 'area-damage': '범위 피해', 'splash-damage': '방사 피해', 'persistent-damage': '지속 피해', 'unarmed-attacks': '비무장 공격', 'weapons': '무기' };
   const dtKo = (t) => { if (_IWR_KO[t]) return _IWR_KO[t]; const k = (typeof PF2eEquip !== 'undefined' && PF2eEquip.damageTypeKo) ? PF2eEquip.damageTypeKo(t) : t; if (k && k !== t) return k; try { const c = PF2eData.ref('conditions', t); if (c) return c.name_ko || c.name; } catch (e) {} const g = (typeof PF2eData !== 'undefined' && PF2eData.traitKo) ? PF2eData.traitKo(t) : null; return g || k; };
   // 약점·면역 (계산 코어)
-  const extra = [];
   if (_S) {
-    _S.weak.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--red-light);">약점 ${dtKo(r.type)} ${r.value}</span>`); });
-    _S.immune.forEach(r => { if (r.type && r.type !== 'custom') extra.push(`<span class="tag" title="출처: ${_coreSourceName(r.source)}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);">면역 ${dtKo(r.type)}</span>`); });
+    _S.weak.forEach(r => { if (r.type && r.type !== 'custom') groups.weak.push(_item(dtKo(r.type) + ' ' + r.value, _coreSourceName(r.source))); });
+    _S.immune.forEach(r => { if (r.type && r.type !== 'custom') groups.immune.push(_item(dtKo(r.type), _coreSourceName(r.source))); });
   }
-  _customTags.forEach(t => extra.push(t));
-  if (merged.size === 0 && !extra.length) {
-    list.innerHTML = '';   // 잔여 저항 태그 제거 (출처 변경 시 stale 방지)
-    wrap.style.display = 'none';
-    return;
-  }
-  wrap.style.display = '';
-  list.innerHTML = Array.from(merged.entries()).map(([type, info]) => {
-    const src = Array.from(info.sources).join(', ').replace(/"/g, '');
-    return `<span class="tag" title="출처: ${src}" style="font-size:10px;background:var(--bg4);border:1px solid var(--border2);"><pf-icon name=shield></pf-icon> ${dtKo(type)} ${info.value}</span>`;
-  }).join('') + extra.join('');
+  groups.resist.unshift(...Array.from(merged.entries()).map(([type, info]) => _item(dtKo(type) + ' ' + info.value, Array.from(info.sources).join(', '))));
+  const rows = [['저항', groups.resist], ['약점', groups.weak], ['면역', groups.immune]].filter(g => g[1].length);
+  wrap.style.display = rows.length ? '' : 'none';   // 없으면 남은 글도 지운다(출처가 바뀐 뒤 옛 것이 남지 않게)
+  list.innerHTML = rows.map(([name, items]) => `<span class="iwr-row"><span class="iwr-label">${name}</span>${items.join(', ')}</span>`).join('');
 }
 // 코어가 알려 주는 출처 slug → 화면 이름
 function _coreSourceName(slug) {

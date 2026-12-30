@@ -84,7 +84,7 @@ const read = async (save, answers, cfg, actor) => p.evaluate(async (save, answer
     senses: (s.sensesText && s.sensesText !== '—') ? s.sensesText.split(', ').length : 0,
     speeds: Object.fromEntries(Array.from((el('extra-speeds') || { children: [] }).children).map(d => [SPK[d.children[0].textContent.trim()] || d.children[0].textContent.trim(), parseInt(d.children[1].textContent, 10)])),
     focus: num('fp-max') || 0,
-    riw: (el('resistances-display') && el('resistances-display').style.display !== 'none') ? el('resistances-list').querySelectorAll('.tag').length : 0,
+    riw: (el('resistances-display') && el('resistances-display').style.display !== 'none') ? el('resistances-list').querySelectorAll('.iwr-item').length : 0,
   };
   s.core = (typeof PFBridge !== 'undefined') ? { on: PFBridge.enabled, has: !!PFBridge.sheet, err: PFBridge.error, unanswered: PFBridge.sheet ? PFBridge.sheet.ledger.unanswered.map(u => u.item + '.' + u.flag) : [], uiMiss } : null;
   s.built = built; s.imp = imp;
