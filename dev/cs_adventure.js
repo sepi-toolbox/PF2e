@@ -40,12 +40,11 @@
   const SEEN = ['id', 'name_ko', 'name_en', 'desc', '_desc', 'traits', 'level', 'price', 'rarity'];      // 문서마다 다른 것. 나머지 수치는 물건에 있던 대로 둔다
   const other = e => { const d = e && !e._isRune && docOf(e._data); return d ? PF2eData.ref('equipment', d._known || d.system.slug + '-known') : null; };
   const swap = (data, to) => { const o = { ...data }; for (const k of SEEN) if (to[k] !== undefined) o[k] = to[k]; return o; };
-  // 정보 창의 설명 아래에 붙는 마스터 메모. 가진 물건(ref)에만 나온다
+  // 정보 창의 설명 아래에 붙는 마스터 메모. 감정 전에는 원래 정보, 감정한 뒤에는 감정 전 정보가 같은 모양으로 나온다. 가진 물건(ref)에만 나온다
   function callout(ref) {
     const e = isMaster() && ref ? GearUses.at(ref) : null, to = other(e); if (!to) return '';
     const known = is(to) && !to._known, l = PF2eEquip.toLegacy(to);           // known: 이미 감정했다(to 는 감정 전 문서)
     const btn = `<div class="use-bar"><button type="button" class="use-btn" data-identify="${ref}" onclick="event.stopPropagation();PFAdventure.identify('${ref}')">${known ? '감정 취소' : '감정'}</button></div>`;
-    if (known) return `<div class="gm-note"><div>감정 전 이름: ${l.name_ko}</div>${btn}</div>`;
     return `<div class="gm-note"><div class="modal-detail-title">${rarName('equipment', l, l.name_ko)}</div><div class="modal-detail-en">${l.name_en}</div>${btn}`
       + `<div class="gm-note-tags">${(l.traits || []).map(t => traitTag(t)).join('')}</div><div class="modal-detail-desc">${formatDescActions(enrichRawDesc(l.desc), l)}</div></div>`;
   }
