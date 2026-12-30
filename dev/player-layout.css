@@ -107,7 +107,7 @@
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:12px}
   #sheet-conditions {order:-1}
   #sheet-senses[hidden] {display:none}
-  #resistances-display {order:1}
+  #sheet-vitals #resistances-display {order:1;grid-column:1/-1;padding:5px 2px 0;border-top:1px solid var(--fine)}
   #sheet-checks {grid-area:checks;display:block;padding:0 8px 15px;border-right:1px solid var(--border);overflow-y:auto;background:rgba(231,216,184,.45)}
   #sheet-checks .box {background:none;box-shadow:none;border:0;padding:0;margin:0}
   #sheet-hero {flex:none;gap:6px!important;margin:0!important;white-space:nowrap}
