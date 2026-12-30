@@ -497,3 +497,11 @@ button.sub-r:hover {background:var(--accent-bg)}
 .action-checks input {position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
 .action-checks .action-glyph {font-size:17px;color:var(--wine)}
 /* 메모: 적는 칸 아래에 저장 */
+
+/* 설정 창과 다운로드 창 */
+#downloads,#player-settings,#module-info{z-index:100002;}   /* 첫 화면(#mode-select 100000)에서도 위에 뜨게 */
+.set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;} .set-sec[hidden]:first-child + .set-sec{border-top:0;padding-top:0;}
+.set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
+.set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
+.set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
+.set-sec p{margin:0;font-size:13px;line-height:1.6;word-break:keep-all;} .set-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.6;word-break:keep-all;} #module-info-url{font-size:12px;}

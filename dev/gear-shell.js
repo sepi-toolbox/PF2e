@@ -1,5 +1,5 @@
 // ════════════════════════════════════════════════════════════
-//  GEAR SHELL — 기어(⚙) 메뉴 공유 기능 (업데이트 로그 · 버그 제보 · 웹앱 설치)
+//  GEAR SHELL — 기어(⚙) 메뉴 공유 기능 (다운로드 · 업데이트 로그 · 버그 제보)
 //  index.html(플레이어 시트) · GMSheet.html(GM 로비) 공통.
 //  모달 CSS·HTML을 스스로 주입하고 window.* 핸들러를 노출한다.
 //  의존(있으면 사용, 없으면 우회): window.CHANGELOG, currentUser, db, firebase,
@@ -118,6 +118,46 @@
     +     '<div class="pf-dialog-foot"><button class="pf-button" onclick="closeBugReport()">취소</button><button id="br-submit" class="pf-button primary" onclick="submitBugReport()">제보 보내기</button></div>'
     +   '</div>'
     + '</div>';
+
+  // 다운로드 창과 모듈 소개 창 (모양은 sheet-components.css)
+  MODALS += `<div id="downloads" class="pf-veil hidden" onclick="if(event.target===this)closeDownloads()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="downloads-title">
+    <h3 class="pf-band" id="downloads-title">다운로드</h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec">
+        <h4>Pathforge 웹앱</h4>
+        <button class="pf-button" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
+      </section>
+      <section class="set-sec" id="set-foundry">
+        <h4>Foundry 캐릭터</h4>
+        <button class="pf-button" onclick="PFExport.download()"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
+        <button class="pf-button" onclick="closeDownloads();PFImport.pick()"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
+      </section>
+      <section class="set-sec">
+        <h4>Foundry 모듈</h4>
+        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 설치 안내</button>
+        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 설치 안내</button>
+        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 설치 안내</button>
+      </section>
+    </div>
+    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeDownloads()">닫기</button></div>
+  </div>
+</div>
+<div id="module-info" class="pf-veil hidden" onclick="if(event.target===this)closeModuleInfo()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="module-info-title">
+    <h3 class="pf-band" id="module-info-title"></h3>
+    <div class="pf-dialog-body">
+      <section class="set-sec"><p id="module-info-text"></p><ul id="module-info-list"></ul></section>
+      <section class="set-sec">
+        <h4>매니페스트 주소</h4>
+        <input class="pf-input" id="module-info-url" readonly aria-label="매니페스트 주소" onfocus="this.select()">
+        <button class="pf-button primary" id="module-info-copy" onclick="copyModuleManifest()">매니페스트 복사</button>
+      </section>
+      <section class="set-sec"><h4>설치</h4><p>Foundry 첫 화면의 애드온 모듈 → 모듈 설치에서 맨 아래 ‘매니페스트 URL’ 칸에 붙여 넣고 설치를 누릅니다. 그다음 월드의 모듈 관리에서 켭니다.</p></section>
+    </div>
+    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeModuleInfo()">닫기</button></div>
+  </div>
+</div>`;
 
   function _inject() {
     if (document.getElementById('gear-shell-css')) return;
@@ -251,7 +291,55 @@
     }
   }
 
+  // ─────────── 다운로드 창 ───────────
+  // 창을 열고 닫을 때 초점을 옮기고 되돌린다. 플레이어 설정 창(index.html)도 함께 쓴다.
+  let _veilBack = null;
+  const PFVeil = {
+    open(id) { _veilBack = document.activeElement; const v = document.getElementById(id); v.classList.remove('hidden'); v.querySelector('.pf-dialog-foot .pf-button').focus({ preventScroll: true }); },
+    close(id) { document.getElementById(id).classList.add('hidden'); if (_veilBack && _veilBack.focus) _veilBack.focus({ preventScroll: true }); _veilBack = null; }
+  };
+  function openDownloads() {
+    if (typeof G.closeGearMenu === 'function') G.closeGearMenu();
+    const ms = document.getElementById('mode-select');
+    document.getElementById('set-foundry').hidden = !ms || !ms.classList.contains('hidden');   // 시트를 열었을 때만
+    PFVeil.open('downloads');
+  }
+  function closeDownloads() { PFVeil.close('downloads'); }
+
+  // ── 모듈 소개 창 ── 주소는 늘 최신 판을 가리킨다.
+  const _MODULES = {
+    system: { id: 'sepi-fvtt-system-translation', name: "Sepi's FVTT System Translation", text: 'Foundry VTT의 기본 화면을 한국어로 바꿉니다. 어떤 게임 시스템에서도 쓸 수 있습니다.',
+      list: ['설정, 사이드바, 장면, 토큰, 저널, 전투 추적기 등 기본 프로그램의 문구를 번역합니다.', '설치한 뒤 프로그램 설정의 기본 언어에서 한국어를 고르면 설정 화면도 한국어로 나옵니다.', '게임 시스템의 번역은 들어 있지 않습니다. 패스파인더는 패스파인더 번역 모듈을 함께 쓰세요.', 'Foundry 14판이 필요합니다. 다른 기본 화면 번역 모듈은 끄세요.'] },
+    translation: { id: 'sepi-pf2e-pathforge-translation', name: "Sepi's PF2e Pathforge Translation", text: 'Foundry VTT의 패스파인더 2판 시스템을 한국어로 바꿉니다. Pathforge와 같은 번역과 용어를 씁니다.',
+      list: ['주문, 재주, 장비, 몬스터, 규칙과 시트 화면을 번역합니다.', '한글 글꼴이 들어 있고 글자 크기를 바꿀 수 있습니다.', '영문 이름을 함께 볼지 고를 수 있습니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 다른 패스파인더 번역 모듈은 끄세요.'] },
+    importer: { id: 'sepi-pathforge-importer', name: "Sepi's Pathforge Importer", text: 'Pathforge와 Foundry VTT 사이에서 캐릭터를 옮깁니다.',
+      list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 패스파인더 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
+  let _modBack = null;
+  function openModuleInfo(key) {
+    const m = _MODULES[key], $ = id => document.getElementById('module-info' + id);
+    $('-title').textContent = m.name; $('-text').textContent = m.text;
+    $('-list').replaceChildren(...m.list.map(t => Object.assign(document.createElement('li'), { textContent: t })));
+    $('-url').value = 'https://github.com/sepi-toolbox/' + m.id + '/releases/latest/download/module.json';
+    $('-copy').textContent = '매니페스트 복사'; _modBack = document.activeElement;
+    $('').classList.remove('hidden'); $('-copy').focus({ preventScroll: true });
+  }
+  function closeModuleInfo() { document.getElementById('module-info').classList.add('hidden'); if (_modBack) _modBack.focus({ preventScroll: true }); _modBack = null; }
+  async function copyModuleManifest() {
+    const url = document.getElementById('module-info-url'), btn = document.getElementById('module-info-copy'); let ok = false;
+    try { await navigator.clipboard.writeText(url.value); ok = true; } catch (e) { url.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
+    btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사하세요';
+  }
+  // Esc는 맨 위의 창 하나만 닫는다
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || document.getElementById('pf-confirm')) return;
+    const shown = id => { const v = document.getElementById(id); return v && !v.classList.contains('hidden'); };
+    if (shown('module-info')) closeModuleInfo(); else if (shown('downloads')) closeDownloads(); else return;
+    e.stopImmediatePropagation();
+  });
+
   // ── 노출 + 초기화 ──
+  G.PFVeil = PFVeil; G.openDownloads = openDownloads; G.closeDownloads = closeDownloads;
+  G.openModuleInfo = openModuleInfo; G.closeModuleInfo = closeModuleInfo; G.copyModuleManifest = copyModuleManifest;
   G.openChangelog = openChangelog; G.closeChangelog = closeChangelog;
   G.renderChangelog = renderChangelog; G.updateChangelogDot = updateChangelogDot;
   G.openBugReport = openBugReport; G.closeBugReport = closeBugReport;

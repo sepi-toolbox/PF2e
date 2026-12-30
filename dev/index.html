@@ -119,14 +119,14 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="class_features_db.js?v=1.08"></script>
-<script src="effects_db.js?v=1.08"></script>
-<script src="prereqs_db.js?v=1.08"></script>
-<script src="changelog.js?v=1.08"></script>
-<script src="pf-ui.js?v=1.08"></script>
-<script src="picker-tools.js?v=1.08"></script>
-<script src="gear-shell.js?v=1.08"></script>
-<link rel="stylesheet" href="app-shell.css?v=1.08.1">
+<script src="class_features_db.js?v=1.09"></script>
+<script src="effects_db.js?v=1.09"></script>
+<script src="prereqs_db.js?v=1.09"></script>
+<script src="changelog.js?v=1.09"></script>
+<script src="pf-ui.js?v=1.09"></script>
+<script src="picker-tools.js?v=1.09"></script>
+<script src="gear-shell.js?v=1.09"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.09">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -226,13 +226,6 @@ body{
 .mode-card.gm-locked .gm-lock-badge{display:block;}
 @media(max-width:600px){ .mode-cards{flex-direction:column;align-items:center;} .mode-card{width:100%;max-width:none;padding:28px 20px;} .mode-select-title{font-size:32px;} }
 /* 머리줄 단추(.hdr-gear-btn)와 메뉴(#gear-menu, .menu-row) → app-shell.css(공유) */
-/* 상세 설정 창 */
-#sheet-settings,#player-settings,#module-info{z-index:100002;}   /* 첫 화면(#mode-select 100000)에서도 위에 뜨게 */
-.set-sec{display:flex;flex-direction:column;gap:8px;} .set-sec + .set-sec{border-top:1px solid var(--fine);padding-top:12px;} .set-sec[hidden]{display:none;}
-.set-sec h4{margin:0;font-size:14px;color:var(--accent);} .set-sec .pf-button{justify-content:center;}
-.set-row{display:flex;align-items:flex-start;gap:12px;cursor:pointer;} .set-row span{flex:1;} .set-row b{display:block;} .set-row small{display:block;font-size:12px;line-height:1.5;color:var(--text2);word-break:keep-all;}
-.set-row input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--wine);cursor:inherit;}
-.set-sec p{margin:0;font-size:13px;line-height:1.6;word-break:keep-all;} .set-sec ul{margin:0;padding-left:20px;font-size:13px;line-height:1.6;word-break:keep-all;} #module-info-url{font-size:12px;}
 #set-msg{flex:1;min-width:0;align-self:center;font-size:12px;line-height:1.4;color:var(--text2);word-break:keep-all;}
 /* 업데이트로그·버그제보 모달 CSS → gear-shell.js(공유 주입) */
 /* ── 방어 능력 박스 헤더의 아이콘 버튼 (휴식/상태이상) ── */
@@ -1666,17 +1659,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=1.08">
-<link rel="stylesheet" href="desktop-gear.css?v=1.08">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.08">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.08">
-<link rel="stylesheet" href="pf-ui.css?v=1.08">
-<link rel="stylesheet" href="sheet-components.css?v=1.08.1">
-<link rel="stylesheet" href="desktop-spells.css?v=1.08">
-<link rel="stylesheet" href="picker-tools.css?v=1.08">
-<link rel="stylesheet" href="desktop-sheet.css?v=1.08">
-<link rel="stylesheet" href="desktop-pets.css?v=1.08">
-<link rel="stylesheet" href="mobile-panels.css?v=1.08" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=1.09">
+<link rel="stylesheet" href="desktop-gear.css?v=1.09">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.09">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.09">
+<link rel="stylesheet" href="pf-ui.css?v=1.09">
+<link rel="stylesheet" href="sheet-components.css?v=1.09">
+<link rel="stylesheet" href="desktop-spells.css?v=1.09">
+<link rel="stylesheet" href="picker-tools.css?v=1.09">
+<link rel="stylesheet" href="desktop-sheet.css?v=1.09">
+<link rel="stylesheet" href="desktop-pets.css?v=1.09">
+<link rel="stylesheet" href="mobile-panels.css?v=1.09" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -1771,19 +1764,22 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button type="button" class="menu-row danger" onclick="closeGearMenu();openResetModal()"><pf-icon name=bin></pf-icon><span>캐릭터 초기화</span></button>
   </div>
   <div class="gear-sec-head">앱</div>
-  <button type="button" class="menu-row" id="gear-detail-btn" onclick="openSheetSettings()"><pf-icon name=settings></pf-icon><span>상세 설정</span></button>
-  <button type="button" class="menu-row" id="pwa-install-btn" onclick="pfInstallApp()"><pf-icon name=download></pf-icon><span>웹앱 설치</span></button>
+  <button type="button" class="menu-row" id="gear-downloads" onclick="openDownloads()"><pf-icon name=download></pf-icon><span>다운로드</span></button>
   <button type="button" class="menu-row" onclick="openChangelog()"><pf-icon name=scroll></pf-icon><span>업데이트 내역</span><i id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></i></button>
   <button type="button" class="menu-row" id="gear-bug-btn" style="display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon><span>버그 제보</span></button>
-  <div class="menu-ver">Pathforge (dev) <span>v1.08</span></div>
+  <div class="menu-ver">Pathforge (dev) <span>v1.09</span></div>
 </div>
 
-<!-- ═══════════════ 상세 설정 (설정 메뉴 → 앱 → 상세 설정) ═══════════════ -->
-<div id="sheet-settings" class="pf-veil hidden" onclick="if(event.target===this)closeSheetSettings()">
-  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="sheet-settings-title">
-    <h3 class="pf-band" id="sheet-settings-title">상세 설정</h3>
+<!-- ═══════════════ 플레이어 설정 (설정 메뉴 → 플레이어 시트) ═══════════════ -->
+<div id="player-settings" class="pf-veil hidden" onclick="if(event.target===this)closePlayerSettings()">
+  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="player-settings-title">
+    <h3 class="pf-band" id="player-settings-title">플레이어 설정</h3>
     <div class="pf-dialog-body">
-      <section class="set-sec">
+      <section class="set-sec" id="set-play">
+        <label class="set-row"><span><b>디앤디 모드</b><small id="set-dnd-n"></small></span><input type="checkbox" id="set-dnd" onchange="_markPlayerSettings()"></label>
+        <label class="set-row"><span><b>레거시 사용</b><small id="set-legacy-n"></small></span><input type="checkbox" id="set-legacy" onchange="_markPlayerSettings()"></label>
+      </section>
+      <section class="set-sec" id="set-dice">
         <h4>3D 주사위 색상</h4>
         <div id="dice-color-swatches" class="dice-swatches">
           <button class="dice-sw" data-c="" style="background:linear-gradient(135deg,#d9c8a2 50%,#8a6a1f 50%)" onclick="setDiceColor('')" title="테마 기본"></button>
@@ -1796,54 +1792,12 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <button class="dice-sw" data-c="#efe9da" style="background:#efe9da" onclick="setDiceColor('#efe9da')" title="화이트"></button>
         </div>
       </section>
-      <section class="set-sec" id="set-foundry">
-        <h4>Foundry VTT</h4>
-        <button class="pf-button" onclick="if(window.PFExport)PFExport.download();"><pf-icon name=download></pf-icon> Foundry용 파일 받기</button>
-        <button class="pf-button" onclick="closeSheetSettings();if(window.PFImport)PFImport.pick();"><pf-icon name=upload></pf-icon> Foundry 캐릭터 가져오기</button>
-      </section>
-      <section class="set-sec">
-        <h4>Foundry 모듈</h4>
-        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 설치 안내</button>
-        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 설치 안내</button>
-        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 설치 안내</button>
-      </section>
-    </div>
-    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeSheetSettings()">닫기</button></div>
-  </div>
-</div>
-
-<!-- ═══════════════ 플레이어 설정 (설정 메뉴 → 플레이어 시트) ═══════════════ -->
-<div id="player-settings" class="pf-veil hidden" onclick="if(event.target===this)closePlayerSettings()">
-  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="player-settings-title">
-    <h3 class="pf-band" id="player-settings-title">플레이어 설정</h3>
-    <div class="pf-dialog-body">
-      <section class="set-sec">
-        <label class="set-row"><span><b>디앤디 모드</b><small id="set-dnd-n"></small></span><input type="checkbox" id="set-dnd" onchange="_markPlayerSettings()"></label>
-        <label class="set-row"><span><b>레거시 사용</b><small id="set-legacy-n"></small></span><input type="checkbox" id="set-legacy" onchange="_markPlayerSettings()"></label>
-      </section>
     </div>
     <div class="pf-dialog-foot"><span id="set-msg" role="status"></span><button class="pf-button" onclick="closePlayerSettings()">닫기</button><button class="pf-button primary" id="set-apply" onclick="applyPlayerSettings()" disabled>적용</button></div>
   </div>
 </div>
 
-<!-- 모듈 소개 + 매니페스트 주소 (상세 설정 → Foundry 모듈) -->
-<div id="module-info" class="pf-veil hidden" onclick="if(event.target===this)closeModuleInfo()">
-  <div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="module-info-title">
-    <h3 class="pf-band" id="module-info-title"></h3>
-    <div class="pf-dialog-body">
-      <section class="set-sec"><p id="module-info-text"></p><ul id="module-info-list"></ul></section>
-      <section class="set-sec">
-        <h4>매니페스트 주소</h4>
-        <input class="pf-input" id="module-info-url" readonly aria-label="매니페스트 주소" onfocus="this.select()">
-        <button class="pf-button primary" id="module-info-copy" onclick="copyModuleManifest()">매니페스트 복사</button>
-      </section>
-      <section class="set-sec"><h4>설치</h4><p>Foundry 첫 화면의 애드온 모듈 → 모듈 설치에서 맨 아래 ‘매니페스트 URL’ 칸에 붙여 넣고 설치를 누릅니다. 그다음 월드의 모듈 관리에서 켭니다.</p></section>
-    </div>
-    <div class="pf-dialog-foot"><button class="pf-button" onclick="closeModuleInfo()">닫기</button></div>
-  </div>
-</div>
-
-<!-- 업데이트로그·버그제보 모달 → gear-shell.js(공유 주입) -->
+<!-- 다운로드·모듈 소개·업데이트로그·버그제보 창 → gear-shell.js(공유 주입) -->
 
 <!-- ═══════════════ 3-COLUMN APP LAYOUT ═══════════════ -->
 <div id="app-layout">
@@ -2418,43 +2372,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=1.08"></script>
-<script src="cs_calc.js?v=1.08"></script>
+<script src="cs_data.js?v=1.09"></script>
+<script src="cs_calc.js?v=1.09"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=1.08"></script>
-<script src="cs_adventure.js?v=1.08"></script>
-<script src="cs_pf2e_equip.js?v=1.08"></script>
-<script src="cs_pf2e_anc.js?v=1.08"></script>
-<script src="cs_pf2e_bg.js?v=1.08"></script>
-<script src="cs_pf2e_spell.js?v=1.08"></script>
-<script src="cs_pf2e_deity.js?v=1.08"></script>
-<script src="cs_pf2e_action.js?v=1.08"></script>
-<script src="cs_pf2e_feat.js?v=1.08"></script>
-<script src="cs_pf2e_class.js?v=1.08"></script>
-<script src="core/pf_doc.js?v=1.08"></script>
-<script src="core/pf_core.js?v=1.08"></script>
-<script src="core/pf_bridge.js?v=1.08"></script>
-<script src="cs_ui.js?v=1.08"></script>
-<script src="gear-uses.js?v=1.08"></script>
-<script src="cs_modal.js?v=1.08"></script>
-<script src="desktop-gear.js?v=1.08"></script>
-<script src="desktop-spells.js?v=1.08"></script>
-<script src="desktop-sheet.js?v=1.08"></script>
-<script src="desktop-pets.js?v=1.08"></script>
-<script src="cs_feat_effects.js?v=1.08"></script>
-<script src="cs_sync.js?v=1.08"></script>
-<script src="cs_save.js?v=1.08"></script>
-<script src="cs_session.js?v=1.08.1"></script>
-<script src="cs_dice.js?v=1.08"></script>
-<script src="cs_profinfo.js?v=1.08"></script>
-<script src="cs_export.js?v=1.08"></script>
-<script src="cs_import.js?v=1.08"></script>
+<script src="cs_pf2e.js?v=1.09"></script>
+<script src="cs_adventure.js?v=1.09"></script>
+<script src="cs_pf2e_equip.js?v=1.09"></script>
+<script src="cs_pf2e_anc.js?v=1.09"></script>
+<script src="cs_pf2e_bg.js?v=1.09"></script>
+<script src="cs_pf2e_spell.js?v=1.09"></script>
+<script src="cs_pf2e_deity.js?v=1.09"></script>
+<script src="cs_pf2e_action.js?v=1.09"></script>
+<script src="cs_pf2e_feat.js?v=1.09"></script>
+<script src="cs_pf2e_class.js?v=1.09"></script>
+<script src="core/pf_doc.js?v=1.09"></script>
+<script src="core/pf_core.js?v=1.09"></script>
+<script src="core/pf_bridge.js?v=1.09"></script>
+<script src="cs_ui.js?v=1.09"></script>
+<script src="gear-uses.js?v=1.09"></script>
+<script src="cs_modal.js?v=1.09"></script>
+<script src="desktop-gear.js?v=1.09"></script>
+<script src="desktop-spells.js?v=1.09"></script>
+<script src="desktop-sheet.js?v=1.09"></script>
+<script src="desktop-pets.js?v=1.09"></script>
+<script src="cs_feat_effects.js?v=1.09"></script>
+<script src="cs_sync.js?v=1.09"></script>
+<script src="cs_save.js?v=1.09"></script>
+<script src="cs_session.js?v=1.09"></script>
+<script src="cs_dice.js?v=1.09"></script>
+<script src="cs_profinfo.js?v=1.09"></script>
+<script src="cs_export.js?v=1.09"></script>
+<script src="cs_import.js?v=1.09"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.08"></script>
-<script src="cs_i18n.js?v=1.08"></script>
+<script src="cs_locale.js?v=1.09"></script>
+<script src="cs_i18n.js?v=1.09"></script>
 
 <!-- 3D 물리 주사위. 굴릴 수 없으면 cs_dice가 평면 주사위로 보여 준다 -->
-<script type="module" src="cs_dice3d.js?v=1.08"></script>
+<script type="module" src="cs_dice3d.js?v=1.09"></script>
 
 
 <!-- Firebase Auth + Cloud Save -->
@@ -2487,7 +2441,10 @@ function updateGearMenuSections() {
   if (joinBtn) {
     const isGmSession = !!new URLSearchParams(location.search).get('gmsession');
     joinBtn.style.display = inMode && !isGmSession && !_sessionMode ? '' : 'none';   // 세션 중에는 ‘세션 나가기’만
-    document.getElementById('gear-player-settings').style.display = isGmSession ? 'none' : '';   // GM 화면은 세션 설정만 따른다
+    if (isGmSession) {   // GM 화면은 세션 설정만 따르므로 주사위 색만 남긴다
+      document.querySelector('#gear-player-settings span').textContent = document.getElementById('player-settings-title').textContent = '주사위 설정';
+      document.getElementById('set-play').hidden = true; document.getElementById('set-apply').style.display = 'none';
+    }
   }
 }
 function syncGearButton() {
@@ -2512,17 +2469,7 @@ function closeGearMenu() {
   if (m) m.classList.remove('open');
   syncGearButton();
 }
-// ── 상세 설정 창 ── 주사위 색은 누르는 즉시 바뀐다.
-let _setBack = null;
-function _openSetVeil(id) { _setBack = document.activeElement; const v = document.getElementById(id); v.classList.remove('hidden'); v.querySelector('.pf-dialog-foot .pf-button').focus({ preventScroll: true }); }
-function _closeSetVeil(id) { document.getElementById(id).classList.add('hidden'); if (_setBack && _setBack.focus) _setBack.focus({ preventScroll: true }); _setBack = null; }
-function openSheetSettings() {
-  closeGearMenu();
-  document.getElementById('set-foundry').hidden = !document.getElementById('mode-select').classList.contains('hidden');   // 시트를 열었을 때만
-  _markDiceColorActive(); _openSetVeil('sheet-settings');
-}
-function closeSheetSettings() { _closeSetVeil('sheet-settings'); }
-// ── 플레이어 설정 창 ── 디앤디 모드와 레거시 사용. 「적용」을 누르면 저장하고 새로 읽는다. GM 시트 관리에서는 세션 설정만 따른다.
+// ── 플레이어 설정 창 ── 디앤디 모드와 레거시 사용. 「적용」을 누르면 저장하고 새로 읽는다. 주사위 색은 누르는 즉시 바뀐다. GM 시트 관리에서는 세션 설정만 따르므로 주사위 색만 보인다.
 function openPlayerSettings() {
   const o = _sheetOpts(), forced = window._booksForced || {}, text = {
     dnd: '신격, 지명, 언어, 혈통 이름을 포가튼 렐름으로 보여 줍니다. 규칙과 수치는 그대로입니다.',
@@ -2533,9 +2480,9 @@ function openPlayerSettings() {
     el.checked = !!forced[k] || o[k]; el.disabled = !!forced[k];
     document.getElementById('set-' + k + '-n').textContent = forced[k] ? '마스터가 이 세션에서 켰습니다.' : text[k];
   }
-  _markPlayerSettings(); _openSetVeil('player-settings');
+  _markDiceColorActive(); _markPlayerSettings(); PFVeil.open('player-settings');
 }
-function closePlayerSettings() { _closeSetVeil('player-settings'); }
+function closePlayerSettings() { PFVeil.close('player-settings'); }
 function _pickedSheetOpts() { const o = _sheetOpts(); for (const k of ['dnd', 'legacy']) { const el = document.getElementById('set-' + k); if (!el.disabled) o[k] = el.checked; } return o; }
 function _markPlayerSettings() {
   const o = _sheetOpts(), n = _pickedSheetOpts(), changed = o.dnd !== n.dnd || o.legacy !== n.legacy;
@@ -2548,31 +2495,7 @@ function applyPlayerSettings() {
   closePlayerSettings(); _applyVersionUpdate();
 }
 
-// ── 모듈 소개 창 ── 주소는 늘 최신 판을 가리킨다.
-const _MODULES = {
-  system: { id: 'sepi-fvtt-system-translation', name: "Sepi's FVTT System Translation", text: 'Foundry VTT의 기본 화면을 한국어로 바꿉니다. 어떤 게임 시스템에서도 쓸 수 있습니다.',
-    list: ['설정, 사이드바, 장면, 토큰, 저널, 전투 추적기 등 기본 프로그램의 문구를 번역합니다.', '설치한 뒤 프로그램 설정의 기본 언어에서 한국어를 고르면 설정 화면도 한국어로 나옵니다.', '게임 시스템의 번역은 들어 있지 않습니다. 패스파인더는 패스파인더 번역 모듈을 함께 쓰세요.', 'Foundry 14판이 필요합니다. 다른 기본 화면 번역 모듈은 끄세요.'] },
-  translation: { id: 'sepi-pf2e-pathforge-translation', name: "Sepi's PF2e Pathforge Translation", text: 'Foundry VTT의 패스파인더 2판 시스템을 한국어로 바꿉니다. Pathforge와 같은 번역과 용어를 씁니다.',
-    list: ['주문, 재주, 장비, 몬스터, 규칙과 시트 화면을 번역합니다.', '한글 글꼴이 들어 있고 글자 크기를 바꿀 수 있습니다.', '영문 이름을 함께 볼지 고를 수 있습니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 다른 패스파인더 번역 모듈은 끄세요.'] },
-  importer: { id: 'sepi-pathforge-importer', name: "Sepi's Pathforge Importer", text: 'Pathforge와 Foundry VTT 사이에서 캐릭터를 옮깁니다.',
-    list: ['Pathforge에서 받은 파일로 Foundry 캐릭터를 채웁니다.', 'Foundry 캐릭터를 Pathforge용 파일로 받습니다.', '캐릭터 시트 제목 줄의 Pathforge 버튼으로 엽니다.', 'Foundry 14판과 PF2e 시스템이 필요합니다. 패스파인더 번역 모듈을 함께 켜면 한국어로 들어갑니다.', 'MrPrimate의 Pathmuncher(MIT)를 바탕으로 만들었습니다.'] } };
-let _modBack = null;
-function openModuleInfo(key) {
-  const m = _MODULES[key], $ = id => document.getElementById('module-info' + id);
-  $('-title').textContent = m.name; $('-text').textContent = m.text;
-  $('-list').replaceChildren(...m.list.map(t => Object.assign(document.createElement('li'), { textContent: t })));
-  $('-url').value = 'https://github.com/sepi-toolbox/' + m.id + '/releases/latest/download/module.json';
-  $('-copy').textContent = '매니페스트 복사'; _modBack = document.activeElement;
-  $('').classList.remove('hidden'); $('-copy').focus({ preventScroll: true });
-}
-function closeModuleInfo() { document.getElementById('module-info').classList.add('hidden'); if (_modBack) _modBack.focus({ preventScroll: true }); _modBack = null; }
-async function copyModuleManifest() {
-  const url = document.getElementById('module-info-url'), btn = document.getElementById('module-info-copy'); let ok = false;
-  try { await navigator.clipboard.writeText(url.value); ok = true; } catch (e) { url.select(); try { ok = document.execCommand('copy'); } catch (e2) {} }
-  btn.textContent = ok ? '복사했습니다' : '복사하지 못했습니다. 주소를 길게 눌러 복사하세요';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('module-info').classList.contains('hidden')) { closeModuleInfo(); e.stopImmediatePropagation(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') for (const id of ['sheet-settings', 'player-settings']) if (!document.getElementById(id).classList.contains('hidden')) _closeSetVeil(id); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') if (!document.getElementById('player-settings').classList.contains('hidden')) closePlayerSettings(); });
 
 // 바깥 클릭 시 닫기
 document.addEventListener('click', function(e) {
