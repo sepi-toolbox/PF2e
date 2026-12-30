@@ -31,7 +31,7 @@ function _paintStat(el, st, opt) {
   if (!el || !st) return;
   const v = st.value; el.textContent = (opt && opt.plain) ? String(v) : fmtBonus(v);
   const pen = (st.mods || []).some(m => m.enabled && m.type !== 'ability' && m.value < 0);
-  el.style.color = pen ? 'var(--red-light)' : '';
+  el.style.color = pen ? (el.classList.contains('ac-shield') ? '#ffb9ab' : 'var(--red-light)') : '';   // 파란 방패 위에서는 밝은 색
   // 줄 오른쪽의 숙련 등급 + 능력치·숙련·장비 분해(Pathbuilder의 줄 구성)
   const bd = el.id ? document.getElementById(el.id + '-bd') : null;
   if (bd) { const h = _statBreakHtml(st); if (bd._h !== h) { bd._h = h; bd.innerHTML = h; } }
@@ -2675,11 +2675,11 @@ function recalcBulk() {
   const isOverloaded = _S.bulk.value > maxBulk;
 
   if (isOverloaded) {
-    if (bulkStatus) { bulkStatus.textContent = '소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = '#ff4444'; }
-    if (bulkTotal) bulkTotal.style.color = '#ff4444';
+    if (bulkStatus) { bulkStatus.textContent = '소지 불가! (한계 ' + maxBulk + ')'; bulkStatus.style.color = 'var(--red-light)'; }
+    if (bulkTotal) bulkTotal.style.color = 'var(--red-light)';
   } else if (isEncumbered) {
-    if (bulkStatus) { bulkStatus.textContent = '과적 (서투름 1, 속도 -10ft)'; bulkStatus.style.color = '#ffaa00'; }
-    if (bulkTotal) bulkTotal.style.color = '#ffaa00';
+    if (bulkStatus) { bulkStatus.textContent = '과적 (서투름 1, 이동 속도 -10피트)'; bulkStatus.style.color = '#9a4a00'; }
+    if (bulkTotal) bulkTotal.style.color = '#9a4a00';
   } else {
     if (bulkStatus) { bulkStatus.textContent = ''; bulkStatus.style.color = ''; }
     if (bulkTotal) bulkTotal.style.color = '';
@@ -2709,7 +2709,7 @@ function recalcSpeed(isEncumbered) {
   const dispEl = document.getElementById('speed-display');
   if (dispEl) {
     dispEl.textContent = _S ? _S.speeds.land.value : '—';
-    dispEl.style.color = isEncumbered ? '#ffaa00' : '';
+    dispEl.style.color = isEncumbered ? '#9a4a00' : '';
     dispEl.dataset.bonusPicks = '[]';
   }
   const effLabel = document.getElementById('speed-enc-label');

@@ -232,7 +232,7 @@
     return inst;
   }
 
-  // 상태 이상: 값이 있는 것은 더 큰 값이 남는다. 상태 이상이 다른 상태 이상을 부르는 것(과적 → 둔함)도 규칙 그대로.
+  // 상태 이상: 값이 있는 것은 더 큰 값이 남는다. 상태 이상이 다른 상태 이상을 부르는 것(과적 → 서투름)도 규칙 그대로.
   function addCondition(A, slug, value, source) {
     const d = PF.ref('conditions', slug); if (!d) { A.ledger.unresolved.push({ key: 'condition', ref: slug }); return null; }
     const valued = d.system.value && d.system.value.isValued; const v = valued ? Math.max(1, parseInt(value, 10) || d.system.value.value || 1) : null;
@@ -1038,7 +1038,7 @@
   }
   function derive(doc) {
     let A = run(doc);
-    // 부피가 한계를 넘으면 과적 상태가 저절로 붙는다 (속도 −10, 둔함 1)
+    // 부피가 한계를 넘으면 과적 상태가 저절로 붙는다 (속도 −10, 서투름 1)
     if (A.out.bulk.value > A.out.bulk.enc && !A.items.some(i => i.type === 'condition' && i.slug === 'encumbered')) A = run(doc, ['encumbered']);
     const S = A.system, R = A.out;
     const SIT = situationViews(A, R);
