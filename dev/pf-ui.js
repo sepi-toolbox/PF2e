@@ -158,7 +158,9 @@ window.PFUI = (() => {
       el.querySelector('.pf-dialog-foot').append(...(o.only ? [yes] : [no, yes]));
       el.onclick = e => { if (e.target === el) end(false); };
       document.addEventListener('keydown', key, true);
-      document.body.append(el);
+      // 브라우저 <dialog>(효과 창, 동료 창)가 떠 있으면 그 안에 넣는다. 밖에 두면 dialog 뒤에 가려 누를 수 없다.
+      let host = null; try { host = document.querySelector('dialog:modal'); } catch (e) { /* :modal 을 모르는 브라우저 */ }
+      (host || document.body).append(el);
       // 지우는 일은 Enter 를 잘못 눌러도 일어나지 않게 취소에 초점을 둔다
       (o.danger && !o.only ? no : yes).focus({ preventScroll: true });
     });
@@ -177,7 +179,7 @@ window.PFUI = (() => {
     }
   });
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '', rar = '' }) {
-    const display = String(value || '선택 안 됨').replace(/ \([A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');   // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다
+    const display = String(value || '선택 안 됨').replace(/ \((?=[^()]*[a-z])[A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');   // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다. ‘난민 (PC2)’ 같은 책 약자는 이름의 일부라 둔다
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>

@@ -1226,7 +1226,6 @@ function _growthFeatureBoxHtml(f, lv, gm, opts) {
   const kids = gm.childrenOf[slug] || [];
   const kidsHtml = kids.length ? `<div class="gcf-grants">${kids.map(c => _growthGrantChildHtml(c, gm, 1)).join('')}</div>` : '';
   const nameKo = (f.name_ko || (featData && featData.name_ko) || slug).split(' (')[0].trim();
-  const nameEn = f.name_en || (featData && featData.name_en) || '';
   const badge = (opts && opts.granted) ? `<span class="gcf-gbadge">${opts.grantedFrom ? String(opts.grantedFrom).replace(/[<>&"]/g, '') + ' 부여' : '부여 재주'}</span>` : '';
   // 무료 재주(배경 부여)는 예시(Pathbuilder)처럼 특성 배지(General·Skill 등)도 함께 표시.
   let _traitsHtml = '';
@@ -1276,7 +1275,6 @@ function _growthVisionBoxHtml() {
     ? `<img class="item-icon gcf-ic" src="data/icons/${rel}" loading="lazy" onerror="this.style.display='none'">`
     : '<span style="font-size:11px;"><pf-icon name=eye></pf-icon></span>';
   const nameKo = def.name_ko || vid;
-  const nameEn = def.name_en || '';
   const desc = def.desc || '';
   const hasBody = !!desc;
   return `<div class="growth-slot filled gcf-box">
@@ -3152,7 +3150,7 @@ function _buildFeatActionCard(item) {
   rawDesc = _stripTraitLine(rawDesc);
   const desc = typeof resolveDescRefs==='function' ? resolveDescRefs(rawDesc) : rawDesc;
   // 카드 렌더는 단일 정본 _buildActionCard로 위임(원칙#1) — 비용/이름/트레잇/요약 처리 일원화.
-  return _buildActionCard(costKey, item.name_ko||item.name||'', item.name_en||item.en||'', item.traits||[], desc);
+  return _buildActionCard(costKey, item.name_ko||item.name||'', item.traits||[], desc);
 }
 
 function formatDescActions(text, item) {
@@ -3202,7 +3200,7 @@ function formatDescActions(text, item) {
     const dbAction = getAction(nameKo) || (nameEn ? getAction(nameEn) : null);
     if (dbAction) {
       return (prefixText ? prefixText + '<br>' : '') +
-        _buildActionCard(dbAction.cost, dbAction.name_ko, dbAction.name_en, dbAction.traits||[], dbAction.summary);
+        _buildActionCard(dbAction.cost, dbAction.name_ko, dbAction.traits||[], dbAction.summary);
     }
   }
 
@@ -3210,11 +3208,10 @@ function formatDescActions(text, item) {
   // 이름이 없으면 item(재주/유산)의 이름 사용
   if (!nameKo && item) {
     nameKo = item.name_ko || item.name || '';
-    nameEn = nameEn || item.name_en || item.en || '';
   }
   const itemTraits = (!nameKo && item?.traits) ? item.traits : [];
   return (prefixText ? prefixText + '<br>' : '') +
-    _buildActionCard(costKey, nameKo, nameEn, itemTraits, restText);
+    _buildActionCard(costKey, nameKo, itemTraits, restText);
 }
 
 // summary 본문 맨 앞에 박혀 있는 "특성: ..." 텍스트 줄 제거 (칩으로 일원화).
@@ -3223,7 +3220,7 @@ function _stripTraitLine(s) {
   return (s || '').replace(/^\s*<strong>특성:<\/strong>[^<]*(?:<br>\s*)+/, '');
 }
 
-function _buildActionCard(costKey, nameKo, nameEn, traits, summary) {
+function _buildActionCard(costKey, nameKo, traits, summary) {
   const costIcon = getActionCostIcon(costKey);
   const traitsHtml = (traits||[]).map(t => typeof traitTag==='function' ? traitTag(t) : `<span class="tag">${t}</span>`).join('');
   summary = _stripTraitLine(summary);
@@ -3244,7 +3241,6 @@ function showItemDetail(item, ref) {
   if (!detail) return;
 
   const nameKo = item.name || item.name_ko || '';
-  const nameEn = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
   if (item.hardness !== undefined) desc = dropShieldTable(desc);
   const levelTag = item.level > 0 ? `<span class="tag-meta">${item.level}레벨</span> ` : '';

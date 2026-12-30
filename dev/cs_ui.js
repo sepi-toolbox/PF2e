@@ -2797,7 +2797,6 @@ function showEquipDetail(item) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
   item = PFAdventure.forMaster(item); const named = item, nameKo = named.name_ko || item.name || '';
-  const nameEn = named.name_en || '';
   let infoHtml = '';
 
   if (item.damage !== undefined) {
