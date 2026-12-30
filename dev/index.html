@@ -119,14 +119,14 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="class_features_db.js?v=1.09"></script>
-<script src="effects_db.js?v=1.09"></script>
-<script src="prereqs_db.js?v=1.09"></script>
-<script src="changelog.js?v=1.09"></script>
-<script src="pf-ui.js?v=1.09"></script>
-<script src="picker-tools.js?v=1.09"></script>
-<script src="gear-shell.js?v=1.09"></script>
-<link rel="stylesheet" href="app-shell.css?v=1.09">
+<script src="class_features_db.js?v=1.1"></script>
+<script src="effects_db.js?v=1.1"></script>
+<script src="prereqs_db.js?v=1.1"></script>
+<script src="changelog.js?v=1.1"></script>
+<script src="pf-ui.js?v=1.1"></script>
+<script src="picker-tools.js?v=1.1"></script>
+<script src="gear-shell.js?v=1.1"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.1">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1659,17 +1659,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=1.09">
-<link rel="stylesheet" href="desktop-gear.css?v=1.09">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.09">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.09">
-<link rel="stylesheet" href="pf-ui.css?v=1.09">
-<link rel="stylesheet" href="sheet-components.css?v=1.09">
-<link rel="stylesheet" href="desktop-spells.css?v=1.09">
-<link rel="stylesheet" href="picker-tools.css?v=1.09">
-<link rel="stylesheet" href="desktop-sheet.css?v=1.09">
-<link rel="stylesheet" href="desktop-pets.css?v=1.09">
-<link rel="stylesheet" href="mobile-panels.css?v=1.09" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=1.1">
+<link rel="stylesheet" href="desktop-gear.css?v=1.1">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.1">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.1">
+<link rel="stylesheet" href="pf-ui.css?v=1.1">
+<link rel="stylesheet" href="sheet-components.css?v=1.1">
+<link rel="stylesheet" href="desktop-spells.css?v=1.1">
+<link rel="stylesheet" href="picker-tools.css?v=1.1">
+<link rel="stylesheet" href="desktop-sheet.css?v=1.1">
+<link rel="stylesheet" href="desktop-pets.css?v=1.1">
+<link rel="stylesheet" href="mobile-panels.css?v=1.1" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -1752,22 +1752,21 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 <!-- ═══════════════ 메뉴 (줄 모양 .menu-row → app-shell.css, GM 로비와 공유) ═══════════════ -->
 <div id="gear-menu" onclick="event.stopPropagation()">
-  <!-- 묶음: 계정과 세션 / 캐릭터(플레이어 모드에서만) / 앱 -->
-  <div class="gear-sec-head">계정과 세션</div>
+  <!-- 묶음: 계정과 세션(제목 없음) / 캐릭터(플레이어 모드에서만) / 앱 -->
   <div id="auth-area"><button type="button" class="menu-row" onclick="googleLogin()"><pf-icon name=person></pf-icon><span>Google 로그인</span></button></div>
-  <button type="button" class="menu-row" id="gear-join-session" style="display:none;" onclick="openJoinSessionModal()"><pf-icon name=link></pf-icon><span>세션 참가</span></button>
+  <div class="menu-key" id="gear-join-session" style="display:none;"><button type="button" class="pf-button primary" onclick="openJoinSessionModal()"><pf-icon name=link></pf-icon> 세션 참가</button></div>
   <div id="gear-sec-player" style="display:none;">
     <div class="gear-sec-head">캐릭터</div>
     <div id="slot-bar" style="display:none;"></div>
     <button type="button" class="menu-row" onclick="saveToCloud()"><pf-icon name=save></pf-icon><span>지금 저장</span></button>
-    <button type="button" class="menu-row" id="gear-player-settings" onclick="openPlayerSettings()"><pf-icon name=tool></pf-icon><span>플레이어 설정</span></button>
+    <button type="button" class="menu-row" id="gear-player-settings" onclick="openPlayerSettings()"><pf-icon name=settings></pf-icon><span>플레이어 설정</span></button>
     <button type="button" class="menu-row danger" onclick="closeGearMenu();openResetModal()"><pf-icon name=bin></pf-icon><span>캐릭터 초기화</span></button>
   </div>
   <div class="gear-sec-head">앱</div>
   <button type="button" class="menu-row" id="gear-downloads" onclick="openDownloads()"><pf-icon name=download></pf-icon><span>다운로드</span></button>
   <button type="button" class="menu-row" onclick="openChangelog()"><pf-icon name=scroll></pf-icon><span>업데이트 내역</span><i id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></i></button>
   <button type="button" class="menu-row" id="gear-bug-btn" style="display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon><span>버그 제보</span></button>
-  <div class="menu-ver">Pathforge (dev) <span>v1.09</span></div>
+  <div class="menu-ver">Pathforge (dev) <span>v1.1</span></div>
 </div>
 
 <!-- ═══════════════ 플레이어 설정 (설정 메뉴 → 플레이어 시트) ═══════════════ -->
@@ -2372,43 +2371,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=1.09"></script>
-<script src="cs_calc.js?v=1.09"></script>
+<script src="cs_data.js?v=1.1"></script>
+<script src="cs_calc.js?v=1.1"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=1.09"></script>
-<script src="cs_adventure.js?v=1.09"></script>
-<script src="cs_pf2e_equip.js?v=1.09"></script>
-<script src="cs_pf2e_anc.js?v=1.09"></script>
-<script src="cs_pf2e_bg.js?v=1.09"></script>
-<script src="cs_pf2e_spell.js?v=1.09"></script>
-<script src="cs_pf2e_deity.js?v=1.09"></script>
-<script src="cs_pf2e_action.js?v=1.09"></script>
-<script src="cs_pf2e_feat.js?v=1.09"></script>
-<script src="cs_pf2e_class.js?v=1.09"></script>
-<script src="core/pf_doc.js?v=1.09"></script>
-<script src="core/pf_core.js?v=1.09"></script>
-<script src="core/pf_bridge.js?v=1.09"></script>
-<script src="cs_ui.js?v=1.09"></script>
-<script src="gear-uses.js?v=1.09"></script>
-<script src="cs_modal.js?v=1.09"></script>
-<script src="desktop-gear.js?v=1.09"></script>
-<script src="desktop-spells.js?v=1.09"></script>
-<script src="desktop-sheet.js?v=1.09"></script>
-<script src="desktop-pets.js?v=1.09"></script>
-<script src="cs_feat_effects.js?v=1.09"></script>
-<script src="cs_sync.js?v=1.09"></script>
-<script src="cs_save.js?v=1.09"></script>
-<script src="cs_session.js?v=1.09"></script>
-<script src="cs_dice.js?v=1.09"></script>
-<script src="cs_profinfo.js?v=1.09"></script>
-<script src="cs_export.js?v=1.09"></script>
-<script src="cs_import.js?v=1.09"></script>
+<script src="cs_pf2e.js?v=1.1"></script>
+<script src="cs_adventure.js?v=1.1"></script>
+<script src="cs_pf2e_equip.js?v=1.1"></script>
+<script src="cs_pf2e_anc.js?v=1.1"></script>
+<script src="cs_pf2e_bg.js?v=1.1"></script>
+<script src="cs_pf2e_spell.js?v=1.1"></script>
+<script src="cs_pf2e_deity.js?v=1.1"></script>
+<script src="cs_pf2e_action.js?v=1.1"></script>
+<script src="cs_pf2e_feat.js?v=1.1"></script>
+<script src="cs_pf2e_class.js?v=1.1"></script>
+<script src="core/pf_doc.js?v=1.1"></script>
+<script src="core/pf_core.js?v=1.1"></script>
+<script src="core/pf_bridge.js?v=1.1"></script>
+<script src="cs_ui.js?v=1.1"></script>
+<script src="gear-uses.js?v=1.1"></script>
+<script src="cs_modal.js?v=1.1"></script>
+<script src="desktop-gear.js?v=1.1"></script>
+<script src="desktop-spells.js?v=1.1"></script>
+<script src="desktop-sheet.js?v=1.1"></script>
+<script src="desktop-pets.js?v=1.1"></script>
+<script src="cs_feat_effects.js?v=1.1"></script>
+<script src="cs_sync.js?v=1.1"></script>
+<script src="cs_save.js?v=1.1"></script>
+<script src="cs_session.js?v=1.1"></script>
+<script src="cs_dice.js?v=1.1"></script>
+<script src="cs_profinfo.js?v=1.1"></script>
+<script src="cs_export.js?v=1.1"></script>
+<script src="cs_import.js?v=1.1"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.09"></script>
-<script src="cs_i18n.js?v=1.09"></script>
+<script src="cs_locale.js?v=1.1"></script>
+<script src="cs_i18n.js?v=1.1"></script>
 
 <!-- 3D 물리 주사위. 굴릴 수 없으면 cs_dice가 평면 주사위로 보여 준다 -->
-<script type="module" src="cs_dice3d.js?v=1.09"></script>
+<script type="module" src="cs_dice3d.js?v=1.1"></script>
 
 
 <!-- Firebase Auth + Cloud Save -->
@@ -2737,7 +2736,7 @@ function renderAuthArea() {
   const row = (icon, label, run, cls) => '<button type="button" class="menu-row' + (cls || '') + '" onclick="' + run + '"><pf-icon name=' + icon + '></pf-icon><span>' + label + '</span></button>';
   document.getElementById('auth-area').innerHTML = !currentUser ? row('person', 'Google 로그인', 'googleLogin()')
     : '<div class="menu-account"><b><pf-icon name=person></pf-icon><span>' + PFUI.attr(currentUser.displayName || currentUser.email) + '</span></b><button type="button" onclick="googleLogout()">로그아웃</button></div>'
-      + (_sessionMode && !_isGM ? row('close', '세션 나가기' + (_currentSession && _currentSession.name ? '<small>' + PFUI.attr(_currentSession.name) + '</small>' : ''), 'leaveSession()', ' danger') : '');
+      + (_sessionMode && !_isGM ? '<div class="menu-key"><button type="button" class="pf-button primary" onclick="leaveSession()"><pf-icon name=close></pf-icon> 세션 나가기</button></div>' : '');
   updateGearMenuSections();   // 세션에 들어가거나 나오면 ‘세션 참가’도 함께 바뀐다
 }
 // 머리줄 왼쪽의 뒤로 가기: 시트에서 첫 화면으로. GM 시트 관리에서는 GM 로비로
