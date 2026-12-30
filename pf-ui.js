@@ -124,6 +124,47 @@ window.PFUI = (() => {
     footer.replaceChildren(button('취소',cancel,'pf-button btn btn-cancel'),apply);
     return apply;
   }
+  // 다른 창 위에 겹쳐 뜨는 작은 창. 모양은 _openFormModal(cs_modal.js)과 같다. Esc 순서는 cs_modal.js 가 정한다.
+  // o = {id, cls, title(HTML), html, close, buttons:[[이름, 할 일, 주 버튼인가]]}
+  function overlay(o) {
+    const el = document.createElement('div');
+    el.id = o.id;
+    el.className = 'modal-overlay pf-form ' + (o.cls || '');
+    el.innerHTML = `<div class="modal" role="dialog"><div class="modal-header"><h2>${o.title}</h2></div><div class="modal-body">${o.html}</div><div class="modal-footer"></div></div>`;
+    const x = button('', o.close, 'modal-close');
+    x.append(iconNode('close'));
+    x.setAttribute('aria-label', '닫기');
+    el.querySelector('.modal-header').append(x);
+    el.querySelector('.modal-footer').append(...o.buttons.map(([label, run, main]) => button(label, run, 'pf-button btn ' + (main ? 'btn-confirm' : 'btn-cancel'))));
+    el.onclick = e => { if (e.target === el) o.close(); };
+    document.body.append(el);
+    return el;
+  }
+  // 브라우저의 confirm 대신 쓰는 확인 창. 답을 약속으로 돌려준다: 확인이면 true, 취소, 바깥 누르기, Esc 는 false.
+  // 모든 페이지에서 쓰도록 작은 창 부품(pf-veil, pf-dialog: sheet-components.css)으로 만든다.
+  // o = {title, text(글자 그대로, 줄바꿈은 \n), ok(주 단추 이름), danger(지우는 일), only(단추를 하나만)}
+  function confirmBox(o) {
+    return new Promise(done => {
+      const old = document.getElementById('pf-confirm'); if (old) old._end(false);   // 한 번에 하나만 띄운다
+      const back = document.activeElement, el = document.createElement('div');
+      const end = v => { document.removeEventListener('keydown', key, true); el.remove(); if (back && back.isConnected) back.focus({ preventScroll: true }); done(v); };
+      el._end = end;
+      const key = e => { if (e.key === 'Escape' && !e.isComposing) { e.preventDefault(); e.stopImmediatePropagation(); end(false); } };
+      el.id = 'pf-confirm'; el.className = 'pf-veil';
+      el.innerHTML = '<div class="pf-dialog" role="alertdialog" aria-modal="true" aria-labelledby="pf-confirm-title"><h3 class="pf-band" id="pf-confirm-title"></h3><div class="pf-dialog-body"><p class="pf-ask"></p></div><div class="pf-dialog-foot"></div></div>';
+      el.querySelector('.pf-band').textContent = o.title || '확인';
+      el.querySelector('.pf-ask').textContent = o.text;
+      const no = button('취소', () => end(false), 'pf-button btn-cancel'), yes = button(o.ok || '확인', () => end(true), 'pf-button btn-confirm ' + (o.danger ? 'danger' : 'primary'));
+      el.querySelector('.pf-dialog-foot').append(...(o.only ? [yes] : [no, yes]));
+      el.onclick = e => { if (e.target === el) end(false); };
+      document.addEventListener('keydown', key, true);
+      document.body.append(el);
+      // 지우는 일은 Enter 를 잘못 눌러도 일어나지 않게 취소에 초점을 둔다
+      (o.danger && !o.only ? no : yes).focus({ preventScroll: true });
+    });
+  }
+  // 브라우저의 alert 대신 쓰는 알림 창. 단추는 ‘확인’ 하나다. 뒤 코드를 멈추지 않으므로 알린 다음 바로 돌아가는 자리에만 쓴다.
+  function notice(title, text) { return confirmBox({ title, text, only: true }); }
   // 호출부에서 만든 시트 조각만 받는다. 사용자 입력은 이 함수에 넘기기 전 이스케이프한다.
   function clearButton(action) {
     return action ? `<button type="button" class="spell-del" aria-label="선택 해제" onclick="event.stopPropagation();${action};">${icon('close')}</button>` : '';
@@ -136,12 +177,11 @@ window.PFUI = (() => {
     }
   });
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '', rar = '' }) {
-    const display = String(value || '선택 안 됨').replace(/ (\([A-Za-z](?:[^<>()]|\([^<>()]*\))*\))$/, ' <span class="pf-en">$1</span>');
-    const caption = String(label || '').replace(/ ([A-Z][a-zA-Z ]+)$/, ' <small>$1</small>');
+    const display = String(value || '선택 안 됨').replace(/ \([A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');   // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>
-        <div class="growth-slot-label">${caption}</div>
+        <div class="growth-slot-label">${label || ''}</div>
         <div class="growth-slot-value${rar ? ' ' + rar : ''}">${display}${valueGlyph}</div>${bodyExtra}
       </div>${trailing || (onclick ? icon('next') : '')}
     </div>`;
@@ -155,14 +195,14 @@ window.PFUI = (() => {
     const step = (n, label) => `<button type="button" class="qty-btn" aria-label="수량 ${label}" onclick="event.stopPropagation();${action(n)}">${n > 0 ? '+' : '−'}</button>`;
     return `<span class="equip-qty">${step(-1,'줄이기')}<b>${Number(amount) || 1}</b>${step(1,'늘리기')}</span>`;
   }
-  function counter(num, labelKo, labelEn, onclickStr, filled, sub) {
+  function counter(num, labelKo, onclickStr, filled, sub) {
     const subHtml = sub ? `<span class="growth-gear-sub">${sub}</span>` : '';
     const inner = filled ? icon('check') : num;
     return `<button type="button" class="growth-gear ${filled ? 'filled' : ''}" onclick="${onclickStr}">
       <span class="growth-gear-circle"><span class="growth-gear-num"${filled ? ' aria-label="완료" role="img"' : ''}>${inner}</span></span>
-      <span class="growth-gear-label">${labelKo}<span class="en">${labelEn}</span>${subHtml}</span>
+      <span class="growth-gear-label">${labelKo}${subHtml}</span>
     </button>`;
   }
 
-  return Object.freeze({ icon, iconNode, drawIcon, button, picker, slot, counter, rankScale, quantity, clearButton });
+  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, confirm: confirmBox, notice, slot, counter, rankScale, quantity, clearButton });
 })();

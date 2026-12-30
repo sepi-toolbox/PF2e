@@ -15,7 +15,9 @@
   .pet-attrs {padding-left:14px;border-left:1px solid var(--fine)}
   .pet-attrs span {display:flex;align-items:center;gap:12px}
   .pet-attrs b,.pet-info b,.pet-roll b {color:var(--wine)}
-  .pet-strike .pet-attack {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;padding-top:6px}
+  #pc-pets .pet-strike {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+  .pet-strike .pet-attack {display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap}
+  #app-layout .pet-strike>.sheet-command {min-width:70px;background:var(--leather);color:#ffefca;border-color:#642316}
   .pet-roll,.pet-choice {display:flex;align-items:center;gap:6px;color:inherit;background:none;cursor:pointer;border:0;font:inherit;padding:3px;text-align:left}
   .pet-roll pf-icon {color:var(--wine);width:18px;height:18px}
   .pet-roll:hover,.pet-choice:hover,.pet-choice[aria-pressed=true] {background:var(--bg3);color:var(--wine)}

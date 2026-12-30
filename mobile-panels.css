@@ -4,7 +4,7 @@
 #app-layout #right-tabs .tab {min-width:0;flex:0 0 max(10% - 3px, min(16.6667% - 2.5px,75px));border:1px solid transparent;padding:0 4px;min-height:42px;transition:none;border-radius:4px}
 #app-layout #right-tabs .tab.active {color:#fff6df!important;background:#6b1616!important;box-shadow:none;border-color:#f1d7ab}
 #app-layout #right-tabs .tab:not(.active):hover {background:transparent}
-#app-layout .sheet-command,#panel-spells .spell-bonus-btn,#sheet-effects-dialog .sheet-command {
+#app-layout .sheet-command,#panel-spells .spell-bonus-btn {
   min-height:var(--tap);border:1px solid var(--rule);background:var(--face);font:inherit;color:var(--wine);padding:4px 10px;border-radius:3px
 }
 #app-layout .sheet-command[hidden] {display:none}
@@ -13,7 +13,6 @@
 }
 #app-layout #sidebar .growth-slot:not(.filled):not(.gcf-box) {background:var(--face)}
 #app-layout #sidebar .growth-slot:not(.filled) .growth-slot-value {color:#9a261a}
-#app-layout #sidebar :is(.growth-slot-label small,.pf-en,.gcf-fen),#about-deity .growth-slot-label small {display:none}
 #app-layout #sidebar .growth-slot-icon {border-radius:50%;overflow:hidden}
 #app-layout #sidebar .growth-slot-icon img {object-fit:cover}
 #app-layout #sidebar .growth-slot.gcf-box {margin-bottom:5px}
@@ -27,14 +26,14 @@
 #feat-pending {order:-1;text-align:center;color:var(--wine);font-size:13px;line-height:1.6}
 #feat-pending:empty {display:none}
 #app-layout #sheet-identity {grid-template-columns:minmax(0,1fr) 27%;gap:6px 8px}
-#sheet-identity .sheet-fields>div:has(#f-level) {min-height:57px;justify-content:center}
-#sheet-identity .sheet-fields label[for=f-level],#sheet-identity .sheet-fields #f-level {font-size:25px!important}
+#sheet-identity .sheet-fields #f-level {font-size:19px!important}
 #sheet-identity #f-xp {min-width:85px}
-#sheet-identity #f-level {flex:0 0 90px;text-align:center!important}
-#sheet-identity .attr-grid {width:min(100%,310px);margin:auto}
-#sheet-identity .attr-box {justify-content:center;background:none;border:0}
-#sheet-identity .attr-name {min-width:49px;padding:4px;font-size:13px}
-#sheet-identity .attr-score {min-width:36px;font-size:16px}
+#app-layout #sheet-identity .attr-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:6px;padding:0}
+#app-layout #sheet-identity .attr-box {display:block;padding:4px 0;border:0;border-radius:0;border-left:1px solid var(--fine);background:none;text-align:center}
+#app-layout #sheet-identity .attr-box:first-child {border-left:0}
+#app-layout #sheet-identity .attr-name {min-width:0;padding:0;background:none;color:var(--text2);font-size:13px}
+#app-layout #sheet-identity .attr-score {min-width:0;font-size:20px}
+#app-layout #sheet-identity .attr-mod {font-size:11px;white-space:nowrap}
 #sheet-identity .sheet-movement {flex-direction:row-reverse;justify-content:space-between;gap:8px!important;align-items:center;flex-wrap:wrap}
 #app-layout #profile-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
 #app-layout #profile-grid :is(.box,.profile-field) {margin:0;padding:6px 10px;min-width:0}
@@ -46,28 +45,26 @@
 #app-layout #about-deity .growth-slot {border:0;background:none;min-height:54px;padding:4px;box-shadow:none}
 #about-deity .growth-slot-icon {display:none}
 #profile-notes .box-title {display:none}
-#profile-notes .sheet-command {width:100%;margin-bottom:6px}
 #profile-notes textarea {font-size:16px!important}
 /* 방어 · 공격 · 기술 */
-#sheet-vitals #shield-info-row,#panel-defense .weapon-top,#panel-actions .action-query {display:none!important}
+#sheet-vitals #shield-info-row,#panel-defense .weapon-top {display:none!important}
 #app-layout #right-content .pbr:not(#initiative-roll) {min-height:45px;gap:5px;border-bottom:1px solid var(--fine)}
 #app-layout .pbr :is(.stat-label,.skill-name,.skill-total,.stat-val) {font-size:14px;font-weight:600}
 #app-layout .pbr :is(.skill-total,.stat-val) {font-variant-numeric:tabular-nums}
 #app-layout .pbr .sb-teml {gap:0}
-#app-layout .pbr .sb-teml .teml-c {border-radius:50%;height:19px;width:19px}
+#app-layout .pbr .sb-teml .teml-c {height:19px;width:18px}
 #app-layout .pbr .quick-check {width:34px;min-height:41px}
 #app-layout #sheet-skills .skill-row:nth-child(even) {background:none}
 #panel-skills.active {display:flex;flex-direction:column}
 #mobile-senses {order:1;margin-top:8px}
-#lore-section button,#sheet-vitals #shield-raise-btn {min-height:36px}
+#lore-section button {min-height:36px}
+/* 방패 들기: 보이는 크기는 작게, 누르는 자리는 가상 요소로 넓힌다 */
+#sheet-vitals #shield-raise-btn {position:relative;min-height:28px;white-space:nowrap}
+#sheet-vitals #shield-raise-btn::after {content:'';position:absolute;inset:-7px -6px}
+#sheet-vitals #shield-raise-btn pf-icon {display:none}
 #app-layout #sheet-vitals .box-title {margin-top:6px;gap:5px}
 #app-layout #sheet-vitals .box-title button {min-height:40px}
 #app-layout #sheet-vitals .box-title button pf-icon {display:none}
-#sheet-effects-dialog {margin:auto;inset:0;width:calc(100vw - 16px);padding:0;border:1px solid var(--rule);max-height:88dvh;background:var(--vellum);color:var(--text)}
-#sheet-effects-dialog::backdrop {background:#27160880}
-#sheet-effects-dialog header {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;color:var(--vellum);background:var(--wine)}
-#sheet-effects-dialog h2 {margin:0;font-size:16px}
-#sheet-effects-body {padding:10px}
 #app-layout #panel-weapons .weapon-card:not(.weapon-nat) {position:relative}
 #app-layout #panel-weapons .weapon-card:not(.weapon-nat) .weapon-card-name {padding-right:78px;min-height:44px;flex-wrap:wrap;overflow-wrap:anywhere}
 #app-layout #panel-weapons .weapon-card-foot {display:flex;gap:4px;flex-wrap:nowrap}
@@ -76,7 +73,6 @@
 #app-layout #panel-weapons .weapon-card-foot .weapon-reorder:nth-last-child(2) {right:39px}
 #app-layout .weapon-card-header .weapon-btn {flex:1;padding:4px 1px;min-width:0;min-height:39px;white-space:nowrap;font-size:13px}
 #app-layout .weapon-card-header .weapon-btn.danger {flex:0 0 34px}
-#app-layout .weapon-card-header .wb-roll pf-icon {display:none}
 @media(max-width:355px) {
   #app-layout #right-content .pbr:not(#initiative-roll) {gap:3px}
   #app-layout .pbr :is(.stat-label,.skill-name,.skill-total,.stat-val) {font-size:13px}
@@ -91,7 +87,7 @@
 /* 주문은 집중, 클래스, 추가 시전, 선천적 주문, 의식 순서로 이어진다. */
 #app-layout #panel-spells.active {display:flex;flex-direction:column}
 #panel-spells .spell-subtabs,#panel-spells :is(.ps-columns,.ps-duration,.ps-range,.ps-save,.ps-target,.ps-blank) {display:none!important}
-#panel-spells #restore-slots {order:-2;margin:0}
+#app-layout #panel-spells #restore-slots {order:-2;align-self:flex-end;width:auto;min-height:36px;margin:0 0 6px;padding:6px 14px}
 #spell-content-focus {order:-1}
 #panel-spells .ps-extra {order:1}
 #spell-content-innate {order:2}
@@ -120,7 +116,7 @@
 #panel-spells .ps-pip svg {width:21px;height:24px}
 #app-layout #panel-spells .ritual-top {flex-direction:row;gap:6px;justify-content:flex-end}
 #app-layout #panel-spells .ritual-top .add-btn {min-height:40px;font-size:14px!important}
-#modal-overlay.pc-spell-picker .modal {width:97vw;max-height:94dvh;height:94dvh}
+#modal-overlay:not(.pf-form) .modal {width:97vw;max-height:94dvh;height:94dvh}
 #modal-overlay.pc-spell-picker .modal-list {min-width:0;width:100%}
 #modal-overlay.pc-spell-picker :is(.ps-filter,.ps-book) {min-height:40px;min-width:30px}
 #modal-overlay.pc-spell-picker .ps-option {min-height:46px;display:flex;gap:7px}
@@ -128,9 +124,8 @@
 #modal-overlay.pc-spell-picker .ps-level {margin-left:auto;white-space:nowrap}
 .ps-preview {background:var(--face);line-height:1.6;padding:8px 10px;border:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
 .ps-preview .modal-detail-title {display:none}
-.ps-preview .modal-detail-en {font-size:13px;color:var(--text2)}
-#modal-overlay.pc-spell-picker .modal-footer {padding-bottom:var(--picker-bottom)}
-#modal-overlay.pc-spell-picker .modal-footer .btn {margin:0}
+#modal-overlay:not(.pf-form) .modal-footer {padding:10px 12px var(--picker-bottom)}
+#modal-overlay .modal-footer .btn {margin:0}
 #modal-overlay .modal-footer {flex-shrink:0}
 #modal-overlay .modal-list-header {max-height:30dvh;overflow:auto}
 /* 동료 */
@@ -156,7 +151,6 @@
 #panel-feats .feat-entry:not(.expanded) :is(.feat-original,.feat-src,.feat-traits-row),
 #panel-feats .feat-card-header:after {display:none!important}
 #app-layout #panel-feats .box-title {display:block;font-size:13px;font-weight:500;margin:4px 0;border:0}
-#app-layout #panel-feats .feat-print {order:2;align-self:flex-end;min-width:62px;font-size:13px}
 #app-layout #right-content #panel-feats .feat-column .feat-entry,#actions-content .pc-action {
   background:var(--face)!important;padding:0;border:1px solid var(--rule)!important;border-top:4px solid #875648!important;border-radius:4px!important;margin:0 0 6px;box-shadow:none
 }
@@ -169,9 +163,13 @@
 #panel-feats .feat-detail,.pc-action .action-description {font-size:14px;overflow-wrap:anywhere;line-height:1.65}
 #panel-feats .feat-detail img,.action-description img {max-width:100%}
 #action-tools .sheet-band {margin:0}
-#action-tools .action-checks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px 4%;border-bottom:1px solid var(--rule)}
-#action-tools .action-checks label {display:flex;align-items:center;gap:6px;min-height:38px;padding-left:8%;font-size:14px}
-.action-checks input {width:17px;height:17px;margin:0;accent-color:var(--wine)}
+#action-tools .action-checks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-top:5px}
+#action-tools .action-checks label {min-height:40px;padding:0}
+/* 행동 검색: 폰에서는 검색 칸 아래에 범위 칩 셋을 한 줄로 */
+#action-tools .action-query {display:grid;gap:5px;margin:6px 0 0}
+#action-tools .action-query>input {box-sizing:border-box;width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--vellum);color:var(--text);font-size:16px}
+#action-tools .action-scope {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app-layout #action-scope .chip-sel {min-height:40px;padding:0}
 #action-tools .action-commands {text-align:right;margin-bottom:8px}
 #action-tools #reset-actions {padding:3px 9px;margin-top:4px;font-size:13px}
 .pc-action summary {font-size:14px;font-weight:600;cursor:pointer}
@@ -180,7 +178,7 @@
 .action-description {padding:0 10px 8px}
 .action-english {display:block;color:var(--text2);font-size:12px}
 .action-description .cfb-desc {font-size:14px;padding:6px 0}
-.action-checks .action-glyph,.pc-action .action-icon {font-size:17px;color:var(--wine)}
+.pc-action .action-icon {font-size:17px;color:var(--wine)}
 /* 공통 조작 영역 */
 #app-layout #sidebar .growth-core-section {border:none;box-shadow:none;background:none}
 #sheet-identity .sheet-movement>div:first-child {text-align:right}
@@ -193,11 +191,10 @@
 #app-layout #panel-spells #spell-content-focus {display:flex;flex-direction:column}
 #app-layout #panel-spells .spell-slot-row .spell-slot-name {white-space:normal;overflow-wrap:anywhere}
 #app-layout #panel-spells .spell-header-bar .spell-teml {display:flex;gap:1px}
-#app-layout #panel-spells .spell-teml .teml {border-radius:50%;font-size:12px}
+#app-layout #panel-spells .spell-teml .teml {font-size:12px}
 #app-layout #panel-spells .ps-line .ps-sig[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--wine)}
 #app-layout #right-tabs .tab pf-icon {display:none}
 #app-layout #profile-grid #about-deity .growth-slot {width:100%;margin:0}
 #app-layout #panel-defense #shield-card .weapon-card-header .weapon-btn.danger {flex:1}
 #app-layout #panel-weapons .weapon-card-foot .weapon-reorder:disabled {opacity:.48}
 #app-layout #panel-equip .currency-chip {background-image:radial-gradient(ellipse at 33% 18%,#ffffff94,transparent 65%)}
-#app-layout #panel-equip #mobile-gear-print {border-radius:50%}

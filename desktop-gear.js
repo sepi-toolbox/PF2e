@@ -70,12 +70,12 @@ const DesktopGear = (() => {
     modalType = 'condition-pick';
     overlay.classList.add('pc-conditions');
     overlay.classList.remove('hidden');
-    el('modal-title').textContent = '상태이상 적용';
+    el('modal-title').textContent = '상태이상 추가';
     search.style.display = '';
     search.value = '';
     el('modal-filterbar').replaceChildren();
     PickerTools.open('condition',render);
-    const apply = button('적용', () => {
+    const apply = button('추가', () => {
       if (!condition || condition.auto) return;
       const c = condition;
       closeModal();
@@ -83,7 +83,8 @@ const DesktopGear = (() => {
       else if (!state.conditions[c.name]) toggleCardCondition(c.name);
     });
     apply.id = 'pc-apply';
-    footer.replaceChildren(apply, button('취소',closeModal));
+    apply.classList.add('btn-confirm');
+    footer.replaceChildren(button('취소',closeModal,'btn btn-cancel'), apply);
     render();
     if (id) {
       const selected = Array.from(options.children).find(row=>row.dataset.condition === id);
@@ -102,7 +103,7 @@ const DesktopGear = (() => {
         if (!select(row,c.en)) return;
         condition = c;
         const heading = document.createElement('h3');
-        heading.textContent = c.name + ' ' + c.en;
+        heading.textContent = c.name;
         const desc = document.createElement('p');
         desc.textContent = c.desc;
         detail.replaceChildren(heading,desc);
@@ -129,9 +130,6 @@ const DesktopGear = (() => {
         }
         expand(row);
       }, 'opt-row');
-      const en = document.createElement('small');
-      en.textContent = c.en;
-      row.append(en);
       if (value) {
         row.append(PFUI.iconNode('check'), c.valued ? ' ' + value : '');
         row.setAttribute('aria-description', '적용 중');
@@ -269,7 +267,8 @@ const DesktopGear = (() => {
         PickerTools.reset();
         choose('all');
       },'btn gear-search-reset');
-      options.append('현재 필터에 맞는 항목이 없습니다.',reset);
+      const note = document.createElement('div'); note.className = 'picker-empty'; note.append('조건에 맞는 항목이 없습니다.', reset);
+      options.append(note);
     }
   }
   function render() {
@@ -278,7 +277,7 @@ const DesktopGear = (() => {
     const q = search.value.trim().toLowerCase();
     if (overlay.classList.contains('pc-conditions')) renderConditions(q);
     else renderGear(q);
-    if (!options.hasChildNodes()) options.textContent = '조건에 맞는 항목이 없습니다.';
+    if (!options.hasChildNodes()) options.innerHTML = '<div class="picker-empty">조건에 맞는 항목이 없습니다.</div>';
   }
   function choose(group) {
     category = group;
@@ -329,19 +328,17 @@ const DesktopGear = (() => {
     if (!combatType) tabs.append(button('사용자 지정',custom,'equip-tab'));
     el('equip-subtabs').style.display='';
     const coins=el('modal-currency');
-    footer.replaceChildren(button('취소',closeModal));
+    footer.replaceChildren(button(mobile() ? '취소' : '닫기',closeModal,'btn btn-cancel'));
     if (runeFor) {
       modalType = 'rune-pick';
-      const title = el('modal-title').textContent = runeFor.title;
+      el('modal-title').textContent = runeFor.title;
       tabs.replaceChildren();
       if (runeFor.own) footer.prepend(button('해제',()=>engrave(true),'btn ps-clear'));
-      if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn gear-action'));
-      else footer.append(footTitle(title));
+      if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn btn-confirm gear-action'));
     } else if (mobile()) {
-      footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
+      footer.append(coins,button('획득',equipBrowseGive,'btn btn-confirm gear-action'),button('구매',equipBrowseBuy,'btn btn-confirm gear-action'));
     } else {
-      footer.append(button('사용자 지정',custom),coins);
-      if (combatType) footer.append(footTitle(el('modal-title').textContent));
+      footer.prepend(coins);
     }
     if (!runeFor) for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
       const value = el('mc-'+unit);
@@ -373,22 +370,14 @@ const DesktopGear = (() => {
     row?.click();
     row?.scrollIntoView({block:'nearest'});
   }
-  function footTitle(text) {   // PC 창에는 제목 줄이 없어 아래쪽에 적는다
-    const title = document.createElement('b');
-    title.className = 'gear-recipe-title';
-    title.textContent = text;
-    return title;
-  }
   // 제조법 추가: 장비 추가와 같은 창. 받거나 사는 대신 제조법으로 기록한다.
   function recipes() {
     recipe = true;
     modalType = 'formula-pick';
     for (const b of el('gear-cat-tabs').querySelectorAll('button:not([data-cat])')) b.remove();
-    footer.replaceChildren(button('취소',closeModal));
-    if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn gear-action'));
-    else {
-      footer.append(footTitle('제조법 추가'));
-    }
+    el('modal-title').textContent = '제조법 추가';
+    footer.replaceChildren(button(mobile() ? '취소' : '닫기',closeModal,'btn btn-cancel'));
+    if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn btn-confirm gear-action'));
     render();
   }
   // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.
@@ -413,7 +402,7 @@ const DesktopGear = (() => {
   }
   function receiveKit(entry) {
     if (!overlay.classList.contains('pc-gear-picker') || entry._ptype !== 'kit') return false;
-    if (isOverloaded()) { alert('소지 한계를 초과해 배낭을 받을 수 없습니다.'); return true; }
+    if (isOverloaded()) { PFUI.notice('소지 한계', '소지 한계를 넘어 배낭을 받을 수 없습니다.'); return true; }
     const pack = kitContents(entry);
     if (!pack) return false;
     (state.containers ||= []).push(pack.bag);
@@ -424,40 +413,13 @@ const DesktopGear = (() => {
     closeModal();
     return true;
   }
-  function print() {
-    el('gear-print')?.remove();
-    const paper = document.createElement('article');
-    paper.id = 'gear-print';
-    const line = (tag,content) => {
-      const node = document.createElement(tag);
-      node.textContent = content;
-      paper.append(node);
-    };
-    line('h1', (el('f-name').value || '캐릭터')+': 장비');
-    line('p', Array.from(document.querySelectorAll('.currency-chip'),c=>c.title+' '+c.querySelector('input').value).join(', '));
-    line('p','총 부피 '+el('bulk-total').textContent+'   /   과적 기준 '+el('bulk-max').textContent+'   /   한계 '+el('bulk-limit').textContent);
-    const items = (name, list) => {
-      line('h2',name);
-      for (const it of list) line('div',it.name+' × '+(it.qty || 1)+'     부피 '+(it.bulk || '—'));
-    };
-    items('기본 소지품',state.equip.filter(e=>!['weapon-shield','armor'].includes(_getInvCat(e)) && !(e._isRune && e._attachedTo != null)));
-    for (const c of state.containers || []) items(c.name,c.items);
-    if (state.formulas?.length) {
-      line('h2','제조법');
-      for (const f of state.formulas) line('div',f.name+', '+(_formulaItem(f.name)?.level ?? f.level)+'레벨');
-    }
-    document.body.append(paper);
-    window.addEventListener('afterprint',()=>paper.remove(),{once:true});
-    window.print();
-  }
   el('active-conditions-list').addEventListener('click',event=>{
     const label = event.target.closest('.cond-current');
     if (label) conditions(label.dataset.condition);
   });
   window.matchMedia('(max-width:900px)').addEventListener('change',()=>{
-    if (el('mobile-container')?.open) el('mobile-container').close();
     if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
         (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
   });
-  return {open, pickRune, engrave, runeLabel, recipes, conditions, render, print, receiveKit};
+  return {open, pickRune, engrave, runeLabel, recipes, conditions, render, receiveKit};
 })();

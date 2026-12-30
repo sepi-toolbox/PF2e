@@ -52,11 +52,8 @@
 #modal-overlay .ps-option {grid-template-columns:auto 1fr 65px 46px}
 .pc-gear-picker .modal-footer .gear-action:nth-child(2):nth-last-child(1) {grid-column:2/-1}
 @media (max-width:900px) {#modal-overlay.pc-spell-picker .ps-option .item-icon {order:-2;margin-right:0}}
-.ps-printout .item-icon {display:none}
 #modal-overlay.pc-gear-picker .opt-row .item-icon {margin:0}
 #modal-overlay.pc-gear-picker .opt-row-name {flex:1;min-width:0;overflow-wrap:anywhere}
-.gear-recipe-title {margin-left:auto;color:var(--accent);font-size:14px}
-.ps-clear~.gear-recipe-title {margin-left:8px}
 /* 마스터에게만 보이는 메모(cs_adventure.js). FVTT 의 GM 메모와 같은 모양 */
 .gm-note {margin:18px 0 4px;padding:12px 14px;background:#e8e8ef;border:1px dotted rgba(75,74,68,.6);border-radius:2px;color:var(--text);font-size:13px;line-height:1.7}
 .gm-note-tags {margin-bottom:6px}

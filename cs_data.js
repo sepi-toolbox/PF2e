@@ -31,7 +31,6 @@ const VISION_DEFS = [
   { "id": "greater-darkvision",  "name_ko": "상급 암시야", "name_en": "Greater Darkvision",  "rank": 3, "desc": "암시야와 같지만, 마법으로 만들어진 어둠조차 꿰뚫어 볼 수 있습니다. 마법적 어둠 속에서도 대상이 가려지지 않습니다." }
 ];
 const VISION_KO = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.name_ko]));
-const VISION_EN = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.name_en]));
 const VISION_RANK = Object.fromEntries(VISION_DEFS.map(v => [v.id, v.rank]));
 
 // ═══════════════════════════════════════════════

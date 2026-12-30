@@ -51,11 +51,10 @@
   var CSS = ''
     + '#changelog-modal{position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;}'
     + '#changelog-modal.open{display:flex;}'
-    + '#changelog-modal .cl-panel{background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);width:420px;max-width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;}'
-    + '.cl-header{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border);}'
-    + '.cl-title{font-weight:800;font-size:15px;color:var(--accent);}'
-    + '.cl-close{background:transparent;border:none;color:var(--text2);font-size:18px;cursor:pointer;line-height:1;padding:2px 4px;}'
-    + '.cl-close:hover{color:var(--accent);}'
+    + '#changelog-modal .cl-panel{background:var(--face);border:1px solid var(--rule);border-radius:3px;box-shadow:0 9px 34px #23150666;width:420px;max-width:100%;max-height:85vh;display:flex;flex-direction:column;overflow:hidden;}'
+    + '.cl-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55;}'
+    + '.cl-title{font:600 16px/1.3 var(--title-face);}'
+    + '.cl-close{display:grid;place-items:center;min-width:32px;min-height:32px;background:none;border:0;color:inherit;font-size:18px;cursor:pointer;padding:0;}'
     + '.cl-content{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain;}'
     + '.cl-info{text-align:center;font-size:12px;color:var(--text2);line-height:1.8;padding-bottom:12px;margin-bottom:10px;border-bottom:1px dashed var(--border);}'
     + '.cl-info-row a{color:var(--text2);text-decoration:underline;}'
@@ -71,11 +70,10 @@
     + '.cl-items li{margin:1px 0;}'
     + '#bugreport-modal{position:fixed;inset:0;z-index:100002;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;}'
     + '#bugreport-modal.open{display:flex;}'
-    + '#bugreport-modal .br-panel{background:var(--bg2);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);width:440px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;}'
-    + '.br-header{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--border);}'
-    + '.br-title{font-weight:800;font-size:15px;color:var(--accent);}'
-    + '.br-close{background:transparent;border:none;color:var(--text2);font-size:18px;cursor:pointer;line-height:1;padding:2px 4px;}'
-    + '.br-close:hover{color:var(--accent);}'
+    + '#bugreport-modal .br-panel{background:var(--face);border:1px solid var(--rule);border-radius:3px;box-shadow:0 9px 34px #23150666;width:440px;max-width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden;}'
+    + '.br-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55;}'
+    + '.br-title{font:600 16px/1.3 var(--title-face);}'
+    + '.br-close{display:grid;place-items:center;min-width:32px;min-height:32px;background:none;border:0;color:inherit;font-size:18px;cursor:pointer;padding:0;}'
     + '.br-content{padding:14px 16px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;overscroll-behavior:contain;}'
     + '.br-intro{font-size:12px;color:var(--text);line-height:1.7;background:var(--bg3);border:1px solid var(--border2);border-left:3px solid var(--accent);border-radius:6px;padding:10px 12px;margin-bottom:14px;}'
     + '.br-label{display:block;font-size:11px;font-weight:700;color:var(--accent);margin:10px 0 4px;}'
@@ -83,13 +81,12 @@
     + '.br-input,.br-textarea{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;font-family:inherit;}'
     + '.br-input:focus,.br-textarea:focus{outline:none;border-color:var(--accent);}'
     + '.br-textarea{resize:vertical;line-height:1.6;}'
-    + '.br-file{width:100%;font-size:12px;color:var(--text2);margin-top:2px;}'
+    // 파일 칸은 브라우저마다 모양과 글이 달라, 감추고 우리 단추(label)로 누르게 한다
+    + '.br-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}'
+    + '.br-file:focus-visible+.br-pick{outline:2px solid var(--accent);outline-offset:2px;}'
     + '.br-preview{margin-top:8px;}'
     + '.br-preview img{max-width:100%;max-height:180px;border:1px solid var(--border);border-radius:6px;display:block;}'
     + '.br-preview .br-imgmeta{font-size:10px;color:var(--text2);margin-top:3px;}'
-    + '.br-submit{width:100%;justify-content:center;margin-top:14px;background:var(--accent);color:#fff;border:none;font-weight:700;padding:10px;border-radius:6px;cursor:pointer;font-size:13px;}'
-    + '.br-submit:hover{filter:brightness(1.08);}'
-    + '.br-submit:disabled{opacity:.5;cursor:default;}'
     + '.br-status{font-size:12px;text-align:center;margin-top:10px;min-height:16px;line-height:1.5;}'
     + '.br-status.ok{color:#2e9e5b;}'
     + '.br-status.err{color:#d05050;}';
@@ -97,27 +94,28 @@
   var MODALS = ''
     + '<div id="changelog-modal" onclick="if(event.target===this)closeChangelog()">'
     +   '<div class="cl-panel">'
-    +     '<div class="cl-header"><span class="cl-title"><pf-icon name=scroll></pf-icon> 업데이트 &amp; 공지</span>'
-    +       '<button class="cl-close" onclick="closeChangelog()" aria-label="닫기">×</button></div>'
+    +     '<div class="cl-header"><span class="cl-title"><pf-icon name=scroll></pf-icon> 업데이트 내역</span>'
+    +       '<button class="cl-close" onclick="closeChangelog()" aria-label="닫기"><pf-icon name=close></pf-icon></button></div>'
     +     '<div id="changelog-body" class="cl-content"></div>'
     +   '</div>'
     + '</div>'
     + '<div id="bugreport-modal" onclick="if(event.target===this)closeBugReport()">'
     +   '<div class="br-panel">'
     +     '<div class="br-header"><span class="br-title"><pf-icon name=bug></pf-icon> 버그 제보</span>'
-    +       '<button class="br-close" onclick="closeBugReport()" aria-label="닫기">×</button></div>'
+    +       '<button class="br-close" onclick="closeBugReport()" aria-label="닫기"><pf-icon name=close></pf-icon></button></div>'
     +     '<div class="br-content">'
     +       '<div class="br-intro">각종 기능은 1인 개발이라 플레이테스트가 충분히 이루어지지 않은 상태라 많은 제보 부탁드립니다. 항상 감사합니다 :)</div>'
     +       '<label class="br-label" for="br-name">제보자 이름</label>'
     +       '<input id="br-name" class="br-input" type="text" maxlength="40" placeholder="닉네임 또는 이름">'
     +       '<label class="br-label" for="br-body">내용</label>'
     +       '<textarea id="br-body" class="br-textarea" rows="6" maxlength="3000" placeholder="어떤 화면에서, 무엇을 하다가, 어떤 문제가 생겼는지 적어주세요. (재현 방법이 있으면 큰 도움이 됩니다)"></textarea>'
-    +       '<label class="br-label" for="br-image">첨부 이미지 <span class="br-opt">(선택)</span></label>'
+    +       '<div class="br-label">첨부 그림 <span class="br-opt">(선택)</span></div>'
     +       '<input id="br-image" class="br-file" type="file" accept="image/*" onchange="_onBugImage(event)">'
+    +       '<label class="pf-button br-pick" for="br-image">그림 고르기</label>'
     +       '<div id="br-image-preview" class="br-preview"></div>'
-    +       '<button id="br-submit" class="btn br-submit" onclick="submitBugReport()">제보 보내기</button>'
     +       '<div id="br-status" class="br-status"></div>'
     +     '</div>'
+    +     '<div class="pf-dialog-foot"><button class="pf-button" onclick="closeBugReport()">취소</button><button id="br-submit" class="pf-button primary" onclick="submitBugReport()">제보 보내기</button></div>'
     +   '</div>'
     + '</div>';
 
@@ -153,7 +151,7 @@
       + '<div class="cl-info-row">초기 작업에 Rutz님의 번역을 참고했습니다.</div>'
       + '<div class="cl-info-row">현재 버전: v' + _latest() + '</div>'
       + '<div class="cl-info-thanks">사용해주셔서 감사합니다.</div>'
-      + '</div><div class="cl-log-head">업데이트 로그</div><div class="cl-log">';
+      + '</div><div class="cl-log-head">버전별 내역</div><div class="cl-log">';
     var maj = _major();
     _log().filter(function (e) { return String(e.v).split('.')[0] === maj; }).forEach(function (e) {
       html += '<div class="cl-entry"><div class="cl-entry-head"><span class="cl-ver">v' + e.v + '</span><span class="cl-date">' + esc(e.date || '') + '</span></div>'
@@ -179,7 +177,7 @@
   function openBugReport() {
     if (typeof G.closeGearMenu === 'function') G.closeGearMenu();
     var cu = _cu();
-    if (!cu) { alert('버그 제보는 로그인 후 이용할 수 있습니다.'); return; }
+    if (!cu) { G.PFUI.notice('버그 제보', '버그 제보는 로그인 후 이용할 수 있습니다.'); return; }
     var ov = document.getElementById('bugreport-modal'); if (!ov) return;
     _bugImageData = null;
     var nameEl = document.getElementById('br-name');
@@ -198,14 +196,14 @@
     var file = event.target.files && event.target.files[0];
     var prev = document.getElementById('br-image-preview');
     if (!file) { _bugImageData = null; if (prev) prev.innerHTML = ''; return; }
-    if (prev) prev.innerHTML = '<span style="font-size:11px;color:var(--text2);">이미지 처리 중…</span>';
+    if (prev) prev.innerHTML = '<span style="font-size:11px;color:var(--text2);">그림을 줄이는 중…</span>';
     G.PFImage.attachment(file).then(function (res) {
       _bugImageData = res.dataUrl;
       var kb = Math.round((_bugImageData.length * 0.75) / 1024);
-      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부됨, 약 ' + kb + 'KB (자동 압축)</div>';
+      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부했습니다. 약 ' + kb + 'KB로 줄였습니다.</div>';
     }).catch(function (err) {
       console.error('[bug-image]', err); _bugImageData = null;
-      if (prev) prev.innerHTML = '<span style="font-size:11px;color:#d05050;">이미지 처리 실패</span>';
+      if (prev) prev.innerHTML = '<span style="font-size:11px;color:#d05050;">그림을 읽지 못했습니다</span>';
     });
   }
   function submitBugReport() {
@@ -249,7 +247,7 @@
       _deferredInstall.prompt();
       _deferredInstall.userChoice.finally(function () { _deferredInstall = null; });
     } else {
-      alert('이미 설치되었거나 이 브라우저는 자동 설치를 지원하지 않습니다.\n\n• iPhone(Safari): 공유 → "홈 화면에 추가"\n• Android/데스크톱(Chrome): 주소창 메뉴 → "앱 설치"');
+      G.PFUI.notice('웹앱 설치', '이미 설치되었거나 이 브라우저는 자동 설치를 지원하지 않습니다.\n\n아이폰 사파리: 공유 단추에서 ‘홈 화면에 추가’\n안드로이드와 PC 크롬: 주소창 메뉴에서 ‘앱 설치’');
     }
   }
 

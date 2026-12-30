@@ -360,8 +360,8 @@ function openCharacterDoc(uid, slotId, o) {
     closing = CharSync.close({ flush: true, strict: true }).then(function (ok) {
       clearTimeout(slow); _syncBlock(null);
       if (ok) return true;
-      if (!confirm('바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 넘어갈까요? (취소하면 지금 캐릭터에 머뭅니다)')) return false;
-      return CharSync.close().then(function () { return true; });
+      return PFUI.confirm({ title: '저장 실패', text: '바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 넘어갈까요? 취소하면 지금 캐릭터에 머뭅니다.', ok: '넘어가기', danger: true })
+        .then(function (go) { return go ? CharSync.close().then(function () { return true; }) : false; });
     });
   }
   return closing.then(function (ok) {
@@ -1042,7 +1042,6 @@ function switchTab(id) {
   });
   function arrange(first) {
     const mobile = sheetNarrow.matches;
-    layout.querySelector('[data-tab="weapons"] span').textContent = mobile ? '공격' : '무기';
     for (const { node, origin } of parts) {
       const target = mobile ? node.dataset.mobile : node.dataset.desktop;
       if (target) document.getElementById(target).append(node);
@@ -1063,7 +1062,8 @@ function switchTab(id) {
   toggle.addEventListener('click', () => {
     const hidden = layout.classList.toggle('plan-hidden');
     toggle.setAttribute('aria-expanded', String(!hidden));
-    toggle.textContent = hidden ? '빌드 열기' : '빌드 접기';
+    toggle.title = hidden ? '빌드 열기' : '빌드 접기';
+    toggle.setAttribute('aria-label', toggle.title);
   });
   sheetNarrow.addEventListener('change', () => arrange(false));
   arrange(true);

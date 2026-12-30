@@ -172,60 +172,31 @@ const DiceRoller = (() => {
     // opts: {category, label, onConfirm: (extraMod, picks, custom) => void}
     const pool = state._fb?.bonuses || [];
     const matched = pool.filter(b => b.category === opts.category);
-    const TYPE_LABEL = {circumstance:'상황 보너스 (Circumstance)', status:'상태 보너스 (Status)', item:'아이템 보너스 (Item)', '':'기타'};
+    const TYPE_LABEL = {circumstance:'상황 보너스', status:'상태 보너스', item:'아이템 보너스', '':'기타'};
     const TYPES = ['circumstance', 'status', 'item', ''];
     const grouped = {};
     for (const t of TYPES) grouped[t] = matched.filter(b => (b.bonus_type || '') === t);
 
-    const overlay = document.createElement('div');
-    overlay.className = 'bonus-roll-overlay';
-    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:10001;display:flex;align-items:center;justify-content:center';
-
     let bodyHtml = '';
     for (const t of TYPES) {
       const group = grouped[t];
-      if (!group.length && t === '') continue;  // untyped 빈 그룹은 표시 안 함 (circumstance/status/item은 빈 상태도 표시)
-      bodyHtml += `<div style="margin-bottom:10px"><div style="color:var(--gold);font-size:11px;margin-bottom:4px;font-weight:600">${TYPE_LABEL[t] || t}</div>`;
-      bodyHtml += `<label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer"><input type="radio" name="brm-${t}" value="" checked> <span style="color:#888;font-size:12px">미선택</span></label>`;
+      if (!group.length) continue;   // 고를 보너스가 없는 묶음은 내놓지 않는다(‘없음’ 하나만 있는 칸이 셋씩 생긴다)
+      bodyHtml += `<h3 class="form-head">${TYPE_LABEL[t]}</h3><div class="form-checks">`;
+      bodyHtml += `<label><input type="radio" name="brm-${t}" value="" checked> 없음</label>`;
       group.forEach((b, i) => {
-        const cond = b.condition ? ` <span style="color:#888;font-size:11px">(조건: ${b.condition})</span>` : '';
+        const cond = b.condition ? ` <small>(조건: ${b.condition})</small>` : '';
         const sign = (typeof b.value === 'number' && b.value < 0) ? '' : '+';
-        bodyHtml += `<label style="display:flex;align-items:center;gap:6px;padding:3px 0;cursor:pointer"><input type="radio" name="brm-${t}" value="${i}"> <span style="font-size:12px"><strong>${sign}${b.value}</strong> <em style="color:#bbb">${b.source||''}</em>${cond}</span></label>`;
+        bodyHtml += `<label><input type="radio" name="brm-${t}" value="${i}"> <span><strong>${sign}${b.value}</strong> ${b.source||''}${cond}</span></label>`;
       });
-      if (!group.length) bodyHtml += `<div style="color:#666;font-size:11px;padding:2px 0 2px 22px">(없음)</div>`;
       bodyHtml += `</div>`;
     }
 
-    const card = document.createElement('div');
-    card.style.cssText = 'background:var(--bg2);border:1px solid var(--gold);border-radius:8px;width:90vw;max-width:420px;max-height:85vh;display:flex;flex-direction:column;color:var(--text)';
-    card.innerHTML = `
-      <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-        <h3 style="margin:0;color:var(--gold);font-size:14px">${labelText(opts.label)}</h3>
-        <button id="brm-x" style="background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px">×</button>
-      </div>
-      <div style="padding:12px 16px;overflow-y:auto;flex:1">
-        ${bodyHtml}
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border)">
-          <div style="color:var(--gold);font-size:11px;margin-bottom:6px;font-weight:600">임시 보너스 (세션용, untyped)</div>
-          <div style="display:flex;align-items:center;gap:8px;justify-content:center">
-            <button id="brm-minus" style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:18px;cursor:pointer">−</button>
-            <input id="brm-extra" type="number" value="0" style="width:70px;text-align:center;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);padding:7px;font-size:14px">
-            <button id="brm-plus" style="width:36px;height:36px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:18px;cursor:pointer">+</button>
-          </div>
-        </div>
-      </div>
-      <div style="padding:10px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end">
-        <button id="brm-cancel" style="padding:8px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:4px;color:var(--text);cursor:pointer">취소</button>
-        <button id="brm-roll" style="padding:8px 16px;background:var(--gold);border:none;border-radius:4px;color:#000;font-weight:600;cursor:pointer"><pf-icon name=die></pf-icon> 굴리기</button>
-      </div>
-    `;
-    overlay.appendChild(card);
-    document.body.appendChild(overlay);
-
-    const close = () => overlay.remove();
-    card.querySelector('#brm-x').onclick = close;
-    card.querySelector('#brm-cancel').onclick = close;
-    overlay.onclick = e => { if (e.target === overlay) close(); };
+    const card = PFUI.overlay({ id: 'bonus-roll', cls: 'bonus-roll-overlay', title: labelText(opts.label), close: () => card.remove(),
+      buttons: [['취소', () => card.remove()], ['굴리기', () => roll(), true]], html: `${bodyHtml}
+        <h3 class="form-head">이번 굴림에만 더할 값</h3>
+        <div class="form-step"><button type="button" class="pf-button" id="brm-minus" aria-label="1 줄이기">−</button>
+          <input id="brm-extra" type="number" value="0" aria-label="더할 값"><button type="button" class="pf-button" id="brm-plus" aria-label="1 늘리기">+</button></div>` });
+    card.querySelector('.btn-confirm').id = 'brm-roll';
     card.querySelector('#brm-minus').onclick = () => {
       const inp = card.querySelector('#brm-extra');
       inp.value = (parseInt(inp.value) || 0) - 1;
@@ -234,7 +205,7 @@ const DiceRoller = (() => {
       const inp = card.querySelector('#brm-extra');
       inp.value = (parseInt(inp.value) || 0) + 1;
     };
-    card.querySelector('#brm-roll').onclick = () => {
+    const roll = () => {
       let total = 0;
       const picks = [];
       const lv = (typeof getLevel === 'function') ? getLevel() : 1;
@@ -249,7 +220,7 @@ const DiceRoller = (() => {
       }
       const extra = parseInt(card.querySelector('#brm-extra').value) || 0;
       total += extra;
-      close();
+      card.remove();
       opts.onConfirm(total, picks, extra);
     };
   }

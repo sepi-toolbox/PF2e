@@ -9,7 +9,19 @@ const DesktopSheet = (() => {
   }
   const groups = {feat:'클래스',skill:'기술',gear:'장비',basic:'기본',exploration:'탐험',downtime:'막간'};
   const costs = [['free','자유 행동'],['reaction','반응'],['1','1행동'],['2','2행동'],['3','3행동'],['activity','활동']];
-  const query = el('action-search'), scope = el('action-scope'), reset = el('reset-actions');
+  const query = el('action-search'), reset = el('reset-actions');
+  const scopes = [['names','이름'],['all','이름과 설명'],['traits','특성']].map(([id,label]) => {
+    const b = PFUI.button(label,()=>{ setScope(id); filterActions(); },'chip-sel');
+    b.dataset.scope = id;
+    return b;
+  });
+  let scopeId;
+  function setScope(id) {
+    scopeId = id;
+    for (const b of scopes) { b.classList.toggle('active',b.dataset.scope===id); b.setAttribute('aria-pressed',String(b.dataset.scope===id)); }
+  }
+  setScope('names');
+  el('action-scope').append(...scopes);
   function checks(id, choices) {
     for (const [value,name] of choices) {
       const label = node('label');
@@ -74,12 +86,12 @@ const DesktopSheet = (() => {
   }
   function filterActions() {
     const checked = new Set([...el('action-tools').querySelectorAll('input:checked')].map(b=>b.value));
-    const q = _isNarrowLayout() ? '' : normalize(query.value);
-    reset.hidden = !q && (_isNarrowLayout() || scope.value==='names') && checked.size===12;
+    const q = normalize(query.value);
+    reset.hidden = !q && scopeId==='names' && checked.size===12;
     const frag = document.createDocumentFragment();
     for (const entry of entries) {
       const {a,key,group,cost,label,desc} = entry;
-      if (!checked.has(group) || !checked.has(cost) || (q && !entry[scope.value].includes(q))) continue;
+      if (!checked.has(group) || !checked.has(cost) || (q && !entry[scopeId].includes(q))) continue;
       const card = node('details','pc-action');
       card.dataset.category=group;
       card.dataset.cost=cost;
@@ -121,7 +133,7 @@ const DesktopSheet = (() => {
   reset.onclick = ()=>{
     for (const b of el('action-tools').querySelectorAll('input[type=checkbox]')) b.checked = true;
     query.value = '';
-    scope.value='names';
+    setScope('names');
     filterActions();
   };
 
@@ -144,27 +156,8 @@ const DesktopSheet = (() => {
     }
     if (count) host.append(node('div','','현재 레벨까지 빌드에서 선택하지 않은 재주가 '+count+'개 있습니다.'));
   }
-  function print(kind) {
-    const sections = {weapons:['무기','#weapons-list'], defense:['방어','#armor-card,#shield-card,#spare-defense'],
-      choices:['재주','#feat-choices'],features:['특성','#feat-features'],actions:['행동','#actions-content']};
-    const [name,selector] = sections[kind];
-    el('sheet-paper')?.remove();
-    const paper = node('article');
-    paper.id='sheet-paper';
-    paper.append(node('h1','',[el('f-name').value,name].filter(Boolean).join(', ')));
-    for (const src of document.querySelectorAll(selector)) {
-      const copy = src.cloneNode(true);
-      copy.querySelectorAll('button,input,select,img,pf-icon,.mobile-only,.feat-traits-row:empty,.teml-c:not(.on)').forEach(n=>n.remove());
-      for (const n of copy.querySelectorAll('.feat-detail,.feat-src,.feat-traits-row')) n.style.setProperty('display','block','important');
-      for (const n of [copy,...copy.querySelectorAll('[id]')]) n.removeAttribute('id');
-      paper.append(copy);
-    }
-    document.body.append(paper);
-    window.addEventListener('afterprint',()=>paper.remove(),{once:true});
-    window.print();
-  }
-  function clearPhoto() {
-    if (!state.portrait || !confirm('이 캐릭터의 초상화를 제거할까요?')) return;
+  async function clearPhoto() {
+    if (!state.portrait || !await PFUI.confirm({ title: '초상화 삭제', text: '이 캐릭터의 초상화를 삭제할까요?', ok: '삭제', danger: true })) return;
     state.portrait=null;
     renderPortrait();
     save();
@@ -198,7 +191,7 @@ const DesktopSheet = (() => {
         icon.append(PFUI.iconNode(featIcons[type]));
         const field = node('button','growth-slot-body');
         field.type='button';
-        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',chosen || planned?.name?.split(' (')[0] || '미선택'));
+        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',chosen || planned?.name?.split(' (')[0] || '선택 안 됨'));
         field.disabled=!!chosen;
         field.title=chosen?'이미 선택한 재주입니다. 해당 레벨에서 수정하세요.':'현재 능력치에는 반영되지 않습니다. 해당 레벨에서 확정하세요.';
         field.onclick=()=>growthPickFeat(lv,key,type);
@@ -229,5 +222,5 @@ const DesktopSheet = (() => {
   el('language-list').onclick = e=>{
     if (!_isNarrowLayout() && !e.target.closest('.spell-del')) addLanguage();
   };
-  return {pending,actions,print,clearPhoto,future,clearPlan};
+  return {pending,actions,clearPhoto,future,clearPlan};
 })();

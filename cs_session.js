@@ -33,14 +33,14 @@ function _clearSessionIdOn(uid, slotId) {
 //  세션 참가 (플레이어)
 // ═══════════════════════════════════════════════
 async function joinSession(code) {
-  if (!currentUser) { alert('로그인이 필요합니다.'); return; }
+  if (!currentUser) { PFUI.notice('로그인 필요', '로그인이 필요합니다.'); return; }
   // 이미 세션 안이면 한 캐릭터가 두 세션에 걸리지 않게 막는다
-  if (_sessionMode) { alert('이미 세션에 참가해 있습니다. 먼저 지금 세션에서 나가 주세요.'); return; }
+  if (_sessionMode) { PFUI.notice('세션 참가', '이미 세션에 참가해 있습니다. 먼저 지금 세션에서 나가 주세요.'); return; }
   code = code.toUpperCase().trim();
-  if (code.length !== SESSION_CODE_LEN) { alert('참가 코드는 ' + SESSION_CODE_LEN + '자리입니다.'); return; }
+  if (code.length !== SESSION_CODE_LEN) { PFUI.notice('세션 참가', '참가 코드는 ' + SESSION_CODE_LEN + '자리입니다.'); return; }
 
   const snap = await db.collection(PF_COL.sessions).where('joinCode', '==', code).get();
-  if (snap.empty) { alert('세션을 찾을 수 없습니다.'); return; }
+  if (snap.empty) { PFUI.notice('세션 참가', '세션을 찾을 수 없습니다.'); return; }
 
   const doc = snap.docs[0];
   const data = doc.data();
@@ -71,7 +71,7 @@ async function selectSlotForSession(slotId) {
     _syncSessionBooks();
   } catch (e) {
     console.error('[selectSlotForSession]', e);
-    alert('세션 참가 실패: ' + e.message);
+    PFUI.notice('세션 참가 실패', e.message);
   }
 }
 
@@ -152,7 +152,7 @@ function clearSessionStorage() {
 // ═══════════════════════════════════════════════
 async function leaveSession() {
   if (!_currentSession || _isGM) return;
-  if (!confirm('세션을 나가시겠습니까?\n캐릭터는 개인 슬롯에 그대로 유지됩니다.')) return;
+  if (!await PFUI.confirm({ title: '세션 나가기', text: '세션을 나갈까요?\n캐릭터는 내 슬롯에 그대로 남습니다.', ok: '나가기' })) return;
   _leavingSession = true;
   try {
     await CharSync.flush();   // 나가기 전에 밀린 변경을 올린다
@@ -235,8 +235,8 @@ function startSessionListeners() {
     const mine = data.players && data.players[currentUser.uid];
     if (!mine) {                                   // 추방됨
       if (_leavingSession) return;
-      alert('세션에서 퇴장되었습니다.');
       _exitSession();
+      PFUI.notice('세션', '세션에서 퇴장되었습니다.');
       return;
     }
     updateSessionBar();
@@ -244,8 +244,8 @@ function startSessionListeners() {
     if (mine.slotId && mine.slotId !== currentSlot) _openSessionCharacter();
   }, function () {                                 // GM이 세션을 삭제함
     if (currentSlot && currentUser) _clearSessionIdOn(currentUser.uid, currentSlot);
-    alert('세션이 종료되었습니다.');
     _exitSession();
+    PFUI.notice('세션', '세션이 종료되었습니다.');
   });
 }
 
@@ -327,7 +327,7 @@ function _updateHeaderBrand() {
 //  UI: 세션 참가 창
 // ═══════════════════════════════════════════════
 function openJoinSessionModal() {
-  if (!currentUser) { alert('로그인이 필요합니다.'); return; }
+  if (!currentUser) { PFUI.notice('로그인 필요', '로그인이 필요합니다.'); return; }
   const overlay = _getOrCreateSessionOverlay();
   overlay.innerHTML =
     '<div class="pf-dialog" role="dialog" aria-modal="true" aria-labelledby="session-dialog-title">' +
@@ -417,9 +417,9 @@ async function enterGMSessionMode(sessionId) {
   _showBootLoading('gm');
   try {
     const doc = await _sessionRef(sessionId).get();
-    if (!doc.exists) { alert('세션을 찾을 수 없습니다.'); return; }
+    if (!doc.exists) { PFUI.notice('세션', '세션을 찾을 수 없습니다.'); return; }
     const data = doc.data();
-    if (data.gmUid !== currentUser.uid) { alert('이 세션의 GM이 아닙니다.'); return; }
+    if (data.gmUid !== currentUser.uid) { PFUI.notice('세션', '이 세션의 GM이 아닙니다.'); return; }
 
     _currentSession = { id: doc.id, name: data.name, joinCode: data.joinCode, gmUid: data.gmUid, players: data.players || {} };
     _sessionMode = true;
@@ -442,14 +442,13 @@ async function enterGMSessionMode(sessionId) {
 
     _startRollSharing(function () { return 'GM'; });
     _watchSession(_onGMPlayersChanged, function () {
-      alert('세션이 삭제되었습니다.');
       CharSync.close();
-      location.href = 'GMSheet.html';
+      PFUI.notice('세션', '세션이 삭제되었습니다.').then(function () { location.href = 'GMSheet.html'; });
     });
     await _onGMPlayersChanged();
   } catch (e) {
     console.error('[enterGMSessionMode]', e);
-    alert('세션 로드 실패: ' + e.message);
+    PFUI.notice('세션 로드 실패', e.message);
   } finally {
     _hideBootLoading('gm'); _hideBootLoading('init');
   }
@@ -610,8 +609,8 @@ function _gmFabSwitchTo(uid) {
 // 로비로 돌아가기 — 밀린 저장을 올린 뒤에 떠난다
 function _gmToLobby(ev) {
   if (ev) ev.preventDefault();
-  CharSync.close({ flush: true, strict: true }).then(function (ok) {
-    if (!ok && !confirm('바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 로비로 갈까요?')) return;
+  CharSync.close({ flush: true, strict: true }).then(async function (ok) {
+    if (!ok && !await PFUI.confirm({ title: '저장 실패', text: '바꾼 내용을 서버에 저장하지 못했습니다.\n저장하지 않고 로비로 갈까요?', ok: '로비로', danger: true })) return;
     CharSync.close();
     location.href = 'GMSheet.html';
   });

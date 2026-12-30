@@ -638,7 +638,7 @@ function _followupOptions(cd) {
     return PF2eEquip.legacyList({ type: 'weapon' }).filter(w => w.rarity === 'uncommon' && (all || w.catSlug === 'simple' || w.catSlug === 'martial')).map(w => ({
       id: w.name_ko, name: w.name_ko, nameEn: w.name_en || '', icon: ['equipment', w], tag: w.category.replace('(고급)', '').trim() + ', ' + (w.damage || ''), desc: () => `
       <div><b>분류:</b> ${w.category}</div>
-      <div><b>피해:</b> ${w.damage || '—'} | <b>부피:</b> ${w.bulk || '—'} | <b>가격:</b> ${w.price || '—'}</div>
+      <div><b>피해:</b> ${w.damage || '—'} | <b>부피:</b> ${w.bulk || '—'} | <b>가격:</b> ${w.price ? priceWithIcons(w.price) : "—"}</div>
       ${w.range ? '<div><b>사거리:</b> ' + w.range + 'ft.</div>' : ''}
       <div style="margin:6px 0;">${(w.traits || []).map(t => traitTag(t)).join(' ')}</div>` }));
   }
@@ -668,8 +668,8 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
   if (confirmBtn) confirmBtn.style.display = 'none';
   const detail = document.getElementById('modal-detail');
   if (detail) { detail.style.display = 'none'; }
-  // 아래에서 저마다 확인 버튼을 다는 종류
-  if (['lore', 'custom', 'skill_multi'].includes(choiceDef.type)) {
+  // 아래에서 확인 버튼을 단다
+  if (choiceDef.type === 'skill_multi') {
     const closeBtn = document.querySelector('#modal-overlay .modal-close');
     const closeBtnM = document.getElementById('modal-close-m');
     const footer = document.querySelector('#modal-overlay .modal-footer');
@@ -695,7 +695,7 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       const row = document.createElement('div');
       row.className = 'opt-row';
       row.style.cursor = 'pointer';
-      row.innerHTML = `<span class="opt-row-name">${sk.name} (${sk.en})</span>`;
+      row.innerHTML = `<span class="opt-row-name">${sk.name}</span>`;
       row.onclick = () => _applyFeatChoice(sk.id);
       container.appendChild(row);
     });
@@ -736,120 +736,10 @@ function openFeatChoiceModal(featType, featIndex, choiceDef) {
       check.append(PFUI.iconNode('check'));
       const label = document.createElement('span');
       label.className = 'opt-row-name';
-      label.textContent = `${sk.name} (${sk.en})`;
+      label.textContent = `${sk.name}`;
       row.append(check, label);
       container.appendChild(row);
     });
-  } else if (choiceDef.type === 'lore') {
-    // 자유 입력
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.placeholder = '지식 분야 입력...';
-    input.style.cssText = 'width:100%;padding:8px;background:var(--bg3);border:1px solid var(--border);color:var(--text);border-radius:4px;font-size:14px;margin:8px 0;';
-    container.appendChild(input);
-    const btn = document.createElement('button');
-    btn.textContent = '확인';
-    btn.style.cssText = 'padding:8px 20px;background:var(--accent);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;';
-    btn.onclick = () => {
-      const val = input.value.trim();
-      if (val) _applyFeatChoice(val);
-    };
-    container.appendChild(btn);
-  } else if (choiceDef.type === 'custom' && choiceDef.options) {
-    // 영역 입문: 신격 영역으로 필터링
-    let filteredOpts = choiceDef.options;
-    if (choiceDef.label && choiceDef.label.includes('영역') && state.deity && typeof _getDeity === 'function') {
-      const deity = _getDeity(state.deity);
-      if (deity && deity.domains && deity.domains.length > 0) {
-        filteredOpts = choiceDef.options.filter(opt => deity.domains.includes(opt.id));  // domains=영역 id 배열 (구: opt.name 오탐)
-        const note = document.createElement('div');
-        note.style.cssText = 'font-size:11px;color:var(--accent);padding:8px 12px;border-bottom:1px solid var(--border);';
-        note.textContent = `${deity.name_ko}의 영역: ${(deity.domains_ko&&deity.domains_ko.length?deity.domains_ko:deity.domains).join(', ')}`;
-        container.appendChild(note);
-      }
-    }
-    if (choiceDef.repeatable && choiceDef.label && choiceDef.label.includes('영역')) {
-      const curFeat = (featType && featIndex != null && state.feats[featType]) ? state.feats[featType][featIndex] : null;
-      const curSlug = curFeat ? featSlug(curFeat) : '';
-      const alreadyChosen = new Set();
-      Object.values(state.feats).flat().forEach(f => {
-        if (f && curSlug && featSlug(f) === curSlug && f.choice) alreadyChosen.add(f.choice);
-      });
-      filteredOpts = filteredOpts.filter(opt => !alreadyChosen.has(opt.id));
-    }
-    if (choiceDef.filterByInitiated) {
-      const initiatedDomains = new Set();
-      Object.values(state.feats).flat().forEach(f => {
-        if (f && featSlug(f) === 'domain-initiate' && f.choice) {
-          initiatedDomains.add(f.choice);
-        }
-      });
-      filteredOpts = filteredOpts.filter(opt => initiatedDomains.has(opt.id));
-    } else if (choiceDef.label && choiceDef.label.includes('영역')) {
-      // Domain Initiate: 신격의 4개 영역만 선택 가능 (PF2e 룰 PC1 p.113)
-      // state.deity = 신격 id, DEITY_DB.domains = 영역 id 배열 (외래키)
-      if (state.deity && typeof _getDeity === 'function') {
-        const deity = _getDeity(state.deity);
-        if (deity && Array.isArray(deity.domains) && deity.domains.length) {
-          filteredOpts = filteredOpts.filter(opt => deity.domains.includes(opt.id));
-        }
-      }
-    }
-    // 영역 선택: 좌측 목록 + 우측 주문 설명 레이아웃
-    const isDomain = choiceDef.label && choiceDef.label.includes('영역');
-    if (isDomain && typeof DOMAIN_DB !== 'undefined') {
-      // 모달 레이아웃 재구성: list+detail 패널 사용
-      const listEl2 = document.querySelector('#modal-overlay .modal-list');
-      if (listEl2) { listEl2.style.width = '140px'; listEl2.style.borderRight = '1px solid var(--border,#444)'; }
-      const detail2 = document.getElementById('modal-detail');
-      if (detail2) { detail2.style.display = ''; detail2.innerHTML = '<div style="color:#888;padding:40px 16px;text-align:center;">영역을 선택하세요</div>'; }
-      // 확정 버튼 표시
-      const footer2 = document.querySelector('#modal-overlay .modal-footer');
-      if (footer2) { footer2.style.display = ''; footer2.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">취소</button><button class="btn btn-confirm" id="domain-confirm-btn" disabled style="opacity:0.5;">확정</button>'; }
-
-      let selectedDomainId = null;
-
-      filteredOpts.forEach(opt => {
-        const row = document.createElement('div');
-        row.className = 'opt-row';
-        row.style.cssText = 'padding:10px 12px;cursor:pointer;border-bottom:1px solid var(--border,#333);font-size:13px;';
-        row.textContent = opt.name;
-        row.onclick = () => {
-          selectedDomainId = opt.id;
-          container.querySelectorAll('.opt-row').forEach(d => { d.style.background = ''; d.style.color = ''; });
-          row.style.background = 'var(--accent,#c9a84c)'; row.style.color = '#000';
-          const dom = DOMAIN_DB[opt.id];
-          const isAdvanced = !!choiceDef.filterByInitiated;
-          // DOMAIN_DB는 주문 slug 외래키 → getSpell(카탈로그) lookup
-          const spellId = dom ? (isAdvanced ? dom.advanced : dom.initial) : null;
-          const spell = spellId && typeof getSpell === 'function' ? getSpell(spellId) : null;
-          const spellName = spell ? spell.name_ko : null;
-          if (detail2) {
-            if (spell) {
-              detail2.innerHTML = `<div style="padding:16px;"><div style="font-size:16px;font-weight:bold;color:var(--accent,#c9a84c);margin-bottom:8px;">${spell.name_ko} <span style="font-size:11px;color:#888;">${spell.name_en}</span></div>`
-                + (spell.traits ? `<div style="margin-bottom:8px;">${spell.traits.map(t => '<span style="display:inline-block;background:#333;color:#ccc;padding:2px 6px;border-radius:3px;font-size:10px;margin:1px 2px;">'+t+'</span>').join('')}</div>` : '')
-                + `<div style="color:#bbb;line-height:1.7;font-size:13px;">${resolveDescRefs(spell.desc||'설명 없음')}</div></div>`;
-            } else if (spellName) {
-              detail2.innerHTML = `<div style="padding:16px;"><div style="font-size:16px;font-weight:bold;color:var(--accent);">${spellName}</div><div style="color:#888;margin-top:8px;">주문 상세 정보가 DB에 없습니다.</div></div>`;
-            } else {
-              detail2.innerHTML = `<div style="color:#888;padding:40px 16px;text-align:center;">${opt.name} 영역의 ${isAdvanced?'상급':'초기'} 주문이 아직 번역되지 않았습니다.</div>`;
-            }
-          }
-          const cBtn = document.getElementById('domain-confirm-btn');
-          if (cBtn) { cBtn.disabled = false; cBtn.style.opacity = '1'; cBtn.onclick = () => _applyFeatChoice(selectedDomainId); }
-        };
-        container.appendChild(row);
-      });
-    } else {
-      filteredOpts.forEach(opt => {
-        const row = document.createElement('div');
-        row.className = 'opt-row';
-        row.style.cursor = 'pointer';
-        row.innerHTML = `<span class="opt-row-name">${opt.name}</span>`;
-        row.onclick = () => _applyFeatChoice(opt.id);
-        container.appendChild(row);
-      });
-    }
   }
 }
 

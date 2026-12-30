@@ -34,12 +34,12 @@ window.PF_COL = { characters: PF_ENV === 'dev' ? 'characters_dev' : 'characters'
                   sessions:   PF_ENV === 'dev' ? 'sessions_dev'   : 'sessions' };
 window.PF_LS  = function(k){ return (PF_ENV === 'dev' ? 'dev_' : '') + k; };
 </script>
-<link rel="stylesheet" href="app-shell.css?v=1.05">
-<script src="changelog.js?v=1.05"></script>
-<link rel="stylesheet" href="pf-ui.css?v=1.05">
-<link rel="stylesheet" href="sheet-components.css?v=1.05">
-<script src="pf-ui.js?v=1.05"></script>
-<script src="gear-shell.js?v=1.05"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.06">
+<script src="changelog.js?v=1.06"></script>
+<link rel="stylesheet" href="pf-ui.css?v=1.06">
+<link rel="stylesheet" href="sheet-components.css?v=1.06">
+<script src="pf-ui.js?v=1.06"></script>
+<script src="gear-shell.js?v=1.06"></script>
 <style>
 /* FVTT 양피지 테마 — CharacterSheet.html과 통일 */
 :root{
@@ -78,11 +78,12 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 
 <!-- 설정/계정 팝업 (톱니바퀴) — 플레이어 시트와 동일 패턴 -->
 <div id="gear-menu" onclick="event.stopPropagation()">
-  <div class="gear-sec-head">범용</div>
+  <div class="gear-sec-head">계정</div>
   <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
+  <div class="gear-sec-head">앱</div>
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="(window.top||window).location.href='./'"><pf-icon name=back></pf-icon> 모드 선택으로</button>
   <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 로그<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
   <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
 </div>
 
@@ -139,7 +140,7 @@ body{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;colo
 // ═══════════════════════════════════════════════
 //  상태
 // ═══════════════════════════════════════════════
-const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';  // GM 도구 소유자(bsg9072@gmail.com). 실제 잠금은 firestore.rules.
+const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';  // GM 도구 소유자. 실제 잠금은 firestore.rules.
 let currentUser = null;
 let mySessions = [];       // [{id, name, joinCode, gmUid, players, createdAt}]
 let selectedSessionId = new URLSearchParams(location.search).get('s') || null;   // 「공개할 책」에서 돌아올 때 그 세션을 펼친 채로
@@ -161,7 +162,7 @@ function googleLogin() {
   _loginPending = true;
   auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e => {
     if (e.code !== 'auth/cancelled-popup-request' && e.code !== 'auth/popup-closed-by-user')
-      alert('로그인 실패: ' + e.message);
+      PFUI.notice('로그인 실패', e.message);
   }).finally(() => { _loginPending = false; });
 }
 
@@ -310,7 +311,7 @@ function renderSessionBooks(id) {
 async function setSessionOpt(el, key) {     // 디앤디 모드·레거시 사용: 켜면 이 세션의 모든 플레이어에게 켜진다
   const id = selectedSessionId, on = el.checked; el.disabled = true;
   try { await _booksRef(id).set({ ...(key === 'dnd' ? { world: on ? 'dnd' : '' } : { legacy: on }), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); }
-  catch (e) { console.error('[' + key + ']', e); if (selectedSessionId === id) el.checked = !on; alert('바꾸지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); }
+  catch (e) { console.error('[' + key + ']', e); if (selectedSessionId === id) el.checked = !on; PFUI.notice('설정', '바꾸지 못했습니다.\n연결을 확인하고 다시 눌러 주세요.'); }
   if (selectedSessionId === id) el.disabled = false;
 }
 function renderSessionDetail(s) {
@@ -320,7 +321,7 @@ function renderSessionDetail(s) {
   document.getElementById('detail-title').textContent = s.name || '세션';
   document.getElementById('detail-code').innerHTML =
     '<span>참가 코드</span><strong class="pf-code">' + esc(s.joinCode) + '</strong>' +
-    '<button class="pf-button small" data-code="' + esc(s.joinCode) + '" onclick="navigator.clipboard.writeText(this.dataset.code).then(()=>alert(\'복사됨!\'))">복사</button>' +
+    '<button class="pf-button small" data-code="' + esc(s.joinCode) + '" onclick="navigator.clipboard.writeText(this.dataset.code).then(()=>{this.textContent=\'복사했습니다\';setTimeout(()=>{this.textContent=\'복사\'},1500)})">복사</button>' +
     '<button class="pf-button primary" onclick="startGMSheets()"><pf-icon name=crown></pf-icon> 시트 관리</button>';
 
   const players = s.players || {};
@@ -348,13 +349,23 @@ function renderSessionDetail(s) {
         try {
           const d = JSON.parse(doc.data().data);
           const f = d.fields || {};
-          el.textContent = (f.name || '이름 없음') + ' — ' + (d.selectedClass || '?') + ' Lv.' + (f.level || 1);
-        } catch(e) { el.textContent = '데이터 오류'; }
+          const head = (f.name || '이름 없음') + ', ', lv = (f.level || 1) + '레벨';
+          el.textContent = head + lv;
+          classNames().then(n => { if (el.isConnected && n[d.selectedClass]) el.textContent = head + n[d.selectedClass] + ' ' + lv; });
+        } catch(e) { el.textContent = '저장본을 읽지 못했습니다'; }
       } else {
         el.textContent = '빈 슬롯';
       }
     });
   });
+}
+
+// 클래스의 한글 이름(저장본에는 fighter 같은 id만 있다). 한 번만 읽는다.
+let _classNames = null;
+function classNames() {
+  if (!_classNames) _classNames = fetch('data/store/classes.json').then(r => r.json())
+    .then(l => Object.fromEntries(l.map(c => [c.system && c.system.slug, c.name_ko || c.name]))).catch(() => ({}));
+  return _classNames;
 }
 
 // ═══════════════════════════════════════════════
@@ -395,7 +406,7 @@ async function deleteCurrentSession() {
   if (!selectedSessionId) return;
   const s = mySessions.find(s => s.id === selectedSessionId);
   if (!s) return;
-  if (!confirm('"' + (s.name||'세션') + '"을 삭제하시겠습니까?')) return;
+  if (!await PFUI.confirm({ title: '세션 삭제', text: '‘' + (s.name || '세션') + '’ 세션을 삭제할까요?\n플레이어의 캐릭터는 각자의 슬롯에 그대로 남습니다.', ok: '삭제', danger: true })) return;
   try {
     // rolls 서브컬렉션 삭제
     const rollSnap = await db.collection(PF_COL.sessions).doc(selectedSessionId).collection('rolls').get();
@@ -407,7 +418,7 @@ async function deleteCurrentSession() {
     // 플레이어 캐릭터의 sessionId는 각 클라이언트의 onSnapshot에서 자동 정리됨
   } catch(e) {
     console.error('[deleteSession]', e);
-    alert('삭제 실패: ' + e.message);
+    PFUI.notice('세션 삭제', '삭제하지 못했습니다.\n' + e.message);
   }
   selectedSessionId = null;
   document.getElementById('session-detail').style.display = 'none';
@@ -417,7 +428,7 @@ async function deleteCurrentSession() {
 //  참가자 추방
 // ═══════════════════════════════════════════════
 async function kickPlayer(sessionId, uid, name) {
-  if (!confirm('"' + name + '"을(를) 세션에서 추방하시겠습니까?\n캐릭터는 해당 플레이어의 개인 슬롯에 그대로 유지됩니다.')) return;
+  if (!await PFUI.confirm({ title: '추방', text: '‘' + name + '’ 플레이어를 세션에서 내보낼까요?\n캐릭터는 그 플레이어의 슬롯에 그대로 남습니다.', ok: '추방', danger: true })) return;
   try {
     // 세션 doc에서 해당 플레이어의 slotId 확인 후 sessionId 제거
     const sessDoc = await db.collection(PF_COL.sessions).doc(sessionId).get();
@@ -437,7 +448,7 @@ async function kickPlayer(sessionId, uid, name) {
     });
   } catch(e) {
     console.error('[kickPlayer]', e);
-    alert('추방 실패: ' + e.message);
+    PFUI.notice('추방', '내보내지 못했습니다.\n' + e.message);
   }
 }
 
@@ -446,12 +457,12 @@ async function kickPlayer(sessionId, uid, name) {
 // ═══════════════════════════════════════════════
 // 로비가 임베드(iframe)일 수 있으므로 항상 최상위 창을 이동시킨다. _cb: HTML 캐시버스터
 function startGMSheets() {
-  if (!selectedSessionId) { alert('세션을 선택하세요.'); return; }
+  if (!selectedSessionId) { PFUI.notice('시트 관리', '세션을 먼저 고르세요.'); return; }
   (window.top || window).location.href = './?gmsession=' + selectedSessionId + '&_cb=' + Date.now();
 }
 </script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.05"></script>
-<script src="cs_i18n.js?v=1.05"></script>
+<script src="cs_locale.js?v=1.06"></script>
+<script src="cs_i18n.js?v=1.06"></script>
 </body>
 </html>

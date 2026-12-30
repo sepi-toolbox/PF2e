@@ -71,13 +71,13 @@ window.PickerTools = (() => {
       sorts: [NAME, { id: 'hp', label: 'HP', key: c => c.hp }] },
     deity: { filters: [
       { id: 'domain', label: '영역', vals: d => d.domains_ko, name: same, find: true },
-      { id: 'sanct', label: '신성화', vals: d => d.sanctification.length ? d.sanctification : ['none'], name: v => ({ holy: '신성', unholy: '불경', none: '없음' })[v] || v, order: ['holy', 'unholy', 'none'] },
+      { id: 'sanct', label: '성별화', vals: d => d.sanctification.length ? d.sanctification : ['none'], name: v => ({ holy: '신성', unholy: '불경', none: '없음' })[v] || v, order: ['holy', 'unholy', 'none'] },
       { id: 'font', label: '신성 원천', vals: d => d.font, name: v => ({ heal: '치유', harm: '해악' })[v] || v },
       { id: 'skill', label: '신격 기술', vals: d => d.skill ? [d.skill] : [], name: skill },
       { id: 'weapon', label: '선호 무기', vals: d => d.weapon ? [d.weapon] : [], name: v => weaponRefHtml(v), find: true }, RARITY], sorts: [NAME] },
     heritage: { filters: [{ id: 'kind', label: '종류', vals: h => [h.ancestry == null ? 1 : 0], name: v => v ? '다재다능한 유산' : '혈통 유산' }, RARITY], sorts: [BASE, NAME] },
     choice: { filters: [{ id: 'tag', label: '분류', vals: o => o.tag ? [o.tag] : [], name: same }], sorts: [BASE, NAME] },
-    condition: { filters: [{ id: 'on', label: '적용 중인 것만', on: c => !!state.conditions[c.name] }], sorts: [NAME, { id: 'en', label: '영문 이름', key: c => c.en }] },
+    condition: { filters: [{ id: 'on', label: '적용 중인 것만', on: c => !!state.conditions[c.name] }], sorts: [NAME] },
   };
 
   const clean = s => String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[\s-]+/g, '');

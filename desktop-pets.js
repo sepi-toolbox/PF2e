@@ -103,7 +103,7 @@ const DesktopPets = (() => {
       d.size='극소형';d.speed=ids.includes('fast')||ids.includes('fast-movement')?40:25;
       d.speeds={};
       for(const [id,k,n] of [['flier','fly',25],['climber','climb',25],['burrower','burrow',5],['amphibious','swim',d.speed],['swimmer','swim',25]])if(ids.includes(id))d.speeds[k]=n;
-      d.senses=[ids.includes('darkvision')?'암시야':'저광 시야',ids.includes('scent')?'후각(부정확 30피트)':'',ids.includes('echolocation')?'반향정위 20피트':''].filter(Boolean).join(', ');
+      d.senses=[ids.includes('darkvision')?'암시야':'저조도 시야',ids.includes('scent')?'후각(부정확 30피트)':'',ids.includes('echolocation')?'반향정위 20피트':''].filter(Boolean).join(', ');
       for(const k of ['ac','fort','ref','will'])d[k]=val(k);
       d.perc=lv+Math.max(3,getMod(getClassKeyAttr()||'cha'));
     }
@@ -165,7 +165,7 @@ const DesktopPets = (() => {
           const b=btn(x.name_ko,()=>{id=x.id;show()},'pet-choice');
           b.dataset.species=x.id;b.setAttribute('aria-pressed',id===x.id);list.append(b);
         }
-        if(!list.childElementCount)list.append(node('p','','검색 결과가 없습니다.'));
+        if(!list.childElementCount)list.append(node('p','picker-empty','조건에 맞는 항목이 없습니다.'));
         preview.replaceChildren(node('h3','',current.name_ko+' '+current.name_en),
           node('p','',previewPet.category+', '+previewPet.size+', '+current.skill),
           node('p','','AC '+previewPet.ac+', 최대 HP '+previewPet.hp.max+', '+previewPet.move),
@@ -352,13 +352,12 @@ const DesktopPets = (() => {
       }
       for(let i=0;i<d.limit;i++){
         const id=p.familiarAbilities?.[i];
-        const b=btn((i+1)+'. '+(ability(id)?.name||id||'미선택'),()=>selectAbility(v,i),'pet-choice');
+        const b=btn((i+1)+'. '+(ability(id)?.name||id||'선택 안 됨'),()=>selectAbility(v,i),'pet-choice');
         b.dataset.slot=i;abilities.append(b);
       }
     }
     for(const a of d.attacks){
       const attack=section('pet-strike');
-      attack.append(btn('굴리기',()=>strike(v,a)));
       const line=node('div','pet-attack');
       line.append(node('b','',a.name));
       const hit=btn('명중 '+signed(a.hit),()=>roll(v,a.name+' 명중',a.hit),'pet-roll');
@@ -368,6 +367,7 @@ const DesktopPets = (() => {
       line.append(hit,damage,node('small','',a.type));
       for(const t of a.traits||[])line.append(node('span','trait-tag',t));
       attack.append(line);
+      attack.append(btn('굴리기',()=>strike(v,a)));
     }
     const checks=section('pet-saves');
     for(const [k,name] of Object.entries(saves)){
@@ -393,7 +393,7 @@ const DesktopPets = (() => {
         desc.innerHTML=resolveDescRefs(x?.desc||'상세 설명이 없습니다.');
         windowFor(x?.name_ko||id,desc);
       },'pet-choice');
-      r.append(summary,btn('제거',()=>commit(v,{gear:p.gear.filter((_,j)=>i!==j)})));info.append(r);
+      r.append(summary,btn('삭제',()=>commit(v,{gear:p.gear.filter((_,j)=>i!==j)})));info.append(r);
     });
     const effects=section('pet-effects');
     const buttons=node('div','pet-tools');
@@ -412,9 +412,8 @@ const DesktopPets = (() => {
     });
     const notes=section('pet-notes'),memo=node('textarea','');
     memo.value=p.notes||'';memo.placeholder='동료 메모';memo.setAttribute('aria-label','동료 메모');
-    const record=btn('메모 저장',()=>{commit(v,{notes:memo.value},false);record.textContent='메모 반영됨'});
-    memo.oninput=()=>{record.textContent='메모 저장';commit(v,{notes:memo.value},false)};
-    notes.append(record,memo);
+    memo.oninput=()=>commit(v,{notes:memo.value},false);   // 쓰는 대로 저장한다
+    notes.append(memo);
     if(v.i!=null&&v.kind==='custom')notes.append(btn('동료 삭제',()=>removePet(v.i)));
   }
   return {render,reset};

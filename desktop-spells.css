@@ -1,6 +1,6 @@
 /* 주문표. 열 너비는 시트 폭을 따르며 모든 랭크에서 공유한다. */
 @media all {
-  :is(#panel-spells,.ps-printout) {
+  #panel-spells {
     --cast:52px;--name:clamp(150px,26cqi,300px);--columns:var(--name) 66px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr);
   }
   #app-layout #panel-spells .spell-subtabs {flex-wrap:wrap;background:transparent;gap:2px}
@@ -8,8 +8,6 @@
   #app-layout #panel-spells .spell-subtab.active {box-shadow:inset 0 -3px var(--wine)}
   #app-layout #panel-spells .spell-header-bar {gap:clamp(9px,1.1vw,22px);padding:10px 6px;border:0;border-bottom:1px solid var(--rule);box-shadow:none}
   #app-layout #panel-spells .spell-header-bar .spell-bonus-btn {margin:0;min-width:48px;white-space:nowrap}
-  #app-layout #panel-spells .spell-teml .teml {border:none;color:#846d50;background:transparent;font-size:14px}
-  #app-layout #panel-spells .spell-teml .teml.on {color:#fff5d5;background:var(--wine)}
   #app-layout #panel-spells .spell-rank-section {background:transparent;border:0;margin:0}
   #spell-cantrips-section > :not(#spells-cantrip),#spell-divine-font-section > .spell-rank-header,
   #panel-spells .ritual-note {display:none}
@@ -18,16 +16,16 @@
   .ps-heading {font:700 16px/1.35 var(--title-face);color:var(--wine);text-align:center;margin:16px 0 7px}
   .ps-columns {display:grid;grid-template-columns:var(--cast) var(--columns);color:var(--text2);font-size:11px;margin:-4px 0 4px}
   .ps-columns span {padding:0 6px}
-  #app-layout #panel-spells .ps-line,.ps-printout .ps-line {
+  #app-layout #panel-spells .ps-line {
     display:grid;grid-template-columns:var(--cast) minmax(0,1fr);position:relative;align-items:stretch;
     min-height:33px;background:var(--face);padding:0;gap:0;margin:2px 0;border:0;border-bottom:1px solid var(--fine);border-radius:0
   }
   #app-layout #panel-spells .ps-line:hover {background:#fff1cd}
-  :is(#panel-spells,.ps-printout,.pc-spell-picker) :is(.ps-pick,.ps-cast,.ps-pip,.ps-sig,.ps-book,.ps-option,.ps-filter) {
+  :is(#panel-spells,.pc-spell-picker) :is(.ps-pick,.ps-cast,.ps-pip,.ps-sig,.ps-book,.ps-option,.ps-filter) {
     border:0;border-radius:0;box-shadow:none;font:inherit;cursor:pointer;background:transparent;color:inherit;margin:0;padding:0;min-width:0
   }
-  :is(#panel-spells,.ps-printout) .ps-pick {display:grid;grid-template-columns:var(--columns);align-items:center;text-align:left;font-size:12px;color:var(--text2)}
-  :is(#panel-spells,.ps-printout) .ps-name {text-align:left;overflow-wrap:anywhere;padding:5px 10px;font-size:14px;font-weight:600;color:var(--text)}
+  #panel-spells .ps-pick {display:grid;grid-template-columns:var(--columns);align-items:center;text-align:left;font-size:12px;color:var(--text2)}
+  #panel-spells .ps-name {text-align:left;overflow-wrap:anywhere;padding:5px 10px;font-size:14px;font-weight:600;color:var(--text)}
   #panel-spells .ps-pick.empty .ps-name {color:#856f52;font-weight:400;font-size:13px}
   .ps-line:has(.ps-sig) .ps-name {padding-right:30px}
   .ps-duration,.ps-range,.ps-save,.ps-target {overflow-wrap:break-word;word-break:keep-all;padding:3px 6px}
@@ -41,7 +39,7 @@
   #panel-spells .ps-pick .ps-action {border-left:1px solid var(--fine);align-self:stretch;display:grid;grid-auto-flow:column;place-content:center;align-items:center}
   .ps-action .action-glyph {font-size:17px}
   .ps-source {color:#876231;font-size:10px;font-weight:500;margin-left:9px}
-  :is(#panel-spells,.ps-printout) .ps-cast {font-size:12px;color:var(--wine);font-weight:700;border-right:1px solid var(--fine)}
+  #panel-spells .ps-cast {font-size:12px;color:var(--wine);font-weight:700;border-right:1px solid var(--fine)}
   #panel-spells .ps-cast:disabled {opacity:.4;cursor:default}
   #app-layout #panel-spells .ps-line.spent {background:#efc390;box-shadow:inset 3px 0 #a44012}
   #panel-spells .ps-cast:enabled:hover {background:var(--wine);color:var(--vellum)}
@@ -75,16 +73,6 @@
   .ps-ritual-info {font-size:13px;line-height:1.6;margin-bottom:8px}
   .ps-remove {display:block;margin:10px 0 0}
   .ps-warning {color:var(--wine);margin:10px 0;font-size:13px}
-}
-.ps-printout {display:none}
-@media print {
-  body:has(.ps-printout)>:not(.ps-printout) {display:none!important}
-  html:has(.ps-printout),body:has(.ps-printout) {height:auto!important;overflow:visible!important;background:white!important}
-  .ps-printout {display:block!important;color:black}
-  .ps-printout :is(.spell-bonus-btn,.add-btn,.ritual-top,.ps-sig) {display:none!important}
-  .ps-printout .ps-line {break-inside:avoid}
-  .ps-printout .ps-heading {break-after:avoid}
-  .ps-printout .spent .ps-name {text-decoration:line-through}
 }
 @media all {
   #app-layout #panel-spells .ps-font-choice {display:block;margin:16px auto}

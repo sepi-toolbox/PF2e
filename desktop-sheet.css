@@ -1,6 +1,6 @@
 /* PC 공통 규격. 본문, 기술, 빌드는 서로의 스크롤 위치를 바꾸지 않는다. */
 .profile-edit {font:inherit;display:flex;justify-content:space-between;align-items:center;border:none;background:none;width:100%;cursor:pointer;color:var(--wine)}
-#sheet-paper,.profile-remove {display:none}
+.profile-remove {display:none}
 @media (max-width:900px) {
   #profile-grid,.feat-column {display:contents}
   #profile-langs .profile-edit {font-size:14px;font-weight:bold;padding:6px 0}
@@ -17,40 +17,37 @@
   #app-layout:not(.plan-hidden) {--plan-width:clamp(252px,24.5vw,392px)}
   #app-layout #sidebar {padding:6px 9px var(--widget-row)}
   #app-layout #sidebar .growth-slot {min-height:50px;padding:5px 8px}
-  #app-layout #sidebar .growth-slot :is(.pf-en,.growth-slot-label small) {display:none}
   #app-layout #sidebar .growth-slot-label {font-size:11px}
   #app-layout #sidebar .growth-slot-value {font-size:var(--pc-font)}
   #app-layout #sidebar .growth-gear {flex:1;min-height:62px}
   #app-layout #sidebar .growth-feats-section {margin:0}
   #app-layout #sidebar .gcf-box {min-height:var(--pc-row)}
   #app-layout #sidebar .growth-level-header {height:28px;margin-top:12px}
-  #app-layout #sheet-summary {gap:var(--pc-gap);padding:6px 10px;grid-template-columns:clamp(418px,40vw,620px) minmax(0,1fr)}
+  #app-layout #sheet-summary {gap:var(--pc-gap);padding:6px 10px;grid-template-columns:clamp(418px,47vw,760px) minmax(0,1fr)}
+  #app-layout #summary-effects {padding:6px 9px;border:1px solid var(--rule);background:var(--face);box-shadow:var(--bead)}
   #app-layout #summary-stats {gap:var(--pc-gap)}
   #app-layout #summary-stats .box {padding:5px 9px!important}
   #app-layout #sheet-identity .sheet-fields>div {border:1px solid var(--fine);background:#fff6db70;padding:2px 6px}
   #app-layout #sheet-identity .sheet-fields input {height:19px!important;padding:0!important;font-size:14px!important;background:transparent!important;border:0!important;text-align:left}
   #app-layout #sheet-identity .sheet-fields>div:focus-within {border-color:var(--wine)}
   #app-layout #sheet-identity .sheet-attributes {margin-top:4px;padding-top:3px;border:0}
-  #app-layout #sheet-identity .sheet-attributes .attr-name {font-size:11px}
-  #app-layout #sheet-identity .sheet-attributes .attr-score {font-size:15px;line-height:1.15}
+  #app-layout #sheet-identity .sheet-attributes .attr-name {font-size:13px}
+  #app-layout #sheet-identity .sheet-attributes .attr-score {font-size:20px;line-height:1.15}
+  #app-layout #sheet-identity .attr-mod {font-size:11px}
   #app-layout #sheet-identity .sheet-attributes .attr-name span,#app-layout .sheet-saves .stat-label span {display:none}
   #app-layout #sheet-vitals {gap:6px;grid-template-columns:auto 1fr minmax(118px,29%)}
   #app-layout #sheet-vitals .sheet-gauges {min-width:0}
   #sheet-vitals :is(.hp-gauge-bar,.shield-gauge-bar),#summary-no-shield {height:21px}
+  #app-layout #sheet-vitals .hp-gauge-bar {height:26px}
+  #app-layout #sheet-vitals .hp-gauge-bar :is(.hp-gauge-text,.hp-gauge-input) {font-size:15px}
   #summary-no-shield {display:grid;place-items:center;font-size:12px;background:#d3c29c;color:#564528}
   #summary-no-shield[hidden] {display:none}
   #app-layout #summary-tools .sheet-tools {display:flex;gap:4px}
   #app-layout #summary-tools .sheet-tools button {flex:1;min-width:0;padding:2px;height:var(--pc-btn);font-size:var(--pc-font)}
   #app-layout #summary-tools .sheet-tools button[hidden],#app-layout #shield-info-row {display:none!important}
   #app-layout #summary-tools .sheet-tools button pf-icon {display:none}
-  #sheet-effects-dialog {padding:0;border:1px solid var(--rule);width:min(680px,75vw);max-height:80vh;background:var(--vellum);color:var(--text)}
-  #sheet-effects-dialog::backdrop {background:#27160880}
-  #sheet-effects-dialog header {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;color:var(--vellum);background:var(--leather);z-index:1}
-  #sheet-effects-dialog h2 {font-size:16px;margin:0}
-  #sheet-effects-body {padding:10px}
   #app-layout #sheet-checks {display:flex;flex-direction:column;gap:4px;padding:4px 6px;overflow:hidden}
   #app-layout #sheet-checks>div {flex-shrink:0}
-  #app-layout #sheet-checks #sheet-hero {min-height:36px;margin:0!important}
   #app-layout #sheet-checks #sheet-skills {flex:1;min-height:0;overflow:auto;padding-bottom:var(--action-bottom);scrollbar-width:thin;overscroll-behavior:contain}
   #app-layout #sheet-checks #sheet-skills>.box-title {display:none}
   #app-layout #sheet-checks .pbr {min-height:24px;border:0;gap:4px;padding:2px}
@@ -137,8 +134,7 @@
   #app-layout #summary-tools .sheet-tools button:nth-child(2) {flex:1.3;white-space:nowrap}
   #app-layout #right-content :is(.weapon-top-btns,#gear-tools) button:not(.mobile-only),
   #app-layout #right-content .weapon-card-header button.weapon-btn:not(.mobile-only) {display:inline-flex;align-items:center;justify-content:center;gap:4px;margin:0}
-  #app-layout #sheet-identity .attr-name {line-height:18px;text-align:center}
-  #app-layout #sidebar .growth-slot .gcf-fen {display:none}
+  #app-layout #sheet-identity .attr-name {line-height:21px;text-align:center}
   #app-layout #sidebar .growth-gear .growth-gear-sub {font-size:10px}
   #app-layout #sidebar .growth-gear-label {line-height:1.2}
   #app-layout #sidebar .growth-gear-label .growth-gear-sub {display:block;margin:2px 0 0}
@@ -156,9 +152,9 @@
 
 
   #app-layout #panel-about.active {display:block}
-  #profile-grid {display:grid;grid-template-columns:108px repeat(2,minmax(0,212px));gap:6px 8px;justify-content:center;background:var(--face);padding:10px;border:1px solid var(--rule)}
+  #profile-grid {display:grid;grid-template-columns:150px repeat(2,minmax(0,1fr));gap:6px 8px;background:var(--face);padding:12px;border:1px solid var(--rule)}
   #profile-photo {position:relative;grid-row:1/4;grid-column:1;display:block;margin-right:4px}
-  #profile-photo #char-portrait {width:100%;height:100%;border-radius:1px;border:1px solid var(--rule);min-height:144px;background-color:var(--vellum-low);background-size:contain}
+  #profile-photo #char-portrait {width:100%;height:100%;border-radius:1px;border:1px solid var(--rule);min-height:154px;background-color:var(--vellum-low);background-size:contain}
   #profile-photo:has(.has-img) .profile-remove {display:block;position:absolute;bottom:3px;right:3px;border:1px solid var(--rule);cursor:pointer;background:var(--vellum);color:var(--wine)}
   #app-layout #profile-grid :is(.box,.profile-field) {background:#fff6df88;border:1px solid var(--rule);padding:4px 8px;box-shadow:none;display:block;border-radius:1px;color:var(--text2);font-size:11px}
   #app-layout #profile-grid :is(#about-deity,#profile-langs) {grid-column:2/4}
@@ -166,6 +162,7 @@
   #app-layout #profile-grid #about-deity :is(.growth-slot-icon,small) {display:none}
   #app-layout #profile-grid #about-deity .growth-slot-value {font-weight:500;font-size:var(--pc-font)}
   #profile-langs .profile-edit {padding:0;color:var(--text2);font-size:11px}
+  #profile-langs .profile-edit span {padding:4px 12px;border:1px solid var(--rule);border-radius:2px;background:var(--face);font-size:13px;color:var(--wine)}
   #profile-grid #language-list {display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;cursor:pointer;min-height:34px}
   #profile-grid #language-list>div {border:0!important;padding:0!important;font-size:var(--pc-font)!important}
   #profile-grid #language-list>div:not(:last-child)::after {content:',';margin-left:-4px}
@@ -173,7 +170,7 @@
   #profile-grid .profile-field input {display:block;width:100%;background:none;border:0;font:inherit;font-size:var(--pc-font);color:var(--text);line-height:1.5}
   #app-layout #profile-grid :is(.box,.profile-field):hover,#app-layout #profile-grid .profile-field:focus-within {border-color:var(--wine)}
   #app-layout #profile-notes {margin:14px 0 0;padding:8px}
-  #app-layout #profile-notes textarea {margin-top:6px;border-radius:1px!important;min-height:clamp(145px,26vh,320px)!important;font-size:14px!important}
+  #app-layout #profile-notes textarea {border-radius:1px!important;min-height:clamp(145px,26vh,320px)!important;font-size:14px!important}
   #app-layout #panel-feats.active {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pc-gap);align-items:start}
   #panel-feats :is(.feat-empty,#feat-pending) {grid-column:1/-1}
   #feat-pending {padding:9px 12px;line-height:1.8;background:var(--face);border:1px solid var(--rule);font-size:var(--pc-font)}
@@ -191,12 +188,10 @@
   #app-layout #panel-feats .feat-detail {padding:6px 10px;font-size:var(--pc-font);overflow-wrap:anywhere}
   #app-layout #panel-feats .feat-detail img {max-width:100%}
   #action-tools {display:block}
-  .action-checks,.action-query {margin:auto;max-width:580px;display:grid;gap:4px;grid-template-columns:repeat(6,minmax(0,1fr))}
-  .action-checks label {display:flex;gap:5px;align-items:center;min-height:24px;cursor:pointer;font-size:var(--pc-font)}
-  .action-checks .action-glyph {font-size:17px;color:var(--wine)}
-  .action-checks input {margin:0;accent-color:var(--wine);height:14px;width:14px}
-  .action-query {margin:6px auto;grid-template-columns:1fr 110px}
-  .action-query>* {min-width:0;padding:4px 8px;border:1px solid var(--rule);border-radius:1px;color:var(--text);font-size:var(--pc-font);background:var(--vellum)}
+  .action-checks {display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:5px}
+  .action-query {margin:6px auto;max-width:580px;display:grid;gap:4px;grid-template-columns:1fr auto}
+  .action-scope {display:flex;gap:4px}
+  .action-query>input {min-width:0;padding:4px 8px;border:1px solid var(--rule);border-radius:1px;color:var(--text);font-size:var(--pc-font);background:var(--vellum)}
   .action-commands {display:flex;gap:5px}
   #actions-content {background:var(--face);border:1px solid var(--rule);border-top:none;padding:2px 10px;font-size:var(--pc-font)}
   .pc-action summary {display:flex;align-items:center;gap:6px;cursor:pointer;min-height:var(--pc-row);padding:3px 6px;list-style:none}
@@ -220,15 +215,6 @@
   #app-layout #right-content .weapon-card-header .weapon-btn {padding-inline:7px!important}
   #app-layout #right-content #panel-spells .spell-header-bar {gap:6px;padding:6px 3px}
   #app-layout #right-content #panel-spells .spell-header-bar .spell-bonus-btn {padding-inline:5px!important}
-}
-@media print {
-  html:has(#sheet-paper),body:has(#sheet-paper) {background:white!important;height:auto!important;overflow:visible!important;display:block}
-  body:has(#sheet-paper)>:not(#sheet-paper) {display:none!important}
-  #sheet-paper {display:block}
-  #sheet-paper * {color:black!important;background:transparent!important;border:none!important;box-shadow:none!important;overflow:visible;max-height:none}
-  #sheet-paper .weapon-card-name {margin:0}
-  #sheet-paper :is(.feat-entry,.weapon-card,.pc-action) {break-inside:avoid;border-bottom:1px solid #bbb!important;padding:6px}
-  #sheet-paper .action-kind {float:right}
 }
 @media screen {
   #app-layout #future-plan {display:block}

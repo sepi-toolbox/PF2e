@@ -626,30 +626,32 @@
 
   function pick() {
     try { if (typeof closeGearMenu === 'function') closeGearMenu(); } catch (e) {}
-    if (typeof catalogsReady === 'function' && !catalogsReady()) { alert('자료를 불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요.'); return; }
+    if (typeof catalogsReady === 'function' && !catalogsReady()) { PFUI.notice('가져오기', '자료를 불러오는 중입니다. 잠시 뒤에 다시 눌러 주세요.'); return; }
     const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
     inp.onchange = function () {
       const f = inp.files && inp.files[0]; inp.remove(); if (!f) return;
       const rd = new FileReader();
-      rd.onerror = function () { alert('파일을 읽지 못했습니다.'); };
-      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { alert('JSON 파일이 아닙니다. Foundry 캐릭터 시트의 Pathforge Importer에서 ‘Pathforge용 파일 받기’로 받은 파일을 골라 주세요.'); return; } run(j); };
+      rd.onerror = function () { PFUI.notice('가져오기 실패', '파일을 읽지 못했습니다.'); };
+      rd.onload = function () { let j = null; try { j = JSON.parse(String(rd.result)); } catch (e) { PFUI.notice('가져오기 실패', 'JSON 파일이 아닙니다. Foundry 캐릭터 시트의 Pathforge Importer에서 ‘Pathforge용 파일 받기’로 받은 파일을 골라 주세요.'); return; } run(j); };
       rd.readAsText(f);
     };
     document.body.appendChild(inp); inp.click();
   }
   async function run(json) {
-    let spec; try { spec = parse(json); } catch (e) { alert(e.message); return null; }
+    let spec; try { spec = parse(json); } catch (e) { PFUI.notice('가져오기 실패', e.message); return null; }
     const curName = ((el('f-name') || {}).value || '').trim();
     const has = !!(state.selectedClass || state.selectedAncestry);
-    if (!confirm('Foundry의 ‘' + spec.name + '’(' + spec.level + '레벨 ' + ((spec.cls && spec.cls.name) || '') + ')을(를) 가져옵니다.\n\n'
-      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' ‘' + curName + '’' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?')) return null;
+    let clsKo = (spec.cls && spec.cls.name) || '';
+    try { const c = spec.cls && PF2eClass.getClassLegacy(spec.cls.slug); if (c && c.name) clsKo = c.name; } catch (e) {}
+    if (!await PFUI.confirm({ title: '캐릭터 가져오기', ok: '가져오기', danger: has, text: 'Foundry의 ‘' + spec.name + '’(' + spec.level + '레벨 ' + clsKo + ') 캐릭터를 가져옵니다.\n\n'
+      + (has ? '지금 열려 있는 캐릭터' + (curName ? ' ‘' + curName + '’' : '') + '의 내용은 지워지고 이 캐릭터로 바뀝니다.\n남겨 두려면 취소하고 설정 메뉴에서 빈 캐릭터 칸으로 옮긴 뒤 다시 해 주세요.\n\n' : '') + '계속할까요?' })) return null;
     try { _showBootLoading('import'); } catch (e) {}
     // 옮기는 동안에는 저장과 받은 변경의 적용을 멈춘다(반쯤 옮긴 캐릭터가 올라가거나 덮이지 않게)
     const hold = on => { try { if (typeof CharSync !== 'undefined') CharSync.hold(on); } catch (e) {} };
     let rep = null;
     hold(true);
     try { rep = await apply(json); }
-    catch (e) { hold(false); try { _hideBootLoading('import'); } catch (e2) {} alert('가져오기 실패: ' + e.message); return null; }
+    catch (e) { hold(false); try { _hideBootLoading('import'); } catch (e2) {} PFUI.notice('가져오기 실패', e.message); return null; }
     hold(false);
     // 사용자가 바꾸겠다고 답한 것이므로, 내용이 크게 줄어도 저장한다
     try { if (typeof forceSaveNow === 'function' && typeof currentUser !== 'undefined' && currentUser) forceSaveNow(); } catch (e) {}
