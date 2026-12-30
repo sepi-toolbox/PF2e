@@ -45,7 +45,7 @@ assert.deepEqual([A('Leather Armor').pot, A('Leather Armor').worn], [1, false]);
 const sp = B.equipment.filter(e => e[3]?.spells).map(e => e[3].spells.map(s => s.slug + s.rank).join() + (e[3].used ? '/' + e[3].used : '') + (e[2] ? '@bag' : '')).sort();
 assert.deepEqual(sp, ['fireball3', 'fireball5', 'heal1@bag', 'invisibility2/1']);
 assert.deepEqual(B.weapons.find(w => w.spells).spells.map(s => s.slug + s.rank), ['shield0', 'heal1', 'fear1', 'invisibility2']);
-assert.equal(B.weapons.find(w => w.ko)?.ko, '자리엘의 검'); const gs = W('Greatsword'); assert.deepEqual([...w3(gs), !!gs.container], [1, 'striking', ['Frost'], true]); assert.ok(gs.container in B.equipmentContainers);
+assert.equal(B.weapons.find(w => w.ko)?.ko, '자리엘의 검'); assert.deepEqual(w3(B.weapons.find(w => w.ko)), [3, 'greaterStriking', []], '완성품의 룬'); const gs = W('Greatsword'); assert.deepEqual([...w3(gs), !!gs.container], [1, 'striking', ['Frost'], true]); assert.ok(gs.container in B.equipmentContainers);
 assert.deepEqual(made.warn.filter(x => /룬|주문/.test(x)), []); console.log('내보내기 통과');
 if (fs.existsSync(ACTOR)) {
   const back = await p.evaluate(async a => { window.confirm = () => true; const rep = await PFImport.apply(a); return { sum: __sum(), miss: rep.missing, modal: document.querySelector('#modal-overlay:not(.hidden) .modal-title')?.textContent || null }; }, JSON.parse(fs.readFileSync(ACTOR, 'utf8')));

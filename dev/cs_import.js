@@ -105,6 +105,7 @@
         // 담긴 주문: 두루마리와 완드는 Foundry 가 물건에 넣어 둔 주문, 직접 담은 지팡이는 임포터가 남긴 표식이나 설명의 목록
         spells: sp ? [{ slug: slugOf(sp), name: sp.name, rank: int(loc.heightenedLevel) || int(sp.system.level && sp.system.level.value) || 1 }] : vals(mine.spells),
         used: int(u.max) > 0 && u.value != null ? Math.max(0, int(u.max) - int(u.value)) : 0, slug: it.slug, base: s.baseItem || null, name: it.name, qty,
+        unidentified: s.identification && s.identification.status === 'unidentified' && s.identification.unidentified ? String(s.identification.unidentified.name || '') : '',
         container: (s.containerId && ids.has(s.containerId)) ? s.containerId : null,
         worn: it.type === 'armor' ? (eq.inSlot === true || (eq.carryType === 'worn' && eq.inSlot !== false)) : false,
         held: eq.carryType === 'held' || int(eq.handsHeld) > 0, invested: eq.invested === true,
@@ -333,7 +334,7 @@
     const SHIELD_ADD = { 'shield-boss': 'boss', 'shield-spikes': 'spikes' };
     const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
     const find = (g) => {
-      const adv = PFAdventure.byName('equipment', g.name); if (adv) return PF2eEquip.toLegacy(adv);
+      const adv = PFAdventure.byName('equipment', g.unidentified || g.name); if (adv) return PF2eEquip.toLegacy(adv);
       const d = legacy(g.slug) || legacy(g.base);
       if (d && d.id === 'staff' && staffSpells(g).length) return GearUses.blankStaff() || d;
       return cat.find(r => r.id === g.slug) || d;

@@ -6,7 +6,7 @@
  *   보이는 곳 마스터가 플레이어의 시트를 열었을 때, 그 세션에서 켠 모험의 것만. 고르는 창에서는 '모험용' 묶음에 따로 나온다
  *   진짜 이름 이름이 정체를 드러내는 것은 생김새로 지은 이름으로 보이고, 진짜 이름(_true)은 마스터 화면에만 나온다. 저장되는 자료에는 넣지 않는다
  *   감정      그런 물건은 문서가 둘이다. 감정한 문서는 식별값 끝이 -known 이고 _known 에 감정 전 식별값이 있다. 마스터가 가진 물건의 정보 창에서
- *             감정을 누르면 물건이 가리키는 문서만 바뀐다(이름, 설명, 특성). 룬, 횟수, 착용 상태, HP 는 물건 쪽에 있어 그대로다.
+ *             감정을 누르면 물건이 가리키는 문서만 바뀐다. 규칙은 Foundry 의 미감정과 같다: 감정 전에는 값, 레벨, 정체를 드러내는 특성, 투자 효과가 없다. 룬, 횟수, 착용 상태, HP 는 물건 쪽에 있어 그대로다.
  *             감정한 문서는 고르는 목록에 나오지 않는다
  */
 (function (root) {
@@ -23,7 +23,7 @@
 
   // ── 고르는 창 ──
   // 마스터만 보는 목록과 설명에는 진짜 이름만 적는다. 주는 물건 자체에는 보이는 이름이 들어간다
-  const asTrue = (item, d) => d && d._true ? { ...item, name_ko: d._true, name_en: d._true_en } : item;
+  const asTrue = (item, d) => { const k = d && d._true && PF2eData.ref('equipment', d.system.slug + '-known'); return k ? { ...item, ...(item.slug ? { ...PF2eEquip.brief(k), slug: item.slug } : { ...PF2eEquip.toLegacy(k), id: item.id }) } : item; };
   const items = () => docs('equipment').map(d => asTrue(PF2eEquip.brief(d), d));
   const forMaster = item => asTrue(item, isMaster() && docOf(item));
   const runes = () => docs('equipment').filter(d => d._rune).map(d => ({ ...PF2eEquip.toLegacy(d), ..._runeFields(d._rune) }));
@@ -37,7 +37,7 @@
   const names = item => { const d = isMaster() && docOf(item); return d && d._true ? [d.name_ko, d._true] : []; };      // 검색은 두 이름 모두로
 
   // ── 감정 ──
-  const SEEN = ['id', 'name_ko', 'name_en', 'desc', '_desc', 'traits'];      // 문서마다 다른 것. 나머지 수치는 물건에 있던 대로 둔다
+  const SEEN = ['id', 'name_ko', 'name_en', 'desc', '_desc', 'traits', 'level', 'price'];      // 문서마다 다른 것. 나머지 수치는 물건에 있던 대로 둔다
   const other = e => { const d = e && !e._isRune && docOf(e._data); return d ? PF2eData.ref('equipment', d._known || d.system.slug + '-known') : null; };
   const swap = (data, to) => { const o = { ...data }; for (const k of SEEN) if (to[k] !== undefined) o[k] = to[k]; return o; };
   // 정보 창의 설명 아래에 붙는 마스터 메모. 가진 물건(ref)에만 나온다
@@ -63,8 +63,8 @@
   }
 
   // ── Foundry 와 주고받기: 모험 요소는 한국어 이름으로 찾는다. Foundry 에서는 식별값이 없거나 바탕 무기의 것(longsword)이다 ──
-  const exportName = d => is(d) ? ((d._known && PF2eData.ref('equipment', d._known)) || d).name_ko : '';      // 모듈의 아이템은 감정 전 이름이다
-  const byName = (cat, name) => all(cat).find(d => d.name_ko === name) || null;     // 진짜 이름으로 오면 감정한 문서가 잡힌다
+  const exportName = d => is(d) ? d.name_ko : '';     // 미감정이면 미감정 이름이 나간다. 임포터가 어느 이름과 맞는지 보고 감정 상태를 정한다
+  const byName = (cat, name) => all(cat).find(d => d.name_ko === name) || null;     // 미감정 이름이면 감정 전 문서, 진짜 이름이면 감정한 문서
 
   root.PFAdventure = { LABEL, is, items, forMaster, names, runes, options, effects, trueName, callout, identify, exportName, byName };
 })(typeof window !== 'undefined' ? window : globalThis);

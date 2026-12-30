@@ -2,13 +2,14 @@
 //   사용(dev 폴더에서): node tools/derive/build_adventure.mjs <이름> <모험 모듈의 자료.json>   예) avernus …/adv6.json
 //   그 뒤 node tools/derive/build_books.mjs (공개할 책의 '모험' 목록), node tools/adventure_test.mjs
 //   새 모험: tools/derive/adventures/<이름>.json 을 만든다. title = 책 원제(자료를 묶는 이름), ko = 보이는 이름,
-//   items = { 모듈의 아이템 번호: { en, see(이름이 정체를 드러낼 때 대신 보일 영문 이름. 한국어 진짜 이름은 모듈의 flags trueName 에서 가져와 마스터에게만 보인다), img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과, lore: 배경이 주는 지식의 영문 이름 } }
-//   감정: 모듈 자료 옆의 true.json({ 번호: { name, desc, traits } })에서 정체가 드러난 뒤의 글을 읽어 '감정한 문서'(식별값 끝이 -known, _known = 감정 전 식별값)를 하나 더 만든다. own: 물건이 스스로 쓰는 활성화(횟수 단추를 만들지 않는다)
+//   items = { 모듈의 아이템 번호: { en, see(이름이 정체를 드러낼 때 대신 보일 영문 이름. 한국어 이름은 모듈의 미감정 이름과 진짜 이름을 쓴다), img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과, lore: 배경이 주는 지식의 영문 이름 } }
+//   감정: 모듈에서 미감정인 아이템(system.identification)은 문서를 둘 만든다. 감정 전 문서는 미감정 이름, 설명, 그림이고 값, 레벨, 시스템이 가리는 특성이 없다. 투자 아이템이면 효과도 없다(Foundry 와 같다)
+//         감정한 문서는 식별값 끝이 -known 이고 _known 에 감정 전 식별값이 있다. own: 물건이 스스로 쓰는 활성화(횟수 단추를 만들지 않는다)
 //   저장소가 공개라 모듈 삽화(ddb-images, modules/)와 모험 본문은 넣지 않는다. 아이템 자료만.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const [name, src] = process.argv.slice(2), OUT = 'data/store/adventure_items.json';
 const conf = JSON.parse(fs.readFileSync(`tools/derive/adventures/${name}.json`, 'utf8'));
-const TRUE_FILE = path.join(path.dirname(src), 'true.json'), KNOWN = fs.existsSync(TRUE_FILE) ? JSON.parse(fs.readFileSync(TRUE_FILE, 'utf8')) : {};
+const MYST = new Set(JSON.parse(fs.readFileSync('tools/derive/mystified_traits.json', 'utf8')).traits);
 let adv = JSON.parse(fs.readFileSync(src, 'utf8')); if (!adv.items) adv = Object.values(adv)[0];
 const PF = createRequire(import.meta.url)(path.resolve('cs_pf2e.js')); process.env.PF_LEGACY = '1'; for (const c of PF.CATEGORIES) PF.loadCategorySync(c);
 const APP = process.env.FOUNDRY_ICONS || '/Applications/Foundry Virtual Tabletop.app/Contents/Resources/app/public', CAT = { background: 'backgrounds' }, KIND = new Set(['background', 'weapon', 'armor', 'shield', 'equipment', 'consumable', 'treasure', 'backpack', 'ammo', 'kit']), bad = [];
@@ -26,7 +27,7 @@ for (const it of adv.items) {
   const s = JSON.parse(JSON.stringify(it.system)), desc = text(s.description.value), img = c.img || it.img, file = 'data/icons/' + img;
   if (!fs.existsSync(file)) { if (/^icons\//.test(img) && fs.existsSync(path.join(APP, img))) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.copyFileSync(path.join(APP, img), file); } else bad.push('그림 없음 ' + it.name + ' ' + img); }
   if (/@UUID|부록|undefined/.test(desc)) bad.push('남은 링크 ' + it.name + ' ' + (desc.match(/.{0,30}(@UUID|부록|undefined).{0,60}/) || [])[0]);
-  const tn = ((it.flags || {})['avernus-ch1-ko'] || {}).trueName; if (!!tn !== !!c.see) bad.push('진짜 이름과 영문 이름이 짝이 안 맞음 ' + it.name);
+  const un = (it.system.identification || {}).status === 'unidentified' ? it.system.identification.unidentified : null; if (!!un !== !!c.see) bad.push('미감정 이름과 영문 이름(see)이 짝이 안 맞음 ' + it.name);
   Object.assign(s, { slug: name + '-' + slug(c.en), description: { value: desc }, publication: { title: conf.title, remaster: true, license: 'OGL' } });
   for (const k of ['_migration', 'equipped', 'containerId', 'quantity', 'identification', 'subitems']) delete s[k];
   if (c.rune) s.rules = (s.rules || []).filter(r => !(r.key === 'ChoiceSet' && (r.choices || {}).ownedItems) && !/rulesSelections/.test(JSON.stringify(r)));   // Foundry 에서 붙일 무기를 고르는 규칙. 여기서는 무기에 바로 새긴다
@@ -40,13 +41,12 @@ for (const it of adv.items) {
     more._effects_rows = [...s.trainedSkills.value.map(x => ({ type: 'skill_trained', target: x })), ...s.trainedSkills.lore.map(x => ({ type: 'grant_lore', target: x.replace(/\s*Lore$/, '') })), ...feats.map(x => ({ type: 'grant_feat', target: x }))];
   }
   const uses = t => c.spellUses ? { _spellUses: [...new Set([...t.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {};
-  const k = KNOWN[it._id]; if (!!k !== !!c.see || (k && k.name !== tn)) bad.push('true.json 과 짝이 안 맞음 ' + it.name);
-  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(tn ? { _true: tn, _true_en: c.en } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...uses(desc) });
-  if (k) {
-    const t = text(k.desc), hid = docs.at(-1), sys = JSON.parse(JSON.stringify(s)); if (/@UUID|부록|undefined/.test(t)) bad.push('남은 링크(감정한 글) ' + tn);
-    Object.assign(sys, { slug: s.slug + '-known', description: { value: t } }); sys.traits.value = k.traits;
-    docs.push({ ...hid, _id: it._id + '-known', name: c.en, name_en: c.en, name_ko: tn, system: sys, _desc_ko: t, _known: s.slug, _true: undefined, _true_en: undefined, ...(c.own ? { _own: c.own } : {}), ...uses(t) });
-  }
+  const doc = { _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.own ? { _own: c.own } : {}), ...uses(desc) };
+  if (!un) { docs.push(doc); continue; }
+  const t = text(un.data.description.value), sys = JSON.parse(JSON.stringify(s)); if (/@UUID|부록|undefined/.test(t)) bad.push('남은 링크(미감정 글) ' + un.name);
+  Object.assign(sys, { description: { value: t }, price: { value: {} }, level: { value: 0 } }); sys.traits.value = sys.traits.value.filter(x => !MYST.has(x)); if (s.traits.value.includes('invested')) sys.rules = [];
+  docs.push({ ...doc, name: c.see, name_en: c.see, name_ko: un.name, system: sys, _desc_ko: t, ...uses(t), _true: it.name, _true_en: c.en });
+  docs.push({ ...doc, _id: it._id + '-known', system: { ...s, slug: s.slug + '-known' }, _known: s.slug });
 }
 const seen = new Set(PF.whole('equipment').filter(d => !d._gm).map(d => d.system.slug));
 for (const x of new Set(Object.values(CAT))) for (const d of PF.whole(x)) if (!d._gm) seen.add(d.system.slug);
