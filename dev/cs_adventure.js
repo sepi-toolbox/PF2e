@@ -6,7 +6,7 @@
  *   보이는 곳 마스터가 플레이어의 시트를 열었을 때, 그 세션에서 켠 모험의 것만. 고르는 창에서는 '모험용' 묶음에 따로 나온다
  *   진짜 이름 이름이 정체를 드러내는 것은 생김새로 지은 이름으로 보이고, 진짜 이름(_true)은 마스터 화면에만 나온다. 저장되는 자료에는 넣지 않는다
  *   감정      그런 물건은 문서가 둘이다. 감정한 문서는 식별값 끝이 -known 이고 _known 에 감정 전 식별값이 있다. 마스터가 가진 물건의 정보 창에서
- *             감정을 누르면 물건이 가리키는 문서만 바뀐다. 규칙은 Foundry 의 미감정과 같다: 감정 전에는 값, 레벨, 정체를 드러내는 특성, 투자 효과가 없다. 룬, 횟수, 착용 상태, HP 는 물건 쪽에 있어 그대로다.
+ *             감정을 누르면 물건이 가리키는 문서만 바뀐다. 규칙은 Foundry 의 미감정과 같다: 감정 전에는 값, 레벨, 희귀도 색, 정체를 드러내는 특성, 투자 효과가 없다. 룬, 횟수, 착용 상태, HP 는 물건 쪽에 있어 그대로다.
  *             감정한 문서는 고르는 목록에 나오지 않는다
  */
 (function (root) {
@@ -37,7 +37,7 @@
   const names = item => { const d = isMaster() && docOf(item); return d && d._true ? [d.name_ko, d._true] : []; };      // 검색은 두 이름 모두로
 
   // ── 감정 ──
-  const SEEN = ['id', 'name_ko', 'name_en', 'desc', '_desc', 'traits', 'level', 'price'];      // 문서마다 다른 것. 나머지 수치는 물건에 있던 대로 둔다
+  const SEEN = ['id', 'name_ko', 'name_en', 'desc', '_desc', 'traits', 'level', 'price', 'rarity'];      // 문서마다 다른 것. 나머지 수치는 물건에 있던 대로 둔다
   const other = e => { const d = e && !e._isRune && docOf(e._data); return d ? PF2eData.ref('equipment', d._known || d.system.slug + '-known') : null; };
   const swap = (data, to) => { const o = { ...data }; for (const k of SEEN) if (to[k] !== undefined) o[k] = to[k]; return o; };
   // 정보 창의 설명 아래에 붙는 마스터 메모. 가진 물건(ref)에만 나온다

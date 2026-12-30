@@ -3,7 +3,7 @@
 //   그 뒤 node tools/derive/build_books.mjs (공개할 책의 '모험' 목록), node tools/adventure_test.mjs
 //   새 모험: tools/derive/adventures/<이름>.json 을 만든다. title = 책 원제(자료를 묶는 이름), ko = 보이는 이름,
 //   items = { 모듈의 아이템 번호: { en, see(이름이 정체를 드러낼 때 대신 보일 영문 이름. 한국어 이름은 모듈의 미감정 이름과 진짜 이름을 쓴다), img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과, lore: 배경이 주는 지식의 영문 이름 } }
-//   감정: 모듈에서 미감정인 아이템(system.identification)은 문서를 둘 만든다. 감정 전 문서는 미감정 이름, 설명, 그림이고 값, 레벨, 시스템이 가리는 특성이 없다. 투자 아이템이면 효과도 없다(Foundry 와 같다)
+//   감정: 모듈에서 미감정인 아이템(system.identification)은 문서를 둘 만든다. 감정 전 문서는 미감정 이름, 설명, 그림이고 값, 레벨, 희귀도, 시스템이 가리는 특성이 없다. 투자 아이템이면 효과도 없다(Foundry 와 같다)
 //         감정한 문서는 식별값 끝이 -known 이고 _known 에 감정 전 식별값이 있다. own: 물건이 스스로 쓰는 활성화(횟수 단추를 만들지 않는다)
 //   저장소가 공개라 모듈 삽화(ddb-images, modules/)와 모험 본문은 넣지 않는다. 아이템 자료만.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
@@ -44,7 +44,7 @@ for (const it of adv.items) {
   const doc = { _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.own ? { _own: c.own } : {}), ...uses(desc) };
   if (!un) { docs.push(doc); continue; }
   const t = text(un.data.description.value), sys = JSON.parse(JSON.stringify(s)); if (/@UUID|부록|undefined/.test(t)) bad.push('남은 링크(미감정 글) ' + un.name);
-  Object.assign(sys, { description: { value: t }, price: { value: {} }, level: { value: 0 } }); sys.traits.value = sys.traits.value.filter(x => !MYST.has(x)); if (s.traits.value.includes('invested')) sys.rules = [];
+  Object.assign(sys, { description: { value: t }, price: { value: {} }, level: { value: 0 } }); sys.traits.value = sys.traits.value.filter(x => !MYST.has(x)); sys.traits.rarity = 'common'; if (s.traits.value.includes('invested')) sys.rules = [];
   docs.push({ ...doc, name: c.see, name_en: c.see, name_ko: un.name, system: sys, _desc_ko: t, ...uses(t), _true: it.name, _true_en: c.en });
   docs.push({ ...doc, _id: it._id + '-known', system: { ...s, slug: s.slug + '-known' }, _known: s.slug });
 }
