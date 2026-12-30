@@ -127,8 +127,8 @@ try {
   assert.ok(await p.evaluate(()=>window.testRoll.modifier===parseInt(document.querySelector('#skills-list .skill-total').textContent,10)));
   assert.equal(await p.$eval('#mobile-perception',n=>n.innerText),await p.$eval('#val-perc',n=>n.textContent));
   await tap('#sheet-skills .stat-row .stat-label');
-  await visible('.pi-modal');
-  await p.evaluate(()=>document.querySelector('.pi-modal').parentElement.click());
+  await visible('#profinfo-overlay .modal');
+  await p.evaluate(()=>document.querySelector('#profinfo-overlay').click());
   console.log('모바일 기술 굴림·지각 상세 통과');
   await load('S-cleric-prep');
   await tab('spells');

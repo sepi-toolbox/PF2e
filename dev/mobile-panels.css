@@ -4,7 +4,7 @@
 #app-layout #right-tabs .tab {min-width:0;flex:0 0 max(10% - 3px, min(16.6667% - 2.5px,75px));border:1px solid transparent;padding:0 4px;min-height:42px;transition:none;border-radius:4px}
 #app-layout #right-tabs .tab.active {color:#fff6df!important;background:#6b1616!important;box-shadow:none;border-color:#f1d7ab}
 #app-layout #right-tabs .tab:not(.active):hover {background:transparent}
-#app-layout .sheet-command,#panel-spells .spell-bonus-btn,#sheet-effects-dialog .sheet-command {
+#app-layout .sheet-command,#panel-spells .spell-bonus-btn {
   min-height:var(--tap);border:1px solid var(--rule);background:var(--face);font:inherit;color:var(--wine);padding:4px 10px;border-radius:3px
 }
 #app-layout .sheet-command[hidden] {display:none}
@@ -54,7 +54,7 @@
 #app-layout .pbr :is(.stat-label,.skill-name,.skill-total,.stat-val) {font-size:14px;font-weight:600}
 #app-layout .pbr :is(.skill-total,.stat-val) {font-variant-numeric:tabular-nums}
 #app-layout .pbr .sb-teml {gap:0}
-#app-layout .pbr .sb-teml .teml-c {border-radius:50%;height:19px;width:19px}
+#app-layout .pbr .sb-teml .teml-c {height:19px;width:18px}
 #app-layout .pbr .quick-check {width:34px;min-height:41px}
 #app-layout #sheet-skills .skill-row:nth-child(even) {background:none}
 #panel-skills.active {display:flex;flex-direction:column}
@@ -63,11 +63,6 @@
 #app-layout #sheet-vitals .box-title {margin-top:6px;gap:5px}
 #app-layout #sheet-vitals .box-title button {min-height:40px}
 #app-layout #sheet-vitals .box-title button pf-icon {display:none}
-#sheet-effects-dialog {margin:auto;inset:0;width:calc(100vw - 16px);padding:0;border:1px solid var(--rule);max-height:88dvh;background:var(--vellum);color:var(--text)}
-#sheet-effects-dialog::backdrop {background:#27160880}
-#sheet-effects-dialog header {position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;color:var(--vellum);background:var(--wine)}
-#sheet-effects-dialog h2 {margin:0;font-size:16px}
-#sheet-effects-body {padding:10px}
 #app-layout #panel-weapons .weapon-card:not(.weapon-nat) {position:relative}
 #app-layout #panel-weapons .weapon-card:not(.weapon-nat) .weapon-card-name {padding-right:78px;min-height:44px;flex-wrap:wrap;overflow-wrap:anywhere}
 #app-layout #panel-weapons .weapon-card-foot {display:flex;gap:4px;flex-wrap:nowrap}
@@ -120,7 +115,7 @@
 #panel-spells .ps-pip svg {width:21px;height:24px}
 #app-layout #panel-spells .ritual-top {flex-direction:row;gap:6px;justify-content:flex-end}
 #app-layout #panel-spells .ritual-top .add-btn {min-height:40px;font-size:14px!important}
-#modal-overlay.pc-spell-picker .modal {width:97vw;max-height:94dvh;height:94dvh}
+#modal-overlay:not(.pf-form) .modal {width:97vw;max-height:94dvh;height:94dvh}
 #modal-overlay.pc-spell-picker .modal-list {min-width:0;width:100%}
 #modal-overlay.pc-spell-picker :is(.ps-filter,.ps-book) {min-height:40px;min-width:30px}
 #modal-overlay.pc-spell-picker .ps-option {min-height:46px;display:flex;gap:7px}
@@ -129,8 +124,8 @@
 .ps-preview {background:var(--face);line-height:1.6;padding:8px 10px;border:1px solid var(--rule);font-size:14px;overflow-wrap:anywhere}
 .ps-preview .modal-detail-title {display:none}
 .ps-preview .modal-detail-en {font-size:13px;color:var(--text2)}
-#modal-overlay.pc-spell-picker .modal-footer {padding-bottom:var(--picker-bottom)}
-#modal-overlay.pc-spell-picker .modal-footer .btn {margin:0}
+#modal-overlay:not(.pf-form) .modal-footer {padding:10px 12px var(--picker-bottom)}
+#modal-overlay .modal-footer .btn {margin:0}
 #modal-overlay .modal-footer {flex-shrink:0}
 #modal-overlay .modal-list-header {max-height:30dvh;overflow:auto}
 /* 동료 */
@@ -193,7 +188,7 @@
 #app-layout #panel-spells #spell-content-focus {display:flex;flex-direction:column}
 #app-layout #panel-spells .spell-slot-row .spell-slot-name {white-space:normal;overflow-wrap:anywhere}
 #app-layout #panel-spells .spell-header-bar .spell-teml {display:flex;gap:1px}
-#app-layout #panel-spells .spell-teml .teml {border-radius:50%;font-size:12px}
+#app-layout #panel-spells .spell-teml .teml {font-size:12px}
 #app-layout #panel-spells .ps-line .ps-sig[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--wine)}
 #app-layout #right-tabs .tab pf-icon {display:none}
 #app-layout #profile-grid #about-deity .growth-slot {width:100%;margin:0}

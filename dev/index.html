@@ -729,10 +729,6 @@ body{
   #spell-content-class.view-font #spell-ranks-container,
   #spell-content-class:not(.view-font) #spell-divine-font-section {display:none!important}
 }
-.bonus-spell-list{padding:6px 4px;}
-.bonus-spell-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border-bottom:1px solid var(--border);}
-.bonus-spell-label{font-size:13px;font-weight:600;color:var(--text);}
-.bonus-spell-sel{font-size:13px;padding:5px 10px;background:var(--bg2);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;min-width:70px;}
 .spell-header-left{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .spell-header-stats{display:flex;gap:8px;align-items:center;font-size:12px;flex-wrap:wrap;}
 .spell-stat{color:var(--text2);display:flex;align-items:center;gap:3px;}
@@ -1056,23 +1052,13 @@ table.pf2e p{margin:0;}
   /* 모달 닫기: 데스크톱 ✕ 숨기고, 모바일 "닫기" 버튼 표시 */
   .modal-close{display:none !important;}
   .modal-close-mobile{display:block !important;}
-  /* 지식(Lore) 모달은 독립 모달로 .modal-close-mobile/.btn-cancel이 없음 →
-     전역 모바일 숨김에 걸려 닫기 버튼이 사라졌음. 이 모달에 한해 ✕와 완료 버튼을 되살린다. */
-  #lore-modal .modal-close{display:block !important;}
-  #lore-modal .modal-footer .btn-confirm{display:block !important;width:100%;padding:12px;font-size:14px;}
 }
 /* ── 숙련 정보 팝업(cs_profinfo.js) — 기술·내성·지각·클래스DC 클릭 시 ── */
-.pi-overlay{position:fixed;inset:0;background:rgba(35,24,12,0.55);z-index:10002;display:flex;align-items:center;justify-content:center;padding:16px;}
-.pi-modal{background:#ece1c7 url("data/fvtt-assets/sheet/parchment.webp") repeat;border:1px solid var(--border2);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.4);width:100%;max-width:460px;max-height:88vh;overflow-y:auto;padding:18px;color:var(--text);}
-.pi-title{font-family:"Eczar",var(--bs);font-size:19px;font-weight:700;color:var(--accent);margin-bottom:12px;}
 .pi-card{background:linear-gradient(180deg,rgba(255,250,238,.5),rgba(231,216,184,.5)),var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;}
 .pi-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
 .pi-roll{display:inline-flex;align-items:center;gap:4px;background:#6e1414 url("data/fvtt-assets/sheet/red_bg.webp") repeat;border:1px solid #7a1d1d;color:#f3e7cd;border-radius:6px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--bs);transition:filter .12s;flex-shrink:0;}
 .pi-roll:hover{filter:brightness(1.1);}
 .pi-label{font-size:15px;font-weight:700;color:var(--text);}
-.pi-teml{display:inline-flex;gap:4px;}
-.pi-teml-b{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
-.pi-teml-b.on{background:var(--accent);color:#f3e7cd;border-color:var(--accent);}
 .pi-cols{display:inline-flex;gap:14px;margin-left:auto;}
 .pi-col{text-align:center;min-width:30px;}
 .pi-col-h{font-size:9px;color:var(--text2);text-transform:uppercase;letter-spacing:.3px;margin-bottom:2px;}
@@ -1100,9 +1086,7 @@ table.pf2e p{margin:0;}
 .pi-act-rank{font-size:10px;color:var(--text2);}
 .pi-act-cost .action-glyph{font-size:15px;}
 .pi-act-detail{font-size:12px;line-height:1.6;color:var(--text2);padding:6px 2px 10px;}
-.pi-finish{width:100%;margin-top:4px;padding:11px;background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--bs);transition:filter .12s;}
-.pi-finish:hover{filter:brightness(1.05);}
-@media(max-width:900px){ .pi-modal{max-width:none;max-height:92vh;} .pi-cols{margin-left:0;width:100%;justify-content:flex-start;margin-top:6px;} }
+@media(max-width:900px){ .pi-cols{margin-left:0;width:100%;justify-content:flex-start;margin-top:6px;} }
 
 /* ══════════════════════════════════
    ARMOR OPTIONS MODAL (강화/탄력 룬·재질·부피)
@@ -1144,11 +1128,8 @@ table.pf2e p{margin:0;}
 .equip-subtab:hover{color:var(--text);}
 .equip-subtab.active{color:var(--accent);border-bottom-color:var(--accent);}
 .equip-give-buy{display:flex;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);}
-.equip-give-buy button{flex:1;padding:10px;border:1px solid var(--border2);border-radius:4px;font-size:13px;cursor:pointer;font-weight:600;}
-.equip-give-buy .btn-give{background:var(--bg4);color:var(--text);}
-.equip-give-buy .btn-give:hover{border-color:var(--accent);color:var(--accent);}
-.equip-give-buy .btn-buy{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);}
-.equip-give-buy .btn-buy:hover{background:var(--accent);color:#fff;}
+.equip-give-buy button{flex:1;min-height:37px;padding:6px 14px;border:1px solid #5d1810;border-radius:2px;background:var(--leather);--inlay:#bd9251;color:#fff0c9;box-shadow:inset 0 0 0 1px #bc874aba;font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.equip-give-buy button:hover{filter:brightness(1.28);}
 .modal-currency{display:flex;align-items:center;gap:16px;margin-left:auto;}
 .modal-currency-item{display:flex;align-items:center;gap:5px;font-size:12px;}
 .modal-currency-item .coin{width:24px;height:24px;border-radius:50%;display:inline-block;}
@@ -1937,8 +1918,9 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </section>
   </div>
   <dialog onclose="_closeChipMenu()" id="sheet-effects-dialog" aria-labelledby="effects-title">
-    <header><h2 id="effects-title">효과</h2><button class="sheet-command" onclick="this.closest('dialog').close()">완료</button></header>
-    <div id="sheet-effects-body"></div>
+    <header><h2 id="effects-title">효과</h2><button class="modal-close" onclick="this.closest('dialog').close()" aria-label="닫기"><pf-icon name=close></pf-icon></button></header>
+    <div id="sheet-effects-body" tabindex="-1" autofocus></div>
+    <footer class="pf-dialog-foot"><button class="pf-button" onclick="this.closest('dialog').close()">닫기</button></footer>
   </dialog>
   <aside id="sheet-checks" aria-label="영웅 점수와 판정"></aside>
 
@@ -2165,7 +2147,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </div>
       <!-- 저항/약점 -->
       <div data-desktop="summary-effects" id="resistances-display" style="display:none;padding:4px 8px;margin-top:2px;">
-        <div style="font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">저항 Resistances</div>
+        <div style="font-size:9px;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;">저항</div>
         <div id="resistances-list" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
       </div>
       <hr class="divider">
@@ -2256,8 +2238,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <div class="spell-teml" id="spell-teml"></div>
           <div style="display:flex;gap:12px;font-size:11px;color:var(--text2);">
             <div style="text-align:center;"><div class="bd-label" id="spell-key-label">Wis</div><div class="bd-val" id="spell-key-val" style="font-weight:700;color:var(--text);">0</div></div>
-            <div style="text-align:center;"><div class="bd-label">Prof</div><div class="bd-val" id="spell-prof-val" style="font-weight:700;color:var(--text);">0</div></div>
-            <div style="text-align:center;"><div class="bd-label">Item</div><div class="bd-val" id="spell-item-val" style="font-weight:700;color:var(--text);">0</div></div>
+            <div style="text-align:center;"><div class="bd-label">숙련</div><div class="bd-val" id="spell-prof-val" style="font-weight:700;color:var(--text);">0</div></div>
+            <div style="text-align:center;"><div class="bd-label">장비</div><div class="bd-val" id="spell-item-val" style="font-weight:700;color:var(--text);">0</div></div>
           </div>
           <button class="spell-bonus-btn" onclick="openBonusSpellsModal()">보너스 주문</button>
           <span id="rank-spell" style="display:none;"></span>
@@ -2302,8 +2284,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           <div class="spell-teml" id="spell-teml-focus"></div>
           <div style="display:flex;gap:12px;font-size:11px;color:var(--text2);">
             <div style="text-align:center;"><div class="bd-label" id="spell-key-label-f">Wis</div><div class="bd-val" id="spell-key-val-f" style="font-weight:700;color:var(--text);">0</div></div>
-            <div style="text-align:center;"><div class="bd-label">Prof</div><div class="bd-val" id="spell-prof-val-f" style="font-weight:700;color:var(--text);">0</div></div>
-            <div style="text-align:center;"><div class="bd-label">Item</div><div class="bd-val" id="spell-item-val-f" style="font-weight:700;color:var(--text);">0</div></div>
+            <div style="text-align:center;"><div class="bd-label">숙련</div><div class="bd-val" id="spell-prof-val-f" style="font-weight:700;color:var(--text);">0</div></div>
+            <div style="text-align:center;"><div class="bd-label">장비</div><div class="bd-val" id="spell-item-val-f" style="font-weight:700;color:var(--text);">0</div></div>
           </div>
           <span id="rank-spell-focus" style="display:none;"></span>
         </div>
@@ -2338,7 +2320,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           </div>
           <div id="mobile-equip-add" class="mobile-only">
             <button class="wtop-btn" onclick="openEquipBrowse()">장비 추가</button>
-            <button class="wtop-btn" onclick="addContainer()">수납함</button>
+            <button class="wtop-btn" onclick="editContainer()">수납함</button>
             <button class="wtop-btn" onclick="addFormula()">제조법</button>
           </div>
           <div class="bulk-inline" title="과적 기준, 한계=근력+10">
@@ -2348,7 +2330,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           </div>
           <div class="pc-only" id="gear-tools">
             <button onclick="openEquipBrowse()">장비 추가</button>
-            <button onclick="addContainer()">수납함 추가</button>
+            <button onclick="editContainer()">수납함 추가</button>
             <button onclick="addFormula()">제조법 추가</button>
             <button class="pf-print" onclick="DesktopGear.print()">인쇄</button>
           </div>
@@ -2361,7 +2343,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="spell-subtab" id="equip-inv-tab-formula" onclick="switchEquipInvTab('formula')">제조법</span>
         <span style="margin-left:auto;display:flex;gap:4px;align-items:center;padding-right:8px;">
           <button class="add-btn" onclick="openEquipBrowse()" style="font-size:10px;padding:4px 10px;">장비 추가</button>
-          <button class="add-btn" onclick="addContainer()" style="font-size:10px;padding:4px 10px;">수납함 추가</button>
+          <button class="add-btn" onclick="editContainer()" style="font-size:10px;padding:4px 10px;">수납함 추가</button>
         </span>
       </div>
       <!-- 메인 인벤토리 -->
@@ -2386,17 +2368,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       <button type="button" class="pf-print mobile-only" id="mobile-gear-print" aria-label="장비 목록 인쇄" onclick="DesktopGear.print()">
         <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V3h14v4M6 17H2V7h20v10h-4m-12-4h12v8H6zM9 16h6m-6 2h6m2-8h2"/></svg>
       </button>
-      <dialog id="mobile-container" aria-labelledby="container-title">
-        <form>
-          <h3 id="container-title" class="gear-heading">수납함 설정</h3>
-          <fieldset>
-            <label>이름<input name="bagName" type="text" maxlength="64" required placeholder="수납함 이름"></label>
-            <label>내용물 부피 제외<input name="ignoreBulk" type="checkbox"></label>
-          </fieldset>
-          <fieldset><label>수납함 이름순 표시<input name="sorted" type="checkbox"></label></fieldset>
-          <div><button type="button" id="bag-delete">삭제</button><button type="button" onclick="this.closest('dialog').close()">취소</button><button type="submit">완료</button></div>
-        </form>
-      </dialog>
     </div><!-- /#panel-equip -->
 
     <!-- ── 기술 Skills ── -->
@@ -2404,7 +2375,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <div class="mobile-only" id="mobile-senses"></div>
     <!-- Skills -->
     <div class="box" id="sheet-skills" data-desktop="sheet-checks">
-      <div class="box-title">기술 Skills</div>
+      <div class="box-title">기술</div>
       <div id="skills-list"></div>
       <div class="mobile-only stat-row pbr">
         <button class="quick-check" type="button" title="지각 바로 굴리기"></button>
@@ -2460,7 +2431,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div id="pc-action-costs" class="action-checks" role="group" aria-label="행동 비용"></div>
         <div class="action-query">
           <input type="search" id="action-search" placeholder="행동 검색" aria-label="행동 검색">
-          <select id="action-scope" aria-label="검색 범위"><option value="names">이름</option><option value="all">이름과 설명</option><option value="traits">특성</option></select>
+          <span id="action-scope" class="action-scope" role="group" aria-label="검색 범위"></span>
         </div>
         <div class="action-commands">
           <button class="pf-print sheet-command pc-only" onclick="DesktopSheet.print('actions')">인쇄</button>
@@ -2473,24 +2444,6 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   </div><!-- /#right-content -->
 
 </div><!-- /#app-layout -->
-
-    <!-- 지식 편집 모달 — 커스텀 지식만 Add/Remove (부여 지식은 목록에만 표시). -->
-<div class="modal-overlay hidden" id="lore-modal">
-  <div class="modal" style="max-width:440px;">
-    <div class="modal-header"><h2 id="lore-modal-title" style="flex:1;">지식 Lore</h2><button class="modal-close" onclick="closeLoreModal()" aria-label="닫기"><pf-icon name=close></pf-icon></button></div>
-    <div class="modal-body" style="display:block;padding:16px;">
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <button class="btn" onclick="addCustomLore()">추가 Add</button>
-        <input id="lore-add-name" class="cur-input" placeholder="지식 이름 (예: 검술 지식)" style="flex:1;padding:6px 8px;" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomLore();}">
-      </div>
-      <div id="lore-modal-list"></div>
-      <div id="lore-modal-empty" style="color:var(--text2);font-size:12px;padding:8px 0;">추가한 지식이 없습니다. 위에 이름을 입력하고 ‘추가’를 누르세요.</div>
-    </div>
-    <div class="modal-footer"><button class="btn btn-confirm" onclick="closeLoreModal()">완료 Finished</button></div>
-  </div>
-</div>
-
-
 
 <!-- ═══════════════ MODAL ═══════════════ -->
 <div class="modal-overlay hidden" id="modal-overlay">

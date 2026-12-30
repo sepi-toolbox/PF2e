@@ -441,7 +441,7 @@ function acceptArmorOptions() {
 }
 function _aoptCloseModal() {
   _aoptRestoreModal();
-  const overlay = document.getElementById('modal-overlay'); if (overlay) overlay.classList.add('hidden');
+  const overlay = document.getElementById('modal-overlay'); if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('pf-form'); }
   modalType = null; modalSelected = null;
 }
 
@@ -457,6 +457,7 @@ function _renderArmorOpt() {
   const titleEl = document.getElementById('modal-title');
   if (!body || !foot) return;
   body.classList.remove('detail-open');
+  document.getElementById('modal-overlay').classList.add('pf-form');
   const name = document.getElementById('armor-name')?.value || '';
   const worn = !!name;
   if (titleEl) titleEl.textContent = '갑옷 옵션';
@@ -488,7 +489,7 @@ function _renderArmorOpt() {
       <div class="aopt-fields">
         ${field('재질', matLabel, 'material')}
         <div class="aopt-row">
-          <span class="aopt-label">부피 오버라이드</span>
+          <span class="aopt-label">부피 직접 정하기</span>
           ${_chipSel(`<select class="aopt-select" onchange="_aoptSetBulk(this.value)">${bulkOpts}</select>`)}
         </div>
       </div>
@@ -517,6 +518,7 @@ function _aoptSetBulk(v) {
 
 // ── 재질 피커 = 표준 획득 팝업(목록 modal-options + 상세 modal-detail + 통화 푸터, 획득/구매) ──
 function _aoptPickerChrome(titleTxt) {
+  document.getElementById('modal-overlay').classList.remove('pf-form');
   const titleEl = document.getElementById('modal-title'); if (titleEl) titleEl.textContent = titleTxt;
   _aoptRestoreModal();  // 표준 2단 body 확보 (#modal-options / #modal-detail 재생성)
   const sh = document.querySelector('#modal-overlay .modal-list-header'); if (sh) sh.style.display = 'none'; // 짧은 목록 → 검색 숨김
@@ -527,7 +529,7 @@ function _aoptPickerChrome(titleTxt) {
     <div class="modal-currency-item">${coinIcon('sp',20)}<span class="coin-val" id="mc-sp">${document.getElementById('cur-sp')?.value||0}</span></div>
     <div class="modal-currency-item">${coinIcon('cp',20)}<span class="coin-val" id="mc-cp">${document.getElementById('cur-cp')?.value||0}</span></div>
   </div>
-  <button class="btn btn-cancel" onclick="_aoptBack()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">← 갑옷 옵션으로</button>`;
+  <button class="btn btn-cancel" onclick="_aoptBack()">뒤로</button>`;
 }
 function _aoptRow(item, sel) {
   return `<div class="opt-row${sel ? ' selected' : ''}" data-pk="${item._pk}" onclick="_aoptSelectPick('${item._pk}')">
@@ -539,7 +541,7 @@ function _aoptRow(item, sel) {
 }
 function _renderMaterialPicker() {
   const cur = state.armorMaterial;
-  _aoptPickerChrome('정밀 재질 (Material)');
+  _aoptPickerChrome('정밀 재질');
   const opts = document.getElementById('modal-options');
   const mats = _armorMaterials();   // data/armor_materials.json 단일 소스
   if (!mats.length) {  // 미로드 → 로드 후 재렌더
@@ -1712,90 +1714,32 @@ function containerLabel(name) {
   return text.innerHTML;
 }
 let sortContainersByName = false;
-function editMobileContainer(index) {
-  const dialog = document.getElementById('mobile-container');
-  const form = dialog.querySelector('form');
-  const fields = form.elements;
+// 수납함 추가(번호 없음)와 설정(번호 있음)은 같은 창이다.
+function editContainer(index) {
   const bag = state.containers?.[index];
-  fields.bagName.value = bag ? bag.name : '이름 없는 수납함';
-  fields.ignoreBulk.checked = !!bag?.ignoreBulk;
-  fields.sorted.checked = sortContainersByName;
-  const del = document.getElementById('bag-delete');
-  del.hidden = !bag;
-  del.onclick = () => {
-    if (bag && removeContainer(index)) dialog.close();
-  };
-  form.onsubmit = event => {
-    event.preventDefault();
-    const name = fields.bagName.value.trim();
-    if (!name) { fields.bagName.focus(); return; }
-    const changes = {name, ignoreBulk:fields.ignoreBulk.checked};
-    if (bag) Object.assign(bag, changes);
-    else (state.containers ||= []).push({...changes,items:[]});
-    sortContainersByName = fields.sorted.checked;
-    dialog.close();
-    renderContainers();
-    renderEquip();
-    recalcAll();
-    save();
-  };
-  dialog.showModal();
+  const name = bag ? bag.name : '배낭';
+  const box = _openFormModal({ type: 'container', title: bag ? '수납함 설정' : '수납함 추가', ok: bag ? '확인' : '추가', onOk: () => saveContainer(index), html: `
+    <div class="form-field"><label for="bag-name">이름</label><input id="bag-name" type="text" maxlength="64" value="${containerLabel(name).replace(/"/g, '&quot;')}"></div>
+    <div class="form-tags">${['배낭', '벨트 주머니', '자루', '허리 가방'].map(n => `<button type="button" class="pf-button small" onclick="document.getElementById('bag-name').value=this.textContent">${n}</button>`).join('')}</div>
+    <div class="form-checks">
+      <label><input type="checkbox" id="bag-ignore"${bag?.ignoreBulk ? ' checked' : ''}> 안에 든 물건의 부피를 총 부피에서 뺀다</label>
+      <label><input type="checkbox" id="bag-sorted"${sortContainersByName ? ' checked' : ''}> 수납함을 이름순으로 보여 준다</label>
+    </div>` });
+  box.querySelector('#bag-name').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) saveContainer(index); };
+  if (bag) document.querySelector('#modal-overlay .modal-footer').prepend(PFUI.button('삭제', () => { if (removeContainer(index)) closeModal(); }, 'pf-button btn danger'));
 }
-function addContainer() {
-  if (window.innerWidth <= 900) return editMobileContainer();
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'container-add';
-  document.getElementById('modal-title').textContent = '수납함 추가';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('#modal-overlay .modal');
-  if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
-
-  const container = document.getElementById('modal-options');
-  const presets = [
-    {name:'배낭', bulk:1, desc:'일반적인 모험가 배낭.'},
-    {name:'벨트 주머니', bulk:'L', desc:'허리에 차는 작은 주머니.'},
-    {name:'자루', bulk:'L', desc:'물건을 넣는 간단한 자루.'},
-    {name:'허리 가방', bulk:'L', desc:'허리에 착용하는 가방.'},
-  ];
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">수납함 종류를 고르거나 직접 입력하세요.</div>
-    ${presets.map(p => `<div class="opt-row" style="cursor:pointer;" onclick="createContainer('${p.name}')">
-      <div class="opt-row-icon"><pf-icon name=pack></pf-icon></div>
-      <span class="opt-row-name">${p.name}</span>
-      <span style="font-size:10px;color:var(--text2);">${p.desc}</span>
-    </div>`).join('')}
-    <hr class="divider" style="margin:12px 0;">
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <input id="container-custom-name" placeholder="직접 입력..." style="flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:13px;"
-        onkeydown="if(event.key==='Enter')createContainer(this.value)">
-      <button onclick="createContainer(document.getElementById('container-custom-name').value)" style="padding:8px 16px;background:var(--accent);color:#000;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">추가</button>
-    </div>
-    <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text2);cursor:pointer;">
-      <input type="checkbox" id="container-ignore-bulk" style="accent-color:var(--accent);width:16px;height:16px;">
-      이 수납함 안의 아이템 부피를 총 부피에 포함하지 않음
-    </label>
-  </div>`;
-}
-
-function createContainer(name) {
-  if (!name) return;
-  if (!state.containers) state.containers = [];
-  const ignoreBulk = document.getElementById('container-ignore-bulk')?.checked || false;
-  state.containers.push({name, items:[], ignoreBulk});
-  renderContainers();
-  renderEquip(); // 이동 드롭다운 갱신
-  save();
+function saveContainer(index) {
+  const input = document.getElementById('bag-name'), name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  const changes = { name, ignoreBulk: document.getElementById('bag-ignore').checked }, bag = state.containers?.[index];
+  if (bag) Object.assign(bag, changes);
+  else (state.containers ||= []).push({ ...changes, items: [] });
+  sortContainersByName = document.getElementById('bag-sorted').checked;
   closeModal();
+  renderContainers();
+  renderEquip();
+  recalcAll();
+  save();
 }
 
 function changeContainerQty(ci, ii, delta) {
@@ -1872,7 +1816,7 @@ function renderContainers() {
         </div>${GearUses.below(item, ref)}
       </div>`;
     });
-    html += `<div class="mobile-only bag-edit"><button onclick="editMobileContainer(${ci})">수납함 편집</button></div></div>`;
+    html += `<div class="mobile-only bag-edit"><button onclick="editContainer(${ci})">수납함 설정</button></div></div>`;
     el.insertAdjacentHTML('beforeend', html);
   });
 }
@@ -2224,24 +2168,13 @@ function updateSpellTemlBadges() {
 function openBonusSpellsModal() {
   if (!state.bonusSpellSlots) state.bonusSpellSlots = {};
   const maxRank = Math.min(10, Math.ceil((getLevel() || 1) / 2)) || 1;
-  const clsName = state.selectedClass ? state.selectedClass.name : '';
-  document.getElementById('modal-overlay').classList.remove('hidden');
-  document.getElementById('modal-title').textContent = `${clsName} 보너스 주문`.trim();
-  const searchEl = document.getElementById('modal-search'); if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar'); if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm'); if (confirmBtn) confirmBtn.style.display = 'none';
-  modalType = 'bonus-spells';
   let rows = '';
   for (let r = 0; r <= maxRank; r++) {
     const cur = state.bonusSpellSlots[r] || 0;
-    const label = r === 0 ? '캔트립 (랭크 0)' : `${r}랭크 주문`;
     const opts = [0, 1, 2, 3, 4, 5].map(n => `<option value="${n}" ${n === cur ? 'selected' : ''}>+${n}</option>`).join('');
-    rows += `<div class="bonus-spell-row"><div class="bonus-spell-label">${label}</div>${_chipSel(`<select class="bonus-spell-sel" onchange="_onBonusSpellChange(${r},this.value)">${opts}</select>`)}</div>`;
+    rows += `<div class="form-line"><label>${r === 0 ? '캔트립' : r + '랭크 주문'}</label>${_chipSel(`<select class="bonus-spell-sel" onchange="_onBonusSpellChange(${r},this.value)">${opts}</select>`)}</div>`;
   }
-  document.getElementById('modal-options').innerHTML = `<div class="bonus-spell-list">${rows}</div>`;
-  const detail = document.getElementById('modal-detail'); if (detail) detail.innerHTML = '<div class="modal-detail-empty">랭크별로 추가 주문 슬롯 수를 정합니다(재주와 아이템 등으로 얻은 보너스).</div>';
-  const listEl = document.querySelector('#modal-overlay .modal-list'); if (listEl) listEl.style.display = '';
-  const footer = document.querySelector('#modal-overlay .modal-footer'); if (footer) footer.innerHTML = '<button class="btn btn-cancel" onclick="closeModal()">닫기</button>';
+  _openFormModal({ type: 'bonus-spells', title: '보너스 주문', html: `<p class="form-note">재주와 아이템으로 얻은 추가 주문 슬롯을 랭크마다 정합니다.</p>${rows}` });
 }
 function _onBonusSpellChange(r, val) {
   if (!state.bonusSpellSlots) state.bonusSpellSlots = {};
@@ -2369,7 +2302,7 @@ function renderFeats() {
       const hAncestry = h.ancestry === '*' ? '다재다능한 유산' : h.ancestry || '';
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${rarName('heritage', h, h.name_ko)} (${h.name_en||''})</span>
+          <span style="flex:1;color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('heritage', h)}${rarName('heritage', h, h.name_ko)}</span>
         </div>
         <div class="feat-src"><span class="tag-meta">유산</span> <span class="tag-meta">${hAncestry}</span></div>
         <div class="feat-detail">
@@ -2401,7 +2334,7 @@ function renderFeats() {
       const sdesc = (typeof resolveDescRefs === 'function') ? resolveDescRefs(_selSub.desc || '') : (_selSub.desc || '');
       sdiv.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('feat',_selSub):''}${_selSub.name_ko} <span style="color:var(--text2);font-size:10px;margin-left:4px;">${_selSub.name_en||''}</span></span>
+          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${typeof iconImg==='function'?iconImg('feat',_selSub):''}${_selSub.name_ko}</span>
         </div>
         <div class="feat-src"><span class="tag-meta">${_selSub.subclass_type||'서브클래스'}</span></div>
         <div class="feat-detail"><div style="line-height:1.6;">${sdesc}</div></div>`;
@@ -2460,7 +2393,7 @@ function renderFeats() {
       // 서브클래스 선택 특성 desc는 인트로만 남기고 옵션 목록(<ul>)은 선택 박스로 대체
       const _descShown = _isSubChoice ? String(desc).split(/<ul/i)[0].split(/<hr/i)[0] : desc;
       const subBox = _isSubChoice ? `<div style="margin-top:8px;padding:8px 10px;background:var(--bg3);border-radius:6px;border-left:3px solid var(--accent);">
-          <div style="font-weight:600;font-size:12px;margin-bottom:3px;display:inline-flex;align-items:center;gap:4px;">${typeof iconImg==='function'?iconImg('feat',_sub):''}${_sub.name_ko} <span style="color:var(--text2);font-weight:400;font-size:10px;">${_sub.name_en||''}</span></div>
+          <div style="font-weight:600;font-size:12px;margin-bottom:3px;display:inline-flex;align-items:center;gap:4px;">${typeof iconImg==='function'?iconImg('feat',_sub):''}${_sub.name_ko}</div>
           <div style="font-size:11px;line-height:1.6;color:var(--text2);">${typeof resolveDescRefs==='function'?resolveDescRefs(_sub.desc||''):(_sub.desc||'')}</div>
         </div>` : '';
       // 클래스 선택 특성(신성/신성한 샘): 확정된 신격·성별화·신성 원천을 카드 안에 표시(재주 탭)
@@ -2474,7 +2407,7 @@ function renderFeats() {
       }
       div.innerHTML = `
         <div class="feat-card-header" style="display:flex;align-items:center;gap:4px;width:100%;margin-bottom:2px;">
-          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${rarName('feat', featData, text(f.name || labels[t] + ' 재주').replace(/ (\([A-Za-z][^()]*\))$/, ' <span class="feat-original">$1</span>'))}</span>${featCostGlyph(featData,featSlug(f))}${redDot}
+          <span style="color:var(--text);font-size:12px;display:inline-flex;align-items:center;">${iconImg('feat', featData)}${rarName('feat', featData, text(f.name || labels[t] + ' 재주').replace(/ (\([A-Za-z](?:[^()]|\([^()]*\))*\))$/, ' <span class="feat-original">$1</span>'))}</span>${featCostGlyph(featData,featSlug(f))}${redDot}
           <span style="flex:1;"></span>
           ${choiceBadge ? `<span style="font-size:10px;color:var(--accent);flex-shrink:0;">[${text(choiceBadge)}]</span>` : ''}
           <span class="mobile-only feat-level">${Number(f.level || featData?.feat_level) || 1}</span>
@@ -2732,8 +2665,7 @@ function openEquipBrowse(combatType = null, spare = false) {
     <div class="modal-currency-item">${coinIcon('gp',20)}<span class="coin-val" id="mc-gp">${document.getElementById('cur-gp')?.value||0}</span></div>
     <div class="modal-currency-item">${coinIcon('sp',20)}<span class="coin-val" id="mc-sp">${document.getElementById('cur-sp')?.value||0}</span></div>
     <div class="modal-currency-item">${coinIcon('cp',20)}<span class="coin-val" id="mc-cp">${document.getElementById('cur-cp')?.value||0}</span></div>
-  </div>
-  <button class="btn btn-cancel" onclick="closeModal()" style="width:100%;padding:12px;font-size:14px;margin-top:6px;">닫기</button>`;
+  </div>`;
 
   DesktopGear.open(combatType);
 }
@@ -3071,65 +3003,21 @@ function openCustomCreateModal(createType, catId, equipMode = null) {
   _customInvCat = catId;
   _customTraits = [];
 
-  // 기존 오버레이가 있으면 제거
-  document.getElementById('custom-create-overlay')?.remove();
-
-  const overlay = document.createElement('div');
-  overlay.id = 'custom-create-overlay';
-  if (equipMode) overlay.dataset.equipMode = equipMode;
-  overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:10000;display:flex;align-items:center;justify-content:center;';
-
-  const panel = document.createElement('div');
-  panel.style.cssText = 'background:var(--bg2);border:2px solid var(--accent);border-radius:10px;width:90%;max-width:400px;max-height:85vh;overflow-y:auto;padding:16px;';
-  overlay.appendChild(panel);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeCustomCreateModal(); });
-
-  const s = 'width:100%;padding:8px 10px;font-size:13px;background:var(--bg3);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;box-sizing:border-box;';
-  const catLabel = ({weapon:'무기',shield:'방패'})[catId] || INV_CATEGORIES.find(c => c.id === catId)?.label || '아이템';
-
-  // 타입 버튼
-  let typeBtns = '';
-  if (catId === 'weapon-shield') {
-    typeBtns = `
-      <button onclick="_setCustomType('weapon')" class="custom-type-btn${_customEquipType==='weapon'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='weapon'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='weapon'?'var(--bg)':'var(--text)'};">무기</button>
-      <button onclick="_setCustomType('shield')" class="custom-type-btn${_customEquipType==='shield'?' active':''}" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:${_customEquipType==='shield'?'var(--accent)':'var(--bg3)'};color:${_customEquipType==='shield'?'var(--bg)':'var(--text)'};">방패</button>`;
-  } else if (catId === 'armor') {
-    typeBtns = `<button class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">갑옷</button>`;
-  } else {
-    typeBtns = `<button class="custom-type-btn active" style="flex:1;padding:8px 4px;font-size:12px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:var(--accent);color:var(--bg);">장비</button>`;
-  }
-
-  panel.innerHTML = `
-    <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:12px;">${catLabel} 추가</div>
-    ${['weapon','shield','armor'].includes(catId) ? '' : `<div style="display:flex;gap:6px;margin-bottom:12px;" id="custom-type-btns">${typeBtns}</div>`}
-    <div style="margin-bottom:8px;">
-      <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">이름 *</div>
-      <input id="ce-name" type="text" placeholder="아이템 이름" style="${s}">
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <div style="flex:1;">
-        <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">부피</div>
-        ${_chipSel(`<select id="ce-bulk" style="${s}">
-          <option value="0">\u2014 (없음)</option><option value="L">L (가벼움)</option>
-          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-        </select>`)}
-      </div>
-      <div style="flex:1;">
-        <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">가격</div>
-        <input id="ce-price" type="text" placeholder="예: 5gp" style="${s}">
-      </div>
+  closeCustomCreateModal();
+  const label = ({ weapon: '무기', shield: '방패' })[catId] || INV_CATEGORIES.find(c => c.id === catId)?.label || '아이템';
+  const overlay = PFUI.overlay({ id: 'custom-create-overlay', title: label + ' 직접 만들기', close: closeCustomCreateModal,
+    buttons: [['취소', closeCustomCreateModal], ['추가', _addCustomEquip, true]], html: `
+    <div class="form-field"><label for="ce-name">이름</label><input id="ce-name" type="text" placeholder="아이템 이름"></div>
+    <div class="form-pair">
+      <div class="form-field"><label>부피</label>${_chipSel(`<select id="ce-bulk">
+        <option value="0">없음</option><option value="L">가벼움 (L)</option>
+        <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+      </select>`, { block: true })}</div>
+      <div class="form-field"><label for="ce-price">가격</label><input id="ce-price" type="text" placeholder="예: 5gp"></div>
     </div>
     <div id="ce-type-fields"></div>
-    <div style="margin-bottom:12px;">
-      <div style="font-size:11px;color:var(--text2);margin-bottom:2px;">설명</div>
-      <textarea id="ce-desc" rows="2" placeholder="특수 효과나 설명" style="${s}resize:vertical;"></textarea>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <button onclick="_addCustomEquip()" style="flex:1;padding:10px;background:var(--accent);color:var(--bg);border:none;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;">추가</button>
-      <button onclick="closeCustomCreateModal()" style="flex:1;padding:10px;background:var(--bg4);color:var(--text2);border:1px solid var(--border);border-radius:6px;font-size:13px;cursor:pointer;">취소</button>
-    </div>`;
-
-  document.body.appendChild(overlay);
+    <div class="form-field"><label for="ce-desc">설명</label><textarea id="ce-desc" rows="3" placeholder="특수 효과나 설명"></textarea></div>` });
+  if (equipMode) overlay.dataset.equipMode = equipMode;
   _updateCustomTypeFields();
 }
 
@@ -3137,18 +3025,6 @@ function closeCustomCreateModal() {
   document.getElementById('custom-create-overlay')?.remove();
 }
 
-function _setCustomType(type) {
-  _customEquipType = type;
-  _customTraits = [];
-  document.querySelectorAll('#custom-type-btns .custom-type-btn').forEach(b => {
-    b.style.background = 'var(--bg3)';
-    b.style.color = 'var(--text)';
-  });
-  const idx = {gear:0, weapon:1, armor:2, shield:3}[type] || 0;
-  const btns = document.querySelectorAll('#custom-type-btns .custom-type-btn');
-  if (btns[idx]) { btns[idx].style.background = 'var(--accent)'; btns[idx].style.color = 'var(--bg)'; }
-  _updateCustomTypeFields();
-}
 
 // 특성 드롭다운 옵션 = TRAIT_DB(배열, v526~) 순회. Object.keys(배열)이 인덱스만 뱉던 버그 대체.
 function _traitOptionsHtml() {
@@ -3189,132 +3065,130 @@ function _renderCustomTraitTags() {
 function _updateCustomTypeFields() {
   const c = document.getElementById('ce-type-fields');
   if (!c) return;
-  const s = 'width:100%;padding:8px 10px;font-size:13px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:4px;outline:none;box-sizing:border-box;';
-  const half = 'flex:1;min-width:0;';
 
   if (_customEquipType === 'weapon') {
     c.innerHTML = `
-      <div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px;background:var(--bg3);">
-        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;">무기 속성</div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">피해</div>
-            <input id="ce-damage" type="text" placeholder="예: 1d8 S" style="${s}">
+      <div class="form-group">
+        <h3 class="form-head">무기 속성</h3>
+        <div class="form-pair">
+          <div class="form-field">
+            <label>피해</label>
+            <input id="ce-damage" type="text" placeholder="예: 1d8 S">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">손</div>
-            ${_chipSel(`<select id="ce-hands" style="${s}">
+          <div class="form-field">
+            <label>손</label>
+            ${_chipSel(`<select id="ce-hands">
               <option value="1">한손</option><option value="2">양손</option><option value="1+">한손+</option>
-            </select>`)}
+            </select>`, { block: true })}
           </div>
         </div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">사거리 (ft)</div>
-            <input id="ce-range" type="number" placeholder="근접은 비워두세요" style="${s}">
+        <div class="form-pair">
+          <div class="form-field">
+            <label>사거리 (피트)</label>
+            <input id="ce-range" type="number" placeholder="근접은 비워두세요">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">재장전</div>
-            ${_chipSel(`<select id="ce-reload" style="${s}">
+          <div class="form-field">
+            <label>재장전</label>
+            ${_chipSel(`<select id="ce-reload">
               <option value="">없음</option><option value="0">0</option><option value="1">1</option><option value="2">2</option>
-            </select>`)}
+            </select>`, { block: true })}
           </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">분류</div>
-            ${_chipSel(`<select id="ce-category" style="${s}">
+        <div class="form-pair">
+          <div class="form-field">
+            <label>분류</label>
+            ${_chipSel(`<select id="ce-category">
               <option value="단순 근접">단순 근접</option><option value="단순 원거리">단순 원거리</option>
               <option value="군용 근접">군용 근접</option><option value="군용 원거리">군용 원거리</option>
               <option value="고급 근접">고급 근접</option><option value="고급 원거리">고급 원거리</option>
               <option value="비무장">비무장</option>
-            </select>`)}
+            </select>`, { block: true })}
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">그룹</div>
-            <input id="ce-group" type="text" placeholder="예: 칼" style="${s}">
+          <div class="form-field">
+            <label>그룹</label>
+            <input id="ce-group" type="text" placeholder="예: 칼">
           </div>
         </div>
-        <div style="margin-top:6px;">
-          <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">특성</div>
-          <div style="display:flex;gap:4px;margin-bottom:4px;">
+        <div class="form-field">
+          <label>특성</label>
+          <div>
             ${_chipSel(`<select id="ce-trait-select" onchange="_addCustomTrait()"><option value="">— 특성 선택 —</option>${_traitOptionsHtml()}</select>`, { icon: '＋ 특성 추가' })}
           </div>
-          <div id="ce-traits-tags" style="display:flex;flex-wrap:wrap;gap:4px;"></div>
+          <div id="ce-traits-tags" class="form-tags"></div>
         </div>
       </div>`;
   } else if (_customEquipType === 'armor') {
     c.innerHTML = `
-      <div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px;background:var(--bg3);">
-        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;">갑옷 속성</div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">AC 보너스</div>
-            <input id="ce-ac" type="number" value="0" style="${s}">
+      <div class="form-group">
+        <h3 class="form-head">갑옷 속성</h3>
+        <div class="form-pair">
+          <div class="form-field">
+            <label>AC 보너스</label>
+            <input id="ce-ac" type="number" value="0">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">민첩 상한</div>
-            <input id="ce-dex" type="number" placeholder="없으면 비움" style="${s}">
-          </div>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">판정 페널티</div>
-            <input id="ce-check" type="number" value="0" style="${s}">
-          </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">이동 속도 페널티</div>
-            <input id="ce-speed" type="number" value="0" style="${s}">
+          <div class="form-field">
+            <label>민첩 상한</label>
+            <input id="ce-dex" type="number" placeholder="없으면 비움">
           </div>
         </div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">근력 요구</div>
-            <input id="ce-str" type="number" value="0" style="${s}">
+        <div class="form-pair">
+          <div class="form-field">
+            <label>판정 페널티</label>
+            <input id="ce-check" type="number" value="0">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">분류</div>
-            ${_chipSel(`<select id="ce-category" style="${s}">
+          <div class="form-field">
+            <label>이동 속도 페널티</label>
+            <input id="ce-speed" type="number" value="0">
+          </div>
+        </div>
+        <div class="form-pair">
+          <div class="form-field">
+            <label>근력 요구</label>
+            <input id="ce-str" type="number" value="0">
+          </div>
+          <div class="form-field">
+            <label>분류</label>
+            ${_chipSel(`<select id="ce-category">
               <option value="경갑">경갑</option><option value="평갑">평갑</option><option value="중갑">중갑</option>
-            </select>`)}
+            </select>`, { block: true })}
           </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">그룹</div>
-            <input id="ce-group" type="text" placeholder="예: 가죽" style="${s}">
+        <div class="form-pair">
+          <div class="form-field">
+            <label>그룹</label>
+            <input id="ce-group" type="text" placeholder="예: 가죽">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">특성</div>
+          <div class="form-field">
+            <label>특성</label>
             ${_chipSel(`<select id="ce-trait-select" onchange="_addCustomTrait()"><option value="">— 선택 —</option>${_traitOptionsHtml()}</select>`, { icon: '＋ 특성 추가' })}
           </div>
         </div>
-        <div id="ce-traits-tags" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;"></div>
+        <div id="ce-traits-tags" class="form-tags"></div>
       </div>`;
   } else if (_customEquipType === 'shield') {
     c.innerHTML = `
-      <div style="border:1px solid var(--border);border-radius:6px;padding:10px;margin-bottom:8px;background:var(--bg3);">
-        <div style="font-size:11px;font-weight:600;color:var(--accent);margin-bottom:8px;">방패 속성</div>
-        <div style="display:flex;gap:8px;margin-bottom:6px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">AC 보너스</div>
-            <input id="ce-ac" type="number" value="2" style="${s}">
+      <div class="form-group">
+        <h3 class="form-head">방패 속성</h3>
+        <div class="form-pair">
+          <div class="form-field">
+            <label>AC 보너스</label>
+            <input id="ce-ac" type="number" value="2">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">이동 속도 페널티</div>
-            <input id="ce-speed" type="number" value="0" style="${s}">
+          <div class="form-field">
+            <label>이동 속도 페널티</label>
+            <input id="ce-speed" type="number" value="0">
           </div>
         </div>
-        <div style="display:flex;gap:8px;">
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">경도</div>
-            <input id="ce-hardness" type="number" value="5" style="${s}">
+        <div class="form-pair">
+          <div class="form-field">
+            <label>경도</label>
+            <input id="ce-hardness" type="number" value="5">
           </div>
-          <div style="${half}">
-            <div style="font-size:10px;color:var(--text2);margin-bottom:2px;">HP / 파손 한계</div>
-            <div style="display:flex;gap:4px;">
-              <input id="ce-hp" type="number" value="20" placeholder="HP" style="${s}">
-              <input id="ce-bt" type="number" value="10" placeholder="파손 한계" style="${s}">
+          <div class="form-field">
+            <label>HP / 파손 한계</label>
+            <div class="form-pair tight">
+              <input id="ce-hp" type="number" value="20" placeholder="HP">
+              <input id="ce-bt" type="number" value="10" placeholder="파손 한계">
             </div>
           </div>
         </div>
@@ -3431,50 +3305,17 @@ function removePet(i) {
 
 function editPet(i) {
   const p = state.pets[i];
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'pet-edit';
-  document.getElementById('modal-title').textContent = p.name + ' 편집';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) listEl.style.display = '';
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.innerHTML = '';
-
-  const is = 'width:50px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:4px;border-radius:4px;font-size:13px;text-align:center;';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:12px;font-size:12px;">
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <div style="flex:1;"><label style="font-size:9px;color:var(--text2);">이름</label><input id="pe-name" value="${p.name}" style="width:100%;${is}"></div>
-      <div><label style="font-size:9px;color:var(--text2);">유형</label><input id="pe-type" value="${p.type||''}" style="width:80px;${is}"></div>
-    </div>
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <div><label style="font-size:9px;color:var(--text2);">AC</label><input id="pe-ac" type="number" value="${p.ac}" style="${is}"></div>
-      <div><label style="font-size:9px;color:var(--text2);">HP 최대</label><input id="pe-hpmax" type="number" value="${p.hp.max}" style="${is}"></div>
-      <div><label style="font-size:9px;color:var(--text2);">이동</label><input id="pe-speed" type="number" value="${p.speed}" style="${is}"></div>
-      <div><label style="font-size:9px;color:var(--text2);">크기</label><input id="pe-size" value="${p.size||'소형'}" style="width:50px;${is}"></div>
-    </div>
-    <div style="font-size:10px;color:var(--accent);margin-bottom:4px;">능력치 수정치</div>
-    <div style="display:flex;gap:4px;margin-bottom:8px;">
-      ${['str','dex','con','int','wis','cha'].map(a => `<div style="text-align:center;"><div style="font-size:8px;color:var(--text2);">${a.toUpperCase()}</div><input id="pe-${a}" type="number" value="${p[a]||0}" style="width:36px;${is}"></div>`).join('')}
-    </div>
-    <div style="font-size:10px;color:var(--accent);margin-bottom:4px;">내성/지각</div>
-    <div style="display:flex;gap:4px;margin-bottom:8px;">
-      ${[['fort','인내'],['ref','반사'],['will','의지'],['perc','지각']].map(([k,l]) => `<div style="text-align:center;"><div style="font-size:8px;color:var(--text2);">${l}</div><input id="pe-${k}" type="number" value="${p[k]||0}" style="width:42px;${is}"></div>`).join('')}
-    </div>
-    <div style="margin-bottom:8px;"><label style="font-size:9px;color:var(--text2);">감각</label><input id="pe-senses" value="${p.senses||''}" style="width:100%;${is}"></div>
-    <div style="margin-bottom:8px;">
-      <label style="font-size:9px;color:var(--text2);">공격 (줄마다: 이름,명중,피해)</label>
-      <textarea id="pe-attacks" style="width:100%;min-height:50px;${is};text-align:left;">${(p.attacks||[]).map(a=>a.name+','+a.hit+','+a.dmg).join('\n')}</textarea>
-    </div>
-    <div style="margin-bottom:8px;"><label style="font-size:9px;color:var(--text2);">메모</label><textarea id="pe-notes" style="width:100%;min-height:40px;${is};text-align:left;">${p.notes||''}</textarea></div>
-    <button onclick="applyPetEdit(${i})" style="width:100%;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">저장</button>
-  </div>`;
+  const esc = x => String(x ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const box = (id, label, value, type = 'number') => `<div class="form-field"><label for="pe-${id}">${label}</label><input id="pe-${id}" type="${type}" value="${esc(value)}"></div>`;
+  const row = (list, cls = '') => `<div class="form-pair ${cls}">${list.join('')}</div>`;
+  _openFormModal({ type: 'pet-edit', title: p.name + ' 편집', ok: '저장', onOk: () => applyPetEdit(i), html:
+    row([box('name', '이름', p.name, 'text'), box('type', '유형', p.type, 'text')])
+    + row([box('ac', 'AC', p.ac), box('hpmax', 'HP 최대', p.hp.max), box('speed', '이동 속도', p.speed), box('size', '크기', p.size || '소형', 'text')])
+    + '<h3 class="form-head">능력치 수정치</h3>' + row(ATTRIBUTES.map(a => box(a, ATTR_KO[a], p[a] || 0)), 'tight')
+    + '<h3 class="form-head">내성과 지각</h3>' + row([['fort', '인내'], ['ref', '반사'], ['will', '의지'], ['perc', '지각']].map(([k, l]) => box(k, l, p[k] || 0)), 'tight')
+    + box('senses', '감각', p.senses, 'text')
+    + `<div class="form-field"><label for="pe-attacks">공격 (줄마다 이름, 명중, 피해)</label><textarea id="pe-attacks" rows="3">${esc((p.attacks || []).map(a => a.name + ',' + a.hit + ',' + a.dmg).join('\n'))}</textarea></div>
+    <div class="form-field"><label for="pe-notes">메모</label><textarea id="pe-notes" rows="3">${esc(p.notes)}</textarea></div>` });
 }
 
 function applyPetEdit(i) {

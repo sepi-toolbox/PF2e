@@ -4,46 +4,55 @@ const _catKo = {ancestry:'혈통',class:'클래스',general:'일반',skill:'기�
 //  REST & CONDITION MODALS
 // ═══════════════════════════════════════════════
 
-function openRestModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'rest';
-  document.getElementById('modal-title').textContent = '휴식 Rest';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
+// ── 작은 창의 공용 틀(휴식, 초기화, 이동 속도, HP, 지식, 보너스 주문, 능력치 증강 …) ──
+//   제목 줄, 폭, 버튼 자리가 모두 같다. o = {type, title, html, ok, onOk, danger}
+//   ok 가 있으면 [취소][ok], 없으면(바로 적용되는 창) [닫기] 하나.
+function _openFormModal(o) {
+  const ov = document.getElementById('modal-overlay'), footer = ov.querySelector('.modal-footer');
+  ov.classList.remove('hidden', 'pc-gear-picker', 'pc-conditions', 'pc-spell-picker');
+  ov.classList.add('pf-form');
+  modalType = o.type; modalSelected = null;
+  document.getElementById('modal-title').textContent = o.title;
+  const box = document.getElementById('modal-options');
+  box.innerHTML = o.html || ''; box.scrollTop = 0;
+  footer.style.display = '';
+  footer.replaceChildren(PFUI.button(o.ok ? '취소' : '닫기', closeModal, 'pf-button btn btn-cancel'));
+  if (o.ok) footer.append(PFUI.button(o.ok, o.onOk, 'pf-button btn btn-confirm' + (o.danger ? ' danger' : '')));
+  return box;
+}
+// 한 줄 = 이름, 숫자 칸, (단위 또는 바로 실행하는 버튼)
+function _formLine(o) {
+  return `<div class="form-line"><label for="${o.id}">${o.label}</label>
+    <input type="number" id="${o.id}" min="0" value="${o.value || 0}" onkeydown="if(event.key==='Enter')${o.run}()">
+    ${o.button ? `<button type="button" class="pf-button" onclick="${o.run}()">${o.button}</button>` : `<span>${o.unit || ''}</span>`}</div>`;
+}
 
+function openRestModal() {
   const conMod = Math.max(1, getMod('con'));
   const lv = getLevel();
   const hpRecover = conMod * lv;
 
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <p style="font-size:12px;color:var(--text2);line-height:1.6;margin-bottom:12px;border-left:3px solid var(--accent);padding-left:10px;">
-      캐릭터는 매일 8시간의 수면이 필요합니다. 휴식은 보통 밤에 하지만, 낮에도 같은 효과를 얻습니다. 24시간에 한 번만 휴식 효과를 받을 수 있습니다.
-    </p>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
-        <input type="checkbox" id="rest-hp" checked style="accent-color:var(--accent);width:18px;height:18px;">
+  _openFormModal({ type: 'rest', title: '휴식', ok: '적용', onOk: applyRest, html: `
+    <p class="form-note">매일 8시간을 자야 합니다. 휴식의 효과는 24시간에 한 번만 받을 수 있습니다.</p>
+    <div class="form-checks">
+      <label>
+        <input type="checkbox" id="rest-hp" checked>
         HP를 건강 수정치 × 레벨만큼 회복 (${hpRecover} HP)${getHeritageEffects(state.selectedHeritage).restBonusHp ? ` + 언덕 하플링 보너스 (${lv} HP)` : ''}
       </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
-        <input type="checkbox" id="rest-fatigue" checked style="accent-color:var(--accent);width:18px;height:18px;">
-        피로(Fatigued) 상태 해제
+      <label>
+        <input type="checkbox" id="rest-fatigue" checked>
+        피로 상태 해제
       </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
-        <input type="checkbox" id="rest-doomed" checked style="accent-color:var(--accent);width:18px;height:18px;">
-        파멸(Doomed)과 탈진(Drained) 수치 1 감소
+      <label>
+        <input type="checkbox" id="rest-doomed" checked>
+        파멸과 탈력 수치 1 감소
       </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
-        <input type="checkbox" id="rest-spells" checked style="accent-color:var(--accent);width:18px;height:18px;">
+      <label>
+        <input type="checkbox" id="rest-spells" checked>
         주문 슬롯 회복
       </label>
-      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
-        <input type="checkbox" id="rest-items" checked style="accent-color:var(--accent);width:18px;height:18px;">
+      <label>
+        <input type="checkbox" id="rest-items" checked>
         아이템의 충전과 하루 횟수 회복
       </label>
     </div>
@@ -80,16 +89,7 @@ ${_chipSel(`        <select id="rest-expert-skill" style="width:100%;padding:6px
       <div style="font-size:11px;color:var(--text2);margin-bottom:8px;">집착할 지식 분야를 변경합니다.</div>
       <input id="rest-obsession-topic" type="text" value="${_getObsessionTopic()}" placeholder="새 지식 분야..." style="width:100%;padding:6px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;font-size:12px;">
     </div>` : ''}
-    <div style="display:flex;gap:8px;margin-top:16px;">
-      <button onclick="applyRest()" style="flex:1;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;">적용</button>
-      <button onclick="closeModal()" style="padding:10px 20px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;font-size:13px;cursor:pointer;">취소</button>
-    </div>
-  </div>`;
-
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.innerHTML = '';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) listEl.style.display = '';
+` });
 }
 
 // 재주 식별은 slug 기준(featSlug가 저장 id/이름을 카탈로그 slug로 해소) — 이름 편집에도 안전.
@@ -203,48 +203,14 @@ function openConditionModal() { DesktopGear.conditions(); }
 function renderConditionList() { DesktopGear.render(); }
 
 function openResetModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'reset-confirm';
-  document.getElementById('modal-title').textContent = '슬롯 초기화';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) listEl.style.display = '';
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.innerHTML = '';
-
   const slot = typeof currentSlot !== 'undefined' ? currentSlot : 'slot1';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:20px;text-align:center;">
-    <div style="font-size:14px;color:var(--red-light);font-weight:700;margin-bottom:12px;">현재 슬롯 (${slot})의 모든 데이터를 삭제합니다</div>
-    <div style="font-size:12px;color:var(--text2);margin-bottom:16px;line-height:1.6;">
-      이 작업은 되돌릴 수 없습니다.<br>
-      혈통, 클래스, 재주, 주문, 장비 등 모든 데이터가 초기화됩니다.
-    </div>
-    <label style="display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;margin-bottom:16px;">
-      <input type="checkbox" id="reset-confirm-check" onchange="document.getElementById('reset-confirm-btn').disabled=!this.checked" style="accent-color:var(--red);width:18px;height:18px;">
-      삭제에 동의합니다
-    </label>
-    <div style="display:flex;gap:8px;justify-content:center;">
-      <button id="reset-confirm-btn" disabled onclick="executeReset()" style="padding:10px 24px;background:var(--red);color:#fff;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;opacity:0.5;">삭제</button>
-      <button onclick="closeModal()" style="padding:10px 24px;background:var(--bg4);color:var(--text2);border:1px solid var(--border2);border-radius:4px;font-size:13px;cursor:pointer;">취소</button>
-    </div>
-  </div>`;
-
-  // 체크박스 상태에 따라 버튼 opacity 변경
-  const check = document.getElementById('reset-confirm-check');
-  const btn = document.getElementById('reset-confirm-btn');
-  if (check && btn) {
-    check.onchange = () => {
-      btn.disabled = !check.checked;
-      btn.style.opacity = check.checked ? '1' : '0.5';
-    };
-  }
+  _openFormModal({ type: 'reset-confirm', title: '슬롯 초기화', ok: '삭제', onOk: executeReset, danger: true, html: `
+    <p class="form-warn">현재 슬롯(${slot})의 모든 데이터를 삭제합니다</p>
+    <p class="form-note">혈통, 클래스, 재주, 주문, 장비가 모두 지워지며 되돌릴 수 없습니다.</p>
+    <div class="form-checks"><label><input type="checkbox" id="reset-confirm-check"> 삭제에 동의합니다</label></div>` });
+  const btn = document.querySelector('#modal-overlay .btn-confirm');
+  btn.id = 'reset-confirm-btn'; btn.disabled = true;
+  document.getElementById('reset-confirm-check').onchange = e => { btn.disabled = !e.target.checked; };
 }
 
 function executeReset() {
@@ -260,60 +226,22 @@ function executeReset() {
 }
 
 function openSpeedModal() {
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'speed-edit';
-  document.getElementById('modal-title').textContent = '이동 속도 관리';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) listEl.style.display = '';
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.innerHTML = '';
-
   if (!state.extraSpeeds) state.extraSpeeds = {};
-  const baseSpeed = document.getElementById('speed')?.value || '25';
-  const inputStyle = 'width:60px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:6px;border-radius:4px;font-size:14px;text-align:center;';
-  const types = [['climb','등반'],['swim','수영'],['fly','비행'],['burrow','굴착']];
-
-  // 이동 속도의 계산 내역(계산 코어) — 우측 detail 패널에 표시
-  const detailEl = document.getElementById('modal-detail');
-  let _spS = null; try { _spS = (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; } catch (e) { _spS = null; }
-  if (detailEl && _spS) {
-    const land = _spS.speeds.land || { value: 0, mods: [] };
-    const mods = (land.mods || []).filter(m => m.enabled !== false && m.value);
-    const TYPE_KO = { circumstance: '상황', status: '상태', item: '아이템', untyped: '', ability: '' };
-    const row = (l, v) => `<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:13px"><span>${l}</span><strong>${v}</strong></div>`;
-    detailEl.innerHTML = `<div style="padding:16px;">
-        <div style="color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px"><pf-icon name=action></pf-icon> 이동 속도 계산</div>
-        ${mods.map(m => row(String(m.label || m.slug || '').replace(/</g, '&lt;') + (TYPE_KO[m.type] ? ' <span style="color:#888;font-size:11px">' + TYPE_KO[m.type] + '</span>' : ''), (m.value > 0 ? '+' : '') + m.value)).join('')}
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">${row('합계', land.value + '피트')}</div>
-      </div>`;
+  const line = (key, label, value) => _formLine({ id: `speed-edit-${key}`, label, value, unit: '피트', run: 'applySpeedChanges' });
+  // 이동 속도의 계산 내역(계산 코어)
+  let core = null; try { core = (typeof PFBridge !== 'undefined') ? PFBridge.current() : null; } catch (e) { core = null; }
+  let calc = '';
+  if (core) {
+    const land = core.speeds.land || { value: 0, mods: [] };
+    const TYPE_KO = { circumstance: '상황', status: '상태', item: '아이템' };
+    const row = (l, v) => `<div><span>${l}</span><b>${v}</b></div>`;
+    calc = `<h3 class="form-head">이동 속도 계산</h3><div class="form-sum">
+      ${(land.mods || []).filter(m => m.enabled !== false && m.value).map(m => row(String(m.label || m.slug || '').replace(/</g, '&lt;') + (TYPE_KO[m.type] ? ` <small>${TYPE_KO[m.type]}</small>` : ''), fmtBonus(m.value))).join('')}
+      ${row('합계', land.value + '피트')}</div>`;
   }
-
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:12px;">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=action></pf-icon> 기본 이동 속도</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <input type="number" id="speed-edit-base" value="${baseSpeed}" min="0" onkeydown="if(event.key==='Enter')applySpeedChanges()" style="${inputStyle}">
-        <span style="font-size:12px;color:var(--text2);">피트</span>
-      </div>
-    </div>
-    ${types.map(([key, label]) => `
-    <div style="border:1px solid var(--border);border-radius:6px;padding:12px;margin-bottom:8px;">
-      <div style="font-size:12px;color:var(--text2);margin-bottom:6px;">${label} 속도</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <input type="number" id="speed-edit-${key}" value="${state.extraSpeeds[key]||0}" min="0" onkeydown="if(event.key==='Enter')applySpeedChanges()" style="${inputStyle}">
-        <span style="font-size:12px;color:var(--text2);">피트 (0 = 없음)</span>
-      </div>
-    </div>`).join('')}
-    <button onclick="applySpeedChanges()" style="width:100%;padding:10px;background:var(--accent);color:#000;border:none;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;margin-top:8px;">적용</button>
-  </div>`;
+  _openFormModal({ type: 'speed-edit', title: '이동 속도', ok: '적용', onOk: applySpeedChanges, html:
+    [['base', '기본'], ['climb', '등반'], ['swim', '수영'], ['fly', '비행'], ['burrow', '굴착']].map(([k, l]) => line(k, l, k === 'base' ? document.getElementById('speed')?.value || 25 : state.extraSpeeds[k])).join('')
+    + '<p class="form-note">0은 그 이동 속도가 없다는 뜻입니다.</p>' + calc });
 }
 
 function applySpeedChanges() {
@@ -330,66 +258,14 @@ function applySpeedChanges() {
 }
 
 function openHpModal() {
-  const cur = parseInt(document.getElementById('hp-cur').value)||0;
-  const max = parseInt(document.getElementById('hp-max').value)||0;
-  const temp = parseInt(document.getElementById('hp-temp').value)||0;
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'hp-edit';
-  document.getElementById('modal-title').textContent = 'HP 관리';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('#modal-overlay .modal');
-  if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
-
-  const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="text-align:center;margin-bottom:16px;">
-      <div style="font-size:12px;color:var(--text2);">현재 HP</div>
-      <div style="font-size:28px;font-weight:700;color:var(--text);">${cur} <span style="color:var(--text2);font-size:16px;">/ ${max}</span></div>
-      ${temp > 0 ? '<div style="font-size:12px;color:#999;">임시 HP: +' + temp + '</div>' : ''}
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=heart></pf-icon> 회복</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="hp-heal-val" min="0" value="0" onkeydown="if(event.key==='Enter')applyHpHeal()" style="${inputStyle}">
-          <button onclick="applyHpHeal()" style="padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=sword></pf-icon> 피해</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="hp-dmg-val" min="0" value="0" onkeydown="if(event.key==='Enter')applyHpDamage()" style="${inputStyle}">
-          <button onclick="applyHpDamage()" style="padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=tool></pf-icon> HP 직접 설정</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="hp-set-val" min="0" value="${cur}" onkeydown="if(event.key==='Enter')applyHpSet()" style="${inputStyle}">
-          <button onclick="applyHpSet()" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=shield></pf-icon> 임시 HP 설정</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="hp-temp-set" min="0" value="${temp}" onkeydown="if(event.key==='Enter')applyHpTemp()" style="${inputStyle}">
-          <button onclick="applyHpTemp()" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
-        </div>
-      </div>
-    </div>
-  </div>`;
+  const num = id => parseInt(document.getElementById(id)?.value) || 0;
+  const cur = num('hp-cur'), max = num('hp-max'), temp = num('hp-temp');
+  _openFormModal({ type: 'hp-edit', title: 'HP', html: `
+    <div class="form-big">${cur} <small>/ ${max}</small>${temp > 0 ? `<div>임시 HP +${temp}</div>` : ''}</div>`
+    + _formLine({ id: 'hp-heal-val', label: '회복', button: '회복', run: 'applyHpHeal' })
+    + _formLine({ id: 'hp-dmg-val', label: '피해', button: '피해', run: 'applyHpDamage' })
+    + _formLine({ id: 'hp-set-val', label: '현재 HP', value: cur, button: '변경', run: 'applyHpSet' })
+    + _formLine({ id: 'hp-temp-set', label: '임시 HP', value: temp, button: '변경', run: 'applyHpTemp' }) });
 }
 
 function applyHpHeal() {
@@ -433,61 +309,13 @@ function applyHpTemp() {
 }
 
 function openShieldHpModal() {
-  const cur = parseInt(document.getElementById('shield-hp-cur')?.value)||0;
-  const max = parseInt(document.getElementById('shield-hp')?.value)||0;
-  const hard = parseInt(document.getElementById('shield-hard')?.value)||0;
-  const bt = Math.floor(max/2);
-  const name = document.getElementById('shield-name')?.value||'방패';
-
-  const overlay = document.getElementById('modal-overlay');
-  overlay.classList.remove('hidden');
-  modalType = 'shield-hp';
-  document.getElementById('modal-title').textContent = name + ' HP';
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) confirmBtn.style.display = 'none';
-  const listEl = document.querySelector('#modal-overlay .modal-list');
-  if (listEl) { listEl.style.display = ''; listEl.style.width = '100%'; listEl.style.borderRight = 'none'; }
-  const detail = document.getElementById('modal-detail');
-  if (detail) detail.style.display = 'none';
-  const modalEl = document.querySelector('#modal-overlay .modal');
-  if (modalEl && window.innerWidth > 900) { modalEl.style.maxWidth = '420px'; modalEl.style.height = 'auto'; }
-
-  const inputStyle = 'flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px;border-radius:4px;font-size:14px;text-align:center;';
-  const container = document.getElementById('modal-options');
-  container.innerHTML = `<div style="padding:16px;">
-    <div style="text-align:center;margin-bottom:16px;">
-      <div style="font-size:12px;color:var(--text2);">방패 HP</div>
-      <div style="font-size:28px;font-weight:700;color:var(--text);">${cur} <span style="color:var(--text2);font-size:16px;">/ ${max}</span></div>
-      <div style="font-size:11px;color:var(--text2);margin-top:4px;">경도: ${hard} | 파손 기준: ${bt}</div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=tool></pf-icon> 수리 (회복)</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="shield-heal-val" min="0" value="0" onkeydown="if(event.key==='Enter')applyShieldHeal()" style="${inputStyle}">
-          <button onclick="applyShieldHeal()" style="padding:8px 16px;background:var(--green);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=sword></pf-icon> 피해</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="shield-dmg-val" min="0" value="0" onkeydown="if(event.key==='Enter')applyShieldDamage()" style="${inputStyle}">
-          <button onclick="applyShieldDamage()" style="padding:8px 16px;background:var(--red);color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:13px;font-weight:600;">확인</button>
-        </div>
-      </div>
-      <div style="border:1px solid var(--border);border-radius:6px;padding:12px;">
-        <div style="font-size:12px;color:var(--text2);margin-bottom:6px;"><pf-icon name=tool></pf-icon> HP 직접 설정</div>
-        <div style="display:flex;gap:6px;">
-          <input type="number" id="shield-set-val" min="0" value="${cur}" onkeydown="if(event.key==='Enter')applyShieldSet()" style="${inputStyle}">
-          <button onclick="applyShieldSet()" style="padding:8px 16px;background:var(--bg4);color:var(--text);border:1px solid var(--border2);border-radius:4px;cursor:pointer;font-size:13px;">확인</button>
-        </div>
-      </div>
-    </div>
-  </div>`;
+  const num = id => parseInt(document.getElementById(id)?.value) || 0;
+  const cur = num('shield-hp-cur'), max = num('shield-hp'), hard = num('shield-hard');
+  _openFormModal({ type: 'shield-hp', title: (document.getElementById('shield-name')?.value || '방패') + ' HP', html: `
+    <div class="form-big">${cur} <small>/ ${max}</small><div>경도 ${hard}, 파손 한계 ${Math.floor(max / 2)}</div></div>`
+    + _formLine({ id: 'shield-heal-val', label: '수리', button: '수리', run: 'applyShieldHeal' })
+    + _formLine({ id: 'shield-dmg-val', label: '피해', button: '피해', run: 'applyShieldDamage' })
+    + _formLine({ id: 'shield-set-val', label: '현재 HP', value: cur, button: '변경', run: 'applyShieldSet' }) });
 }
 
 function applyShieldHeal() {
@@ -800,7 +628,7 @@ function openDeityPicker() {
     `<div class="opt-row" data-id="${d.id}" data-s="${((d.name_ko||'')+' '+(d.name_en||'')+' '+(d.domains_ko||[]).join(' ')).toLowerCase()}" onclick="previewDeity('${d.id}',this)">
       ${typeof iconImg==='function'&&iconImg('deity',d)?`<div class="opt-row-icon" style="background:none;">${iconImg('deity',d)}</div>`:''}
       <span class="opt-row-name" style="flex:1;">${rarName('deity', d, d.name_ko)}</span>
-      <span class="choice-tag">${weaponRefHtml(d.weapon)} / ${(d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join(', ')}</span>
+      <span class="choice-tag">${[weaponRefHtml(d.weapon), (d.sanctification||[]).map(s=>s==='holy'?'신성':'불경').join(', ')].filter(Boolean).join(' / ')}</span>
     </div>`;
   const items = (_pinned ? _pinHeader(_pinNote) + _deityRow(_pinned) + _pinHeader(_PIN_REST) : '') + _deities.filter(d => !_pinned || d.id !== _pinned.id).map(_deityRow).join('');
   document.getElementById('modal-overlay').classList.remove('hidden');
@@ -850,7 +678,7 @@ function previewDeity(id, row) {
   document.querySelectorAll('#modal-options .opt-row.selected').forEach(r=>r.classList.remove('selected'));
   if(row) row.classList.add('selected');
 
-  const sanctLabel = (d.sanctification||[]).length ? d.sanctification.map(s=>s==='holy'?'신성(Holy)':'불경(Unholy)').join(' / ') : '없음';
+  const sanctLabel = (d.sanctification||[]).length ? d.sanctification.map(s=>s==='holy'?'신성':'불경').join(' / ') : '없음';
   const skillMap = {society:'사회',deception:'기만',athletics:'운동',acrobatics:'곡예',survival:'생존',
     intimidation:'위협',medicine:'의학',arcana:'주문학',stealth:'은신',crafting:'제작',
     nature:'자연학',occultism:'오컬티즘',religion:'종교학',diplomacy:'외교',performance:'공연',thievery:'도둑질',lore:'지식'};
@@ -866,7 +694,7 @@ function previewDeity(id, row) {
     ${titleStr}
     <div style="margin:12px 0;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.7;">
       <div><b>선호 무기:</b> ${d.weapon ? weaponRefHtml(d.weapon, true) : '없음'}</div>
-      <div><b>신성화:</b> ${sanctLabel}</div>
+      <div><b>성별화:</b> ${sanctLabel}</div>
       <div><b>신격 기술:</b> ${skillName}</div>
       <div><b>영역:</b> ${domainsStr||'—'}</div>
       ${fontStr?`<div><b>신성 원천:</b> ${fontStr}</div>`:''}
@@ -2023,7 +1851,7 @@ function renderGrowthPlan() {
         if (_usesDeity) {
           const _sOpts = _d ? (_d.sanctification || []) : [];
           if (!_d || _sOpts.length) {
-            const _sLab = state.sanctification ? (state.sanctification === 'holy' ? '신성 (Holy)' : '불경 (Unholy)') : '';
+            const _sLab = state.sanctification ? (state.sanctification === 'holy' ? '신성' : '불경') : '';
             html += _growthFieldHTML('<pf-icon name=star></pf-icon>', '성별화 Sanctification', _sLab, !!_inv.sanctification,
               "openSanctPicker()", state.sanctification ? "clearSanctification()" : null);
           }
@@ -2330,7 +2158,7 @@ function growthPickSkillTrainingMulti() {
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
+  if (confirmBtn) confirmBtn.style.display = 'none';   // 누르는 즉시 적용된다
   modalType = 'skill-multi';
   modalSelected = null;
 
@@ -2411,8 +2239,8 @@ function growthPickSkillIncrease(lv) {
   const fbar = document.getElementById('modal-filterbar');
   if (fbar) fbar.innerHTML = '';
   const confirmBtn = document.querySelector('#modal-overlay .btn-confirm');
-  if (confirmBtn) { confirmBtn.style.display = ''; confirmBtn.textContent = '완료'; }
-  modalType = 'skill-multi';   // 완료 버튼=닫기(confirmModal 공용). 검색 숨김이라 타입 재사용 안전.
+  if (confirmBtn) confirmBtn.style.display = 'none';   // 누르는 즉시 적용된다
+  modalType = 'skill-multi';   
   modalSelected = null;
 
   const container = document.getElementById('modal-options');
@@ -3599,7 +3427,7 @@ function _deityBoxHtml(d, savedSanct) {
   const diHtml = (di && String(di).indexOf('<') === 0) ? di : '<span class="gcf-emoji"><pf-icon name=sun></pf-icon></span>';
   // 성별화 — 신격이 결정. 없음, 하나, 둘 중에서 고른 값.
   const sOpts = d.sanctification || [];
-  const _sLabel = (o) => o === 'holy' ? '신성 (Holy)' : '불경 (Unholy)';
+  const _sLabel = (o) => o === 'holy' ? '신성' : '불경';
   const _sanctInvalid = savedSanct && sOpts.length && !sOpts.includes(savedSanct);   // 신격과 안 맞는 성별화(B안: 유지+플래그)
   const _sanctFlag = _sanctInvalid ? `<div style="font-size:10px;color:#ff9800;margin-top:2px;"><pf-icon name=alert></pf-icon> 선행조건 불일치 — 이 신격은 ‘${_sLabel(savedSanct)}’을 허용하지 않습니다. 효과 미적용, 다시 골라주세요.</div>` : '';
   let sanctHtml;
@@ -3751,14 +3579,14 @@ function _ancestryStatBlockHtml(anc) {
 
   // 콜아웃(박스) 없이 평문 섹션 나열(룰북 스탯블록 형식).
   let out = `<div style="margin-bottom:8px;">`;
-  out += _ancStatSection('HP Hit Points', String(anc.hp || 0));
-  out += _ancStatSection('크기 Size', anc.size || '중형');
-  out += _ancStatSection('이동 속도 Speed', `${anc.speed || 25}피트`);
-  out += _ancStatSection('능력치 보너스와 결함 Ability Boosts &amp; Flaws',
+  out += _ancStatSection('HP', String(anc.hp || 0));
+  out += _ancStatSection('크기', anc.size || '중형');
+  out += _ancStatSection('이동 속도', `${anc.speed || 25}피트`);
+  out += _ancStatSection('능력치 증강과 결함',
     `<strong>보너스</strong> ${boostParts.length ? boostParts.join(', ') : '없음'}`
     + (flawParts.length ? `<br><strong>결함</strong> ${flawParts.join(', ')}` : ''));
-  out += _ancStatSection('언어 Languages', langText);
-  if (specials.length) out += _ancStatSection('특수 Special', specials.join('<br>'));
+  out += _ancStatSection('언어', langText);
+  if (specials.length) out += _ancStatSection('특수', specials.join('<br>'));
   if (srcKo) out += `<div style="font-size:11px;color:var(--text2);font-style:italic;margin-top:4px;">출처: ${srcKo}</div>`;
   out += `</div>`;
   return out;
@@ -3812,19 +3640,19 @@ function _classStatBlockHtml(cls) {
   skillText += `추가로 ${addl} + 지능 수정치개의 기술에 숙련.`;
 
   let out = `<div style="margin-bottom:8px;">`;
-  out += _ancStatSection('핵심 능력치 Key Ability', keyKo);
-  out += _ancStatSection('HP Hit Points', `${cls.hp || 8} + 건강 수정치`);
-  out += _ancStatSection('지각 Perception', perc);
-  out += _ancStatSection('내성 Saving Throws', `강인 ${fort}, 반사 ${ref}, 의지 ${will}`);
-  out += _ancStatSection('기술 Skills', skillText);
-  if (atk.length) out += _ancStatSection('공격 Attacks', atk.join(', '));
-  if (def.length) out += _ancStatSection('방어 Defenses', def.join(', '));
-  out += _ancStatSection('클래스 DC Class DC', rkKo(L1('classdc')));
+  out += _ancStatSection('핵심 능력치', keyKo);
+  out += _ancStatSection('HP', `${cls.hp || 8} + 건강 수정치`);
+  out += _ancStatSection('지각', perc);
+  out += _ancStatSection('내성', `인내 ${fort}, 반사 ${ref}, 의지 ${will}`);
+  out += _ancStatSection('기술', skillText);
+  if (atk.length) out += _ancStatSection('공격', atk.join(', '));
+  if (def.length) out += _ancStatSection('방어', def.join(', '));
+  out += _ancStatSection('클래스 DC', rkKo(L1('classdc')));
   // 주문 — 시전 클래스만(주문 공격/DC 숙련 존재 시)
   const spatk = L1('spatk');
   if (spatk > 0) {
     const trad = cls.tradition ? (_TRADITION_KO[cls.tradition] || '') : '';   // 알려진 4전통만(witch 'any' 등은 생략)
-    out += _ancStatSection('주문 Spells', `주문 명중 수정치, 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
+    out += _ancStatSection('주문', `주문 명중 수정치, 주문 DC ${rkKo(spatk)}` + (trad ? ` (${trad} 전통)` : ''));
   }
   // 출처 = store publication.title(모든 클래스 보유) → 한글(_pubTitleKo). 종족과 동일 패턴.
   const srcKo = _pubTitleKo(cls._doc && cls._doc.system && cls._doc.system.publication && cls._doc.system.publication.title);
@@ -4172,7 +4000,7 @@ function closeModal() {
   const overlay = document.getElementById('modal-overlay');
   PickerTools.close();
   if (overlay.classList.contains('pc-spell-picker')) document.getElementById('modal-filterbar').replaceChildren();
-  overlay.classList.remove('pc-gear-picker','pc-conditions','pc-spell-picker');
+  overlay.classList.remove('pc-gear-picker','pc-conditions','pc-spell-picker','pf-form');
   overlay.classList.add('hidden');
   // 닫기/취소/footer 복원 (spell_cantrip에서 숨겼을 수 있음)
   const closeBtn = overlay.querySelector('#modal-overlay .modal-close');
@@ -4223,13 +4051,23 @@ function closeModal() {
   if (wasBoost) { renderGrowthPlan(); recalcAll(); }
 }
 
-document.getElementById('modal-overlay').addEventListener('click', function(e) {
-  if (e.target === this) {
-    // 필수 선택 모달이면 닫지 않음 (footer가 숨겨진 상태 = 닫기 불가)
-    const footer = document.querySelector('#modal-overlay .modal-footer');
-    if (footer && footer.style.display === 'none') return;
-    closeModal();
-  }
+// 바깥을 누르거나 Esc 를 누르면 닫는다. 필수 선택 창(아래 버튼 줄이 숨은 창)은 닫지 않는다.
+function _dismissModal() {
+  if (document.querySelector('#modal-overlay .modal-footer').style.display !== 'none') closeModal();
+}
+document.getElementById('modal-overlay').addEventListener('click', e => { if (e.target.id === 'modal-overlay') _dismissModal(); });
+// Esc 는 맨 위에 뜬 것 하나만 닫는다. <dialog> 는 브라우저가 닫는다.
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.isComposing || e.defaultPrevented) return;
+  if (document.getElementById('chip-menu')) { e.preventDefault(); _closeChipMenu(); return; }
+  if (document.querySelector('dialog[open]')) return;
+  const shown = id => { const n = document.getElementById(id); return n && getComputedStyle(n).display !== 'none' ? n : null; };
+  const close = shown('changelog-modal') ? closeChangelog : shown('bugreport-modal') ? closeBugReport
+    : document.querySelector('.bonus-roll-overlay') ? () => document.querySelector('.bonus-roll-overlay').remove()
+    : shown('profinfo-overlay') ? () => ProfInfo.close()
+    : shown('custom-create-overlay') ? closeCustomCreateModal
+    : shown('modal-overlay') ? _dismissModal : null;
+  if (close) { e.preventDefault(); close(); }
 });
 
 // 모바일 모달 닫기 버튼: CSS media query로 제어 (JS MutationObserver 제거)

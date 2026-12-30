@@ -43,11 +43,6 @@
   #app-layout #summary-tools .sheet-tools button {flex:1;min-width:0;padding:2px;height:var(--pc-btn);font-size:var(--pc-font)}
   #app-layout #summary-tools .sheet-tools button[hidden],#app-layout #shield-info-row {display:none!important}
   #app-layout #summary-tools .sheet-tools button pf-icon {display:none}
-  #sheet-effects-dialog {padding:0;border:1px solid var(--rule);width:min(680px,75vw);max-height:80vh;background:var(--vellum);color:var(--text)}
-  #sheet-effects-dialog::backdrop {background:#27160880}
-  #sheet-effects-dialog header {position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:7px 12px;color:var(--vellum);background:var(--leather);z-index:1}
-  #sheet-effects-dialog h2 {font-size:16px;margin:0}
-  #sheet-effects-body {padding:10px}
   #app-layout #sheet-checks {display:flex;flex-direction:column;gap:4px;padding:4px 6px;overflow:hidden}
   #app-layout #sheet-checks>div {flex-shrink:0}
   #app-layout #sheet-checks #sheet-hero {min-height:36px;margin:0!important}
@@ -195,8 +190,9 @@
   .action-checks label {display:flex;gap:5px;align-items:center;min-height:24px;cursor:pointer;font-size:var(--pc-font)}
   .action-checks .action-glyph {font-size:17px;color:var(--wine)}
   .action-checks input {margin:0;accent-color:var(--wine);height:14px;width:14px}
-  .action-query {margin:6px auto;grid-template-columns:1fr 110px}
-  .action-query>* {min-width:0;padding:4px 8px;border:1px solid var(--rule);border-radius:1px;color:var(--text);font-size:var(--pc-font);background:var(--vellum)}
+  .action-query {margin:6px auto;grid-template-columns:1fr auto}
+  .action-scope {display:flex;gap:4px}
+  .action-query>input {min-width:0;padding:4px 8px;border:1px solid var(--rule);border-radius:1px;color:var(--text);font-size:var(--pc-font);background:var(--vellum)}
   .action-commands {display:flex;gap:5px}
   #actions-content {background:var(--face);border:1px solid var(--rule);border-top:none;padding:2px 10px;font-size:var(--pc-font)}
   .pc-action summary {display:flex;align-items:center;gap:6px;cursor:pointer;min-height:var(--pc-row);padding:3px 6px;list-style:none}

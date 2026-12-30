@@ -13,13 +13,13 @@ try {
     const give = () => p.evaluate(m => document.querySelector(m ? '.modal-footer .gear-action' : '#modal-detail .btn-give').click(), mobile);
     const shot = n => SH && p.screenshot({ path: `${SH}/${width}-${n}.png` });
     const look = () => p.evaluate(() => ({ same: document.getElementById('modal-overlay').classList.contains('pc-gear-picker'), title: document.getElementById('modal-title').textContent,
-      foot: document.querySelector('.gear-recipe-title')?.textContent, tabs: [...document.querySelectorAll('#gear-cat-tabs button')].map(e => e.textContent).join(), subs: [...document.querySelectorAll('#equip-subtabs button')].map(e => e.textContent).join(),
+      tabs: [...document.querySelectorAll('#gear-cat-tabs button')].map(e => e.textContent).join(), subs: [...document.querySelectorAll('#equip-subtabs button')].map(e => e.textContent).join(),
       rows: [...document.querySelectorAll('#modal-options .opt-row')].map(r => ({ n: r.querySelector('.opt-row-name').textContent, lv: r.querySelector('.gear-level')?.textContent || '', price: r.querySelector('.gear-price').textContent.trim(), coin: !!r.querySelector('.gear-price img'), w: r.scrollWidth <= r.clientWidth + 1, cut: (e => e.scrollWidth > e.clientWidth + 1)(r.querySelector('.opt-row-name')) })) }));
     let n = await p.evaluate(() => { const t = performance.now(); openEquipBrowse(); document.body.offsetHeight; return Math.round(performance.now() - t); });
     await wait(800); n = await p.evaluate(() => { closeModal(); const t = performance.now(); openEquipBrowse(); document.body.offsetHeight; return Math.round(performance.now() - t); }); console.log(width, '장비 추가 여는 시간', n + 'ms', await p.$$eval('#modal-options .opt-row', r => r.length) + '줄'); await shot('gear');
     for (const [f, title, subs] of [['openWeaponBrowse()', '무기 추가', '전체,단순,군용,특수,비무장,숙련 보유'], ['openArmorBrowse()', '갑옷 변경', '전체,경장,중장,중량,비무장'], ['openArmorBrowse(true)', '여벌 갑옷 추가', '전체,경장,중장,중량,비무장'], ['openShieldBrowse()', '방패 변경', ''], ['openShieldBrowse(true)', '여벌 방패 추가', '']]) {
       await open(f); let a = await look();
-      assert.ok(a.same, f + ' 다른 창'); assert.equal(a.title, title); if (!mobile) assert.equal(a.foot, title); assert.equal(a.tabs, '표준,마법,사용자 지정,전체'); assert.equal(a.subs, subs);
+      assert.ok(a.same, f + ' 다른 창'); assert.equal(a.title, title); assert.equal(a.tabs, '표준,마법,사용자 지정,전체'); assert.equal(a.subs, subs);
       assert.ok(a.rows.length > 3 && a.rows.some(r => r.coin), f + ' 값'); assert.ok(a.rows.every(r => r.w), f + ' 줄 넘침'); assert.ok(a.rows.every(r => r.lv !== '0레벨')); await shot(title.replace(/ /g, ''));
       await p.evaluate(() => document.querySelector('[data-cat=magic]').click()); await wait(200); a = await look(); assert.ok(a.rows.length > 3 && a.rows.every(r => /^\d+레벨$/.test(r.lv) || r.n === '빈 지팡이'), f + ' 마법 레벨'); assert.ok(a.rows.every(r => r.w), f + ' 마법 줄 넘침'); if (a.rows.some(r => r.cut)) console.log(width, title, '이름 잘림', a.rows.filter(r => r.cut).map(r => r.n).join(' / ')); await shot(title.replace(/ /g, '') + '-마법');
     }
@@ -40,7 +40,7 @@ try {
     const bag = await p.evaluate(() => { const c = [...document.querySelectorAll('#equip-list .equip-card')]; const f = c.find(e => /치유 물약/.test(e.innerText)); f.querySelector('.equip-card-main').click(); return { t: f.innerText, lv: c.filter(e => /레벨/.test(e.querySelector('.equip-card-sub').innerText)).length, d: document.querySelector('.equip-inline-detail .tag-meta')?.textContent, over: document.documentElement.scrollWidth > innerWidth }; });
     assert.equal(bag.lv, 0, '가방 줄의 레벨'); assert.equal(bag.d, lv + '레벨'); assert.ok(!bag.over); await p.evaluate(() => document.querySelector('.equip-inline-detail').scrollIntoView({ block: 'center' })); await shot('가방');
     // 제조법 창은 그대로
-    await open('addFormula()'); const r = await look(); assert.ok(r.same && r.rows.length > 100); if (!mobile) assert.equal(r.foot, '제조법 추가'); await p.evaluate(() => closeModal());
+    await open('addFormula()'); const r = await look(); assert.ok(r.same && r.rows.length > 100); assert.equal(r.title, '제조법 추가'); await p.evaluate(() => closeModal());
     assert.deepEqual(errs, []); console.log(width, '통과'); await p.close();
   }
 } finally { await Promise.race([b.close(), wait(5000)]); b.process()?.kill('SIGKILL'); }

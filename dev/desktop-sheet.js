@@ -9,7 +9,19 @@ const DesktopSheet = (() => {
   }
   const groups = {feat:'클래스',skill:'기술',gear:'장비',basic:'기본',exploration:'탐험',downtime:'막간'};
   const costs = [['free','자유 행동'],['reaction','반응'],['1','1행동'],['2','2행동'],['3','3행동'],['activity','활동']];
-  const query = el('action-search'), scope = el('action-scope'), reset = el('reset-actions');
+  const query = el('action-search'), reset = el('reset-actions');
+  const scopes = [['names','이름'],['all','이름과 설명'],['traits','특성']].map(([id,label]) => {
+    const b = PFUI.button(label,()=>{ setScope(id); filterActions(); },'chip-sel');
+    b.dataset.scope = id;
+    return b;
+  });
+  let scopeId;
+  function setScope(id) {
+    scopeId = id;
+    for (const b of scopes) { b.classList.toggle('active',b.dataset.scope===id); b.setAttribute('aria-pressed',String(b.dataset.scope===id)); }
+  }
+  setScope('names');
+  el('action-scope').append(...scopes);
   function checks(id, choices) {
     for (const [value,name] of choices) {
       const label = node('label');
@@ -75,11 +87,11 @@ const DesktopSheet = (() => {
   function filterActions() {
     const checked = new Set([...el('action-tools').querySelectorAll('input:checked')].map(b=>b.value));
     const q = _isNarrowLayout() ? '' : normalize(query.value);
-    reset.hidden = !q && (_isNarrowLayout() || scope.value==='names') && checked.size===12;
+    reset.hidden = !q && (_isNarrowLayout() || scopeId==='names') && checked.size===12;
     const frag = document.createDocumentFragment();
     for (const entry of entries) {
       const {a,key,group,cost,label,desc} = entry;
-      if (!checked.has(group) || !checked.has(cost) || (q && !entry[scope.value].includes(q))) continue;
+      if (!checked.has(group) || !checked.has(cost) || (q && !entry[scopeId].includes(q))) continue;
       const card = node('details','pc-action');
       card.dataset.category=group;
       card.dataset.cost=cost;
@@ -121,7 +133,7 @@ const DesktopSheet = (() => {
   reset.onclick = ()=>{
     for (const b of el('action-tools').querySelectorAll('input[type=checkbox]')) b.checked = true;
     query.value = '';
-    scope.value='names';
+    setScope('names');
     filterActions();
   };
 

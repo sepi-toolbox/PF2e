@@ -36,9 +36,9 @@ try {
     await click(target);
     if (target === '#lore-list .skill-name') {
       assert.equal(await p.$eval('#lore-list .prof-rank-badge', n=>n.textContent),
-        await p.$eval('#profinfo-overlay .pi-teml-b.on', n=>n.textContent));
+        await p.$eval('#profinfo-overlay .pi-teml .on', n=>n.textContent));
     }
-    await click('#profinfo-overlay .pi-finish');
+    await click('#profinfo-overlay .btn-cancel');
   }
   await click('.hp-gauge-bar');
   await click('#modal-overlay .modal-close');

@@ -72,7 +72,7 @@ function syncAllProfRanks() {
     const VK = { 'low-light-vision': 'low-light', 'darkvision': 'darkvision', 'greater-darkvision': 'greater-darkvision' };
     const txt = _S.senses.map(sn => {
       const v = VK[sn.type];
-      if (v) return VISION_KO[v] + ' (' + VISION_EN[v] + ')';
+      if (v) return VISION_KO[v];
       const ko = (_G && _G.senseKo && _G.senseKo(sn.type)) || sn.type;
       return ko + (sn.acuity && sn.acuity !== 'precise' ? ' (' + ({ imprecise: '부정확', vague: '모호' }[sn.acuity] || sn.acuity) + ')' : '') + (sn.range ? ' ' + sn.range + '피트' : '');
     }).join(', ');
@@ -195,7 +195,7 @@ document.addEventListener('click', () => {
     try { picks = JSON.parse(el.dataset.bonusPicks || '[]'); } catch(e) { return; }
     if (!picks.length) return;
     const html = picks.map(p => {
-      const t = p.bonus_type ? `<span style="color:var(--gold);font-weight:600">[${p.bonus_type}]</span> ` : '';
+      const t = p.bonus_type ? `<span style="color:var(--gold);font-weight:600">[${({circumstance:'상황',status:'상태',item:'아이템'})[p.bonus_type] || p.bonus_type}]</span> ` : '';
       const sign = (typeof p.value === 'number' && p.value < 0) ? '' : '+';
       const cond = p.condition ? `<div style="color:#aaa;font-size:11px;margin-left:8px">└ ${p.condition}</div>` : '';
       return `<div>${t}${sign}${p.value} <em style="color:#ddd">${p.source||''}</em>${cond}</div>`;
@@ -925,15 +925,16 @@ function renderLores() {
   host.innerHTML = '';
 }
 
-// ── 커스텀 지식 편집 모달 (Add/Remove/Finished) — 커스텀 지식만 관리(부여 지식은 목록에만 표시) ──
+// ── 커스텀 지식 편집 모달 — 커스텀 지식만 관리(부여 지식은 목록에만 표시) ──
 function openLoreModal() {
+  _openFormModal({ type: 'lore-edit', title: '지식', html: `
+    <div class="form-line wide"><input id="lore-add-name" type="text" maxlength="60" placeholder="지식 이름 (예: 검술 지식)" aria-label="지식 이름" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();addCustomLore();}">
+      <button type="button" class="pf-button" onclick="addCustomLore()">추가</button></div>
+    <div id="lore-modal-list"></div>` });
   renderLoreModalList();
-  const el = document.getElementById('lore-modal'); if (el) el.classList.remove('hidden');
-  const inp = document.getElementById('lore-add-name'); if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 30); }
+  if (window.innerWidth > 900) document.getElementById('lore-add-name').focus();
 }
-function closeLoreModal() {
-  const el = document.getElementById('lore-modal'); if (el) el.classList.add('hidden');
-}
+
 function addCustomLore() {
   const inp = document.getElementById('lore-add-name'); if (!inp) return;
   const name = (inp.value || '').trim(); if (!name) { inp.focus(); return; }
@@ -952,15 +953,9 @@ function removeCustomLore(idx) {
   renderLoreModalList();
 }
 function renderLoreModalList() {
-  const host = document.getElementById('lore-modal-list');
-  const empty = document.getElementById('lore-modal-empty');
-  const list = state.customLores || [];
-  if (empty) empty.style.display = list.length ? 'none' : '';
-  if (!host) return;
-  host.innerHTML = list.map((l, i) => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--border);">
-    <button class="btn" onclick="removeCustomLore(${i})" style="font-size:11px;padding:2px 10px;">삭제 Remove</button>
-    <span style="flex:1;">${String(l.name || '').replace(/</g, '&lt;')} <span style="color:var(--text2);font-size:11px;">훈련 Trained</span></span>
-  </div>`).join('');
+  const host = document.getElementById('lore-modal-list'); if (!host) return;
+  host.innerHTML = (state.customLores || []).map((l, i) => `<div class="form-item"><span>${String(l.name || '').replace(/</g, '&lt;')} <small>숙련</small></span>
+    <button type="button" class="pf-button small" onclick="removeCustomLore(${i})">삭제</button></div>`).join('') || '<p class="form-note">직접 추가한 지식이 없습니다. 배경과 재주로 얻은 지식은 시트에만 표시됩니다.</p>';
 }
 
 // 지식 슬롯 이름 편집 = 소유 출처의 choice에 기록(단일 진실원). 슬롯 점유는 이름 무관 → recalc 불필요.
@@ -1592,14 +1587,7 @@ function _boostArr(key) {
 }
 function openBoostModal(focusLv) {
   _boostFocusLv = (focusLv && focusLv > 1) ? focusLv : null;
-  document.getElementById('modal-title').textContent = _boostFocusLv
-    ? `능력치 증강 — 레벨 ${_boostFocusLv}` : '능력치 증강 배분';
-  document.getElementById('modal-overlay').classList.remove('hidden');
-  const searchEl = document.getElementById('modal-search');
-  if (searchEl) searchEl.style.display = 'none';
-  const fbar = document.getElementById('modal-filterbar');
-  if (fbar) fbar.innerHTML = '';
-  modalType = 'boost';
+  _openFormModal({ type: 'boost', title: _boostFocusLv ? `능력치 증강, 레벨 ${_boostFocusLv}` : '능력치 증강' });
   renderBoostModal();
 }
 
@@ -1651,16 +1639,16 @@ function renderBoostModal() {
       }
     }
     flaws.forEach(a => { rows += _boostFixedRow(a, true); });
-    html += _boostSec('혈통 증강 Ancestry Boosts', rows);
+    html += _boostSec('혈통 증강', rows);
   } else {
-    html += _boostSec('혈통 증강 Ancestry Boosts', '<div class="boost-pb-empty">혈통을 먼저 선택하세요.</div>');
+    html += _boostSec('혈통 증강', '<div class="boost-pb-empty">혈통을 먼저 선택하세요.</div>');
   }
 
   // ── 배경 증강 (택1 풀 + 자유, 모두 드롭다운) ──
   {
     const bg = state.selectedBackground;
     if (!bg) {
-      html += _boostSec('배경 증강 Background Boosts', '<div class="boost-pb-empty">배경을 먼저 선택하세요.</div>');
+      html += _boostSec('배경 증강', '<div class="boost-pb-empty">배경을 먼저 선택하세요.</div>');
     } else {
       const beff = getBackgroundEffects(bg);
       const choiceGroup = (beff.boost_choices || [])[0];
@@ -1681,7 +1669,7 @@ function renderBoostModal() {
         }
       }
       state.boosts.bg = [...state.boosts.bgFixed, ...state.boosts.bgFree];
-      html += _boostSec('배경 증강 Background Boosts', rows || '<div class="boost-pb-empty">이 배경은 능력치 증강이 없습니다.</div>');
+      html += _boostSec('배경 증강', rows || '<div class="boost-pb-empty">이 배경은 능력치 증강이 없습니다.</div>');
     }
   }
 
@@ -1689,7 +1677,7 @@ function renderBoostModal() {
   {
     const cls = state.selectedClass;
     if (!cls) {
-      html += _boostSec('클래스 증강 Class Boost', '<div class="boost-pb-empty">클래스를 먼저 선택하세요.</div>');
+      html += _boostSec('클래스 증강', '<div class="boost-pb-empty">클래스를 먼저 선택하세요.</div>');
     } else {
       const keys = getEffectiveClassKeyAttrs();   // 클래스 ∪ 서브클래스 확장(로그 수법 등)
       let rows = '';
@@ -1700,7 +1688,7 @@ function renderBoostModal() {
         if (k && state.boosts.cls !== k) state.boosts.cls = k;   // 단일 핵심속성 자동 확정
         rows += _boostFixedRow(k);
       }
-      html += _boostSec('클래스 증강 Class Boost', rows);
+      html += _boostSec('클래스 증강', rows);
     }
   }
 
@@ -1739,7 +1727,7 @@ function _boostFreeSection(reqLv, key, ATTRS) {
   const arr = _boostArr(key);
   const chosen = arr.filter(a => ATTRS.includes(a)).length;
   const remain = 4 - chosen;
-  const title = reqLv === 1 ? '자유 증강 Free Boosts' : `레벨 ${reqLv} 자유 증강 Free Boosts`;
+  const title = reqLv === 1 ? '자유 증강' : `레벨 ${reqLv} 자유 증강`;
   let items = '';
   ATTRS.forEach(a => {
     const on = arr.includes(a);
@@ -2435,7 +2423,7 @@ function recalcSpellStats() {
   const dc = _cst ? _cst.dc : 10;
   const fAtk = _foc ? _foc.atk : atk, fDc = _foc ? _foc.dc : dc;
   const mp = _castParts(_cst), fp = _castParts(_foc || _cst);
-  const lab = k => k ? k.substring(0, 3).toUpperCase() : '—';
+  const lab = k => ATTR_KO[k] || '—';
   // 주문 탭 헤더 업데이트
   const spDcVal = document.getElementById('spell-dc-val');
   if (spDcVal) spDcVal.textContent = dc;

@@ -80,14 +80,14 @@
   background:var(--face);border:1px solid var(--rule);border-radius:2px;box-shadow:var(--bead)
 }
 #app-layout .box-title,.weapon-nat-h,.gear-heading {letter-spacing:.02em;font-weight:700;color:var(--wine)}
-#app-layout :is(.sheet-tools button,.wtop-btn,#plan-toggle,.weapon-btn,#gear-tools button,#mobile-equip-add button,#sheet-vitals .box-title .btn),#modal-overlay .modal-footer .btn {
+#app-layout :is(.sheet-tools button,.wtop-btn,#plan-toggle,.weapon-btn,#gear-tools button,#mobile-equip-add button,#sheet-vitals .box-title .btn),#modal-overlay .modal-footer .btn,.pf-form .modal-footer .btn {
   border:1px solid #987642;background:linear-gradient(#f9efd5,#e5ce9f);color:#472d18;
   font-family:inherit;border-radius:2px;box-shadow:inset 0 0 0 1px #fff6dcaa,0 1px 1px #54300824;
   font-weight:600;letter-spacing:0;text-shadow:none;cursor:pointer;
 }
 #app-layout :is(.sheet-tools button,.wtop-btn,#plan-toggle,.weapon-btn,#gear-tools button,#mobile-equip-add button):hover {background:#fff5d9;color:var(--accent);border-color:var(--accent)}
 #app-layout :is(.wtop-btn:first-child,.weapon-btn.wb-roll,#gear-tools button:first-child,#mobile-equip-add button:first-child),
-#modal-overlay .modal-footer .btn.btn-confirm,#modal-overlay .modal-footer #pc-apply:enabled {
+#modal-overlay .modal-footer .btn.btn-confirm,.pf-form .modal-footer .btn.btn-confirm {
   background:var(--leather);color:#fff0c9;--inlay:#bd9251;border-color:#5d1810;box-shadow:inset 0 0 0 1px #bc874aba
 }
 #app-layout :is(.weapon-btn.wb-roll,.wtop-btn:first-child):hover {filter:brightness(1.28)}
@@ -123,8 +123,10 @@
 #app-layout .pbr .quick-check {background:#77552e}
 #app-layout .pbr .quick-check:hover {background:var(--wine)}
 #app-layout .teml-scale {gap:1px}
-:is(#app-layout,#modal-overlay) .teml-scale .teml-c,#app-layout .spell-teml .teml {border:1px solid #c3a574;background:#eee0bd;color:#725431;border-radius:1px;font-family:Eczar,serif;box-shadow:none}
-:is(#app-layout,#modal-overlay) .teml-scale .teml-c.on,#app-layout .spell-teml .teml.on {background:var(--wine);color:#ffe9bc;border-color:#7e321b}
+/* 숙련 등급 T E M L: 어디서나 방패꼴 하나 */
+:is(#app-layout,.modal-overlay) :is(.teml-scale .teml-c,.teml) {border:0;border-radius:0;clip-path:var(--badge);background:#dcc698;color:#725431;font-family:Eczar,serif;font-weight:600;box-shadow:none}
+:is(#app-layout,.modal-overlay) :is(.teml-scale .teml-c,.teml).on {background:var(--wine);color:#ffe9bc}
+.modal-overlay :is(.teml-scale .teml-c,.teml) {width:22px;height:24px;font-size:12px}
 #app-layout .wp-pill .teml-scale :is(.teml-c.on),#app-layout .wp-pill .teml-scale:not(:has(.on)):before {
   clip-path:var(--badge);width:25px;height:27px;border:none;border-radius:0;font-size:14px;font-weight:600
 }
@@ -204,7 +206,7 @@
 #app-layout .weapon-card-name .prof-rank-badge {clip-path:var(--badge);color:var(--wine);background:#efd297;border:none;width:20px;height:22px}
 #app-layout .defense-card .weapon-stat .stat-label {min-width:auto}
 #app-layout .defense-card .weapon-stat .stat-val {font-size:15px}
-#app-layout #right-content :is(.add-btn,.spell-bonus-btn,.bag-edit button,#restore-slots),#mobile-container form button {
+#app-layout #right-content :is(.add-btn,.spell-bonus-btn,.bag-edit button,#restore-slots) {
   background:var(--face);border:1px solid var(--rule);border-radius:2px;color:var(--wine);font-weight:650;box-shadow:var(--bead)
 }
 #app-layout #right-content .add-btn:hover {background:#fff5d7}
@@ -272,11 +274,13 @@
 #app-layout #container-list .spell-rank-header {--inlay:#ba8947}
 #app-layout #container-list .spell-rank-header .spell-del {color:#ffedc5;font-size:16px!important;padding:3px 8px}
 /* 선택창 */
-#modal-overlay .modal-footer .btn {text-align:center;justify-content:center}
+#modal-overlay .modal-footer {align-items:center}
+:is(#modal-overlay,.pf-form) .modal-footer .btn {display:inline-flex;align-items:center;justify-content:center;text-align:center;min-width:94px;min-height:37px;padding:6px 14px;font-size:14px}
+#modal-overlay .modal-footer .ps-clear {margin-right:auto}
 #modal-overlay .aopt-acbox {border-radius:2px;border-color:var(--rule);background:#efdfbc}
 #modal-overlay .aopt-pick {border-radius:2px;border-color:var(--rule);background:var(--face)}
 #modal-overlay .aopt-pick:hover {border-color:var(--wine);color:var(--wine)}
-#modal-overlay .modal,.modal-overlay .modal,#gear-menu,.pi-modal,#mobile-container {border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face)}
+#modal-overlay .modal,.modal-overlay .modal,#gear-menu {border-radius:3px;border:1px solid var(--rule);box-shadow:0 9px 34px #23150666;background:var(--face)}
 #modal-overlay .modal-header,#modal-overlay:has(.picker-apply) .modal-header,.modal-overlay .modal-header {
   background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55;
 }
@@ -322,6 +326,68 @@
  #app-layout #panel-feats .feat-card-header {min-height:50px}
  #app-layout #right-content .gear-heading,#app-layout #right-content #container-list .spell-rank-header {text-align:center!important}
 }
+
+/* ── 작은 창의 공용 틀: _openFormModal(cs_modal.js), PFUI.overlay(pf-ui.js) ── */
+/* 폭, 제목 줄, 버튼 자리는 여기서만 정한다. 안에 넣는 줄: form-line, form-field(+form-pair), form-checks, form-note, form-head, form-sum, form-item, form-tags */
+.modal-overlay.pf-form .modal {width:min(480px,94vw);height:auto;max-height:min(86vh,calc(100dvh - 40px))}
+.pf-form :is(.modal-list-header,.modal-detail) {display:none!important}
+.pf-form .modal-list {width:100%;min-width:0;border:0;flex:1;min-height:0;display:flex;flex-direction:column}
+.pf-form #modal-options,.pf-form>.modal>.modal-body:not(#modal-body) {display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;padding:14px;overflow:auto;font-size:14px;line-height:1.55;overscroll-behavior:contain}
+.pf-form #modal-options>*,.pf-form>.modal>.modal-body:not(#modal-body)>* {flex:none}
+.pf-form .modal-close {display:grid!important;place-items:center;min-width:32px;min-height:32px}
+#modal-overlay.pf-form .modal-close-mobile {display:none!important}
+.pf-form .modal-footer .btn-confirm.danger {background:#8a1a1a}
+.pf-form .modal-footer .btn.danger:not(.btn-confirm) {margin-right:auto;color:#8a1a1a}
+.pf-form :is(input:not([type=checkbox],[type=radio],[type=hidden]),textarea) {min-width:0;width:100%;min-height:36px;padding:6px 9px;border:1px solid var(--rule);border-radius:2px;background:#fff6df;color:var(--text);font:inherit;box-sizing:border-box}
+.pf-form :is(input,textarea):focus-visible {outline:2px solid var(--accent);outline-offset:-1px}
+.pf-form textarea {display:block;resize:vertical}
+.pf-form input:is([type=checkbox],[type=radio]) {flex:none;width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.pf-form .form-line {display:grid;grid-template-columns:minmax(0,1fr) 84px 72px;align-items:center;gap:8px;min-height:40px}
+.pf-form .form-line>label {font-weight:600}
+.pf-form .form-line>input {text-align:center}
+.pf-form .form-line>span:last-child:not(.chip-sel-wrap) {color:var(--text2);font-size:13px}
+.pf-form .form-line>.chip-sel-wrap {grid-column:2/-1;justify-self:end}
+.pf-form .form-line>.pf-button {min-height:36px;padding:4px}
+.pf-form .form-line.wide {grid-template-columns:minmax(0,1fr) 72px}
+.pf-form .form-line.wide>input {text-align:left}
+.pf-form .form-pair {display:flex;gap:10px}
+.pf-form .form-pair.tight {gap:5px}
+.pf-form .form-pair.tight input {text-align:center;padding-inline:2px}
+.pf-form .form-pair>* {flex:1;min-width:0}
+.pf-form .form-field>label {display:block;margin-bottom:3px;font-size:12px;font-weight:600;color:var(--text2)}
+.pf-form .chip-sel {min-height:36px;border-radius:2px;border-color:var(--rule);background:#fff6df}
+.pf-form .chip-sel:hover {border-color:var(--accent)}
+.pf-form .form-group {display:flex;flex-direction:column;gap:10px}
+.pf-form .form-checks {display:flex;flex-direction:column}
+.pf-form .form-checks label {display:flex;align-items:center;gap:9px;min-height:36px;cursor:pointer}
+.pf-form .form-note {margin:0;color:var(--text2);font-size:13px;word-break:keep-all}
+.pf-form .form-warn {margin:0;color:var(--red);font-weight:700}
+.pf-form .form-head {margin:4px 0 0;padding-bottom:4px;border-bottom:1px solid var(--rule);color:var(--wine);font-size:14px;font-weight:700}
+.pf-form .form-big {text-align:center;font-size:30px;font-weight:700;line-height:1.3}
+.pf-form .form-big small {color:var(--text2);font-size:17px}
+.pf-form .form-big div {color:var(--text2);font-size:13px;font-weight:400}
+.pf-form :is(.form-sum>div,.form-item) {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--fine)}
+.pf-form .form-sum>div:last-child {border-bottom:0;font-weight:700}
+.pf-form :is(.form-sum,.form-item) small {color:var(--text2);font-size:12px;font-weight:400}
+.pf-form .form-tags {display:flex;flex-wrap:wrap;gap:6px}
+.pf-form .form-tags:empty {display:none}
+.pf-form .form-step {display:grid;grid-template-columns:44px 90px 44px;justify-content:center;gap:8px}
+.pf-form .form-step input {text-align:center}
+@media(max-width:900px) {
+  .pf-form .modal-footer {padding:10px 12px;gap:8px}
+  .pf-form .modal-footer .btn {flex:1;width:auto;min-height:44px}
+  .pf-form :is(input:not([type=checkbox],[type=radio]),textarea) {font-size:16px}
+  .pf-form .modal-close {min-width:44px;min-height:44px;margin:-6px -8px -6px 0}
+}
+/* 효과 창(<dialog>) */
+#sheet-effects-dialog {margin:auto;inset:0;padding:0;width:min(680px,94vw);max-height:min(86vh,calc(100dvh - 40px));border:1px solid var(--rule);border-radius:3px;background:var(--face);color:var(--text);box-shadow:0 9px 34px #23150666;overflow:hidden}
+#sheet-effects-dialog[open] {display:flex;flex-direction:column}
+#sheet-effects-dialog::backdrop {background:rgba(35,24,12,.55)}
+#sheet-effects-dialog header {display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--leather);color:#ffefc8;--inlay:#aa7439;border-bottom:3px double #c39b55}
+#sheet-effects-dialog h2 {margin:0;font:600 16px/1.3 var(--title-face)}
+#sheet-effects-dialog .modal-close {display:grid!important;place-items:center;min-width:32px;min-height:32px;color:inherit}
+#sheet-effects-body {outline:none;padding:12px;overflow:auto;min-height:0}
+@media(max-width:900px) {#sheet-effects-dialog footer .pf-button {flex:1;min-height:44px}}
 
 /* ── 시트 밖 화면(세션 창·GM 로비·수록집)이 시트와 같이 쓰는 모양 ── */
 /* 버튼: 기본 / 주(primary) / 위험(danger) */

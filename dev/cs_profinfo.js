@@ -176,10 +176,6 @@
   }
 
   const RANKS = [['T', 2], ['E', 4], ['M', 6], ['L', 8]];
-  function _temlHtml(rank) {
-    return RANKS.map(([c, rv]) =>
-      `<span class="pi-teml-b${rank === rv ? ' on' : ''}">${c}</span>`).join('');
-  }
   function _colsHtml(cols) {
     return cols.map(c =>
       `<div class="pi-col"><div class="pi-col-h">${c.h}</div><div class="pi-col-v">${c.v}</div></div>`).join('');
@@ -340,27 +336,18 @@
     closeProfInfo();
     _pendingRoll = cfg.roll ? Object.assign({}, cfg.roll) : null;
     _pick = { st: (_st && Array.isArray(_st.mods) && typeof PFCore !== 'undefined' && PFCore.stack) ? _st : null, on: new Set(), extra: 0, base: cfg.mod, plain: !!cfg.plain };
-    const overlay = document.createElement('div');
-    overlay.id = 'profinfo-overlay';
-    overlay.className = 'pi-overlay';
-    overlay.onclick = function (e) { if (e.target === overlay) closeProfInfo(); };
     const descHtml = (cfg.desc || '').replace(/\n/g, '<br>');
-    overlay.innerHTML = `
-      <div class="pi-modal">
-        <div class="pi-title">${cfg.title}</div>
+    PFUI.overlay({ id: 'profinfo-overlay', cls: 'pi-overlay', title: cfg.title, close: closeProfInfo, buttons: [['닫기', closeProfInfo]], html: `
         <div class="pi-card pi-head">
           ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()"><pf-icon name=die></pf-icon> <span>굴림</span></button>' : ''}
           <span class="pi-label">${cfg.label} <span class="pi-label-v">${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span></span>
-          <span class="pi-teml">${_temlHtml(cfg.rank)}</span>
+          <span class="pi-teml teml-scale">${PFUI.rankScale((cfg.rank || 0) / 2)}</span>
           <span class="pi-cols">${_colsHtml(cfg.cols)}</span>
         </div>
         ${cfg.modsHtml || ''}
         ${cfg.roll ? _extraHtml() : ''}
         ${descHtml ? `<div class="pi-card pi-desc">${descHtml}</div>` : ''}
-        ${_actionsHtml(cfg.actions)}
-        <button class="pi-finish" onclick="ProfInfo.close()">완료 Finished</button>
-      </div>`;
-    document.body.appendChild(overlay);
+        ${_actionsHtml(cfg.actions)}` });
   }
 
   window.ProfInfo = {

@@ -87,7 +87,7 @@ try {
         await act('#gear-cat-tabs button:nth-child(3)');
         await visible('#ce-name');
         await p.type('#ce-name','Test-'+type);
-        await act('#custom-create-overlay [onclick="_addCustomEquip()"]');
+        await act('#custom-create-overlay .btn-confirm');
         assert.deepEqual(await p.evaluate(()=>{const e=state.equip.at(-1);return [e._type,e.name]}),[type,'Test-'+type]);
         if(type==='shield')assert.ok(await p.evaluate(()=>state.equip.at(-1)._equipped));
       }

@@ -28,7 +28,7 @@ const R = await p.evaluate(async () => {
   o.extra = await (async () => { last = null; DiceRoller.rollDamage('1d8+4 참격 + 1d6 화염', 'x', 2); for (let i = 0; i < 60 && !last; i++) await new Promise(r => setTimeout(r, 50)); return [last.total, last.detail]; })();
   // 카드를 눌러 굴려도 같은 값
   give('smoking-sword'); renderWeapons(); last = null; document.querySelector('#weapons-list .weapon-stat-dmg').click(); document.querySelector('#brm-roll').click(); await new Promise(r => setTimeout(r, 1500)); o.click = last && [last.total, last.detail]; o.toast = document.querySelector('.dice-toast')?.innerText;
-  give('searing-blade'); renderWeapons(); openProfInfo('strike', 0); o.card = document.querySelector('.pi-modal').innerText.replace(/\s+/g, ' ').slice(0, 500);
+  give('searing-blade'); renderWeapons(); openProfInfo('strike', 0); o.card = document.querySelector('#profinfo-overlay .modal').innerText.replace(/\s+/g, ' ').slice(0, 500);
   return o;
 });
 if (process.argv.includes('-v')) console.log(JSON.stringify(R, null, 1));

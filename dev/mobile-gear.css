@@ -1,5 +1,5 @@
 /* 모바일 장비 · 소지품, 수납함, 제조법 */
-#panel-equip,#mobile-container,#modal-overlay:is(.pc-gear-picker,.pc-conditions) {
+#panel-equip,#modal-overlay:is(.pc-gear-picker,.pc-conditions) {
   -webkit-tap-highlight-color:#813a311c;
   --wine:#661916;--edge:#813a31;--paper:#fff9e9;
   --ribbon:linear-gradient(90deg,#53100f,#751f19 50%,#53100f);
@@ -29,8 +29,7 @@
 .currency-input::-webkit-inner-spin-button {appearance:none}
 #panel-equip .currency-chip:focus-within {outline:2px solid var(--wine);outline-offset:2px}
 #mobile-equip-add {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
-#mobile-equip-add button,#mobile-container button,.bag-edit button,#sheet-vitals .box-title .btn,
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {
+#mobile-equip-add button,.bag-edit button,#sheet-vitals .box-title .btn {
   min-width:0;min-height:39px;background:linear-gradient(#fffef9,#fbf4e5);color:#391e19;
   padding:4px;border:1px solid #79372e;border-radius:6px;font-family:inherit;line-height:1.3;
   font-size:14px;font-weight:600;text-decoration:none;text-align:center;letter-spacing:0;
@@ -56,15 +55,6 @@
 #panel-equip .bag-edit {text-align:right;background:var(--paper);padding:5px;border-bottom:1px solid var(--edge)}
 .bag-edit button {font-size:12px;min-height:34px;padding:5px 12px}
 #mobile-gear-print {display:grid;place-items:center;margin:11px 0 0 auto;width:42px;height:42px;border:1px solid #b58751;border-radius:50%;background:var(--wine);color:#fff3da}
-#mobile-container {margin:auto;width:min(94vw,440px);max-height:calc(100dvh - 2 * var(--action-bottom));overflow:auto;background:var(--bg);padding:12px;border:1px solid var(--edge);color:var(--text)}
-#mobile-container::backdrop {background:#17090699}
-#mobile-container fieldset {margin:7px 0;padding:6px 10px;border:1px solid var(--edge);border-radius:5px;background:var(--paper)}
-#mobile-container label {display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:43px;font-size:14px}
-#mobile-container input[type=text] {width:100%;min-width:0;font-size:16px;padding:6px 2px;background:none;border:0;border-bottom:1px solid var(--edge);color:inherit}
-#mobile-container input[type=checkbox] {width:20px;height:20px;justify-self:center;accent-color:var(--wine)}
-#mobile-container form>div {display:flex;gap:6px}
-#mobile-container button {flex:1}
-#mobile-container button:last-child {flex:2}
 
 /* 상태이상 단계는 방어 화면에서 조절한다. */
 #sheet-vitals .box-title {gap:5px}
@@ -78,8 +68,6 @@
 .cond-controls button {background:var(--bg2);color:var(--accent);border:1px solid var(--border2);border-radius:4px}
 
 /* 모바일 선택창. 목록만 스크롤하고 분류, 잔액, 확정 버튼은 고정한다. */
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal {width:min(96vw,660px);height:94vh;height:94dvh;border:1px solid var(--edge);border-radius:6px;background:var(--bg)}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-header {display:none}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) :is(.modal-list,.modal-body) {min-height:0;overflow:hidden;flex:1}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) #modal-options {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:4px 6px}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-list-header {display:flex;flex-direction:column;gap:6px;padding:7px 8px}
@@ -104,15 +92,14 @@
 .mobile-choice>:is(h3:first-child,.modal-detail-title,.modal-detail-back) {display:none}
 .mobile-choice .modal-detail-desc {font-size:14px!important;color:var(--text)}
 .mobile-choice p+p {margin-top:9px}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:10px 10px var(--picker-bottom);background:var(--bg)}
-#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:repeat(3,minmax(0,1fr));background:var(--ribbon)}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer {display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px var(--picker-bottom)}
+#modal-overlay.pc-gear-picker .modal-footer {grid-template-columns:repeat(3,minmax(0,1fr))}
 #modal-overlay.pc-gear-picker .modal-footer:not(:has(>:nth-child(3))) {grid-template-columns:1fr 1fr}
 #modal-overlay.pc-gear-picker .modal-footer .ps-clear {margin:0}
 #modal-overlay.pc-gear-picker #modal-currency {grid-column:1/-1;grid-row:1;padding:0;justify-content:space-evenly}
 .pc-gear-picker .modal-currency-item {--d:48px}
-#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {display:flex;align-items:center;justify-content:center;min-height:41px}
+#modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer .btn {min-width:0}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .modal-footer :is([aria-disabled=true],button:disabled) {opacity:.65}
-#pc-apply {order:1}
 @media(max-height:470px) {
   #modal-overlay.pc-gear-picker #modal-currency {display:none}
   .pc-gear-picker #equip-tab-container button {min-height:32px}

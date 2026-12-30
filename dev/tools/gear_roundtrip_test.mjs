@@ -28,7 +28,7 @@ const made = await p.evaluate(async save => {
   give('magic-wand-1st-rank-spell'); give('staff-of-fire');
   spell(give('blank-staff'), ['shield', 0], ['heal', 1], ['fear', 1], ['invisibility', 2]);
   give('avernus-sword-of-zariel'); const loose = give('frost'); state.equip[loose].qty = 1;
-  state.equip.push(Object.assign({}, { name: '배낭', qty: 1, bulk: 0, _type: null, _data: PF2eEquip.getEquipLegacy('backpack') })); addContainer?.length; state.containers.push({ name: '배낭', items: [], ignoreBulk: false });
+  state.equip.push(Object.assign({}, { name: '배낭', qty: 1, bulk: 0, _type: null, _data: PF2eEquip.getEquipLegacy('backpack') })); state.containers.push({ name: '배낭', items: [], ignoreBulk: false });
   const bagSword = give('greatsword'); carve(bagSword, 'weapon-potency-1', 'striking', 'frost'); moveToContainer(bagSword, 0);
   const bagScroll = give('scroll-of-1st-rank-spell'); spell(bagScroll, ['heal', 1]); moveToContainer(bagScroll, 0);
   _equipQuiet = false; recalcAll(); renderEquip(); const out = PFExport.build(); return { errs, build: out.json.build, warn: out.warnings, sum: __sum() };

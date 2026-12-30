@@ -71,7 +71,7 @@ window.PickerTools = (() => {
       sorts: [NAME, { id: 'hp', label: 'HP', key: c => c.hp }] },
     deity: { filters: [
       { id: 'domain', label: '영역', vals: d => d.domains_ko, name: same, find: true },
-      { id: 'sanct', label: '신성화', vals: d => d.sanctification.length ? d.sanctification : ['none'], name: v => ({ holy: '신성', unholy: '불경', none: '없음' })[v] || v, order: ['holy', 'unholy', 'none'] },
+      { id: 'sanct', label: '성별화', vals: d => d.sanctification.length ? d.sanctification : ['none'], name: v => ({ holy: '신성', unholy: '불경', none: '없음' })[v] || v, order: ['holy', 'unholy', 'none'] },
       { id: 'font', label: '신성 원천', vals: d => d.font, name: v => ({ heal: '치유', harm: '해악' })[v] || v },
       { id: 'skill', label: '신격 기술', vals: d => d.skill ? [d.skill] : [], name: skill },
       { id: 'weapon', label: '선호 무기', vals: d => d.weapon ? [d.weapon] : [], name: v => weaponRefHtml(v), find: true }, RARITY], sorts: [NAME] },

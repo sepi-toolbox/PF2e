@@ -124,6 +124,22 @@ window.PFUI = (() => {
     footer.replaceChildren(button('취소',cancel,'pf-button btn btn-cancel'),apply);
     return apply;
   }
+  // 다른 창 위에 겹쳐 뜨는 작은 창. 모양은 _openFormModal(cs_modal.js)과 같다. Esc 순서는 cs_modal.js 가 정한다.
+  // o = {id, cls, title(HTML), html, close, buttons:[[이름, 할 일, 주 버튼인가]]}
+  function overlay(o) {
+    const el = document.createElement('div');
+    el.id = o.id;
+    el.className = 'modal-overlay pf-form ' + (o.cls || '');
+    el.innerHTML = `<div class="modal" role="dialog"><div class="modal-header"><h2>${o.title}</h2></div><div class="modal-body">${o.html}</div><div class="modal-footer"></div></div>`;
+    const x = button('', o.close, 'modal-close');
+    x.append(iconNode('close'));
+    x.setAttribute('aria-label', '닫기');
+    el.querySelector('.modal-header').append(x);
+    el.querySelector('.modal-footer').append(...o.buttons.map(([label, run, main]) => button(label, run, 'pf-button btn ' + (main ? 'btn-confirm' : 'btn-cancel'))));
+    el.onclick = e => { if (e.target === el) o.close(); };
+    document.body.append(el);
+    return el;
+  }
   // 호출부에서 만든 시트 조각만 받는다. 사용자 입력은 이 함수에 넘기기 전 이스케이프한다.
   function clearButton(action) {
     return action ? `<button type="button" class="spell-del" aria-label="선택 해제" onclick="event.stopPropagation();${action};">${icon('close')}</button>` : '';
@@ -164,5 +180,5 @@ window.PFUI = (() => {
     </button>`;
   }
 
-  return Object.freeze({ icon, iconNode, drawIcon, button, picker, slot, counter, rankScale, quantity, clearButton });
+  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, slot, counter, rankScale, quantity, clearButton });
 })();

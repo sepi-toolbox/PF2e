@@ -50,7 +50,7 @@ try {
   assert.equal(await money(),start-50);
   assert.equal(await qty(),n+2);
   await click('#gear-tools button:nth-child(2)');
-  await click('#modal-options .opt-row');
+  await click('.pf-form .btn-confirm');
   await visible('#container-list .spell-rank-section');
   await click('#equip-list .chip-sel-move');
   await click('#chip-menu .chip-menu-item');
@@ -72,7 +72,7 @@ try {
   assert.equal(await val(),0);
   await p.waitForFunction(()=>document.querySelector('#modal-detail').textContent.length>100,{timeout:4000});
   await shot('conditions');
-  await click('.pc-conditions .modal-footer button:nth-child(2)');
+  await click('.pc-conditions .modal-footer .btn-cancel');
   assert.equal(await val(),0);
   await click(addCond);
   await click(cond('encumbered'));
@@ -86,7 +86,7 @@ try {
   await shot('condition-active');
   await click('.cond-current');
   await visible('.pc-conditions .selected');
-  await click('.pc-conditions .modal-footer button:nth-child(2)');
+  await click('.pc-conditions .modal-footer .btn-cancel');
   assert.equal(await val(),2);
   await click('#active-conditions-list .cond-controls button:first-child');
   assert.equal(await val(),1);
@@ -123,10 +123,10 @@ try {
   console.log('모험가의 배낭 내용물 8종·부피 1 통과');
   await shot('kit');
   await click(gear);
-  await click('.pc-gear-picker .modal-footer button:last-of-type');
+  await click('#gear-cat-tabs button:last-child');
   await visible('#custom-create-overlay #ce-name');
   await p.type('#ce-name','Test item');
-  await click('#custom-create-overlay button[onclick^="_addCustomEquip"]');
+  await click('#custom-create-overlay .btn-confirm');
   assert.equal(await p.evaluate(()=>state.equip.at(-1).name),'Test item');
   await view(390);
   assert.equal(await p.$eval('#mobile-gear-print',b=>b.getClientRects().length),0);

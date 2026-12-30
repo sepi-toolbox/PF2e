@@ -253,7 +253,7 @@ const DesktopSpells = (() => {
     const teml = node('div','spell-teml');
     ['T','E','M','L'].forEach((t,i)=>teml.append(node('span','teml '+t.toLowerCase()+(c.rank===i+1?' on':''),t)));
     const base = _castParts(c), parts = node('div','ps-stats');
-    for (const [k,v] of [[(base.key || '—').slice(0,3).toUpperCase(),base.keyMod],['Prof',base.prof],['Item',0]]) {
+    for (const [k,v] of [[ATTR_KO[base.key] || '능력치',base.keyMod],['숙련',base.prof],['장비',0]]) {
       const box = node('div','');
       box.append(node('div','bd-label',k),node('div','bd-val',v));
       parts.append(box);

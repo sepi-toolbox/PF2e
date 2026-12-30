@@ -83,7 +83,8 @@ const DesktopGear = (() => {
       else if (!state.conditions[c.name]) toggleCardCondition(c.name);
     });
     apply.id = 'pc-apply';
-    footer.replaceChildren(apply, button('취소',closeModal));
+    apply.classList.add('btn-confirm');
+    footer.replaceChildren(button('취소',closeModal,'btn btn-cancel'), apply);
     render();
     if (id) {
       const selected = Array.from(options.children).find(row=>row.dataset.condition === id);
@@ -329,19 +330,17 @@ const DesktopGear = (() => {
     if (!combatType) tabs.append(button('사용자 지정',custom,'equip-tab'));
     el('equip-subtabs').style.display='';
     const coins=el('modal-currency');
-    footer.replaceChildren(button('취소',closeModal));
+    footer.replaceChildren(button(mobile() ? '취소' : '닫기',closeModal,'btn btn-cancel'));
     if (runeFor) {
       modalType = 'rune-pick';
-      const title = el('modal-title').textContent = runeFor.title;
+      el('modal-title').textContent = runeFor.title;
       tabs.replaceChildren();
       if (runeFor.own) footer.prepend(button('해제',()=>engrave(true),'btn ps-clear'));
-      if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn gear-action'));
-      else footer.append(footTitle(title));
+      if (mobile()) footer.append(button(runeLabel(),()=>engrave(),'btn btn-confirm gear-action'));
     } else if (mobile()) {
-      footer.append(button('획득',equipBrowseGive,'btn gear-action'),button('구매',equipBrowseBuy,'btn gear-action'),coins);
+      footer.append(coins,button('획득',equipBrowseGive,'btn btn-confirm gear-action'),button('구매',equipBrowseBuy,'btn btn-confirm gear-action'));
     } else {
-      footer.append(button('사용자 지정',custom),coins);
-      if (combatType) footer.append(footTitle(el('modal-title').textContent));
+      footer.prepend(coins);
     }
     if (!runeFor) for (const [unit,label] of Object.entries({pp:'백금화',gp:'금화',sp:'은화',cp:'동화'})) {
       const value = el('mc-'+unit);
@@ -373,22 +372,14 @@ const DesktopGear = (() => {
     row?.click();
     row?.scrollIntoView({block:'nearest'});
   }
-  function footTitle(text) {   // PC 창에는 제목 줄이 없어 아래쪽에 적는다
-    const title = document.createElement('b');
-    title.className = 'gear-recipe-title';
-    title.textContent = text;
-    return title;
-  }
   // 제조법 추가: 장비 추가와 같은 창. 받거나 사는 대신 제조법으로 기록한다.
   function recipes() {
     recipe = true;
     modalType = 'formula-pick';
     for (const b of el('gear-cat-tabs').querySelectorAll('button:not([data-cat])')) b.remove();
-    footer.replaceChildren(button('취소',closeModal));
-    if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn gear-action'));
-    else {
-      footer.append(footTitle('제조법 추가'));
-    }
+    el('modal-title').textContent = '제조법 추가';
+    footer.replaceChildren(button(mobile() ? '취소' : '닫기',closeModal,'btn btn-cancel'));
+    if (mobile()) footer.append(button('제조법 기록',()=>recordFormula(modalSelected?.name_ko || modalSelected?.name),'btn btn-confirm gear-action'));
     render();
   }
   // 구성품이 있는 꾸러미는 원본 장비 문서의 수량을 사용한다.
@@ -455,7 +446,6 @@ const DesktopGear = (() => {
     if (label) conditions(label.dataset.condition);
   });
   window.matchMedia('(max-width:900px)').addEventListener('change',()=>{
-    if (el('mobile-container')?.open) el('mobile-container').close();
     if (overlay.matches('.pc-gear-picker,.pc-conditions') || modalType==='condition-pick' ||
         (modalType==='equip-browse' && el('gear-cat-tabs') && el('equip-tab-container')?.style.display !== 'none')) closeModal();
   });

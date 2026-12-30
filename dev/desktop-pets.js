@@ -103,7 +103,7 @@ const DesktopPets = (() => {
       d.size='극소형';d.speed=ids.includes('fast')||ids.includes('fast-movement')?40:25;
       d.speeds={};
       for(const [id,k,n] of [['flier','fly',25],['climber','climb',25],['burrower','burrow',5],['amphibious','swim',d.speed],['swimmer','swim',25]])if(ids.includes(id))d.speeds[k]=n;
-      d.senses=[ids.includes('darkvision')?'암시야':'저광 시야',ids.includes('scent')?'후각(부정확 30피트)':'',ids.includes('echolocation')?'반향정위 20피트':''].filter(Boolean).join(', ');
+      d.senses=[ids.includes('darkvision')?'암시야':'저조도 시야',ids.includes('scent')?'후각(부정확 30피트)':'',ids.includes('echolocation')?'반향정위 20피트':''].filter(Boolean).join(', ');
       for(const k of ['ac','fort','ref','will'])d[k]=val(k);
       d.perc=lv+Math.max(3,getMod(getClassKeyAttr()||'cha'));
     }
