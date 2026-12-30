@@ -1,10 +1,9 @@
 /* 모바일 세로 시트. 색, 종이, 테두리는 공통 테마에서 가져온다. */
 #app-layout {--pc-gap:8px;--pc-font:14px;--tap:40px;-webkit-tap-highlight-color:#8b36251a}
-#app-layout #right-tabs {flex-wrap:wrap;padding:2px 3px}
-#app-layout #right-tabs .tab {min-width:0;flex:0 0 20%;border:1px solid transparent;padding:0;min-height:38px;transition:none;border-radius:4px}
+#app-layout #right-tabs {padding:2px 5px;gap:3px;scrollbar-width:none;overscroll-behavior-x:contain}
+#app-layout #right-tabs .tab {min-width:0;flex:0 0 max(10% - 3px, min(16.6667% - 2.5px,75px));border:1px solid transparent;padding:0 4px;min-height:42px;transition:none;border-radius:4px}
 #app-layout #right-tabs .tab.active {color:#fff6df!important;background:#6b1616!important;box-shadow:none;border-color:#f1d7ab}
 #app-layout #right-tabs .tab:not(.active):hover {background:transparent}
-@media(min-width:600px) {#app-layout #right-tabs .tab {flex-basis:10%;min-height:42px}}
 #app-layout .sheet-command,#panel-spells .spell-bonus-btn {
   min-height:var(--tap);border:1px solid var(--rule);background:var(--face);font:inherit;color:var(--wine);padding:4px 10px;border-radius:3px
 }
@@ -58,7 +57,11 @@
 #app-layout #sheet-skills .skill-row:nth-child(even) {background:none}
 #panel-skills.active {display:flex;flex-direction:column}
 #mobile-senses {order:1;margin-top:8px}
-#lore-section button,#sheet-vitals #shield-raise-btn {min-height:36px}
+#lore-section button {min-height:36px}
+/* 방패 들기: 보이는 크기는 작게, 누르는 자리는 가상 요소로 넓힌다 */
+#sheet-vitals #shield-raise-btn {position:relative;min-height:28px;white-space:nowrap}
+#sheet-vitals #shield-raise-btn::after {content:'';position:absolute;inset:-7px -6px}
+#sheet-vitals #shield-raise-btn pf-icon {display:none}
 #app-layout #sheet-vitals .box-title {margin-top:6px;gap:5px}
 #app-layout #sheet-vitals .box-title button {min-height:40px}
 #app-layout #sheet-vitals .box-title button pf-icon {display:none}
