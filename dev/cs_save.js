@@ -129,7 +129,7 @@ function _syncApply(obj, o) {
       var prev = _loadComplete;
       _loadComplete = false;
       _resetSheetForSwitch();
-      if (obj) loadData(obj);
+      if (obj) { loadData(obj); if (_loadError) throw _loadError; }   // 반쯤 불러온 화면으로 저장본을 덮지 않게 여기서 멈춘다
       _rebuildAllUI();
       if (o.first) { _cloudResolved = true; _loadComplete = false; _checkReady(); recalcAll(); }
       else { _preserveAndRecalc(); _loadComplete = prev; }
@@ -610,6 +610,7 @@ function _defaultHoldMode(e) {
   if (!e._holdMode) e._holdMode = 'carried';
 }
 
+let _loadError = null;   // 마지막 불러오기에서 난 오류. 있으면 화면에는 저장본의 일부만 올라가 있다
 function loadData(d) {
   if (!d) return;
   // 로딩 게이트: 카탈로그(혈통/배경/클래스/신격/장비/주문/재주 등) 미준비면 준비 후 재실행.
@@ -623,6 +624,15 @@ function loadData(d) {
     if (!d) return;
     // 로드 중 자동저장 방지
     _loadComplete = false;
+    _loadError = null;
+    // 깨진 목록 손질: 배열이 아니면 빈 목록으로, 빈 원소는 빼고 (화면을 그리는 쪽은 온전한 목록만 받는다)
+    for (const k of ['weapons', 'equip', 'containers', 'formulas', 'languages', 'pets', 'customLores']) {
+      if (d[k] == null) continue;
+      if (!Array.isArray(d[k])) d[k] = []; else if (d[k].includes(null)) d[k] = d[k].filter(x => x != null);
+    }
+    if (d.conditions && (typeof d.conditions !== 'object' || Array.isArray(d.conditions))) d.conditions = {};   // 이름 → 수치 객체
+    (d.containers || []).forEach(c => { if (!Array.isArray(c.items)) c.items = []; });
+    if (d.boosts) for (const k in d.boosts) if (/^lv\d+$/.test(k) && !Array.isArray(d.boosts[k])) d.boosts[k] = [];
 
     // Fields
     if (d.boosts) {
@@ -966,7 +976,7 @@ function loadData(d) {
     // (familiarSpells는 위 sync가 growth에서 slug로 재구축하지만, 저장본 우선 로드 케이스도 커버)
     _migrateDerivedSpellStoresToSlug();
     // initialChoices는 위(growth strip 직전)에서 이미 복원됨.
-  } catch(e) { console.warn('Load failed',e); }
+  } catch(e) { _loadError = e; console.error('[저장본 불러오기]', e); }
   // 로드 완료 — 자동저장 복원
   _loadComplete = wasLoadComplete;
 }

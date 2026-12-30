@@ -27,6 +27,10 @@ b.on('targetcreated', async t => { const p = await t.page().catch(() => null); i
 const { p, log } = await openPage(b);
 p.on('console', m => { if (/^warn/.test(m.type())) log.push('WARN ' + m.text().slice(0, 200)); });   // 앱이 잡아서 삼킨 오류도 본다
 await p.setViewport(has('--mobile') ? { width: 390, height: 844, isMobile: true, hasTouch: true } : { width: 1300, height: 900 });
+if (has('--mobile')) {   // 휴대폰 화면으로 바꾸면 크롬이 페이지를 다시 연다: 첫 화면을 다시 지나간다
+  await new Promise(r => setTimeout(r, 1500)); await p.waitForFunction(() => typeof catalogsReady === 'function' && typeof selectMode === 'function', { timeout: 60000 });
+  await p.evaluate(() => selectMode('player')); await p.waitForFunction(() => catalogsReady() && _loadComplete, { timeout: 60000 }); await new Promise(r => setTimeout(r, 1200));
+}
 await p.evaluate(() => PF2eAction.init()); await new Promise(r => setTimeout(r, 300));   // 행동 목록은 나중에 받아 그린다. 다 받은 뒤에 떠야 첫 캐릭터가 매번 같다
 await p.evaluate(() => {
   window.__load = async d => {
@@ -48,6 +52,7 @@ for (const id of ids) {
   if (!has('--crawl')) {
     await p.evaluate(d => __load(d), save);
     o.save = await p.evaluate(() => collectData()); o.values = await values();
+    await p.evaluate(() => { for (const t of __tabs()) switchTab(t); });   // 재주 칸은 탭을 열 때 그린다. 한 바퀴 돌아 앞 캐릭터의 내용이 안 남게 한다
     for (const t of await p.evaluate(() => __tabs())) o['tab ' + t] = await p.evaluate(t => { switchTab(t); return __html(document.getElementById('app-layout')); }, t);
     o.errors = [...log];
   } else {

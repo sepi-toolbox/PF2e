@@ -13,6 +13,8 @@ try {
     await p.goto('http://localhost:'+PORT+'/index.html',{waitUntil:'domcontentloaded'});
     const click = async selector => {
       await p.waitForSelector(selector,{visible:true, timeout:5000});
+      // 보이기만 해서는 모자라다. 로딩 화면이 위를 덮고 있으면 누른 것이 로딩 화면으로 간다
+      await p.waitForFunction(q=>{const e=document.querySelector(q);if(!e)return false;e.scrollIntoView({block:'nearest'});const r=e.getBoundingClientRect(),t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!t&&(e===t||e.contains(t));},{timeout:30000},selector);
       await (mobile ? p.tap(selector) : p.click(selector));
     };
     async function inspect(label) {

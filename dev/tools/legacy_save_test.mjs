@@ -17,5 +17,16 @@ try {
   t('다시 열어도 글이 겹치지 않는다', () => { assert.equal(again.notes, r.notes); assert.equal(twice.notes, r.notes); });
   const nest = structuredClone(JSON.parse(fs.readFileSync(path.join(HERE, 'golden', 'fighter-05.json'))).save); nest.spellSlots = { 1: { max: { max: { max: '2' } }, checks: [true] } };
   const n = await load(nest); t('겹겹이 싸인 옛 슬롯 값도 읽는다', () => { assert.deepEqual(log, []); assert.ok(typeof n.save.spellSlots[1].max !== 'object'); });
+  const broken = structuredClone(base); broken.equip = [null, ...broken.equip]; broken.containers = {}; broken.formulas = {}; broken.boosts.lv5 = null;
+  const f = await load(broken); t('깨진 목록이 섞여 있어도 나머지를 살린다', () => { assert.deepEqual(log, []); assert.equal(f.save.equip.length, clean.save.equip.length); });
+  // 표본 캐릭터에는 비어 있는 칸(상태 이상, 화폐, 상시 효과 등)도 채워서, 불러왔다 저장해도 그대로인지 본다
+  const full = structuredClone(clean.save), cn = await p.evaluate(() => CONDITIONS_DATA.map(c => c.name));
+  Object.assign(full, { conditions: { [cn[0]]: 1, [cn[3]]: 2 }, customLores: [{ name: '시험 지식', rank: 2 }], formulas: ['rope'], containers: [{ id: 'c1', name: '배낭', items: [] }],
+    currency: { ...full.currency, gp: 12, sp: 3, cp: 4, pp: 1 }, spellSlotsUsed: { 1: [true, false] }, bonusSpellSlots: { 2: 1 }, rituals: ['commune'], spellbookMarks: { shield: 1 },
+    coreToggles: { 't:x': true }, coreChoices: { x: 'y' }, extraSpeeds: { swim: 10 }, innateSpellsUsed: { light: 1 }, divineFontUsed: 1, shieldRaised: true, tempSkillTrained: 'arcana', portrait: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' });
+  const w = await load(full); t('채워 둔 칸이 불러왔다 저장해도 그대로다', () => { assert.deepEqual(log, []); const lost = Object.keys(full).filter(k => !['fields'].includes(k) && JSON.stringify(full[k]) !== JSON.stringify(w.save[k])).map(k => k + ': ' + JSON.stringify(full[k]).slice(0, 120) + ' → ' + (JSON.stringify(w.save[k]) || '').slice(0, 120)); assert.deepEqual(lost, []); });
+  // 불러오다 오류가 나면 알리고 멈춘다. 조용히 넘기면 반쯤 불러온 화면이 자동 저장되어 원래 저장본을 덮는다
+  const stop = await p.evaluate(async d => { const keep = _migrateDerivedSpellStoresToSlug; window._migrateDerivedSpellStoresToSlug = () => { throw new Error('시험용 오류'); }; let r = '그냥 지나감'; try { await _syncApply(structuredClone(d), { first: false }); } catch (e) { r = e.message; } window._migrateDerivedSpellStoresToSlug = keep; return r; }, base);
+  t('불러오다 난 오류를 삼키지 않는다', () => assert.equal(stop, '시험용 오류'));
 } finally { await Promise.race([b.close(), new Promise(r => setTimeout(r, 3000))]); }
 console.log(`옛 저장본 ${ok}개 통과`); process.exit(0);

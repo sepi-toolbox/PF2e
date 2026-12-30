@@ -226,7 +226,6 @@ function toggleArmorStow() {
   save();
 }
 
-// showArmorRunePopup 제거됨 — 룬 아이템 부착으로 대체 (v479)
 
 // ── Render Shield Card ──
 function renderShieldCard() {
@@ -789,8 +788,6 @@ function calcWeaponDamage(w) {
   return { str, abilMod };
 }
 
-
-// ── Stow toggle ──
 
 // ═══════════════════════════════════════════════
 //  WEAPON ACTIONS (들기/넣기/떨구기/줍기/그립)
@@ -3553,8 +3550,6 @@ function renderPets() {
   state.pets ||= [];
   DesktopPets.render();
 }
-
-// ── 상태이상 모달 ──
 
 // ═══════════════════════════════════════════════
 //  FAMILIARS (사역마)

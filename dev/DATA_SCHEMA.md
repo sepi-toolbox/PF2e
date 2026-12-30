@@ -45,17 +45,17 @@
 
 | 탭 | id | 파일 | 행수 | 주요 컬럼 |
 |---|---|---|---|---|
-| 재주 | `feats` | `data/store/feats.json` | 7398 | slug · 영문명 · 한글명 · Lv · 특성 · 출처 · 클래스 · 분류 · 효과그룹(FK) · 비용 · 빈도 · RE |
-| 주문 | `spells` | `data/store/spells.json` | 1796 | slug · 영문명 · 한글명 · 랭크 · 특성 · 사거리 · 범위 · 방어 · 지속 · RE · 출처 |
-| 장비 | `equipment` | `data/store/equipment.json` | 5646 | slug · 영문명 · 한글명 · Lv · 유형 · 가격 · 부피 · 피해 · 특성 · 출처 |
-| 클래스 | `classes` | `data/store/classes.json` | 27 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · 시전 · 전통 · HP · 지각 · 내성(F/R/W) · 공격숙련 · 방어숙련 · 출처 |
+| 재주 | `feats` | `data/store/feats.json` | 7967 | slug · 영문명 · 한글명 · Lv · 특성 · 출처 · 클래스 · 분류 · 효과그룹(FK) · 비용 · 빈도 · RE |
+| 주문 | `spells` | `data/store/spells.json` | 2037 | slug · 영문명 · 한글명 · 랭크 · 특성 · 사거리 · 범위 · 방어 · 지속 · RE · 출처 |
+| 장비 | `equipment` | `data/store/equipment.json` | 6021 | slug · 영문명 · 한글명 · Lv · 유형 · 가격 · 부피 · 피해 · 특성 · 출처 |
+| 클래스 | `classes` | `data/store/classes.json` | 29 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · 시전 · 전통 · HP · 지각 · 내성(F/R/W) · 공격숙련 · 방어숙련 · 출처 |
 | 상태이상 | `conditions` | `data/store/conditions.json` | 44 | slug · 영문명 · 한글명 · 효과그룹(FK) · 수치형 · 그룹 · RE · 출처 |
-| 행동 | `actions` | `data/store/actions.json` | 1340 | slug · 영문명 · 한글명 · 분류 · 비용 · 빈도 · 특성 · RE |
-| 혈통 | `ancestries` | `data/store/ancestries.json` | 50 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · HP · 크기 · 속도 · 시야 · 언어 · 출처 |
-| 배경 | `backgrounds` | `data/store/backgrounds.json` | 490 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · 효과그룹(FK) · 훈련기술 · RE · 출처 |
-| 유산 | `heritages` | `data/store/heritages.json` | 322 | slug · 영문명 · 한글명 · 효과그룹(FK) · 혈통 · 특성 · RE · 출처 |
-| 신격 | `deities` | `data/store/deities.json` | 478 | slug · 영문명 · 한글명 · 설명 · 효과그룹(FK) · 분류 · 능력치 · 영역(주) · 영역(대체) · 신격주문(랭크:슬러그) · 신성원천 · 성별화 · 출처 |
-| 효과 | `effects` | `data/store/effects.json` | 2809 | slug · 영문명 · 한글명 · Lv · 특성 · 지속 · RE · 출처 |
+| 행동 | `actions` | `data/store/actions.json` | 1447 | slug · 영문명 · 한글명 · 분류 · 비용 · 빈도 · 특성 · RE |
+| 혈통 | `ancestries` | `data/store/ancestries.json` | 54 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · HP · 크기 · 속도 · 시야 · 언어 · 출처 |
+| 배경 | `backgrounds` | `data/store/backgrounds.json` | 547 | slug · 영문명 · 한글명 · 고정증강 · 자유수 · 택1풀 · 결함 · 효과그룹(FK) · 훈련기술 · RE · 출처 |
+| 유산 | `heritages` | `data/store/heritages.json` | 357 | slug · 영문명 · 한글명 · 효과그룹(FK) · 혈통 · 특성 · RE · 출처 |
+| 신격 | `deities` | `data/store/deities.json` | 483 | slug · 영문명 · 한글명 · 설명 · 효과그룹(FK) · 분류 · 능력치 · 영역(주) · 영역(대체) · 신격주문(랭크:슬러그) · 신성원천 · 성별화 · 출처 |
+| 효과 | `effects` | `data/store/effects.json` | 3081 | slug · 영문명 · 한글명 · Lv · 특성 · 지속 · RE · 출처 |
 
 ---
 
@@ -63,24 +63,24 @@
 
 | 탭 | id | 소스 파일 | 행수 | 주요 컬럼 |
 |---|---|---|---|---|
-| 효과(자동화) | `effects` | `effects.json` | 1249 | 소속 · 엔티티 · 엔티티(한글) · 유형 · 대상 · 값 · 값종류 · 조건 · 조건밸류 · 규칙/그룹 · 구분 · 행동비용 · 요약 · 노트 · 선택지ID · 선택종류 · 선택안내 · 옵션ID · 옵션명 |
-| 선행조건 | `prereqs` | `prereqs.json` | 1141 | 엔티티 · 그룹 · 유형 · 대상 · 값 · src_text |
+| 효과(자동화) | `effects` | `effects.json` | 1228 | 소속 · 엔티티 · 엔티티(한글) · 유형 · 대상 · 값 · 값종류 · 조건 · 조건밸류 · 규칙/그룹 · 구분 · 행동비용 · 요약 · 노트 · 선택지ID · 선택종류 · 선택안내 · 옵션ID · 옵션명 |
+| 선행조건 | `prereqs` | `prereqs.json` | 1185 | 엔티티 · 그룹 · 유형 · 대상 · 값 · src_text |
 | 영역 | `domains` | `domains.json` | 64 | slug · 영문명 · 한글명 · 초기주문 · 초기주문(한) · 고급주문 · 고급주문(한) · 설명 |
-| 특성 | `traits` | `traits.json` | 1247 키 | slug · 영문명 · 한글명 · 설명 · 설명有 |
-| 클래스특성 | `classfeatures` | `class_features.json` | 854 | slug · 클래스 · 영문명 · 한글명 · Lv · 설명 · 서브 · 서브클래스종류 · 부여 · RE |
+| 특성 | `traits` | `traits.json` | 1258 키 | slug · 영문명 · 한글명 · 설명 · 설명有 |
+| 클래스특성 | `classfeatures` | `class_features.json` | 901 | slug · 클래스 · 영문명 · 한글명 · Lv · 설명 · 서브 · 서브클래스종류 · 부여 · RE |
 | 서브클래스 | `subclasses` | `subclasses.json` | 76 | slug · 클래스 · 서브클래스종류 · 영문명 · 한글명 · 전통 · 설명 · 부여 재주 · 부여 기술 · 부여 주문 · 부여 행동 · 클래스 특성 · 부여 · RE |
-| 클래스성장(파생) | `class_progression` | `class_progression.json` | 540 | 클래스 · 한글명 · Lv · 클래스 특성 · 지각 · 인내 · 반사 · 의지 · 단순 · 군용 · 비무장 · 고급 · 미착용 · 경장 · 중장 · 중장갑 · 클래스DC · 시전 · 증가원(특성) |
+| 클래스성장(파생) | `class_progression` | `class_progression.json` | 580 | 클래스 · 한글명 · Lv · 클래스 특성 · 지각 · 인내 · 반사 · 의지 · 단순 · 군용 · 비무장 · 고급 · 미착용 · 경장 · 중장 · 중장갑 · 클래스DC · 시전 · 증가원(특성) |
 | 서브클래스성장(파생) | `subclass_progression` | `subclass_progression.json` | 1520 | subclass · 클래스 · 한글명 · Lv · 클래스 특성 · 부여 재주 · 부여 기술 · 부여 주문 · 부여 행동 · 지각 · 인내 · 반사 · 의지 · 단순 · 군용 · 비무장 · 고급 · 미착용 · 경장 · 중장 · 중장갑 · 클래스DC · 시전 · 증가원(특성) |
-| 크리처 | `creatures` | `creatures.json` | 1711 | id · 영문명 · 한글명 · Lv · 크기 · AC · HP · 인내 · 부가 · 의지 · 지각 · 특성 · 공격 · 능력 · 주문 · 팩 |
+| 크리처 | `creatures` | `creatures.json` | 1688 | id · 영문명 · 한글명 · Lv · 크기 · AC · HP · 인내 · 부가 · 의지 · 지각 · 특성 · 공격 · 능력 · 주문 · 팩 |
 | 해저드 | `hazards` | `hazards.json` | 53 | id · 영문명 · 한글명 · Lv · 복합 · AC · 경도 · HP · 은신 · 인내 · 부가 · 의지 · 특성 |
-| 크리처공격 | `creature_strikes` | `creature_strikes.json` | 4480 | 소유(크리처) · 크리처(한글) · 공격명 · 공격(한글) · 유형 · 명중 · 피해 · 특성 · 팩 |
-| 크리처능력 | `creature_abilities` | `creature_abilities.json` | 8455 | 소유(크리처) · 크리처(한글) · 능력명 · 능력(한글) · 비용 · 분류 · 특성 · 팩 |
+| 크리처공격 | `creature_strikes` | `creature_strikes.json` | 4415 | 소유(크리처) · 크리처(한글) · 공격명 · 공격(한글) · 유형 · 명중 · 피해 · 특성 · 팩 |
+| 크리처능력 | `creature_abilities` | `creature_abilities.json` | 8346 | 소유(크리처) · 크리처(한글) · 능력명 · 능력(한글) · 비용 · 분류 · 특성 · 팩 |
 | 시스템용어 | `system_terms` | `system_terms.json` | 233 | 유형 · slug · 영문명 · 한글명 · 설명 · 부가 |
 | 사역마능력 | `familiar_abilities` | `familiar_abilities.json` | 111 | slug · 영문명 · 한글명 · 특성 · 설명 |
 | 동물동료 | `companions` | `companions.json` | 16 | id · 한글명 · 영문명 · 크기 · HP · 근력 · 민첩 · 건강 · 지능 · 지혜 · 매력 · skill · 감각 · 속도 · 탈것 |
 | 상태이상(표시) | `condition_catalog` | `conditions.json` | 41 | id · 이름 · 영문 · 수치형 · 최대치 · 설명 |
 | UI용어집 | `ui_terms` | `ui_glossary.json` | 832 | slug · 한글명 |
-| NPC능력 | `npc_abilities` | `localize.ko.json` | 75 키 | slug · 한글 / HTML |
+| NPC능력 | `npc_abilities` | `localize.ko.json` | 76 키 | slug · 한글 / HTML |
 
 > 참조 전용 탭(편집 없음): 변환자 사전(`enrichers`)
 

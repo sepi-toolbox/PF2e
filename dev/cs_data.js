@@ -3357,9 +3357,6 @@ const EFFECT_GROUPS = []; // v0.28~ 효과 단일화로 제거 — 정본=effect
 // ═══════════════════════════════════════════════
 const CHOICE_OPTIONS = []; // v0.28~ 제거 — choice는 effects_db.js EFFECTS_DB[slug].choice 로 통합.
 
-
-
-
 // 상태이상 카탈로그 = data/derived/conditions.json 단일소스(DataManager 편집 가능, 하드코딩 폐기). name(한글)=저장 키 불변.
 //   표시·조회용(페널티 수학은 state.conditions 값 별도) → cs_ui _loadConditions 로더가 채우고 buildConditions·활성표시 재렌더.
 var CONDITIONS_DATA = [];   // var = 전역 객체 속성(cross-file 재할당 확실: cs_ui _loadConditions가 채움)
@@ -3532,7 +3529,6 @@ const CONDITIONS = [
 const ATTRIBUTES = ['str','dex','con','int','wis','cha'];
 const ATTR_KO = { str:'근력', dex:'민첩', con:'건강', int:'지능', wis:'지혜', cha:'매력' };
 
-// PROF_RANKS 제거(v0.x~ 죽은코드, 참조 0). 숙련 라벨↔값은 RANK_LABELS/RANK_KO 사용.
 
 // ═══════════════════════════════════════════════
 //  STATE

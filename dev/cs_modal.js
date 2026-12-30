@@ -3503,8 +3503,6 @@ function _buildInitialChoicesUI(type, item) {
   return '';
 }
 
-// ── 드롭다운 빌더 헬퍼 ──
-
 // ── 재주 선택 모달: 인라인 choice UI (배경 지식 입력과 완전히 동일한 방식) ──
 // 지식(lore) 자유입력·기술(skill)·커스텀(custom)·기본기술(skill_defaults)을 선택 모달 상세 패널에서
 // 바로 입력한다. 값은 _modalChoices.featChoice에 임시 저장 → confirmModal이 추가되는 재주에 반영.
@@ -3589,12 +3587,6 @@ function _buildClassChoicesUI(cls) {
   };
   return '';
 }
-
-
-// ── 클래스 특성 블록 카드 (표준 아코디언 박스 + 아이콘) ──
-
-
-// ── 서브클래스 변경 시 레벨별 UI 전체 갱신 ──
 
 // 신격 정보/주문 박스(아이콘 포함) — 인라인 카드·재렌더·재주 탭 공용(일관 양식).
 //   설명(desc)·성별화(sanctification)·신격 주문(클릭 설명)을 한 박스에 통합.
@@ -3681,10 +3673,6 @@ function _champDevotionSpellBox(slug) {
     <div style="font-size:10px;color:var(--text2);margin-top:4px;line-height:1.6;">헌신 주문(집중 주문) — 집중 점수 1점으로 시전, 재충전(Refocus)으로 회복.</div>
   </div>`;
 }
-
-
-// ── 범용 서브클래스 선택 UI (클레릭 제외) ──
-
 
 // ── 배경 모달: 선택 박스 제거(v0.296) ──
 //   「배경 혜택」 박스(능력치/기술/지식/재주 표시)는 본문(desc)에 이미 서술되고, 부여 결과는 성장 빌더/시트가
@@ -3844,9 +3832,6 @@ function _classStatBlockHtml(cls) {
   out += `</div>`;
   return out;
 }
-
-// ── DOM 삽입 후 이전 선택값의 정보 패널 복원 ──
-
 
 // ── 공통: 유효성 검증 + 확인 버튼 활성화 ──
 
@@ -4462,12 +4447,6 @@ function updateSpellSlotsForClass() {
   }
   renderSpells();
 }
-
-// ═══════════════════════════════════════════════
-//  TAB NAVIGATION
-// ═══════════════════════════════════════════════
-
-// switchTab is overridden below with Pathbuilder layout support
 
 // ═══════════════════════════════════════════════
 //  ACTIONS TAB
