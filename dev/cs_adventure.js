@@ -19,7 +19,10 @@
   const docOf = item => { const d = item && PF2eData.ref('equipment', item.slug || (item.system && item.system.slug) || item.id); return is(d) ? d : null; };
 
   // ── 고르는 창 ──
-  const items = () => docs('equipment').map(PF2eEquip.brief);
+  // 마스터만 보는 목록과 설명에는 진짜 이름만 적는다. 주는 물건 자체에는 보이는 이름이 들어간다
+  const asTrue = (item, d) => d && d._true ? { ...item, name_ko: d._true, name_en: d._true_en } : item;
+  const items = () => docs('equipment').map(d => asTrue(PF2eEquip.brief(d), d));
+  const forMaster = item => asTrue(item, isMaster() && docOf(item));
   const runes = () => docs('equipment').filter(d => d._rune).map(d => ({ ...PF2eEquip.toLegacy(d), ..._runeFields(d._rune) }));
   const options = type => PICK[type] ? docs(PICK[type][0]).map(PICK[type][1]) : [];
 
@@ -28,11 +31,12 @@
 
   // ── 진짜 이름(마스터 화면에서만 값이 있다) ──
   const trueName = item => { const d = isMaster() && docOf(item); return (d && d._true) || ''; };
+  const names = item => { const d = isMaster() && docOf(item); return d && d._true ? [d.name_ko, d._true] : []; };      // 검색은 두 이름 모두로
   const trueNameHtml = item => { const n = trueName(item); return n ? `<div class="gm-true"><strong>진짜 이름</strong> ${n} <span>(마스터에게만 보임)</span></div>` : ''; };
 
   // ── Foundry 와 주고받기: 모험 요소는 한국어 이름으로 찾는다. Foundry 에서는 식별값이 없거나 바탕 무기의 것(longsword)이다 ──
   const exportName = d => is(d) ? d.name_ko : '';
   const byName = (cat, name) => all(cat).find(d => d.name_ko === name || (d._true && d._true === name)) || null;
 
-  root.PFAdventure = { LABEL, is, items, runes, options, effects, trueName, trueNameHtml, exportName, byName };
+  root.PFAdventure = { LABEL, is, items, forMaster, names, runes, options, effects, trueName, trueNameHtml, exportName, byName };
 })(typeof window !== 'undefined' ? window : globalThis);

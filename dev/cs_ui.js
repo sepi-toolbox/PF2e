@@ -3416,8 +3416,8 @@ function renderEquipBrowseItems() {
 function showEquipDetail(item) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
-  const nameKo = item.name_ko || item.name || '';
-  const nameEn = item.name_en || '';
+  const named = PFAdventure.forMaster(item), nameKo = named.name_ko || item.name || '';
+  const nameEn = named.name_en || '';
   let infoHtml = '';
 
   if (item.damage !== undefined) {
@@ -3472,7 +3472,7 @@ function showEquipDetail(item) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${rarName('equipment', modalSelected || item, nameKo)}</div>
-    <div class="modal-detail-en">${nameEn}</div>${PFAdventure.trueNameHtml(item)}
+    <div class="modal-detail-en">${nameEn}</div>
     ${infoHtml}
     ${descHtml}
     <div class="equip-give-buy">

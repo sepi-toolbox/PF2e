@@ -37,7 +37,7 @@ for (const it of adv.items) {
     // 효과 줄: effects_db.js 와 같은 모양
     more._effects_rows = [...s.trainedSkills.value.map(x => ({ type: 'skill_trained', target: x })), ...s.trainedSkills.lore.map(x => ({ type: 'grant_lore', target: x.replace(/\s*Lore$/, '') })), ...feats.map(x => ({ type: 'grant_feat', target: x }))];
   }
-  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(tn ? { _true: tn } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
+  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...more, ...(tn ? { _true: tn, _true_en: c.en } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
 }
 const seen = new Set(PF.whole('equipment').filter(d => !d._gm).map(d => d.system.slug));
 for (const x of new Set(Object.values(CAT))) for (const d of PF.whole(x)) if (!d._gm) seen.add(d.system.slug);

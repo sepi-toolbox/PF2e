@@ -58,7 +58,7 @@
   }
   function matchesSearch(item, q) {
     if (!q) return true;
-    if (typeof PFAdventure !== 'undefined' && searchKey(PFAdventure.trueName(item)).includes(q)) return true;
+    if (typeof PFAdventure !== 'undefined' && PFAdventure.names(item).some(n => searchKey(n).includes(q))) return true;
     if (searchKey(item.name_ko || item.name).includes(q) || searchKey(item.name_en || item.name).includes(q)) return true;
     if (q === item.type || q === ITEMTYPE_KO[item.type]) return true;
     if (q === '갑옷') return item.type === 'armor';
