@@ -57,3 +57,6 @@
 #modal-overlay.pc-gear-picker .opt-row-name {flex:1;min-width:0;overflow-wrap:anywhere}
 .gear-recipe-title {margin-left:auto;color:var(--accent);font-size:14px}
 .ps-clear~.gear-recipe-title {margin-left:8px}
+/* 모험 아이템의 진짜 이름(마스터 화면에만) */
+.gm-true {margin:0 0 10px;color:var(--text);font-size:12px}
+.gm-true span,.gm-true-row {color:var(--text2);font-size:11px;font-weight:400}

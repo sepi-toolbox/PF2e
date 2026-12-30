@@ -4629,7 +4629,7 @@ function showItemDetail(item, ref) {
   detail.innerHTML = `
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${nameKo}</div>
-    <div class="modal-detail-en">${nameEn}</div>
+    <div class="modal-detail-en">${nameEn}</div>${trueNameHtml(item)}
     ${ref ? GearUses.bar(ref) : ''}
     <div class="modal-detail-tags">${tags}</div>
     <hr style="border:none;border-top:1px solid var(--border);margin:0 0 10px 0;">

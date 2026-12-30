@@ -331,7 +331,7 @@
   function setGear(spec, rep, miss) {
     const legacy = (k) => { try { return (k && PF2eEquip.getEquipLegacy(k)) || null; } catch (e) { return null; } };
     // 모험 아이템은 이름으로 찾는다. Foundry 에서는 바탕 무기의 식별값(longsword)을 달고 있다
-    const gm = new Map(PF2eData.whole('equipment').filter(d => d._gm).map(d => [d.name_ko, d]));
+    const gm = new Map(PF2eData.whole('equipment').filter(d => d._gm).flatMap(d => [[d.name_ko, d], ...(d._true ? [[d._true, d]] : [])]));
     const SHIELD_ADD = { 'shield-boss': 'boss', 'shield-spikes': 'spikes' };
     const cat = (typeof getRuneCatalog === 'function') ? getRuneCatalog() : [];
     const find = (g) => {

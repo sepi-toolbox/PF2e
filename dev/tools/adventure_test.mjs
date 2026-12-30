@@ -32,7 +32,7 @@ try {
   await test('플레이어에게는 탭도 검색 결과도 없다(레거시와 모든 책을 열어도)', async () => {
     assert.deepEqual(await picker(PL), { tab: false, all: 0, n: 0 });
     assert.deepEqual(await PL.page.evaluate(k => ({ all: PF2eData.all('equipment').filter(d => d._gm).length, list: PF2eEquip.list({ search: '자리엘' }).length, leg: PF2eEquip.legacyList({}).filter(x => x.id.startsWith(k)).length, gm: PF2eEquip.gmList().length }), 'avernus-'), { all: 0, list: 0, leg: 0, gm: 0 });
-    await PL.page.evaluate(() => { document.getElementById('modal-search').value = '영혼 동전'; filterOptions(); }); await sleep(200); assert.equal(await PL.page.$$eval('#modal-options [data-gear]', l => l.length), 0); await shot(PL, '3플레이어'); await PL.page.evaluate(() => closeModal());
+    await PL.page.evaluate(() => { document.getElementById('modal-search').value = '검은 쇠 주화'; filterOptions(); }); await sleep(200); assert.equal(await PL.page.$$eval('#modal-options [data-gear]', l => l.length), 0); await shot(PL, '3플레이어'); await PL.page.evaluate(() => closeModal());
   });
   await test('제작법에는 나오지 않는다', async () => { await act(GM, async () => { closeModal(); addFormula(); await new Promise(r => setTimeout(r, 500)); }); assert.equal(await GM.page.$$eval('#modal-options [data-gear^="avernus-"]', l => l.length), 0); await act(GM, () => closeModal()); });
   await test('마스터가 주면 플레이어 시트에 들어오고, 수치와 횟수가 맞다', async () => {
@@ -47,6 +47,13 @@ try {
     assert.deepEqual(ITEMS.filter(d => Object.values(d.system.runes || {}).some(v => Array.isArray(v) ? v.length : v) && /룬(이|을)? ?새겨/.test(d._desc_ko.replace(/<[^>]+>/g, ''))).map(d => d.name_ko), []);
     const r = await PL.page.evaluate(() => { const get = id => { const l = PF2eEquip.toLegacy(PF2eData.ref('equipment', id)), i = state.equip.findIndex(e => e._data?.id === id), e = state.equip[i] || { name: l.name_ko, _type: 'armor', _data: l }, w = state.weapons.find(w => w._fromEquip === i); return { runes: _builtRunes(e).map(r => r.id), dmg: w ? calcWeaponDamage(w).str : '' }; }; return ['holy-chain', 'avernus-sword-of-zariel', 'avernus-hellfire-warhammer', 'avernus-shield-of-the-hidden-lord'].map(get); });
     console.log('   ', JSON.stringify(r)); assert.deepEqual(r.map(x => x.runes), [['armor-potency-2', 'resilient'], ['weapon-potency-3', 'striking-greater', 'holy', 'brilliant-greater'], ['weapon-potency-1', 'striking', 'flaming'], ['reinforcing-rune-moderate']]); assert.match(r[1].dmg, /^3d8/); assert.match(r[2].dmg, /^2d8.*1d6 화염/);
+  });
+  await test('정체가 드러나는 이름은 마스터에게만 보인다', async () => {
+    const at = s => s.page.evaluate(() => { const i = state.equip.findIndex(e => e._data?.id === 'avernus-shield-of-the-hidden-lord'), e = state.equip[i]; showInfo('shield', e.name, 'e' + i); const t = document.getElementById('modal-overlay').innerText; closeModal(); return { name: e.name, t, data: JSON.stringify(e) }; });
+    const g = await at(GM), p = await at(PL); assert.equal(p.name, '낡은 강철 방패'); assert.match(g.t, /진짜 이름 숨겨진 군주의 방패/); assert.doesNotMatch(p.t + p.data, /숨겨진|Hidden Lord|진짜 이름/);
+    const f = await act(GM, async () => { closeModal(); openEquipBrowse(); await new Promise(r => setTimeout(r, 1200)); document.querySelector('#gear-cat-tabs [data-cat="adventure"]').click(); document.getElementById('modal-search').value = '숨겨진 군주'; filterOptions(); await new Promise(r => setTimeout(r, 300)); const l = [...document.querySelectorAll('#modal-options [data-gear]')]; l[0]?.click(); return { rows: l.map(e => e.innerText.replace(/\s+/g, ' ')), t: document.getElementById('modal-detail').innerText }; });
+    console.log('   ', JSON.stringify(f.rows)); assert.equal(f.rows.length, 1); assert.match(f.rows[0], /낡은 강철 방패 숨겨진 군주의 방패/); assert.match(f.t, /진짜 이름 숨겨진 군주의 방패/); await shot(GM, '7진짜이름'); await act(GM, () => closeModal());
+    const bad = ITEMS.filter(d => d._true && new RegExp(d._true + '|지옥|디아볼릭|구층|베크나|천사|아베르누스').test(d.name_ko + d._desc_ko)).map(d => d.name_ko); assert.deepEqual(bad, []); assert.equal(ITEMS.filter(d => d._true).length, 12);
   });
   await test('받은 아이템의 횟수를 플레이어가 쓰면 마스터에게도 보인다', async () => {
     const i = await PL.page.evaluate(() => state.equip.findIndex(e => e._data && e._data.id === 'avernus-charm-of-restoration')); await act(PL, i => GearUses.tap('e' + i, 'q'), i); await calm([PL, GM]);

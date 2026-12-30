@@ -2,7 +2,7 @@
 //   사용(dev 폴더에서): node tools/derive/build_adventure.mjs <이름> <모험 모듈의 자료.json>   예) avernus …/adv6.json
 //   그 뒤 node tools/derive/build_books.mjs (공개할 책의 '모험' 목록), node tools/adventure_test.mjs
 //   새 모험: tools/derive/adventures/<이름>.json 을 만든다. title = 책 원제(자료를 묶는 이름), ko = 보이는 이름,
-//   items = { 모듈의 아이템 번호: { en, img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과 } }
+//   items = { 모듈의 아이템 번호: { en, see(이름이 정체를 드러낼 때 대신 보일 영문 이름. 한국어 진짜 이름은 모듈의 flags trueName 에서 가져와 마스터에게만 보인다), img(공개할 수 없는 그림 대신 쓸 기본 아이콘), count: [이름, 수](본문에만 적힌 횟수), spellUses: 주문마다 하루 몇 번, rune: 무기나 갑옷에 새기는 룬이면 그 효과 } }
 //   저장소가 공개라 모듈 삽화(ddb-images, modules/)와 모험 본문은 넣지 않는다. 아이템 자료만.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module';
 const [name, src] = process.argv.slice(2), OUT = 'data/store/adventure_items.json';
@@ -24,9 +24,10 @@ for (const it of adv.items) {
   const s = JSON.parse(JSON.stringify(it.system)), desc = text(s.description.value), img = c.img || it.img, file = 'data/icons/' + img;
   if (!fs.existsSync(file)) { if (/^icons\//.test(img) && fs.existsSync(path.join(APP, img))) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.copyFileSync(path.join(APP, img), file); } else bad.push('그림 없음 ' + it.name + ' ' + img); }
   if (/@UUID|부록|undefined/.test(desc)) bad.push('남은 링크 ' + it.name + ' ' + (desc.match(/.{0,30}(@UUID|부록|undefined).{0,60}/) || [])[0]);
+  const tn = ((it.flags || {})['avernus-ch1-ko'] || {}).trueName; if (!!tn !== !!c.see) bad.push('진짜 이름과 영문 이름이 짝이 안 맞음 ' + it.name);
   Object.assign(s, { slug: name + '-' + slug(c.en), description: { value: desc }, publication: { title: conf.title, remaster: true, license: 'OGL' } });
   for (const k of ['_migration', 'equipped', 'containerId', 'quantity', 'identification', 'subitems']) delete s[k];
-  docs.push({ _id: it._id, img, name: c.en, name_en: c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
+  docs.push({ _id: it._id, img, name: c.see || c.en, name_en: c.see || c.en, name_ko: it.name, type: it.type, system: s, effects: [], _desc_ko: desc, _gm: true, ...(tn ? { _true: tn } : {}), ...(c.rune ? { _rune: c.rune } : {}), ...(c.count ? { _count: c.count } : {}), ...(c.spellUses ? { _spellUses: [...new Set([...desc.matchAll(/@link\[spells\.([a-z0-9-]+)\]/g)].map(m => m[1]))].map(x => [x, c.spellUses]) } : {}) });
 }
 const seen = new Set(PF.whole('equipment').filter(d => !d._gm).map(d => d.system.slug));
 for (const d of docs) { if (seen.has(d.system.slug)) bad.push('이름 겹침 ' + d.system.slug); seen.add(d.system.slug); }

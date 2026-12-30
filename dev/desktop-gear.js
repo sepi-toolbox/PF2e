@@ -244,6 +244,8 @@ const DesktopGear = (() => {
       const label = document.createElement('span');
       label.className = 'opt-row-name ' + rarClass('equipment',item);
       label.textContent = row.textContent;
+      const real = PF2eEquip.trueName(item);
+      if (real) { const t = document.createElement('small'); t.className = 'gm-true-row'; t.textContent = real; label.append(' ',t); }
       row.replaceChildren(iconNode('equipment',{...item,id:item.slug || item.id}),label);
       // 오른쪽에 값과 아이템 레벨. 0레벨은 적지 않는다.
       const price = document.createElement('span'), level = document.createElement('span');

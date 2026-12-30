@@ -56,8 +56,14 @@
   function searchKey(value) {
     return String(value || '').normalize('NFC').toLowerCase().replace(/\s+/g, '');
   }
+  // 정체가 드러나지 않게 다른 이름으로 보이는 모험 아이템의 진짜 이름. 마스터 화면에서만 값이 있다
+  function trueName(item) {
+    if (!item || typeof _isGM === 'undefined' || !_isGM) return '';
+    const d = PF.ref('equipment', item.slug || (item.system && item.system.slug) || item.id); return (d && d._gm && d._true) || '';
+  }
   function matchesSearch(item, q) {
     if (!q) return true;
+    if (searchKey(trueName(item)).includes(q)) return true;
     if (searchKey(item.name_ko || item.name).includes(q) || searchKey(item.name_en || item.name).includes(q)) return true;
     if (q === item.type || q === ITEMTYPE_KO[item.type]) return true;
     if (q === '갑옷') return item.type === 'armor';
@@ -192,7 +198,7 @@
     return doc ? toLegacy(doc) : null;
   }
 
-  const API = { init, list, gmList, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
+  const API = { init, list, gmList, trueName, searchKey, matchesSearch, card, legacyList, toLegacy, shieldStats, damageText, getEquipLegacy, typeCounts, trait, damageTypeKo, formatPrice, formatBulk, ITEMTYPE_KO, RARITY_KO };
   root.PF2eEquip = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
