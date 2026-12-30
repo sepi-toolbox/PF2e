@@ -166,7 +166,7 @@ const DesktopPets = (() => {
           b.dataset.species=x.id;b.setAttribute('aria-pressed',id===x.id);list.append(b);
         }
         if(!list.childElementCount)list.append(node('p','picker-empty','조건에 맞는 항목이 없습니다.'));
-        preview.replaceChildren(node('h3','',current.name_ko+' '+current.name_en),
+        preview.replaceChildren(node('h3','',current.name_ko),
           node('p','',previewPet.category+', '+previewPet.size+', '+current.skill),
           node('p','','AC '+previewPet.ac+', 최대 HP '+previewPet.hp.max+', '+previewPet.move),
           node('p','',attrLine(previewPet)),

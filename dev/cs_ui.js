@@ -356,7 +356,7 @@ function _wornShieldEquipIdx() { return state.equip.findIndex(e => e._type === '
 // ★ 정밀 재질 = 런타임 로드 데이터(data/armor_materials.json). 상수표 하드코딩 금지.
 let _armorMatData = null, _armorMatPromise = null;
 function _armorMaterials() { return (_armorMatData && _armorMatData.materials) || []; }
-function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armorMatData.grade_ko[g]) || ({ low: '하급', standard: '표준급', high: '상급' })[g] || g; }
+function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armorMatData.grade_ko[g]) || ({ low: '낮은 등급', standard: '표준 등급', high: '높은 등급' })[g] || g; }
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
@@ -535,7 +535,7 @@ function _aoptRow(item, sel) {
   return `<div class="opt-row${sel ? ' selected' : ''}" data-pk="${item._pk}" onclick="_aoptSelectPick('${item._pk}')">
     <div class="opt-row-icon"><pf-icon name=scroll></pf-icon></div>
     <span class="opt-row-name">${item.name_ko}</span>
-    <span class="opt-row-level r${Math.min(item.level,10)}">Lv ${item.level}</span>
+    <span class="opt-row-level r${Math.min(item.level,10)}">${item.level}</span>
     <span class="opt-row-price">${typeof priceWithIcons==='function'?priceWithIcons(item.price,14):item.price}</span>
   </div>`;
 }
@@ -936,7 +936,7 @@ function renderWeapons() {
 
     // Range info
     const range = w._dbData?.range || w.range || null;
-    const rangeHtml = range ? `<div class="weapon-card-range">사거리 ${range} ft.</div>` : '';
+    const rangeHtml = range ? `<div class="weapon-card-range">사거리 ${range}피트</div>` : '';
 
     // Rune indicator text
     const _ref = w._fromEquip != null && state.equip[w._fromEquip] ? 'e' + w._fromEquip : '', _refArg = _ref ? `,'${_ref}'` : '';
@@ -1427,7 +1427,7 @@ function _renderEquipRow(list, e, i, hasContainers) {
     <option value="carried"${hm==='carried'?' selected':''}>휴대</option>
     <option value="stowed"${hm==='stowed'?' selected':''}>보관</option>
     ${!isTwoOnly ? `<option value="one"${hm==='one'?' selected':''}>한손 들기</option>` : ''}
-    <option value="two"${hm==='two'?' selected':''}>두손 들기</option>
+    <option value="two"${hm==='two'?' selected':''}>양손 들기</option>
     ${isArmor ? `<option value="worn"${hm==='worn'?' selected':''}>장착</option>` : ''}
     <option value="dropped"${hm==='dropped'?' selected':''}>떨구기</option>
   </select>`);
@@ -2025,7 +2025,7 @@ function renderFormulas() {
       <div class="equip-card-fig">${iconImg('equipment', e) || '<span class="equip-fig-ph">▫</span>'}</div>
       <div class="equip-card-main">
         <div class="equip-card-name ${rarClass('equipment', e)}">${f.name}</div>
-        <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${d.price}</span>` : ''}</div>
+        <div class="equip-card-sub"><span class="equip-tag">${d ? d.level || 0 : f.level}레벨</span>${d && d.price && d.price !== '—' ? `<span class="equip-tag">${priceWithIcons(d.price, 12)}</span>` : ''}</div>
       </div>
       <div class="equip-card-ctrls"><button type="button" class="qty-btn formula-del" aria-label="${PFUI.attr(f.name)} 제조법 지우기" onclick="removeFormula(${i})">×</button></div>`;
     row.querySelector('.equip-card-main').onclick = ev => toggleGearInline(ev.currentTarget, kind, f.name);
@@ -2166,7 +2166,7 @@ function openRitualPicker() {
       search: true,
       hint: '의식을 고르면 시전 시간, 비용, 판정과 설명이 표시됩니다.',
       options: list.map(sp => ({
-        id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: '랭크 ' + sp.rank,
+        id: sp.id, name: sp.name_ko, nameEn: sp.name_en, tag: sp.rank + '랭크',
         desc: () => `<div class="ritual-meta" style="margin-bottom:10px;">${_ritualMetaHtml(sp)}</div>${sp.desc || ''}`,
       })),
       onSelect: id => { closeModal(); addRitual(id); },
@@ -2556,7 +2556,7 @@ function cascadeRemoveFeats() {
 //   memorize·상세 팝업·인라인 아코디언 3곳 공용 → 여기 한 곳만 고치면 전 표면 반영.
 function _learnSpellDetailHtml(item, spellAttack) {
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
-  const rankStr = item.is_cantrip ? '캔트립' : item.is_focus ? '집중' : `랭크 ${item.rank}`;
+  const rankStr = item.is_cantrip ? '캔트립' : item.is_focus ? '집중' : `${item.rank}랭크`;
   const spTraits = [...(item.traditions || []), ...(item.traits || [])].map(_tt).join('');
   const tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${rankStr}</span> <span class="spell-actions">${item.actions || ''}</span></div>${spTraits ? '<div style="margin-bottom:6px;">' + spTraits + '</div>' : ''}`;
   // ── 주사위 굴림 버튼(공격/피해) — 공격 주문=주문 명중, 피해 있는 주문=피해 굴림 ──
@@ -2805,7 +2805,7 @@ function showEquipDetail(item) {
       <div><strong>피해:</strong> ${PF2eEquip.damageText(item.damage)}</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
       <div><strong>손:</strong> ${item.hands}</div>
-      ${item.range?`<div><strong>사거리:</strong> ${item.range}ft</div>`:''}
+      ${item.range?`<div><strong>사거리:</strong> ${item.range}피트</div>`:''}
       ${item.reload!==null&&item.reload!==undefined?`<div><strong>재장전:</strong> ${item.reload}</div>`:''}
       <div><strong>분류:</strong> ${item.category||''}</div>
       <div><strong>그룹:</strong> ${item.group||''}</div>
@@ -3145,7 +3145,7 @@ function _updateCustomTypeFields() {
             ${_chipSel(`<select id="ce-category">
               <option value="단순 근접">단순 근접</option><option value="단순 원거리">단순 원거리</option>
               <option value="군용 근접">군용 근접</option><option value="군용 원거리">군용 원거리</option>
-              <option value="고급 근접">고급 근접</option><option value="고급 원거리">고급 원거리</option>
+              <option value="특수 근접">특수 근접</option><option value="특수 원거리">특수 원거리</option>
               <option value="비무장">비무장</option>
             </select>`, { block: true })}
           </div>

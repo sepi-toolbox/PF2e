@@ -202,7 +202,6 @@
   .pc-action .action-icon {color:var(--wine);font-size:17px}
   .pc-action[open] summary {color:var(--wine);font-weight:bold}
   .action-description {padding:2px 18px 12px;line-height:1.6;overflow-wrap:anywhere}
-  .action-english {display:inline-block;margin-right:10px;color:var(--text2);font-size:12px}
   .action-description .cfb-desc {padding:6px 0 0;font-size:var(--pc-font)}
   .action-empty {text-align:center;padding:16px}
 }

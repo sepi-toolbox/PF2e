@@ -44,7 +44,7 @@
     const e = isMaster() && ref ? GearUses.at(ref) : null, to = other(e); if (!to) return '';
     const known = is(to) && !to._known, l = PF2eEquip.toLegacy(to);           // known: 이미 감정했다(to 는 감정 전 문서)
     const btn = `<div class="use-bar"><button type="button" class="use-btn" data-identify="${ref}" onclick="event.stopPropagation();PFAdventure.identify('${ref}')">${known ? '감정 취소' : '감정'}</button></div>`;
-    return `<div class="gm-note"><div class="modal-detail-title">${rarName('equipment', l, l.name_ko)}</div><div class="modal-detail-en">${l.name_en}</div>${btn}`
+    return `<div class="gm-note"><div class="modal-detail-title">${rarName('equipment', l, l.name_ko)}</div>${btn}`
       + `<div class="gm-note-tags">${(l.traits || []).map(t => traitTag(t)).join('')}</div><div class="modal-detail-desc">${formatDescActions(enrichRawDesc(l.desc), l)}</div></div>`;
   }
   // 감정하거나 되돌린다. 물건과 무기 카드, 든 방패, 입은 갑옷의 이름을 함께 바꾼다

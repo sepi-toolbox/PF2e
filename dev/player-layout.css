@@ -51,7 +51,6 @@
   #sidebar .growth-core-header {display:none}
   #sidebar .growth-level-header {justify-content:center;margin:10px 0 6px;padding:3px;gap:8px;border:0}
   #sidebar .growth-level-header:before,#sidebar .growth-level-header:after {content:'';height:1px;flex:1;background:var(--border)}
-  #sidebar .growth-level-header span {display:none}
   #sidebar .growth-core-section {margin-bottom:0}
   #sidebar .growth-slot-icon {width:32px;height:32px}
   #sidebar, #sheet-checks, #right-content, #summary-effects {overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border) transparent}

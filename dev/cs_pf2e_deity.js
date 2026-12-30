@@ -42,8 +42,6 @@
     nature: '자연학', occultism: '오컬티즘', performance: '공연', religion: '종교학',
     society: '사회', stealth: '은신', survival: '생존', thievery: '도둑질', lore: '지식',
   };
-  const FONT_KO = { harm: '해악', heal: '치유' };
-  const SANCT_KO = { holy: '신성(Holy)', unholy: '불경(Unholy)' };
 
   function skillKo(slug) { return SKILL_KO[slug] || slug; }
   // 영역 한글: DOMAIN_DB(런타임 전역) 우선, 없으면 id 그대로(미커버 25개)
@@ -113,7 +111,7 @@
 
     // 전 카탈로그 로드 후 재열거 — init 시점에 타 카테고리 미로드로 enrichDesc @link가 영문 스냅샷된 캐시를 정본 한글로 재생성
   function rebuild() { if (_ready) _build(); }
-const API = { init, ready, rebuild, loadDomains, deityList, getDeityLegacy, deityToLegacy, skillKo, domainKo, _const: { SKILL_KO, FONT_KO, SANCT_KO } };
+const API = { init, ready, rebuild, loadDomains, deityList, getDeityLegacy, deityToLegacy, skillKo, domainKo };
   root.PF2eDeity = API;
   if (isNode && typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

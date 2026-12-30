@@ -182,8 +182,10 @@ window.PFUI = (() => {
       if (!event.repeat) event.target.click();
     }
   });
+  // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다. ‘난민 (PC2)’ 같은 책 약자는 이름의 일부라 둔다
+  const shortName = s => String(s || '').replace(/ \((?=[^()]*[a-z])[A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');
   function slot({ value, onclick, icon: emblem, label, valueGlyph = '', bodyExtra = '', trailing = '', rar = '' }) {
-    const display = String(value || '선택 안 됨').replace(/ \((?=[^()]*[a-z])[A-Za-z](?:[^<>()]|\([^<>()]*\))*\)$/, '');   // 저장된 이름 끝의 영어 원래 이름은 보이지 않는다. ‘난민 (PC2)’ 같은 책 약자는 이름의 일부라 둔다
+    const display = shortName(value) || '선택 안 됨';
     return `<div class="growth-slot ${value ? 'filled' : ''}" onclick="${onclick}">
       <div class="growth-slot-icon">${emblem}</div>
       <div class="growth-slot-body"${onclick ? ' role="button" tabindex="0"' : ''}>
@@ -210,5 +212,5 @@ window.PFUI = (() => {
     </button>`;
   }
 
-  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, attr, arg, confirm: confirmBox, notice, slot, counter, rankScale, quantity, clearButton });
+  return Object.freeze({ icon, iconNode, drawIcon, button, picker, overlay, attr, arg, confirm: confirmBox, notice, slot, shortName, counter, rankScale, quantity, clearButton });
 })();

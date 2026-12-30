@@ -131,6 +131,7 @@ const BANDS = [{k:'all',ko:'전체',lo:-99,hi:99},{k:'0',ko:'0–4',lo:-1,hi:4},
 let VM = [];                 // 전체 뷰모델
 let _more = false, _morePacks = [], _pack = '', _kind = '', _adj = undefined;
 const KINDS = [['','전체'],['npc','크리처'],['hazard','위험요소'],['vehicle','탈것'],['army','군대'],['character','완성 캐릭터']];
+const RARITY_KO = {uncommon:'고급',rare:'희귀',unique:'고유'};
 const _narrow = matchMedia('(max-width:820px)');
 let _listTop = 0;
 let _q = '', _src = new Set(), _band = BANDS[0], _sort = 'level', _selId = null;
@@ -140,7 +141,7 @@ function t(s){ return (typeof PFLocale!=='undefined') ? PFLocale.t(s) : s; }
 async function boot(){
   MonsterDB.injectStyles();
   try { await Promise.all([ MonsterDB.load(), (typeof PFLocale!=='undefined'?PFLocale.load():Promise.resolve()) ]); }
-  catch(e){ document.getElementById('bx-loading').innerHTML = '<div style="color:#e07b5c">데이터 로드 실패: '+e.message+'</div>'; return; }
+  catch(e){ console.error('[도감]', e); document.getElementById('bx-loading').innerHTML = '<p class="pf-note">몬스터 자료를 불러오지 못했습니다. 새로고침해 주세요.</p>'; return; }
   // 뷰모델 1회 구축
   VM = MonsterDB.all().map(c=>{
     const n = MonsterDB.name(c), tr = MonsterDB.traits(c);
@@ -233,7 +234,7 @@ function render(){
     for(const v of arr.slice(n, n+=300)){
       const row = document.createElement('div');
       row.className = 'bx-item'+(v.id===_selId?' sel':''); row.dataset.id=v.id;
-      const rar = (v.rarity && v.rarity!=='common') ? '<span class="bx-rar rar-'+v.rarity+'" title="'+v.rarity+'"></span>' : '';
+      const rar = (v.rarity && v.rarity!=='common') ? '<span class="bx-rar rar-'+v.rarity+'" title="'+(RARITY_KO[v.rarity]||'')+'"></span>' : '';
       const src = v.more ? ', '+esc(packLabel(v.source)) : '';
       row.innerHTML =
         '<div class="bx-lv" title="레벨">'+v.level+'</div>'+

@@ -684,7 +684,7 @@ function loadData(d) {
     if (d.boosts) {
       Object.assign(state.boosts, d.boosts);
     }
-    state.portrait = d.portrait || null;
+    state.portrait = (typeof d.portrait === 'string' && /^data:image\//.test(d.portrait)) ? d.portrait : null;   // 초상은 올린 그림(data:)만 받는다. 받은 파일에 바깥 주소가 적혀 있으면 열 때 그 주소로 요청이 나간다
     state.plannedFeats = d.plannedFeats || {};
     state.coreChoices = (d.coreChoices && typeof d.coreChoices === 'object') ? { ...d.coreChoices } : {};
     state.extraCasters = (d.extraCasters && typeof d.extraCasters === 'object') ? d.extraCasters : {};

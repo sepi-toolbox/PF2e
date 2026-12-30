@@ -340,7 +340,7 @@
   const _DMG_KO = { piercing: '관통', slashing: '참격', bludgeoning: '타격', fire: '화염', cold: '냉기', acid: '산성', electricity: '전기', sonic: '음파', mental: '정신', poison: '독', void: '공허', spirit: '영혼', vitality: '활력', force: '역장', bleed: '출혈', untyped: '', precision: '정밀', healing: '회복' };
   const _SAVE_KO = { fortitude: '인내', reflex: '반사', will: '의지' };
   const _SKILL_KO = { acrobatics: '곡예', arcana: '주문학', athletics: '운동', crafting: '제작', deception: '기만', diplomacy: '외교', intimidation: '위협', medicine: '의학', nature: '자연학', occultism: '오컬티즘', performance: '공연', religion: '종교학', society: '사회', stealth: '은신', survival: '생존', thievery: '도둑질' };
-  const _CHECK_KO = Object.assign({ perception: '지각', flat: '플랫', spell: '주문' }, _SAVE_KO, _SKILL_KO);
+  const _CHECK_KO = Object.assign({ perception: '지각', flat: '단순', spell: '주문' }, _SAVE_KO, _SKILL_KO);
   // 왕국·부대전 판정과 지식 기술 이름
   Object.assign(_CHECK_KO, { agriculture: '농업', arts: '예술', boating: '보트', defense: '방어', engineering: '공학', exploration: '탐험', folklore: '민속', industry: '산업', intrigue: '음모', magic: '마법', politics: '정치', scholarship: '학문', statecraft: '국가 경영', trade: '무역', warfare: '전쟁', wilderness: '야생', morale: '사기', maneuver: '기동', scouting: '정찰' });
   const _LORE_KO = { engineering: '공학', warfare: '전쟁', sailing: '항해', astronomy: '천문학', esoteric: '에소테리카', 'pathfinder-society': '패스파인더 협회', demon: '데몬', scouting: '정찰', cooking: '요리', ocean: '바다', architecture: '건축', jungle: '정글', river: '강', astrology: '점성술', weather: '날씨', mountain: '산', explosives: '폭발물', explosive: '폭발물', mzali: '므잘리', andoran: '안도란', guild: '길드', mathematics: '수학', farming: '농사', underworld: '암흑가', driving: '운전', fireworks: '불꽃놀이', dwarven: '드워프', legal: '법률', games: '놀이', thassilon: '타실론', herbalism: '약초학', mining: '채광' };

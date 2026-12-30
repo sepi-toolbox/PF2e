@@ -338,7 +338,7 @@ document.addEventListener('click', e => {
     let hit = null; $('rx-card').querySelectorAll('tr[data-lo]').forEach(tr => { const on = v >= +tr.dataset.lo && v <= +tr.dataset.hi; tr.classList.toggle('hit', on); if (on) hit = tr; });
     const txt = hit ? hit.lastElementChild.textContent.trim() : '해당 없음', card = ix.all.find(t => t.r.c === 'gm' && !t.r.roll && t.r.k === txt);
     $('rx-roll').innerHTML = ' <b>' + v + '</b> ' + (card ? '<button class="chip" data-key="' + esc(card.r.key) + '">' + esc(txt) + '</button>' : esc(txt.length > 60 ? txt.slice(0, 60) + '…' : txt)); if (hit) hit.scrollIntoView({ block: 'center' }); }
-  else if (d.do === 'draw') { const rs = ix.all.map(t => t.r).filter(r => r.c === 'gm' && r.s === cur.s && r !== cur); open(rs[Math.floor(Math.random() * rs.length)].key); }
+  else if (d.do === 'draw') { const rs = ix.all.map(t => t.r).filter(r => r.c === 'gm' && r.s === cur.s && r !== cur); if (rs.length) open(rs[Math.floor(Math.random() * rs.length)].key); }
   else if (d.do === 'en') { showEn = !showEn; LS.set('en', showEn); show(cur, true); }
   else if (d.do === 'whole') { whole = !whole; show(cur, true); }
 });

@@ -106,7 +106,6 @@ const DesktopSheet = (() => {
       const body = node('div','action-description');
       const addDetail = ()=>{
         if (body.childNodes.length) return;
-        if (a.name_en && a.name_en!==a.name_ko) body.append(node('small','action-english',a.name_en));
         for (const t of a.traits || []) body.append(node('span','trait-tag',t));
         const text = node('div','cfb-desc');
         if (a.gear) {
@@ -191,7 +190,7 @@ const DesktopSheet = (() => {
         icon.append(PFUI.iconNode(featIcons[type]));
         const field = node('button','growth-slot-body');
         field.type='button';
-        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',chosen || planned?.name?.split(' (')[0] || '선택 안 됨'));
+        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',PFUI.shortName(chosen || planned?.name) || '선택 안 됨'));
         field.disabled=!!chosen;
         field.title=chosen?'이미 선택한 재주입니다. 해당 레벨에서 수정하세요.':'현재 능력치에는 반영되지 않습니다. 해당 레벨에서 확정하세요.';
         field.onclick=()=>growthPickFeat(lv,key,type);

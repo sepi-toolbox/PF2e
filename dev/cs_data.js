@@ -3336,26 +3336,6 @@ const TRAIT_DB = [
   }
 ];
 
-// ═══════════════════════════════════════════════
-//  EFFECT_GROUPS — FEAT_DB.effect_group_id 1:N 정규화 (v532~ Phase 3a)
-//  공통 효과 + 옵션별 효과 (choiceEffects)를 단일 테이블에 통합.
-//  group_id 패턴: eg-{feat.id} (공통) / eg-{feat.id}-{option.id} (옵션별)
-//  컬럼: group_id, type, target (식별자 통합 — skill/spell/feat/action/weapon_name/vision/sense/save),
-//        value, bonus_type, condition, tradition, ... (sparse)
-//  weapons 배열은 행 펼침 (한 그룹에 weapon_familiarity 행 N개).
-//  NOTE: display_note/damage_note는 FEAT_DB.auto_note/damage_note 컬럼으로 흡수.
-// ═══════════════════════════════════════════════
-const EFFECT_GROUPS = []; // v0.28~ 효과 단일화로 제거 — 정본=effects_db.js(build_effects.mjs). getEffectRows는 EFFECTS_DB[slug] 사용.
-
-// ═══════════════════════════════════════════════
-//  CHOICE_OPTIONS — FEAT_DB.choice_id 1:N 정규화 (v532~ Phase 3a)
-//  옵션 행: choice_id, option_id, option_name, effect_group_id, is_default
-//  custom + skill_defaults type만 옵션 행 보유.
-//  나머지 type (skill/lore/spell_cantrip/spell_rank/feat_pick/weapon_pick/ancestry_pick/muse_pick/skill_fixed/skill_multi)은
-//  런타임 쿼리(filter 메타 활용) — 옵션 행 없음.
-// ═══════════════════════════════════════════════
-const CHOICE_OPTIONS = []; // v0.28~ 제거 — choice는 effects_db.js EFFECTS_DB[slug].choice 로 통합.
-
 // 상태이상 카탈로그 = data/derived/conditions.json 단일소스(DataManager 편집 가능, 하드코딩 폐기). name(한글)=저장 키 불변.
 //   표시·조회용(페널티 수학은 state.conditions 값 별도) → cs_ui _loadConditions 로더가 채우고 buildConditions·활성표시 재렌더.
 var CONDITIONS_DATA = [];   // var = 전역 객체 속성(cross-file 재할당 확실: cs_ui _loadConditions가 채움)
@@ -3482,47 +3462,6 @@ const SKILL_NAME_MAP = {
 // 행동 큐레이션(ACTION_DB: 그룹 cat_label·비용요건·기술게이트)은 data/derived/action_curation.json로 이관
 // (PF2eAction.curatedList/getCuration). 표시데이터는 FVTT actions 오버레이 단일 소스.
 
-const CONDITIONS = [
-  "실명",
-  "파손",
-  "서투름",
-  "은폐",
-  "혼란",
-  "지배",
-  "눈부심",
-  "실청",
-  "파멸",
-  "탈력",
-  "빈사",
-  "약화",
-  "매혹",
-  "피로",
-  "무방비",
-  "도주",
-  "우호적",
-  "공포",
-  "붙잡힘",
-  "협조적",
-  "숨겨짐",
-  "이동 불가",
-  "무관심",
-  "투명",
-  "발각됨",
-  "마비",
-  "석화",
-  "넘어짐",
-  "가속",
-  "포박",
-  "메스꺼움",
-  "둔화",
-  "기절",
-  "현기증",
-  "무의식",
-  "미탐지",
-  "비우호적",
-  "존재 미인지",
-  "부상"
-];
 
 // 능력치 enum + 한글 매핑 (전역 사용)
 const ATTRIBUTES = ['str','dex','con','int','wis','cha'];

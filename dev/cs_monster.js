@@ -495,8 +495,8 @@
 
   // ─── 스탯블록 HTML 렌더 (FVTT 양피지 카드 스타일) ───────────────
   const _sign=n=>`${n>=0?'+':''}${n}`;
-  const KIND_KO={npc:'크리처',hazard:'위험요소',vehicle:'탈것',army:'군대',character:'캐릭터',familiar:'패밀리어'};
-  const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴파기 ','Air Walk':'공중 걷기 ','Spider Climb':'거미 등반 ','Freedom Of Movement':'자유로운 이동 ',Paddler:'물갈퀴질 '};
+  const KIND_KO={npc:'크리처',hazard:'위험요소',vehicle:'탈것',army:'군대',character:'캐릭터',familiar:'사역마'};
+  const SPK={land:'',fly:'비행 ',swim:'수영 ',climb:'등반 ',burrow:'굴착 ','Air Walk':'공중 걷기 ','Spider Climb':'거미 등반 ','Freedom Of Movement':'자유로운 이동 ',Paddler:'물갈퀴질 '};
   // 정예·약화 조정: Foundry와 같은 값(HP는 레벨별, 나머지 ±2, 레벨 ±1)
   const _ADJ_HP={elite:[[20,30],[5,20],[2,15],[-99,10]],weak:[[21,-30],[6,-20],[3,-15],[-99,-10]]};
   function _adjust(v,kind){
@@ -675,7 +675,7 @@
     const s=c.system, a=s.attributes||{}, sp=s.details?.space||{}, max=v.hp.max||0;
     let h=_traitRow(v);
     h+=`<div class="mon-def">${_tile('AC',a.ac?.value??0,'mon-ac')}${_tile('인내',_sign(s.saves?.fortitude?.value??0))}${_num(a.hardness)?_tile('경도',_num(a.hardness)):''}${_tile('HP',max,'mon-hp')}${_tile('BT',Math.floor(max/2))}</div><div class="mon-lines">`;
-    h+=_line('가격',s.details?.price?`${s.details.price}gp`:'');
+    h+=_line('가격',s.details?.price?`금화 ${s.details.price}`:'');
     if(sp.long||sp.wide||sp.high) h+=_line('공간',`길이 ${sp.long||0}피트, 너비 ${sp.wide||0}피트, 높이 ${sp.high||0}피트`);
     h+=_line('승무원',_esc(e?.crew||''))+_line('승객',_esc(e?.passengers||''))+_line('조종 판정',_esc(e?.piloting||''))+_line('속도',_esc(e?.speeds||''));
     const cd=_num(a.collisionDC), dm=a.collisionDamage?.value;
@@ -696,7 +696,7 @@
     return h+_abilSec({abilitiesList:v.abilitiesList.concat(f)},'전술과 능력')+_desc(e,true);
   }
   const BIO_KO={appearance:'외모',backstory:'배경 이야기',attitude:'태도',beliefs:'신념',likes:'좋아하는 것',dislikes:'싫어하는 것',catchphrases:'말버릇',birthPlace:'출생지',campaignNotes:'캠페인 메모',allies:'동료',enemies:'적',organizations:'조직'};
-  const RANK_KO=['비숙련','숙련','전문가','달인','전설'];
+  const RANK_KO=['미숙련','숙련','전문가','달인','전설'];
   function _character(c,v,e){
     const s=c.system, it=c.items||[], nm=i=>_koItem(e,i)?.name||i.name, pick=t=>it.filter(i=>i.type===t).map(nm).map(_esc).join(', ');
     let h=_traitRow({...v,traits:{...v.traits,sizeKo:''}})+`<div class="mon-lines">`;
@@ -704,12 +704,12 @@
     h+=_line('주인',c.type==='familiar'&&e.creature?_esc(e.creature):'')+_line('성별/대명사',_esc(e.gender||''))+_line('나이',_esc(e.age||''));
     if(s.attributes?.hp?.value&&c.type!=='familiar') h+=_line('HP',s.attributes.hp.value);
     const ab=s.boosts||{}, bk=Object.keys(ab).filter(k=>ab[k]?.length);
-    h+=_line('능력치 부양',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join(', ')}`).join('; '));
+    h+=_line('능력치 증강',bk.map(k=>`${k}레벨 ${ab[k].map(x=>ABIL_KO[x]).join(', ')}`).join('; '));
     h+=_line('기술',Object.entries(s.skills||{}).map(([k,x])=>`${_esc(_g('skill',k))} ${RANK_KO[x.rank]||''}`).concat(it.filter(i=>i.type==='lore').map(i=>`${_esc(nm(i))} ${RANK_KO[i.system?.proficient?.value]||''}`)).join(', '));
     h+=_line('언어',(s.languages||[]).map(x=>_esc(_g('language',x))).join(', '));
-    h+=_line('권장 행동',(e.edicts||[]).map(_esc).join(', '))+_line('금기',(e.anathema||[]).map(_esc).join(', '))+`</div>`;
+    h+=_line('계율',(e.edicts||[]).map(_esc).join(', '))+_line('금기',(e.anathema||[]).map(_esc).join(', '))+`</div>`;
     const list=(t,ty)=>{ const x=it.filter(i=>i.type===ty).map(nm); return x.length?`<div class="mon-sec"><div class="mon-sec-hd">${t}</div><div class="mon-line mon-gear">${x.map(_esc).join(', ')}</div></div>`:''; };
-    h+=list('재주와 클래스 특징','feat')+_abilSec({...v,abilitiesList:v.abilitiesList})+_castSec(c,v)+_gearSec(c);
+    h+=list('재주와 클래스 특성','feat')+_abilSec({...v,abilitiesList:v.abilitiesList})+_castSec(c,v)+_gearSec(c);
     for(const [k,t] of e.bio||[]) h+=_block(BIO_KO[k]||k,/</.test(t)?t:_esc(t));
     return h;
   }

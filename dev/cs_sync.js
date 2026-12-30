@@ -618,7 +618,7 @@
             S.pending = { json: res.final, rev: res.rev, legacy: false, landed: res.wrote ? seq : res.landed };   // 상대 변경이 섞인 판 → 화면에 올려야 한다
         }
         lost(res);
-        if (host.onSaved) { try { host.onSaved(res.merged ? null : local); } catch (e) {} }
+        if (host.onSaved) { try { host.onSaved(res.merged ? null : local); } catch (e) { console.error('[CharSync onSaved]', e); } }
         refresh();
         pump();
         if (S.wantSave) { S.wantSave = false; schedule(delay()); }

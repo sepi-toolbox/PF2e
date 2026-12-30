@@ -214,7 +214,7 @@ function _pushBonus(fb, category, target, eff, feat) {
     value: eff.value,
     bonus_type: eff.bonus_type || '',    // 'circumstance'|'status'|'item'|''
     condition: eff.condition || '',      // 한글 자유 텍스트 (자동 분기 없음, 사용자가 보고 결정)
-    source: feat?.name || '',            // 출처 재주명 (툴팁/모달 표시용)
+    source: (feat?.name || '').split(' (')[0],   // 출처 재주 이름(굴림 창에 보인다). 저장된 이름 끝의 영어 이름은 뗀다
   });
 }
 
@@ -622,7 +622,7 @@ function _followupOptions(cd) {
     const ok = sp => !sp.is_focus && sp.traditions && (cd.type === 'spell_rank' ? !sp.is_cantrip && sp.rank && sp.rank <= (cd.rank || 1) && sp.traditions.includes(trad)
       : sp.is_cantrip && (trad === 'any' || trad === '$other' ? sp.traditions.length > 0 && (!mine || !sp.traditions.includes(mine)) : sp.traditions.includes(trad)));
     return _allSpells().filter(ok).sort((a, b) => (a.name_ko || '').localeCompare(b.name_ko || ''))
-      .map(sp => ({ id: sp.name_ko, name: sp.name_ko, nameEn: sp.name_en || '', icon: ['spell', sp], tag: sp.is_cantrip ? '' : '랭크 ' + sp.rank, show: () => showItemDetail(sp) }));
+      .map(sp => ({ id: sp.name_ko, name: sp.name_ko, nameEn: sp.name_en || '', icon: ['spell', sp], tag: sp.is_cantrip ? '' : sp.rank + '랭크', show: () => showItemDetail(sp) }));
   }
   if (cd.type === 'ancestry_pick') {
     const taken = Object.values(state.feats).flat().filter(f => f && featSlug(f) === 'adopted-ancestry' && f.choice).map(f => f.choice);
@@ -639,7 +639,7 @@ function _followupOptions(cd) {
       id: w.name_ko, name: w.name_ko, nameEn: w.name_en || '', icon: ['equipment', w], tag: w.category.replace('(고급)', '').trim() + ', ' + (w.damage || ''), desc: () => `
       <div><b>분류:</b> ${w.category}</div>
       <div><b>피해:</b> ${w.damage || '—'} | <b>부피:</b> ${w.bulk || '—'} | <b>가격:</b> ${w.price ? priceWithIcons(w.price) : "—"}</div>
-      ${w.range ? '<div><b>사거리:</b> ' + w.range + 'ft.</div>' : ''}
+      ${w.range ? '<div><b>사거리:</b> ' + w.range + '피트</div>' : ''}
       <div style="margin:6px 0;">${(w.traits || []).map(t => traitTag(t)).join(' ')}</div>` }));
   }
   if (cd.type === 'feat_pick') return _featPickCandidates(cd).map(f => ({ id: f.name_ko + (f.name_en ? ' (' + f.name_en + ')' : ''), name: f.name_ko, nameEn: f.name_en || '', icon: ['feat', f], tag: f.feat_level + '레벨', show: () => showItemDetail(f) }));
