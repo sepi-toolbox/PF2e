@@ -85,7 +85,7 @@ const DesktopSpells = (() => {
   }
   function row(p,r,i,ref,tag='',sharedIndex=-1) {
     const id = spellSlug(ref), sp = id && getSpell(id);
-    const name = ref ? spellDisplay(ref) : '미선택';
+    const name = ref ? spellDisplay(ref) : '선택 안 됨';
     const shared = spontaneous(p);
     const spent = r && !shared && !!p.used?.[p.font ? 'font' : r]?.[i];
     const line = node('div','ps-line'+(spent?' spent':''));
@@ -344,7 +344,7 @@ const DesktopSpells = (() => {
     const known = new Set(spontaneous(p) ? [...choices(p,r).filter((_,j)=>i!==j),...granted(p,r)].filter(Boolean).map(spellSlug) : []);
     const trad = p.tradition;
     if (!trad && p.source === 'archetype') {
-      alert('성장 빌더에서 이 헌신의 주문 전통을 먼저 선택하세요.');
+      PFUI.notice('주문 전통', '빌드에서 이 헌신의 주문 전통을 먼저 고르세요.');
       return;
     }
     let tradition = trad, rank = 0, onlyBook = false, dirty = false;
@@ -554,7 +554,7 @@ const DesktopSpells = (() => {
       block.dataset.tab = tab;
       const bar = node('div','spell-header-bar');
       statBar(bar,c);
-      bar.querySelector('.ps-print').before(node('span','ps-trad',traditions[c.tradition] || '전통 미선택'));
+      bar.querySelector('.ps-print').before(node('span','ps-trad',traditions[c.tradition] || '전통 선택 안 됨'));
       const can = node('div','ps-can'), ranks = node('div','ps-levels');
       const data = state.extraCasters?.[c.name] || {};
       draw({...c,entry:c,id:c.name,extra:true,name,data,used:data.used},can,ranks);

@@ -180,7 +180,7 @@ const DiceRoller = (() => {
     let bodyHtml = '';
     for (const t of TYPES) {
       const group = grouped[t];
-      if (!group.length && t === '') continue;  // untyped 빈 그룹은 표시 안 함 (circumstance/status/item은 빈 상태도 표시)
+      if (!group.length) continue;   // 고를 보너스가 없는 묶음은 내놓지 않는다(‘없음’ 하나만 있는 칸이 셋씩 생긴다)
       bodyHtml += `<h3 class="form-head">${TYPE_LABEL[t]}</h3><div class="form-checks">`;
       bodyHtml += `<label><input type="radio" name="brm-${t}" value="" checked> 없음</label>`;
       group.forEach((b, i) => {

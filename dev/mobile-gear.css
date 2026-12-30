@@ -84,7 +84,6 @@
   padding:6px 9px;margin:0;background:none;border:1px solid transparent;border-bottom-color:#74482520;border-radius:0;
 }
 #modal-overlay.pc-conditions .opt-row {min-height:43px;justify-content:flex-start}
-.pc-conditions .opt-row small {font-size:12px;color:var(--text2);font-weight:400}
 .pc-gear-picker .gear-price {margin-left:auto;flex:none;white-space:nowrap;color:var(--text2);font-size:13px;font-weight:400}
 .pc-gear-picker .gear-level {flex:none;white-space:nowrap;background:var(--wine);border:1px solid #b28250;color:white;padding:0 6px;line-height:25px;border-radius:3px;text-align:center;font-size:14px}
 #modal-overlay:is(.pc-gear-picker,.pc-conditions) .opt-row.selected {background:var(--paper);border:1px solid var(--wine);border-top-width:5px;border-bottom:none;border-radius:4px 4px 0 0}

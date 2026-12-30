@@ -86,8 +86,8 @@ const DesktopSheet = (() => {
   }
   function filterActions() {
     const checked = new Set([...el('action-tools').querySelectorAll('input:checked')].map(b=>b.value));
-    const q = _isNarrowLayout() ? '' : normalize(query.value);
-    reset.hidden = !q && (_isNarrowLayout() || scopeId==='names') && checked.size===12;
+    const q = normalize(query.value);
+    reset.hidden = !q && scopeId==='names' && checked.size===12;
     const frag = document.createDocumentFragment();
     for (const entry of entries) {
       const {a,key,group,cost,label,desc} = entry;
@@ -175,8 +175,8 @@ const DesktopSheet = (() => {
     window.addEventListener('afterprint',()=>paper.remove(),{once:true});
     window.print();
   }
-  function clearPhoto() {
-    if (!state.portrait || !confirm('이 캐릭터의 초상화를 제거할까요?')) return;
+  async function clearPhoto() {
+    if (!state.portrait || !await PFUI.confirm({ title: '초상화 삭제', text: '이 캐릭터의 초상화를 삭제할까요?', ok: '삭제', danger: true })) return;
     state.portrait=null;
     renderPortrait();
     save();
@@ -210,7 +210,7 @@ const DesktopSheet = (() => {
         icon.append(PFUI.iconNode(featIcons[type]));
         const field = node('button','growth-slot-body');
         field.type='button';
-        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',chosen || planned?.name?.split(' (')[0] || '미선택'));
+        field.append(node('span','growth-slot-label',title+' 재주'),node('span','growth-slot-value',chosen || planned?.name?.split(' (')[0] || '선택 안 됨'));
         field.disabled=!!chosen;
         field.title=chosen?'이미 선택한 재주입니다. 해당 레벨에서 수정하세요.':'현재 능력치에는 반영되지 않습니다. 해당 레벨에서 확정하세요.';
         field.onclick=()=>growthPickFeat(lv,key,type);

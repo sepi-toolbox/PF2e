@@ -50,7 +50,7 @@
 #profile-notes .sheet-command {width:100%}
 #profile-notes textarea {font-size:16px!important}
 /* 방어 · 공격 · 기술 */
-#sheet-vitals #shield-info-row,#panel-defense .weapon-top,#panel-actions .action-query {display:none!important}
+#sheet-vitals #shield-info-row,#panel-defense .weapon-top {display:none!important}
 #app-layout #right-content .pbr:not(#initiative-roll) {min-height:45px;gap:5px;border-bottom:1px solid var(--fine)}
 #app-layout .pbr :is(.stat-label,.skill-name,.skill-total,.stat-val) {font-size:14px;font-weight:600}
 #app-layout .pbr :is(.skill-total,.stat-val) {font-variant-numeric:tabular-nums}
@@ -167,6 +167,11 @@
 #action-tools .sheet-band {margin:0}
 #action-tools .action-checks {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;padding-top:5px}
 #action-tools .action-checks label {min-height:40px;padding:0}
+/* 행동 검색: 폰에서는 검색 칸 아래에 범위 칩 셋을 한 줄로 */
+#action-tools .action-query {display:grid;gap:5px;margin:6px 0 0}
+#action-tools .action-query>input {box-sizing:border-box;width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--rule);border-radius:2px;background:var(--vellum);color:var(--text);font-size:16px}
+#action-tools .action-scope {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#app-layout #action-scope .chip-sel {min-height:40px;padding:0}
 #action-tools .action-commands {text-align:right;margin-bottom:8px}
 #action-tools #reset-actions {padding:3px 9px;margin-top:4px;font-size:13px}
 .pc-action summary {font-size:14px;font-weight:600;cursor:pointer}

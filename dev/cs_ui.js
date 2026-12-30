@@ -265,7 +265,7 @@ function renderShieldCard() {
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
       <button class="weapon-btn mobile-only" onclick="${_sInfo}">정보</button>
-      <button class="weapon-btn danger" onclick="removeShield()">제거</button>
+      <button class="weapon-btn danger" onclick="removeShield()">삭제</button>
       <button class="weapon-btn" onclick="toggleShieldStow()">${stowed ? '장착' : '보관'}</button>
     </div>`;
 }
@@ -404,7 +404,7 @@ const _AOPT_STD_BODY = `
     <div class="modal-list-items" id="modal-options"></div>
   </div>
   <div class="modal-detail" id="modal-detail"><div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div></div>`;
-const _AOPT_STD_FOOTER = `<button class="btn btn-cancel" onclick="closeModal()">닫기</button><button class="btn btn-confirm" onclick="confirmModal()">선택</button>`;
+const _AOPT_STD_FOOTER = `<button class="btn btn-cancel" onclick="closeModal()">닫기</button><button class="btn btn-confirm" onclick="confirmPick()">선택</button>`;
 function _aoptRestoreModal() {
   const body = document.getElementById('modal-body'); if (body) { body.classList.remove('detail-open'); body.innerHTML = _AOPT_STD_BODY; }
   const foot = document.querySelector('#modal-overlay .modal-footer'); if (foot) foot.innerHTML = _AOPT_STD_FOOTER;
@@ -572,18 +572,18 @@ function _aoptSelectPick(pk) {
     <div class="modal-detail-en">${item.name_en}</div>
     <div style="margin:12px 0;font-size:13px;line-height:2.2;">
       <div><strong>레벨:</strong> ${item.level}</div>
-      <div><strong>가격:</strong> ${item.price}</div>
+      <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
     </div>
     <div class="equip-give-buy">
       <button class="btn-give" onclick="_aoptApplyPick(false)">획득</button>
       <button class="btn-buy" onclick="_aoptApplyPick(true)">구매</button>
-      ${isCur ? `<button class="btn-give" style="background:var(--bg4);color:var(--text2);" onclick="_aoptRemovePick()">제거</button>` : ''}
+      ${isCur ? `<button class="btn-give" style="background:var(--bg4);color:var(--text2);" onclick="_aoptRemovePick()">삭제</button>` : ''}
     </div>`;
   const mb = document.getElementById('modal-body'); if (mb && window.innerWidth <= 900) mb.classList.add('detail-open');
 }
 function _aoptApplyPick(buy) {
   const item = _aoptPend; if (!item) return;
-  if (buy) { const cp = (typeof parsePrice==='function')?parsePrice(item.price):0; if (cp && typeof getCurrencyTotalCp==='function' && getCurrencyTotalCp() < cp) { alert('소지금이 부족합니다! 필요: '+item.price); return; } if (cp && typeof deductCurrency==='function') deductCurrency(cp); }
+  if (buy) { const cp = (typeof parsePrice==='function')?parsePrice(item.price):0; if (cp && typeof getCurrencyTotalCp==='function' && getCurrencyTotalCp() < cp) { PFUI.notice('소지금 부족', '소지금이 모자랍니다.\n필요: ' + _priceKo(item.price) + '\n보유: ' + _cpKo(getCurrencyTotalCp())); return; } if (cp && typeof deductCurrency==='function') deductCurrency(cp); }
   state.armorMaterial = { mat: item.mat, grade: item.grade };
   _aoptApply();
   _aoptGo('main');
@@ -993,7 +993,7 @@ function renderWeapons() {
         ${_below}
       </div>
       <div class="weapon-card-header weapon-card-foot">
-        <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴림</button>
+        <button class="weapon-btn wb-roll" onclick="rollWeapon(${i})" title="명중 굴림"><pf-icon name=die></pf-icon> 굴리기</button>
         <button class="weapon-btn" onclick="weaponOptionsMenu(${i},event)" title="옵션">옵션</button>
         <button class="weapon-btn mobile-only" onclick="showInfo('weapon','${escapedName}'${_refArg})" title="정보">정보</button>
         ${stowBtn}
@@ -1132,7 +1132,7 @@ function weaponOptionsMenu(i, ev) {
 let _equipQuiet = false;   // 파일에서 불러오는 동안: 소지 한계를 묻지 않고 주문 고르는 창도 열지 않는다
 function addEquip(data) {
   if (!_equipQuiet && typeof isOverloaded === 'function' && isOverloaded()) {
-    alert('소지 한계 초과! 더 이상 아이템을 추가할 수 없습니다.\n(최대 부피 = 근력 수정치 + 10)');
+    PFUI.notice('소지 한계', '소지 한계를 넘어 더 넣을 수 없습니다.\n한계는 근력 수정치에 10을 더한 부피입니다.');
     return;
   }
   const d = data || {name:'',qty:1,bulk:0};
@@ -1486,9 +1486,9 @@ function changeQty(i, delta) {
   if (!item) return;
   const newQty = (item.qty || 1) + delta;
   if (newQty <= 0) {
-    if (confirm(item.name + '을(를) 제거하시겠습니까?')) {
-      removeEquip(i);
-    }
+    // 묻는 동안 목록이 바뀔 수 있어, 답을 받은 뒤 그 물건의 자리를 다시 찾는다
+    PFUI.confirm({ title: '장비 삭제', text: '‘' + item.name + '’ 장비를 삭제할까요?', ok: '삭제', danger: true })
+      .then(ok => { const at = state.equip.indexOf(item); if (ok && at >= 0) removeEquip(at); });
     return;
   }
   item.qty = newQty;
@@ -1726,7 +1726,7 @@ function editContainer(index) {
       <label><input type="checkbox" id="bag-sorted"${sortContainersByName ? ' checked' : ''}> 수납함을 이름순으로 보여 준다</label>
     </div>` });
   box.querySelector('#bag-name').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) saveContainer(index); };
-  if (bag) document.querySelector('#modal-overlay .modal-footer').prepend(PFUI.button('삭제', () => { if (removeContainer(index)) closeModal(); }, 'pf-button btn danger'));
+  if (bag) document.querySelector('#modal-overlay .modal-footer').prepend(PFUI.button('삭제', () => { removeContainer(index).then(ok => { if (ok) closeModal(); }); }, 'pf-button btn danger'));
 }
 function saveContainer(index) {
   const input = document.getElementById('bag-name'), name = input.value.trim();
@@ -1747,9 +1747,9 @@ function changeContainerQty(ci, ii, delta) {
   if (!item) return;
   const newQty = (item.qty || 1) + delta;
   if (newQty <= 0) {
-    if (confirm(item.name + '을(를) 제거하시겠습니까?')) {
-      removeContainerItem(ci, ii);
-    }
+    const bag = state.containers[ci];
+    PFUI.confirm({ title: '장비 삭제', text: '‘' + item.name + '’ 장비를 삭제할까요?', ok: '삭제', danger: true })
+      .then(ok => { const c = state.containers.indexOf(bag), at = bag.items.indexOf(item); if (ok && c >= 0 && at >= 0) removeContainerItem(c, at); });
     return;
   }
   item.qty = newQty;
@@ -1763,10 +1763,13 @@ function removeContainerItem(ci, ii) {
   save();
 }
 
-function removeContainer(ci) {
+// 물어본 뒤 지운다. 지웠으면 true 를 약속으로 돌려준다.
+async function removeContainer(ci) {
   const bag = state.containers[ci];
-  const warning = bag.items.length ? ' 안에 든 물건도 함께 삭제됩니다.' : '';
-  if (!confirm('‘' + bag.name + '’ 수납함을 삭제할까요?' + warning)) return;
+  const warning = bag.items.length ? '\n안에 든 물건도 함께 삭제됩니다.' : '';
+  if (!await PFUI.confirm({ title: '수납함 삭제', text: '‘' + bag.name + '’ 수납함을 삭제할까요?' + warning, ok: '삭제', danger: true })) return false;
+  ci = state.containers.indexOf(bag);
+  if (ci < 0) return false;
   state.containers.splice(ci, 1);
   renderContainers();
   renderEquip();
@@ -1831,7 +1834,7 @@ function recordFormula(name) {
   if (!name) return;
   if (!state.formulas) state.formulas = [];
   if (state.formulas.some(f => f.name === name)) {
-    alert(name + ' 제조법은 이미 기록되어 있습니다.');
+    PFUI.notice('제조법', '‘' + name + '’ 제조법은 이미 적어 두었습니다.');
     return;
   }
   state.formulas.push({name, level: (_formulaItem(name) || {}).level || 0});
@@ -1962,7 +1965,7 @@ function renderLanguagePickList(selected) {
   addSection('고급 언어', UNCOMMON_LANGUAGES);
   addSection('희귀 언어', RARE_LANGUAGES);
 
-  if (!container.childElementCount) container.textContent = '검색 결과가 없습니다.';
+  if (!container.childElementCount) container.innerHTML = '<div class="picker-empty">조건에 맞는 항목이 없습니다.</div>';
 }
 
 function removeLanguage(i) {
@@ -2780,7 +2783,7 @@ function showEquipDetail(item) {
 
   if (item.damage !== undefined) {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
-      <div><strong>가격:</strong> ${item.price||'—'}</div>
+      <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
       <div><strong>피해:</strong> ${PF2eEquip.damageText(item.damage)}</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
       <div><strong>손:</strong> ${item.hands}</div>
@@ -2791,7 +2794,7 @@ function showEquipDetail(item) {
     </div>${(item.traits||[]).length?`<div class="modal-detail-tags">${item.traits.map(t=>traitTag(t)).join('')}</div>`:''}`;
   } else if (item.hardness !== undefined) {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
-      <div><strong>가격:</strong> ${item.price||'—'}</div>
+      <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
       <div><strong>AC 보너스:</strong> +${item.ac_bonus}</div>
       <div><strong>경도:</strong> ${item.hardness}</div>
       <div><strong>HP:</strong> ${item.hp} (파손 한계 ${item.bt})</div>
@@ -2800,7 +2803,7 @@ function showEquipDetail(item) {
     </div>`;
   } else if (item.ac_bonus !== undefined) {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
-      <div><strong>가격:</strong> ${item.price||'—'}</div>
+      <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
       <div><strong>AC 보너스:</strong> +${item.ac_bonus}</div>
       ${item.dex_cap!==null?`<div><strong>민첩 상한:</strong> +${item.dex_cap}</div>`:''}
       ${item.check_penalty?`<div style="color:var(--red-light);"><strong>판정 페널티:</strong> ${item.check_penalty}</div>`:''}
@@ -2812,7 +2815,7 @@ function showEquipDetail(item) {
     </div>${(item.traits||[]).length?`<div class="modal-detail-tags">${item.traits.map(t=>traitTag(t)).join('')}</div>`:''}`;
   } else {
     infoHtml = `<div style="margin:12px 0;font-size:13px;line-height:2.2;">
-      <div><strong>가격:</strong> ${item.price||'—'}</div>
+      <div><strong>가격:</strong> ${item.price ? priceWithIcons(item.price) : '—'}</div>
       <div><strong>부피:</strong> ${item.bulk==='L'?'L':item.bulk==='—'?'—':item.bulk}</div>
     </div>`;
   }
@@ -2844,13 +2847,38 @@ function showEquipDetail(item) {
 
 // ── Price Parsing & Currency ──
 
+// 값을 알림창 글로 쓴다("12gp 5sp" → "금화 12, 은화 5"). 알림창에는 동전 그림을 넣을 수 없다.
+const _COIN_KO = { pp: '백금화', gp: '금화', sp: '은화', cp: '동화' };
+function _priceKo(priceStr) {
+  const out = [];
+  String(priceStr || '').replace(/([\d,]+)\s*(pp|gp|sp|cp)\b/gi, (m, n, u) => { out.push(_COIN_KO[u.toLowerCase()] + ' ' + n); return m; });
+  return out.length ? out.join(', ') : String(priceStr || '');
+}
+function _cpKo(cp) {
+  const out = [];
+  if (cp >= 100) out.push('금화 ' + Math.floor(cp / 100));
+  if (cp % 100 >= 10) out.push('은화 ' + Math.floor((cp % 100) / 10));
+  if (cp % 10 || !out.length) out.push('동화 ' + (cp % 10));
+  return out.join(', ');
+}
+// 한글로 적은 값("금화 5", "5금화")을 자료와 같은 모양("5gp")으로 바꾼다
+function _priceNorm(priceStr) {
+  if (!priceStr || !/[가-힣]/.test(priceStr)) return priceStr || '';
+  const numFirst = /^\s*\d/.test(priceStr), N = '(\\d[\\d,]*\\d|\\d)', U = '(백금화|금화|은화|동화)';
+  const re = new RegExp(numFirst ? N + '\\s*' + U : U + '\\s*' + N, 'g'), code = { 백금화: 'pp', 금화: 'gp', 은화: 'sp', 동화: 'cp' };
+  const out = [];
+  let m;
+  while ((m = re.exec(priceStr)) !== null) out.push((numFirst ? m[1] : m[2]).replace(/,/g, '') + code[numFirst ? m[2] : m[1]]);
+  return out.length ? out.join(' ') : priceStr;
+}
 function parsePrice(priceStr) {
+  priceStr = _priceNorm(priceStr);
   if (!priceStr || priceStr === '—' || priceStr === '-') return 0;
   let totalCp = 0;
-  const re = /(\d+)\s*(pp|gp|sp|cp)/gi;
+  const re = /(\d[\d,]*)\s*(pp|gp|sp|cp)/gi;
   let m;
   while ((m = re.exec(priceStr)) !== null) {
-    const n = parseInt(m[1]);
+    const n = parseInt(m[1].replace(/,/g, ''));
     const u = m[2].toLowerCase();
     if (u === 'pp') totalCp += n * 1000;
     else if (u === 'gp') totalCp += n * 100;
@@ -2976,13 +3004,13 @@ function equipBrowseGive() {
 function equipBrowseBuy() {
   if (!modalSelected) return;
   if (document.getElementById('modal-overlay')?.classList.contains('pc-gear-picker') && isOverloaded()) {
-    alert('소지 한계를 초과해 구매할 수 없습니다.');
+    PFUI.notice('소지 한계', '소지 한계를 넘어 살 수 없습니다.');
     return;
   }
   const item = modalSelected;
   const costCp = parsePrice(item.price);
   if (!costCp) { equipBrowseGive(); return; }
-  if (getCurrencyTotalCp() < costCp) { alert(`소지금이 부족합니다!\n필요: ${item.price}\n보유: ${Math.floor(getCurrencyTotalCp()/100)}gp ${Math.floor((getCurrencyTotalCp()%100)/10)}sp ${getCurrencyTotalCp()%10}cp`); return; }
+  if (getCurrencyTotalCp() < costCp) { PFUI.notice('소지금 부족', `소지금이 모자랍니다.\n필요: ${_priceKo(item.price)}\n보유: ${_cpKo(getCurrencyTotalCp())}`); return; }
   deductCurrency(costCp);
   equipBrowseGive();
 }
@@ -3013,7 +3041,7 @@ function openCustomCreateModal(createType, catId, equipMode = null) {
         <option value="0">없음</option><option value="L">가벼움 (L)</option>
         <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
       </select>`, { block: true })}</div>
-      <div class="form-field"><label for="ce-price">가격</label><input id="ce-price" type="text" placeholder="예: 5gp"></div>
+      <div class="form-field"><label for="ce-price">가격</label><input id="ce-price" type="text" placeholder="예: 금화 5"></div>
     </div>
     <div id="ce-type-fields"></div>
     <div class="form-field"><label for="ce-desc">설명</label><textarea id="ce-desc" rows="3" placeholder="특수 효과나 설명"></textarea></div>` });
@@ -3073,7 +3101,7 @@ function _updateCustomTypeFields() {
         <div class="form-pair">
           <div class="form-field">
             <label>피해</label>
-            <input id="ce-damage" type="text" placeholder="예: 1d8 S">
+            <input id="ce-damage" type="text" placeholder="예: 1d8 참격">
           </div>
           <div class="form-field">
             <label>손</label>
@@ -3200,15 +3228,17 @@ function _updateCustomTypeFields() {
 
 function _addCustomEquip() {
   const name = (document.getElementById('ce-name')?.value || '').trim();
-  if (!name) { alert('이름을 입력하세요.'); return; }
+  if (!name) { PFUI.notice('직접 만들기', '이름을 적어 주세요.'); return; }
 
   const bulkVal = document.getElementById('ce-bulk')?.value || '0';
   const bulk = bulkVal === 'L' ? 0.1 : parseInt(bulkVal) || 0;
-  const price = (document.getElementById('ce-price')?.value || '').trim() || '—';
+  const price = _priceNorm((document.getElementById('ce-price')?.value || '').trim()) || '—';
   const desc = (document.getElementById('ce-desc')?.value || '').trim();
 
   if (_customEquipType === 'weapon') {
-    const damage = (document.getElementById('ce-damage')?.value || '').trim() || '1d4';
+    // 저장은 자료와 같은 글자(S, P, B)로 한다. 한글로 적어도 받는다.
+    const damage = (document.getElementById('ce-damage')?.value || '').trim()
+      .replace(/참격/g, 'S').replace(/관통/g, 'P').replace(/타격/g, 'B') || '1d4';
     const hands = document.getElementById('ce-hands')?.value || '1';
     const range = parseInt(document.getElementById('ce-range')?.value) || null;
     const reload = document.getElementById('ce-reload')?.value;
@@ -3296,8 +3326,11 @@ function _loadConditions() {
   }).catch(() => {});
 }
 
-function removePet(i) {
-  if (!confirm(state.pets[i].name + '을(를) 제거하시겠습니까?')) return;
+async function removePet(i) {
+  const pet = state.pets[i];
+  if (!pet || !await PFUI.confirm({ title: '동료 삭제', text: '‘' + (pet.name || '이름 없음') + '’ 동료를 삭제할까요?', ok: '삭제', danger: true })) return;
+  i = state.pets.indexOf(pet);
+  if (i < 0) return;
   state.pets.splice(i,1);
   renderPets();
   save();

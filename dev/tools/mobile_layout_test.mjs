@@ -135,6 +135,7 @@ try {
   await capture('cleric');
   await p.evaluate(()=>{state.spellSlotsUsed={1:1};state.divineFontUsed=1;state.innateSpellsUsed={test:1};});
   await tap('#restore-slots');
+  await tap('#pf-confirm .btn-confirm');   // 회복할지 묻는 창
   assert.deepEqual(await p.evaluate(()=>[state.spellSlotsUsed,state.divineFontUsed,state.innateSpellsUsed]),[{},0,{test:1}]);
   for (const w of [390,360,320]) {
     await viewport(w);

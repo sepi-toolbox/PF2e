@@ -638,7 +638,7 @@ function _followupOptions(cd) {
     return PF2eEquip.legacyList({ type: 'weapon' }).filter(w => w.rarity === 'uncommon' && (all || w.catSlug === 'simple' || w.catSlug === 'martial')).map(w => ({
       id: w.name_ko, name: w.name_ko, nameEn: w.name_en || '', icon: ['equipment', w], tag: w.category.replace('(고급)', '').trim() + ', ' + (w.damage || ''), desc: () => `
       <div><b>분류:</b> ${w.category}</div>
-      <div><b>피해:</b> ${w.damage || '—'} | <b>부피:</b> ${w.bulk || '—'} | <b>가격:</b> ${w.price || '—'}</div>
+      <div><b>피해:</b> ${w.damage || '—'} | <b>부피:</b> ${w.bulk || '—'} | <b>가격:</b> ${w.price ? priceWithIcons(w.price) : "—"}</div>
       ${w.range ? '<div><b>사거리:</b> ' + w.range + 'ft.</div>' : ''}
       <div style="margin:6px 0;">${(w.traits || []).map(t => traitTag(t)).join(' ')}</div>` }));
   }

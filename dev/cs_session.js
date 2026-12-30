@@ -152,7 +152,7 @@ function clearSessionStorage() {
 // ═══════════════════════════════════════════════
 async function leaveSession() {
   if (!_currentSession || _isGM) return;
-  if (!confirm('세션을 나가시겠습니까?\n캐릭터는 개인 슬롯에 그대로 유지됩니다.')) return;
+  if (!await PFUI.confirm({ title: '세션 나가기', text: '세션을 나갈까요?\n캐릭터는 내 슬롯에 그대로 남습니다.', ok: '나가기' })) return;
   _leavingSession = true;
   try {
     await CharSync.flush();   // 나가기 전에 밀린 변경을 올린다

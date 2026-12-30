@@ -339,7 +339,7 @@
     const descHtml = (cfg.desc || '').replace(/\n/g, '<br>');
     PFUI.overlay({ id: 'profinfo-overlay', cls: 'pi-overlay', title: cfg.title, close: closeProfInfo, buttons: [['닫기', closeProfInfo]], html: `
         <div class="pi-card pi-head">
-          ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()"><pf-icon name=die></pf-icon> <span>굴림</span></button>' : ''}
+          ${cfg.roll ? '<button class="pi-roll" onclick="ProfInfo.roll()"><pf-icon name=die></pf-icon> <span>굴리기</span></button>' : ''}
           <span class="pi-label">${cfg.label} <span class="pi-label-v">${cfg.plain ? cfg.mod : _fmt(cfg.mod)}</span></span>
           <span class="pi-teml teml-scale">${PFUI.rankScale((cfg.rank || 0) / 2)}</span>
           <span class="pi-cols">${_colsHtml(cfg.cols)}</span>

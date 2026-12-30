@@ -165,7 +165,7 @@ const DesktopPets = (() => {
           const b=btn(x.name_ko,()=>{id=x.id;show()},'pet-choice');
           b.dataset.species=x.id;b.setAttribute('aria-pressed',id===x.id);list.append(b);
         }
-        if(!list.childElementCount)list.append(node('p','','검색 결과가 없습니다.'));
+        if(!list.childElementCount)list.append(node('p','picker-empty','조건에 맞는 항목이 없습니다.'));
         preview.replaceChildren(node('h3','',current.name_ko+' '+current.name_en),
           node('p','',previewPet.category+', '+previewPet.size+', '+current.skill),
           node('p','','AC '+previewPet.ac+', 최대 HP '+previewPet.hp.max+', '+previewPet.move),
@@ -352,7 +352,7 @@ const DesktopPets = (() => {
       }
       for(let i=0;i<d.limit;i++){
         const id=p.familiarAbilities?.[i];
-        const b=btn((i+1)+'. '+(ability(id)?.name||id||'미선택'),()=>selectAbility(v,i),'pet-choice');
+        const b=btn((i+1)+'. '+(ability(id)?.name||id||'선택 안 됨'),()=>selectAbility(v,i),'pet-choice');
         b.dataset.slot=i;abilities.append(b);
       }
     }
@@ -393,7 +393,7 @@ const DesktopPets = (() => {
         desc.innerHTML=resolveDescRefs(x?.desc||'상세 설명이 없습니다.');
         windowFor(x?.name_ko||id,desc);
       },'pet-choice');
-      r.append(summary,btn('제거',()=>commit(v,{gear:p.gear.filter((_,j)=>i!==j)})));info.append(r);
+      r.append(summary,btn('삭제',()=>commit(v,{gear:p.gear.filter((_,j)=>i!==j)})));info.append(r);
     });
     const effects=section('pet-effects');
     const buttons=node('div','pet-tools');

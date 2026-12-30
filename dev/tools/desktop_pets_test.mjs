@@ -28,6 +28,7 @@ const pick=async n=>{
   assert.equal(found,true,n+' '+JSON.stringify(found));
   await click('#modal-options [data-test=pet]');
   await click('#modal-overlay .picker-apply');
+  await new Promise(r=>setTimeout(r,150));if(await p.$('#pf-confirm'))await p.evaluate(()=>document.querySelector('#pf-confirm .btn-confirm').click());   // 클래스를 바꾸면 뜨는 확인 창
 };
 const view=width=>p.setViewport(touch?{width:width>900?390:width,height:844,hasTouch:true,isMobile:true}:{width,height:920});
 const reload=()=>p.evaluate(()=>{const d=JSON.parse(JSON.stringify(collectData()));_resetSheetForSwitch();loadData(d);_rebuildAllUI();recalcAll();switchTab('pets')});

@@ -81,7 +81,9 @@
     + '.br-input,.br-textarea{width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;padding:8px 10px;font-family:inherit;}'
     + '.br-input:focus,.br-textarea:focus{outline:none;border-color:var(--accent);}'
     + '.br-textarea{resize:vertical;line-height:1.6;}'
-    + '.br-file{width:100%;font-size:12px;color:var(--text2);margin-top:2px;}'
+    // 파일 칸은 브라우저마다 모양과 글이 달라, 감추고 우리 단추(label)로 누르게 한다
+    + '.br-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;}'
+    + '.br-file:focus-visible+.br-pick{outline:2px solid var(--accent);outline-offset:2px;}'
     + '.br-preview{margin-top:8px;}'
     + '.br-preview img{max-width:100%;max-height:180px;border:1px solid var(--border);border-radius:6px;display:block;}'
     + '.br-preview .br-imgmeta{font-size:10px;color:var(--text2);margin-top:3px;}'
@@ -92,7 +94,7 @@
   var MODALS = ''
     + '<div id="changelog-modal" onclick="if(event.target===this)closeChangelog()">'
     +   '<div class="cl-panel">'
-    +     '<div class="cl-header"><span class="cl-title"><pf-icon name=scroll></pf-icon> 업데이트와 공지</span>'
+    +     '<div class="cl-header"><span class="cl-title"><pf-icon name=scroll></pf-icon> 업데이트 내역</span>'
     +       '<button class="cl-close" onclick="closeChangelog()" aria-label="닫기"><pf-icon name=close></pf-icon></button></div>'
     +     '<div id="changelog-body" class="cl-content"></div>'
     +   '</div>'
@@ -107,8 +109,9 @@
     +       '<input id="br-name" class="br-input" type="text" maxlength="40" placeholder="닉네임 또는 이름">'
     +       '<label class="br-label" for="br-body">내용</label>'
     +       '<textarea id="br-body" class="br-textarea" rows="6" maxlength="3000" placeholder="어떤 화면에서, 무엇을 하다가, 어떤 문제가 생겼는지 적어주세요. (재현 방법이 있으면 큰 도움이 됩니다)"></textarea>'
-    +       '<label class="br-label" for="br-image">첨부 이미지 <span class="br-opt">(선택)</span></label>'
+    +       '<div class="br-label">첨부 그림 <span class="br-opt">(선택)</span></div>'
     +       '<input id="br-image" class="br-file" type="file" accept="image/*" onchange="_onBugImage(event)">'
+    +       '<label class="pf-button br-pick" for="br-image">그림 고르기</label>'
     +       '<div id="br-image-preview" class="br-preview"></div>'
     +       '<div id="br-status" class="br-status"></div>'
     +     '</div>'
@@ -148,7 +151,7 @@
       + '<div class="cl-info-row">초기 작업에 Rutz님의 번역을 참고했습니다.</div>'
       + '<div class="cl-info-row">현재 버전: v' + _latest() + '</div>'
       + '<div class="cl-info-thanks">사용해주셔서 감사합니다.</div>'
-      + '</div><div class="cl-log-head">업데이트 로그</div><div class="cl-log">';
+      + '</div><div class="cl-log-head">버전별 내역</div><div class="cl-log">';
     var maj = _major();
     _log().filter(function (e) { return String(e.v).split('.')[0] === maj; }).forEach(function (e) {
       html += '<div class="cl-entry"><div class="cl-entry-head"><span class="cl-ver">v' + e.v + '</span><span class="cl-date">' + esc(e.date || '') + '</span></div>'
@@ -193,14 +196,14 @@
     var file = event.target.files && event.target.files[0];
     var prev = document.getElementById('br-image-preview');
     if (!file) { _bugImageData = null; if (prev) prev.innerHTML = ''; return; }
-    if (prev) prev.innerHTML = '<span style="font-size:11px;color:var(--text2);">이미지 처리 중…</span>';
+    if (prev) prev.innerHTML = '<span style="font-size:11px;color:var(--text2);">그림을 줄이는 중…</span>';
     G.PFImage.attachment(file).then(function (res) {
       _bugImageData = res.dataUrl;
       var kb = Math.round((_bugImageData.length * 0.75) / 1024);
-      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부됨, 약 ' + kb + 'KB (자동 압축)</div>';
+      if (prev) prev.innerHTML = '<img src="' + _bugImageData + '"><div class="br-imgmeta">첨부했습니다. 약 ' + kb + 'KB로 줄였습니다.</div>';
     }).catch(function (err) {
       console.error('[bug-image]', err); _bugImageData = null;
-      if (prev) prev.innerHTML = '<span style="font-size:11px;color:#d05050;">이미지 처리 실패</span>';
+      if (prev) prev.innerHTML = '<span style="font-size:11px;color:#d05050;">그림을 읽지 못했습니다</span>';
     });
   }
   function submitBugReport() {

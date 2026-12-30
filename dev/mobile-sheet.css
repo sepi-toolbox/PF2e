@@ -119,7 +119,7 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 #modal-overlay:has(.picker-apply) .opt-row {min-height:44px}
 /* 94dvh 선택 창은 창 밖의 3dvh도 하단 여백에 포함한다. */
 :root {--picker-bottom:max(12px, var(--action-bottom) - 3dvh)}
-#modal-overlay .modal-footer:has(.btn-confirm) .btn {flex:1;width:auto;min-height:42px;font-size:14px;padding:8px 4px}
+#modal-overlay .modal-footer:has(.btn-confirm) .btn {flex:1;width:auto;font-size:14px;padding:8px 4px}
 #modal-overlay .modal-footer .btn-confirm {background:#731d1d;color:#ffefd1}
 #modal-overlay #modal-body:has([data-pk]).detail-open .modal-list {display:none}
 #modal-overlay #modal-body:has([data-pk]).detail-open :is(.modal-detail,.modal-detail-back) {display:block!important}

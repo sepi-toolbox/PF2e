@@ -1332,7 +1332,6 @@ hr.divider{border:none;border-top:1px solid var(--border);margin:6px 0;}
 .skrow.trained:hover{background:none;}
 .skrow.selected{background:rgba(110,20,20,.09);}
 .skrow-name{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);}
-.skrow-name .en{font-size:10px;color:var(--text2);font-weight:400;}
 .skrow-total{color:var(--accent);margin-left:3px;font-weight:700;}
 .skrow-teml{display:flex;gap:3px;flex:0 0 auto;}
 .teml{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--border2);color:var(--text2);box-sizing:border-box;
@@ -1808,7 +1807,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <div id="auth-area"><button class="btn btn-google" onclick="googleLogin()">Google 로그인</button></div>
   <button id="gear-sec-lobby" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="showModeSelect();"><pf-icon name=back></pf-icon> 로비로 돌아가기</button>
   <button id="pwa-install-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="pfInstallApp()"><pf-icon name=download></pf-icon> 웹앱 설치</button>
-  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 로그<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
+  <button class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openChangelog()"><pf-icon name=scroll></pf-icon> 업데이트 내역<span id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></span></button>
   <button id="gear-detail-btn" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openSheetSettings()"><pf-icon name=settings></pf-icon> 상세 설정</button>
   <button id="gear-bug-btn" class="btn btn-ghost" style="width:100%;justify-content:center;display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon> 버그 제보</button>
 
@@ -1819,7 +1818,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <button class="btn btn-save-now" style="width:100%;justify-content:center;" onclick="saveToCloud();"><pf-icon name=save></pf-icon> 지금 저장 (클라우드)</button>
     <div id="slot-bar" style="display:none;"></div>
     <button id="gear-player-settings" class="btn btn-ghost" style="width:100%;justify-content:center;" onclick="openPlayerSettings()"><pf-icon name=person></pf-icon> 플레이어 설정</button>
-    <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 초기화</button>
+    <button class="btn btn-danger" style="width:100%;justify-content:center;" onclick="closeGearMenu();openResetModal();"><pf-icon name=bin></pf-icon> 캐릭터 초기화</button>
   </div>
   <div style="text-align:center;font-size:10px;color:#888;border-top:1px solid var(--border);padding-top:8px;margin-top:2px;">Pathforge (dev) <span>v1.05</span></div>
 </div>
@@ -1849,9 +1848,9 @@ input::placeholder{ color:rgba(80,66,44,.55); }
       </section>
       <section class="set-sec">
         <h4>Foundry 모듈</h4>
-        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 다운로드</button>
-        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 다운로드</button>
-        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 다운로드</button>
+        <button class="pf-button" onclick="openModuleInfo('system')"><pf-icon name=download></pf-icon> 시스템 번역 모듈 설치 안내</button>
+        <button class="pf-button" onclick="openModuleInfo('translation')"><pf-icon name=download></pf-icon> 패스파인더 번역 모듈 설치 안내</button>
+        <button class="pf-button" onclick="openModuleInfo('importer')"><pf-icon name=download></pf-icon> 임포터 모듈 설치 안내</button>
       </section>
     </div>
     <div class="pf-dialog-foot"><button class="pf-button" onclick="closeSheetSettings()">닫기</button></div>
@@ -1999,7 +1998,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     <!-- 신격: 어떤 캐릭터든 고를 수 있다(Pathbuilder의 ABOUT). 클레릭·챔피언은 빌드 탭 칸과 같은 값. -->
     <div id="profile-grid">
       <div class="pc-only" id="profile-photo">
-        <button class="profile-remove" type="button" aria-label="초상화 제거" onclick="DesktopSheet.clearPhoto()"><pf-icon name="close"></pf-icon></button>
+        <button class="profile-remove" type="button" aria-label="초상화 삭제" onclick="DesktopSheet.clearPhoto()"><pf-icon name="close"></pf-icon></button>
       </div>
       <div id="about-deity" class="box"></div>
       <label class="profile-field">나이<input id="f-age" oninput="save()" placeholder="미입력" maxlength="60"></label>
@@ -2320,8 +2319,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
           </div>
           <div id="mobile-equip-add" class="mobile-only">
             <button class="wtop-btn" onclick="openEquipBrowse()">장비 추가</button>
-            <button class="wtop-btn" onclick="editContainer()">수납함</button>
-            <button class="wtop-btn" onclick="addFormula()">제조법</button>
+            <button class="wtop-btn" onclick="editContainer()">수납함 추가</button>
+            <button class="wtop-btn" onclick="addFormula()">제조법 추가</button>
           </div>
           <div class="bulk-inline" title="과적 기준, 한계=근력+10">
             <span><span class="pc-only">총 </span>부피 <span class="bulk-num" id="bulk-total">0</span></span><span class="mobile-only" style="color:var(--text2);"> / </span><span class="pc-only bulk-ok">과적 없음</span><span class="bulk-bounds"><span class="pc-only">(</span><span>과적 기준 <span id="bulk-max">5</span></span><span class="pc-only"> / </span><span>한계 <b id="bulk-limit">10</b></span><span class="pc-only">)</span></span>
@@ -2468,7 +2467,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
     </div>
     <div class="modal-footer">
       <button class="btn btn-cancel" onclick="closeModal()">닫기</button>
-      <button class="btn btn-confirm" onclick="confirmModal()">선택</button>
+      <button class="btn btn-confirm" onclick="confirmPick()">선택</button>
     </div>
   </div>
 </div>

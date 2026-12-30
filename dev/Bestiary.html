@@ -23,6 +23,7 @@
   body{display:flex;flex-direction:column;}
   #bx-top{flex:none;}
   #bx-top .app-brand{margin:0;}
+  #bx-top a.hdr-gear-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
   #bx-count{font-size:12px;color:#e3c89a;}
   /* 본문 2열 */
   #bx{flex:1;min-height:0;display:flex;overflow:hidden;}
@@ -80,6 +81,7 @@
 <div id="bx-loading"><div class="bx-spin"></div><div data-t="몬스터 데이터 불러오는 중…">몬스터 데이터 불러오는 중…</div></div>
 
 <header id="bx-top" class="app-header">
+  <a class="hdr-gear-btn" href="GMSheet.html" title="GM 로비로" aria-label="GM 로비로"><pf-icon name=back></pf-icon></a>
   <h1 class="app-brand" data-t="몬스터 도감">몬스터 도감</h1>
   <span id="bx-count"></span>
   <div class="hdr-actions"><button class="pf-button small" id="bx-lang" onclick="toggleLang()">EN</button></div>

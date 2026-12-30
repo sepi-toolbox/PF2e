@@ -70,12 +70,12 @@ const DesktopGear = (() => {
     modalType = 'condition-pick';
     overlay.classList.add('pc-conditions');
     overlay.classList.remove('hidden');
-    el('modal-title').textContent = '상태이상 적용';
+    el('modal-title').textContent = '상태이상 추가';
     search.style.display = '';
     search.value = '';
     el('modal-filterbar').replaceChildren();
     PickerTools.open('condition',render);
-    const apply = button('적용', () => {
+    const apply = button('추가', () => {
       if (!condition || condition.auto) return;
       const c = condition;
       closeModal();
@@ -130,9 +130,6 @@ const DesktopGear = (() => {
         }
         expand(row);
       }, 'opt-row');
-      const en = document.createElement('small');
-      en.textContent = c.en;
-      row.append(en);
       if (value) {
         row.append(PFUI.iconNode('check'), c.valued ? ' ' + value : '');
         row.setAttribute('aria-description', '적용 중');
@@ -270,7 +267,8 @@ const DesktopGear = (() => {
         PickerTools.reset();
         choose('all');
       },'btn gear-search-reset');
-      options.append('현재 필터에 맞는 항목이 없습니다.',reset);
+      const note = document.createElement('div'); note.className = 'picker-empty'; note.append('조건에 맞는 항목이 없습니다.', reset);
+      options.append(note);
     }
   }
   function render() {
@@ -279,7 +277,7 @@ const DesktopGear = (() => {
     const q = search.value.trim().toLowerCase();
     if (overlay.classList.contains('pc-conditions')) renderConditions(q);
     else renderGear(q);
-    if (!options.hasChildNodes()) options.textContent = '조건에 맞는 항목이 없습니다.';
+    if (!options.hasChildNodes()) options.innerHTML = '<div class="picker-empty">조건에 맞는 항목이 없습니다.</div>';
   }
   function choose(group) {
     category = group;
@@ -404,7 +402,7 @@ const DesktopGear = (() => {
   }
   function receiveKit(entry) {
     if (!overlay.classList.contains('pc-gear-picker') || entry._ptype !== 'kit') return false;
-    if (isOverloaded()) { alert('소지 한계를 초과해 배낭을 받을 수 없습니다.'); return true; }
+    if (isOverloaded()) { PFUI.notice('소지 한계', '소지 한계를 넘어 배낭을 받을 수 없습니다.'); return true; }
     const pack = kitContents(entry);
     if (!pack) return false;
     (state.containers ||= []).push(pack.bag);

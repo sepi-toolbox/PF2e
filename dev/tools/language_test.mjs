@@ -41,6 +41,7 @@ try {
       }
       await p.waitForSelector('#modal-overlay .picker-apply:enabled',{timeout:4000});
       await act(apply);
+      await new Promise(r=>setTimeout(r,150));if(await p.$('#pf-confirm'))await p.evaluate(()=>document.querySelector('#pf-confirm .btn-confirm').click());   // 혈통을 바꾸면 뜨는 확인 창
       await tab('about');
     };
     await ancestry('인간');

@@ -66,6 +66,7 @@ try {
       await ready();
       await snap(t);
       await act(confirm);
+      await new Promise(r=>setTimeout(r,150));if(await p.$('#pf-confirm'))await p.evaluate(()=>document.querySelector('#pf-confirm .btn-confirm').click());   // 이미 고른 것을 바꾸면 뜨는 확인 창
       assert.ok(await p.evaluate(t=>!!state['selected'+t[0].toUpperCase()+t.slice(1)],t));
     }
     const load=async name=>p.evaluate(a=>PFImport.apply(a),JSON.parse(fs.readFileSync(HERE+'/actors/'+name+'.json','utf8')));

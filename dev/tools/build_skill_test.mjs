@@ -15,6 +15,7 @@ for(const width of [1280,390]){
   assert.ok(await p.$$eval('#modal-options .opt-row-name',(els,name)=>{let target=els.find(el=>el.firstChild.textContent.trim()===name);if(target)target.dataset.test='me';return !!target},name),name);
   await act('#modal-options [data-test=me]');
   await act('#modal-overlay .picker-apply');
+  await new Promise(r=>setTimeout(r,150));if(await p.$('#pf-confirm'))await p.evaluate(()=>document.querySelector('#pf-confirm .btn-confirm').click());   // 혈통을 바꾸면 뜨는 확인 창
  };
  const gear='#growth-plan [onclick="growthPickClassSkill(0)"]';
  if(mobile) await act('#right-tabs [data-tab=growth]');
