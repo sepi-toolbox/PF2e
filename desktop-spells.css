@@ -90,3 +90,6 @@
   #app-layout #panel-spells .ps-font-choice {display:block;margin:16px auto}
   .ps-action .action-glyph + .action-glyph {margin-left:2px}
 }
+
+/* 누른 줄이 위에 붙은 구분선 밑으로 들어가지 않게 */
+.opt-section-header ~ .ps-choice {scroll-margin-top:30px}

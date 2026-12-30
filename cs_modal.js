@@ -42,6 +42,10 @@ function openRestModal() {
         <input type="checkbox" id="rest-spells" checked style="accent-color:var(--accent);width:18px;height:18px;">
         주문 슬롯 회복
       </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);cursor:pointer;">
+        <input type="checkbox" id="rest-items" checked style="accent-color:var(--accent);width:18px;height:18px;">
+        아이템의 충전과 하루 횟수 회복
+      </label>
     </div>
     ${_restDailyOn() ? _restDailyHtml() : (_hasAncestralLongevity() ? `
     <div style="margin-top:12px;padding:10px;background:var(--bg3);border:1px solid var(--accent);border-radius:4px;">
@@ -167,6 +171,7 @@ function applyRest() {
     // 선천 주문 사용 초기화
     state.innateSpellsUsed = {};
   }
+  if (document.getElementById('rest-items')?.checked) { GearUses.rest(); renderEquip(); }
   // 매일 준비 때 고르는 효과(계산 코어의 목록)
   document.querySelectorAll('#modal-options .rest-daily').forEach(sel => _setCoreToggleSub(sel.dataset.opt, sel.value));
   // 조상의 장수 임시 숙련 (계산 코어를 끈 경우의 옛 칸)
@@ -778,6 +783,7 @@ function _closedNote(cats, id) {
     if (PF2eData.get(cat, id)) return null;
     const d = PF2eData.closed(cat, id); if (!d) continue;
     const pub = (d.system || {}).publication || {};
+    if (PFAdventure.is(d)) return '현재 선택';
     return '현재 선택' + (d._world ? '' : pub.remaster === false ? ' (레거시)' : ' (목록에 없는 자료)');
   }
   return null;
@@ -1126,11 +1132,8 @@ function _openChoicePicker(cfg) {
     });
   }
   PickerTools.open('choice', _filterChoiceRows); _filterChoiceRows();
-  // 데스크톱: 현재 선택 항목이 있으면 미리 설명 표시
-  if (window.innerWidth > 900) {
-    const idx = cfg.options.findIndex(o => o.id === cfg.current);
-    if (idx >= 0) { const row = document.querySelector(`#modal-options .choice-row[data-i="${idx}"]`); if (!cfg.direct) _previewChoice(idx, row); if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' }); }
-  }
+  // 이미 고른 것이 있으면 고른 상태로 연다(PC는 오른쪽 설명, 폰은 그 줄을 펼침)
+  if (cur && !cfg.direct) _previewChoice(0, document.querySelector('#modal-options .choice-row[data-i="0"]'));
 }
 // 고르는 창의 검색: 이름(한글·영어)에 글자가 든 줄만 남긴다.
 function _filterChoiceRows() {
@@ -4238,6 +4241,7 @@ function renderOptions(data) {
   container.innerHTML = '';
   if (detail) detail.innerHTML = '<div class="modal-detail-empty">항목을 선택하면 상세 정보가 표시됩니다.</div>';
 
+  const advs = PFAdventure.options(modalType), advIds = new Set(advs.map(o => o.id)); if (advs.length) data = (data || []).concat(advs);
   const pin = _currentPick(modalType); let showPin = !!pin && pin.closed && PickerTools.match(pin.item, PickerTools.query());
   if (pin && pin.closed && data) data = data.filter(i => i.id !== pin.item.id);
   if (data && PickerTools.kind()) {
@@ -4276,32 +4280,14 @@ function renderOptions(data) {
       if (!grouped[key]) grouped[key] = [];
       grouped[key].push(item);
     });
-  } else if (modalType === 'equip-browse' && !equipBrowseSubTab) {
-    if (equipBrowseTab === 'all') {
-      grouped = {};
-      data.forEach(item => {
-        const key = item.damage!==undefined?'무기':item.hardness!==undefined?'방패':item.ac_bonus!==undefined?'갑옷':'장비';
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(item);
-      });
-    } else if (equipBrowseTab === 'gear') {
-      // 장비 창: 종류별 묶음(전체 탭일 때만). 분류 탭을 골랐으면 한 종류라 묶지 않는다.
-      if (!(typeof gearBrowseCat !== 'undefined' && gearBrowseCat)) {
-        grouped = { '장비': [], '소모품': [], '탄환': [], '보물': [], '룬': [] };
-        data.forEach(item => {
-          const key = item.runeType ? '룬' : item._ptype === 'treasure' ? '보물' : item.invCat === 'consumable' ? '소모품' : item.invCat === 'ammo' ? '탄환' : '장비';
-          grouped[key].push(item);
-        });
-        Object.keys(grouped).forEach(k => { if (!grouped[k].length) delete grouped[k]; });
-      }
-    } else if (data.length > 0 && data[0].category) {
-      grouped = {};
-      data.forEach(item => {
-        const key = item.category || '기타';
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(item);
-      });
-    }
+  }
+
+  // 모험용은 고를 수 있는 것 아래에 따로 묶는다
+  const advRows = data.filter(i => advIds.has(i.id));
+  if (advRows.length) {
+    const out = i => !advIds.has(i.id), rest = data.filter(out);
+    if (grouped) for (const k in grouped) { grouped[k] = grouped[k].filter(out); if (!grouped[k].length) delete grouped[k]; }
+    grouped = { ...(grouped || (rest.length && { [_PIN_REST]: rest })), [PFAdventure.LABEL]: advRows };
   }
 
   function renderItem(item) {
@@ -4318,7 +4304,6 @@ function renderOptions(data) {
     let levelText = '';
     if (item.feat_level !== undefined) { levelNum = item.feat_level; levelText = item.feat_level; }
     else if (item.rank !== undefined) { levelNum = item.is_cantrip ? 0 : item.rank; levelText = item.is_cantrip ? 'C' : item.rank; }
-    else if (modalType === 'equip-browse' && item.price && item.price !== '—') { levelNum = 0; levelText = item.price; }
 
     // Action icons — 행동경제 글리프는 cs_ui.getActionIcons 단일 소스로(코드 1/2/3/reaction/free + 한글텍스트 + 범위).
     //   (구: 동일 로직 if-체인 중복. FVTT 재주 actions는 숫자라 getActionIcons가 String()로 안전 처리)
@@ -4393,7 +4378,7 @@ function selectOption(item, row) {
       const i = item;
       const p = i.price && i.price !== '—' ? `<div style="display:flex;align-items:center;gap:4px;"><strong>가격:</strong> ${typeof priceWithIcons==='function'?priceWithIcons(i.price,16):i.price}</div>` : '';
       const b = `<div><strong>부피:</strong> ${i.bulk==='L'?'L':i.bulk==='—'?'—':i.bulk}</div>`;
-      const d = i.damage ? `<div><strong>피해:</strong> ${i.damage}</div>` : '';
+      const d = i.damage ? `<div><strong>피해:</strong> ${PF2eEquip.damageText(i.damage)}</div>` : '';
       const ac = i.ac_bonus!==undefined ? `<div><strong>AC:</strong> +${i.ac_bonus}</div>` : '';
       const traits = (i.traits||[]).length ? `<div style="margin-top:4px;">${i.traits.map(t=>traitTag(t)).join(' ')}</div>` : '';
       // 설명(desc) — 데스크톱 showEquipDetail과 동일하게 모바일 아코디언에도 표시 (누락 버그 수정)
@@ -4439,7 +4424,7 @@ function selectOption(item, row) {
         mDesc = _prereqWarnBanner(item) + (mDesc || '');
       }
       else if (item.rank !== undefined) tags = `<span class="tag-meta">${item.is_cantrip?'캔트립':'랭크 '+item.rank}</span>`;
-      else if (item.damage) tags = `<span class="tag-meta">${item.damage}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span>`;
+      else if (item.damage) tags = `<span class="tag-meta">${PF2eEquip.damageText(item.damage)}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span>`;
       else if (item.ac_bonus !== undefined) tags = `<span class="tag-meta">AC+${item.ac_bonus}</span>`;
       const mSpellNotes = (item.rank !== undefined && typeof getSpellFeatNotes === 'function') ? getSpellFeatNotes(item.name||item.name_ko||'') : '';
       const mFeatChoiceUI = (modalType === 'feat' && typeof _buildFeatModalChoiceUI === 'function') ? _buildFeatModalChoiceUI(item) : '';
@@ -4570,13 +4555,15 @@ function _buildActionCard(costKey, nameKo, nameEn, traits, summary) {
   </div>`;
 }
 
-function showItemDetail(item) {
+function showItemDetail(item, ref) {
   const detail = document.getElementById('modal-detail');
   if (!detail) return;
 
   const nameKo = item.name || item.name_ko || '';
   const nameEn = item.en || item.name_en || '';
-  let desc = item.desc || item.summary || '';
+  let desc = enrichRawDesc(item.desc || item.summary || '');
+  if (item.hardness !== undefined) desc = dropShieldTable(desc);
+  const levelTag = item.level > 0 ? `<span class="tag-meta">${item.level}레벨</span> ` : '';
 
   let tags = '';
   if (item.feat_level !== undefined) {
@@ -4594,14 +4581,14 @@ function showItemDetail(item) {
     desc = spellMeta + desc;
   } else if (item.damage !== undefined) {
     const wpTraits = (item.traits||[]).map(t=>traitTag(t)).join('');
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">${item.damage||''}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
+    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">${PF2eEquip.damageText(item.damage)}</span> <span class="tag-meta">${item.category||''}</span> <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${wpTraits?'<div style="margin-bottom:6px;">'+wpTraits+'</div>':''}`;
   } else if (item.ac_bonus !== undefined) {
-    tags = `<div style="margin-bottom:4px;"><span class="tag-meta">AC+${item.ac_bonus}</span> <span class="tag-meta">${item.category||''}</span>
-            ${item.dex_cap!==null&&item.dex_cap!==undefined?`<span class="tag-meta">DEX상한: ${item.dex_cap}</span>`:''}
+    tags = `<div style="margin-bottom:4px;">${levelTag}<span class="tag-meta">AC+${item.ac_bonus}</span> <span class="tag-meta">${item.category||''}</span>
+            ${item.dex_cap!==null&&item.dex_cap!==undefined?`<span class="tag-meta">민첩 상한: ${item.dex_cap}</span>`:''}
             ${item.hardness!==undefined?`<span class="tag-meta">경도: ${item.hardness}</span>`:''}
-            ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (BT: ${item.bt})</span>`:''}
-            ${item.speed_penalty?`<span class="tag-meta" style="color:var(--red-light);">속도: ${item.speed_penalty}</span>`:''}
-            <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>`;
+            ${item.hp!==undefined&&item.bt!==undefined?`<span class="tag-meta">HP: ${item.hp} (파손 한계 ${item.bt})</span>`:''}
+            ${item.speed_penalty?`<span class="tag-meta" style="color:var(--red-light);">이동 속도 페널티: ${item.speed_penalty}</span>`:''}
+            <span class="tag-meta">가격: ${item.price?(typeof priceWithIcons==='function'?priceWithIcons(item.price):item.price):'-'}</span></div>${(item.traits||[]).length?'<div style="margin-bottom:6px;">'+item.traits.map(t=>traitTag(t)).join('')+'</div>':''}`;
   } else if (item.hp !== undefined && item.key_attrs !== undefined) {
     // 클래스 — HP/핵심능력치/주문은 아래 스탯블록(_classStatBlockHtml)이 표시하므로 상단 칩은 생략.
     tags = '';
@@ -4611,6 +4598,9 @@ function showItemDetail(item) {
     tags = ancTraits ? `<div style="margin-bottom:2px;">${ancTraits}</div>` : '';
   } else if (item.subclass_type) {
     tags = `<span class="tag hl">${item.subclass_type}</span>`;
+  } else if (ref) {   // 가진 장비와 룬
+    const gearTraits = (item.traits || []).map(t => traitTag(t)).join('');
+    tags = (levelTag ? `<div style="margin-bottom:4px;">${levelTag}</div>` : '') + (gearTraits ? `<div style="margin-bottom:6px;">${gearTraits}</div>` : '');
   }
 
   // ── 클래스/배경/혈통: 초기 선택 UI 포함 상세 패널 ──
@@ -4650,16 +4640,17 @@ function showItemDetail(item) {
     <div class="modal-detail-back" onclick="document.getElementById('modal-body').classList.remove('detail-open')">← 목록으로</div>
     <div class="modal-detail-title">${nameKo}</div>
     <div class="modal-detail-en">${nameEn}</div>
+    ${ref ? GearUses.bar(ref) : ''}
     <div class="modal-detail-tags">${tags}</div>
     <hr style="border:none;border-top:1px solid var(--border);margin:0 0 10px 0;">
-    <div class="modal-detail-desc">${formatDescActions(desc, item)}${spellNotes}${_buildFeatActionCard(item)}</div>
+    <div class="modal-detail-desc">${formatDescActions(desc, item)}${spellNotes}${_buildFeatActionCard(item)}</div>${PFAdventure.callout(ref)}
     ${featChoiceUI}`;
 }
 
 function filterOptions() {
   if (modalType === 'deity-pick') { _filterDeityRows(); return; }
   if (modalType === 'condition-pick') { renderConditionList(); return; }
-  if (modalType === 'equip-browse' || modalType === 'formula-pick') { renderEquipBrowseItems(); return; }
+  if (['equip-browse', 'formula-pick', 'rune-pick'].includes(modalType)) { renderEquipBrowseItems(); return; }
   if (modalType === 'learn-spells') { if (typeof _refreshLearnSpellsList === 'function') _refreshLearnSpellsList(); return; }
   if (_choiceCfg && modalType === (_choiceCfg.modalType || 'choice-pick')) { _filterChoiceRows(); return; }   // 공용 고르는 창
   renderOptions(getOptionsData(modalType));

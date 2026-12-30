@@ -28,10 +28,10 @@ firebase.initializeApp({
 const auth = firebase.auth(), db = firebase.firestore();
 const DEV = location.pathname.includes('/dev/'), SID = new URLSearchParams(location.search).get('s') || '', DOC = SID ? db.collection(DEV ? 'data_overrides_dev' : 'data_overrides').doc('books_' + SID) : null;   // 세션마다 따로
 </script>
-<link rel="stylesheet" href="app-shell.css?v=1.02">
-<link rel="stylesheet" href="pf-ui.css?v=1.02">
-<link rel="stylesheet" href="sheet-components.css?v=1.02">
-<script src="pf-ui.js?v=1.02"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.05">
+<link rel="stylesheet" href="pf-ui.css?v=1.05">
+<link rel="stylesheet" href="sheet-components.css?v=1.05">
+<script src="pf-ui.js?v=1.05"></script>
 <style>
   :root{--bg:#ece1c7;--bg2:#e4d6b5;--bg3:#d9c8a2;--bg4:#ccb78c;--card:#e7d8b6;--border:#bfa572;--border2:#a3884e;--gold:#8a6a1f;--accent:#6e1414;--accent-bg:#f3e7cd;--text:#2b2117;--text2:#574021;--bs:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;}
   *{box-sizing:border-box;}
@@ -76,8 +76,9 @@ const DEV = location.pathname.includes('/dev/'), SID = new URLSearchParams(locat
 const PF2E_OWNER_UID = 'D11melTRb6VFObMbKvkP4t3Flgv2';   // 화면 문지기일 뿐. 실제 잠금은 firestore.rules 의 data_overrides(쓰기=소유자)
 const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const KO = { 'Pathfinder Player Core': '플레이어 코어', 'Pathfinder Player Core 2': '플레이어 코어 2', 'Pathfinder GM Core': '게임마스터 코어', 'Pathfinder Monster Core': '몬스터 코어', 'Pathfinder Monster Core 2': '몬스터 코어 2', 'Pathfinder NPC Core': 'NPC 코어' };
-const GR = [['core', '코어', '항상 공개'], ['rule', '규칙서'], ['omen', '로스트 오멘'], ['etc', '모험과 기타']], CT = [['heritages', '유산'], ['backgrounds', '배경'], ['feats', '재주'], ['spells', '주문'], ['equipment', '장비'], ['actions', '행동'], ['deities', '신격']];
-const name = b => KO[b.t] || b.t.replace(/^Pathfinder\s+/, '').replace(/^Lost Omens\s+/, ''), key = s => [...s].sort().join('|');
+const GR = [['core', '코어', '항상 공개'], ['rule', '규칙서'], ['omen', '로스트 오멘'], ['adv', '모험', '플레이어에게는 보이지 않습니다. 켜 두면 GM 시트 관리에서 장비, 룬, 배경을 고르는 창에 ‘모험용’으로 따로 나오고, 마스터가 플레이어에게 줄 수 있습니다.'], ['etc', '그 밖의 책']], CT = [['heritages', '유산'], ['backgrounds', '배경'], ['feats', '재주'], ['spells', '주문'], ['equipment', '장비'], ['actions', '행동'], ['deities', '신격']];
+const isAdv = t => books.some(b => b.t === t && b.g === 'adv');   // 모험은 open 이 아니라 adv 에 따로 적는다(플레이어 화면은 읽지 않는다)
+const name = b => b.ko || KO[b.t] || b.t.replace(/^Pathfinder\s+/, '').replace(/^Lost Omens\s+/, ''), key = s => [...s].sort().join('|');
 if (SID) $('bk-back').href = 'GMSheet.html?s=' + encodeURIComponent(SID);
 let books = [], saved = new Set(), on = new Set(), loaded = false, off = null, folded = { etc: true };
 auth.onAuthStateChanged(u => {
@@ -86,8 +87,8 @@ auth.onAuthStateChanged(u => {
   if (!SID) { $('bk').hidden = $('bk-foot').hidden = true; $('gate').hidden = false; $('gate-msg').textContent = 'GM 로비에서 세션을 고른 뒤 ‘공개할 책’을 눌러 주세요.'; $('gate-go').hidden = false; return; }
   $('bk-list').innerHTML = '<p class="pf-note">불러오는 중…</p>'; foot();
   db.collection(DEV ? 'sessions_dev' : 'sessions').doc(SID).get().then(d => { if (d.exists) $('bk-title').textContent = '공개할 책: ' + (d.data().name || '세션'); }).catch(() => {});
-  fetch('data/derived/books.json?v=1.02').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
-    off = DOC.onSnapshot(d => { if (!d.exists && d.metadata && d.metadata.fromCache) return; const dirty = loaded && key(on) !== key(saved); saved = new Set((d.exists && d.data().open) || []); if (!dirty) on = new Set(saved); loaded = true; draw(); }, fail);
+  fetch('data/derived/books.json?v=1.05').then(r => { if (!r.ok) throw Error(r.status); return r.json(); }).then(j => { books = j.rows;
+    off = DOC.onSnapshot(d => { if (!d.exists && d.metadata && d.metadata.fromCache) return; const dirty = loaded && key(on) !== key(saved); saved = new Set(d.exists ? [...(d.data().open || []), ...(d.data().adv || [])] : []); if (!dirty) on = new Set(saved); loaded = true; draw(); }, fail);
   }).catch(fail);
 });
 function fail(e) { console.error('[books]', e); loaded = false; $('bk-list').innerHTML = '<p class="pf-note">불러오지 못했습니다. 연결을 확인하고 새로고침해 주세요.</p>'; foot(); }
@@ -96,15 +97,16 @@ const hits = () => { const q = $('bk-q').value.trim().toLowerCase(); return q ? 
 function draw() {
   if (!loaded) return; const l = hits(), q = $('bk-q').value.trim();
   $('bk-list').innerHTML = '<p class="pf-note">‘리마스터 전’이 붙은 책의 자료는 레거시 사용을 켰을 때만 보입니다. GM 로비의 세션 화면에서 모두에게 켤 수 있습니다.</p>' + GR.map(([g, t, note]) => { const r = l.filter(b => b.g === g); if (!r.length) return ''; const n = r.filter(b => on.has(b.t)).length, fold = folded[g] && !q;
-    return `<section class="pf-card bk-sec"><h2 class="pf-band">${t} <small>${g === 'core' ? note : n + '/' + r.length + '권'}</small>${g === 'etc' && !q ? `<button class="pf-button small" data-fold="${g}" aria-expanded="${!fold}">${fold ? '펼치기' : '접기'}</button>` : ''}</h2>${fold ? '' : r.map(b => `<label class="bk ${g === 'core' ? 'fix' : ''}"><input type="checkbox" data-t="${esc(b.t)}" ${g === 'core' ? 'checked disabled' : on.has(b.t) ? 'checked' : ''}><span><b>${esc(name(b))}${b.old ? '<i>리마스터 전</i>' : ''}</b>${what(b).map(x => `<small>${esc(x)}</small>`).join('')}</span></label>`).join('')}</section>`; }).join('') || '<p class="pf-note">찾는 책이 없습니다.</p>';
+    return `<section class="pf-card bk-sec"><h2 class="pf-band">${t} <small>${g === 'core' ? note : n + '/' + r.length + '권'}</small>${g === 'etc' && !q ? `<button class="pf-button small" data-fold="${g}" aria-expanded="${!fold}">${fold ? '펼치기' : '접기'}</button>` : ''}</h2>${g === 'adv' ? `<p class="pf-note">${note}</p>` : ''}${fold ? '' : r.map(b => `<label class="bk ${g === 'core' ? 'fix' : ''}"><input type="checkbox" data-t="${esc(b.t)}" ${g === 'core' ? 'checked disabled' : on.has(b.t) ? 'checked' : ''}><span><b>${esc(name(b))}${b.old ? '<i>리마스터 전</i>' : ''}</b>${what(b).map(x => `<small>${esc(x)}</small>`).join('')}</span></label>`).join('')}</section>`; }).join('') || '<p class="pf-note">찾는 책이 없습니다.</p>';
   foot();
 }
-function foot(m) { const add = [...on].filter(t => !saved.has(t)).length, cut = [...saved].filter(t => !on.has(t)).length, ch = loaded && add + cut > 0; $('bk-save').disabled = $('bk-undo').disabled = !ch; $('bk-msg').textContent = m || (ch ? [add && add + '권 열기', cut && cut + '권 닫기'].filter(Boolean).join(', ') : loaded ? '코어 6권' + (saved.size ? '과 ' + saved.size + '권 공개 중' : '만 공개 중') : ''); }
+const counts = () => { const a = [...saved].filter(isAdv).length, n = saved.size - a; return '코어 6권' + (n ? '과 ' + n + '권 공개 중' : '만 공개 중') + (a ? ', 모험 ' + a + '권' : ''); };
+function foot(m) { const add = [...on].filter(t => !saved.has(t)).length, cut = [...saved].filter(t => !on.has(t)).length, ch = loaded && add + cut > 0; $('bk-save').disabled = $('bk-undo').disabled = !ch; $('bk-msg').textContent = m || (ch ? [add && add + '권 열기', cut && cut + '권 닫기'].filter(Boolean).join(', ') : loaded ? counts() : ''); }
 $('bk-list').addEventListener('change', e => { const t = e.target.dataset.t; if (!t) return; e.target.checked ? on.add(t) : on.delete(t); const h = e.target.closest('section').querySelector('h2 small'), a = [...e.target.closest('section').querySelectorAll('input')]; h.textContent = a.filter(x => x.checked).length + '/' + a.length + '권'; foot(); });
 $('bk-list').addEventListener('click', e => { const f = e.target.dataset.fold; if (f) { folded[f] = !folded[f]; draw(); } });
 $('bk-q').addEventListener('input', draw); $('bk-undo').onclick = () => { on = new Set(saved); draw(); };
 $('bk-save').onclick = async () => { const open = [...on].sort(); $('bk-save').disabled = $('bk-undo').disabled = true; $('bk-msg').textContent = '적용하는 중…';
-  try { await DOC.set({ open, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); saved = new Set(open); draw(); foot('적용했습니다. 열려 있는 시트에는 알림이 뜹니다.'); } catch (e) { console.error('[books]', e); foot('적용하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); } };
+  try { await DOC.set({ open: open.filter(t => !isAdv(t)), adv: open.filter(isAdv), updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); saved = new Set(open); draw(); foot('적용했습니다. 열려 있는 시트에는 알림이 뜹니다.'); } catch (e) { console.error('[books]', e); foot('적용하지 못했습니다. 연결을 확인하고 다시 눌러 주세요.'); } };
 </script>
 </body>
 </html>

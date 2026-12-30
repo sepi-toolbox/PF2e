@@ -710,7 +710,7 @@ const _EFFECT_GROUPS_INDEX = new Map();
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=1.02').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=1.05').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -802,7 +802,7 @@ function getEffectRows(slug) {
   if (!slug) return [];
   let rows;
   if (_EFFECT_OVERRIDE && Object.prototype.hasOwnProperty.call(_EFFECT_OVERRIDE, slug)) rows = _EFFECT_OVERRIDE[slug] || [];
-  else rows = (typeof EFFECTS_DB !== 'undefined' && EFFECTS_DB[slug] && EFFECTS_DB[slug].rows) || [];
+  else rows = (typeof EFFECTS_DB !== 'undefined' && EFFECTS_DB[slug] && EFFECTS_DB[slug].rows) || PFAdventure.effects(slug);
   if (!rows.length) return rows;
   let ctx = null;
   return rows.filter(r => { if (!r.cond) return true; if (!ctx) ctx = _effectCondCtx(); return _evalEffectCondition(r.cond, ctx); });
@@ -823,6 +823,16 @@ function _runeNameEn(ne) {
   const m = ne.match(/^(.*?)(\s*\([^)]*\))\s*$/);
   return m ? (m[1] + ' Rune' + m[2]) : (ne + ' Rune');
 }
+const _runeFields = rune => ({
+  category: 'rune', attachTo: rune.attach, runeType: rune.runeType, runeValue: rune.value,
+  runeDamage: rune.damage || null, runePersistent: rune.persistent || null,
+  runeResist: rune.resistance || null, runeNote: rune.note || '',
+});
+// 효과표에 룬 행이 없어도 새기는 물건이면 속성 룬이다(다른 책을 열었을 때)
+function _etchedRune(slug) {
+  const u = PF2eData.ref('equipment', slug)?.system?.usage?.value || '';
+  return u.startsWith('etched-onto') ? { attach: /shield/.test(u) ? 'shield' : /armor/.test(u) ? 'armor' : 'weapon', runeType: 'property' } : null;
+}
 function getRuneCatalog() {
   if (_runeCatalogCache) return _runeCatalogCache;
   // 준비 판정: PF2eEquip엔 ready()가 없음(legacy 제거 시 삭제됨) — 장비 데이터 로드 여부는
@@ -834,13 +844,9 @@ function getRuneCatalog() {
   const out = [];
   for (const it of src) {
     const slug = it.id || it.slug; if (!slug) continue;
-    const rune = getEffectRows(slug).find(r => r && r.type === 'rune');
+    const rune = getEffectRows(slug).find(r => r && r.type === 'rune') || _etchedRune(slug);
     if (!rune) continue;
-    const base = {
-      category: 'rune', attachTo: rune.attach, runeType: rune.runeType, runeValue: rune.value,
-      runeDamage: rune.damage || null, runePersistent: rune.persistent || null,
-      runeResist: rune.resistance || null, runeNote: rune.note || '',
-    };
+    const base = _runeFields(rune);
     // 에너지 선택형 저항 룬 = 효과행 energyChoice 데이터 필드로 속성별 개별 슬러그 파생
     // (예: energy-resistant → energy-resistant-fire/cold/acid/electricity). 하드코딩 아님.
     if (Array.isArray(rune.energyChoice) && rune.energyChoice.length && rune.resistance) {
@@ -1383,12 +1389,20 @@ function enrichRawDesc(desc) {
   try { if (typeof PF2eData !== 'undefined' && PF2eData.enrichDesc) return PF2eData.enrichDesc(desc); } catch (e) {}
   return desc;
 }
-function infoCardHtml(item, type, showHeading) {
+// 방패 설명에서 위에 이미 적은 경도, HP, 파손 한계의 한 줄짜리 표를 뺀다. 다른 등급이나 속성이 든 표는 둔다
+function dropShieldTable(html) {
+  if (!/<table/.test(html || '')) return html;
+  const box = document.createElement('template'); box.innerHTML = html;
+  for (const t of box.content.querySelectorAll('table')) if (t.rows.length === 2 && !t.caption && /^(Hardness|경도)\|HP\|(?:BT|파손 한계)$/i.test([...t.rows[0].cells].map(c => c.textContent.trim()).join('|'))) t.remove();
+  return box.innerHTML;
+}
+function infoCardHtml(item, type, showHeading, ref) {
   if (!item) return '<span style="color:var(--text2);font-size:12px;">상세 정보가 없습니다.</span>';
   const _tt = (t) => (typeof traitTag === 'function') ? traitTag(t) : `<span class="tag">${t}</span>`;
   const nameKoD = item.name || item.name_ko || '';
   const nameEnD = item.en || item.name_en || '';
   let desc = enrichRawDesc(item.desc || item.summary || '');
+  if (item.hardness !== undefined) desc = dropShieldTable(desc);
   let tags = '';
   let metaBlock = '';
 
@@ -1403,18 +1417,19 @@ function infoCardHtml(item, type, showHeading) {
     desc = _stripSpellMetaFromDesc(desc);
   } else {
     // 장비(무기/갑옷/방패/장비/룬): 특성 + 수치 메타
+    if (item.level > 0) tags = `<span class="tag-meta">${item.level}레벨</span>`;
     const tr = item.traits || [];
     if (tr.length) metaBlock += `<div style="margin-bottom:6px;">${tr.map(_tt).join('')}</div>`;
     let ml = '';
     const addm = (l, v) => { if (v !== undefined && v !== null && v !== '' && v !== '—') ml += `<div><strong>${l}:</strong> ${v}</div>`; };
     if (item.damage !== undefined || item.group !== undefined) {            // 무기
-      addm('피해', item.damage); addm('무기군', item.group); addm('분류', item.category);
+      addm('피해', PF2eEquip.damageText(item.damage)); addm('무기군', item.group); addm('분류', item.category);
       addm('손', item.hands); addm('사거리', item.range ? item.range + ' ft.' : ''); addm('재장전', item.reload);
     } else if (item.dex_cap !== undefined || item.check_penalty !== undefined) {  // 갑옷
       addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('민첩 상한', item.dex_cap !== undefined ? '+' + item.dex_cap : '');
-      addm('판정 페널티', item.check_penalty); addm('이동 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
+      addm('판정 페널티', item.check_penalty); addm('이동 속도 페널티', item.speed_penalty); addm('근력', item.strength); addm('분류', item.category);
     } else if (item.hardness !== undefined || item.bt !== undefined) {       // 방패
-      addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('견고도', item.hardness); addm('HP', item.hp); addm('파손 한계', item.bt);
+      addm('AC 보너스', item.ac_bonus !== undefined ? '+' + item.ac_bonus : ''); addm('경도', item.hardness); addm('HP', item.hp); addm('파손 한계', item.bt);
     }
     addm('가격', item.price); addm('부피', item.bulk);
     if (ml) metaBlock += `<div style="font-size:12px;line-height:1.6;padding:6px 0;margin-bottom:6px;border-bottom:1px solid var(--border);color:var(--text2);">${ml}</div>`;
@@ -1428,12 +1443,13 @@ function infoCardHtml(item, type, showHeading) {
   } else if (nameEnD) {
     heading = `<div style="font-size:11px;color:var(--text2);margin-bottom:6px;">${nameEnD}</div>`;
   }
-  return `${heading}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>`;
+  return `${heading}${ref ? GearUses.bar(ref) : ''}${tags ? `<div style="margin-bottom:10px;">${tags}</div>` : ''}${metaBlock}<div style="font-size:13px;line-height:1.7;">${body}${spellNotes}</div>${PFAdventure.callout(ref)}`;
 }
 
-function showInfo(type, name) {
+// ref: 가진 물건이면 그 자리(gear-uses.js). 충전과 횟수 단추가 설명 위에 붙는다
+function showInfo(type, name, ref) {
   if (!name) return;
-  const item = _infoResolveItem(type, name);
+  const item = (ref && GearUses.entry(GearUses.at(ref))) || _infoResolveItem(type, name);
 
   const titleMap = {spell:'주문 정보', feat:'재주 정보', heritage:'유산 정보', weapon:'무기 정보', armor:'갑옷 정보', shield:'방패 정보', gear:'장비 정보'};
   document.getElementById('modal-overlay').classList.remove('hidden');
@@ -1449,11 +1465,11 @@ function showInfo(type, name) {
   // Mobile: detail을 list 영역에 직접 표시
   if (window.innerWidth <= 900) {
     const listItems = document.getElementById('modal-options');
-    if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true)}</div>`;
+    if (listItems) listItems.innerHTML = `<div style="padding:16px;">${infoCardHtml(item, type, true, ref)}</div>`;
   } else {
     const listEl = document.querySelector('#modal-overlay .modal-list');
     if (listEl) listEl.style.display = 'none';
-    showItemDetail(item);
+    showItemDetail(item, ref);
   }
 }
 

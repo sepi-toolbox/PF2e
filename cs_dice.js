@@ -54,11 +54,11 @@ const DiceRoller = (() => {
     poolCopy.forEach(d => { for (let i = 0; i < d.count; i++) results.push({ sides: d.sides, value: roll(d.sides) }); });
     return results;
   }
-  function _buildEntry(label, mod, results) {
+  function _buildEntry(label, mod, results, detail) {
     let total = 0; results.forEach(r => total += r.value); total += mod;
     const entry = {
       label: label || poolLabel(),
-      dice: results, modifier: mod, total, time: new Date(),
+      dice: results, modifier: mod, total, detail: detail || '', time: new Date(),
       isNat20: results.length === 1 && results[0].sides === 20 && results[0].value === 20,
       isNat1: results.length === 1 && results[0].sides === 20 && results[0].value === 1,
     };
@@ -121,16 +121,34 @@ const DiceRoller = (() => {
     _throw([{ sides: 20, count: 2 }], res => _buildAdvEntry(isDis, res[0].value, res[1].value));
   }
 
-  // "2d8+4 참격" 같은 문자열 파싱 → 굴림
+  // 피해식 → 항목들. "2d8+4 참격 + 1d6 화염 +1 냉기 + 1d6 지속 출혈" → 종류마다 주사위와 수정치를 모은다.
+  // 종류를 적지 않은 항은 바로 뒤 항의 종류를 따른다("2d8+4 참격"의 2d8). 지속 피해는 맞은 자리에서 받지 않으므로 따로 둔다.
+  function parseDamage(str) {
+    const terms = [], re = /([+-]?)\s*(?:(\d*)d(\d+)|(\d+))\s*([가-힣A-Za-z]+(?: [가-힣A-Za-z]+)*)?/g; let m;
+    while ((m = re.exec(String(str || '')))) terms.push({ neg: m[1] === '-', count: m[3] ? parseInt(m[2] || 1) : 0, sides: parseInt(m[3]) || 0, flat: m[4] ? parseInt(m[4]) : 0, type: m[5] || '' });
+    for (let i = terms.length - 2; i >= 0; i--) if (!terms[i].type) terms[i].type = terms[i + 1].type;
+    const parts = [];
+    terms.forEach(t => {
+      let p = parts.find(x => x.type === t.type);
+      if (!p) parts.push(p = { type: t.type, dice: [], flat: 0, later: /^(지속|persistent)/.test(t.type) });
+      if (t.count) p.dice.push({ sides: t.sides, count: t.count }); else p.flat += t.neg ? -t.flat : t.flat;
+    });
+    return parts.filter(p => p.dice.length || p.flat);
+  }
+  const partText = p => (p.dice.map(d => d.count + 'd' + d.sides).join('+') + (p.flat ? (p.dice.length ? fmtMod(p.flat) : p.flat) : '')) + ' ' + p.type;
+
+  // 피해 굴림 — 식에 적힌 피해를 모두 굴려 더하고, 종류가 여럿이면 종류별 값도 보여 준다(저항과 약점은 종류마다 따로 셈한다)
   function rollDamage(dmgStr, label, extraMod) {
-    const match = dmgStr.match(/(\d+)d(\d+)/);
-    if (!match) return;
-    const count = parseInt(match[1]) || 1;
-    const sides = parseInt(match[2]) || 6;
-    const modMatch = dmgStr.match(/d\d+\s*([+-]\s*\d+)/);
-    const mod = (modMatch ? parseInt(modMatch[1].replace(/\s/g, '')) : 0) + (extraMod || 0);
-    pool = [{sides, count}];
-    return rollPool(label || dmgStr, mod);
+    const parts = parseDamage(dmgStr); if (!parts.length) return;
+    const now = parts.filter(p => !p.later), later = parts.filter(p => p.later);
+    if (now.length) now[0].flat += extraMod || 0;
+    const dice = now.flatMap(p => p.dice), mod = now.reduce((n, p) => n + p.flat, 0);
+    const build = res => {
+      const left = res.slice(), by = now.map(p => { let n = p.flat; p.dice.forEach(d => { for (let i = 0; i < d.count; i++) n += left.splice(left.findIndex(r => r.sides === d.sides), 1)[0].value; }); return p.type + ' ' + n; });
+      return _buildEntry(label || dmgStr, mod, res, [now.length > 1 ? by.join(', ') : '', later.length ? '턴 끝에 ' + later.map(partText).join(', ') : ''].filter(Boolean).join('. '));
+    };
+    if (!dice.length) { _emitEntry(build([]), false); return; }
+    _throw(dice, build);
   }
 
   // 전체 피해식 굴림 — 여러 주사위 그룹 + 상수 합산 ("2d8+6+2d6", "1d8+4", "3d6" 등)
@@ -259,7 +277,7 @@ const DiceRoller = (() => {
         <span class="dice-toast-label">${labelText(entry.label)}</span>
         <span class="dice-toast-total">${entry.total}</span>
       </div>
-      <div class="dice-toast-detail">${diceStr}${modStr}</div>
+      <div class="dice-toast-detail">${diceStr}${modStr}</div>${entry.detail ? `<div class="dice-toast-types">${labelText(entry.detail)}</div>` : ''}
     `;
 
     container.prepend(toast);
@@ -393,7 +411,7 @@ const DiceRoller = (() => {
       const whoStr = e.who ? `<span class="dice-log-who">${e.who}</span> ` : '';
       html += `<div class="dice-log-entry ${cls}${e._remote ? ' remote' : ''}">
         <div class="dice-log-top"><span class="dice-log-label">${whoStr}${labelText(e.label)}</span><span class="dice-log-total">${e.total}</span></div>
-        <div class="dice-log-bottom"><span class="dice-log-detail">[${diceStr}]${modStr}</span><span class="dice-log-time">${timeStr}</span></div>
+        <div class="dice-log-bottom"><span class="dice-log-detail">[${diceStr}]${modStr}${e.detail ? '<br>' + labelText(e.detail) : ''}</span><span class="dice-log-time">${timeStr}</span></div>
       </div>`;
     });
     html += '</div>';
@@ -438,7 +456,7 @@ const DiceRoller = (() => {
         const label = statEl.querySelector('.stat-label')?.textContent || '';
         const card = statEl.closest('.weapon-card');
         const nameEl = card?.querySelector('.weapon-card-name');
-        const wpName = nameEl?.textContent?.replace(/[\s파손된]/g,'').trim().split('[')[0].trim() || '무기';
+        const wpName = nameEl?.textContent?.replace('파손된 ', '').replace(/\s+/g, ' ').split('[')[0].trim() || '무기';
 
         if (label.includes('명중')) {
           e.stopPropagation();
@@ -590,7 +608,7 @@ const DiceRoller = (() => {
         <span class="dice-toast-label">${labelText(data.label || '')}</span>
         <span class="dice-toast-total">${data.total}</span>
       </div>
-      <div class="dice-toast-detail">${diceStr}${modStr}</div>
+      <div class="dice-toast-detail">${diceStr}${modStr}</div>${data.detail ? `<div class="dice-toast-types">${labelText(data.detail)}</div>` : ''}
     `;
 
     container.prepend(toast);
@@ -605,7 +623,7 @@ const DiceRoller = (() => {
     // 굴림 기록에도 남김 (누가 + 무엇을 위해) — 같은 세션 플레이어 전원 공유
     rollLog.unshift({
       label: data.label || '', dice: data.dice || [], modifier: data.modifier || 0,
-      total: data.total, time: new Date(),
+      total: data.total, detail: data.detail || '', time: new Date(),
       isNat20: !!data.isNat20, isNat1: !!data.isNat1,
       who: data.characterName || '???', _remote: true,
     });
@@ -621,7 +639,7 @@ const DiceRoller = (() => {
   // ── Public API ──
   return {
     addToPool, removeFromPool, clearPool,
-    rollPool, rollQuick, rollCheck, rollDamage, rollFormula, rollAdvDis,
+    rollPool, rollQuick, rollCheck, rollDamage, parseDamage, rollFormula, rollAdvDis,
     toggleTray, toggleLog, clearLog,
     onRoll, showRemoteToast, statRoll,
   };

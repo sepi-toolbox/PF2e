@@ -4170,7 +4170,7 @@
    },
    "steel-shield": {
     "name": "강철 방패",
-    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 임계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
+    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 한계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
     "src": "equip"
    },
    "hand-crossbow": {
@@ -10359,7 +10359,7 @@
    },
    "steel-shield": {
     "name": "강철 방패",
-    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 임계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
+    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 한계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
     "src": "equip"
    },
    "longsword": {
@@ -12210,7 +12210,7 @@
    },
    "steel-shield": {
     "name": "강철 방패",
-    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 임계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
+    "description": "<p>나무 방패처럼 모양과 크기가 다양합니다. 나무 방패보다 비싸지만 훨씬 튼튼합니다.</p>\n<table class=\"pf2e\">\n<thead>\n<tr>\n<th>경도</th>\n<th>HP</th>\n<th>파손 한계</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5</td>\n<td>20</td>\n<td>10</td>\n</tr>\n</tbody>\n</table>",
     "src": "equip"
    }
   },
@@ -14105,7 +14105,7 @@
    },
    "sturdy-shield-lesser": {
     "name": "견고한 방패 (하급)",
-    "description": "<p>방패 아콘이 죽임을 당하면 그 방패를 가져갈 수 있지만, 24시간 뒤 흔적도 없이 사라집니다.</p>\n<p>뛰어난 설계와 솜씨로 만든 강철 방패로, 마법이 없는 방패보다 경도가 높아 파손되거나 파괴되기 어렵습니다.</p>\n<p>이 방패는 경도 10, HP 80, 파손 한계치 40입니다.</p>",
+    "description": "<p>방패 아콘이 죽임을 당하면 그 방패를 가져갈 수 있지만, 24시간 뒤 흔적도 없이 사라집니다.</p>\n<p>뛰어난 설계와 솜씨로 만든 강철 방패로, 마법이 없는 방패보다 경도가 높아 파손되거나 파괴되기 어렵습니다.</p>\n<p>이 방패는 경도 10, HP 80, 파손 한계 40입니다.</p>",
     "src": "equip"
    },
    "effect-raise-a-shield": {

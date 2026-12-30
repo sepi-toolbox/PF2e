@@ -27,17 +27,16 @@
   #equip-inv-content-main {min-height:50px}
   #panel-equip .gear-heading,#container-list .spell-rank-header {display:block;font-size:15px;font-weight:600;letter-spacing:0;color:var(--accent);padding:2px 0 6px;margin:0}
   #equip-list .equip-cat-section {display:contents}
-  :is(#equip-list,#formula-list) .equip-card {padding:5px 3px;margin:0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0;gap:7px;box-shadow:none}
-  :is(#equip-list,#formula-list) .equip-card:hover,:is(#equip-list,#formula-list) .equip-open {background:var(--accent-bg)}
-  :is(#equip-list,#formula-list) .equip-card-main {display:flex;align-items:center;gap:5px}
-  :is(#equip-list,#formula-list) .equip-card-name {font-weight:500;white-space:normal;overflow-wrap:anywhere}
-  :is(#equip-list,#formula-list) .equip-card-sub {margin:0 0 0 auto;flex:none}
-  :is(#equip-list,#formula-list) .equip-tag.hold {display:none}
-  :is(#equip-list,#formula-list) .equip-tag {border:0;background:none;font-size:12px}
-  :is(#equip-list,#formula-list) .equip-card-fig,:is(#equip-list,#formula-list) .equip-card-fig img {width:26px;height:26px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card {padding:5px 3px;margin:0;border:0;border-top:1px solid var(--border);background:transparent;border-radius:0;gap:7px;box-shadow:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-card:hover,:is(#equip-list,#formula-list,#container-list) .equip-open {background:var(--accent-bg)}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-main {display:flex;align-items:center;gap:5px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-name {font-weight:500;white-space:normal;overflow-wrap:anywhere}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-sub {margin:0 0 0 auto;flex:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-tag.hold {display:none}
+  :is(#equip-list,#formula-list,#container-list) .equip-tag {border:0;background:none;font-size:12px}
+  :is(#equip-list,#formula-list,#container-list) .equip-card-fig,:is(#equip-list,#formula-list,#container-list) .equip-card-fig img {width:26px;height:26px}
   #panel-equip .qty-btn,#panel-equip .chip-sel {min-height:24px;border-radius:4px}
   #panel-equip .equip-qty {display:flex;align-items:center;gap:5px}
-  #container-list .spell-slot-row {padding:6px}
   #active-conditions-list {display:flex;gap:5px;flex-wrap:wrap}
   #active-conditions-list>div {border:1px solid var(--border2);border-radius:5px}
   #active-conditions-list>div>span:first-child {gap:4px}
@@ -67,7 +66,10 @@
   #modal-overlay.pc-gear-picker :is(.equip-tab,.equip-subtab) {font-family:inherit;background:transparent;border:0;border-radius:0;padding:6px 8px;cursor:pointer;color:var(--text2);font-size:15px}
   #modal-overlay.pc-gear-picker .equip-subtab {font-size:13px}
   #modal-overlay.pc-gear-picker :is(.equip-tab,.equip-subtab):is(.active,:hover) {color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
-  #modal-overlay.pc-gear-picker .gear-level {margin-left:auto;background:var(--bg4);border-radius:3px;color:var(--accent);min-width:24px;text-align:center;font-size:12px;padding:1px 4px}
+  #modal-overlay.pc-gear-picker .modal-list {width:36%;min-width:330px}
+  #modal-overlay.pc-gear-picker .gear-price {margin-left:auto;white-space:nowrap;color:var(--text2);font-size:12px}
+  #modal-overlay.pc-gear-picker .modal-detail-title .gear-level {margin-left:auto;font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+  #modal-overlay.pc-gear-picker .gear-level {flex:none;white-space:nowrap;background:var(--bg4);border-radius:3px;color:var(--accent);min-width:24px;text-align:center;font-size:12px;padding:1px 4px}
   #modal-overlay.pc-gear-picker .modal-detail-title {display:flex;font-size:16px;align-items:center}
   #modal-overlay.pc-gear-picker .equip-give-buy {margin:0 0 20px;border:0;padding:0;align-items:center}
   #modal-overlay.pc-gear-picker .equip-give-buy label {order:2;margin:0!important}
@@ -94,3 +96,5 @@
 
 #modal-overlay.pc-gear-picker .gear-search-reset {display:block;margin:10px auto;padding:9px 14px;font-size:14px}
 #modal-overlay.pc-gear-picker .gear-destination {color:var(--accent);font-size:13px;margin:8px 0;line-height:1.5}
+
+#modal-overlay.pc-gear-picker .gear-price .coin-ic {margin-left:3px}

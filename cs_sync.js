@@ -298,6 +298,7 @@
     relistenMs: 3000
   };
 
+  var STALE = '(다시 맞춰야 함)';
   function withTimeout(p, ms, what) {
     return new Promise(function (res, rej) {
       var done = false;
@@ -450,17 +451,19 @@
       var json = typeof cd.data === 'string' && cd.data ? cd.data : null;
       if (!json) return;
       var legacy = typeof cd.rev !== 'number', r = legacy ? 0 : cd.rev;
-      if (json === S.cloudJson) { if (!legacy && r > S.rev) S.rev = r; if (S.pending && !S.pending.legacy && S.pending.rev < r) S.pending = null; return; }
+      var landed = landedOf(cd), mine = !!limboBase(S.limbo, S.confirmed, landed);   // 성패를 몰랐던 내 시도가 이 판에 들어 있다
+      if (json === S.cloudJson && !mine) { if (!legacy && r > S.rev) S.rev = r; if (S.pending && !S.pending.legacy && S.pending.rev < r) S.pending = null; return; }
       if (!legacy && r < S.rev) return;                         // 이미 지나간 판
-      if (S.pending && S.pending.json === json) return;
+      if (!legacy && S.pending && !S.pending.legacy && r < S.pending.rev) return;   // 더 새 판이 기다리고 있다(대조가 늦게 읽어 온 판)
+      if (S.pending && S.pending.json === json) { S.pending.landed = Math.max(S.pending.landed || 0, landed); S.pending.rev = Math.max(S.pending.rev, r); return; }
       if (verified && S.listenerOk) { stats.heals++; notice('healed', {}); }   // 실시간 수신이 놓친 변경을 대조에서 찾았다
-      S.pending = { json: json, rev: r, legacy: legacy, landed: landedOf(cd) };
+      S.pending = { json: json, rev: r, legacy: legacy, landed: landed };
       pump();
     }
 
     function pump() {
       if (!S || S.phase !== 'ready' || !S.pending || S.saving || S.applying || S.hold) return;
-      if (S.pending.json === S.cloudJson) { S.pending = null; refresh(); return; }
+      if (S.pending.json === S.cloudJson && !limboBase(S.limbo, S.confirmed, S.pending.landed || 0)) { S.pending = null; refresh(); return; }
       if (!host.canApply || host.canApply()) { applyPending(); return; }
       refresh();
       if (!S.pumpTimer) {
@@ -474,7 +477,7 @@
       if (p.json) { try { obj = JSON.parse(p.json); } catch (e) { console.error('[CharSync] 받은 저장본이 깨져 있어 적용하지 않음', e); S.pending = null; return; } }
       S.pending = null; S.applying = true;
       // 받은 판에 내 지난 시도가 이미 들어 있으면 그 뒤에 고친 것만 다시 올린다(같은 변경을 두 번 얹지 않게)
-      var local = snap(), from = limboBase(S.limbo, S.confirmed, p.landed || 0) || S.base;
+      var local = snap(), up = limboBase(S.limbo, S.confirmed, p.landed || 0), from = up || S.base;
       var d = p.json ? D(from, local) : undefined;   // 다른 곳에서 초기화했으면 내 미저장 변경도 버린다
       status('applying');
       S.applyPromise = Promise.resolve().then(function () { return load(obj, { first: false }); }).then(function (L) {
@@ -483,7 +486,8 @@
         if (p.landed > S.confirmed) { S.confirmed = p.landed; S.limbo = S.limbo.filter(function (x) { return x.seq > p.landed; }); }
         // 성패를 모르는 시도들을 새 기준 위로 옮겨 둔다: "새 기준 + 그 시도 때 내가 바꾼 것".
         // (옮기지 않으면 방금 받은 상대 변경까지 내 변경으로 잘못 세어 두 번 얹게 된다)
-        S.limbo.forEach(function (x) { x.local = patch(clone(S.base), x.d, x.local, { conflicts: 0 }); x.d = D(S.base, x.local); });
+        // 앞선 시도가 올라가 있었으면 그 몫은 새 기준에 이미 들어 있다 → 그 뒤에 바꾼 것만 남긴다.
+        S.limbo.forEach(function (x) { if (up) x.d = D(up, x.local); x.local = patch(clone(S.base), x.d, x.local, { conflicts: 0 }); x.d = D(S.base, x.local); });
         stats.applies++;
         if (L.moved) S.wantSave = true;
         if (!d) return;
@@ -575,7 +579,7 @@
             var oR = host.richness(cj), nR = host.richness(out);
             if (oR >= 8 && nR < Math.ceil(oR * 0.5)) return { skipped: 'destructive', oldR: oR, newR: nR };
           }
-          if (out === cj) return { final: cj, rev: r, wrote: false, merged: merged, conflicts: conflicts, paths: paths };
+          if (out === cj) return { final: cj, rev: r, wrote: false, landed: landed, merged: merged, conflicts: conflicts, paths: paths };
           acks[CLIENT] = [seq, r + 1];
           for (var ak in acks) if (has(acks, ak) && r + 1 - acks[ak][1] > 200) delete acks[ak];   // 오래전에 쓰고 떠난 화면의 기록은 지운다
           var payload = { data: out, name: host.name ? host.name(outObj) : '', rev: r + 1, writer: CLIENT, acks: JSON.stringify(acks), updatedAt: host.serverTimestamp() };
@@ -597,14 +601,21 @@
         }
         S.retry = 0; S.saveStart = 0; S.lastError = null; S.escaped = false; disarm();
         S.rev = res.rev; S.base = local; unmark(marks);
-        S.confirmed = seq; S.limbo = [];                              // 이보다 앞선 시도는 이제 올라갈 수 없다
+        if (res.wrote) { S.confirmed = seq; S.limbo = []; }           // 이보다 앞선 시도는 이제 올라갈 수 없다
+        else {                                                        // 쓰지 않았으면 앞선 시도가 아직 올라갈 수 있다
+          S.confirmed = Math.max(S.confirmed, res.landed);
+          S.limbo = S.limbo.filter(function (x) { return x.seq > S.confirmed; });
+          S.limbo.forEach(function (x) { x.d = D(S.base, x.local); });
+        }
         if (res.wrote) stats.writes++;
         if (res.merged) stats.merges++;
         if (!res.merged || res.final === localJson) {
           S.cloudJson = res.final;                                   // 화면이 서버본을 온전히 담고 있다
           if (S.pending && (S.pending.json === res.final || (!S.pending.legacy && S.pending.rev <= res.rev))) S.pending = null;
         } else {
-          S.pending = { json: res.final, rev: res.rev, legacy: false, landed: seq };   // 상대 변경이 섞인 판 → 화면에 올려야 한다
+          S.cloudJson = STALE;                                       // 화면의 기준은 이제 어느 서버본과도 같지 않다. 값이 우연히 예전으로 돌아와도 새 판으로 받는다
+          if (!(S.pending && !S.pending.legacy && S.pending.rev > res.rev))   // 더 새 판이 이미 와 있으면 그것을 올린다
+            S.pending = { json: res.final, rev: res.rev, legacy: false, landed: res.wrote ? seq : res.landed };   // 상대 변경이 섞인 판 → 화면에 올려야 한다
         }
         lost(res);
         if (host.onSaved) { try { host.onSaved(res.merged ? null : local); } catch (e) {} }

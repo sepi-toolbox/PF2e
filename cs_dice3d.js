@@ -96,7 +96,11 @@ async function roll(notation) {
       group.dice = dice;
       group.timer = setTimeout(() => drop(group), LIFE);
     }
-    return dice.map(d => ({ sides: Number(d.sides), value: d.value }));
+    return dice.map(d => {
+      const sides = Number(d.sides), ok = Number.isInteger(d.value) && d.value >= 1 && d.value <= sides;
+      if (!ok) console.warn('[PFDice] 읽지 못한 눈:', sides, d.value);   // 윗면을 못 읽은 주사위는 새로 뽑는다
+      return { sides, value: ok ? d.value : Math.floor(Math.random() * sides) + 1 };
+    });
   } catch (e) {
     groups = groups.filter(g => g !== group);
     if (box === engine) restart(e.message);

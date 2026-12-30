@@ -68,6 +68,16 @@
     return enOf(e && e.name) || '';
   }
 
+  // 속성 룬의 Foundry 열쇠: flaming-greater → greaterFlaming. Foundry 는 리마스터 전 이름으로 부르는 것이 있고, 아예 없는 것은 null
+  const OLD_RUNE = { vitalizing: 'disrupting', animated: 'dancing', quickstrike: 'speed', 'spell-reservoir': 'spell-storing', 'called-lastwall': 'called' };
+  const NOT_RUNE = /^(avernus-.*|energy-absorbing(-greater)?|adamantine-echo|caverns-heart|forgefathers-seal|energy-resistant(-greater)?)$/;
+  function runeKey(id) {
+    if (!id || NOT_RUNE.test(id)) return null;
+    let m = /^energy-resistant(?:-(greater))?-(\w+)$/.exec(id), q = m ? m[2] + '-resistant' : id, g = m ? m[1] : '';
+    if (!m && !OLD_RUNE[id] && (m = /^(.+)-(lesser|moderate|greater|major|true)$/.exec(id))) { q = m[1]; g = m[2]; }
+    return ((g ? g + '-' : '') + (OLD_RUNE[q] || q)).replace(/-(\w)/g, (_, c) => c.toUpperCase());
+  }
+
   // ═══ 1. 지금 앱 상태 → 중립 자료 ═══
   function snapshot() {
     const st = (typeof state !== 'undefined' && state) ? state : {};   // cs_data.js의 전역 state
@@ -155,10 +165,35 @@
     }
 
     // 장비
-    const weapons = [], armor = [], gear = [];
-    // 박아 넣은 속성 룬의 영문명. 가져오는 쪽은 "Flaming", "Flaming (Greater)" 꼴을 읽는다(룬 목록의 이름에서 "Rune"을 뗀다)
-    const propRunes = (idx) => (idx == null || idx < 0) ? [] : (st.equip || []).filter(e => e && e._isRune && e._attachedTo === idx && e._runeData && e._runeData.runeType === 'property')
-      .map(e => String(itemEn(e) || '').replace(/\s*\bRune\b/i, '').replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const weapons = [], armor = [], gear = [], REIN = ['minor', 'lesser', 'moderate', 'greater', 'major', 'supreme'];
+    const docAt = (id) => { try { return (id && (PF2eData.ref('equipment', id) || PF2eData.closed('equipment', id))) || null; } catch (e) { return null; } };
+    // 새긴 룬: 위력·강타·탄력·방패 강화는 숫자로, 속성 룬은 Foundry 의 열쇠를 띄어 쓴 영문("Greater Fire Resistant")으로 적는다.
+    // Foundry 룬 목록에 없는 것은 물건으로 따로 내보낸다. e 가 가방 안이면 idx = -1 이고 룬은 e._runes 에 있다
+    const runesOf = (e, idx) => {
+      const list = idx >= 0 ? _getAttachedRunes(idx).concat(_numberRunes(idx).map(_runeEntry)) : ((e && e._runes) || []);
+      const o = { pot: 0, str: 0, res: 0, rein: 0, prop: [], add: [] };
+      list.forEach(r => {
+        const d = r._runeData || {}, id = (r._data && r._data.id) || '';
+        if (d.runeType === 'potency') o.pot = int(d.runeValue); else if (d.runeType === 'striking') o.str = int(d.runeValue); else if (d.runeType === 'resilient') o.res = int(d.runeValue);
+        else if (/^reinforcing/.test(id)) o.rein = REIN.indexOf(id.split('-').pop()) + 1;
+        else if (d.runeType === 'boss' || d.runeType === 'spikes') o.add.push(d.runeType === 'boss' ? 'Shield Boss' : 'Shield Spikes');
+        else { const k = runeKey(id); if (k) o.prop.push(k.replace(/[A-Z]/g, ' $&').replace(/^./, c => c.toUpperCase())); else gear.push(Object.assign({ name: runeEn(r), qty: 1 }, more(r))), warn.push('Foundry 룬 목록에 없어 물건으로 따로 넣은 룬: ' + r.name); }
+      });
+      // 완성품이 처음부터 지닌 위력, 강타, 탄력 룬도 적는다. 임포터가 이 숫자로 덮어쓰므로 0으로 나가면 룬이 사라진다. 속성 룬은 물건에 그대로 있어 적지 않는다
+      const own = (docAt(e && e._data && e._data.id) || {}).system, R = (own && own.runes) || {};
+      o.pot = Math.max(o.pot, int(R.potency)); o.str = Math.max(o.str, int(R.striking)); o.res = Math.max(o.res, int(R.resilient));
+      return o;
+    };
+    const runeEn = (r) => { const id = (r._data && r._data.id) || '', d = docAt(id) || docAt(id.replace(/-(acid|cold|electricity|fire)$/, '')); return (d && (d.name_en || d.name)) || itemEn(r); };
+    // Pathbuilder 형식에 없는 것: 담긴 주문, 쓴 횟수, 모험 아이템의 한국어 이름(월드의 아이템을 찾는 데 쓴다)
+    const more = (e) => {
+      const o = {}, d = docAt(e && e._data && e._data.id), sp = (e && e._spells || []).map(x => ({ slug: x.id, name: spellEn(x) || x.name, rank: int(x.rank) }));
+      if (sp.length) o.spells = sp;
+      if (PFAdventure.is(d)) o.ko = PFAdventure.exportName(d);
+      const t = (typeof GearUses !== 'undefined' && e && !e._isRune) ? GearUses.tracks(e).filter(x => !x.over && x.key !== 'c' && !x.up) : [];
+      if (t.length === 1 && t[0].left < t[0].max) o.used = t[0].max - t[0].left;
+      return o;
+    };
     const STR = ['', 'striking', 'greaterStriking', 'majorStriking'], RES = ['', 'resilient', 'greaterResilient', 'majorResilient'];
     (st.weapons || []).forEach(w => {
       if (!w || w._isShield) return;
@@ -166,31 +201,28 @@
       const name = d.name_en || itemEn(w);
       if (!name) { warn.push('영문명을 찾지 못한 무기: ' + w.name); return; }
       const dmg = String(d.damage || w.dmg || '').match(/(\d*)d(\d+)\s*([A-Za-z])?/);
-      weapons.push({ name, qty: 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '',
-        pot: int(w._potency), str: STR[int(w._striking)] || '', runes: propRunes(w._fromEquip) });
+      const i = w._fromEquip == null ? -1 : w._fromEquip, e = (st.equip || [])[i], r = runesOf(e, i);
+      weapons.push(Object.assign({ name, qty: (e && int(e.qty)) || 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '',
+        pot: r.pot || int(w._potency), str: STR[r.str || int(w._striking)] || '', runes: r.prop }, more(e)));
     });
     const containers = [];
-    let stowedArms = false;
     const putEquip = (e, cont) => {
       if (!e || !e.name) return;
-      if (e._isRune) { if (e._attachedTo == null || cont) { const n = itemEn(e); if (n) gear.push({ name: n, qty: int(e.qty) || 1, container: cont }); } return; }
+      if (e._isRune) { if (e._attachedTo == null || cont) { const n = runeEn(e); if (n) gear.push(Object.assign({ name: n, qty: int(e.qty) || 1, container: cont }, more(e))); } return; }
       const name = itemEn(e);
       if (!name) { warn.push('영문명을 찾지 못한 장비(직접 만든 장비는 내보내지 않습니다): ' + e.name); return; }
       const d = e._data || e._dbData || {};
+      const arms = ['weapon', 'armor', 'shield'].includes(e._type), r = arms ? runesOf(e, cont ? -1 : (st.equip || []).indexOf(e)) : null, x = Object.assign(cont ? { container: cont } : {}, more(e)), qty = int(e.qty) || 1;
       if (e._type === 'weapon') {                             // 가방 안의 무기. 꺼내 둔 무기는 위의 무기 탭 카드에서 처리
         const dmg = String(d.damage || e.dmg || '').match(/(\d*)d(\d+)\s*([A-Za-z])?/);
-        weapons.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '', pot: 0, str: '', runes: [] });
-        stowedArms = true;
+        weapons.push(Object.assign({ name, qty, prof: d.catSlug || 'simple', die: dmg ? 'd' + dmg[2] : '', damageType: dmg && dmg[3] ? dmg[3].toUpperCase() : '', pot: r.pot, str: STR[r.str] || '', runes: r.prop }, x));
       } else if (e._type === 'armor') {
-        const on = !cont && !!e._equipped;
-        armor.push({ name, qty: int(e.qty) || 1, prof: d.catSlug || 'light', worn: on && !st.armorStowed,
-          pot: on ? int(st.armorPotency) : 0, res: on ? (RES[int(st.armorResilient)] || '') : '', runes: on ? propRunes((st.equip || []).indexOf(e)) : [] });
-        if (cont) stowedArms = true;
+        armor.push(Object.assign({ name, qty, prof: d.catSlug || 'light', worn: !cont && !!e._equipped && !st.armorStowed, pot: r.pot, res: RES[r.res] || '', runes: r.prop }, x));
       } else if (e._type === 'shield') {
-        armor.push({ name, qty: int(e.qty) || 1, prof: 'shield', worn: !cont && !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: [] });
-        if (cont) stowedArms = true;
+        armor.push(Object.assign({ name, qty, prof: 'shield', worn: !cont && !!e._equipped && !st.shieldStowed, pot: 0, res: '', runes: r.rein ? ['Reinforcing Rune (' + cap(REIN[r.rein - 1]) + ')'] : [] }, x));
+        r.add.forEach(n => weapons.push(Object.assign({ name: n, qty: 1, prof: 'martial', die: 'd6', damageType: n === 'Shield Boss' ? 'B' : 'P', pot: 0, str: '', runes: [] }, cont ? { container: cont } : {})));
       } else {
-        gear.push({ name, qty: int(e.qty) || 1, invested: !cont && !!e._invested, container: cont });
+        gear.push(Object.assign({ name, qty, invested: !cont && !!e._invested, container: cont }, more(e)));
       }
     };
     (st.equip || []).forEach(e => { if (e && e._type === 'weapon') return; putEquip(e, null); });   // 무기는 무기 탭 카드에서 처리
@@ -201,7 +233,6 @@
       containers.push({ key, name: itemEn({ name: c.name }) || String(c.name || '').trim() || 'Backpack', ignoreBulk: !!c.ignoreBulk });
       (c.items || []).forEach(e => putEquip(e, key));
     });
-    if (stowedArms) warn.push('가방 안에 넣은 무기, 갑옷, 방패는 꺼낸 상태로 들어갑니다(들거나 입지는 않은 상태).');
     // 사역마: 이름과 고른 능력. 동물 동료는 가져오기 모듈만으로는 들어가지 않는다
     const familiars = [];
     (st.pets || []).forEach(p => {
@@ -307,6 +338,7 @@
     const f = featById(s); if (f && f.name_en) return f.name_en;
     return enOf(s) || s;
   }
+  const extra = (e) => { const o = {}; ['spells', 'used', 'ko'].forEach(k => { if (e[k] != null) o[k] = e[k]; }); return Object.keys(o).length ? o : null; };
   function toPathbuilder(s) {
     const lv = s.level;
     const size = SIZE[String(s.size || '').toLowerCase()] != null ? SIZE[String(s.size || '').toLowerCase()] : 2;
@@ -388,11 +420,11 @@
       feats, specials,
       lores: s.lores.map(l => [l.name, l.rank]),
       equipmentContainers: Object.fromEntries((s.containers || []).map(c => [c.key, { containerName: c.name, bagOfHolding: !!c.ignoreBulk, backpack: /backpack/i.test(c.name) }])),
-      equipment: s.gear.map(e => e.container ? [e.name, e.qty, e.container] : e.invested ? [e.name, e.qty, 'Invested'] : [e.name, e.qty]),
+      equipment: s.gear.map(e => { const row = e.container ? [e.name, e.qty, e.container] : e.invested ? [e.name, e.qty, 'Invested'] : [e.name, e.qty], x = extra(e); if (x) { if (row.length < 3) row.push(null); row.push(x); } return row; }),
       specificProficiencies: { trained: [], expert: [], master: [], legendary: [] },
-      weapons: s.weapons.map(w => ({ name: w.name, qty: w.qty, prof: w.prof, die: w.die, pot: w.pot, str: w.str, mat: null, display: w.name, runes: w.runes, damageType: w.damageType, extraDamage: [], increasedDice: false, isInventor: false })),
+      weapons: s.weapons.map(w => ({ name: w.name, qty: w.qty, prof: w.prof, die: w.die, pot: w.pot, str: w.str, mat: null, display: w.name, runes: w.runes, damageType: w.damageType, extraDamage: [], increasedDice: false, isInventor: false, ...extra(w), ...(w.container ? { container: w.container } : {}) })),
       money: s.money,
-      armor: s.armor.map(a => ({ name: a.name, qty: a.qty, prof: a.prof, pot: a.pot, res: a.res, mat: null, display: a.name, worn: a.worn, runes: a.runes })),
+      armor: s.armor.map(a => ({ name: a.name, qty: a.qty, prof: a.prof, pot: a.pot, res: a.res, mat: null, display: a.name, worn: a.worn, runes: a.runes, ...extra(a), ...(a.container ? { container: a.container } : {}) })),
       spellCasters: casters, focusPoints: s.casting.focusPoints, focus,
       formula: (s.formulas || []).length ? [{ type: 'other', known: s.formulas.slice() }] : [],
       pets: [], familiars: (s.familiars || []).map(f => ({ type: 'Familiar', name: f.name ? 'Familiar (' + f.name + ')' : 'Familiar', specific: null, abilities: f.abilities.slice() })),
@@ -423,5 +455,5 @@
     } catch (e) { alert('내보내기 실패: ' + e.message); }
   }
 
-  root.PFExport = { snapshot, toPathbuilder, build, download, _enOf: enOf };
+  root.PFExport = { runeKey, snapshot, toPathbuilder, build, download, _enOf: enOf };
 })(typeof window !== 'undefined' ? window : globalThis);

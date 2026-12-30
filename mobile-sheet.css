@@ -84,6 +84,7 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 .wp-pill .teml-scale:has(.on) .teml-c:not(.on),.wp-pill .teml-scale:not(:has(.on)) .teml-c {display:none}
 .wp-pill .teml-scale:not(:has(.on))::before {content:'U';border:1px solid var(--border2);border-radius:50%;width:25px;height:25px;display:grid;place-items:center}
 #panel-defense .weapon-top-btns {display:none}
+#spare-add {display:flex;gap:6px;margin-top:8px}
 #panel-defense .weapon-top {padding:0;background:transparent}
 :is(#armor-card,#shield-card) {display:flex;flex-direction:column}
 :is(#armor-card,#shield-card) .weapon-card-header {order:2;display:flex;gap:4px}

@@ -31,7 +31,7 @@
     const books = new Set(j.allowed_books || []);
     const rescue = {};
     for (const cat in (j.rescue || {})) rescue[cat] = new Set(j.rescue[cat] || []);
-    return { books, rescue, enabled: books.size > 0, extra: new Set() };
+    return { books, rescue, enabled: books.size > 0, extra: new Set(), adv: new Set() };
   }
   // 마스터가 GM 로비 「공개할 책」에서 더 연 책(코어 6권은 늘 열려 있다)
   // 레거시 = 리마스터 전 판본. 끄면(처음 값) 연 책에서도 리마스터 자료만, 켜면 모든 책의 자료를 전부 보여 준다(설정 → 플레이어 설정)
@@ -46,17 +46,17 @@
   let _allowedP = null;
   function loadAllowed() {      // 책 목록과 세계 설정은 한 번만 읽는다(여러 카테고리가 동시에 부른다)
     if (_allowed) return Promise.resolve(_allowed);
-    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=1.02`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=1.02`).catch(() => null),
+    if (!_allowedP) _allowedP = Promise.all([_fetchJSON(`${_dataRoot}/derived/allowed_content.json?v=1.05`), _fetchJSON(`${_dataRoot}/derived/world_dnd.json?v=1.05`).catch(() => null),
       (typeof window !== 'undefined' && typeof window.PF2eBooksFetcher === 'function') ? window.PF2eBooksFetcher().catch(() => null) : null]).then(([j, w, set]) => {
         set = Array.isArray(set) ? { open: set } : (set || {}); _setWorld(w, set.world === 'dnd');
-        return (_allowed = _setLegacy(_openBooks(_prepAllowed(j), set.open), set.legacy)); }).catch(e => { _allowedP = null; throw e; });
+        const a = _setLegacy(_openBooks(_prepAllowed(j), set.open), set.legacy); a.adv = new Set(set.adv || []); return (_allowed = a); }).catch(e => { _allowedP = null; throw e; });
     return _allowedP;
   }
   // 이름을 바꾸기 전의 한글 이름(검색용). data/derived/old_names.json — 생성: tools/derive/old_names.mjs
   let _oldNames = null, _oldNamesP = null;
   function loadOldNames() {
     if (_oldNames || _oldNamesP || isNode) return _oldNamesP;
-    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=1.02`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
+    _oldNamesP = _fetchJSON(`${_dataRoot}/derived/old_names.json?v=1.05`).then(j => { _oldNames = j || {}; }).catch(() => { _oldNames = {}; });
     return _oldNamesP;
   }
   function oldNameOf(nameEn) { return (_oldNames && nameEn && _oldNames[String(nameEn).toLowerCase()]) || ''; }
@@ -107,6 +107,7 @@
     return t || '';
   }
   function _isAllowedDoc(cat, d) {
+    if (d._gm) return false;                                      // 모험 요소(cs_adventure.js): 레거시를 켜도 고르는 목록에는 없다
     if (_worldHides(cat, d)) return false;
     if (d._world) return true;
     const a = _allowed; if (!a || !a.enabled) return true;         // 미로드/비활성 = 전부 허용(안전 폴백)
@@ -182,12 +183,24 @@
     if (_index[cat]) return _index[cat];
     _ensureAllowedSync();
     // 단일 소스: data/store/{cat}.json (materialized — name_ko/_desc_ko 및 기계데이터 baked).
-    const rawAll = _worldDocs(cat, _readJSON(`${STORE_DIR}/${cat}.json`) || []);
+    const rawAll = _worldDocs(cat, (_readJSON(`${STORE_DIR}/${cat}.json`) || []).concat(_advOf(cat, _readJSON(ADV_FILE) || [])));
     const store = _filterAllowed(cat, rawAll);   // 보유 룰북 밖 콘텐츠 제외(정본 필터)
     _buildRef(cat, rawAll, store);
     _baseCache[cat] = store; _ovlCache[cat] = {}; _ovrCache[cat] = {};
     return _buildIndex(cat, store, {});
   }
+  // 모험 요소의 자료를 읽어 분류에 붙인다. 늘 '닫힌 자료'가 되고, 어디에 어떻게 보일지는 cs_adventure.js 가 정한다
+  const ADV_FILE = `${STORE_DIR}/adventure_items.json`;
+  const _advOf = (cat, docs) => docs.filter(d => (d._cat || 'equipment') === cat);
+  let _advP = null;        // 한 번만 읽는다(여러 분류가 함께 부른다)
+  function _fetchAdventure() {
+    return _advP || (_advP = (async () => {
+      for (let i = 0; i < 2; i++) try { const j = await _fetchJSON(i ? ADV_FILE + '?retry=' + Date.now() : ADV_FILE); if (Array.isArray(j)) return j; } catch (e) {}
+      console.warn('[모험 요소] 불러오지 못했습니다.'); return [];
+    })());
+  }
+  // 이 세션에서 켠 모험의 것만
+  function adventureDocs(cat) { const a = _allowed; return a && a.adv.size ? [...new Set((_ref[cat] || new Map()).values())].filter(d => d._gm && a.adv.has(_pubOf(d))) : []; }
   const _loadPromises = {}; // 브라우저 in-flight dedup — 동시 호출(어댑터 init + 전체 게이트)이 같은 대용량 파일을 중복 fetch하지 않게
   async function loadCategory(cat) {
     if (_index[cat]) return _index[cat];
@@ -201,6 +214,7 @@
     loadOldNames();        // 옛 이름 표는 검색에만 쓰므로 기다리지 않는다
     const path = `${STORE_DIR}/${cat}.json`;
     let rawAll;
+    const adv = _fetchAdventure();
     if (cat === 'equipment') {
       // 오류 응답이나 빈 파일을 정상 카탈로그로 캐시하면 이후 검색까지 모두 비게 된다.
       for (let attempt = 0; attempt < 2; attempt++) {
@@ -213,7 +227,7 @@
         }
       }
     } else rawAll = (await _fetchJSON(path)) || [];
-    rawAll = _worldDocs(cat, rawAll);
+    rawAll = _worldDocs(cat, rawAll.concat(_advOf(cat, await adv)));
     const store = _filterAllowed(cat, rawAll);
     if (cat === 'equipment' && !store.length) throw new Error('장비 목록을 구성할 수 없습니다.');
     _buildRef(cat, rawAll, store);
@@ -761,7 +775,7 @@
   }
 
   const API = {
-    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, hasExtra: () => _hasExtra(_allowed), isExtra: _isExtra, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
+    CATEGORIES, loadAllowed, loadCategory, loadCategorySync, get, ref, closed, alias, whole, isClosed, openedBooks, adventureDocs, hasExtra: () => _hasExtra(_allowed), isExtra: _isExtra, world, worldText, worldRows, worldLang, all, nameKo, descKo, enrichDesc, bakePlainMacros, bakeEntityLinks, loadLocalize, oldNameOf,
     loadGlossary, glossary, traitKo, loadRules, rule, linkRuleTerms,
     testPredicate, _testStatement, getByUuid, resolveBrackets, evalFormula, humanizeFormula, humanizeFormulasInText,
     _state: { base: _baseCache, ovl: _ovlCache, ovr: _ovrCache, index: _index },
