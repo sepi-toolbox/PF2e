@@ -517,10 +517,11 @@
     if(ex.length) t+=` (${ex.join(', ')} 제외)`; if(dv.length) t+=` (${dv.join(', ')}에는 두 배)`; return t; }); }
   // 피해식 + 조정값: '2d6+5'에 +2 → '2d6+7'
   function _dmgAdj(f,n){ if(!n) return f; const m=String(f).match(/^(.*?)([+-]\s*\d+)?$/); const k=(m[2]?+m[2].replace(/\s/g,''):0)+n; return m[1]+(k?_sign(k):''); }
-  function _head(c,v){
+  // name: 'ko' 한글 이름만(도감), 'en' 영어 이름만(도감의 영어 화면), 없으면 한글 이름 아래 영어 이름(규칙 찾기)
+  function _head(c,v,name){
     const ico=creatureIcon(c), k=KIND_KO[c.type]||KIND_KO.npc;
     return `<div class="mon-head">${ico?`<img class="mon-portrait" src="${ico}" alt="" loading="lazy">`:`<div class="mon-portrait mon-portrait-ph"><pf-icon name=paw></pf-icon></div>`}`+
-      `<div class="mon-titles"><div class="mon-name">${_esc(v.name.ko)}</div><div class="mon-en">${_esc(v.name.en)}</div></div>`+
+      `<div class="mon-titles"><div class="mon-name">${_esc(name==='en'&&v.name.en||v.name.ko)}</div>${name?'':`<div class="mon-en">${_esc(v.name.en)}</div>`}</div>`+
       `<div class="mon-lv"><span>${k}</span><b>${v.level}</b></div></div>`;
   }
   function _traitRow(v,extra){
@@ -719,7 +720,7 @@
     const e=_koOf(c)||{}, v=view(id);
     v.lores=lores(c);
     if(!c.type||c.type==='npc'){ v.adj=opts&&opts.adjust!==undefined?opts.adjust:(c.system.attributes?.adjustment||null); _adjust(v,v.adj); }
-    return `<div class="mon">${_head(c,v)}<div class="mon-body">${(_RENDER[c.type]||_npc)(c,v,e)}</div></div>`;
+    return `<div class="mon">${_head(c,v,opts&&opts.name)}<div class="mon-body">${(_RENDER[c.type]||_npc)(c,v,e)}</div></div>`;
   }
 
   // ─── 특성 칩 클릭 → 설명 팝오버 (이벤트 위임 → 재렌더 안전) ──
