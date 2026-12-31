@@ -1934,9 +1934,10 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="stat-val" id="val-perc">+0</span>
         <span class="stat-break" id="val-perc-bd"></span>
       </div>
-      <div class="stat-row" id="sheet-senses" data-mobile="mobile-senses" data-desktop="summary-effects">
+      <!-- 감각: 폰에서는 여기(공격 탭의 지각 아래), PC에서는 저항과 같은 줄(#sheet-traits) -->
+      <div class="stat-row" id="sheet-senses" data-desktop="sheet-traits">
         <span class="stat-label">감각</span>
-        <span style="font-size:12px;color:var(--text);" id="char-senses">—</span>
+        <span id="char-senses">—</span>
       </div>
       <div class="stat-row pbr" data-mobile="mobile-dc">
           <span class="stat-label">클래스 DC</span>
@@ -1946,7 +1947,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="stat-break" id="val-classdc-bd"></span>
         </div>
       <!-- 우선권은 따로 있는 수치가 아니라 지각(또는 은신 등) 굴림이다. 우선권 굴림에만 붙는 보너스가 있을 때만 이 줄이 나온다 -->
-      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-senses" title="우선권 굴림에만 붙는 보너스입니다. 누르면 지각에 이 보너스를 더해 굴립니다." hidden>
+      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-initiative" title="우선권 굴림에만 붙는 보너스입니다. 누르면 지각에 이 보너스를 더해 굴립니다." hidden>
         <span class="stat-label">우선권 보너스</span>
         <span class="stat-val" id="val-init">+0</span>
       </button>
@@ -2049,9 +2050,11 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div id="active-conditions-box" style="display:none"><div id="active-conditions-list"></div></div>
 
       </div>
-      <!-- 저항/약점 -->
-      <div id="resistances-display" style="display:none;">
-        <div id="resistances-list"></div>
+      <!-- 감각(PC), 저항, 약점, 면역: 누르지 않는 것이라 글 줄로 적는다 -->
+      <div id="sheet-traits" hidden>
+        <div id="resistances-display" style="display:none;">
+          <div id="resistances-list"></div>
+        </div>
       </div>
       <hr class="divider">
       <div class="sheet-saves">
@@ -2271,7 +2274,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
     <!-- ── 기술 Skills ── -->
     <div id="panel-skills" class="panel">
-    <div class="mobile-only" id="mobile-senses"></div>
+    <div class="mobile-only" id="mobile-initiative"></div>
     <!-- Skills -->
     <div class="box" id="sheet-skills" data-desktop="sheet-checks">
       <div class="box-title">기술</div>

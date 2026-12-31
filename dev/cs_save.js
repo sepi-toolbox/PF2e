@@ -1093,6 +1093,7 @@ function switchTab(id) {
       if (target) document.getElementById(target).append(node);
       else origin.after(node);
     }
+    if (typeof syncTraitsLine === 'function') syncTraitsLine();
     const active = layout.querySelector('#right-tabs .active')?.dataset.tab;
     if (!first && typeof DesktopSpells !== 'undefined') {
       DesktopSpells.resetLayout();

@@ -128,6 +128,8 @@ body {min-height:0;height:100vh;height:100dvh;display:flex;flex-direction:column
 #dice-toast-container {top:auto;bottom:var(--sheet-bottom);flex-direction:column-reverse}
 #dice-toast-container .dice-toast {pointer-events:none}
 #sheet-perception .stat-label {font-size:12px}
-#mobile-senses {padding:0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
-#mobile-senses #sheet-senses {flex:1;gap:10px;margin:0}
-#mobile-senses #initiative-roll {width:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;min-height:37px}
+#mobile-initiative {padding:0 6px;display:flex;justify-content:flex-end;margin-bottom:6px}
+#mobile-initiative:empty {display:none}
+#sheet-perception #sheet-senses {margin:0;padding:8px 6px 4px}
+#sheet-vitals #sheet-traits {margin-top:8px;padding-top:6px}
+#mobile-initiative #initiative-roll {width:auto;background:var(--bg2);border:1px solid var(--border2);border-radius:5px;padding:4px 10px;min-height:37px}

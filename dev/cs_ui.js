@@ -209,7 +209,7 @@ function renderArmorCard() {
         <div class="weapon-stat"><span class="stat-label">장비 보너스</span><span class="stat-val">+${itemBonus}</span></div>
         <div class="weapon-stat"><span class="stat-label">민첩 상한</span><span class="stat-val">${dexCap}</span></div>
       </div>
-      ${_aIdx >= 0 ? GearUses.below(state.equip[_aIdx], 'e' + _aIdx) : ''}
+      ${_aIdx >= 0 ? GearUses.bar('e' + _aIdx) + GearUses.below(state.equip[_aIdx], 'e' + _aIdx) : ''}
     </div>
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
@@ -260,7 +260,7 @@ function renderShieldCard() {
         <div class="weapon-stat"><span class="stat-label">HP</span><span class="stat-val">${hp}</span> <span style="font-size:10px;color:var(--text2);">(파손 한계 ${bt})</span></div>
       </div>
       ${_traitHtml}
-      ${_sIdx >= 0 ? GearUses.below(_sEq, 'e' + _sIdx) : ''}
+      ${_sIdx >= 0 ? GearUses.bar('e' + _sIdx) + GearUses.below(_sEq, 'e' + _sIdx) : ''}
     </div>
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
@@ -940,7 +940,7 @@ function renderWeapons() {
 
     // Rune indicator text
     const _ref = w._fromEquip != null && state.equip[w._fromEquip] ? 'e' + w._fromEquip : '', _refArg = _ref ? `,'${_ref}'` : '';
-    const _below = _ref ? GearUses.below(state.equip[w._fromEquip], _ref) : '';
+    const _below = _ref ? GearUses.bar(_ref) + GearUses.below(state.equip[w._fromEquip], _ref) : '';   // 충전과 횟수 단추(정보 창과 같은 것), 그 아래 룬과 담긴 주문
     let runeInfo = '';   // 새긴 룬은 카드 아래에 줄로 붙는다. 룬 아이템 없이 수치만 있는 옛 저장본만 이름 옆에 적는다
     const _propRuneNames = (w._runeNotes || []).map(n => String(n).split(':')[0].trim());
     if (!(_ref && _getAttachedRuneIndices(w._fromEquip).length) && ((w._potency||0) > 0 || (w._striking||0) > 0 || _propRuneNames.length)) {
