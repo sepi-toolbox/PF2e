@@ -2773,6 +2773,7 @@ function updateAuthUI(user) {
       loadFromCloud();
     }
   } else {
+    const wasIn = !!currentUser;   // 로그인해 있다가 나간 것인가(처음부터 로그인하지 않은 채 연 것과 가른다)
     currentUser = null;
     { const _bb = document.getElementById('gear-bug-btn'); if (_bb) _bb.style.display = 'none'; }  // 버그 제보: 비로그인 숨김
     updateGmCardVisibility();   // 로그아웃/비로그인 시 GM 카드 숨김
@@ -2785,7 +2786,14 @@ function updateAuthUI(user) {
       _sessionMode = false; _currentSession = null; _isGM = false;
     }
     _cloudResolved = true; _checkReady();
+    if (wasIn) _logoutToLobby();
   }
+}
+// 로그아웃하면(다른 탭에서 한 것도) 첫 화면으로 내보낸다. GM 시트 관리는 주소로 정해지므로 주소를 비우고 새로 연다(저장은 googleLogout이 먼저 내보냈다).
+function _logoutToLobby() {
+  if (!new URLSearchParams(location.search).get('gmsession')) return showModeSelect();
+  try { sessionStorage.removeItem('pf2e_resume_mode'); } catch (e) {}
+  _leaveGmSheet(location.pathname);
 }
 
 let _loginPending = false;

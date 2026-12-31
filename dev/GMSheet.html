@@ -181,6 +181,8 @@ document.addEventListener('click', function(e) {
 });
 
 auth.onAuthStateChanged(user => {
+  // 로그아웃하면(다른 탭에서 한 것도) 첫 화면으로 내보낸다. 뒤로 가기와 같은 곳이다
+  if (currentUser && !user) { currentUser = null; stopListening(); (window.top || window).location.href = './'; return; }
   currentUser = user;
   const area = document.getElementById('auth-area');
   const main = document.getElementById('main');
