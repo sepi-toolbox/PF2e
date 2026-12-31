@@ -82,6 +82,7 @@ function syncAllProfRanks() {
   if (sensesRow) sensesRow.hidden = !sensesEl || sensesEl.textContent === '—';
   // 저항 표시
   renderResistances();
+  syncTraitsLine();
   // 추가 속도 표시
   renderExtraSpeeds();
   // 방패 정보 표시
@@ -612,7 +613,7 @@ function getBackgroundEffects(b) {
 let _EFFECT_OVERRIDE = null;
 function _loadEffectOverride() {
   if (_EFFECT_OVERRIDE || typeof fetch !== 'function') return;
-  fetch('data/override/effect_groups.json?v=1.1').then(r => r.ok ? r.json() : null).then(m => {
+  fetch('data/override/effect_groups.json?v=1.11').then(r => r.ok ? r.json() : null).then(m => {
     if (!m || typeof m !== 'object') return;
     _EFFECT_OVERRIDE = m;
     _clearRuneCatalog();   // 룬 효과 override 반영 위해 카탈로그 캐시 무효화
@@ -2586,6 +2587,11 @@ function renderResistances() {
   const rows = [['저항', groups.resist], ['약점', groups.weak], ['면역', groups.immune]].filter(g => g[1].length);
   wrap.style.display = rows.length ? '' : 'none';   // 없으면 남은 글도 지운다(출처가 바뀐 뒤 옛 것이 남지 않게)
   list.innerHTML = rows.map(([name, items]) => `<span class="iwr-row"><span class="iwr-label">${name}</span>${items.join(', ')}</span>`).join('');
+}
+// 감각과 저항을 적는 줄(#sheet-traits)은 적을 것이 없으면 줄째 숨긴다. 감각은 PC에서만 이 줄에 온다(initSheetLayout).
+function syncTraitsLine() {
+  const line = document.getElementById('sheet-traits');
+  if (line) line.hidden = !Array.from(line.children).some(c => !c.hidden && c.style.display !== 'none');
 }
 // 코어가 알려 주는 출처 slug → 화면 이름
 function _coreSourceName(slug) {

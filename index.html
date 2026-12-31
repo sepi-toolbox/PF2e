@@ -119,14 +119,14 @@ window.PF2eBooksSession = function(sid){
   });
 };
 </script>
-<script src="class_features_db.js?v=1.1"></script>
-<script src="effects_db.js?v=1.1"></script>
-<script src="prereqs_db.js?v=1.1"></script>
-<script src="changelog.js?v=1.1"></script>
-<script src="pf-ui.js?v=1.1"></script>
-<script src="picker-tools.js?v=1.1"></script>
-<script src="gear-shell.js?v=1.1"></script>
-<link rel="stylesheet" href="app-shell.css?v=1.1">
+<script src="class_features_db.js?v=1.11"></script>
+<script src="effects_db.js?v=1.11"></script>
+<script src="prereqs_db.js?v=1.11"></script>
+<script src="changelog.js?v=1.11"></script>
+<script src="pf-ui.js?v=1.11"></script>
+<script src="picker-tools.js?v=1.11"></script>
+<script src="gear-shell.js?v=1.11"></script>
+<link rel="stylesheet" href="app-shell.css?v=1.11">
 <style>
 /* ═══════════════════════════════════════════
    PATHBUILDER2E STYLE — CSS CUSTOM PROPERTIES
@@ -1659,17 +1659,17 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 /* ── 동료 카드: 헤더행(이름+버튼)에 헤더 바 → 헤더+본문 ── */
 </style>
-<link rel="stylesheet" href="player-layout.css?v=1.1">
-<link rel="stylesheet" href="desktop-gear.css?v=1.1">
-<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.1">
-<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.1">
-<link rel="stylesheet" href="pf-ui.css?v=1.1">
-<link rel="stylesheet" href="sheet-components.css?v=1.1">
-<link rel="stylesheet" href="desktop-spells.css?v=1.1">
-<link rel="stylesheet" href="picker-tools.css?v=1.1">
-<link rel="stylesheet" href="desktop-sheet.css?v=1.1">
-<link rel="stylesheet" href="desktop-pets.css?v=1.1">
-<link rel="stylesheet" href="mobile-panels.css?v=1.1" media="screen and (max-width:900px)">
+<link rel="stylesheet" href="player-layout.css?v=1.11">
+<link rel="stylesheet" href="desktop-gear.css?v=1.11">
+<link rel="stylesheet" media="(max-width:900px)" href="mobile-sheet.css?v=1.11">
+<link rel="stylesheet" media="screen and (max-width:900px)" href="mobile-gear.css?v=1.11">
+<link rel="stylesheet" href="pf-ui.css?v=1.11">
+<link rel="stylesheet" href="sheet-components.css?v=1.11">
+<link rel="stylesheet" href="desktop-spells.css?v=1.11">
+<link rel="stylesheet" href="picker-tools.css?v=1.11">
+<link rel="stylesheet" href="desktop-sheet.css?v=1.11">
+<link rel="stylesheet" href="desktop-pets.css?v=1.11">
+<link rel="stylesheet" href="mobile-panels.css?v=1.11" media="screen and (max-width:900px)">
 </head>
 <body>
 
@@ -1766,7 +1766,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
   <button type="button" class="menu-row" id="gear-downloads" onclick="openDownloads()"><pf-icon name=download></pf-icon><span>다운로드</span></button>
   <button type="button" class="menu-row" onclick="openChangelog()"><pf-icon name=scroll></pf-icon><span>업데이트 내역</span><i id="gear-changelog-dot" class="gear-update-dot" style="display:none;"></i></button>
   <button type="button" class="menu-row" id="gear-bug-btn" style="display:none;" onclick="openBugReport()"><pf-icon name=bug></pf-icon><span>버그 제보</span></button>
-  <div class="menu-ver">Pathforge <span>v1.1</span></div>
+  <div class="menu-ver">Pathforge <span>v1.11</span></div>
 </div>
 
 <!-- ═══════════════ 플레이어 설정 (설정 메뉴 → 플레이어 시트) ═══════════════ -->
@@ -1934,9 +1934,10 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="stat-val" id="val-perc">+0</span>
         <span class="stat-break" id="val-perc-bd"></span>
       </div>
-      <div class="stat-row" id="sheet-senses" data-mobile="mobile-senses" data-desktop="summary-effects">
+      <!-- 감각: 폰에서는 여기(공격 탭의 지각 아래), PC에서는 저항과 함께 오른쪽 상태 상자(#sheet-traits) -->
+      <div class="stat-row" id="sheet-senses" data-desktop="sheet-traits">
         <span class="stat-label">감각</span>
-        <span style="font-size:12px;color:var(--text);" id="char-senses">—</span>
+        <span id="char-senses">—</span>
       </div>
       <div class="stat-row pbr" data-mobile="mobile-dc">
           <span class="stat-label">클래스 DC</span>
@@ -1946,7 +1947,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="stat-break" id="val-classdc-bd"></span>
         </div>
       <!-- 우선권은 따로 있는 수치가 아니라 지각(또는 은신 등) 굴림이다. 우선권 굴림에만 붙는 보너스가 있을 때만 이 줄이 나온다 -->
-      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-senses" title="우선권 굴림에만 붙는 보너스입니다. 누르면 지각에 이 보너스를 더해 굴립니다." hidden>
+      <button class="stat-row pbr" type="button" id="initiative-roll" data-mobile="mobile-initiative" title="우선권 굴림에만 붙는 보너스입니다. 누르면 지각에 이 보너스를 더해 굴립니다." hidden>
         <span class="stat-label">우선권 보너스</span>
         <span class="stat-val" id="val-init">+0</span>
       </button>
@@ -2049,9 +2050,11 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div id="active-conditions-box" style="display:none"><div id="active-conditions-list"></div></div>
 
       </div>
-      <!-- 저항/약점 -->
-      <div id="resistances-display" style="display:none;">
-        <div id="resistances-list"></div>
+      <!-- 감각(PC), 저항, 약점, 면역: 누르지 않는 것이라 글 줄로 적는다. PC에서는 오른쪽 상태 상자로 간다 -->
+      <div id="sheet-traits" data-desktop="summary-effects" hidden>
+        <div id="resistances-display" style="display:none;">
+          <div id="resistances-list"></div>
+        </div>
       </div>
       <hr class="divider">
       <div class="sheet-saves">
@@ -2271,7 +2274,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
     <!-- ── 기술 Skills ── -->
     <div id="panel-skills" class="panel">
-    <div class="mobile-only" id="mobile-senses"></div>
+    <div class="mobile-only" id="mobile-initiative"></div>
     <!-- Skills -->
     <div class="box" id="sheet-skills" data-desktop="sheet-checks">
       <div class="box-title">기술</div>
@@ -2371,43 +2374,43 @@ input::placeholder{ color:rgba(80,66,44,.55); }
 
 
 <!-- App code (split from inline JS) -->
-<script src="cs_data.js?v=1.1"></script>
-<script src="cs_calc.js?v=1.1"></script>
+<script src="cs_data.js?v=1.11"></script>
+<script src="cs_calc.js?v=1.11"></script>
 <!-- FVTT-Native 재기반: ACCESS 코어 + RE엔진 + 숙련수학 + 액터어댑터 + 장비 (P1~P4) -->
-<script src="cs_pf2e.js?v=1.1"></script>
-<script src="cs_adventure.js?v=1.1"></script>
-<script src="cs_pf2e_equip.js?v=1.1"></script>
-<script src="cs_pf2e_anc.js?v=1.1"></script>
-<script src="cs_pf2e_bg.js?v=1.1"></script>
-<script src="cs_pf2e_spell.js?v=1.1"></script>
-<script src="cs_pf2e_deity.js?v=1.1"></script>
-<script src="cs_pf2e_action.js?v=1.1"></script>
-<script src="cs_pf2e_feat.js?v=1.1"></script>
-<script src="cs_pf2e_class.js?v=1.1"></script>
-<script src="core/pf_doc.js?v=1.1"></script>
-<script src="core/pf_core.js?v=1.1"></script>
-<script src="core/pf_bridge.js?v=1.1"></script>
-<script src="cs_ui.js?v=1.1"></script>
-<script src="gear-uses.js?v=1.1"></script>
-<script src="cs_modal.js?v=1.1"></script>
-<script src="desktop-gear.js?v=1.1"></script>
-<script src="desktop-spells.js?v=1.1"></script>
-<script src="desktop-sheet.js?v=1.1"></script>
-<script src="desktop-pets.js?v=1.1"></script>
-<script src="cs_feat_effects.js?v=1.1"></script>
-<script src="cs_sync.js?v=1.1"></script>
-<script src="cs_save.js?v=1.1"></script>
-<script src="cs_session.js?v=1.1"></script>
-<script src="cs_dice.js?v=1.1"></script>
-<script src="cs_profinfo.js?v=1.1"></script>
-<script src="cs_export.js?v=1.1"></script>
-<script src="cs_import.js?v=1.1"></script>
+<script src="cs_pf2e.js?v=1.11"></script>
+<script src="cs_adventure.js?v=1.11"></script>
+<script src="cs_pf2e_equip.js?v=1.11"></script>
+<script src="cs_pf2e_anc.js?v=1.11"></script>
+<script src="cs_pf2e_bg.js?v=1.11"></script>
+<script src="cs_pf2e_spell.js?v=1.11"></script>
+<script src="cs_pf2e_deity.js?v=1.11"></script>
+<script src="cs_pf2e_action.js?v=1.11"></script>
+<script src="cs_pf2e_feat.js?v=1.11"></script>
+<script src="cs_pf2e_class.js?v=1.11"></script>
+<script src="core/pf_doc.js?v=1.11"></script>
+<script src="core/pf_core.js?v=1.11"></script>
+<script src="core/pf_bridge.js?v=1.11"></script>
+<script src="cs_ui.js?v=1.11"></script>
+<script src="gear-uses.js?v=1.11"></script>
+<script src="cs_modal.js?v=1.11"></script>
+<script src="desktop-gear.js?v=1.11"></script>
+<script src="desktop-spells.js?v=1.11"></script>
+<script src="desktop-sheet.js?v=1.11"></script>
+<script src="desktop-pets.js?v=1.11"></script>
+<script src="cs_feat_effects.js?v=1.11"></script>
+<script src="cs_sync.js?v=1.11"></script>
+<script src="cs_save.js?v=1.11"></script>
+<script src="cs_session.js?v=1.11"></script>
+<script src="cs_dice.js?v=1.11"></script>
+<script src="cs_profinfo.js?v=1.11"></script>
+<script src="cs_export.js?v=1.11"></script>
+<script src="cs_import.js?v=1.11"></script>
 <!-- UI 로컬라이즈 오버레이 (한↔영, 런타임 DOM 번역) -->
-<script src="cs_locale.js?v=1.1"></script>
-<script src="cs_i18n.js?v=1.1"></script>
+<script src="cs_locale.js?v=1.11"></script>
+<script src="cs_i18n.js?v=1.11"></script>
 
 <!-- 3D 물리 주사위. 굴릴 수 없으면 cs_dice가 평면 주사위로 보여 준다 -->
-<script type="module" src="cs_dice3d.js?v=1.1"></script>
+<script type="module" src="cs_dice3d.js?v=1.11"></script>
 
 
 <!-- Firebase Auth + Cloud Save -->
@@ -2770,6 +2773,7 @@ function updateAuthUI(user) {
       loadFromCloud();
     }
   } else {
+    const wasIn = !!currentUser;   // 로그인해 있다가 나간 것인가(처음부터 로그인하지 않은 채 연 것과 가른다)
     currentUser = null;
     { const _bb = document.getElementById('gear-bug-btn'); if (_bb) _bb.style.display = 'none'; }  // 버그 제보: 비로그인 숨김
     updateGmCardVisibility();   // 로그아웃/비로그인 시 GM 카드 숨김
@@ -2782,7 +2786,14 @@ function updateAuthUI(user) {
       _sessionMode = false; _currentSession = null; _isGM = false;
     }
     _cloudResolved = true; _checkReady();
+    if (wasIn) _logoutToLobby();
   }
+}
+// 로그아웃하면(다른 탭에서 한 것도) 첫 화면으로 내보낸다. GM 시트 관리는 주소로 정해지므로 주소를 비우고 새로 연다(저장은 googleLogout이 먼저 내보냈다).
+function _logoutToLobby() {
+  if (!new URLSearchParams(location.search).get('gmsession')) return showModeSelect();
+  try { sessionStorage.removeItem('pf2e_resume_mode'); } catch (e) {}
+  _leaveGmSheet(location.pathname);
 }
 
 let _loginPending = false;

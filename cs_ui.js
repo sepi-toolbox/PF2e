@@ -7,7 +7,7 @@ let _ICON_MAP = null, _FEAT_ICONS = null;   // _FEAT_ICONS = 시스템이 기본
 function _loadIconMap() {
   if (_ICON_MAP) return;
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([get('data/icon_map.json?v=1.1'), get('data/feat_icons.json?v=1.1')]).then(([m, f]) => {
+  Promise.all([get('data/icon_map.json?v=1.11'), get('data/feat_icons.json?v=1.11')]).then(([m, f]) => {
     if (!m) return;
     _ICON_MAP = m; _FEAT_ICONS = f;
     // 이미 그려진 탭에 아이콘 소급 적용 (성장계획 코어 슬롯=클래스/혈통/배경/유산 아이콘 포함 — 누락 시 모바일에서 클래스 아이콘 안 뜨던 버그)
@@ -209,7 +209,7 @@ function renderArmorCard() {
         <div class="weapon-stat"><span class="stat-label">장비 보너스</span><span class="stat-val">+${itemBonus}</span></div>
         <div class="weapon-stat"><span class="stat-label">민첩 상한</span><span class="stat-val">${dexCap}</span></div>
       </div>
-      ${_aIdx >= 0 ? GearUses.below(state.equip[_aIdx], 'e' + _aIdx) : ''}
+      ${_aIdx >= 0 ? GearUses.bar('e' + _aIdx) + GearUses.below(state.equip[_aIdx], 'e' + _aIdx) : ''}
     </div>
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openArmorBrowse()">변경</button>
@@ -260,7 +260,7 @@ function renderShieldCard() {
         <div class="weapon-stat"><span class="stat-label">HP</span><span class="stat-val">${hp}</span> <span style="font-size:10px;color:var(--text2);">(파손 한계 ${bt})</span></div>
       </div>
       ${_traitHtml}
-      ${_sIdx >= 0 ? GearUses.below(_sEq, 'e' + _sIdx) : ''}
+      ${_sIdx >= 0 ? GearUses.bar('e' + _sIdx) + GearUses.below(_sEq, 'e' + _sIdx) : ''}
     </div>
     <div class="weapon-card-header weapon-card-foot">
       <button class="weapon-btn wb-roll" onclick="openShieldBrowse()">변경</button>
@@ -360,7 +360,7 @@ function _gradeKo(g) { return (_armorMatData && _armorMatData.grade_ko && _armor
 function _ensureArmorMatData() {
   if (_armorMatData) return Promise.resolve(_armorMatData);
   if (_armorMatPromise) return _armorMatPromise;
-  _armorMatPromise = fetch('data/armor_materials.json?v=1.1')
+  _armorMatPromise = fetch('data/armor_materials.json?v=1.11')
     .then(r => r.ok ? r.json() : null)
     .then(j => { _armorMatData = j || { materials: [] }; return _armorMatData; })
     .catch(() => { _armorMatData = { materials: [] }; return _armorMatData; });
@@ -940,7 +940,7 @@ function renderWeapons() {
 
     // Rune indicator text
     const _ref = w._fromEquip != null && state.equip[w._fromEquip] ? 'e' + w._fromEquip : '', _refArg = _ref ? `,'${_ref}'` : '';
-    const _below = _ref ? GearUses.below(state.equip[w._fromEquip], _ref) : '';
+    const _below = _ref ? GearUses.bar(_ref) + GearUses.below(state.equip[w._fromEquip], _ref) : '';   // 충전과 횟수 단추(정보 창과 같은 것), 그 아래 룬과 담긴 주문
     let runeInfo = '';   // 새긴 룬은 카드 아래에 줄로 붙는다. 룬 아이템 없이 수치만 있는 옛 저장본만 이름 옆에 적는다
     const _propRuneNames = (w._runeNotes || []).map(n => String(n).split(':')[0].trim());
     if (!(_ref && _getAttachedRuneIndices(w._fromEquip).length) && ((w._potency||0) > 0 || (w._striking||0) > 0 || _propRuneNames.length)) {
@@ -2112,7 +2112,7 @@ let _ritualKo = null, _ritualKoLoading = null;
 function _loadRitualKo() {
   if (_ritualKo) return Promise.resolve(_ritualKo);
   if (_ritualKoLoading) return _ritualKoLoading;
-  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.1').then(r => r.json()).then(j => {
+  _ritualKoLoading = fetch('data/derived/rituals.json?v=1.11').then(r => r.json()).then(j => {
     _ritualKo = {}; (j.rows || []).forEach(r => { _ritualKo[r.slug] = r; }); return _ritualKo;
   }).catch(() => { _ritualKo = {}; return _ritualKo; });
   return _ritualKoLoading;
@@ -3325,7 +3325,7 @@ function _addCustomEquip() {
 let COMPANION_DB = [];
 function _loadCompanions() {
   if (COMPANION_DB.length) return;
-  fetch('data/derived/companions.json?v=1.1').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/companions.json?v=1.11').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       COMPANION_DB = j.rows;
       if (document.getElementById('panel-pets')?.classList.contains('active')) renderPets();
@@ -3335,7 +3335,7 @@ function _loadCompanions() {
 // 상태이상 카탈로그(파생 단일소스) 선로딩. 표시·조회용 → 로드 후 이미 그려진 상태이상 그리드 소급 재렌더(buildConditions).
 function _loadConditions() {
   if (typeof CONDITIONS_DATA !== 'undefined' && CONDITIONS_DATA.length) return;
-  fetch('data/derived/conditions.json?v=1.1').then(r => r.ok ? r.json() : null).then(j => {
+  fetch('data/derived/conditions.json?v=1.11').then(r => r.ok ? r.json() : null).then(j => {
     if (j && Array.isArray(j.rows)) {
       CONDITIONS_DATA = j.rows;
       try { if (typeof buildConditions === 'function' && document.getElementById('conditions-grid')) buildConditions(); } catch (e) {}

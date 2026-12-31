@@ -90,8 +90,6 @@
   .sheet-tools {display:flex;gap:5px}
   .sheet-tools button {height:34px}
   #summary-effects {flex:1 1 0;overflow:auto;display:flex;flex-direction:column;font-size:12px}
-  #sheet-senses {order:2;margin:0;padding:5px 0;gap:8px}
-  #sheet-senses .stat-label {flex:none;font-size:12px;color:var(--accent);font-weight:600}
   #shield-info-row {order:3}
   #shield-info-row > div {justify-content:flex-start!important}
   #sheet-toggles {display:flex;flex-wrap:wrap;gap:5px;padding:4px 0}
@@ -104,8 +102,11 @@
   #sheet-perception .pbr:has(#val-classdc),#sheet-checks #initiative-roll {gap:6px}
   #sheet-checks .pbr:has(#val-perc) .stat-label {font-size:12px}
   #sheet-conditions {order:-1}
-  #sheet-senses[hidden] {display:none}
-  #sheet-vitals #resistances-display {order:1;grid-column:1/-1;padding:5px 2px 0;border-top:1px solid var(--fine)}
+  #summary-effects #sheet-traits {order:2;display:flex;flex-direction:column;gap:2px;padding:5px 0}
+  #summary-effects #sheet-traits[hidden] {display:none}
+  #sheet-traits #sheet-senses {order:-1;margin:0}
+  #sheet-traits #resistances-display {padding:0}
+  #sheet-traits #resistances-list {flex-direction:column;gap:2px}
   #sheet-checks {grid-area:checks;display:block;padding:0 8px 15px;border-right:1px solid var(--border);overflow-y:auto;background:rgba(231,216,184,.45)}
   #sheet-checks .box {background:none;box-shadow:none;border:0;padding:0;margin:0}
   #sheet-hero {flex:none;gap:6px;margin:0;white-space:nowrap}
