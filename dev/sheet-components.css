@@ -142,8 +142,7 @@
 #app-layout .weapon-card-traits {margin:3px 0 6px}
 #app-layout .trait-tag {background:#ddc798;color:#4a2b15;border:0;border-left:2px solid #976937;border-radius:0;padding:2px 6px;font-size:11px}
 #app-layout .weapon-stat-row {margin-top:5px}
-/* 감각, 저항, 약점, 면역: 누르는 것이 아니라서 글로 적는다. 넷의 글자 모양은 같다. PC에서는 감각이 저항과 같은 줄(#sheet-traits)에 온다 */
-#sheet-traits {border-top:1px solid var(--fine)}   /* HP와 저항 사이의 구분선 */
+/* 감각, 저항, 약점, 면역: 누르는 것이 아니라서 글로 적는다. 넷의 글자 모양은 같다. PC에서는 감각과 저항이 오른쪽 상태 상자(#sheet-traits)에 함께 온다 */
 #sheet-traits[hidden],#sheet-senses[hidden] {display:none}
 #sheet-senses {gap:6px;font-size:13px;line-height:1.5;color:var(--text)}
 #sheet-senses .stat-label {flex:none;font-size:12px;font-weight:600;color:var(--accent)}

@@ -1,6 +1,6 @@
 // 로컬 개발판에서 node tools/traits_line_test.mjs
 // 감각과 저항이 적히는 자리, 지팡이 카드의 충전 단추를 본다.
-//   PC: 감각과 저항이 방어 상자의 같은 줄(#sheet-traits)에 나란히 놓인다. 둘 다 없으면 줄째 숨는다.
+//   PC: 감각과 저항이 오른쪽 상태 상자(#summary-effects)의 같은 묶음(#sheet-traits)에 놓인다. 둘 다 없으면 묶음째 숨는다.
 //   폰: 감각은 공격 탭의 지각 아래, 저항은 방어 탭의 HP 아래(구분선 있음).
 //   지팡이: 무기 카드에 충전 단추가 있고 누르면 하나 줄어든다(정보 창과 같은 단추).
 import { launch, openPage, HERE } from './oracle/lib.mjs';
@@ -15,7 +15,7 @@ const load = (p, save) => p.evaluate(async d => { _resetSheetForSwitch(); loadDa
 const where = p => p.evaluate(() => {
   const q = id => { const e = document.getElementById(id), r = e.getBoundingClientRect(); return { parent: e.parentElement.id, panel: (e.closest('.panel') || {}).id || '', shown: r.width > 0 && r.height > 0, top: Math.round(r.top), text: e.innerText.replace(/\s+/g, ' ').trim() }; };
   const line = document.getElementById('sheet-traits');
-  return { senses: q('sheet-senses'), resist: q('resistances-display'), line: { hidden: line.hidden, border: getComputedStyle(line).borderTopWidth, shown: line.getBoundingClientRect().height > 0 } };
+  return { senses: q('sheet-senses'), resist: q('resistances-display'), line: { parent: line.parentElement.id, hidden: line.hidden, border: getComputedStyle(line).borderTopWidth, shown: line.getBoundingClientRect().height > 0 } };
 });
 
 const b = await launch();
@@ -30,13 +30,14 @@ try {
     if (phone) { await p.evaluate(() => switchTab('weapons')); await w(300); }
     let s = await where(p);
     if (!phone) {
-      check(tag + ': 감각이 저항과 같은 줄에 있다', s.senses.parent === 'sheet-traits' && s.resist.parent === 'sheet-traits', s);
-      check(tag + ': 감각과 저항이 보이고 높이가 같다', s.senses.shown && s.resist.shown && Math.abs(s.senses.top - s.resist.top) <= 4, s);
+      check(tag + ': 감각과 저항이 같은 묶음에 있다', s.senses.parent === 'sheet-traits' && s.resist.parent === 'sheet-traits', s);
+      check(tag + ': 묶음이 오른쪽 상태 상자에 있다', s.line.parent === 'summary-effects', s.line);
+      check(tag + ': 감각과 저항이 보이고 감각이 위에 있다', s.senses.shown && s.resist.shown && s.senses.top < s.resist.top, s);
     } else {
       check(tag + ': 감각이 공격 탭의 지각 상자에 보인다', s.senses.parent === 'sheet-perception' && s.senses.panel === 'panel-weapons' && s.senses.shown, s.senses);
       await p.evaluate(() => switchTab('defense')); await w(300); s = await where(p);
       check(tag + ': 저항이 방어 탭에 보인다', s.resist.panel === 'panel-defense' && s.resist.shown, s.resist);
-      check(tag + ': HP와 저항 사이에 구분선이 있다', s.line.border === '1px', s.line);
+      check(tag + ': 저항이 방어 상자 안에 있고 HP와의 사이에 구분선이 있다', s.line.parent === 'sheet-vitals' && s.line.border === '1px', s.line);
       await p.evaluate(() => switchTab('skills')); await w(300); s = await where(p);
       check(tag + ': 기술 탭에는 감각이 없다', !s.senses.shown, s.senses);
     }

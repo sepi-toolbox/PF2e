@@ -1934,7 +1934,7 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <span class="stat-val" id="val-perc">+0</span>
         <span class="stat-break" id="val-perc-bd"></span>
       </div>
-      <!-- 감각: 폰에서는 여기(공격 탭의 지각 아래), PC에서는 저항과 같은 줄(#sheet-traits) -->
+      <!-- 감각: 폰에서는 여기(공격 탭의 지각 아래), PC에서는 저항과 함께 오른쪽 상태 상자(#sheet-traits) -->
       <div class="stat-row" id="sheet-senses" data-desktop="sheet-traits">
         <span class="stat-label">감각</span>
         <span id="char-senses">—</span>
@@ -2050,8 +2050,8 @@ input::placeholder{ color:rgba(80,66,44,.55); }
         <div id="active-conditions-box" style="display:none"><div id="active-conditions-list"></div></div>
 
       </div>
-      <!-- 감각(PC), 저항, 약점, 면역: 누르지 않는 것이라 글 줄로 적는다 -->
-      <div id="sheet-traits" hidden>
+      <!-- 감각(PC), 저항, 약점, 면역: 누르지 않는 것이라 글 줄로 적는다. PC에서는 오른쪽 상태 상자로 간다 -->
+      <div id="sheet-traits" data-desktop="summary-effects" hidden>
         <div id="resistances-display" style="display:none;">
           <div id="resistances-list"></div>
         </div>
